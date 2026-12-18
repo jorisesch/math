@@ -1,0 +1,14 @@
+name = "math"
+version = "0.1.0"
+defaultTargets = ["Math"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "9f659297fdbcaf0ed43b61b189508b40074301c4"
+
+[[lean_lib]]
+name = "Math"

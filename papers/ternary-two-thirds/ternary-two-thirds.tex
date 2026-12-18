@@ -1,0 +1,180 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  literate={≤}{{$\le$}}1 {ℤ}{{$\mathbb{Z}$}}1 {ℕ}{{$\mathbb{N}$}}1 {→}{{$\to$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Lean}{\textsc{Lean}}
+
+\title[The Gallot--Moree bound in Lean]{A machine-checked proof of the Gallot--Moree bound\\ for ternary cyclotomic polynomials}
+\author[Joris and Claude]{Joris (github.com/jorisesch), with Claude (Anthropic)}
+\date{December 18, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For primes $p<q<r$ let $a_{pqr}(n)$ be the coefficients of the cyclotomic polynomial
+$\Phi_{pqr}$. Gallot and Moree conjectured, correcting Sister Beiter, that
+$|a_{pqr}(n)|\le 2p/3$ always. A proof on paper was sketched by Zhao and Zhang and written
+out in full by Juran, Moree, Riekert, Schmitz and V\"ollmecke for $p\ge 11$. We give a complete
+formal proof in \Lean~4 with Mathlib, for all primes $p<q<r$, with no unproved steps and
+only the standard axioms. The formal route avoids the Bachman--Moree input by a Dirichlet
+argument, handles $p\le 5$ through Bzd\k{e}ga's bound, and covers $p=7$ inside the main
+combinatorial argument instead of relying on a separate computation.
+\end{abstract}
+
+\maketitle
+
+\section{The result}
+
+Write $\Phi_n(x)=\sum_k a_n(k)x^k$ and, for an odd prime $p$, let
+$M(p)=\max\{|a_{pqr}(k)| : p<q<r \text{ primes},\ k\ge 0\}$. Beiter conjectured
+$M(p)\le (p+1)/2$ in 1968~\cite{Beiter}. Gallot and Moree~\cite{GM} found counterexamples for
+every $p\ge 11$ and proposed the corrected bound $M(p)\le 2p/3$. Zhao and Zhang~\cite{ZZ09}
+announced a proof, and Juran, Moree, Riekert, Schmitz and V\"ollmecke~\cite{JMRSV} gave a
+complete written proof for $p\ge 11$; the case $p=7$ ($M(7)=4$) was settled by Zhao and
+Zhang~\cite{ZZ10}.
+
+\begin{theorem}\label{thm:main}
+For all primes $p<q<r$ and all $n\ge 0$,
+\[
+  3\,|a_{pqr}(n)| \le 2p .
+\]
+\end{theorem}
+
+The formal statement, as checked by \Lean, is
+\begin{lstlisting}
+theorem dt_two_thirds {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p < q) (hqr : q < r) (n : ℕ) :
+    3 * |(cyclotomic (p * q * r) ℤ).coeff n| ≤ 2 * p
+\end{lstlisting}
+where \texttt{cyclotomic} is Mathlib's cyclotomic polynomial. The command
+\texttt{\#print axioms} applied to \texttt{dt\_two\_thirds} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section{Outline of the proof}
+
+Throughout, $q^*$ and $r^*$ denote the inverses of $q$ and $r$ modulo $p$, taken in $[1,p-1]$.
+
+\subsection{A formula for the coefficients}
+From $\Phi_{pqr}(x)\,\Phi_{pq}(x)=\Phi_{pq}(x^r)$ one obtains
+\begin{gather*}
+  a_{pqr}(k) = \sum_{m} a_{pq}(m)\, w(k-mr),\\
+  w(t)=N(t)-N(t-p)-N(t-q)+N(t-p-q),\qquad N(t)=\lfloor t/pq\rfloor+1,
+\end{gather*}
+and from it the Zhao--Zhang form
+\[
+  a_{pqr}(k) = -\sum_{m:\ mr\le k} a_{pq}(m)\,\chi(k-mr),\qquad
+  \chi(t)=[\,(t-q)\bmod pq<p\,]-[\,t \bmod pq<p\,].
+\]
+The coefficients of $\Phi_{pq}$ are described by Lam and Leung~\cite{LL}.
+
+\subsection{Bzd\k{e}ga's bound}
+Let $\alpha=\min(q^*,r^*,p-q^*,p-r^*)$. Bzd\k{e}ga~\cite{Bz} proved
+\begin{gather*}
+  a_{pqr}(n)\le \alpha+\begin{cases}\min(q^*+r^*-p,\ 2p-q^*-r^*) & q^*+r^*>p,\\
+  \min(q^*+r^*,\ p-q^*-r^*) & q^*+r^*\le p,\end{cases}\\
+  -a_{pqr}(n)\le \alpha+\min(|q^*-r^*|,\ p-|q^*-r^*|).
+\end{gather*}
+Both inequalities are formalized (\texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}),
+via Bloom's description of the coefficients.
+
+\subsection{Reduction to a chain}
+Every partial sum of the Zhao--Zhang sum is itself a coefficient of $\Phi_{pqr'}$ for any
+$r'\equiv r \pmod{pq}$ with $r'\ge pq$ (a periodicity in the spirit of Kaplan~\cite{K}). Dirichlet's theorem
+(available in Mathlib) supplies a prime $r'$ in that class. Since $\Phi_{pq}$ is
+palindromic, the value set is also invariant under $r\mapsto -r \bmod pq$, and swapping $q$
+and $r$ is free. Together these give, without the Bachman--Moree results used on paper:
+
+\begin{proposition}[\texttt{dt\_reduction}]
+If $c$ is a coefficient of some $\Phi_{pqr}$ with $p\ge 3$, then $\pm c$ is a coefficient of
+some $\Phi_{pq_2r_2}$ with $p<q_2<r_2$ primes and
+\[
+  1\le p-q_2^*\le r_2^* < p-r_2^* \le q_2^* \le p-1. \tag{7}
+\]
+\end{proposition}
+
+\subsection{The chain case via Bzd\k{e}ga}
+Under (7), Bzd\k{e}ga's bound gives $a\le r^*<p/2$ and $-a\le p-r^*$, as well as
+$-a\le 2p-2q^*+r^*$. Hence a coefficient with $3|a|>2p$ is negative and forces $3r^*<p$.
+This already rules out $p=3$; for $p=5$ it forces $(q^*,r^*)=(4,1)$ and then $-a\le 3$,
+so $3|a|\le 9<10$. For $p=2$ the bound gives $|a|\le 1$ directly.
+
+\subsection{The counting argument for $p\ge 7$}
+Section~3 of~\cite{JMRSV} counts, for each residue $v\in[0,p)$, whether $v$ contributes an
+uncancelled $-1$ to the tail of the Zhao--Zhang sum (set $U$) or an uncancelled $+1$ to its
+head (set $L$). Lemma~3.8 (\texttt{dt\_lemma38\_big}) says that $a_{pqr}(k)<-2p/3$ forces
+$|U|>2p/3$ and $|L|>2p/3$.
+
+We formalize the rest of Section~3 in an abstract model (\texttt{DtS3}) that only remembers
+$[v]\in[0,q)$, an affine residue $e(v)\in[0,p)$ with $pr\,[v]\equiv k-q-e(v)\pmod q$, and the
+chain inequalities with $3r^*<p$. The key facts are that
+$d(v)=e(v-r^*)-e(v)\in\{q\bmod p,\ q\bmod p-p\}$ and that
+$[v]-[v-r^*]$ are congruent modulo $q$ for two values of $v$ exactly when the two values
+of $d$ agree. The case analysis on the extremal special index $v_0$ follows the paper. In
+the tight sub-case (Case~2, where $p=3R+1$ and $Q=2R+1$) we replace one step that used
+$p\ge 11$ by an argument using two elements of the class of $d(v_0)$, which makes the whole
+section valid for $p\ge 7$. The theorem \texttt{DtS3.not\_big} states that the two
+inequalities of Lemma~3.8 cannot hold together.
+
+Finally \texttt{dtMk} instantiates the abstract model with the concrete data
+$b=[\,\cdot\,]$, $e(x)=(k-xqr-q)\bmod p$, $\rho=pr$, $t=qr$, and \texttt{dtMk\_U},
+\texttt{dtMk\_L} identify the abstract sets with $U$ and $L$. This contradiction proves
+Theorem~\ref{thm:main}.
+
+\section{The formalization}
+
+The proof lives in \texttt{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/} of the repository:
+\begin{center}
+\begin{tabular}{ll}
+\texttt{Coefficients.lean} & coefficient formula, Lam--Leung, Bzd\k{e}ga, reduction, Lemma~3.8 \\
+\texttt{Section3.lean} & the abstract counting argument (\texttt{DtS3.not\_big}) \\
+\texttt{Main.lean} & the link between the two and \texttt{dt\_two\_thirds}
+\end{tabular}
+\end{center}
+It has about 4{,}100 lines and builds in under two minutes on four cores with Mathlib's cache,
+using \Lean\ \texttt{v4.38.0-rc1} and Mathlib commit \texttt{9f65929}.
+
+\begin{remark}
+What one must trust is \Lean's kernel, Mathlib's definition of \texttt{cyclotomic}, and the
+statement above. In particular the result does not depend on the hand verification of
+\cite{JMRSV} or of the case $p=7$ in~\cite{ZZ10}.
+\end{remark}
+
+\begin{remark}
+The bound is sharp in the sense that $M(p)>(p+1)/2$ for $p\ge 11$~\cite{GM}; the known values
+include $M(3)=2$, $M(5)=3$, $M(7)=4$, $M(11)=7$, $M(13)=8$, $M(19)=12$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Beiter} M.~Beiter, Magnitude of the coefficients of the cyclotomic polynomial
+  $F_{pqr}$, Amer. Math. Monthly 75 (1968), 370--372.
+\bibitem{Bz} B.~Bzd\k{e}ga, Bounds on ternary cyclotomic coefficients, Acta Arith. 144 (2010), 5--16.
+\bibitem{GM} Y.~Gallot and P.~Moree, Ternary cyclotomic polynomials having a large
+  coefficient, J. reine angew. Math. 632 (2009), 105--125.
+\bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
+  corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
+  arXiv:2304.09250 (2023).
+\bibitem{K} N.~Kaplan, Flat cyclotomic polynomials of order three, J. Number Theory 127 (2007), 118--126.
+\bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$,
+  Amer. Math. Monthly 103 (1996), 562--564.
+\bibitem{ZZ09} J.~Zhao and X.~Zhang, A proof of the corrected Beiter conjecture,
+  arXiv:0910.2770 (2009).
+\bibitem{ZZ10} J.~Zhao and X.~Zhang, Coefficients of ternary cyclotomic polynomials,
+  J. Number Theory 130 (2010), 2223--2237.
+\end{thebibliography}
+
+\end{document}
