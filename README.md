@@ -22,6 +22,11 @@ The proof covers every prime p, including p = 7, and it doesn't use the Bachman�
 results (a Dirichlet argument replaces them). The written proof it follows is
 Juran–Moree–Riekert–Schmitz–Völlmecke, arXiv:2304.09250, building on Zhao–Zhang and Bzdęga.
 
+The paper also settles M(17) = 10: no coefficient of Φ_17qr exceeds 10 in absolute value,
+and Φ_{17·29·41} has the coefficient −10. That proof is a reduction to a finite computation
+(Section 4, program in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17)) and
+is not yet checked by Lean.
+
 ## Layout
 
 ```
