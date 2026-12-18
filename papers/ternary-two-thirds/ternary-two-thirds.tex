@@ -1,4 +1,4 @@
-\documentclass[11pt]{amsart}
+\documentclass[11pt]{article}
 \usepackage[margin=1.1in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -19,11 +19,15 @@
 
 \newcommand{\Lean}{\textsc{Lean}}
 
-\title[The Gallot--Moree bound in Lean]{A machine-checked proof of the Gallot--Moree bound\\ for ternary cyclotomic polynomials}
-\author[Joris and Claude]{Joris (github.com/jorisesch), with Claude (Anthropic)}
+\title{A machine-checked proof of the Gallot--Moree bound\\ for ternary cyclotomic polynomials}
+\author{Joris (github.com/jorisesch), with Claude (Anthropic)}
 \date{December 18, 2026}
 
 \begin{document}
+
+
+
+\maketitle
 
 \begin{abstract}
 For primes $p<q<r$ let $a_{pqr}(n)$ be the coefficients of the cyclotomic polynomial
@@ -35,8 +39,6 @@ only the standard axioms. The formal route avoids the Bachman--Moree input by a 
 argument, handles $p\le 5$ through Bzd\k{e}ga's bound, and covers $p=7$ inside the main
 combinatorial argument instead of relying on a separate computation.
 \end{abstract}
-
-\maketitle
 
 \section{The result}
 
