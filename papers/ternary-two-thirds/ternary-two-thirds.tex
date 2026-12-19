@@ -44,6 +44,114 @@ $M(17)\in\{10,11\}$ among the primes $p\le 19$. This result is checked in \Lean\
 with the finite computation run by \Lean's compiler (\texttt{native\_decide}).
 \end{abstract}
 
+\section{Cyclotomic polynomials from the start}\label{sec:primer}
+
+This section explains everything the rest of the paper uses about cyclotomic polynomials. Nothing
+here is new; it is collected so that the paper can be read without other sources.
+
+\paragraph{Roots of unity.} Fix a whole number $n\ge1$. The complex solutions of $x^n=1$ are the
+$n$ numbers $\zeta^k=e^{2\pi i k/n}$ for $k=0,1,\dots,n-1$. They sit evenly spaced on the unit
+circle. Each of them satisfies $x^d=1$ for some smallest $d\ge1$, called its \emph{order}; the
+order always divides $n$. For example, for $n=6$ the six roots are $1$ (order 1), $-1$ (order 2),
+two roots of order 3 and two roots of order 6.
+
+\paragraph{The definition.} The $n$-th cyclotomic polynomial collects the roots of exact order $n$:
+\[
+  \Phi_n(x)=\prod_{\substack{0\le k<n\\ \gcd(k,n)=1}}\bigl(x-e^{2\pi i k/n}\bigr).
+\]
+Its degree is the number of $k$ in $[0,n)$ with $\gcd(k,n)=1$, which is Euler's function
+$\varphi(n)$. Sorting the roots of $x^n-1$ by their order gives
+\[
+  x^n-1=\prod_{d\mid n}\Phi_d(x).
+\]
+This identity determines every $\Phi_n$ one after the other: $\Phi_1(x)=x-1$, then
+$\Phi_2(x)=(x^2-1)/\Phi_1(x)=x+1$, $\Phi_3(x)=(x^3-1)/(x-1)=x^2+x+1$, $\Phi_4(x)=x^2+1$, and
+\[
+  \Phi_6(x)=\frac{x^6-1}{\Phi_1(x)\Phi_2(x)\Phi_3(x)}=x^2-x+1 .
+\]
+Since we only ever divide by polynomials with leading coefficient $1$, every $\Phi_n$ has
+\emph{integer} coefficients, although its roots are complex numbers. For a prime $p$,
+$\Phi_p(x)=(x^p-1)/(x-1)=1+x+\dots+x^{p-1}$.
+
+\paragraph{Coefficients and height.} Write $\Phi_n(x)=\sum_k a_n(k)x^k$. The \emph{height} of
+$\Phi_n$ is its largest coefficient in absolute value, $A(n)=\max_k|a_n(k)|$. For small $n$ all
+coefficients are $0$ or $\pm1$; for instance
+\[
+  \Phi_{15}(x)=x^8-x^7+x^5-x^4+x^3-x+1 .
+\]
+The first coefficient of size $2$ appears for $n=105=3\cdot5\cdot7$, the smallest product of
+three odd primes: $a_{105}(7)=a_{105}(41)=-2$.
+
+Heights are unbounded as $n$ grows. The reason, due to Schur (published by
+Lehmer~\cite{Lehmer}), takes one line once we use the product formula
+$\Phi_n(x)=\prod_{d\mid n}(1-x^d)^{\mu(n/d)}$ for $n>1$ (it follows from
+$x^n-1=\prod_{d\mid n}\Phi_d(x)$ by M\"obius inversion). Take an odd number $t$ of primes
+$p_1<\dots<p_t$ with $p_1+p_2>p_t$, and $n=p_1\cdots p_t$. Up to the power $x^{p_t}$ only the
+factors with $d=1$ and $d=p_i$ matter, since every other divisor is at least $p_1p_2>p_t$, so
+\[
+  \Phi_n(x)\equiv\frac{(1-x^{p_1})\cdots(1-x^{p_t})}{1-x}\equiv
+  \Bigl(1-\sum_i x^{p_i}\Bigr)(1+x+x^2+\cdots)\pmod{x^{p_t+1}}
+\]
+(two exponents $p_i+p_j$ already exceed $p_t$). The coefficient of $x^{p_t}$ is therefore
+$1-t$. Such sets of primes exist for every $t$ (there are more than $t$ primes between $N$ and
+$2N$ once $N$ is large), so the coefficients take arbitrarily large values. For $3,5,7$ this is
+the coefficient $a_{105}(7)=1-3=-2$ above. Heights still grow very slowly compared with $n$:
+Bateman~\cite{Bateman} showed $A(n)<\exp\bigl(n^{(\log2+o(1))/\log\log n}\bigr)$, and
+Vaughan~\cite{Vaughan} that $A(n)>\exp\bigl(n^{\log2/\log\log n}\bigr)$ for infinitely many $n$.
+How large they can be for a given shape of $n$ has been studied since the 1880s (Migotti, Bang,
+Bloom, Beiter, Kaplan, Bzd\k{e}ga, Gallot, Moree and many others); the survey~\cite{Sanna}
+collects the results.
+
+\paragraph{Only the distinct odd primes matter.} Two simple rules reduce every $\Phi_n$ to the case
+of a product of distinct odd primes:
+\begin{itemize}
+\item If a prime $p$ divides $m$, then $\Phi_{pm}(x)=\Phi_m(x^p)$. Replacing $x$ by $x^p$ only
+  spreads the coefficients out, so $\Phi_{pm}$ and $\Phi_m$ have the same coefficients. For
+  example $\Phi_9(x)=\Phi_3(x^3)=x^6+x^3+1$. So repeated prime factors change nothing.
+\item If $m$ is odd and $m>1$, then $\Phi_{2m}(x)=\Phi_m(-x)$. This only changes signs. For
+  example $\Phi_{30}(x)=\Phi_{15}(-x)=x^8+x^7-x^5-x^4-x^3+x+1$. So the prime $2$ changes nothing.
+\end{itemize}
+The \emph{order} of $\Phi_n$ is the number of distinct odd primes dividing $n$. With one prime the
+coefficients are all $1$, since $\Phi_p(x)=1+x+\dots+x^{p-1}$. With two primes $p<q$, Migotti
+(1883)~\cite{Migotti} showed that they are always $-1$, $0$ or $1$. The reason: by fact~(2)
+below, $\Phi_{pq}(x)=(1-x)\,(1-x^{pq})/\bigl((1-x^p)(1-x^q)\bigr)$, and since $\Phi_{pq}$ has degree
+$(p-1)(q-1)<pq$ the factor $1-x^{pq}$ does not matter. Expanding
+$1/\bigl((1-x^p)(1-x^q)\bigr)=\sum_{i,j\ge0}x^{ip+jq}$, the coefficient of $x^k$ in $\Phi_{pq}$ is
+$[k\in S]-[k-1\in S]$, where $S$ is the set of numbers $ip+jq$. A number below $pq$ is of the form
+$ip+jq$ in at most one way (if $ip+jq=i'p+j'q$ then $q$ divides $i-i'$, and $0\le i,i'<q$), so
+both brackets are $0$ or $1$ and the coefficient is $-1$, $0$ or $1$. The first interesting cases are therefore three primes $pqr$ (``ternary'') and
+four primes $pqrs$ (``quaternary'').
+
+\paragraph{The questions.} For three primes, Bang (1895)~\cite{Bang} showed $A(pqr)\le p-1$: the
+height is bounded by the \emph{smallest} prime alone, however large $q$ and $r$ are. The idea:
+by fact~(1) below, $\Phi_{pqr}(x)=\Phi_{pq}(x^r)\cdot(1+x+\dots+x^{p-1})\cdot(1-x^q)/(1-x^{pq})$.
+The series $\Phi_{pq}(x^r)\,(1-x^q)/(1-x^{pq})$ has every coefficient equal to $-1$, $0$ or $1$
+(by an argument like Migotti's), so multiplying by $1+x+\dots+x^{p-1}$ makes each coefficient of
+$\Phi_{pqr}$ a sum of $p$ consecutive such values. A sign argument shows that these $p$ values
+are never all equal and nonzero, which leaves at most $p-1$; see Bloom~\cite{Bloom} for a short
+account. This makes it natural
+to ask for the exact maximum
+\[
+  M(p)=\max\{A(pqr): p<q<r \text{ primes}\}.
+\]
+For four primes the height is no longer bounded by $p$ alone, but it is bounded by the two
+smallest primes: Bloom (1968)~\cite{Bloom} proved $A(pqrs)\le p(p-1)(pq-1)$, by expanding
+$\Phi_{pqrs}=\Phi_{pqr}(x^s)/\Phi_{pqr}(x)$ in the same way and bounding the number and size of the
+terms. So one asks for
+\[
+  M(p,q)=\max\{A(pqrs): p<q<r<s \text{ primes}\}.
+\]
+These maxima are hard to compute because $r$ and $s$ range over infinitely many primes and the
+degree $\varphi(n)$ grows with them. The method behind all results here, as in the work of
+Kaplan, is to show that the coefficients depend on $r$ and $s$ only through a few remainders and
+a few comparisons, so that finitely many cases cover all primes.
+
+\paragraph{Two facts used below.} (1) For a prime $r$ not dividing $m$,
+$\Phi_{mr}(x)=\Phi_m(x^r)/\Phi_m(x)$; this follows from $x^n-1=\prod_{d\mid n}\Phi_d(x)$. (2) For
+two primes $p\ne q$, $\Phi_{pq}(x)(1-x^p)(1-x^q)=(1-x)(1-x^{pq})$, which is the same identity for
+$n=pq$ written out. Dividing power series by $1-x^k$ (multiplying by $1+x^k+x^{2k}+\dots$) turns
+these identities into formulas for single coefficients.
+
 \section{The result}
 
 Write $\Phi_n(x)=\sum_k a_n(k)x^k$ and, for an odd prime $p$, let
@@ -89,7 +197,10 @@ and from it the Zhao--Zhang form
 The coefficients of $\Phi_{pq}$ are described by Lam and Leung~\cite{LL}.
 
 \subsection{Bzd\k{e}ga's bound}
-Let $\alpha=\min(q^*,r^*,p-q^*,p-r^*)$. Bzd\k{e}ga~\cite{Bz} proved
+Bzd\k{e}ga's proof starts from Bloom's description of a ternary coefficient as a sum of $p$
+terms, one for each residue modulo $p$, and bounds how many of them can be $+1$ or $-1$ by
+counting with the residues $q^*$ and $r^*$. Let $\alpha=\min(q^*,r^*,p-q^*,p-r^*)$.
+Bzd\k{e}ga~\cite{Bz} proved
 \begin{gather*}
   a_{pqr}(n)\le \alpha+\begin{cases}\min(q^*+r^*-p,\ 2p-q^*-r^*) & q^*+r^*>p,\\
   \min(q^*+r^*,\ p-q^*-r^*) & q^*+r^*\le p,\end{cases}\\
@@ -376,6 +487,16 @@ Bzd\k{e}ga's bound.
   arXiv:0910.2770 (2009).
 \bibitem{ZZ10} J.~Zhao and X.~Zhang, Coefficients of ternary cyclotomic polynomials,
   J. Number Theory 130 (2010), 2223--2237.
+\bibitem{Bateman} P.~T.~Bateman, Note on the coefficients of the cyclotomic polynomial,
+  Bull. Amer. Math. Soc. 55 (1949), 1180--1181.
+\bibitem{Lehmer} E.~Lehmer, On the magnitude of the coefficients of the cyclotomic polynomial,
+  Bull. Amer. Math. Soc. 42 (1936), 389--392.
+\bibitem{Migotti} A.~Migotti, Zur Theorie der Kreisteilungsgleichung, Sitzber. Math.-Naturwiss.
+  Classe der Kaiser. Akad. der Wiss., Wien 87 (1883), 7--14.
+\bibitem{Vaughan} R.~C.~Vaughan, Bounds for the coefficients of cyclotomic polynomials,
+  Michigan Math. J. 21 (1974), 289--295.
+\bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
+  (2022), 469--494; arXiv:2111.04034.
 \end{thebibliography}
 
 \end{document}
