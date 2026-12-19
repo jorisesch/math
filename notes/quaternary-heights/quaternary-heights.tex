@@ -27,7 +27,9 @@ cyclotomic polynomial $\Phi_{pqrs}$, over all primes $q<r<s$. We prove, and chec
 only the standard axioms, the general bound $M(p,q)\le\frac23p^3q$: every coefficient $a$ of
 $\Phi_{pqrs}$ satisfies $3|a|\le2p^3q$. The argument is Bzd\k{e}ga's reduction of the four-prime
 case to the three-prime one, combined with the ternary bound $2p/3$ and an exact count of the
-coefficients of $\Phi_{pq}$ (Lam--Leung). To show how far this is from the truth, we work out
+coefficients of $\Phi_{pq}$ (Lam--Leung). Using the diameter of $\Phi_{pqr}$ (largest minus
+smallest coefficient, at most $p$) in place of twice its height improves the constant:
+$2|a|\le p^3q$, also checked in Lean. To show how far this is from the truth, we work out
 two examples exactly: $M(3,5)=10$ and $M(3,7)=14$, against the general bound's $90$ and $126$.
 These rest on an exact coefficient formula with both large primes free and a reduction to a
 finite computation; they also show that for $r$ large the best height over $s$ depends only on
@@ -164,7 +166,8 @@ survey~\cite{Sanna} lists none.
 We prove this bound and check it in Lean, with no finite computation and only the standard
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
-count of the second step made exact.
+count of the second step made exact. Section~\ref{sec:half} improves the constant from
+$\frac23$ to $\frac12$.
 
 \begin{theorem}\label{thm:general}
 For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le 2p^3q$.
@@ -392,6 +395,54 @@ $\frac23p^3q$ bound. The cell method of Section~\ref{sec:cells} decides any sing
 principle; its cost grows roughly like $D^3\varphi(P)^2P^3$, so $(3,11)$ needs a better
 organised search.
 
+\section{The constant $\frac12$}\label{sec:half}
+
+The proof of Theorem~\ref{thm:general} bounds the coefficients of $G$ by the height $2p/3$ of
+$\Phi_{pqr}$ and then pays a factor $2$ for $1-x^{qr}$. Taking the two together costs less,
+because a difference of two coefficients of $\Phi_{pqr}$ is bounded by its \emph{diameter}, the
+largest coefficient minus the smallest, and the diameter is smaller than twice the height.
+
+\begin{theorem}\label{thm:half}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $2|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+Keep the notation of the proof of Theorem~\ref{thm:general} and group the factors as
+$H=G\cdot(1-x^{qr})$ times $\Phi_{pq}(x)$ times $\Phi_p(x^r)$. The coefficient of $x^t$ in $H$ is
+the coefficient of $x^t$ in $G$ minus the coefficient of $x^{t-qr}$ in $G$, and each of these is
+$0$ or a coefficient of $\Phi_{pqr}$. Bachman~\cite{Bachman} proved that the coefficients of
+$\Phi_{pqr}$ lie in an interval $[-L,U]$ with $U+L\le p$; this also follows from Bzd\k{e}ga's
+bounds~\cite{Bz10}, $U=\min(2\alpha+\beta,\,p-\beta)$ and $L=\min(p+2\alpha-\beta,\,\beta)$ in his
+notation. Since $0$ lies in $[-L,U]$, every coefficient of $H$ is at most $U+L\le p$ in size.
+Multiplying by $\Phi_{pq}$ costs a factor $2ab-1\le pq/2$ as before, and multiplying by
+$\Phi_p(x^r)$, which has $p$ coefficients equal to $1$, costs a factor $p$. Together
+$|a_{pqrs}(n)|\le p\cdot\frac{pq}{2}\cdot p$.
+\end{proof}
+
+The Lean statement is \texttt{QuaternaryBound.quaternary\_bound\_half}; the diameter bound is
+\texttt{ternary\_diameter}, deduced from the Lean versions of Bzd\k{e}ga's two bounds that the
+$2p/3$ proof already contains.
+
+\begin{remark}\label{rem:line}
+The proof uses less than the diameter. Write $t=s^{-1}\bmod p$. When both coefficients of $G$
+are nonzero, their indices in $\Phi_{pqr}$ differ by $t\,qr$ modulo $pqr$: under the
+identification of residues modulo $pqr$ with triples of residues modulo $p$, $q$ and $r$, the two
+indices lie on a line in the $p$ direction. So what is needed is a bound for
+\[
+  D_p(pqr)=\max_{j,\;1\le t<p}\bigl|a_{pqr}(j)-a_{pqr}\bigl((j-t\,qr)\bmod pqr\bigr)\bigr| ,
+\]
+with $a_{pqr}(k)=0$ for $k>\varphi(pqr)$. The $p$ entries on such a line sum to $0$, because
+$\Phi_{pqr}(x)\,(1+x^{qr}+\dots+x^{(p-1)qr})$ is divisible by $x^{pqr}-1$. This quantity can be smaller than the diameter, but it is not bounded by the height
+bound $2p/3$: for $(p,q,r)=(7,37,269)$ one finds $D_p=5>14/3$ (at $t=3$). In our computations
+($p\le13$ with $q\le p+100$, $r\le p+400$; $p\le31$ with smaller ranges) the largest quotients
+$D_p/p$ are $0.60$, $0.71$, $0.64$, $0.62$ for $p=5,7,11,13$ and at most $0.59$ for
+$17\le p\le31$. For $t=1$ one has $D\le2$, since
+$\Phi_{pqr}(x)(1-x^{qr})=\Phi_{qr}(x^p)(1+x+\dots+x^{q-1})(1-x^r)$ and the nonzero coefficients of
+$\Phi_{qr}$ alternate in sign. A bound $D_p(pqr)\le cp$ for all $p<q<r$ with some $c<1$ would
+give $|a|\le\frac c2\,p^3q$ by the proof above. We do not know the best $c$ and have no proof for
+any $c<1$.
+\end{remark}
+
 \section{Cancellation in the four-prime formula}\label{sec:p2q}
 
 For the small $p$ in the table above the heights look like $p^2q$, not $p^3q$. The quotients
@@ -405,7 +456,7 @@ $p<q<r<s$, each much larger than the product of the previous ones, with
 \]
 His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
 $p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
-$0.0055$ and $\frac23$ (the latter from Theorem~\ref{thm:general}).
+$0.0055$ and $\frac12$ (the latter from Theorem~\ref{thm:half}).
 
 This section records a reduction and an exact cancellation identity. They explain why the
 term-by-term argument behind Theorem~\ref{thm:general} is wasteful for small $p$, and they are a
@@ -506,7 +557,8 @@ large values come from.
 \section{What is checked, and how}
 
 Theorem~\ref{thm:general} is proved in full in Lean (\texttt{QuaternaryBound.quaternary\_bound},
-in \texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms.
+in \texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms,
+and so is Theorem~\ref{thm:half} (\texttt{quaternary\_bound\_half}, same folder).
 The rest of this section is about the examples.
 
 The upper bound rests on: Theorem~\ref{thm:formula} (proved above, and checked numerically);
@@ -579,6 +631,10 @@ Monthly 103 (1996), 562--564.
 (2016), 179--188.
 \bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
 (2016), 133--140.
+\bibitem{Bachman} G.~Bachman, On the coefficients of ternary cyclotomic polynomials, J. Number
+Theory 100 (2003), 104--116.
+\bibitem{Bz10} B.~Bzd\k{e}ga, Bounds on ternary cyclotomic coefficients, Acta Arith. 144 (2010),
+5--16.
 \bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
   (2022), 469--494; arXiv:2111.04034.
 \end{thebibliography}

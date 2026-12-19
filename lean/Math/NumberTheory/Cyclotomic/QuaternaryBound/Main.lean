@@ -158,20 +158,19 @@ theorem quaternary_identity {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : 
 
 /-- Each coefficient of f(X^s)·(1 + X^m + ⋯ + X^(m(L−1))) is 0 or one coefficient of f,
 when s is prime to m and deg f < m. -/
-theorem coeff_expand_geom {m s : ℕ} (hs : 0 < s) (hcop : Nat.Coprime s m) {f : ℤ[X]}
-    (hdeg : f.natDegree < m) {C : ℤ} (hC : ∀ j, |f.coeff j| ≤ C) (L t : ℕ) :
-    |(expand ℤ s f * geomP m L).coeff t| ≤ C := by
-  have hC0 : 0 ≤ C := le_trans (abs_nonneg _) (hC 0)
+theorem coeff_expand_geom_eq {m s : ℕ} (hs : 0 < s) (hcop : Nat.Coprime s m) {f : ℤ[X]}
+    (hdeg : f.natDegree < m) (L t : ℕ) :
+    (expand ℤ s f * geomP m L).coeff t = 0 ∨ ∃ j, (expand ℤ s f * geomP m L).coeff t = f.coeff j := by
   set E := expand ℤ s f
   rw [geomP, mul_sum, finsetSum_coeff]
   simp_rw [← pow_mul, coeff_mul_X_pow']
-  refine abs_sum_le_of_unique _ _ hC0 (fun k _ => ?_) ?_
+  refine sum_eq_zero_or_term _ _ (fun k _ => ?_) ?_
   · split_ifs
     · simp only [E, coeff_expand hs]
       split_ifs
-      · exact hC _
-      · simpa using hC0
-    · simpa using hC0
+      · exact Or.inr ⟨_, rfl⟩
+      · exact Or.inl rfl
+    · exact Or.inl rfl
   · -- two nonzero terms come from the same k
     have key : ∀ k1 k2, k1 ≤ k2 →
         (if m * k1 ≤ t then E.coeff (t - m * k1) else 0) ≠ 0 →
@@ -204,6 +203,15 @@ theorem coeff_expand_geom {m s : ℕ} (hs : 0 < s) (hcop : Nat.Coprime s m) {f :
     rcases le_total i j with h | h
     · exact key i j h hi hj
     · exact (key j i h hj hi).symm
+
+/-- Bound form of `coeff_expand_geom_eq`. -/
+theorem coeff_expand_geom {m s : ℕ} (hs : 0 < s) (hcop : Nat.Coprime s m) {f : ℤ[X]}
+    (hdeg : f.natDegree < m) {C : ℤ} (hC : ∀ j, |f.coeff j| ≤ C) (L t : ℕ) :
+    |(expand ℤ s f * geomP m L).coeff t| ≤ C := by
+  have hC0 : 0 ≤ C := le_trans (abs_nonneg _) (hC 0)
+  rcases coeff_expand_geom_eq hs hcop hdeg L t with h | ⟨j, h⟩
+  · rw [h]; simpa using hC0
+  · rw [h]; exact hC j
 
 /-! ## The bound -/
 

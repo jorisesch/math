@@ -69,4 +69,18 @@ lemma abs_sum_le_of_unique {ι : Type*} (s : Finset ι) (f : ι → ℤ) {C : �
     rw [sum_eq_zero h]
     simpa using hC
 
+/-- A sum over a finite set with at most one nonzero term, each term being 0 or in the
+range of `g`, is itself 0 or in the range of `g`. -/
+lemma sum_eq_zero_or_term {ι κ : Type*} (s : Finset ι) (f : ι → ℤ) {g : κ → ℤ}
+    (hf : ∀ i ∈ s, f i = 0 ∨ ∃ j, f i = g j)
+    (huniq : ∀ i ∈ s, ∀ j ∈ s, f i ≠ 0 → f j ≠ 0 → i = j) :
+    ∑ i ∈ s, f i = 0 ∨ ∃ j, ∑ i ∈ s, f i = g j := by
+  by_cases h : ∃ i ∈ s, f i ≠ 0
+  · obtain ⟨i, hi, hfi⟩ := h
+    rw [sum_eq_single_of_mem i hi fun j hj hji => by
+      by_contra hne; exact hji (huniq j hj i hi hne hfi)]
+    exact hf i hi
+  · push Not at h
+    exact Or.inl (sum_eq_zero h)
+
 end QuaternaryBound
