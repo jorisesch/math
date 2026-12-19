@@ -9,7 +9,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
-| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 3·\|a\| ≤ 2p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights) Thm 1 |
+| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 2·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/2" |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -55,6 +55,18 @@ No `sorry` and no finite computation: the axioms are the three standard ones. Th
 reduction: Φ_pqrs·(1 − x^pqr) = Φ_pqr(x^s)·Φ_pq·Φ_p(x^r)·(1 − x^qr). It uses the Lam–Leung form of Φ_pq
 to count its coefficients (absolute sum ≤ pq/2), and the 2p/3 bound above for Φ_pqr. Paper:
 [`notes/quaternary-heights`](notes/quaternary-heights), Theorem 1.
+
+The constant improves from 2/3 to 1/2 when the factors Φ_pqr(x^s)/(1 − x^pqr) and 1 − x^qr are
+bounded together, by the diameter of Φ_pqr (largest minus smallest coefficient, at most p:
+Bachman's bound, here deduced from Bzdęga's two bounds) in place of twice its height:
+
+```lean
+theorem quaternary_bound_half {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (n : ℕ) :
+    2 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ p ^ 3 * q
+```
+
+Same three standard axioms. Write-up: the section "The constant 1/2" of the same note.
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 
