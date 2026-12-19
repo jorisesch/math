@@ -29,7 +29,7 @@ $M_k=\prod_{i\le k-2}p_i^{2^{k-1-i}-1}$, and this product is the right order. Th
 collects, for $k=3,4,5,6$ and for general $k$, the best constants we know from above and from
 below, says who proved them, and marks which statements are checked in Lean in this
 repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaughan and to
-Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, the consequences for
+Bzd\k{e}ga (three papers). Our own additions are small: the constants $\frac12$ and $\frac13$ for $k=4$ (the second by a halving step), the consequences for
 $k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
 \emph{quaternary-heights} ($k=4$).
@@ -92,6 +92,19 @@ coefficient would have indices in $\Phi_n$ differing by a multiple of $n$, and $
 The formula for $\Psi_{n\ell}$ is $(x^{n\ell}-1)\Phi_n(x)/\Phi_n(x^\ell)$.
 \end{proof}
 
+\begin{lemma}[halving step]\label{lem:halving}
+In the situation of Lemma~\ref{lem:BPV}, $2A(n\ell)\le A(n)\,S(\Psi_n)$.
+\end{lemma}
+
+\begin{proof}
+$F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each residue class
+modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
+its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
+through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
+(\texttt{half\_step}) are in \emph{quaternary-heights}. This step was found by Joris in a
+conversation with another AI assistant.
+\end{proof}
+
 Starting from $S(\Psi_p)=S(x-1)=2$ and $S(p)=p$, $S(pq)\le pq/2$ (Lam--Leung; Lean:
 \texttt{lam\_leung\_count}), Lemma~\ref{lem:BPV} gives
 \[
@@ -108,9 +121,9 @@ constant in $A(n)\le\varepsilon_kM_k$.
 $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
-$4$ & $p^3q$ & $0.0055$ & $\frac12$ & \cite{Bz12} gives $\frac23$; $\frac12$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac29\approx0.22$ & \cite{Bz12}; Proposition~\ref{prop:five} \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{4}{81}\approx0.049$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
+$4$ & $p^3q$ & $0.0055$ & $\frac13$ & \cite{Bz12} gives $\frac23$; $\frac13$ here; in Lean \\
+$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac2{27}\approx0.074$ & Proposition~\ref{prop:five}; \cite{Bz12} states $\frac29$ \\
+$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{4}{729}\approx0.0055$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -138,10 +151,11 @@ the unit circle in the coordinates of the array picture and proves
   B_k\le\binom{k-2}{\lfloor k/2\rfloor-1}\prod_{j\le k-2}\bigl(B_j^\Sigma\bigr)^{k-j-1},
 \]
 with $B_1^\Sigma=1$, $B_2^\Sigma=\frac12$. This gives $B_5\le\frac34\cdot0.2731<0.205$ and
-$B_6<0.0094$. Combining $B_3^\Sigma<0.2731$ with the constant $\frac12$ for $k=4$ in
-Proposition~\ref{prop:five} gives the slightly better
+$B_6<0.0094$. Combining $B_3^\Sigma<0.2731$ and $B_4^\Sigma\le\frac16$ with the halving step
+and the constant $\frac13$ for $k=4$ (Propositions~\ref{prop:five} and~\ref{prop:six}) gives
 \[
-  B_5\le\tfrac12\cdot0.2731<0.137,\qquad B_6\le B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.0063 .
+  B_5\le\tfrac12\cdot\tfrac13\cdot0.2731<0.046,\qquad
+  B_6\le\tfrac12\,B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.0011 .
 \]
 
 \section{The cases}
@@ -157,25 +171,29 @@ bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$.
 $A(pqrs)\le\varepsilon_3\,p^3q=\frac23p^3q$~\cite{Bz12}. The factor $1-x^{qr}$ inside $\Psi_{pqr}$
 takes a difference of two entries of $T_{pqr}$ on a line in the $p$ direction, so one may use
 $D(\Phi_{pqr})\le p$ instead of $2A(pqr)\le\frac43p$; this gives $\varepsilon_4\le\frac12$ (Lean:
-\texttt{quaternary\_bound\_half}; note \emph{quaternary-heights}).
+\texttt{quaternary\_bound\_half}; note \emph{quaternary-heights}). Independently,
+Lemma~\ref{lem:halving} gives $\varepsilon_4\le\frac12\cdot\frac23=\frac13$ (Lean:
+\texttt{quaternary\_bound\_third}). A constant valid for all primes cannot be below
+$\frac2{27}$, since $M(3,5)=10$. Whether the two gains combine to $\frac14$ is open.
 
 \begin{proposition}[$k=5$]\label{prop:five}
-$A(pqrst)\le\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac49\,p^7q^3r=\frac29\,p^7q^3r$.
+$A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac13\cdot\frac49\,p^7q^3r
+=\frac2{27}\,p^7q^3r$.
 \end{proposition}
 
 \begin{proof}
-Lemma~\ref{lem:BPV} with $n=pqrs$:
-$A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2q$.
+Lemma~\ref{lem:halving} with $n=pqrs$:
+$2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2q$.
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{prop:six}
-$A(pqrstu)\le\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac4{81}\,p^{15}q^7r^3s$.
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac4{729}\,p^{15}q^7r^3s$.
 \end{proposition}
 
 \begin{proof}
 $S(\Psi_{pqrst})\le S(pqrs)\,S(\Psi_{pqrs})$, and $S(pqrs)\le(\deg\Phi_{pqrs}+1)A(pqrs)\le
-pqrs\cdot\varepsilon_4p^3q$. So $A(pqrstu)\le\varepsilon_5p^7q^3r\cdot\varepsilon_4p^4q^2rs\cdot
-d\,p^4q^2r$.
+pqrs\cdot\varepsilon_4p^3q$. So $2A(pqrstu)\le\varepsilon_5p^7q^3r\cdot\varepsilon_4p^4q^2rs\cdot
+d\,p^4q^2r$, with $\varepsilon_5=\frac2{27}$, $\varepsilon_4=\frac13$, $d=\frac49$.
 \end{proof}
 
 \begin{remark}\label{rem:count}
@@ -188,9 +206,8 @@ from its lemmas $H(f)\,S(P_1)S(P_2)S(P_3)\le3\cdot p^3\cdot(pq/2)^2\cdot d\,p^2q
 $\frac34d=\frac13$ for $k=5$, and $\frac34d^2\varepsilon_4$ for $k=6$: the stated constants seem
 to count each factor $\Phi_{pqr}$ once through $d$ and once more through $\varepsilon_3$. The later paper~\cite{Bz17} uses the same factorization in the form
 $H(f)\prod S(P_j)$, without the extra factor, which agrees with our reading. We have
-not seen the journal version of~\cite{Bz12} and may be misreading; the table therefore lists what
-Propositions~\ref{prop:five} and~\ref{prop:six} give, which for $k=5$ agrees with the stated
-value.
+not seen the journal version of~\cite{Bz12} and may be misreading; the table lists what
+Propositions~\ref{prop:five} and~\ref{prop:six} give, which is below the stated values in any case.
 \end{remark}
 
 \section{Where the arguments lose}
@@ -219,14 +236,15 @@ squares, and going below it needs a different idea.
 For $k=4$ only differences of two entries of $T_{pqr}$ on a line in the $p$ direction are needed.
 These can exceed $\frac23p$ (example $7,37,269$: $5$) but stay below $0.72p$ in our data; see
 \emph{quaternary-heights}, the remark after the constant $\frac12$. Any bound $cp$ with $c<1$
-gives $\varepsilon_4\le c/2$. The same device applies one level up: a bound for the diameter of
+gives $\varepsilon_4\le c/2$ by that route, which beats $\frac13$ only if $c<\frac23$; the
+interesting question is whether pairing and halving combine. The same device applies one level up: a bound for the diameter of
 $\Phi_{pqrs}$ below $2\varepsilon_4M_4$ would improve $k=5$.
 \end{question}
 
 \begin{question}[the gap]
-For $k=4$ the constant lies between $0.0055$ and $0.5$, for $k=5$ between $2.5\cdot10^{-5}$ and
-$0.22$. For small primes the heights we computed are far below the upper bounds (for example
-$M(3,5)=10$ against $67$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
+For $k=4$ the constant lies between $0.0055$ and $0.34$, for $k=5$ between $2.5\cdot10^{-5}$ and
+$0.075$ (or $0.046$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
+$M(3,5)=10$ against $45$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
 say little about $B_k$.
 \end{question}
 

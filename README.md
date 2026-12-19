@@ -12,7 +12,7 @@ general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclot
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) §5 |
-| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 2·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/2" |
+| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 3·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/3: halving" |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -49,7 +49,7 @@ is in [`notes/ternary-two-thirds/m17`](notes/ternary-two-thirds/m17).
 ### The general four-prime bound
 
 A Lean formalization of Bzdęga's bound for Φ_pqrs (2012); the mathematics is his, with one small
-observation of ours that improves the constant to 1/2.
+observation of ours that improves the constant to 1/2, and a halving step that improves it to 1/3.
 
 ```lean
 theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
@@ -73,6 +73,20 @@ theorem quaternary_bound_half {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr 
 ```
 
 Same three standard axioms. Write-up: the section "The constant 1/2" of the same note.
+
+A different step gives 1/3. The product Φ_pqr(x^s)·Ψ_pqr equals (x^pqr − 1)·Φ_pqrs, so its
+coefficients sum to zero in each residue class mod pqr; a coefficient of Φ_pqrs is a partial sum
+of such a class and also minus the complementary partial sum, which halves the bound
+(`half_step`, stated for a general factor). The idea came from a conversation of Joris with
+another AI assistant; it is checked here.
+
+```lean
+theorem quaternary_bound_third {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (n : ℕ) :
+    3 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ p ^ 3 * q
+```
+
+Same three standard axioms. Write-up: the section "The constant 1/3: halving".
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 

@@ -14,7 +14,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with the constant $\frac12$ and two worked examples}
+\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with the constants $\frac12$ and $\frac13$ and two worked examples}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
 \date{December 19, 2026}
 
@@ -31,10 +31,12 @@ Bzd\k{e}ga's reduction of the four-prime case to the three-prime one (going back
 Pomerance and Vaughan), with the count of the coefficients of $\Phi_{pq}$ made exact by the
 Lam--Leung form. We add one small observation: using the diameter of $\Phi_{pqr}$ (largest
 minus smallest coefficient, at most $p$ by Bachman) in place of twice its height improves the
-constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. The order $p^3q$ is known
+constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. A second observation, a
+halving step that uses that the coefficients of a multiple of $1-x^{pqr}$ sum to zero in each
+residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. The order $p^3q$ is known
 to be optimal. To show how far the constant is from the truth for small primes, we work out two
 examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
-$M(3,7)=14$, against the general bound's $67$ and $94$. These rest on an exact coefficient
+$M(3,7)=14$, against the general bound's $45$ and $63$. These rest on an exact coefficient
 formula with both large primes free and a reduction to a finite computation, checked in Lean
 with Lean's compiler (\texttt{native\_decide}). For $q=11,13,17,19$ and $p=5,7$ we record lower
 bounds and conjectures.
@@ -171,7 +173,7 @@ We prove this bound and check it in Lean, with no finite computation and only th
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
 count of the second step made exact. Section~\ref{sec:half} improves the constant from
-$\frac23$ to $\frac12$.
+$\frac23$ to $\frac12$, and Section~\ref{sec:third} to $\frac13$.
 
 \begin{theorem}\label{thm:general}
 For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le 2p^3q$.
@@ -447,6 +449,57 @@ give $|a|\le\frac c2\,p^3q$ by the proof above. We do not know the best $c$ and 
 any $c<1$.
 \end{remark}
 
+\section{The constant $\frac13$: halving}\label{sec:third}
+
+The following step was found by Joris in a conversation with another AI assistant; we checked
+it and formalized it. It is independent of Section~\ref{sec:half}.
+
+\begin{lemma}[halving step]\label{lem:halving}
+Let $m>1$ be squarefree, $\ell\nmid m$ a prime, and $\Psi_m=(x^m-1)/\Phi_m$. Then
+$2A(m\ell)\le A(m)\,S(\Psi_m)$, where $S$ is the sum of the absolute values of the coefficients.
+\end{lemma}
+
+\begin{proof}
+Put $F=\Phi_m(x^\ell)\,\Psi_m$. Since $\Phi_m(x^\ell)=\Phi_{m\ell}\Phi_m$, we have
+$F=(x^m-1)\Phi_{m\ell}$. Write $F=\sum_tF_tx^t$ and $\Phi_{m\ell}=\sum_na_nx^n$. Then
+$F_t=a_{t-m}-a_t$, so for every $n$
+\[
+  a_n=-\sum_{k\ge0}F_{n-km}=\sum_{k\ge1}F_{n+km}:
+\]
+both sums telescope, and the two together say that the coefficients of $F$ in the residue
+class of $n$ modulo $m$ sum to zero. Hence $2|a_n|\le\sum_{k\in\mathbb Z}|F_{n+km}|$. Now
+$F_t=\sum_c\psi_c\,e_{t-c}$, where $\psi_c$ are the coefficients of $\Psi_m$ and $e_u$ those of
+$\Phi_m(x^\ell)$. For fixed $c$, at most one of the numbers $e_{n+km-c}$, $k\in\mathbb Z$, is
+nonzero (the single-coefficient fact from the proof of Theorem~\ref{thm:general}), and it is a
+coefficient of $\Phi_m$. So $\sum_k|F_{n+km}|\le\sum_c|\psi_c|\,A(m)$.
+\end{proof}
+
+\begin{theorem}\label{thm:third}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:halving} with $m=pqr$, $\ell=s$: $A(pqr)\le2p/3$, and
+$\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ has $S(\Psi_{pqr})\le\frac{pq}2\cdot p\cdot2=p^2q$
+by the count in the proof of Theorem~\ref{thm:general}.
+\end{proof}
+
+In Lean: \texttt{QuaternaryBound.half\_step} (for any $f$ in place of $\Phi_m$ with
+$\deg f<m$) and \texttt{quaternary\_bound\_third}, with only the standard axioms.
+
+\begin{remark}
+(1) A constant valid for all primes cannot be below $\frac2{27}$: $M(3,5)=10=\frac2{27}\cdot3^3\cdot5$
+and $M(3,7)=14=\frac2{27}\cdot3^3\cdot7$. So the best uniform constant lies in
+$[\frac2{27},\frac13]$; for $p\to\infty$ the lower end is $0.0055$.
+(2) Sections~\ref{sec:half} and~\ref{sec:third} gain a factor from different places, and one
+would like to combine them to $\frac14$. The halving splits the terms of the residue class into a
+lower and an upper part; the pairing of Section~\ref{sec:half} joins two terms whose
+$\Phi_{pqr}$-indices differ by $t\,qr$ modulo $pqr$. When both terms of a pair fall in the same
+part, the pair is bounded by the diameter $p$; when the split separates them, each is only
+bounded by the height. We do not see how to control the separated pairs, in particular those
+whose indices wrap around modulo $pqr$, so $\frac14$ is open for us.
+\end{remark}
+
 \section{Cancellation in the four-prime formula}\label{sec:p2q}
 
 For the small $p$ in the table above the heights look like $p^2q$, not $p^3q$. The quotients
@@ -460,7 +513,7 @@ $p<q<r<s$, each much larger than the product of the previous ones, with
 \]
 His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
 $p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
-$0.0055$ and $\frac12$ (the latter from Theorem~\ref{thm:half}).
+$0.0055$ and $\frac13$ (the latter from Theorem~\ref{thm:third}).
 
 This section records a reduction and an exact cancellation identity. They explain why the
 term-by-term argument behind Theorem~\ref{thm:general} is wasteful for small $p$, and they are a
@@ -562,7 +615,8 @@ large values come from.
 
 Theorem~\ref{thm:general} is proved in full in Lean (\texttt{QuaternaryBound.quaternary\_bound},
 in \texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms,
-and so is Theorem~\ref{thm:half} (\texttt{quaternary\_bound\_half}, same folder).
+and so are Theorem~\ref{thm:half} (\texttt{quaternary\_bound\_half}) and Theorem~\ref{thm:third}
+(\texttt{quaternary\_bound\_third}, with the general step \texttt{half\_step}), in the same folder.
 The rest of this section is about the examples.
 
 The upper bound rests on: Theorem~\ref{thm:formula} (proved above, and checked numerically);
