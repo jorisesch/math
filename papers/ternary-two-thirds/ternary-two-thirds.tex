@@ -9,7 +9,7 @@
 \usepackage{listings}
 
 \lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
-  literate={≤}{{$\le$}}1 {ℤ}{{$\mathbb{Z}$}}1 {ℕ}{{$\mathbb{N}$}}1 {→}{{$\to$}}1}
+  literate={∀}{{$\forall$}}1 {∧}{{$\land$}}1 {≤}{{$\le$}}1 {ℤ}{{$\mathbb{Z}$}}1 {ℕ}{{$\mathbb{N}$}}1 {→}{{$\to$}}1}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,8 @@ argument, handles $p\le 5$ through Bzd\k{e}ga's bound, and covers $p=7$ inside t
 combinatorial argument instead of relying on a separate computation.
 We also show, with a reduction to a finite computation independent of $q$ and $r$, that the
 largest coefficient of $\Phi_{17qr}$ in absolute value is $10$, settling the last open case
-$M(17)\in\{10,11\}$ among the primes $p\le 19$.
+$M(17)\in\{10,11\}$ among the primes $p\le 19$. This result is checked in \Lean\ as well,
+with the finite computation run by \Lean's compiler (\texttt{native\_decide}).
 \end{abstract}
 
 \section{The result}
@@ -197,9 +198,9 @@ for $a_{17\cdot29\cdot41}(4801)=-10$.
 \end{theorem}
 
 The proof reduces the bound to a finite computation that does not depend on $q$ or $r$, and
-then carries the computation out. Unlike Theorem~\ref{thm:main}, it is not yet checked by
-\Lean; the reduction is proved below by hand and the computation is done by a short exact
-program (\texttt{papers/ternary-two-thirds/m17/scan.c}).
+then carries the computation out. The reduction is proved below by hand, and the computation
+is done by a short exact program (\texttt{papers/ternary-two-thirds/m17/scan.c}). Both are
+also checked by \Lean; see Section~\ref{sec:m17lean}.
 
 \subsection{A formula in which \texorpdfstring{$q$ and $r$}{q and r} enter only through a few residues}
 
@@ -319,6 +320,30 @@ Two further checks: formula~\eqref{eq:star} agrees with the coefficients compute
 product formula for every $k$ for several triples, including $17\cdot29\cdot41$
 (\texttt{m17/check.py}); and for all 2{,}438 pairs of primes $17<q\le120$, $q<r\le700$, the
 height of $\Phi_{17qr}$ never exceeds the value of the scan for its class $(u,v)$.
+
+\subsection{The formal proof}\label{sec:m17lean}
+
+Theorem~\ref{thm:m17} is also proved in \Lean, as
+\begin{lstlisting}
+theorem M17_eq_ten :
+    (∀ q r n : ℕ, q.Prime → r.Prime → 17 < q → q < r →
+      |(cyclotomic (17 * q * r) ℤ).coeff n| ≤ 10) ∧
+    |(cyclotomic (17 * 29 * 41) ℤ).coeff 4801| = 10
+\end{lstlisting}
+in \texttt{lean/Math/NumberTheory/Cyclotomic/M17/}. The files follow this section:
+\texttt{Kaplan.lean} proves Lemma~\ref{lem:kaplan}, \texttt{Formula.lean} proves
+formula~\eqref{eq:star}, \texttt{Cells.lean} proves Proposition~\ref{prop:cells} (every point
+$(X,Y)$ can be replaced by a sample point of its cell with the same value), and
+\texttt{Sound.lean} proves that the checker in \texttt{lean/M17Checker.lean}, a direct
+transcription of \texttt{scan.c}, is sound. Where Bzd\k{e}ga's bound (already formalized for
+Theorem~\ref{thm:main}) gives $10$, it is used; the checker runs on the remaining classes.
+
+The finite check itself, and the value $a_{17\cdot29\cdot41}(4801)=-10$, are evaluated with
+\texttt{native\_decide}: \Lean\ compiles the checker and runs it, which takes about seven
+minutes. So besides the standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}), \texttt{\#print axioms M17\_eq\_ten} lists one axiom for each of these two
+evaluations. Trusting them means trusting \Lean's compiler and runtime in addition to its
+kernel; the kernel alone cannot replay $1.7\cdot10^9$ cases in reasonable time.
 
 \begin{remark}
 The reduction and a first scan, over the classes where Bzd\k{e}ga's bound~\cite{Bz} exceeds
