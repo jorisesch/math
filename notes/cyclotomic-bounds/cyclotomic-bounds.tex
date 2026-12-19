@@ -29,7 +29,7 @@ $M_k=\prod_{i\le k-2}p_i^{2^{k-1-i}-1}$, and this product is the right order. Th
 collects, for $k=3,4,5,6$ and for general $k$, the best constants we know from above and from
 below, says who proved them, and marks which statements are checked in Lean in this
 repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaughan and to
-Bzd\k{e}ga. Our own additions are small: the constant $\frac12$ for $k=4$, the consequences for
+Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, the consequences for
 $k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
 \emph{quaternary-heights} ($k=4$).
@@ -125,9 +125,24 @@ examples have each prime much larger than the product of the previous ones. In p
 $M_k$ is the right order for every $k$.
 
 \paragraph{General $k$.} Bateman, Pomerance and Vaughan~\cite{BPV} proved $A(n)\le M_k$.
-Bzd\k{e}ga~\cite{Bz12} proved $B_k\le(C+o(1))^{2^k}$ with $C\approx0.946$, and
-\cite{Bz16} gives $c_k^{2^{-k}}\to0.71$. So for large $k$ the number $B_k^{2^{-k}}$ lies between
-about $0.71$ and $0.946$.
+Bzd\k{e}ga~\cite{Bz12} proved $B_k\le(C+o(1))^{2^k}$ with $C\approx0.946$, improved to
+$C<0.8592$ in~\cite{Bz17}, and \cite{Bz16} gives $c_k^{2^{-k}}\to0.71$. So for large $k$ the
+number $B_k^{2^{-k}}$ lies between about $0.71$ and $0.86$.
+
+\paragraph{Asymptotic constants.} The table lists bounds valid for all primes. If only the
+limit $p_1\to\infty$ is wanted, better constants are known for the mass. Write
+$B_k^\Sigma=\limsup S(n)/(nM_k)$ as $p_1\to\infty$. Bzd\k{e}ga~\cite{Bz17} evaluates $|\Phi_n|$ on
+the unit circle in the coordinates of the array picture and proves
+\[
+  \tfrac1{\pi^2}\le B_3^\Sigma<0.2731,\qquad B_4^\Sigma\le\tfrac16,\qquad
+  B_k\le\binom{k-2}{\lfloor k/2\rfloor-1}\prod_{j\le k-2}\bigl(B_j^\Sigma\bigr)^{k-j-1},
+\]
+with $B_1^\Sigma=1$, $B_2^\Sigma=\frac12$. This gives $B_5\le\frac34\cdot0.2731<0.205$ and
+$B_6<0.0094$. Combining $B_3^\Sigma<0.2731$ with the constant $\frac12$ for $k=4$ in
+Proposition~\ref{prop:five} gives the slightly better
+\[
+  B_5\le\tfrac12\cdot0.2731<0.137,\qquad B_6\le B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.0063 .
+\]
 
 \section{The cases}
 
@@ -171,8 +186,9 @@ $\frac9{16}\varepsilon_3^3d^2$ for $k=6$, that is $\frac29$ and $\frac{32}{729}$
 $\varepsilon_3=\frac23$, $d=\frac49$. Working from the arXiv version of the paper, we obtain
 from its lemmas $H(f)\,S(P_1)S(P_2)S(P_3)\le3\cdot p^3\cdot(pq/2)^2\cdot d\,p^2qr$, that is
 $\frac34d=\frac13$ for $k=5$, and $\frac34d^2\varepsilon_4$ for $k=6$: the stated constants seem
-to count each factor $\Phi_{pqr}$ once through $d$ and once more through $\varepsilon_3$. We have
-not seen the journal version and may be misreading; the table therefore lists what
+to count each factor $\Phi_{pqr}$ once through $d$ and once more through $\varepsilon_3$. The later paper~\cite{Bz17} uses the same factorization in the form
+$H(f)\prod S(P_j)$, without the extra factor, which agrees with our reading. We have
+not seen the journal version of~\cite{Bz12} and may be misreading; the table therefore lists what
 Propositions~\ref{prop:five} and~\ref{prop:six} give, which for $k=5$ agrees with the stated
 value.
 \end{remark}
@@ -180,7 +196,9 @@ value.
 \section{Where the arguments lose}
 
 \begin{question}[mass of $\Phi_{pqr}$]\label{q:mass}
-What is $d=\sup S(pqr)/(p^2qr)$? The proved bound is $\frac49\approx0.44$. Computed values of
+What is $\sup S(pqr)/(p^2qr)$, and what is its limit $B_3^\Sigma$? For all primes the proved
+bound is $d\le\frac49$; as $p\to\infty$, Bzd\k{e}ga~\cite{Bz17} proves
+$0.1013\approx\frac1{\pi^2}\le B_3^\Sigma<0.2731$. Computed values of
 $\max S(pqr)/(p^2qr)$ over $q\le p+40$, $r\le p+200$:
 \begin{center}
 \begin{tabular}{lcccccccc}
@@ -191,9 +209,10 @@ max & 0.148 & 0.126 & 0.127 & 0.123 & 0.122 & 0.124 & 0.116 & 0.108 \\
 \bottomrule
 \end{tabular}
 \end{center}
-(program \texttt{code/coefficient\_sum.c}). For $p=3$ the value looks like $\frac4{27}$. A proof
-of $d\le0.15$ would bring the constant for $k=5$ from $\frac29$ to about $0.075$, and it enters
-every $k\ge5$.
+(program \texttt{code/coefficient\_sum.c}). The data are closer to the lower bound
+$\frac1{\pi^2}$ than to $0.2731$. The mass enters every bound for $k\ge5$, so a uniform bound
+near $0.15$ would improve all of them; the upper bound in~\cite{Bz17} comes from the sum of
+squares, and going below it needs a different idea.
 \end{question}
 
 \begin{question}[differences on a line]
@@ -221,6 +240,8 @@ the cyclotomic polynomial, Topics in classical number theory, Colloq. Math. Soc.
 349--359; arXiv:1012.3897.
 \bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
 (2016), 133--140; arXiv:1407.3359.
+\bibitem{Bz17} B.~Bzd\k{e}ga, Products of cyclotomic polynomials on unit circle, Int. J. Number
+Theory 13 (2017), 2515--2530; arXiv:1606.07622.
 \bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
 corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
 arXiv:2304.09250.
