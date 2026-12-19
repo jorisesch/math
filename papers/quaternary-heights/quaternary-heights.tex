@@ -342,9 +342,42 @@ Lemma~\ref{lem:cell} and the cell argument (proved above); and the program \text
 which enumerates the patterns with exact integer arithmetic. The per-class maxima it reports
 agree with the independent direct computation for every class and every prime $71\le r<1000$
 ($p,q=3,5$), and for $(3,7)$ including a class ($r\equiv\pm5$, value 12) where the maximum is
-reached only for some $r$ (e.g.\ $r=257$), as expected when the extremal cell is thin. The
-finite search is not yet checked in Lean; the Lean route of the companion paper's $M(17)$
-proof (formula in Lean, the search by \texttt{native\_decide}) applies.
+reached only for some $r$ (e.g.\ $r=257$), as expected when the extremal cell is thin. 
+
+\paragraph{Lean.} Theorem~\ref{thm:main} is also proved in Lean~4 with Mathlib, in
+\texttt{lean/Math/NumberTheory/Cyclotomic/Quaternary/} of this repository, as the theorems
+\texttt{Quaternary.M35} and \texttt{Quaternary.M37} about Mathlib's \texttt{cyclotomic}. The
+formal proof follows Section~\ref{sec:formula} for the formula (\texttt{coeff\_term}) and then
+uses a slightly simpler finite reduction than Section~\ref{sec:cells}, in four steps.
+\begin{enumerate}
+\item Write $Z=\lfloor n/(rs)\rfloor$ and $\rho=n\bmod rs$. If $n$ is at most the degree, then
+  $Z<D$. Since $s>D$, one has $e+sB_e<rs$, so the summation bound $\lfloor A_e/s\rfloor$ is $Z$
+  when $e+sB_e\le\rho$ and $Z-1$ otherwise (\texttt{term\_eq}).
+\item The set $U=\{e\le D: \rho<e+sB_e\}$ is an upper set for the order of the $B_e$: if
+  $e\in U$ and $B_{e'}>B_e$, then $e'+sB_{e'}\ge s(B_e+1)>e+sB_e$ (again because $s>D$).
+\item With $X=B_0/r$ and $Y=\bar s/r$ one has $B_e/r=\{X-eY\}$. So the floors $\lfloor X-eY\rfloor$
+  and the order of the $B_e$ are those of a sample point of a Farey cell (the cell lemma of the
+  $M(17)$ proof is reused). The residues mod $pq$ that $T$ needs follow from $r$, $s$, $\bar s$,
+  $B_0$ and $r^{-1}n$ mod $pq$.
+\item A checker in plain Lean (\texttt{QuatChecker.lean}) loops over all of these:
+  \begin{itemize}
+  \item the sample points;
+  \item the classes of $r$ and $s$ (units mod $pq$);
+  \item the residues of $\bar s$, $B_0$ and $r^{-1}n$;
+  \item $Z<D$;
+  \item every upper set $U$.
+  \end{itemize}
+  It checks that every resulting sum lies in $[-M,M]$. Lean runs it compiled
+  (\texttt{native\_decide}): about one minute for $(3,5)$ and about half an hour of CPU time
+  for $(3,7)$, split over the 12 classes of $r$.
+\end{enumerate}
+When one prime is at most $D$ (only $r=7$ for $15rs$ and $r=11$ for $21rs$), $B_e$ is known
+exactly from $B_0,\bar s<r$, and $U$ is an upper set for the order of the pairs $(B_e,e)$; a
+second small check covers this case. Both bounds are attained, which Lean checks by
+evaluating the formula at $3\cdot5\cdot71\cdot1039$, $n=157039$ (value $10$), and at
+$3\cdot7\cdot139\cdot4801$, $n=3381155$ (value $14$). Besides the three standard axioms, the
+proofs depend on the \texttt{native\_decide} axioms of these computations. So one trusts
+Lean's compiler as well as its kernel, as in the $M(17)$ proof.
 
 \begin{thebibliography}{9}
 \bibitem{Bloom} D.~M.~Bloom, On the coefficients of the cyclotomic polynomials,

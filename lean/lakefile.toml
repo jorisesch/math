@@ -16,3 +16,7 @@ name = "Math"
 [[lean_lib]]
 name = "M17Checker"
 precompileModules = true
+
+[[lean_lib]]
+name = "QuatChecker"
+precompileModules = true

@@ -108,7 +108,7 @@ theorem coeff_abs_le_ten {q r : ℕ} (hq : q.Prime) (hr : r.Prime) (h17q : 17 < 
       rcases (Nat.Prime.dvd_mul hq).1 hdvd' with h1 | h1
       · have := Nat.le_of_dvd hm h1; omega
       · exact bq_coprime q r (by omega) (by omega) (by omega) h1
-    obtain ⟨c, d, c', d', Y0, a, bb, X0, hcd, hcd', hgap, hY0p, ha, hbb, hxg, hX0p, P1, P2⟩ :=
+    obtain ⟨c, d, c', d', Y0, a, bb, X0, -, hcd, hcd', hgap, hY0p, ha, hbb, hxg, hX0p, P1, P2⟩ :=
       exists_sample 17 (by norm_num) _ _ hX0 hXp hY0 hYp hY
     obtain ⟨G', hG'⟩ := F_transfer' 17 (by norm_num) _ _ _ _ P1 P2 v ((n : ℚ) / (q * r))
     rw [hG' u (α % 17)]
