@@ -23,7 +23,7 @@ Gary Brookfield, *Mathematics Magazine* 89(3), 2016, 179–188.
 - four or more primes: Schur's unboundedness, and record heights for products of nine odd primes.
 
 **Relevance here.** It is a good readable reference for the primer sections of
-`papers/ternary-two-thirds` and `notes/quaternary-heights`. It contains nothing on bounds for four
+`notes/ternary-two-thirds` and `notes/quaternary-heights`. It contains nothing on bounds for four
 primes (Bloom, Bateman–Pomerance–Vaughan, Bzdęga), on inverse cyclotomic polynomials, or on
 p²q- or p³q-type bounds, so it doesn't bear on the four-prime work in `notes/quaternary-heights`.
 
