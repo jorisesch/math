@@ -45,6 +45,9 @@ is in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17).
 
 ### The general four-prime bound
 
+A Lean formalization of Bzdęga's bound for Φ_pqrs (2012); the mathematics is his, with one small
+observation of ours that improves the constant to 1/2.
+
 ```lean
 theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     (hs : s.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (n : ℕ) :

@@ -14,7 +14,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{Coefficients of four-prime cyclotomic polynomials:\\ a general bound, with $\Phi_{3\cdot5\cdot r\cdot s}$ and $\Phi_{3\cdot7\cdot r\cdot s}$ as examples}
+\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with the constant $\frac12$ and two worked examples}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
 \date{December 19, 2026}
 
@@ -22,18 +22,22 @@
 \maketitle
 
 \begin{abstract}
-For odd primes $p<q$ let $M(p,q)$ be the largest absolute value of a coefficient of a
-cyclotomic polynomial $\Phi_{pqrs}$, over all primes $q<r<s$. We prove, and check in Lean with
-only the standard axioms, the general bound $M(p,q)\le\frac23p^3q$: every coefficient $a$ of
-$\Phi_{pqrs}$ satisfies $3|a|\le2p^3q$. The argument is Bzd\k{e}ga's reduction of the four-prime
-case to the three-prime one, combined with the ternary bound $2p/3$ and an exact count of the
-coefficients of $\Phi_{pq}$ (Lam--Leung). Using the diameter of $\Phi_{pqr}$ (largest minus
-smallest coefficient, at most $p$) in place of twice its height improves the constant:
-$2|a|\le p^3q$, also checked in Lean. To show how far this is from the truth, we work out
-two examples exactly: $M(3,5)=10$ and $M(3,7)=14$, against the general bound's $90$ and $126$.
-These rest on an exact coefficient formula with both large primes free and a reduction to a
-finite computation; they also show that for $r$ large the best height over $s$ depends only on
-$r\bmod pq$. For $q=11,13,17,19$ and $p=5,7$ we give lower bounds and conjectures.
+For primes $p<q<r<s$ let $a$ be a coefficient of the cyclotomic polynomial $\Phi_{pqrs}$.
+Bzd\k{e}ga proved $|a|\le\varepsilon\,p^3q$, where $\varepsilon$ is the best constant in the
+three-prime bound $A(pqr)\le\varepsilon p$; with the bound $2p/3$ of Zhao--Zhang and Juran, Moree,
+Riekert, Schmitz and V\"ollmecke this reads $3|a|\le2p^3q$. This note is a formalization of
+that bound in Lean~4 with Mathlib, with only the standard axioms. The mathematics is
+Bzd\k{e}ga's reduction of the four-prime case to the three-prime one (going back to Bateman,
+Pomerance and Vaughan), with the count of the coefficients of $\Phi_{pq}$ made exact by the
+Lam--Leung form. We add one small observation: using the diameter of $\Phi_{pqr}$ (largest
+minus smallest coefficient, at most $p$ by Bachman) in place of twice its height improves the
+constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. The order $p^3q$ is known
+to be optimal. To show how far the constant is from the truth for small primes, we work out two
+examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
+$M(3,7)=14$, against the general bound's $67$ and $94$. These rest on an exact coefficient
+formula with both large primes free and a reduction to a finite computation, checked in Lean
+with Lean's compiler (\texttt{native\_decide}). For $q=11,13,17,19$ and $p=5,7$ we record lower
+bounds and conjectures.
 \end{abstract}
 
 \section{Cyclotomic polynomials from the start}\label{sec:primer}
