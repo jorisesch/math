@@ -29,8 +29,8 @@ $M_k=\prod_{i\le k-2}p_i^{2^{k-1-i}-1}$, and this product is the right order. Th
 collects, for $k=3,4,5,6$ and for general $k$, the best constants we know from above and from
 below, says who proved them, and marks which statements are checked in Lean in this
 repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaughan and to
-Bzd\k{e}ga. Our own additions are small: the constant $\frac12$ for $k=4$, the consequences for
-$k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. The
+Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$ and $\frac14$ for $k=4$ (both arguments are due to Ada Crumb), the consequences for
+$k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. Section~\ref{sec:other} does the same for the other sizes of $\Phi_n$: the mass, the sum of squares, the spread, the values on the unit circle, flatness, and the exact maxima that are known. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
 \emph{quaternary-heights} ($k=4$).
 \end{abstract}
@@ -59,8 +59,8 @@ coefficients of $\Phi_n$ fill a $p_1\times\dots\times p_k$ array $T_n$, with zer
 degree. Multiplying by $x^{n/p_i}$ moves one step along the $i$-th axis, so:
 \begin{itemize}
 \item multiplying by $1-x^{j\,n/p_i}$ takes differences of two entries on a line in direction $i$;
-\item multiplying by $1+x^{n/p_i}+\dots+x^{(p_i-1)n/p_i}$ sums a whole line, and every such line
-sum of $T_n$ is $0$, because that product is divisible by $x^n-1$;
+\item multiplying by $1+x^{n/p_i}+\dots+x^{(p_i-1)n/p_i}$ sums a whole line (the line sums of
+$T_n$ are not zero in general: all lines in one direction together sum to $\Phi_n(1)=1$);
 \item $\Phi_{pq}$ is a $0/1$ box minus a shifted $0/1$ box (Lam--Leung~\cite{LL}), and $\Phi_{pqr}$ is a
 signed sum of about $2p$ such boxes (Kaplan's lemma).
 \end{itemize}
@@ -92,6 +92,19 @@ coefficient would have indices in $\Phi_n$ differing by a multiple of $n$, and $
 The formula for $\Psi_{n\ell}$ is $(x^{n\ell}-1)\Phi_n(x)/\Phi_n(x^\ell)$.
 \end{proof}
 
+\begin{lemma}[halving step]\label{lem:halving}
+In the situation of Lemma~\ref{lem:BPV}, $2A(n\ell)\le A(n)\,S(\Psi_n)$.
+\end{lemma}
+
+\begin{proof}
+$F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each residue class
+modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
+its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
+through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
+(\texttt{half\_step}) are in \emph{quaternary-heights}. This step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic heights},
+December 2026).
+\end{proof}
+
 Starting from $S(\Psi_p)=S(x-1)=2$ and $S(p)=p$, $S(pq)\le pq/2$ (Lam--Leung; Lean:
 \texttt{lam\_leung\_count}), Lemma~\ref{lem:BPV} gives
 \[
@@ -108,9 +121,9 @@ constant in $A(n)\le\varepsilon_kM_k$.
 $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
-$4$ & $p^3q$ & $0.0055$ & $\frac12$ & \cite{Bz12} gives $\frac23$; $\frac12$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac29\approx0.22$ & \cite{Bz12}; Proposition~\ref{prop:five} \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{4}{81}\approx0.049$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
+$4$ & $p^3q$ & $0.0055$ & $\frac14$ & \cite{Bz12} gives $\frac23$; $\frac14$ here; in Lean \\
+$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac1{18}\approx0.056$ & Proposition~\ref{prop:five}; \cite{Bz12} states $\frac29$ \\
+$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{1}{324}\approx0.0031$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -125,9 +138,25 @@ examples have each prime much larger than the product of the previous ones. In p
 $M_k$ is the right order for every $k$.
 
 \paragraph{General $k$.} Bateman, Pomerance and Vaughan~\cite{BPV} proved $A(n)\le M_k$.
-Bzd\k{e}ga~\cite{Bz12} proved $B_k\le(C+o(1))^{2^k}$ with $C\approx0.946$, and
-\cite{Bz16} gives $c_k^{2^{-k}}\to0.71$. So for large $k$ the number $B_k^{2^{-k}}$ lies between
-about $0.71$ and $0.946$.
+Bzd\k{e}ga~\cite{Bz12} proved $B_k\le(C+o(1))^{2^k}$ with $C\approx0.946$, improved to
+$C<0.8592$ in~\cite{Bz17}, and \cite{Bz16} gives $c_k^{2^{-k}}\to0.71$. So for large $k$ the
+number $B_k^{2^{-k}}$ lies between about $0.71$ and $0.86$.
+
+\paragraph{Asymptotic constants.} The table lists bounds valid for all primes. If only the
+limit $p_1\to\infty$ is wanted, better constants are known for the mass. Write
+$B_k^\Sigma=\limsup S(n)/(nM_k)$ as $p_1\to\infty$. Bzd\k{e}ga~\cite{Bz17} evaluates $|\Phi_n|$ on
+the unit circle in the coordinates of the array picture and proves
+\[
+  \tfrac1{\pi^2}\le B_3^\Sigma<0.2731,\qquad B_4^\Sigma\le\tfrac16,\qquad
+  B_k\le\binom{k-2}{\lfloor k/2\rfloor-1}\prod_{j\le k-2}\bigl(B_j^\Sigma\bigr)^{k-j-1},
+\]
+with $B_1^\Sigma=1$, $B_2^\Sigma=\frac12$. This gives $B_5\le\frac34\cdot0.2731<0.205$ and
+$B_6<0.0094$. Combining $B_3^\Sigma<0.2731$ and $B_4^\Sigma\le\frac16$ with the halving step
+and the constant $\frac14$ for $k=4$ (Propositions~\ref{prop:five} and~\ref{prop:six}) gives
+\[
+  B_5\le\tfrac12\cdot\tfrac14\cdot0.2731<0.035,\qquad
+  B_6\le\tfrac12\,B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.0008 .
+\]
 
 \section{The cases}
 
@@ -142,25 +171,35 @@ bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$.
 $A(pqrs)\le\varepsilon_3\,p^3q=\frac23p^3q$~\cite{Bz12}. The factor $1-x^{qr}$ inside $\Psi_{pqr}$
 takes a difference of two entries of $T_{pqr}$ on a line in the $p$ direction, so one may use
 $D(\Phi_{pqr})\le p$ instead of $2A(pqr)\le\frac43p$; this gives $\varepsilon_4\le\frac12$ (Lean:
-\texttt{quaternary\_bound\_half}; note \emph{quaternary-heights}).
+\texttt{quaternary\_bound\_half}; note \emph{quaternary-heights}). Independently,
+Lemma~\ref{lem:halving} gives $\varepsilon_4\le\frac12\cdot\frac23=\frac13$ (Lean:
+\texttt{quaternary\_bound\_third}). The two gains combine: after halving, each monomial of
+$\Phi_{pq}(x)\Phi_p(x^r)$ contributes a pair $\pm T(f)\mp T(g)$ of entries of $T_{pqr}$ with
+$g\equiv f+d\,qr$, $d=\|s^{-1}\|_p$. A pair that the cut separates is a sum of two entries and
+is bounded by Bzd\k{e}ga's caps on $\Phi_{pqr}$, which add up to $p$; every other pair is at
+most $2d$, because entries at distance $qr$ differ by at most $2$. Counting the signs of
+$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of Ada Crumb; Lean:
+\texttt{quaternary\_bound\_quarter}; note \emph{quaternary-heights}). A constant valid for all
+primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
 \begin{proposition}[$k=5$]\label{prop:five}
-$A(pqrst)\le\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac49\,p^7q^3r=\frac29\,p^7q^3r$.
+$A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac14\cdot\frac49\,p^7q^3r
+=\frac1{18}\,p^7q^3r$.
 \end{proposition}
 
 \begin{proof}
-Lemma~\ref{lem:BPV} with $n=pqrs$:
-$A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2q$.
+Lemma~\ref{lem:halving} with $n=pqrs$:
+$2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2q$.
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{prop:six}
-$A(pqrstu)\le\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac4{81}\,p^{15}q^7r^3s$.
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac1{324}\,p^{15}q^7r^3s$.
 \end{proposition}
 
 \begin{proof}
 $S(\Psi_{pqrst})\le S(pqrs)\,S(\Psi_{pqrs})$, and $S(pqrs)\le(\deg\Phi_{pqrs}+1)A(pqrs)\le
-pqrs\cdot\varepsilon_4p^3q$. So $A(pqrstu)\le\varepsilon_5p^7q^3r\cdot\varepsilon_4p^4q^2rs\cdot
-d\,p^4q^2r$.
+pqrs\cdot\varepsilon_4p^3q$. So $2A(pqrstu)\le\varepsilon_5p^7q^3r\cdot\varepsilon_4p^4q^2rs\cdot
+d\,p^4q^2r$, with $\varepsilon_5=\frac1{18}$, $\varepsilon_4=\frac14$, $d=\frac49$.
 \end{proof}
 
 \begin{remark}\label{rem:count}
@@ -171,16 +210,132 @@ $\frac9{16}\varepsilon_3^3d^2$ for $k=6$, that is $\frac29$ and $\frac{32}{729}$
 $\varepsilon_3=\frac23$, $d=\frac49$. Working from the arXiv version of the paper, we obtain
 from its lemmas $H(f)\,S(P_1)S(P_2)S(P_3)\le3\cdot p^3\cdot(pq/2)^2\cdot d\,p^2qr$, that is
 $\frac34d=\frac13$ for $k=5$, and $\frac34d^2\varepsilon_4$ for $k=6$: the stated constants seem
-to count each factor $\Phi_{pqr}$ once through $d$ and once more through $\varepsilon_3$. We have
-not seen the journal version and may be misreading; the table therefore lists what
-Propositions~\ref{prop:five} and~\ref{prop:six} give, which for $k=5$ agrees with the stated
-value.
+to count each factor $\Phi_{pqr}$ once through $d$ and once more through $\varepsilon_3$. The later paper~\cite{Bz17} uses the same factorization in the form
+$H(f)\prod S(P_j)$, without the extra factor, which agrees with our reading. We have
+not seen the journal version of~\cite{Bz12} and may be misreading; the table lists what
+Propositions~\ref{prop:five} and~\ref{prop:six} give, which is below the stated values in any case.
 \end{remark}
+
+\section{Other quantities}\label{sec:other}
+
+The height is one of several sizes of $\Phi_n$. This section lists the others, with the best
+bounds we know from above and from below, who proved them, and their status in Lean. An entry
+marked \emph{data} is a computation of ours and not a theorem.
+
+\subsection*{Four sizes and how they compare}
+
+Besides $A(n)$ and $S(n)$ put
+\[
+  Q(n)=\sum_m a_n(m)^2,\qquad L(n)=\max_{|z|=1}|\Phi_n(z)| .
+\]
+Since $\Phi_n$ has at most $n$ coefficients,
+\[
+  \frac{L(n)}n\;\le\;\frac{S(n)}n\;\le\;\sqrt{\frac{Q(n)}n}\;\le\;A(n).
+\]
+The first inequality is the triangle inequality, the second is Cauchy--Schwarz, and
+$Q(n)=\int_0^1|\Phi_n(e^{2\pi ix})|^2dx$ is Parseval's identity. Each of the four, divided by
+$M_k$, has a limsup as $p_1\to\infty$; following Bzd\k{e}ga~\cite{Bz17} we write
+$B_k^\circ\le B_k^\Sigma\le B_k^\square\le B_k$ for them. So a large value of $|\Phi_n|$ at one
+point of the unit circle is a lower bound for everything else, and this is how the lower
+bounds in the table of Section~3 are proved~\cite{Bz16}. Exact values of $\Phi_n$ at roots of
+unity of small order are worked out in~\cite{BHM}; that paper uses a fifth root of unity to
+reprove Vaughan's theorem that $A(n)$ can be very large when $n$ has many prime factors, and
+has no bound for a fixed number of primes.
+
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+quantity & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
+\midrule
+$B_k^\circ$ (unit circle) & $1$ & $\frac4{\pi^2}$ \cite{Bz17} & $\frac1{\pi^2}$ \cite{Bz17} & $\ge0.0055$ \cite{Bz16} \\
+$B_k^\Sigma$ (mass) & $1$ & $\frac12$ \cite{Carlitz} & $[\frac1{\pi^2},\,0.2731)$ \cite{Bz17} & $[0.0055,\,\frac16]$ \cite{Bz16,Bz17} \\
+$B_k^\square$ (root mean square) & $1$ & $\frac{\sqrt2}2$ \cite{Carlitz} & $[0.124,\,0.289]$ \cite{Bz17} & $[0.0055,\,\frac14]$ \\
+$B_k$ (height) & $1$ & $1$ & $\frac23$ & $[0.0055,\,\frac14]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are constants for $p_1\to\infty$. The entries $0.124$ and $0.289$ are
+$\sqrt{3/2}/\pi^2$ and $\sqrt{1/12}$. The upper entries $\frac14$ for $k=4$ come from the
+height bound of Section~4.
+
+\subsection*{Mass, for all primes}
+
+\begin{center}\small
+\begin{tabular}{llp{4.4cm}p{3.3cm}}
+\toprule
+ & bound for all primes & source & Lean \\
+\midrule
+$S(\Phi_p)$ & $=p$ & & \\
+$S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \texttt{lam\_leung\_\allowbreak count} \\
+$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & no \\
+$S(\Phi_{pqrs})$ & $\le\frac14p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak quarter} \\
+\midrule
+$S(\Psi_p)$ & $=2$ & & \\
+$S(\Psi_{pq})$ & $=2p$ & $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$ & \\
+$S(\Psi_{pqr})$ & $\le p^2q$ & $\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ & inside \texttt{quaternary\_\allowbreak bound} \\
+$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $ap+bq=pq+1$ with $0<a<q$, $0<b<p$. For $S(\Phi_{pqr})$ the data of Question~\ref{q:mass} suggest that the truth is near
+$0.15\,p^2qr$ for $p=3$ and lower for larger $p$ (data).
+
+\subsection*{Sum of squares}
+
+$Q(\Phi_p)=p$ and $Q(\Phi_{pq})=S(\Phi_{pq})=2ab-1$, because the coefficients are $0,\pm1$. For
+three primes no closed formula is known to us; \cite{Bz17} proves
+$\sqrt{3/2}/\pi^2\le B_3^\square\le\sqrt{1/12}$. In our computations
+$\sqrt{Q(pqr)/(pqr)}/p$ is at most $0.27$ for $p=3$, about $0.19$ for $5\le p\le17$ and
+$0.15$ for $p=31$ (data; $q\le p+40$, $r\le p+200$).
+
+\subsection*{Spread}
+
+The spread is $D(\Phi_n)$, largest minus smallest coefficient. $D(\Phi_{pq})=2$.
+$D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \texttt{ternary\_diameter}), with equality
+for $\Phi_{105}$, whose coefficients run from $-2$ to $1$. For four primes we know nothing
+better than $D\le2A\le\frac12p^3q$. Differences of two coefficients of $\Phi_{pqr}$ at distance
+$qr$ are at most $2$ (Lean: \texttt{ternary\_step}); at distance $t\,qr$ they can exceed
+$\frac23p$ (example $7,37,269$, $t=3$: $5$) (data).
+
+\subsection*{Which coefficients occur; flatness}
+
+$\Phi_n$ is \emph{flat} if $A(n)=1$. $\Phi_p$ and $\Phi_{pq}$ are flat. For three primes,
+consecutive coefficients differ by at most one (Gallot and Moree~\cite{GM09}), so the
+coefficients of $\Phi_{pqr}$ form an interval of integers; flat $\Phi_{pqr}$ exist for every
+$p$, for instance when $r\equiv\pm1\pmod{pq}$ (Bachman~\cite{Bachman06}, Kaplan~\cite{K07}).
+For four primes flat examples exist: $\Phi_{3\cdot5\cdot31\cdot s}$ with $s\equiv-1\pmod{465}$
+(Kaplan~\cite{K10}); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
+$r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. For five primes no flat example is known,
+and Elder conjectures that there is none. None of this is in Lean.
+
+\subsection*{Exact maxima}
+
+For three primes $M(p)=\max_{q,r}A(pqr)$ is known for
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+$p$ & 3 & 5 & 7 & 11 & 13 & 17 & 19 \\
+\midrule
+$M(p)$ & 2 & 3 & 4 & 7 & 8 & 10 & 12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+(sources in the note \emph{ternary-two-thirds}). In Lean: the upper bound for $p\ne17$ is
+$\lfloor\frac23p\rfloor$ from \texttt{dt\_two\_thirds}; $M(17)=10$ is \texttt{M17\_eq\_ten},
+including an example. The examples for the other primes are not in Lean. For four primes
+$M(p,q)=\max_{r,s}A(pqrs)$ is known for $M(3,5)=10$ and $M(3,7)=14$ (Lean: \texttt{M35},
+\texttt{M37}; note \emph{quaternary-heights}). Our computations suggest $M(3,11)=22$,
+$M(3,13)=25$, and $M(3,q)=2q$ whenever $q\equiv2\pmod3$ (data). By $M(3,5)=10$ the best
+constant valid for all primes in $A(pqrs)\le c\,p^3q$ is at least $\frac2{27}$, and the family
+$M(3,q)=2q$ would give exactly $\frac2{27}$ again and again; in our data the quotient $A/(p^3q)$ falls to $0.05$ for $(5,7)$ and
+$0.03$ for $(7,11)$.
 
 \section{Where the arguments lose}
 
 \begin{question}[mass of $\Phi_{pqr}$]\label{q:mass}
-What is $d=\sup S(pqr)/(p^2qr)$? The proved bound is $\frac49\approx0.44$. Computed values of
+What is $\sup S(pqr)/(p^2qr)$, and what is its limit $B_3^\Sigma$? For all primes the proved
+bound is $d\le\frac49$; as $p\to\infty$, Bzd\k{e}ga~\cite{Bz17} proves
+$0.1013\approx\frac1{\pi^2}\le B_3^\Sigma<0.2731$. Computed values of
 $\max S(pqr)/(p^2qr)$ over $q\le p+40$, $r\le p+200$:
 \begin{center}
 \begin{tabular}{lcccccccc}
@@ -191,39 +346,55 @@ max & 0.148 & 0.126 & 0.127 & 0.123 & 0.122 & 0.124 & 0.116 & 0.108 \\
 \bottomrule
 \end{tabular}
 \end{center}
-(program \texttt{code/coefficient\_sum.c}). For $p=3$ the value looks like $\frac4{27}$. A proof
-of $d\le0.15$ would bring the constant for $k=5$ from $\frac29$ to about $0.075$, and it enters
-every $k\ge5$.
+(program \texttt{code/coefficient\_sum.c}). The data are closer to the lower bound
+$\frac1{\pi^2}$ than to $0.2731$. The mass enters every bound for $k\ge5$, so a uniform bound
+near $0.15$ would improve all of them; the upper bound in~\cite{Bz17} comes from the sum of
+squares, and going below it needs a different idea.
 \end{question}
 
 \begin{question}[differences on a line]
 For $k=4$ only differences of two entries of $T_{pqr}$ on a line in the $p$ direction are needed.
 These can exceed $\frac23p$ (example $7,37,269$: $5$) but stay below $0.72p$ in our data; see
 \emph{quaternary-heights}, the remark after the constant $\frac12$. Any bound $cp$ with $c<1$
-gives $\varepsilon_4\le c/2$. The same device applies one level up: a bound for the diameter of
+gives $\varepsilon_4\le c/2$ by that route, which no longer competes with $\frac14$. The same device applies one level up: a bound for the diameter of
 $\Phi_{pqrs}$ below $2\varepsilon_4M_4$ would improve $k=5$.
 \end{question}
 
 \begin{question}[the gap]
-For $k=4$ the constant lies between $0.0055$ and $0.5$, for $k=5$ between $2.5\cdot10^{-5}$ and
-$0.22$. For small primes the heights we computed are far below the upper bounds (for example
-$M(3,5)=10$ against $67$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
+For $k=4$ the constant lies between $0.0055$ and $0.25$, for $k=5$ between $2.5\cdot10^{-5}$ and
+$0.056$ (or $0.035$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
+$M(3,5)=10$ against $33$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
 say little about $B_k$.
 \end{question}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Bachman} G.~Bachman, On the coefficients of ternary cyclotomic polynomials, J. Number
 Theory 100 (2003), 104--116.
 \bibitem{BPV} P.~T.~Bateman, C.~Pomerance and R.~C.~Vaughan, On the size of the coefficients of
 the cyclotomic polynomial, Topics in classical number theory, Colloq. Math. Soc. J\'anos Bolyai
 34 (1984), 171--202.
+\bibitem{Bachman06} G.~Bachman, Flat cyclotomic polynomials of order three, Bull. London Math.
+Soc. 38 (2006), 53--60.
+\bibitem{BHM} B.~Bzd\k{e}ga, A.~Herrera-Poyatos and P.~Moree, Cyclotomic polynomials at roots of
+unity, Acta Arith. 184 (2018), 215--230; arXiv:1611.06783.
 \bibitem{Bz12} B.~Bzd\k{e}ga, On the height of cyclotomic polynomials, Acta Arith. 152 (2012),
 349--359; arXiv:1012.3897.
 \bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
 (2016), 133--140; arXiv:1407.3359.
+\bibitem{Bz17} B.~Bzd\k{e}ga, Products of cyclotomic polynomials on unit circle, Int. J. Number
+Theory 13 (2017), 2515--2530; arXiv:1606.07622.
+\bibitem{Carlitz} L.~Carlitz, The number of terms in the cyclotomic polynomial $F_{pq}(x)$,
+Amer. Math. Monthly 73 (1966), 979--981.
+\bibitem{Elder} S.~Elder, Flat cyclotomic polynomials: a new approach, arXiv:1207.5811.
+\bibitem{GM09} Y.~Gallot and P.~Moree, Neighboring ternary cyclotomic coefficients differ by at
+most one, J. Ramanujan Math. Soc. 24 (2009), 235--248.
 \bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
 corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
 arXiv:2304.09250.
+\bibitem{K07} N.~Kaplan, Flat cyclotomic polynomials of order three, J. Number Theory 127
+(2007), 118--126.
+\bibitem{K10} N.~Kaplan, Flat cyclotomic polynomials of order four and higher, Integers 10
+(2010), 357--363.
 \bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$, Amer. Math.
 Monthly 103 (1996), 562--564.
 \end{thebibliography}
