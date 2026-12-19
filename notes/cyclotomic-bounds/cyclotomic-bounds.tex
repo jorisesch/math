@@ -32,7 +32,7 @@ repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaugh
 Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$ and $\frac14$ for $k=4$ (both arguments were found with an OpenAI model, prompted by the first author), the consequences for
 $k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. Section~\ref{sec:other} does the same for the other sizes of $\Phi_n$: the mass, the sum of squares, the spread, the values on the unit circle, flatness, and the exact maxima that are known. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
-\emph{quaternary-heights} ($k=4$).
+\emph{quaternary-heights} and \emph{quaternary-quarter} ($k=4$).
 \end{abstract}
 
 \section{Setting and notation}
@@ -101,7 +101,7 @@ $F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each
 modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
 its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
 through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
-(\texttt{half\_step}) are in \emph{quaternary-heights}. This step was found with an OpenAI model, prompted by the first author (December 2026).
+(\texttt{half\_step}) are in \emph{quaternary-quarter}. This step was found with an OpenAI model, prompted by the first author (December 2026).
 \end{proof}
 
 Starting from $S(\Psi_p)=S(x-1)=2$ and $S(p)=p$, $S(pq)\le pq/2$ (Lam--Leung; Lean:
@@ -170,7 +170,7 @@ bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$.
 $A(pqrs)\le\varepsilon_3\,p^3q=\frac23p^3q$~\cite{Bz12}. The factor $1-x^{qr}$ inside $\Psi_{pqr}$
 takes a difference of two entries of $T_{pqr}$ on a line in the $p$ direction, so one may use
 $D(\Phi_{pqr})\le p$ instead of $2A(pqr)\le\frac43p$; this gives $\varepsilon_4\le\frac12$ (Lean:
-\texttt{quaternary\_bound\_half}; note \emph{quaternary-heights}). Independently,
+\texttt{quaternary\_bound\_half}; note \emph{quaternary-quarter}). Independently,
 Lemma~\ref{lem:halving} gives $\varepsilon_4\le\frac12\cdot\frac23=\frac13$ (Lean:
 \texttt{quaternary\_bound\_third}). The two gains combine: after halving, each monomial of
 $\Phi_{pq}(x)\Phi_p(x^r)$ contributes a pair $\pm T(f)\mp T(g)$ of entries of $T_{pqr}$ with
@@ -354,7 +354,7 @@ squares, and going below it needs a different idea.
 \begin{question}[differences on a line]
 For $k=4$ only differences of two entries of $T_{pqr}$ on a line in the $p$ direction are needed.
 These can exceed $\frac23p$ (example $7,37,269$: $5$) but stay below $0.72p$ in our data; see
-\emph{quaternary-heights}, the remark after the constant $\frac12$. Any bound $cp$ with $c<1$
+\emph{quaternary-heights}, the remark in the section ``Better constants''. Any bound $cp$ with $c<1$
 gives $\varepsilon_4\le c/2$ by that route, which no longer competes with $\frac14$. The same device applies one level up: a bound for the diameter of
 $\Phi_{pqrs}$ below $2\varepsilon_4M_4$ would improve $k=5$.
 \end{question}

@@ -73,7 +73,7 @@ theorem quaternary_bound_half {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr 
     2 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ p ^ 3 * q
 ```
 
-Same three standard axioms. Write-up: the section "The constant 1/2" of the same note.
+Same three standard axioms. Write-up: Appendix A of [`notes/quaternary-quarter`](notes/quaternary-quarter).
 
 A different step gives 1/3. The product Φ_pqr(x^s)·Ψ_pqr equals (x^pqr − 1)·Φ_pqrs, so its
 coefficients sum to zero in each residue class mod pqr; a coefficient of Φ_pqrs is a partial sum
@@ -87,7 +87,7 @@ theorem quaternary_bound_third {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr
     3 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ p ^ 3 * q
 ```
 
-Same three standard axioms. Write-up: the section "The constant 1/3: halving".
+Same three standard axioms. Write-up: Appendix B of the same note.
 
 Combining the two ideas pair by pair gives 1/4. After halving, each monomial of Φ_pq·Φ_p(x^r)
 contributes a pair of coefficients of Φ_pqr whose indices differ by d·qr modulo pqr, with d the
