@@ -31,7 +31,8 @@ $\Phi_{pqrst}$ with these four smallest primes is flat. The check rests on an ex
 for the coefficients of $\Phi_{mt}$ in which only $t\bmod m$ enters. We also note that two of
 Elder's conjectures together with his non-flatness theorem imply that no flat $\Phi_{pqrst}$
 exists, and we confirm Elder's characterization of flat $\Phi_{pqrs}$ for all $s$ when
-$pqr<20000$.
+$pqr<20000$. Every excluded case comes with an explicit coefficient of absolute value at least
+$2$, checked by an independent program.
 \end{abstract}
 
 \section{Background}
@@ -102,17 +103,32 @@ The second statement is a form of Kaplan's periodicity~\cite{K07}. The identity 
 $n\ge0$, beyond the degree too (there both sides vanish), so every value of the right-hand side
 is a coefficient of $\Phi_{mt}$.
 
-\section{The search}
+\section{The search and its proof}
 
-For a base $m=pqrs$ ($p<q<r<s$) we decide flatness of $\Phi_{mt}$ for every prime $t>s$:
-\begin{itemize}
-\item $t>m$: for each $u\in[1,m)$ with $\gcd(u,m)=1$ we accumulate
-  $R_k(d)=\sum_{i\le k}a_m(i)\hat\psi_m(d-ui)$ over $k$; every entry is a coefficient
-  $a_{mt}(tk+c)$ with $c\equiv d-uk$, so the class is non-flat as soon as one entry leaves
-  $\{-1,0,1\}$. Each residue class contains primes (Dirichlet), and no class is skipped.
-\item $s<t<m$: the same accumulation, with only the entries $c=(d-uk)\bmod m<t$ checked, for
-  every prime $t$ in the range.
-\end{itemize}
+Two consequences of Lemma~\ref{lem:formula} do most of the work.
+
+\begin{lemma}\label{lem:psi}
+For $0\le c<t$, $a_{mt}(c)=\hat\psi_m(c)$. Hence if $\psi_m$ has a coefficient of absolute value
+at least $2$, then $A(mt)\ge2$ for every prime $t>m-\varphi(m)$, $t\nmid m$.
+\end{lemma}
+
+\begin{proof}
+Take $k=0$ in Lemma~\ref{lem:formula} and use $a_m(0)=1$. Every coefficient of $\psi_m$ sits at
+a degree $c\le\deg\psi_m=m-\varphi(m)<t$.
+\end{proof}
+
+So for most bases (all but $101$ of the $2053$ with $pqrs<10^5$), where $\psi_{pqrs}$ is not flat, every prime
+$t>pqrs-\varphi(pqrs)$ is excluded by hand. Kaplan's flat bases have flat $\psi_m$, and there the
+later terms of the sum are needed.
+
+\paragraph{Witnesses.} A \emph{witness for a class} $u$ ($\gcd(u,m)=1$) is a triple $(k,c,v)$
+with $0\le k\le\varphi(m)$, $0\le c<m$, $|v|\ge2$ and
+\[
+  v=\sum_{j=0}^{k}a_m(k-j)\,\hat\psi_m(uj+c).
+\]
+By Lemma~\ref{lem:formula}, $v=a_{mt}(tk+c)$ for every prime $t>m$ with $t\equiv u\pmod m$, so
+none of these $\Phi_{mt}$ is flat. A \emph{witness for a prime} $t<m$ is the same with $u=t$
+and $c<t$; then $v=a_{mt}(tk+c)$.
 
 \begin{theorem}\label{thm:main}
 Let $p<q<r<s<t$ be odd primes. Then $\Phi_{pqrst}$ is not flat in each of these cases:
@@ -126,31 +142,58 @@ Let $p<q<r<s<t$ be odd primes. Then $\Phi_{pqrst}$ is not flat in each of these 
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}
+Fix a base $m=pqrs$ from the list and a prime $t>s$. If $t>m$, then either $\psi_m$ is not flat
+and Lemma~\ref{lem:psi} applies (as $t>m>m-\varphi(m)$), or the class $u=t\bmod m$ has a
+witness. If $s<t<m$, then $t$ has a witness. In each case $A(mt)\ge2$. It remains to exhibit
+the witnesses; this is a finite computation, done as follows.
+
+The program \texttt{q5.c} runs, for each class $u$ and each prime $s<t<m$, through
+$k=0,1,\dots$, keeps $R_k(d)=\sum_{i\le k}a_m(i)\hat\psi_m(d-ui)$ for all $d$ (so
+$R_k(uk+c)$ is the sum above), and stops at the first entry of absolute value $\ge2$ (for a
+prime $t$, among the entries with $c<t$); it prints that entry as a witness. A second program,
+\texttt{check.py}, written separately in Python, recomputes $a_m$ and $\psi_m$, checks them
+against $\Phi_m=\prod_{d\mid m}(x^d-1)^{\mu(m/d)}$ and $\Phi_m\psi_m=1-x^m$ at random points
+modulo $2^{61}-1$, recomputes the value of every witness from the definition, and checks that
+every prime $s<t<m$ has one and that every class has one unless $\psi_m$ is not flat. It accepts
+all $2064$ bases. A wrong or missing witness makes it fail (tested by altering one value and by
+deleting one class).
+\end{proof}
+
 Each case covers infinitely many $n$, all $t$ at once; the earlier search covered
 $pqrst<10^8$. Case~1 bases are themselves non-flat (the smallest flat quaternary $n$ is
 $431985=3\cdot5\cdot31\cdot929$), so case~1 also confirms Conjecture~\ref{conj:B} for
-$n=pqrs<10^5$ and $\ell$ larger than every prime of $n$. By Arnold--Monagan's data (every flat $\Phi_{pqrs}$ with $pqrs<5\cdot10^6$ satisfies (E), as
-reported by Elder), case~2 covers every flat quaternary base below $2.5\cdot10^6$.
+$n=pqrs<10^5$ and $\ell$ larger than every prime of $n$. By Arnold--Monagan's data (every flat
+$\Phi_{pqrs}$ with $pqrs<5\cdot10^6$ satisfies (E), as reported by Elder), case~2 covers every
+flat quaternary base below $2.5\cdot10^6$.
 
 \paragraph{Checks.} The class formula was compared with a direct computation of
 $\Phi_n=\prod_{d\mid n}(1-x^d)^{\mu(n/d)}$ on $n=1155\cdot t$ for $t=13,1163,1171,1181,2311$
 (heights $23,56,35,76,9$), on $3\cdot5\cdot7\cdot31$ and on $3\cdot5\cdot31\cdot929$
-(height $1$). Run on three-prime bases, the same program searches order four; for base $465$
-it finds exactly the classes $u=\pm1$, Kaplan's and Elder's families. Over all bases it gives:
+(height $1$).
+
+\subsection*{Order four}
+
+The same programs, run on three-prime bases, search order four.
 
 \begin{proposition}\label{prop:four}
 Conjecture~\ref{conj:A} holds whenever $pqr<20000$: for odd primes $p<q<r<s$ with
 $pqr<20000$, $\Phi_{pqrs}$ is flat if and only if (E) holds.
 \end{proposition}
 
-Indeed, over the $1796$ triples with $pqr<20000$ the flat classes are exactly $s\equiv\pm1
-\pmod{pqr}$ for the $71$ triples with $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$, and no
-prime $s$ with $r<s<pqr$ gives a flat $\Phi_{pqrs}$. This covers every $s$, where Arnold and
-Monagan's data cover $pqrs<5\cdot10^6$.
+\begin{proof}
+``If'' is Elder's theorem~\cite{E12}. ``Only if'': for each of the $1796$ triples with
+$pqr<20000$, \texttt{check.py} accepts witnesses for every prime $r<s<pqr$ and for every class
+$u$ modulo $pqr$, except, for the $71$ triples with $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$,
+the two classes $u=\pm1$. So a flat $\Phi_{pqrs}$ has $s>pqr$ and $s\equiv\pm1\pmod{pqr}$ with
+$p,q,r$ as in (E).
+\end{proof}
+
+This covers every $s$, where Arnold and Monagan's data cover $pqrs<5\cdot10^6$.
 
 \section{A conditional proof}
 
-\begin{proposition}
+\begin{proposition}\label{prop:cond}
 Conjectures~\ref{conj:A} and~\ref{conj:B} imply Conjecture~\ref{conj:C}.
 \end{proposition}
 
@@ -173,12 +216,15 @@ example above is Elder's family: $1514671\equiv1\pmod{3\cdot5\cdot29\cdot1741}$.
 
 \section{What is checked, and how}
 
-Code in \texttt{code/}: \texttt{q5.c} (the search; with three primes it searches order four),
-\texttt{direct.c} (heights from the product formula), \texttt{hclass.c} (full heights from
-Lemma~\ref{lem:formula}), the base lists and outputs. Case~1 takes about $3$ minutes on four
-cores, case~2 about $90$ minutes, Proposition~\ref{prop:four} under $2$ minutes.
-Theorem~\ref{thm:main} and Proposition~\ref{prop:four} are computer-assisted and not checked in
-Lean.
+Code in \texttt{code/}: \texttt{q5.c} (the search, printing witnesses with \texttt{W=1}; with
+three primes it searches order four), \texttt{check.py} (the independent witness checker),
+\texttt{run\_one.sh} (pipes one into the other), \texttt{direct.c} (heights from the product
+formula), \texttt{hclass.c} (full heights from Lemma~\ref{lem:formula}), the base lists and the
+checker's output for every base. The witnesses for case~1 and order four are regenerated in
+minutes; those for case~2 (about $90$ minutes on four cores) are kept as compressed files.
+Lemmas~\ref{lem:formula} and~\ref{lem:psi} and Proposition~\ref{prop:cond} are proved by hand;
+Theorem~\ref{thm:main} and Proposition~\ref{prop:four} are computer-assisted, with every
+witness checked by the second program. Nothing here is checked in Lean yet.
 
 \begin{thebibliography}{9}
 \bibitem{AM} A.~Arnold and M.~Monagan, Calculating cyclotomic polynomials, Math. Comp. 80

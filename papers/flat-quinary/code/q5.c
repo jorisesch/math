@@ -35,7 +35,7 @@ int main(int argc,char**argv){
   ll Am=0; for(ll i=0;i<=ph;i++){ll v=llabs(a[i]); if(v>Am)Am=v;}
   ll nz=0; ll *pi=malloc(sizeof(ll)*m); for(ll i=0;i<m;i++) if(ps[i]) pi[nz++]=i;
   ll *ak=malloc(sizeof(ll)*(ph+1)); ll nk=0; for(ll k=0;k<=ph;k++) if(a[k]) ak[nk++]=k;
-  int nflat=0, nflatsmall=0;
+  int nflat=0, nflatsmall=0; int W=getenv("W")!=0;
   #pragma omp parallel
   { ll *R=calloc(m,sizeof(ll)); ll *touch=malloc(sizeof(ll)*m); char *seen=calloc(m,1);
   #pragma omp for schedule(dynamic,64) reduction(+:nflat)
@@ -43,7 +43,7 @@ int main(int argc,char**argv){
     int bad=0; ll nt=0;
     for(ll j=0;j<nk && !bad;j++){ ll k=ak[j], A=a[k], sh=(k%m)*u%m;
       for(ll t=0;t<nz;t++){ ll d=pi[t]+sh; if(d>=m)d-=m; if(!seen[d]){seen[d]=1;touch[nt++]=d;}
-        ll v=(R[d]+=A*ps[pi[t]]); if(v>1||v<-1){bad=1;break;} } }
+        ll v=(R[d]+=A*ps[pi[t]]); if(v>1||v<-1){bad=1; if(W){ ll c=(d-sh+m)%m; printf("C %lld %lld %lld %lld\n",u,k,c,v);} break;} } }
     if(!bad){ ll z=0; for(ll d=0;d<m;d++) if(R[d]) z++;
       nflat++; printf("  m=%lld flat class u=%lld (residual nonzero %lld)\n",m,u,z); fflush(stdout); }
     for(ll i=0;i<nt;i++){ R[touch[i]]=0; seen[touch[i]]=0; }
@@ -54,7 +54,7 @@ int main(int argc,char**argv){
     int bad=0; ll j=0; ll nt=0;
     for(ll k=0;k<=ph && !bad;k++){
       if(j<nk && ak[j]==k){ ll A=a[k], sh=k*u%m; for(ll x=0;x<nz;x++){ ll d=pi[x]+sh; if(d>=m)d-=m; if(!seen[d]){seen[d]=1;touch[nt++]=d;} R[d]+=A*ps[pi[x]]; } j++; }
-      ll sh=k*u%m; for(ll c=0;c<t;c++){ ll d=c+sh; if(d>=m)d-=m; if(R[d]>1||R[d]<-1){bad=1;break;} }
+      ll sh=k*u%m; for(ll c=0;c<t;c++){ ll d=c+sh; if(d>=m)d-=m; if(R[d]>1||R[d]<-1){bad=1; if(W) printf("T %lld %lld %lld %lld\n",t,k,c,R[d]); break;} }
     }
     if(!bad){ nflatsmall++; printf("  FLAT small t=%lld n=%lld\n",t,m*t); fflush(stdout); }
     for(ll i=0;i<nt;i++){ R[touch[i]]=0; seen[touch[i]]=0; }
