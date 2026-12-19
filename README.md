@@ -5,12 +5,12 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 
 ## Results
 
-| Result | Statement | Lean | Paper |
+| Result | Statement | Lean | Write-up |
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
-| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 3·\|a\| ≤ 2p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`papers/quaternary-heights`](papers/quaternary-heights) Thm 1 |
-| M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`papers/quaternary-heights`](papers/quaternary-heights) |
+| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 3·\|a\| ≤ 2p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights) Thm 1 |
+| M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound
 
@@ -52,7 +52,7 @@ theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
 No `sorry` and no finite computation: the axioms are the three standard ones. The proof is Bzdęga's
 reduction: Φ_pqrs·(1 − x^pqr) = Φ_pqr(x^s)·Φ_pq·Φ_p(x^r)·(1 − x^qr). It uses the Lam–Leung form of Φ_pq
 to count its coefficients (absolute sum ≤ pq/2), and the 2p/3 bound above for Φ_pqr. Paper:
-[`papers/quaternary-heights`](papers/quaternary-heights), Theorem 1.
+[`notes/quaternary-heights`](notes/quaternary-heights), Theorem 1.
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 
@@ -73,7 +73,7 @@ lemmas then reduce the bound to a finite check that doesn't depend on r and s.
 [`QuatChecker.lean`](lean/QuatChecker.lean) runs that check with `native_decide`: about a minute for
 (3,5) and about half an hour of CPU time for (3,7), split into 12 files. So, as for M(17), the
 axioms are the three standard ones plus the `native_decide` axioms. Paper:
-[`papers/quaternary-heights`](papers/quaternary-heights).
+[`notes/quaternary-heights`](notes/quaternary-heights).
 
 ## Layout
 
@@ -84,7 +84,8 @@ lean/                          one Lake project for all formal proofs
   lean-toolchain
   Math.lean                    imports every result
   Math/<Area>/<Result>/*.lean  one folder per result
-papers/<result>/               a short write-up per result (LaTeX source and PDF)
+papers/<result>/               a paper per result (LaTeX source and PDF)
+notes/<topic>/                 working notes: specific cases and computations, not papers
 .github/workflows/lean.yml     CI that builds the Lean project
 ```
 
@@ -112,7 +113,7 @@ The largest coefficient of a cyclotomic polynomial with four prime factors 3·5�
 absolute value (reached at 3·5·71·1039), and for 3·7·r·s it is 14 (reached at 3·7·139·4801).
 The proof is an exact coefficient formula with both large primes free, proved on paper, plus a
 finite search over residue and Farey-cell patterns that is independent of r and s
-([`papers/quaternary-heights/code/cells.c`](papers/quaternary-heights/code/cells.c), about a
+([`notes/quaternary-heights/code/cells.c`](notes/quaternary-heights/code/cells.c), about a
 minute for (3,5) and 18 minutes for (3,7) on four cores). Not yet in Lean. The paper also gives
 the best height for each class of r mod 15 and mod 21, and lower bounds and conjectures for
 other (p, q).

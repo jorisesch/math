@@ -1,5 +1,5 @@
 /-
-Theorem 2 of papers/quaternary-heights: one term per exponent e ≤ D of f = Φ_pq,
+Theorem 3 of notes/quaternary-heights: one term per exponent e ≤ D of f = Φ_pq,
   a(n) = Σ_{e ≤ D, sB + e ≤ n} f_e · Σ_{j + t ≤ A/s} f_t g(B + r j) g(A − s(j+t)),
 with B = (n − e)s⁻¹ mod r and A = (n − e − sB)/r.
 -/
