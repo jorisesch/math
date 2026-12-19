@@ -14,7 +14,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with the constants $\frac12$ and $\frac13$ and two worked examples}
+\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with the constants $\frac12$, $\frac13$ and $\frac14$ and two worked examples}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
 \date{December 19, 2026}
 
@@ -33,10 +33,12 @@ Lam--Leung form. We add one small observation: using the diameter of $\Phi_{pqr}
 minus smallest coefficient, at most $p$ by Bachman) in place of twice its height improves the
 constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. A second observation, a
 halving step that uses that the coefficients of a multiple of $1-x^{pqr}$ sum to zero in each
-residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. The order $p^3q$ is known
+residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. Combining the two ideas
+pair by pair gives $\frac14$: $4|a|\le p^3q$. The halving step and the argument for $\frac14$
+are due to Ada Crumb; our part there is the Lean proof. The order $p^3q$ is known
 to be optimal. To show how far the constant is from the truth for small primes, we work out two
 examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
-$M(3,7)=14$, against the general bound's $45$ and $63$. These rest on an exact coefficient
+$M(3,7)=14$, against the general bound's $33$ and $47$. These rest on an exact coefficient
 formula with both large primes free and a reduction to a finite computation, checked in Lean
 with Lean's compiler (\texttt{native\_decide}). For $q=11,13,17,19$ and $p=5,7$ we record lower
 bounds and conjectures.
@@ -173,7 +175,7 @@ We prove this bound and check it in Lean, with no finite computation and only th
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
 count of the second step made exact. Section~\ref{sec:half} improves the constant from
-$\frac23$ to $\frac12$, and Section~\ref{sec:third} to $\frac13$.
+$\frac23$ to $\frac12$, Section~\ref{sec:third} to $\frac13$, and Section~\ref{sec:quarter} to $\frac14$.
 
 \begin{theorem}\label{thm:general}
 For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le 2p^3q$.
@@ -489,15 +491,93 @@ $\deg f<m$) and \texttt{quaternary\_bound\_third}, with only the standard axioms
 \begin{remark}
 (1) A constant valid for all primes cannot be below $\frac2{27}$: $M(3,5)=10=\frac2{27}\cdot3^3\cdot5$
 and $M(3,7)=14=\frac2{27}\cdot3^3\cdot7$. So the best uniform constant lies in
-$[\frac2{27},\frac13]$; for $p\to\infty$ the lower end is $0.0055$.
-(2) Sections~\ref{sec:half} and~\ref{sec:third} gain a factor from different places, and one
-would like to combine them to $\frac14$. The halving splits the terms of the residue class into a
-lower and an upper part; the pairing of Section~\ref{sec:half} joins two terms whose
-$\Phi_{pqr}$-indices differ by $t\,qr$ modulo $pqr$. When both terms of a pair fall in the same
-part, the pair is bounded by the diameter $p$; when the split separates them, each is only
-bounded by the height. We do not see how to control the separated pairs, in particular those
-whose indices wrap around modulo $pqr$, so $\frac14$ is open for us.
+$[\frac2{27},\frac14]$ (with Section~\ref{sec:quarter}); for $p\to\infty$ the lower end is $0.0055$.
+(2) Sections~\ref{sec:half} and~\ref{sec:third} gain a factor from different places.
+Section~\ref{sec:quarter} combines them.
 \end{remark}
+
+\section{The constant $\frac14$: pairs}\label{sec:quarter}
+
+The argument of this section is due to Ada Crumb (research draft \emph{A complementary sum for
+cyclotomic heights}, December 2026). We checked it and formalized it in Lean.
+
+Write $m=pqr$, $Q=qr$, and $T(k)$ for the coefficient of $x^k$ in $\Phi_m$ ($T(k)=0$ for
+$k>\varphi(m)$). For an integer $x$ prime to $p$ let $\|x^{-1}\|$ be the distance from
+$x^{-1}\bmod p$ to the nearest multiple of $p$. Since $\Phi_{pqrs}$ is symmetric in $r$ and $s$,
+we may assume $d:=\|s^{-1}\|\le\|r^{-1}\|$.
+
+\begin{lemma}[steps of length $Q$]\label{lem:step}
+$|T(k+Q)-T(k)|\le2$ for all $k\ge0$, and $|T(k)|\le2$ for $k<Q$. Hence
+$|T(k+NQ)-T(k)|\le2N$, $|T(k)|\le2N$ if $k<NQ$, and $|T(k)|\le2N$ if $k+(N+1)Q\ge m$.
+\end{lemma}
+
+\begin{proof}
+$\Phi_m(x)(1-x^{Q})=\Phi_{qr}(x^p)\,(1+x+\dots+x^{q-1})(1-x^r)$. The partial sums of the
+coefficients of $\Phi_{qr}$ are $0$ or $1$ (they count the representations $ir+jq$, $i<q$), so
+the coefficients of $\Phi_{qr}(x^p)(1+\dots+x^{p-1})$ are $0$ or $1$, those of
+$\Phi_{qr}(x^p)(1+\dots+x^{q-1})$ are in $\{-1,0,1\}$, and the factor $1-x^r$ at most doubles
+them. The other statements follow by adding steps, starting from $T=0$ below $0$ and above
+$\varphi(m)<m-Q$.
+\end{proof}
+
+\begin{lemma}[caps]\label{lem:caps}
+There are integers $U,V\ge d$ with $-V\le T(k)\le U$ for all $k$, $U+V\le p$ and
+$\max(U,V)\le p-\|q^{-1}\|$.
+\end{lemma}
+
+\begin{proof}
+Bzd\k{e}ga's bounds~\cite{Bz10} for the largest and the smallest coefficient of $\Phi_{pqr}$ are
+$y$ and $p-y$ in some order, with $y=\max(\|q^{-1}\|,\|r^{-1}\|)\le\frac p2$. Both are at least
+$\|r^{-1}\|\ge d$.
+\end{proof}
+
+\begin{theorem}\label{thm:quarter}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $4|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+By the halving step, $2a_n=\sum_N\pm F_N$ over $N\equiv n\pmod m$, with sign $+$ for $N\le n$
+and $-$ for $N>n$, where $F=\Phi_m(x^s)\,\Phi_{pq}(x)\,\Phi_p(x^r)\,(1-x^{Q})$. Expand
+$\Phi_{pq}(x)\Phi_p(x^r)=\sum_e w_ex^e$. For each $e$ there is exactly one $f\in[0,m)$ with
+$sf+e\equiv n$ and exactly one $g\in[0,m)$ with $sg+e+Q\equiv n\pmod m$, so
+\[
+  2a_n=\sum_e w_e\,P_e,\qquad P_e=\sigma_fT(f)-\sigma_gT(g),
+\]
+with $\sigma_f=+1$ if $sf+e\le n$ and $-1$ otherwise, and likewise $\sigma_g$ for $sg+e+Q$. Let
+$st\equiv1\pmod p$, $0<t<p$. Then $f\equiv g+tQ\pmod m$. Order the pair as $(\mathrm{lo},\mathrm{hi})$
+with $\mathrm{hi}\equiv\mathrm{lo}+dQ$: $(g,f)$ if $d=t$, and $(f,g)$ if $d=p-t$. There are three cases.
+
+\emph{The pair does not wrap and the cut separates it}: $\mathrm{hi}=\mathrm{lo}+dQ$,
+$\sigma_{\mathrm{lo}}=+1$, $\sigma_{\mathrm{hi}}=-1$ (the opposite signs cannot occur, since the
+exponent of the term at $\mathrm{hi}$ is the larger one). Then
+$\pm P_e=T(\mathrm{lo})+T(\mathrm{hi})\in[-2V,2U]$.
+
+\emph{The pair does not wrap and is not separated.} Then $|P_e|=|T(\mathrm{hi})-T(\mathrm{lo})|\le2d$
+by Lemma~\ref{lem:step}.
+
+\emph{The pair wraps}: $\mathrm{hi}=\mathrm{lo}+dQ-m$. Let $N=\lfloor\mathrm{hi}/Q\rfloor+1\le d$.
+Then $|T(\mathrm{hi})|\le2N$, and $\mathrm{lo}+(d-N+1)Q\ge m$ gives $|T(\mathrm{lo})|\le2(d-N)$, so
+$|P_e|\le2d$ whatever the signs.
+
+Since $d\le U,V$, in all cases $P_e\in[-2Y,2X]$ with $\{X,Y\}=\{U,V\}$, the same for all $e$.
+By Lam--Leung, $\Phi_{pq}$ has $ab$ coefficients $+1$ and $ab-1$ coefficients $-1$, where
+$ap+bq=pq+1$ and $b=q^{-1}\bmod p$. So
+\[
+  2|a_n|\le p\bigl(ab\cdot2\max(X,Y)+(ab-1)\cdot2\min(X,Y)\bigr)\le2p\bigl((ab-1)p+p-\mu\bigr),
+  \qquad\mu=\min(b,p-b)=\|q^{-1}\|.
+\]
+With $p(ab-1)=qb(p-b)-(p-b)$ this is $|a_n|\le p\bigl(qb(p-b)+b-\mu\bigr)$, and
+$4qb(p-b)+4(b-\mu)\le p^2q$ because $p^2-4b(p-b)=(2b-p)^2$ and $4|2b-p|\le q(2b-p)^2$
+(for odd $p$ we have $q\ge5$; for $p=2$ both sides vanish).
+\end{proof}
+
+In Lean: \texttt{QuaternaryBound.quaternary\_bound\_quarter} (file \texttt{Quarter.lean}), with
+only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{lem:step}),
+\texttt{caps\_arith} with \texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}
+(Lemma~\ref{lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
+\texttt{lam\_expand}, \texttt{pair\_lam} (the signed class sum). For odd $p$ the inequality is
+strict, since $p^3q$ is odd. The draft goes on to a constant $\frac7{30}$ by a computer-assisted
+refinement of the count of separated pairs; that part is not formalized here.
 
 \section{Cancellation in the four-prime formula}\label{sec:p2q}
 
@@ -512,7 +592,7 @@ $p<q<r<s$, each much larger than the product of the previous ones, with
 \]
 His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
 $p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
-$0.0055$ and $\frac13$ (the latter from Theorem~\ref{thm:third}).
+$0.0055$ and $\frac14$ (the latter from Theorem~\ref{thm:quarter}).
 
 This section records a reduction and an exact cancellation identity. They explain why the
 term-by-term argument behind Theorem~\ref{thm:general} is wasteful for small $p$, and they are a
@@ -615,7 +695,8 @@ large values come from.
 Theorem~\ref{thm:general} is proved in full in Lean (\texttt{QuaternaryBound.quaternary\_bound},
 in \texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms,
 and so are Theorem~\ref{thm:half} (\texttt{quaternary\_bound\_half}) and Theorem~\ref{thm:third}
-(\texttt{quaternary\_bound\_third}, with the general step \texttt{half\_step}), in the same folder.
+(\texttt{quaternary\_bound\_third}, with the general step \texttt{half\_step}) and
+Theorem~\ref{thm:quarter} (\texttt{quaternary\_bound\_quarter}), in the same folder.
 The rest of this section is about the examples.
 
 The upper bound rests on: Theorem~\ref{thm:formula} (proved above, and checked numerically);
