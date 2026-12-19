@@ -25,4 +25,21 @@ Gary Brookfield, *Mathematics Magazine* 89(3), 2016, 179–188.
 **Relevance here.** It is a good readable reference for the primer sections of
 `papers/ternary-two-thirds` and `notes/quaternary-heights`. It contains nothing on bounds for four
 primes (Bloom, Bateman–Pomerance–Vaughan, Bzdęga), on inverse cyclotomic polynomials, or on
-p²q- or p³q-type bounds, so it doesn't affect the p²q question in `notes/quaternary-heights`.
+p²q- or p³q-type bounds, so it doesn't bear on the four-prime work in `notes/quaternary-heights`.
+
+## Bzdęga, "On a generalization of the Beiter conjecture" (2016)
+
+Bartłomiej Bzdęga, *Acta Arithmetica* 173 (2016), 133–140. [arXiv:1407.3359](https://arxiv.org/abs/1407.3359).
+
+**Main result (Theorem 1).** The Bateman–Pomerance–Vaughan product M_n = ∏_{i ≤ ω−2} p_i^(2^(ω−1−i) − 1)
+is the optimal order for the height. For every ω ≥ 3 and ε > 0 there is an n = p_1⋯p_ω, each prime
+as large as desired compared with the product of the previous ones, with A(n) > (1 − ε)·c_ω·M_n.
+For four primes M_n = p³q and c_4 = (2/π)^6/12 ≈ 0.0055.
+
+**Method.** A(n) ≥ L_n/n, where L_n = max over |z| = 1 of |Φ_n(z)|. The primes are chosen one at a
+time so that the product formula for |Φ_n(e^{ix})| is large near a zero of the previous factor.
+
+**Relevance here.** It shows that no bound of order p²q holds for all p, so the conjecture in our
+first draft of the "Cancellation" section of `notes/quaternary-heights` was false. Only the constant
+in A(pqrs) ≤ (2/3)p³q can still be improved, and it lies between 0.0055 and 2/3. Our data for
+p ≤ 7 looked like p²q because Bzdęga's examples need p > 45 to exceed 0.25·p²q.

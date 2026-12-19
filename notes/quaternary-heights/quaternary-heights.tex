@@ -392,19 +392,24 @@ $\frac23p^3q$ bound. The cell method of Section~\ref{sec:cells} decides any sing
 principle; its cost grows roughly like $D^3\varphi(P)^2P^3$, so $(3,11)$ needs a better
 organised search.
 
-\section{Towards a bound of order $p^2q$}\label{sec:p2q}
+\section{Cancellation in the four-prime formula}\label{sec:p2q}
 
-The table above suggests that Theorem~\ref{thm:general} is off by a factor of order $p$. The
-quotients $A/(p^2q)$ of the largest heights found are $0.22$, $0.22$, $0.20$, $0.25$ and $0.19$
-for $(3,5)$, $(3,7)$, $(3,11)$, $(5,7)$ and $(7,11)$, while the quotients $A/(p^3q)$ fall from
-$0.074$ to $0.028$ as $p$ grows. The best order in the literature is still $p^3q$~\cite{BPV,Bz12}.
+For the small $p$ in the table above the heights look like $p^2q$, not $p^3q$. The quotients
+$A/(p^2q)$ of the largest heights found are $0.22$, $0.22$, $0.20$, $0.25$ and $0.19$ for $(3,5)$,
+$(3,7)$, $(3,11)$, $(5,7)$ and $(7,11)$, while the quotients $A/(p^3q)$ fall from $0.074$ to
+$0.028$ as $p$ grows. This is misleading for large $p$: Bzd\k{e}ga~\cite{Bz16} proved that the
+order $p^3q$ of Theorem~\ref{thm:general} is optimal. For every $\varepsilon>0$ there are primes
+$p<q<r<s$, each much larger than the product of the previous ones, with
+\[
+  A(pqrs)>(1-\varepsilon)\,c_4\,p^3q,\qquad c_4=\frac1{12}\Bigl(\frac2\pi\Bigr)^6\approx0.0055 .
+\]
+His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
+$p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
+$0.0055$ and $\frac23$ (the latter from Theorem~\ref{thm:general}).
 
-\begin{conjecture}\label{conj:p2q}
-There is a constant $C$ such that $A(pqrs)\le C\,p^2q$ for all primes $p<q<r<s$.
-\end{conjecture}
-
-This section records a reduction and an exact cancellation identity that point to a proof,
-and the one lemma that is missing.
+This section records a reduction and an exact cancellation identity. They explain why the
+term-by-term argument behind Theorem~\ref{thm:general} is wasteful for small $p$, and they are a
+starting point for better constants.
 
 \paragraph{The one-prime split.} Since $\Phi_p(x^r)=1+x^r+\dots+x^{(p-1)r}$, we can write
 \[
@@ -416,7 +421,7 @@ so that
 \]
 This is the four-prime version of Bang's argument for three primes, where
 $\Phi_{pqr}=\Phi_{pqr}\frac{1-x}{1-x^p}\cdot\Phi_p(x)$ and the first factor has coefficients
-$-1$, $0$, $1$. Conjecture~\ref{conj:p2q} would follow from $\max|B|\le C'pq$. Numerically,
+$-1$, $0$, $1$. Numerically,
 $\max|B|$ stays below $0.75\,pq$ in every case we sampled (all $r<q+12p+40$, random $s$, and
 $(p,q)$ up to $(13,29)$); it is \emph{not} always below $pq/2$: $(5,7,59,337)$ gives $25$ and
 $(11,13,151,229)$ gives $103$.
@@ -467,9 +472,7 @@ the form
 \]
 where $a_{pqr}(j)=0$ for $j>\varphi(pqr)$. Term by term, $|K|\le\frac23p\cdot\frac{pq}2$.
 
-\begin{conjecture}\label{conj:corr}
-$|K(\nu,\lambda)|\le pq$ for all primes $p<q<r$, all units $\lambda$ modulo $pqr$ and all $\nu$.
-\end{conjecture}
+For the small cases we can compute, $|K|$ is far below the term-by-term bound.
 
 The maximum of $|K|$ over all $\lambda$ and $\nu$ (\texttt{code/apc.c}; $\max|B|$ by \texttt{code/h.c}, the formula and Lemma~\ref{lem:cancel} by \texttt{code/check\_*.py}) never exceeds $0.58\,pq$ in our runs, far below the term-by-term $\frac13p^2q$:
 
@@ -491,14 +494,14 @@ $(11,13,17)$ & 72 & 0.50\\
 \end{tabular}
 \end{center}
 
-Conjecture~\ref{conj:corr} controls the bulk of $B(t)$; to reach Conjecture~\ref{conj:p2q} one
-also has to bound the edge terms, where the index $\nu$ runs out of the range $[0,\varphi(pqr)]$.
-A natural route to Conjecture~\ref{conj:corr} is the tensor picture given by the Chinese remainder
-theorem: as a function of $(e\bmod p,e\bmod q)$, $a_{pq}$ is one $0/1$ box minus a shifted box
-(this is the Lam--Leung formula), and by Kaplan's lemma $a_{pqr}$ is a signed sum of about $2p$
-solid boxes in $(\mathbb Z/p)\times(\mathbb Z/q)\times(\mathbb Z/r)$. Then $K$ counts lattice points
-in intersections of boxes. Its main terms cancel exactly, because $ab$ and $(q-a)(p-b)$ differ by
-$1$, and what is left is boundary error. Bounding that error by $O(pq)$ is the open step.
+A uniform bound $|K|=O(pq)$, together with bounded edge terms, would give $A(pqrs)=O(p^2q)$,
+which Bzd\k{e}ga's theorem rules out. So for large $p$ either $|K|$ itself grows faster than
+$pq$ for special $\lambda$, or the edge terms carry the size. The cancellation is real but not
+uniform in $p$. In the tensor picture given by the Chinese remainder theorem, $a_{pq}$ is one
+$0/1$ box minus a shifted box as a function of $(e\bmod p,e\bmod q)$ (the Lam--Leung formula). By
+Kaplan's lemma $a_{pqr}$ is a signed sum of about $2p$ solid boxes, and $K$ is a signed lattice-point
+count whose main terms cancel. The lattices that occur can have short vectors, and those are where
+large values come from.
 
 \section{What is checked, and how}
 
@@ -574,6 +577,8 @@ the cyclotomic polynomial, in: Topics in Classical Number Theory, Colloq. Math. 
 Monthly 103 (1996), 562--564.
 \bibitem{Brookfield} G.~Brookfield, The coefficients of cyclotomic polynomials, Math. Mag. 89
 (2016), 179--188.
+\bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
+(2016), 133--140.
 \bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
   (2022), 469--494; arXiv:2111.04034.
 \end{thebibliography}
