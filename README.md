@@ -9,6 +9,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
+| General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 3·\|a\| ≤ 2p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`papers/quaternary-heights`](papers/quaternary-heights) Thm 1 |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`papers/quaternary-heights`](papers/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -39,6 +40,19 @@ finite check independent of q and r, which [`M17Checker.lean`](lean/M17Checker.l
 axioms plus two `native_decide` axioms: you trust Lean's compiler as well as its kernel. Paper:
 Section 5 of [`papers/ternary-two-thirds`](papers/ternary-two-thirds); an independent C scan
 is in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17).
+
+### The general four-prime bound
+
+```lean
+theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (n : ℕ) :
+    3 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ 2 * p ^ 3 * q
+```
+
+No `sorry` and no finite computation: the axioms are the three standard ones. The proof is Bzdęga's
+reduction: Φ_pqrs·(1 − x^pqr) = Φ_pqr(x^s)·Φ_pq·Φ_p(x^r)·(1 − x^qr). It uses the Lam–Leung form of Φ_pq
+to count its coefficients (absolute sum ≤ pq/2), and the 2p/3 bound above for Φ_pqr. Paper:
+[`papers/quaternary-heights`](papers/quaternary-heights), Theorem 1.
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 
