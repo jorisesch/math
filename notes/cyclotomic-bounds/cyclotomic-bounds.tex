@@ -59,8 +59,8 @@ coefficients of $\Phi_n$ fill a $p_1\times\dots\times p_k$ array $T_n$, with zer
 degree. Multiplying by $x^{n/p_i}$ moves one step along the $i$-th axis, so:
 \begin{itemize}
 \item multiplying by $1-x^{j\,n/p_i}$ takes differences of two entries on a line in direction $i$;
-\item multiplying by $1+x^{n/p_i}+\dots+x^{(p_i-1)n/p_i}$ sums a whole line, and every such line
-sum of $T_n$ is $0$, because that product is divisible by $x^n-1$;
+\item multiplying by $1+x^{n/p_i}+\dots+x^{(p_i-1)n/p_i}$ sums a whole line (the line sums of
+$T_n$ are not zero in general: all lines in one direction together sum to $\Phi_n(1)=1$);
 \item $\Phi_{pq}$ is a $0/1$ box minus a shifted $0/1$ box (Lam--Leung~\cite{LL}), and $\Phi_{pqr}$ is a
 signed sum of about $2p$ such boxes (Kaplan's lemma).
 \end{itemize}
@@ -101,8 +101,8 @@ $F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each
 modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
 its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
 through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
-(\texttt{half\_step}) are in \emph{quaternary-heights}. This step was found by Joris in a
-conversation with another AI assistant.
+(\texttt{half\_step}) are in \emph{quaternary-heights}. This step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic heights},
+December 2026).
 \end{proof}
 
 Starting from $S(\Psi_p)=S(x-1)=2$ and $S(p)=p$, $S(pq)\le pq/2$ (Lam--Leung; Lean:

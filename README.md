@@ -77,8 +77,8 @@ Same three standard axioms. Write-up: the section "The constant 1/2" of the same
 A different step gives 1/3. The product Φ_pqr(x^s)·Ψ_pqr equals (x^pqr − 1)·Φ_pqrs, so its
 coefficients sum to zero in each residue class mod pqr; a coefficient of Φ_pqrs is a partial sum
 of such a class and also minus the complementary partial sum, which halves the bound
-(`half_step`, stated for a general factor). The idea came from a conversation of Joris with
-another AI assistant; it is checked here.
+(`half_step`, stated for a general factor). The idea is Ada Crumb's (research draft, December 2026);
+it is checked here.
 
 ```lean
 theorem quaternary_bound_third {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)

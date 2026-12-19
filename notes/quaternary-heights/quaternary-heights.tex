@@ -437,8 +437,7 @@ indices lie on a line in the $p$ direction. So what is needed is a bound for
 \[
   D_p(pqr)=\max_{j,\;1\le t<p}\bigl|a_{pqr}(j)-a_{pqr}\bigl((j-t\,qr)\bmod pqr\bigr)\bigr| ,
 \]
-with $a_{pqr}(k)=0$ for $k>\varphi(pqr)$. The $p$ entries on such a line sum to $0$, because
-$\Phi_{pqr}(x)\,(1+x^{qr}+\dots+x^{(p-1)qr})$ is divisible by $x^{pqr}-1$. This quantity can be smaller than the diameter, but it is not bounded by the height
+with $a_{pqr}(k)=0$ for $k>\varphi(pqr)$. This quantity can be smaller than the diameter, but it is not bounded by the height
 bound $2p/3$: for $(p,q,r)=(7,37,269)$ one finds $D_p=5>14/3$ (at $t=3$). In our computations
 ($p\le13$ with $q\le p+100$, $r\le p+400$; $p\le31$ with smaller ranges) the largest quotients
 $D_p/p$ are $0.60$, $0.71$, $0.64$, $0.62$ for $p=5,7,11,13$ and at most $0.59$ for
@@ -451,8 +450,8 @@ any $c<1$.
 
 \section{The constant $\frac13$: halving}\label{sec:third}
 
-The following step was found by Joris in a conversation with another AI assistant; we checked
-it and formalized it. It is independent of Section~\ref{sec:half}.
+The following step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic
+heights}, December 2026); we checked it and formalized it. It is independent of Section~\ref{sec:half}.
 
 \begin{lemma}[halving step]\label{lem:halving}
 Let $m>1$ be squarefree, $\ell\nmid m$ a prime, and $\Psi_m=(x^m-1)/\Phi_m$. Then
