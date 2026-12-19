@@ -14,7 +14,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{The largest coefficients of $\Phi_{3\cdot5\cdot r\cdot s}$ and $\Phi_{3\cdot7\cdot r\cdot s}$}
+\title{Coefficients of four-prime cyclotomic polynomials:\\ a general bound, with $\Phi_{3\cdot5\cdot r\cdot s}$ and $\Phi_{3\cdot7\cdot r\cdot s}$ as examples}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
 \date{December 19, 2026}
 
@@ -23,20 +23,21 @@
 
 \begin{abstract}
 For odd primes $p<q$ let $M(p,q)$ be the largest absolute value of a coefficient of a
-cyclotomic polynomial $\Phi_{pqrs}$, over all primes $q<r<s$. Bloom's bound shows that
-$M(p,q)$ is finite, and Bzd\k{e}ga's argument gives $M(p,q)\le\frac23p^3q$ now that the
-ternary bound $2p/3$ is proved; we check this bound in Lean. No exact value of $M(p,q)$ seems to be known. We prove, with a
-reduction to a finite computation, that $M(3,5)=10$ and $M(3,7)=14$. The reduction rests on an
-exact formula for the coefficients of $\Phi_{pqrs}$ in which both large primes are free. It also
-shows that for $r$ large the best height over $s$ depends only on $r \bmod pq$, and we give
-the values for each residue class. For $q=11,13,17,19$ and for $p=5,7$ we give lower bounds and
-conjectures.
+cyclotomic polynomial $\Phi_{pqrs}$, over all primes $q<r<s$. We prove, and check in Lean with
+only the standard axioms, the general bound $M(p,q)\le\frac23p^3q$: every coefficient $a$ of
+$\Phi_{pqrs}$ satisfies $3|a|\le2p^3q$. The argument is Bzd\k{e}ga's reduction of the four-prime
+case to the three-prime one, combined with the ternary bound $2p/3$ and an exact count of the
+coefficients of $\Phi_{pq}$ (Lam--Leung). To show how far this is from the truth, we work out
+two examples exactly: $M(3,5)=10$ and $M(3,7)=14$, against the general bound's $90$ and $126$.
+These rest on an exact coefficient formula with both large primes free and a reduction to a
+finite computation; they also show that for $r$ large the best height over $s$ depends only on
+$r\bmod pq$. For $q=11,13,17,19$ and $p=5,7$ we give lower bounds and conjectures.
 \end{abstract}
 
 \section{Cyclotomic polynomials from the start}\label{sec:primer}
 
-This section explains everything the rest of the paper uses about cyclotomic polynomials. Nothing
-here is new; it is collected so that the paper can be read without other sources.
+This section explains everything the rest of the note uses about cyclotomic polynomials. Nothing
+here is new; it is collected so that the note can be read without other sources.
 
 \paragraph{Roots of unity.} Fix a whole number $n\ge1$. The complex solutions of $x^n=1$ are the
 $n$ numbers $\zeta^k=e^{2\pi i k/n}$ for $k=0,1,\dots,n-1$. They sit evenly spaced on the unit
@@ -141,7 +142,7 @@ two primes $p\ne q$, $\Phi_{pq}(x)(1-x^p)(1-x^q)=(1-x)(1-x^{pq})$, which is the 
 $n=pq$ written out. Dividing power series by $1-x^k$ (multiplying by $1+x^k+x^{2k}+\dots$) turns
 these identities into formulas for single coefficients.
 
-\section{Results}
+\section{The general bound}\label{sec:general}
 
 Write $\Phi_n(x)=\sum_k a_n(k)x^k$ and $A(n)=\max_k|a_n(k)|$, the \emph{height} of $\Phi_n$. For
 odd primes $p<q$ put
@@ -153,13 +154,13 @@ $M(p,q)<\infty$. Bzd\k{e}ga~\cite{Bz12} sharpened this to $A(pqrs)\le \varepsilo
 $\varepsilon_3$ is the best constant in $A(pqr)\le\varepsilon_3 p$: his proof writes a coefficient
 of $\Phi_{pqrs}$ as a combination of about $p^2q$ sums, each of which behaves like a coefficient of a
 ternary $\Phi_{pq'r'}$ and so is at most $\varepsilon_3 p$ in size; the ternary bound $A(pqr)\le 2p/3$ (Gallot--Moree's corrected Beiter
-conjecture, proved in~\cite{JMRSV} and formally in the companion paper
-\emph{ternary-two-thirds}) gives $M(p,q)\le\frac23p^3q$. Quaternary cyclotomic polynomials can
+conjecture, proved in~\cite{JMRSV} and formally in the paper
+\emph{ternary-two-thirds} of this repository) gives $M(p,q)\le\frac23p^3q$. Quaternary cyclotomic polynomials can
 be flat: Kaplan~\cite{K10} showed $A(3\cdot5\cdot31\cdot s)=1$ for every prime
 $s\equiv-1\pmod{465}$. We are not aware of any exact value of $M(p,q)$ in the literature; the
 survey~\cite{Sanna} lists none.
 
-We have also checked the general bound in Lean, with no finite computation and only the standard
+We prove this bound and check it in Lean, with no finite computation and only the standard
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
 count of the second step made exact.
@@ -205,10 +206,16 @@ Together, $|a_{pqrs}(n)|\le \frac{2p}{3}\cdot(2ab-1)\cdot 2p\le\frac{2p}{3}\cdot
 =\frac23p^3q$.
 \end{proof}
 
-The bound is far from the truth for small $p$ and $q$: it gives $90$ for $(3,5)$ and $126$ for
-$(3,7)$, against the exact values $10$ and $14$ of Theorem~\ref{thm:main}.
+\section{Two examples: $p=3$, $q=5$ and $q=7$}\label{sec:examples}
 
-\begin{theorem}\label{thm:main}
+How good is Theorem~\ref{thm:general}? For the smallest cases it gives $90$ for $(3,5)$ and $126$
+for $(3,7)$. The true values are an order of magnitude smaller. Finding them takes far more
+specific work than the general bound: an exact formula for the coefficients
+(Section~\ref{sec:formula}) and a finite search (Section~\ref{sec:cells}), both of which are
+written for fixed $p$ and $q$. We include them as illustrations of what the coefficients of
+$\Phi_{pqrs}$ actually do, not as general results.
+
+\begin{theorem}[examples]\label{thm:main}
 $M(3,5)=10$ and $M(3,7)=14$. That is, every coefficient of $\Phi_{15rs}$ ($5<r<s$ primes) lies
 in $[-10,10]$, every coefficient of $\Phi_{21rs}$ ($7<r<s$) lies in $[-14,14]$, and both bounds
 are attained: $A(3\cdot5\cdot71\cdot1039)=10$ and $A(3\cdot7\cdot139\cdot4801)=14$.
@@ -385,6 +392,10 @@ principle; its cost grows roughly like $D^3\varphi(P)^2P^3$, so $(3,11)$ needs a
 organised search.
 
 \section{What is checked, and how}
+
+Theorem~\ref{thm:general} is proved in full in Lean (\texttt{QuaternaryBound.quaternary\_bound},
+in \texttt{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/}), with only the standard axioms.
+The rest of this section is about the examples.
 
 The upper bound rests on: Theorem~\ref{thm:formula} (proved above, and checked numerically);
 Lemma~\ref{lem:cell} and the cell argument (proved above); and the program \texttt{cells.c},
