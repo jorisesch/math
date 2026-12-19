@@ -8,6 +8,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 | Result | Statement | Lean | Paper |
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
+| M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §4 |
 
 ### Gallot–Moree bound
 
@@ -21,6 +22,22 @@ No `sorry`. `#print axioms dt_two_thirds` gives `[propext, Classical.choice, Quo
 The proof covers every prime p, including p = 7, and it doesn't use the Bachman–Moree
 results (a Dirichlet argument replaces them). The written proof it follows is
 Juran–Moree–Riekert–Schmitz–Völlmecke, arXiv:2304.09250, building on Zhao–Zhang and Bzdęga.
+
+### M(17) = 10
+
+```lean
+theorem M17_eq_ten :
+    (∀ q r n : ℕ, q.Prime → r.Prime → 17 < q → q < r →
+      |(cyclotomic (17 * q * r) ℤ).coeff n| ≤ 10) ∧
+    |(cyclotomic (17 * 29 * 41) ℤ).coeff 4801| = 10
+```
+
+No `sorry`. The bound is reduced by hand-checked lemmas (Kaplan's lemma, a cell argument) to a
+finite check independent of q and r, which [`M17Checker.lean`](lean/M17Checker.lean) runs with
+`native_decide` (about seven minutes). So `#print axioms M17_eq_ten` gives the three standard
+axioms plus two `native_decide` axioms: you trust Lean's compiler as well as its kernel. Paper:
+Section 4 of [`papers/ternary-two-thirds`](papers/ternary-two-thirds); an independent C scan
+is in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17).
 
 ## Layout
 

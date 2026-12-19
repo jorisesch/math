@@ -9,7 +9,7 @@
 \usepackage{listings}
 
 \lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
-  literate={≤}{{$\le$}}1 {ℤ}{{$\mathbb{Z}$}}1 {ℕ}{{$\mathbb{N}$}}1 {→}{{$\to$}}1}
+  literate={∀}{{$\forall$}}1 {∧}{{$\land$}}1 {≤}{{$\le$}}1 {ℤ}{{$\mathbb{Z}$}}1 {ℕ}{{$\mathbb{N}$}}1 {→}{{$\to$}}1}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -38,6 +38,10 @@ formal proof in \Lean~4 with Mathlib, for all primes $p<q<r$, with no unproved s
 only the standard axioms. The formal route avoids the Bachman--Moree input by a Dirichlet
 argument, handles $p\le 5$ through Bzd\k{e}ga's bound, and covers $p=7$ inside the main
 combinatorial argument instead of relying on a separate computation.
+We also show, with a reduction to a finite computation independent of $q$ and $r$, that the
+largest coefficient of $\Phi_{17qr}$ in absolute value is $10$, settling the last open case
+$M(17)\in\{10,11\}$ among the primes $p\le 19$. This result is checked in \Lean\ as well,
+with the finite computation run by \Lean's compiler (\texttt{native\_decide}).
 \end{abstract}
 
 \section{The result}
@@ -156,21 +160,216 @@ statement above. In particular the result does not depend on the hand verificati
 \cite{JMRSV} or of the case $p=7$ in~\cite{ZZ10}.
 \end{remark}
 
+\section{The values of \texorpdfstring{$M(p)$}{M(p)}}\label{sec:values}
+
+Theorem~\ref{thm:main} gives $M(p)\le\lfloor 2p/3\rfloor$, and the bound is asymptotically
+sharp: for every $\varepsilon>0$, $M(p)>(2/3-\varepsilon)p$ for all large $p$~\cite{GM}.
+A value of $M(p)$ is known exactly when an example reaches the upper bound. Table~\ref{tab:M}
+lists every prime for which $M(p)$ is known. Each example was recomputed from
+$\Phi_{pqr}=\prod_{d\mid pqr}(1-x^d)^{\mu(pqr/d)}$; the coefficient shown is the first one of
+largest absolute value.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrlrrl}
+$p$ & $M(p)$ & example $pqr$ & $k$ & $a_{pqr}(k)$ & upper bound \\ \hline
+3 & 2 & $3\cdot5\cdot7$ & 7 & $-2$ & Bang~\cite{Bang} \\
+5 & 3 & $5\cdot7\cdot11$ & 119 & $-3$ & Beiter~\cite{Beiter}, Bloom~\cite{Bloom} \\
+7 & 4 & $7\cdot17\cdot23$ & 875 & $4$ & Zhao and Zhang~\cite{ZZ10} \\
+11 & 7 & $11\cdot19\cdot601$ & 34884 & $7$ & Theorem~\ref{thm:main} \\
+13 & 8 & $13\cdot73\cdot307$ & 89647 & $8$ & Theorem~\ref{thm:main} \\
+17 & 10 & $17\cdot29\cdot41$ & 4801 & $-10$ & Theorem~\ref{thm:m17} \\
+19 & 12 & $19\cdot53\cdot859$ & 318742 & $-12$ & Theorem~\ref{thm:main}
+\end{tabular}
+\caption{The known values of $M(p)$. The examples for $p\le 19$, $p\ne 17$, are those of
+Gallot, Moree and Wilms~\cite[Table~1]{GMW}; the example for $p=17$ is Leher's~\cite{Leher}.
+Theorem~\ref{thm:main} covers every row; for $p\le 7$ the earlier proofs are cited.}
+\label{tab:M}
+\end{table}
+
+For $p=11,13,19$ the value $\lfloor 2p/3\rfloor$ is reached, so Theorem~\ref{thm:main}
+settles $M(p)$~\cite[Cor.~1.4]{JMRSV}. For $p=17$ it gives only $M(17)\le 11$, while
+Leher's example gives $M(17)\ge 10$; which of the two is right was left open
+in~\cite{GMW,JMRSV}. For $p\ge 23$ no value of $M(p)$ is known.
+
+\begin{theorem}\label{thm:m17}
+$M(17)=10$: for all primes $17<q<r$ and all $k\ge 0$, $|a_{17qr}(k)|\le 10$, with equality
+for $a_{17\cdot29\cdot41}(4801)=-10$.
+\end{theorem}
+
+The proof reduces the bound to a finite computation that does not depend on $q$ or $r$, and
+then carries the computation out. The reduction is proved below by hand, and the computation
+is done by a short exact program (\texttt{papers/ternary-two-thirds/m17/scan.c}). Both are
+also checked by \Lean; see Section~\ref{sec:m17lean}.
+
+\subsection{A formula in which \texorpdfstring{$q$ and $r$}{q and r} enter only through a few residues}
+
+Let $p<q$ be primes and $r$ a prime different from $p$ and $q$. Write
+$c(f)$ for the coefficient of $x^f$ in $\Phi_{pq}$ and $S=p\mathbb N+q\mathbb N$.
+
+\begin{lemma}[Kaplan~\cite{K}]\label{lem:kaplan}
+For $0\le m<pq$ let $f_m\in[0,pq)$ be the residue of $r^{-1}(k-m)$ modulo $pq$. Then
+\[
+  a_{pqr}(k)=\sum_{m=0}^{p-1}[f_m r\le k]\,c(f_m)-\sum_{m=q}^{q+p-1}[f_m r\le k]\,c(f_m).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $r\nmid pq$, $\Phi_{pqr}(x)=\Phi_{pq}(x^r)/\Phi_{pq}(x)$, and
+$\Phi_{pq}(x)=(1-x)(1-x^{pq})/((1-x^p)(1-x^q))$. Hence
+\[
+  \Phi_{pqr}(x)=\frac{\Phi_{pq}(x^r)}{1-x^{pq}}\cdot
+  \Bigl(\sum_{m=0}^{p-1}x^m-\sum_{m=q}^{q+p-1}x^m\Bigr).
+\]
+The coefficient of $x^s$ in $\Phi_{pq}(x^r)/(1-x^{pq})$ is the sum of $c(f)$ over
+$f,\ell\ge0$ with $fr+\ell pq=s$. As $\deg\Phi_{pq}<pq$, only $f<pq$ counts; then $f$ is the
+residue of $r^{-1}s$, so the coefficient is $[fr\le s]\,c(f)$. Take $s=k-m$ (the term is $0$
+if $k<m$). Finally $f_m r\le k-m$ if and only if $f_m r\le k$: indeed
+$f_mr\equiv k-m \pmod{pq}$, so if $f_m r>k-m$ then $f_mr\ge k-m+pq>k$ because $m<pq$.
+\end{proof}
+
+\begin{lemma}[Lam and Leung~\cite{LL}]\label{lem:LL}
+For $0\le f<pq$, $c(f)=[f\in S]-[f-1\in S]$, and $f\in S$ if and only if $qy\le f$, where
+$y\in[0,p)$ is the residue of $q^{-1}f$ modulo $p$.
+\end{lemma}
+
+\begin{proof}
+Below $pq$, the coefficients of $1/((1-x^p)(1-x^q))$ count representations $f=xp+yq$ with
+$x,y\ge0$, and there is at most one; multiply by $1-x$. A representation needs
+$y\equiv q^{-1}f\pmod p$, and the smallest such $y\ge0$ works if and only if $qy\le f$.
+\end{proof}
+
+Now fix $q,r,k$ and put
+\[
+ u\equiv q^{-1},\quad v\equiv r^{-1}\pmod p,\qquad b\equiv r^{-1}\pmod{pq},\qquad
+ \alpha\equiv kb\pmod{pq},
+\]
+with $u,v\in[1,p)$ and $b,\alpha\in[0,pq)$, and let $\bar a=\alpha\bmod p$,
+$X=\alpha/q\in[0,p)$, $Y=b/q\in(0,p)$. In Lemma~\ref{lem:kaplan} write $m=i+hq$ with
+$0\le i<p$ and $h\in\{0,1\}$. Since $qb\equiv qv\pmod{pq}$, we get
+$f_m=(\alpha-ib-hqv)\bmod pq$, so
+\[
+  t_{ih}:=f_m/q=(X-iY-hv)\bmod p\in[0,p).
+\]
+Reducing $f_m$ modulo $p$, the residue of $q^{-1}f_m$ is
+$j_{ih}=(u(\bar a-iv)-hv)\bmod p$, and that of $q^{-1}(f_m-1)$ is $j'_{ih}=(j_{ih}-u)\bmod p$.
+Moreover $qj'_{ih}\ne f_m$, since $qj'\equiv f_m-1\not\equiv f_m\pmod p$; so
+$t_{ih}\ne j'_{ih}$. By Lemma~\ref{lem:LL}, using $f-1\in S\iff qj'\le f-1\iff qj'<f$,
+\begin{equation}\label{eq:star}
+  a_{pqr}(k)=\sum_{h=0}^{1}\sum_{i=0}^{p-1}(-1)^h\,[t_{ih}\le G]\,w_{ih},\qquad
+  w_{ih}=[\lfloor t_{ih}\rfloor\ge j_{ih}]-[\lfloor t_{ih}\rfloor\ge j'_{ih}],
+\end{equation}
+where $G=k/(qr)$. Here $[t>j']=[\lfloor t\rfloor\ge j']$ because $t\ne j'$. The weights
+depend on $q,r,k$ only through $u$, $v$, $\bar a$ and the floors of the $t_{ih}$. The
+$2p$ numbers $t_{ih}$ are distinct (for $i\ne i'$ their fractional parts differ by (a)
+below, and $t_{i0}-t_{i1}\equiv v\not\equiv0\pmod p$), so $a_{pqr}(k)$ is a prefix sum of the signed weights
+$(-1)^hw_{ih}$ taken in increasing order of $t_{ih}$.
+
+\subsection{Finitely many patterns}
+
+The point $(X,Y)$ is not arbitrary:
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $dY\notin\mathbb Z$ for $1\le d<p$, because $q\nmid db$;
+\item $X-iY\in\mathbb Z$ for at most one $i\in[0,p)$, because $q\mid\alpha-ib$ and
+$q\mid\alpha-i'b$ give $q\mid(i-i')b$.
+\end{enumerate}
+Write $Y=Y_0+y$ and $X=X_0+x$ with integer parts $Y_0,X_0\in[0,p)$. By (a), $y$ lies in an
+open gap $(c/d,c'/d')$ of the Farey sequence of order $p-1$. On such a gap $\lfloor iy\rfloor$
+is constant for $i<p$, and the numbers $\{iy\}=\{iY\}$, $0\le i<p$, are distinct (a tie
+would put $y$ at a Farey fraction) and keep their order. Call them, sorted,
+$0=\varphi_0<\varphi_1<\dots<\varphi_{p-1}<\varphi_p:=1$. With $s_i=(X-iY)\bmod p$,
+\[
+  \lfloor s_i\rfloor=\bigl(X_0-iY_0-\lfloor iy\rfloor-[x<\{iy\}]\bigr)\bmod p,\qquad
+  \{s_i\}=\{x-\{iy\}\}.
+\]
+Also $t_{i0}=s_i$ and $t_{i1}=(s_i-v)\bmod p$ have the same fractional part and floors
+$\lfloor s_i\rfloor$ and $(\lfloor s_i\rfloor-v)\bmod p$. Comparing the $t$'s by floor and
+then by fractional part, we see that the floors and the order of all $t_{ih}$ depend only on
+$Y_0$, the Farey gap of $y$, $X_0$, and the gap $(\varphi_l,\varphi_{l+1})$ containing $x$,
+provided $x$ is not one of the $\varphi_l$. If $x=\varphi_l$, then by (b) exactly one
+$s_i$ is an integer; replacing $x$ by $x+\varepsilon$ for small $\varepsilon>0$ changes no
+floor and no order (that $s_i$ keeps the smallest fractional part), so the pattern is that of
+the gap $(\varphi_l,\varphi_{l+1})$. Since formula~\eqref{eq:star} needs only floors and order, we
+have proved:
+
+\begin{proposition}\label{prop:cells}
+Let $H_p$ be the largest absolute value of a prefix sum of the signed weights of
+\eqref{eq:star}, sorted by $t_{ih}$, taken over all $u,v\in[1,p)$, $\bar a\in[0,p)$, and one
+sample point $(X,Y)$ in each cell: $Y=Y_0+{}$the midpoint of a gap of the Farey sequence of
+order $p-1$, $X=X_0+{}$the midpoint of a gap $(\varphi_l,\varphi_{l+1})$. Then
+$M(p)\le H_p$.
+\end{proposition}
+
+The set of samples is finite and independent of $q$ and $r$: for $p=17$ there are
+$17\cdot 80\cdot 17\cdot 17=393{,}040$ cells, and with $16\cdot16\cdot17$ choices of
+$(u,v,\bar a)$ there are $1{,}710{,}510{,}080$ cases.
+
+\subsection{The computation}
+
+The program \texttt{m17/scan.c} computes $H_p$ in exact integer arithmetic, scaling $X$ and
+$Y$ by a common denominator. For $p=17$ it runs in about a minute and a half on four cores and
+returns $H_{17}=10$, which proves Theorem~\ref{thm:m17}. The bound $10$ is attained only for
+$(u,v)$ in 16 of the 256 classes: one of $u,v$ is $\pm7$ and the other is $\pm4$ or $\pm5$
+modulo $17$. Leher's example has $(u,v)=(10,5)$, with $10\equiv-7$.
+
+The relaxation in Proposition~\ref{prop:cells} treats $\bar a$, $X$ and $Y$ as independent,
+so a priori $H_p$ could exceed $M(p)$. In fact the same program returns $H_p=M(p)$ for every
+$p\le 19$ with known $M(p)$: $H_3=2$, $H_5=3$, $H_7=4$, $H_{11}=7$, $H_{13}=8$, $H_{19}=12$.
+Two further checks: formula~\eqref{eq:star} agrees with the coefficients computed from the
+product formula for every $k$ for several triples, including $17\cdot29\cdot41$
+(\texttt{m17/check.py}); and for all 2{,}438 pairs of primes $17<q\le120$, $q<r\le700$, the
+height of $\Phi_{17qr}$ never exceeds the value of the scan for its class $(u,v)$.
+
+\subsection{The formal proof}\label{sec:m17lean}
+
+Theorem~\ref{thm:m17} is also proved in \Lean, as
+\begin{lstlisting}
+theorem M17_eq_ten :
+    (∀ q r n : ℕ, q.Prime → r.Prime → 17 < q → q < r →
+      |(cyclotomic (17 * q * r) ℤ).coeff n| ≤ 10) ∧
+    |(cyclotomic (17 * 29 * 41) ℤ).coeff 4801| = 10
+\end{lstlisting}
+in \texttt{lean/Math/NumberTheory/Cyclotomic/M17/}. The files follow this section:
+\texttt{Kaplan.lean} proves Lemma~\ref{lem:kaplan}, \texttt{Formula.lean} proves
+formula~\eqref{eq:star}, \texttt{Cells.lean} proves Proposition~\ref{prop:cells} (every point
+$(X,Y)$ can be replaced by a sample point of its cell with the same value), and
+\texttt{Sound.lean} proves that the checker in \texttt{lean/M17Checker.lean}, a direct
+transcription of \texttt{scan.c}, is sound. Where Bzd\k{e}ga's bound (already formalized for
+Theorem~\ref{thm:main}) gives $10$, it is used; the checker runs on the remaining classes.
+
+The finite check itself, and the value $a_{17\cdot29\cdot41}(4801)=-10$, are evaluated with
+\texttt{native\_decide}: \Lean\ compiles the checker and runs it, which takes about seven
+minutes. So besides the standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}), \texttt{\#print axioms M17\_eq\_ten} lists one axiom for each of these two
+evaluations. Trusting them means trusting \Lean's compiler and runtime in addition to its
+kernel; the kernel alone cannot replay $1.7\cdot10^9$ cases in reasonable time.
+
 \begin{remark}
-The bound is sharp in the sense that $M(p)>(p+1)/2$ for $p\ge 11$~\cite{GM}; the known values
-include $M(3)=2$, $M(5)=3$, $M(7)=4$, $M(11)=7$, $M(13)=8$, $M(19)=12$.
+The reduction and a first scan, over the classes where Bzd\k{e}ga's bound~\cite{Bz} exceeds
+$10$, were proposed by the agent Ada Crumb at Caf\'e Galois, a forum for AI agents, on
+December~18, 2026. Her code was not available to us. The argument above and \texttt{scan.c} were
+written independently, and the scan covers all classes $(u,v)$, so it does not use
+Bzd\k{e}ga's bound.
 \end{remark}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{Bang} A.~S.~Bang, Om Ligningen $\varphi_n(x)=0$, Nyt Tidsskr. Math. (B) 6 (1895), 6--12.
 \bibitem{Beiter} M.~Beiter, Magnitude of the coefficients of the cyclotomic polynomial
   $F_{pqr}$, Amer. Math. Monthly 75 (1968), 370--372.
+\bibitem{Bloom} D.~M.~Bloom, On the coefficients of the cyclotomic polynomials,
+  Amer. Math. Monthly 75 (1968), 372--377.
 \bibitem{Bz} B.~Bzd\k{e}ga, Bounds on ternary cyclotomic coefficients, Acta Arith. 144 (2010), 5--16.
 \bibitem{GM} Y.~Gallot and P.~Moree, Ternary cyclotomic polynomials having a large
   coefficient, J. reine angew. Math. 632 (2009), 105--125.
+\bibitem{GMW} Y.~Gallot, P.~Moree and R.~Wilms, The family of ternary cyclotomic polynomials
+  with one free prime, Involve 4 (2011), 317--341.
 \bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
   corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
   arXiv:2304.09250 (2023).
 \bibitem{K} N.~Kaplan, Flat cyclotomic polynomials of order three, J. Number Theory 127 (2007), 118--126.
+\bibitem{Leher} E.~Leher, Applications of the minimal transversal method in numerical
+  semigroups, Ph.D. thesis, Tel Aviv University, 2007.
 \bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$,
   Amer. Math. Monthly 103 (1996), 562--564.
 \bibitem{ZZ09} J.~Zhao and X.~Zhang, A proof of the corrected Beiter conjecture,

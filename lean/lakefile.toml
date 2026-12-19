@@ -12,3 +12,7 @@ rev = "9f659297fdbcaf0ed43b61b189508b40074301c4"
 
 [[lean_lib]]
 name = "Math"
+
+[[lean_lib]]
+name = "M17Checker"
+precompileModules = true
