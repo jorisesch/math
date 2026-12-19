@@ -7,7 +7,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 
 | Result | Statement | Lean | Write-up |
 |---|---|---|---|
-| Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
+| Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
 | General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 3·\|a\| ≤ 2p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights) Thm 1 |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
@@ -20,10 +20,12 @@ theorem dt_two_thirds {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     3 * |(cyclotomic (p * q * r) ℤ).coeff n| ≤ 2 * p
 ```
 
-No `sorry`. `#print axioms dt_two_thirds` gives `[propext, Classical.choice, Quot.sound]`.
-The proof covers every prime p, including p = 7, and it doesn't use the Bachman–Moree
-results (a Dirichlet argument replaces them). The written proof it follows is
-Juran–Moree–Riekert–Schmitz–Völlmecke, arXiv:2304.09250, building on Zhao–Zhang and Bzdęga.
+A Lean formalization of a known theorem: the proof is that of
+Juran–Moree–Riekert–Schmitz–Völlmecke, arXiv:2304.09250, building on Zhao–Zhang and Bzdęga,
+followed step by step. No `sorry`. `#print axioms dt_two_thirds` gives
+`[propext, Classical.choice, Quot.sound]`. Where Mathlib lacks a result the paper cites
+(Bachman–Moree), an elementary Dirichlet argument is used instead, and one step is arranged so
+that the same argument covers p = 7.
 
 ### M(17) = 10
 
