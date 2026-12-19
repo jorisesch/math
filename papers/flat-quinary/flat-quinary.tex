@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{No flat $\Phi_{pqrst}$ over small or flat bases $pqrs$}
+\author{Joris (github.com/jorisesch), with Claude (Anthropic)}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A cyclotomic polynomial is flat if all its coefficients lie in $\{-1,0,1\}$. Flat
+$\Phi_{pqr}$ and $\Phi_{pqrs}$ (distinct odd primes) are known in infinite families; no flat
+$\Phi_{pqrst}$ is known, and Elder conjectured that none exists. Earlier searches checked
+$pqrst<10^8$. We check, for every prime $t>s$ at once, all bases $pqrs<10^5$ and the eleven
+flat bases $pqrs<2.5\cdot10^6$, including Kaplan's $3\cdot5\cdot31\cdot929$: no
+$\Phi_{pqrst}$ with these four smallest primes is flat. The check rests on an exact formula
+for the coefficients of $\Phi_{mt}$ in which only $t\bmod m$ enters. We also note that two of
+Elder's conjectures together with his non-flatness theorem imply that no flat $\Phi_{pqrst}$
+exists, and we confirm Elder's characterization of flat $\Phi_{pqrs}$ for all $s$ when
+$pqr<20000$.
+\end{abstract}
+
+\section{Background}
+
+Write $\Phi_n(x)=\sum_k a_n(k)x^k$ and $A(n)=\max_k|a_n(k)|$. Since $A(2n)=A(n)$ and
+$A(n)=A(\operatorname{rad} n)$, it is enough to study odd squarefree $n$; the number of prime
+factors is the \emph{order}. Order $\le2$ is always flat. Order three: $\Phi_{pqr}$ is flat for
+$r\equiv\pm1\pmod{pq}$ (Kaplan~\cite{K07}), with more families since. Order four:
+Kaplan~\cite{K10} proved $\Phi_{3\cdot5\cdot31\cdot s}$ flat for primes $s\equiv-1\pmod{465}$,
+and Elder~\cite{E12} proved $\Phi_{pqrs}$ flat whenever
+\[
+  q\equiv-1\pmod p,\qquad r\equiv\pm1\pmod{pq},\qquad s\equiv\pm1\pmod{pqr}.\tag{E}
+\]
+Order five: none is known. Arnold and Monagan~\cite{AM} computed many $\Phi_n$; according to
+Elder, every $\Phi_{pqrst}$ with $pqrst<10^8$ is non-flat, and Arnold--Monagan's smallest height
+of order five is $2$, e.g.\ $A(3\cdot5\cdot29\cdot1741\cdot1514671)=2$~\cite{AM}. Elder made three
+conjectures and proved one theorem that we use:
+
+\begin{conjecture}[Elder~\cite{E12}; suggested by Kaplan~\cite{K10}]\label{conj:A}
+If $p<q<r<s$ are odd primes and $\Phi_{pqrs}$ is flat, then (E) holds.
+\end{conjecture}
+
+\begin{conjecture}[Elder]\label{conj:B}
+If $A(n)>1$ and $\ell$ is a prime, then $A(n\ell)>1$.
+\end{conjecture}
+
+\begin{conjecture}[Elder]\label{conj:C}
+No $\Phi_{pqrst}$ is flat.
+\end{conjecture}
+
+\begin{theorem}[Elder~\cite{E12}, Thm.~50]\label{thm:elder}
+If $p<q<r<s<t$ are odd primes with $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$ and
+$t\equiv\pm1\pmod{pqrs}$, then $A(pqrst)>1$.
+\end{theorem}
+
+Sanna's survey~\cite{Sanna} lists no progress on order five beyond Bzd\k{e}ga's upper bound
+for $A(pqrst)$.
+
+\section{The class formula}
+
+Let $m>1$ be odd and squarefree and let $\psi_m(x)=(1-x^m)/\Phi_m(x)$, a polynomial of degree
+$m-\varphi(m)<m$ with integer coefficients. For a residue $c$ modulo $m$ let $\hat\psi_m(c)$ be
+the coefficient of $x^{c'}$ in $\psi_m$, where $c'\in[0,m)$ and $c'\equiv c$.
+
+\begin{lemma}\label{lem:formula}
+Let $t$ be a prime not dividing $m$ and $u=t\bmod m$. For $k\ge0$ and $0\le c<t$,
+\[
+  a_{mt}(tk+c)=\sum_{j=0}^{k} a_m(k-j)\,\hat\psi_m(uj+c).
+\]
+In particular, if $t>m$, the set of coefficients of $\Phi_{mt}$, and so $A(mt)$, depends only on
+$u$.
+\end{lemma}
+
+\begin{proof}
+$\Phi_{mt}(x)=\Phi_m(x^t)/\Phi_m(x)=\Phi_m(x^t)\,\psi_m(x)\sum_{l\ge0}x^{lm}$. The coefficient
+of $x^n$ is
+\[
+  \sum_{i:\,ti\le n}a_m(i)\sum_{l\ge0}[x^{n-ti-lm}]\psi_m ,
+\]
+and the inner sum is
+$\hat\psi_m(n-ti)$ because $\deg\psi_m<m$. For $n=tk+c$ with $0\le c<t$ the condition
+$ti\le n$ is $i\le k$; put $j=k-i$ and use $t\equiv u$. If $t>m$, then $c$ runs over all
+residues modulo $m$ for every $k$, so the right-hand sides, over all $k$ and $c$, form a set
+that depends only on $u$.
+\end{proof}
+
+The second statement is a form of Kaplan's periodicity~\cite{K07}. The identity holds for every
+$n\ge0$, beyond the degree too (there both sides vanish), so every value of the right-hand side
+is a coefficient of $\Phi_{mt}$.
+
+\section{The search}
+
+For a base $m=pqrs$ ($p<q<r<s$) we decide flatness of $\Phi_{mt}$ for every prime $t>s$:
+\begin{itemize}
+\item $t>m$: for each $u\in[1,m)$ with $\gcd(u,m)=1$ we accumulate
+  $R_k(d)=\sum_{i\le k}a_m(i)\hat\psi_m(d-ui)$ over $k$; every entry is a coefficient
+  $a_{mt}(tk+c)$ with $c\equiv d-uk$, so the class is non-flat as soon as one entry leaves
+  $\{-1,0,1\}$. Each residue class contains primes (Dirichlet), and no class is skipped.
+\item $s<t<m$: the same accumulation, with only the entries $c=(d-uk)\bmod m<t$ checked, for
+  every prime $t$ in the range.
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+Let $p<q<r<s<t$ be odd primes. Then $\Phi_{pqrst}$ is not flat in each of these cases:
+\begin{enumerate}
+\item $pqrs<10^5$ (all $2053$ quadruples);
+\item $(p,q,r,s)$ is one of the eleven quadruples satisfying (E) with $pqrs<2.5\cdot10^6$:
+  $3\cdot5\cdot31\cdot929$, $3\cdot5\cdot29\cdot1741$, $3\cdot5\cdot31\cdot1861$,
+  $3\cdot5\cdot29\cdot2609$, $3\cdot5\cdot31\cdot2789$, $3\cdot5\cdot31\cdot2791$,
+  $3\cdot5\cdot61\cdot1831$, $3\cdot5\cdot31\cdot3719$, $3\cdot5\cdot29\cdot4349$,
+  $3\cdot5\cdot31\cdot4649$, $3\cdot5\cdot31\cdot4651$.
+\end{enumerate}
+\end{theorem}
+
+Each case covers infinitely many $n$, all $t$ at once; the earlier search covered
+$pqrst<10^8$. Case~1 bases are themselves non-flat (the smallest flat quaternary $n$ is
+$431985=3\cdot5\cdot31\cdot929$), so case~1 also confirms Conjecture~\ref{conj:B} for
+$n=pqrs<10^5$ and $\ell$ larger than every prime of $n$. By Arnold--Monagan's data (every flat $\Phi_{pqrs}$ with $pqrs<5\cdot10^6$ satisfies (E), as
+reported by Elder), case~2 covers every flat quaternary base below $2.5\cdot10^6$.
+
+\paragraph{Checks.} The class formula was compared with a direct computation of
+$\Phi_n=\prod_{d\mid n}(1-x^d)^{\mu(n/d)}$ on $n=1155\cdot t$ for $t=13,1163,1171,1181,2311$
+(heights $23,56,35,76,9$), on $3\cdot5\cdot7\cdot31$ and on $3\cdot5\cdot31\cdot929$
+(height $1$). Run on three-prime bases, the same program searches order four; for base $465$
+it finds exactly the classes $u=\pm1$, Kaplan's and Elder's families. Over all bases it gives:
+
+\begin{proposition}\label{prop:four}
+Conjecture~\ref{conj:A} holds whenever $pqr<20000$: for odd primes $p<q<r<s$ with
+$pqr<20000$, $\Phi_{pqrs}$ is flat if and only if (E) holds.
+\end{proposition}
+
+Indeed, over the $1796$ triples with $pqr<20000$ the flat classes are exactly $s\equiv\pm1
+\pmod{pqr}$ for the $71$ triples with $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$, and no
+prime $s$ with $r<s<pqr$ gives a flat $\Phi_{pqrs}$. This covers every $s$, where Arnold and
+Monagan's data cover $pqrs<5\cdot10^6$.
+
+\section{A conditional proof}
+
+\begin{proposition}
+Conjectures~\ref{conj:A} and~\ref{conj:B} imply Conjecture~\ref{conj:C}.
+\end{proposition}
+
+\begin{proof}
+Let $p<q<r<s<t$ be odd primes with $\Phi_{pqrst}$ flat. By Conjecture~\ref{conj:B}, each
+product of four of the primes gives a flat polynomial, in particular $pqrs$, $pqrt$ and
+$pqst$. Conjecture~\ref{conj:A} for $pqrs$ gives $r\equiv\pm1\pmod{pq}$ and
+$s\equiv\pm1\pmod{pqr}$; for $pqrt$ it gives $t\equiv\varepsilon_1\pmod{pqr}$ and for $pqst$
+it gives $t\equiv\varepsilon_2\pmod{pqs}$, with $\varepsilon_i=\pm1$. Then
+$\varepsilon_1\equiv\varepsilon_2\pmod{pq}$ and $pq>2$, so $\varepsilon_1=\varepsilon_2$ and
+$t\equiv\varepsilon_1\pmod{pqrs}$. Theorem~\ref{thm:elder} now gives $A(pqrst)>1$, a
+contradiction.
+\end{proof}
+
+Elder remarks that Conjectures~\ref{conj:B} and~\ref{conj:C} together bound the order of a flat
+cyclotomic polynomial by four (a flat $\Phi_n$ of order $\ge5$ would, by
+Conjecture~\ref{conj:B}, have a flat divisor $\Phi_{pqrst}$). By the proposition the same
+bound follows from Conjectures~\ref{conj:A} and~\ref{conj:B} alone. Arnold--Monagan's height-2
+example above is Elder's family: $1514671\equiv1\pmod{3\cdot5\cdot29\cdot1741}$.
+
+\section{What is checked, and how}
+
+Code in \texttt{code/}: \texttt{q5.c} (the search; with three primes it searches order four),
+\texttt{direct.c} (heights from the product formula), \texttt{hclass.c} (full heights from
+Lemma~\ref{lem:formula}), the base lists and outputs. Case~1 takes about $3$ minutes on four
+cores, case~2 about $90$ minutes, Proposition~\ref{prop:four} under $2$ minutes.
+Theorem~\ref{thm:main} and Proposition~\ref{prop:four} are computer-assisted and not checked in
+Lean.
+
+\begin{thebibliography}{9}
+\bibitem{AM} A.~Arnold and M.~Monagan, Calculating cyclotomic polynomials, Math. Comp. 80
+  (2011), 2359--2379.
+\bibitem{E12} S.~Elder, Flat cyclotomic polynomials: a new approach, arXiv:1207.5811 (2012).
+\bibitem{K07} N.~Kaplan, Flat cyclotomic polynomials of order three, J. Number Theory 127
+  (2007), 118--126.
+\bibitem{K10} N.~Kaplan, Flat cyclotomic polynomials of order four and higher, Integers 10
+  (2010), A30, 357--363.
+\bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
+  (2022), 469--494; arXiv:2111.04034.
+\end{thebibliography}
+\end{document}

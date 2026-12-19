@@ -1,0 +1,11 @@
+3 5 31 929 m=431985 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 29 1741 m=757335 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 31 1861 m=865365 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 29 2609 m=1134915 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 31 2789 m=1296885 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 31 2791 m=1297815 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 61 1831 m=1675365 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 31 3719 m=1729335 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 29 4349 m=1891815 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 31 4649 m=2161785 A(m)=1 flatclasses=0 flat_small_t=0
+3 5 31 4651 m=2162715 A(m)=1 flatclasses=0 flat_small_t=0

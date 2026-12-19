@@ -10,6 +10,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | not yet (computer-assisted, C) | [`papers/quaternary-heights`](papers/quaternary-heights) |
+| No flat Φ_pqrst over small or flat bases (five primes) | For odd primes p < q < r < s < t, Φ_pqrst has a coefficient outside {−1, 0, 1} whenever pqrs < 10^5, or pqrs is one of the 11 flat quaternary bases below 2.5·10^6 (all t at once) | not yet (computer-assisted, C) | [`papers/flat-quinary`](papers/flat-quinary) |
 
 ### Gallot–Moree bound
 
