@@ -1,0 +1,14 @@
+P=15 D=8 farey=23 distinct (w,v) pairs=1006
+r = 1 mod 15: sup 7
+r = 2 mod 15: sup 9
+r = 4 mod 15: sup 10
+r = 7 mod 15: sup 9
+r = 8 mod 15: sup 9
+r = 11 mod 15: sup 10
+r = 13 mod 15: sup 9
+r = 14 mod 15: sup 7
+p=3 q=5 cell-scan sup |a| = 10  (pair 355 r=4 s=11 sbar=0 B0=1 n=4 Z=2 val=10)
+
+real	0m21.125s
+user	1m24.170s
+sys	0m0.016s

@@ -9,6 +9,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §4 |
+| M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | not yet (computer-assisted, C) | [`papers/quaternary-heights`](papers/quaternary-heights) |
 
 ### Gallot–Moree bound
 
@@ -69,3 +70,14 @@ lake build
 ```
 
 With the Mathlib cache, the build takes a couple of minutes.
+
+### M(3,5) = 10 and M(3,7) = 14
+
+The largest coefficient of a cyclotomic polynomial with four prime factors 3·5·r·s is 10 in
+absolute value (reached at 3·5·71·1039), and for 3·7·r·s it is 14 (reached at 3·7·139·4801).
+The proof is an exact coefficient formula with both large primes free, proved on paper, plus a
+finite search over residue and Farey-cell patterns that is independent of r and s
+([`papers/quaternary-heights/code/cells.c`](papers/quaternary-heights/code/cells.c), about a
+minute for (3,5) and 18 minutes for (3,7) on four cores). Not yet in Lean. The paper also gives
+the best height for each class of r mod 15 and mod 21, and lower bounds and conjectures for
+other (p, q).

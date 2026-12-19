@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The largest coefficients of $\Phi_{3\cdot5\cdot r\cdot s}$ and $\Phi_{3\cdot7\cdot r\cdot s}$}
+\author{Joris (github.com/jorisesch), with Claude (Anthropic)}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For odd primes $p<q$ let $M(p,q)$ be the largest absolute value of a coefficient of a
+cyclotomic polynomial $\Phi_{pqrs}$, over all primes $q<r<s$. Bloom's bound shows that
+$M(p,q)$ is finite, and Bzd\k{e}ga's argument gives $M(p,q)\le\frac23p^3q$ now that the
+ternary bound $2p/3$ is proved. No exact value of $M(p,q)$ seems to be known. We prove, with a
+reduction to a finite computation, that $M(3,5)=10$ and $M(3,7)=14$. The reduction rests on an
+exact formula for the coefficients of $\Phi_{pqrs}$ in which both large primes are free. It also
+shows that for $r$ large the best height over $s$ depends only on $r \bmod pq$, and we give
+the values for each residue class. For $q=11,13,17,19$ and for $p=5,7$ we give lower bounds and
+conjectures.
+\end{abstract}
+
+\section{Results}
+
+Write $\Phi_n(x)=\sum_k a_n(k)x^k$ and $A(n)=\max_k|a_n(k)|$, the \emph{height} of $\Phi_n$. For
+odd primes $p<q$ put
+\[
+  M(p,q)=\sup\{A(pqrs) : r,s \text{ primes},\ q<r<s\}.
+\]
+Bloom~\cite{Bloom} proved $A(pqrs)\le p(p-1)(pq-1)$, so $M(p,q)<\infty$. Bzd\k{e}ga~\cite{Bz12}
+showed $A(pqrs)\le \varepsilon_3\,p^3q$, where $\varepsilon_3$ is the best constant in
+$A(pqr)\le\varepsilon_3 p$; the ternary bound $A(pqr)\le 2p/3$ (Gallot--Moree's corrected Beiter
+conjecture, proved in~\cite{JMRSV} and formally in the companion paper
+\emph{ternary-two-thirds}) gives $M(p,q)\le\frac23p^3q$. Quaternary cyclotomic polynomials can
+be flat: Kaplan~\cite{K10} showed $A(3\cdot5\cdot31\cdot s)=1$ for every prime
+$s\equiv-1\pmod{465}$. We are not aware of any exact value of $M(p,q)$ in the literature; the
+survey~\cite{Sanna} lists none.
+
+\begin{theorem}\label{thm:main}
+$M(3,5)=10$ and $M(3,7)=14$. That is, every coefficient of $\Phi_{15rs}$ ($5<r<s$ primes) lies
+in $[-10,10]$, every coefficient of $\Phi_{21rs}$ ($7<r<s$) lies in $[-14,14]$, and both bounds
+are attained: $A(3\cdot5\cdot71\cdot1039)=10$ and $A(3\cdot7\cdot139\cdot4801)=14$.
+\end{theorem}
+
+For comparison, the general bounds are $90$ and $126$. The proof (Sections~\ref{sec:formula}
+and~\ref{sec:cells}) reduces the statement to a finite search, independent of $r$ and $s$,
+that takes about a minute for $(3,5)$ and $18$ minutes for $(3,7)$ on four cores.
+
+The same search gives the best height in each residue class. Since Section~\ref{sec:cells} needs only one of
+the two large primes, call it $r$, to exceed $D=(p-1)(q-1)$, it bounds $A(pqrs)$ for all primes
+$r>D$ in a given class mod $pq$ and all primes $s\ne r$ above $q$:
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$r \bmod 15$ & $\pm1$ & $\pm2$ & $\pm4$ & $\pm7$ & & \\
+largest $|a_{15rs}(n)|$ & 7 & 9 & 10 & 9 & & \\
+\midrule
+$r\bmod 21$ & $\pm1$ & $\pm2$ & $\pm4$ & $\pm5$ & $\pm8$ & $\pm10$\\
+largest $|a_{21rs}(n)|$ & 9 & 10 & 12 & 12 & 14 & 11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A direct computation over all primes $s$ (Section~\ref{sec:data}) agrees: for every prime
+$71\le r<1000$, $\max_s A(15rs)$ is $7,9,10,9$ according as $r\equiv\pm1,\pm2,\pm4,\pm7 \pmod{15}$.
+In both cases the maximum sits at the residues with $r^2\equiv1$, $r\not\equiv\pm1$.
+
+\section{A formula with both large primes free}\label{sec:formula}
+
+Fix odd primes $p<q$ and put $P=pq$, $f=\Phi_P$, $D=\deg f=(p-1)(q-1)$, and
+\[
+  g(y)=\frac{(1-y^p)(1-y^q)}{1-y}=(1+y+\dots+y^{p-1})(1-y^q),
+\]
+a polynomial of degree $p+q-1<P$ with coefficients $g_j\in\{-1,0,1\}$. Since
+$f(y)=\frac{(1-y)(1-y^P)}{(1-y^p)(1-y^q)}$, we have $1/f(y)=g(y)/(1-y^P)$ as power series.
+For a residue $c$ mod $P$ write $g(c)$ for $g_{c'}$, where $c'\in[0,P)$ represents $c$.
+
+\begin{theorem}\label{thm:formula}
+Let $r\ne s$ be primes not dividing $P$, and $n\ge0$. For $0\le e\le D$ write
+$n-e=rA_e+sB_e$ with $0\le B_e<r$ (so $A_e\in\mathbb Z$). Then
+\[
+  a_{Prs}(n)=\sum_{\substack{0\le e\le D\\ A_e\ge0}} f_e\sum_{k=0}^{\lfloor A_e/s\rfloor}
+  g(A_e-sk)\,H_k(B_e),\qquad H_k(B)=\sum_{t=0}^{\min(k,D)} f_t\,g\bigl(B+r(k-t)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+For $n$ coprime to $rs$ one has $\Phi_{nrs}(x)=\Phi_n(x)\Phi_n(x^{rs})/(\Phi_n(x^r)\Phi_n(x^s))$.
+With $1/f=g/(1-y^P)$,
+\[
+  \Phi_{Prs}(x)=\frac{f(x)\,f(x^{rs})\,g(x^r)\,g(x^s)}{(1-x^{Pr})(1-x^{Ps})}.
+\]
+So $a_{Prs}(n)$ is the sum of $f_e f_t g_j g_l$ over all $e,t,j,l,\alpha,\beta\ge0$ with
+$e+rst+r(j+P\alpha)+s(l+P\beta)=n$. Fix $e$. The solutions of $rX+sY=n-e$ with $Y\ge0$ are
+$X=A_e-sk$, $Y=B_e+rk$ ($k\ge0$), and $X\ge0$ iff $k\le\lfloor A_e/s\rfloor$ (none if
+$A_e<0$). Put $X=j+P\alpha$ and $Y=l+P\beta+rt$. Summing $g_j$ over $j+P\alpha=X$ gives $g(X)$,
+because $\deg g<P$. Summing $f_tg_l$ over $l+P\beta=Y-rt\ge0$ gives
+$\sum_{t:\,rt\le Y}f_t\,g(Y-rt)$, and $rt\le B_e+rk$ iff $t\le k$ because $B_e<r$.
+\end{proof}
+
+Note that $H_k(B)$ depends only on $k$, $B\bmod P$ and $r\bmod P$, and $g(A_e-sk)$ only on
+$A_e\bmod P$, $s\bmod P$ and $k$. Also $\lfloor A_e/s\rfloor<D$ whenever $a_{Prs}(n)$ can be
+nonzero, since $n\le\deg\Phi_{Prs}=D(r-1)(s-1)$. The formula was checked against the
+coefficients of $\Phi_{Prs}$ computed directly, coefficient by coefficient, for ten quadruples
+including $3\cdot5\cdot31\cdot929$ (all $222\,721$ coefficients) and cases with $r>s$
+(\texttt{code/check\_formula.py}).
+
+\section{Reduction to finitely many cells}\label{sec:cells}
+
+$\Phi_{Prs}$ is symmetric in $r$ and $s$; we only assume $r>D$.
+
+Let $\bar s\in[1,r)$ be the inverse of $s$ mod $r$, $\sigma=\bar s/r$, and $x_e=B_e/r$. Since
+$B_e\equiv(n-e)\bar s\pmod r$, $x_e=\{x_0-e\sigma\}$ and $B_e=B_0-e\bar s+rw_e$ with
+$w_e=-\lfloor x_0-e\sigma\rfloor$. Hence, modulo $P$,
+\[
+  B_e\equiv B_0-e\bar s+r\,w_e,\qquad A_e\equiv r^{-1}(n-e-sB_e).
+\]
+Further $A_e/s=(n-e)/(rs)-x_e=z+e\sigma'-w_e$ with $z=n/(rs)-x_0$ and
+$\sigma'=\sigma-\frac1{rs}=\tau/s$, $\tau=(s\bar s-1)/r\ge1$. So
+$\lfloor A_e/s\rfloor=\lfloor z\rfloor+\lfloor\{z\}+e\sigma'\rfloor-w_e$.
+
+\begin{lemma}\label{lem:cell}
+Let $\mathcal F$ be the Farey fractions of order $D$ in $[0,1]$. Neither $\sigma$ nor $\sigma'$ is
+in $\mathcal F$, and no element of $\mathcal F$ lies between them.
+\end{lemma}
+
+\begin{proof}
+$\sigma=j/d$ with $d\le D<r$ would give $r\mid d\bar s$, impossible. If $\sigma'=j/d$ then
+$s\mid d\tau$; but $r\tau=s\bar s-1\equiv-1\pmod s$, so $s\nmid\tau$, and $d<s$. If
+$\sigma'<j/d<\sigma$ then $d\tau r<jrs<d\tau r+d$, so $d\tau<js<d\tau+d/r<d\tau+1$, impossible.
+\end{proof}
+
+On an open interval $I$ between consecutive Farey fractions of order $D$, the numbers
+$\lfloor e\sigma\rfloor$ ($0\le e\le D$) are constant and the fractional parts $\{e\sigma\}$ are
+distinct and in a fixed order. Now $\lfloor x_0-e\sigma\rfloor=-\lfloor e\sigma\rfloor-[x_0<\{e\sigma\}]$
+and $\lfloor\zeta+e\sigma'\rfloor=\lfloor e\sigma'\rfloor+[\zeta\ge1-\{e\sigma'\}]$ with
+$\zeta=\{z\}$. By Lemma~\ref{lem:cell}, $\sigma$ and $\sigma'$ lie in the same interval $I$. So
+the two sequences $(w_e)_{e\le D}$ and $(\lfloor\zeta+e\sigma'\rfloor)_{e\le D}$ are those
+produced by one rational $\sigma^*\in I$ (we take the midpoint), one $x_0^*$ in one of the
+half-open intervals cut out of $[0,1)$ by the points $\{e\sigma^*\}$, and one $\zeta^*$ in one
+of the half-open intervals cut out by the points $1-\{e\sigma^*\}$ (taking the midpoints
+again: the patterns only depend on the interval).
+
+Therefore $a_{Prs}(n)$ equals the value of the right side of Theorem~\ref{thm:formula},
+written through $(A_e\bmod P, B_e\bmod P,\lfloor A_e/s\rfloor)$, at some
+\emph{pattern}: a Farey interval, an $x_0$-cell, a $\zeta$-cell, an integer $Z=\lfloor z\rfloor$,
+units $r,s\bmod P$, and arbitrary residues $\bar s,B_0,n\bmod P$. Since $w_0=0$,
+$Z=\lfloor A_0/s\rfloor<D$; and if $Z<-D-1$ then every $\lfloor A_e/s\rfloor<0$ and the
+coefficient is $0$. The program tries $-D-2\le Z<D+P+4$, which covers all of these. The set of patterns is
+finite and does not depend on $r$ or $s$; it may contain patterns that no actual $(r,s,n)$
+produces, which only weakens the bound, never the proof.
+
+\begin{proposition}\label{prop:scan}
+For $(p,q)=(3,5)$ the largest $|a|$ over all patterns is $10$; for $(3,7)$ it is $14$.
+\end{proposition}
+
+This is the output of \texttt{code/cells.c} ($(3,5)$: $D=8$, 1006 distinct pairs of
+sequences and $216\,000$ residue tuples; $(3,7)$: $D=12$, 4326 pairs,
+$1.33\cdot10^6$ residue tuples). The program also reports the maximum for each $r\bmod P$, which
+gives the table in Section~1.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $p=3$, $q\in\{5,7\}$, and $r\ne s$ primes above $q$. At most one of them is at most
+$D$, because there is only one prime in $(q,D]$ ($7$ for $q=5$, $11$ for $q=7$); call the
+other one $r$. So
+Section~\ref{sec:cells} applies and Proposition~\ref{prop:scan} gives the upper bound. The two
+examples, computed directly (\texttt{code/h4.c}), give the lower bound.
+\end{proof}
+
+\section{Data and conjectures}\label{sec:data}
+
+For fixed $p,q,r$ with $m=pqr$, Theorem~\ref{thm:formula}'s one-prime analogue
+\[
+  a_{ms}(n)=\sum_{0\le i\le n/s} a_m(i)\,\psi\bigl((n-si)\bmod m\bigr),\qquad
+  \psi=f(x)\,g(x^r)=\frac{(1-x)(1-x^{pq})(1-x^{pr})(1-x^{qr})}{(1-x^p)(1-x^q)(1-x^r)}
+\]
+(valid for any prime $s\nmid m$) shows that the coefficient set of $\Phi_{ms}$ depends only on
+$s\bmod m$ when $s>m$ (Kaplan~\cite{K10}), and gives $\max_sA(pqrs)$ exactly for one $r$
+in $O(m^2)$ steps per class (\texttt{code/ms.c}, checked against direct computation for all 192
+primes $s<1200$ with $r=7$). The largest values found:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$(p,q)$ & largest $A(pqrs)$ found & $r$ searched & reached at\\
+\midrule
+$(3,5)$ & 10 (proved) & $r<1000$ & $r\equiv\pm4 \bmod 15$\\
+$(3,7)$ & 14 (proved) & $r<420$ & $r\equiv\pm8 \bmod 21$\\
+$(3,11)$ & 22 & $r<260$ & $r\equiv\pm10 \bmod 33$\\
+$(3,13)$ & 25 & $r<520$ & $r\equiv\pm14 \bmod 39$\\
+$(3,17)$ & 33 & $r<230$ & \\
+$(3,19)$ & 37 & $r<210$ & \\
+$(5,7)$ & 43 & $r<200$ & \\
+$(5,11)$ & 43 & $r<130$ & \\
+$(7,11)$ & 104 & $r<90$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{conjecture}
+$M(3,11)=22$ and $M(3,13)=25$. For every $p<q$, $\max_sA(pqrs)$ depends only on $r\bmod pq$
+once $r$ is large, and $M(p,q)$ is attained at residues with $r^2\equiv1\pmod{pq}$,
+$r\not\equiv\pm1$.
+\end{conjecture}
+
+The rows for $(5,7)$, $(5,11)$ and $(7,11)$ were still rising at the end of the search and are
+only lower bounds. For $p=3$ the values stay near $2q$, about one ninth of the
+$\frac23p^3q$ bound. The cell method of Section~\ref{sec:cells} decides any single $(p,q)$ in
+principle; its cost grows roughly like $D^3\varphi(P)^2P^3$, so $(3,11)$ needs a better
+organised search.
+
+\section{What is checked, and how}
+
+The upper bound rests on: Theorem~\ref{thm:formula} (proved above, and checked numerically);
+Lemma~\ref{lem:cell} and the cell argument (proved above); and the program \texttt{cells.c},
+which enumerates the patterns with exact integer arithmetic. The per-class maxima it reports
+agree with the independent direct computation for every class and every prime $71\le r<1000$
+($p,q=3,5$), and for $(3,7)$ including a class ($r\equiv\pm5$, value 12) where the maximum is
+reached only for some $r$ (e.g.\ $r=257$), as expected when the extremal cell is thin. The
+finite search is not yet checked in Lean; the Lean route of the companion paper's $M(17)$
+proof (formula in Lean, the search by \texttt{native\_decide}) applies.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom} D.~M.~Bloom, On the coefficients of the cyclotomic polynomials,
+  Amer. Math. Monthly 75 (1968), 372--377.
+\bibitem{Bz12} B.~Bzd\k{e}ga, On the height of cyclotomic polynomials, Acta Arith. 152 (2012),
+  349--359; arXiv:1012.3897.
+\bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
+  corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
+  arXiv:2304.09250.
+\bibitem{K10} N.~Kaplan, Flat cyclotomic polynomials of order four and higher, Integers 10
+  (2010), A30, 357--363.
+\bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
+  (2022), 469--494; arXiv:2111.04034.
+\end{thebibliography}
+\end{document}

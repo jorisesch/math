@@ -1,0 +1,18 @@
+P=21 D=12 farey=47 distinct (w,v) pairs=4326
+r = 1 mod 21: sup 9
+r = 2 mod 21: sup 10
+r = 4 mod 21: sup 12
+r = 5 mod 21: sup 12
+r = 8 mod 21: sup 14
+r = 10 mod 21: sup 11
+r = 11 mod 21: sup 11
+r = 13 mod 21: sup 14
+r = 16 mod 21: sup 12
+r = 17 mod 21: sup 12
+r = 19 mod 21: sup 10
+r = 20 mod 21: sup 9
+p=3 q=7 cell-scan sup |a| = 14  (pair 2033 r=8 s=8 sbar=8 B0=0 n=5 Z=5 val=14)
+
+real	18m8.976s
+user	72m24.099s
+sys	0m0.200s
