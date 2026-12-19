@@ -5,6 +5,9 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 
 ## Results
 
+Overview of what is known for products of k primes (upper and lower bounds for k = 3, 4, 5, 6 and
+general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclotomic-bounds).
+
 | Result | Statement | Lean | Write-up |
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) |
