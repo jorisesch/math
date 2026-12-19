@@ -8,7 +8,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 | Result | Statement | Lean | Paper |
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
-| M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §4 |
+| M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | not yet (computer-assisted, C) | [`papers/quaternary-heights`](papers/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -37,7 +37,7 @@ No `sorry`. The bound is reduced by hand-checked lemmas (Kaplan's lemma, a cell 
 finite check independent of q and r, which [`M17Checker.lean`](lean/M17Checker.lean) runs with
 `native_decide` (about seven minutes). So `#print axioms M17_eq_ten` gives the three standard
 axioms plus two `native_decide` axioms: you trust Lean's compiler as well as its kernel. Paper:
-Section 4 of [`papers/ternary-two-thirds`](papers/ternary-two-thirds); an independent C scan
+Section 5 of [`papers/ternary-two-thirds`](papers/ternary-two-thirds); an independent C scan
 is in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17).
 
 ## Layout
