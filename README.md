@@ -9,7 +9,7 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 |---|---|---|---|
 | Gallot–Moree bound (corrected Sister Beiter conjecture) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
-| M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | not yet (computer-assisted, C) | [`papers/quaternary-heights`](papers/quaternary-heights) |
+| M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`papers/quaternary-heights`](papers/quaternary-heights) |
 
 ### Gallot–Moree bound
 
@@ -39,6 +39,27 @@ finite check independent of q and r, which [`M17Checker.lean`](lean/M17Checker.l
 axioms plus two `native_decide` axioms: you trust Lean's compiler as well as its kernel. Paper:
 Section 5 of [`papers/ternary-two-thirds`](papers/ternary-two-thirds); an independent C scan
 is in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17).
+
+### M(3,5) = 10 and M(3,7) = 14 (four primes)
+
+```lean
+theorem M35 :
+    (∀ r s : ℕ, r.Prime → s.Prime → 5 < r → r < s → ∀ n,
+      |(cyclotomic (3 * 5 * r * s) ℤ).coeff n| ≤ 10) ∧
+    |(cyclotomic (3 * 5 * 71 * 1039) ℤ).coeff 157039| = 10
+
+theorem M37 :
+    (∀ r s : ℕ, r.Prime → s.Prime → 7 < r → r < s → ∀ n,
+      |(cyclotomic (3 * 7 * r * s) ℤ).coeff n| ≤ 14) ∧
+    |(cyclotomic (3 * 7 * 139 * 4801) ℤ).coeff 3381155| = 14
+```
+
+No `sorry`. An exact coefficient formula for Φ_pqrs is proved from Mathlib's definition. Hand-checked
+lemmas then reduce the bound to a finite check that doesn't depend on r and s.
+[`QuatChecker.lean`](lean/QuatChecker.lean) runs that check with `native_decide`: about a minute for
+(3,5) and about half an hour of CPU time for (3,7), split into 12 files. So, as for M(17), the
+axioms are the three standard ones plus the `native_decide` axioms. Paper:
+[`papers/quaternary-heights`](papers/quaternary-heights).
 
 ## Layout
 

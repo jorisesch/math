@@ -424,7 +424,7 @@ lemma gfr_le_iff (x a b : ℚ) (ha0 : 0 ≤ a) (ha1 : a < 1) (hb0 : 0 ≤ b) (hb
 `M17C.check`, with the same floors of X − iY and the same order of their fractional parts. -/
 theorem exists_sample (p : ℕ) (hp : 2 ≤ p) (X Y : ℚ) (hX0 : 0 ≤ X) (hXp : X < p) (hY0 : 0 ≤ Y)
     (hYp : Y < p) (hY : ∀ (n : ℤ) (m : ℕ), 0 < m → m < p → (m : ℚ) * Y ≠ n) :
-    ∃ c d c' d' Y0 a b X0, (c, d) ∈ cand p ∧ (c', d') ∈ cand p ∧ isGap p c d c' d' = true ∧
+    ∃ c d c' d' Y0 a b X0, (X0 = ⌊X⌋.toNat ∧ Y0 = ⌊Y⌋.toNat) ∧ (c, d) ∈ cand p ∧ (c', d') ∈ cand p ∧ isGap p c d c' d' = true ∧
       Y0 < p ∧ a < p + 1 ∧ b < p + 1 ∧
       xgap p ((Y0 : ℤ) * (2 * d * d') + c * d' + c' * d) (2 * d * d') a b = true ∧ X0 < p ∧
       (∀ i < p, ⌊X - i * Y⌋ = ⌊(((X0 : ℤ) * (2 * (2 * d * d')) +
@@ -524,7 +524,7 @@ theorem exists_sample (p : ℕ) (hp : 2 ≤ p) (X Y : ℚ) (hX0 : 0 ≤ X) (hXp 
     intro i hi j hj
     rw [← hphi i hi, ← hphi j hj, div_lt_div_iff_of_pos_right hW0q]
     exact_mod_cast Iff.rfl
-  refine ⟨c, d, c', d', Y0, a, b, X0, hcd, hcd', hgap, hY0p, by omega, by omega, ?_, hX0p, ?_⟩
+  refine ⟨c, d, c', d', Y0, a, b, X0, ⟨rfl, rfl⟩, hcd, hcd', hgap, hY0p, by omega, by omega, ?_, hX0p, ?_⟩
   · unfold xgap
     simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range,
       Bool.not_eq_true', Bool.and_eq_false_iff, decide_eq_false_iff_not]
