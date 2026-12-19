@@ -19,9 +19,9 @@
 
 \newcommand{\Lean}{\textsc{Lean}}
 
-\title{A machine-checked proof of the Gallot--Moree bound\\ for ternary cyclotomic polynomials}
+\title{A \Lean\ formalization of the proof of the corrected\\ Sister Beiter conjecture by Juran, Moree, Riekert, Schmitz and V\"ollmecke}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
-\date{December 18, 2026}
+\date{December 18, 2026; revised December 19, 2026}
 
 \begin{document}
 
@@ -32,22 +32,21 @@
 \begin{abstract}
 For primes $p<q<r$ let $a_{pqr}(n)$ be the coefficients of the cyclotomic polynomial
 $\Phi_{pqr}$. Gallot and Moree conjectured, correcting Sister Beiter, that
-$|a_{pqr}(n)|\le 2p/3$ always. A proof on paper was sketched by Zhao and Zhang and written
-out in full by Juran, Moree, Riekert, Schmitz and V\"ollmecke for $p\ge 11$. We give a complete
-formal proof in \Lean~4 with Mathlib, for all primes $p<q<r$, with no unproved steps and
-only the standard axioms. The formal route avoids the Bachman--Moree input by a Dirichlet
-argument, handles $p\le 5$ through Bzd\k{e}ga's bound, and covers $p=7$ inside the main
-combinatorial argument instead of relying on a separate computation.
-We also show, with a reduction to a finite computation independent of $q$ and $r$, that the
-largest coefficient of $\Phi_{17qr}$ in absolute value is $10$, settling the last open case
-$M(17)\in\{10,11\}$ among the primes $p\le 19$. This result is checked in \Lean\ as well,
-with the finite computation run by \Lean's compiler (\texttt{native\_decide}).
+$|a_{pqr}(n)|\le 2p/3$ always. Zhao and Zhang gave a proof, and Juran, Moree, Riekert, Schmitz
+and V\"ollmecke wrote it out in full. This note is a formalization of their proof in \Lean~4
+with Mathlib. The mathematics is theirs, together with Bzd\k{e}ga's bound for small $p$; what we
+add is a machine check of it. We describe the statement that was checked, the few places
+where the formal version had to be arranged differently from the written one (mostly to use
+what Mathlib already has), and how the files follow the paper.
+In a final section we record a small computational complement: the largest coefficient of
+$\Phi_{17qr}$ in absolute value is $10$, a case the bound leaves open. It reduces to a finite
+computation, which is also checked in \Lean\ with \Lean's compiler (\texttt{native\_decide}).
 \end{abstract}
 
 \section{Cyclotomic polynomials from the start}\label{sec:primer}
 
-This section explains everything the rest of the paper uses about cyclotomic polynomials. Nothing
-here is new; it is collected so that the paper can be read without other sources.
+This section explains everything the rest of the note uses about cyclotomic polynomials. Nothing
+here is new; it is collected so that the note can be read without other sources.
 
 \paragraph{Roots of unity.} Fix a whole number $n\ge1$. The complex solutions of $x^n=1$ are the
 $n$ numbers $\zeta^k=e^{2\pi i k/n}$ for $k=0,1,\dots,n-1$. They sit evenly spaced on the unit
@@ -152,17 +151,18 @@ two primes $p\ne q$, $\Phi_{pq}(x)(1-x^p)(1-x^q)=(1-x)(1-x^{pq})$, which is the 
 $n=pq$ written out. Dividing power series by $1-x^k$ (multiplying by $1+x^k+x^{2k}+\dots$) turns
 these identities into formulas for single coefficients.
 
-\section{The result}
+\section{The theorem that is formalized}
 
 Write $\Phi_n(x)=\sum_k a_n(k)x^k$ and, for an odd prime $p$, let
 $M(p)=\max\{|a_{pqr}(k)| : p<q<r \text{ primes},\ k\ge 0\}$. Beiter conjectured
 $M(p)\le (p+1)/2$ in 1968~\cite{Beiter}. Gallot and Moree~\cite{GM} found counterexamples for
 every $p\ge 11$ and proposed the corrected bound $M(p)\le 2p/3$. Zhao and Zhang~\cite{ZZ09}
-announced a proof, and Juran, Moree, Riekert, Schmitz and V\"ollmecke~\cite{JMRSV} gave a
-complete written proof for $p\ge 11$; the case $p=7$ ($M(7)=4$) was settled by Zhao and
-Zhang~\cite{ZZ10}.
+gave a proof, and Juran, Moree, Riekert, Schmitz and V\"ollmecke~\cite{JMRSV} wrote it out
+in full, with complete details for $p\ge 11$; the case $p=7$ ($M(7)=4$) is due to Zhao and
+Zhang~\cite{ZZ10}, and $p\le 5$ follows from earlier bounds such as Bzd\k{e}ga's~\cite{Bz}.
+The theorem below is therefore known; this note is about its formal verification.
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[Zhao--Zhang~\cite{ZZ09,ZZ10}; Juran, Moree, Riekert, Schmitz, V\"ollmecke~\cite{JMRSV}]\label{thm:main}
 For all primes $p<q<r$ and all $n\ge 0$,
 \[
   3\,|a_{pqr}(n)| \le 2p .
@@ -179,9 +179,11 @@ where \texttt{cyclotomic} is Mathlib's cyclotomic polynomial. The command
 \texttt{\#print axioms} applied to \texttt{dt\_two\_thirds} reports only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-\section{Outline of the proof}
+\section{How the formal proof follows the paper}
 
-Throughout, $q^*$ and $r^*$ denote the inverses of $q$ and $r$ modulo $p$, taken in $[1,p-1]$.
+The formal proof follows~\cite{JMRSV} step by step. This section goes through it in order and
+points out where the \Lean\ version is arranged differently; none of these changes is a new
+idea about the problem. Throughout, $q^*$ and $r^*$ denote the inverses of $q$ and $r$ modulo $p$, taken in $[1,p-1]$.
 
 \subsection{A formula for the coefficients}
 From $\Phi_{pqr}(x)\,\Phi_{pq}(x)=\Phi_{pq}(x^r)$ one obtains
@@ -214,7 +216,8 @@ Every partial sum of the Zhao--Zhang sum is itself a coefficient of $\Phi_{pqr'}
 $r'\equiv r \pmod{pq}$ with $r'\ge pq$ (a periodicity in the spirit of Kaplan~\cite{K}). Dirichlet's theorem
 (available in Mathlib) supplies a prime $r'$ in that class. Since $\Phi_{pq}$ is
 palindromic, the value set is also invariant under $r\mapsto -r \bmod pq$, and swapping $q$
-and $r$ is free. Together these give, without the Bachman--Moree results used on paper:
+and $r$ is free. The paper reaches the same normal form through results of Bachman and Moree;
+since those are not in Mathlib, the formalization uses the elementary route just described:
 
 \begin{proposition}[\texttt{dt\_reduction}]
 If $c$ is a coefficient of some $\Phi_{pqr}$ with $p\ge 3$, then $\pm c$ is a coefficient of
@@ -236,21 +239,22 @@ uncancelled $-1$ to the tail of the Zhao--Zhang sum (set $U$) or an uncancelled 
 head (set $L$). Lemma~3.8 (\texttt{dt\_lemma38\_big}) says that $a_{pqr}(k)<-2p/3$ forces
 $|U|>2p/3$ and $|L|>2p/3$.
 
-We formalize the rest of Section~3 in an abstract model (\texttt{DtS3}) that only remembers
+The rest of Section~3 is formalized in an abstract model (\texttt{DtS3}) that only remembers
 $[v]\in[0,q)$, an affine residue $e(v)\in[0,p)$ with $pr\,[v]\equiv k-q-e(v)\pmod q$, and the
-chain inequalities with $3r^*<p$. The key facts are that
+chain inequalities with $3r^*<p$. The facts it uses, all from the paper, are that
 $d(v)=e(v-r^*)-e(v)\in\{q\bmod p,\ q\bmod p-p\}$ and that
 $[v]-[v-r^*]$ are congruent modulo $q$ for two values of $v$ exactly when the two values
-of $d$ agree. The case analysis on the extremal special index $v_0$ follows the paper. In
-the tight sub-case (Case~2, where $p=3R+1$ and $Q=2R+1$) we replace one step that used
-$p\ge 11$ by an argument using two elements of the class of $d(v_0)$, which makes the whole
-section valid for $p\ge 7$. The theorem \texttt{DtS3.not\_big} states that the two
+of $d$ agree. The case analysis on the extremal special index $v_0$ follows the paper. One
+step of Case~2 (where $p=3R+1$ and $Q=2R+1$) uses $p\ge 11$ in the paper; to have a single
+argument in \Lean\ for $p\ge 7$, instead of formalizing the separate treatment of $p=7$
+in~\cite{ZZ10}, that step is done with two elements of the class of $d(v_0)$. This is a minor
+variation on the paper's own argument. The theorem \texttt{DtS3.not\_big} states that the two
 inequalities of Lemma~3.8 cannot hold together.
 
 Finally \texttt{dtMk} instantiates the abstract model with the concrete data
 $b=[\,\cdot\,]$, $e(x)=(k-xqr-q)\bmod p$, $\rho=pr$, $t=qr$, and \texttt{dtMk\_U},
-\texttt{dtMk\_L} identify the abstract sets with $U$ and $L$. This contradiction proves
-Theorem~\ref{thm:main}.
+\texttt{dtMk\_L} identify the abstract sets with $U$ and $L$. This contradiction completes
+the formal proof of Theorem~\ref{thm:main}.
 
 \section{The formalization}
 
@@ -266,12 +270,13 @@ It has about 4{,}100 lines and builds in under two minutes on four cores with Ma
 using \Lean\ \texttt{v4.38.0-rc1} and Mathlib commit \texttt{9f65929}.
 
 \begin{remark}
-What one must trust is \Lean's kernel, Mathlib's definition of \texttt{cyclotomic}, and the
-statement above. In particular the result does not depend on the hand verification of
-\cite{JMRSV} or of the case $p=7$ in~\cite{ZZ10}.
+As with any formal proof, what one must trust is \Lean's kernel, Mathlib's definition of
+\texttt{cyclotomic}, and the statement above. The value of the formalization is that the
+argument of~\cite{JMRSV}, which is long and full of case distinctions, has now been checked by
+machine.
 \end{remark}
 
-\section{The values of \texorpdfstring{$M(p)$}{M(p)}}\label{sec:values}
+\section{A complement: the values of \texorpdfstring{$M(p)$}{M(p)}}\label{sec:values}
 
 Theorem~\ref{thm:main} gives $M(p)\le\lfloor 2p/3\rfloor$, and the bound is asymptotically
 sharp: for every $\varepsilon>0$, $M(p)>(2/3-\varepsilon)p$ for all large $p$~\cite{GM}.
@@ -294,12 +299,12 @@ $p$ & $M(p)$ & example $pqr$ & $k$ & $a_{pqr}(k)$ & upper bound \\ \hline
 \end{tabular}
 \caption{The known values of $M(p)$. The examples for $p\le 19$, $p\ne 17$, are those of
 Gallot, Moree and Wilms~\cite[Table~1]{GMW}; the example for $p=17$ is Leher's~\cite{Leher}.
-Theorem~\ref{thm:main} covers every row; for $p\le 7$ the earlier proofs are cited.}
+For $p\le 7$ the original proofs of the upper bound are cited.}
 \label{tab:M}
 \end{table}
 
 For $p=11,13,19$ the value $\lfloor 2p/3\rfloor$ is reached, so Theorem~\ref{thm:main}
-settles $M(p)$~\cite[Cor.~1.4]{JMRSV}. For $p=17$ it gives only $M(17)\le 11$, while
+determines $M(p)$, as observed in~\cite[Cor.~1.4]{JMRSV}. For $p=17$ it gives only $M(17)\le 11$, while
 Leher's example gives $M(17)\ge 10$; which of the two is right was left open
 in~\cite{GMW,JMRSV}. For $p\ge 23$ no value of $M(p)$ is known.
 
@@ -308,8 +313,9 @@ $M(17)=10$: for all primes $17<q<r$ and all $k\ge 0$, $|a_{17qr}(k)|\le 10$, wit
 for $a_{17\cdot29\cdot41}(4801)=-10$.
 \end{theorem}
 
-The proof reduces the bound to a finite computation that does not depend on $q$ or $r$, and
-then carries the computation out. The reduction is proved below by hand, and the computation
+The proof uses Kaplan's lemma and the Lam--Leung description of $\Phi_{pq}$ to reduce the
+bound to a finite computation that does not depend on $q$ or $r$, in the spirit of Kaplan's
+work on flat polynomials, and then carries the computation out. The reduction is proved below by hand, and the computation
 is done by a short exact program (\texttt{papers/ternary-two-thirds/m17/scan.c}). Both are
 also checked by \Lean; see Section~\ref{sec:m17lean}.
 
