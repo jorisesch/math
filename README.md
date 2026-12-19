@@ -7,8 +7,8 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 
 | Result | Statement | Lean | Write-up |
 |---|---|---|---|
-| Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) |
-| M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`papers/ternary-two-thirds`](papers/ternary-two-thirds) §5 |
+| Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) |
+| M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) §5 |
 | General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 2·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/2" |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
@@ -39,9 +39,9 @@ theorem M17_eq_ten :
 No `sorry`. The bound is reduced by hand-checked lemmas (Kaplan's lemma, a cell argument) to a
 finite check independent of q and r, which [`M17Checker.lean`](lean/M17Checker.lean) runs with
 `native_decide` (about seven minutes). So `#print axioms M17_eq_ten` gives the three standard
-axioms plus two `native_decide` axioms: you trust Lean's compiler as well as its kernel. Paper:
-Section 5 of [`papers/ternary-two-thirds`](papers/ternary-two-thirds); an independent C scan
-is in [`papers/ternary-two-thirds/m17`](papers/ternary-two-thirds/m17).
+axioms plus two `native_decide` axioms: you trust Lean's compiler as well as its kernel. Write-up:
+Section 5 of [`notes/ternary-two-thirds`](notes/ternary-two-thirds); an independent C scan
+is in [`notes/ternary-two-thirds/m17`](notes/ternary-two-thirds/m17).
 
 ### The general four-prime bound
 
@@ -56,7 +56,7 @@ theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
 
 No `sorry` and no finite computation: the axioms are the three standard ones. The proof is Bzdęga's
 reduction: Φ_pqrs·(1 − x^pqr) = Φ_pqr(x^s)·Φ_pq·Φ_p(x^r)·(1 − x^qr). It uses the Lam–Leung form of Φ_pq
-to count its coefficients (absolute sum ≤ pq/2), and the 2p/3 bound above for Φ_pqr. Paper:
+to count its coefficients (absolute sum ≤ pq/2), and the 2p/3 bound above for Φ_pqr. Write-up:
 [`notes/quaternary-heights`](notes/quaternary-heights), Theorem 1.
 
 The constant improves from 2/3 to 1/2 when the factors Φ_pqr(x^s)/(1 − x^pqr) and 1 − x^qr are
@@ -89,7 +89,7 @@ No `sorry`. An exact coefficient formula for Φ_pqrs is proved from Mathlib's de
 lemmas then reduce the bound to a finite check that doesn't depend on r and s.
 [`QuatChecker.lean`](lean/QuatChecker.lean) runs that check with `native_decide`: about a minute for
 (3,5) and about half an hour of CPU time for (3,7), split into 12 files. So, as for M(17), the
-axioms are the three standard ones plus the `native_decide` axioms. Paper:
+axioms are the three standard ones plus the `native_decide` axioms. Write-up:
 [`notes/quaternary-heights`](notes/quaternary-heights).
 
 ## Layout
@@ -101,14 +101,13 @@ lean/                          one Lake project for all formal proofs
   lean-toolchain
   Math.lean                    imports every result
   Math/<Area>/<Result>/*.lean  one folder per result
-papers/<result>/               a paper per result (LaTeX source and PDF)
-notes/<topic>/                 working notes: specific cases and computations, not papers
+notes/<topic>/                 a write-up per result or topic (LaTeX source and PDF, code, data)
 notes/literature/              short notes on papers we read
 .github/workflows/lean.yml     CI that builds the Lean project
 ```
 
 To add a proof, put it in a new folder `lean/Math/<Area>/<Result>/`, import its main file
-from `lean/Math.lean`, put the write-up in `papers/<result>/`, and add a row to the table above.
+from `lean/Math.lean`, put the write-up in `notes/<topic>/`, and add a row to the table above.
 Area names follow Mathlib's top-level folders where possible (`NumberTheory`,
 `Combinatorics`, …). Prefix new top-level declarations or use a namespace, so that results
 don't clash when they're imported together.

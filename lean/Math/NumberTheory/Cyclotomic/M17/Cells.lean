@@ -1,5 +1,5 @@
 /-
-The cell argument (Section 5.2 of papers/ternary-two-thirds): the gated sums `F` at a point
+The cell argument (Section 5.2 of notes/ternary-two-thirds): the gated sums `F` at a point
 (X, Y) agree with those at a sample point of the same cell, chosen from a finite list that does
 not depend on q or r.
 -/
