@@ -86,6 +86,7 @@ lean/                          one Lake project for all formal proofs
   Math/<Area>/<Result>/*.lean  one folder per result
 papers/<result>/               a paper per result (LaTeX source and PDF)
 notes/<topic>/                 working notes: specific cases and computations, not papers
+notes/literature/              short notes on papers we read
 .github/workflows/lean.yml     CI that builds the Lean project
 ```
 
