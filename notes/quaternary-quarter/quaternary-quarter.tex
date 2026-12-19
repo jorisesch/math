@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+
+\title{The coefficients of $\Phi_{pqrs}$ are at most $\frac14\,p^3q$}
+\author{Joris (github.com/jorisesch), with Claude (Anthropic)}
+\date{December 19, 2026}
+
+\emergencystretch=2em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p<q<r<s$ be primes and let $a$ be a coefficient of the cyclotomic polynomial
+$\Phi_{pqrs}$. Bzd\k{e}ga proved $|a|\le\frac34p^3q$, and $|a|\le\frac23p^3q$ given the bound
+$A(pqr)\le\frac23p$ for three primes, which has since been proved. He also showed that the order
+$p^3q$ cannot be improved. We prove $|a|\le\frac14p^3q$. The proof writes $2a$ as a signed sum
+over one residue class modulo $pqr$, groups the terms in pairs of coefficients of $\Phi_{pqr}$
+whose indices differ by a multiple of $qr$, and bounds each pair either by Bzd\k{e}ga's bounds
+for the largest and smallest coefficient of $\Phi_{pqr}$ or by a bound for coefficients at
+distance $qr$. The theorem is checked in Lean~4 with Mathlib, with only the standard axioms.
+Two simpler arguments, for the constants $\frac12$ and $\frac13$, are in the appendices.
+\end{abstract}
+
+\section{Introduction}
+
+Write $\Phi_n(x)=\sum_k a_n(k)x^k$ for the $n$-th cyclotomic polynomial and
+$A(n)=\max_k|a_n(k)|$ for its \emph{height}. The height only depends on the odd primes
+dividing $n$, so one takes $n$ to be a product of distinct odd primes. For one or two primes
+$A(n)=1$. For three primes $p<q<r$ the height is bounded in terms of $p$ alone: Bang~\cite{Bang}
+proved $A(pqr)\le p-1$, Bachman~\cite{Bachman} $A(pqr)\le\frac34p$ (up to rounding), and the
+bound
+\begin{equation}\label{eq:ternary}
+  A(pqr)\le\tfrac23\,p ,
+\end{equation}
+conjectured by Gallot and Moree, was proved by Juran, Moree, Riekert, Schmitz and
+V\"ollmecke~\cite{JMRSV}, following Zhao and Zhang. The constant $\frac23$ is best possible.
+
+For four primes $p<q<r<s$ the height is bounded in terms of $p$ and $q$. Bloom~\cite{Bloom}
+proved $A(pqrs)\le p(p-1)(pq-1)$. Bzd\k{e}ga~\cite{Bz12} proved
+\[
+  A(pqrs)\le\varepsilon_3\,p^3q ,
+\]
+where $\varepsilon_3$ is any constant with $A(pqr)\le\varepsilon_3p$ for all $p<q<r$; he states
+the constants $\frac34$ and, assuming~\eqref{eq:ternary}, $\frac23$. With~\cite{JMRSV} the
+constant $\frac23$ holds without condition. In~\cite{Bz16} he showed that the order $p^3q$ is
+optimal: there are primes $p<q<r<s$ with $p$ arbitrarily large and
+$A(pqrs)>c\,p^3q$, for every $c<\frac1{12}(2/\pi)^6\approx0.0055$.
+
+\begin{theorem}\label{thm:quarter}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $4|a|\le p^3q$.
+\end{theorem}
+
+We do not know of a published constant below $\frac23$. The survey of Sanna~\cite{Sanna} (2022)
+lists Bloom's bound and Bzd\k{e}ga's $\frac34p^3q$ for four primes and nothing smaller. The
+bound in Lu's thesis~\cite{Lu}, $|a|\le p^2(q-1)(r-1)$, depends on $r$. Our search of the
+literature was not exhaustive.
+
+In the other direction, the best constant $\varepsilon_4$ valid for all $p<q<r<s$ is at least
+$\frac2{27}$, because $A(3\cdot5\cdot71\cdot1039)=10=\frac2{27}\cdot3^3\cdot5$ (the note
+\emph{quaternary-heights} in the same repository proves that $10$ is the largest height of
+$\Phi_{15rs}$). So
+\[
+  \tfrac2{27}\le\varepsilon_4\le\tfrac14 .
+\]
+For $p\to\infty$ the only lower bound we know is Bzd\k{e}ga's $0.0055$.
+
+\paragraph{Outline.} The starting point is Bzd\k{e}ga's identity (Section~\ref{sec:prelim})
+\[
+  \Phi_{pqrs}(x)\,(1-x^{m})=\Phi_m(x^s)\cdot\Phi_{pq}(x)\cdot\Phi_p(x^r)\cdot(1-x^{qr}),
+  \qquad m=pqr .
+\]
+His proof bounds the right side factor by factor: $\frac23p$ for the coefficients of $\Phi_m$,
+$\frac12pq$ for the absolute sum of the coefficients of $\Phi_{pq}$, $p$ for $\Phi_p(x^r)$ and
+$2$ for $1-x^{qr}$. Two changes each save a factor.
+\begin{itemize}
+\item The coefficients of the right side sum to zero in each residue class modulo $m$. A
+  coefficient of $\Phi_{pqrs}$ is the sum of the part of its class below a cut, and also minus
+  the part above the cut. Adding the two expressions gives $2a$ as a signed sum over the whole
+  class (Lemma~\ref{lem:class}). This alone gives the constant $\frac13$
+  (Appendix~\ref{app:third}).
+\item The factor $1-x^{qr}$ turns each term into a difference of two coefficients of
+  $\Phi_m$. Bounding the difference by the largest minus the smallest coefficient of $\Phi_m$,
+  which is at most $p$, in place of twice the height, alone gives the constant $\frac12$
+  (Appendix~\ref{app:half}).
+\end{itemize}
+The two do not combine directly: after the first change the two coefficients in a pair may
+carry opposite signs, and the pair becomes a sum, not a difference. Section~\ref{sec:proof}
+treats the pairs one by one. A pair that the cut separates is a sum of two coefficients of
+$\Phi_m$, and is bounded by twice the largest or twice the smallest coefficient. Every other
+pair is small, because coefficients of $\Phi_m$ whose indices differ by $qr$ differ by at most
+$2$ (Lemma~\ref{lem:step}). The signs of the coefficients of $\Phi_{pq}$ then decide how often
+the larger of the two bounds is used.
+
+\paragraph{How this note was made.} The class sum and the pairing argument were found in
+sessions with an OpenAI model, prompted by the first author. The proofs were then checked by
+hand and formalized in Lean with Claude (Section~\ref{sec:lean}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a prime $\ell$ not dividing $n$ we have $\Phi_{n\ell}(x)=\Phi_n(x^\ell)/\Phi_n(x)$, and
+$\Phi_\ell(x)=1+x+\dots+x^{\ell-1}$. Throughout, $p<q<r<s$ are primes, $m=pqr$, $Q=qr$, and
+$T(k)=a_m(k)$ is the coefficient of $x^k$ in $\Phi_m$, with $T(k)=0$ for $k<0$ and for
+$k>\varphi(m)$. Note that
+\begin{equation}\label{eq:deg}
+  \varphi(m)=(p-1)(q-1)(r-1)<(p-1)qr=m-Q .
+\end{equation}
+
+\paragraph{The identity.} Applying the first formula three times gives
+$\Phi_m(x^s)=\Phi_{ms}\Phi_m$, $\Phi_{pq}(x^r)=\Phi_m\Phi_{pq}$ and
+$\Phi_p(x^q)=\Phi_{pq}\Phi_p$. With $\Phi_p(x)(x-1)=x^p-1$ these give
+$1-x^m=\Phi_m(x)\,\Phi_{pq}(x)\,\Phi_p(x^r)\,(1-x^{Q})$, and so
+\begin{equation}\label{eq:identity}
+  \Phi_{pqrs}(x)\,(1-x^{m})=F(x),\qquad
+  F(x)=\Phi_m(x^s)\cdot\Phi_{pq}(x)\cdot\Phi_p(x^r)\cdot(1-x^{Q}).
+\end{equation}
+
+\paragraph{One term per class.} Let $c$ be a residue modulo $m$. Since $s$ is prime to $m$,
+there is exactly one $f\in[0,m)$ with $sf\equiv c\pmod m$. The exponents of $\Phi_m(x^s)$ are
+the numbers $sk$ with $0\le k\le\varphi(m)<m$. So among the coefficients of $\Phi_m(x^s)$ at
+exponents $\equiv c\pmod m$ only the one at exponent $sf$ can be nonzero, and it equals $T(f)$.
+
+\paragraph{The signs of $\Phi_{pq}$ (Lam and Leung~\cite{LL}).} Choose $1\le a<q$ and
+$1\le b<p$ with $ap+bq=pq+1$; then $b\equiv q^{-1}\pmod p$. We have
+\begin{equation}\label{eq:LL}
+  \Phi_{pq}(x)=\Bigl(\sum_{i<a}x^{ip}\Bigr)\Bigl(\sum_{j<b}x^{jq}\Bigr)
+  -x\Bigl(\sum_{i<q-a}x^{ip}\Bigr)\Bigl(\sum_{j<p-b}x^{jq}\Bigr).
+\end{equation}
+To check this, multiply both sides by $(x^p-1)(x^q-1)$ and use $ap+bq=pq+1$. The first product
+has $ab$ terms and the second has $(q-a)(p-b)=ab-1$ terms. So $\Phi_{pq}$ is a sum of $ab$
+monomials minus a sum of $ab-1$ monomials.
+
+\paragraph{The largest and smallest coefficient of $\Phi_{pqr}$ (Bzd\k{e}ga~\cite{Bz10}).}
+For an integer $x$ prime to $p$ let $\nrm{x^{-1}}$ be the distance from an inverse of $x$
+modulo $p$ to the nearest multiple of $p$; so $1\le\nrm{x^{-1}}\le\frac p2$. Let
+$\alpha=\min(\nrm{q^{-1}},\nrm{r^{-1}})$ and let $0<\beta<p$ satisfy
+$\alpha\beta qr\equiv1\pmod p$. Bzd\k{e}ga proved, for all $k$,
+\begin{equation}\label{eq:Bz}
+  -\beta\le T(k)\le p-\beta .
+\end{equation}
+(His bounds are $T(k)\le\min(2\alpha+\beta,p-\beta)$ and $-T(k)\le\min(p+2\alpha-\beta,\beta)$;
+we only use the part stated.)
+
+\section{Proof of Theorem~\ref{thm:quarter}}\label{sec:proof}
+
+\begin{lemma}[class sum]\label{lem:class}
+Write $F=\sum_NF_Nx^N$. For every $n\ge0$,
+\[
+  2\,a_{pqrs}(n)=\sum_{\substack{N\equiv n\ (\mathrm{mod}\ m)\\ N\le n}}F_N
+  \;-\sum_{\substack{N\equiv n\ (\mathrm{mod}\ m)\\ N>n}}F_N .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a_k=a_{pqrs}(k)$. By~\eqref{eq:identity}, $F_N=a_N-a_{N-m}$. Summing over
+$N=n,n-m,n-2m,\dots$ gives $a_n$, and summing over $N=n+m,n+2m,\dots$ gives $-a_n$, because
+both sums telescope and $a_k=0$ for $k<0$ and for large $k$. Subtract the second from the
+first.
+\end{proof}
+
+\begin{lemma}[steps of length $Q$]\label{lem:step}
+For all integers $k$ and all $N\ge0$:
+\begin{enumerate}
+\item[(a)] $|T(k+NQ)-T(k)|\le2N$;
+\item[(b)] if $k<NQ$ then $|T(k)|\le2N$;
+\item[(c)] if $k+(N+1)Q\ge m$ then $|T(k)|\le2N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+It is enough to prove (a) for $N=1$. Then (a) follows by adding $N$ steps; (b) follows from
+(a) because $T(k-NQ)=0$; and (c) follows from (a) because $k+NQ\ge m-Q>\varphi(m)$
+by~\eqref{eq:deg}, so $T(k+NQ)=0$.
+
+Since $\Phi_m(x)=\Phi_{qr}(x^p)/\Phi_{qr}(x)$ and
+$\Phi_{qr}(x)(1-x^q)(1-x^r)=(1-x)(1-x^{Q})$,
+\[
+  \Phi_m(x)\,(1-x^{Q})=\Phi_{qr}(x^p)\cdot(1+x+\dots+x^{q-1})\cdot(1-x^r).
+\]
+The coefficient of $x^k$ on the left is $T(k)-T(k-Q)$. On the right, the coefficient of $x^k$
+in $\Phi_{qr}(x^p)(1+x+\dots+x^{q-1})$ is the sum of $a_{qr}(i)$ over the integers $i$ with
+$k-q<ip\le k$. These $i$ are consecutive, so the sum is a difference of two partial sums
+$\sum_{i\le j}a_{qr}(i)$. Each partial sum is $0$ or $1$: it is the coefficient of $x^j$ in
+$\Phi_{qr}(x)/(1-x)=(1-x^{Q})/\bigl((1-x^q)(1-x^r)\bigr)$, which for $j<Q$ is the number of ways
+to write $j=uq+vr$ with $u,v\ge0$, and that number is at most $1$; for $j\ge\varphi(qr)$ the
+partial sum is $\Phi_{qr}(1)=1$. So the coefficients of
+$\Phi_{qr}(x^p)(1+x+\dots+x^{q-1})$ lie in $\{-1,0,1\}$, and multiplying by $1-x^r$ gives
+coefficients of absolute value at most $2$.
+\end{proof}
+
+Since $\Phi_{pqrs}$ does not change when $r$ and $s$ are exchanged, and
+Lemmas~\ref{lem:class} and~\ref{lem:step} and Section~\ref{sec:prelim} do not use $r<s$, we may
+and do assume
+\[
+  d:=\nrm{s^{-1}}\le\nrm{r^{-1}} ,
+\]
+giving up $r<s$.
+
+\begin{lemma}[caps]\label{lem:caps}
+There are integers $U,V\ge d$ with $-V\le T(k)\le U$ for all $k$, $U+V=p$ and
+$\max(U,V)\le p-\nrm{q^{-1}}$.
+\end{lemma}
+
+\begin{proof}
+Take $U=p-\beta$ and $V=\beta$ in~\eqref{eq:Bz}. Put $y=\max(\nrm{q^{-1}},\nrm{r^{-1}})$. If
+$\alpha=\nrm{q^{-1}}$ then $\alpha\equiv\pm q^{-1}$, so $\beta\equiv\pm r^{-1}\pmod p$ and
+$\min(\beta,p-\beta)=\nrm{r^{-1}}=y$. In the same way, if $\alpha=\nrm{r^{-1}}$ then
+$\min(\beta,p-\beta)=\nrm{q^{-1}}=y$. So $\{U,V\}=\{y,p-y\}$. Since $y\le\frac p2$, both are at
+least $y\ge\nrm{r^{-1}}\ge d$, and the larger one is $p-y\le p-\nrm{q^{-1}}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quarter}]
+Fix $n$. By~\eqref{eq:LL} and $\Phi_p(x^r)=\sum_{i<p}x^{ir}$, the product
+$\Phi_{pq}(x)\Phi_p(x^r)$ is a sum of $p\,ab$ monomials minus a sum of $p(ab-1)$ monomials.
+Let $x^e$ be one of these monomials, with sign $w=\pm1$. Its contribution to $F$ is
+$w\,x^e\,\Phi_m(x^s)(1-x^{Q})$.
+
+\emph{Pairs.} By the paragraph ``One term per class'', the contribution of $x^e\Phi_m(x^s)$ to
+the class of $n$ modulo $m$ is the single term $T(f)$ at exponent $sf+e$, where $f\in[0,m)$
+and $sf+e\equiv n$. The contribution of $-x^{e+Q}\Phi_m(x^s)$ is the single term $-T(g)$ at
+exponent $sg+e+Q$, where $g\in[0,m)$ and $sg+e+Q\equiv n\pmod m$. So Lemma~\ref{lem:class} gives
+\begin{equation}\label{eq:pairs}
+  2\,a_{pqrs}(n)=\sum_{\text{monomials}}w\,P_e,\qquad P_e=\sigma_f\,T(f)-\sigma_g\,T(g),
+\end{equation}
+where $\sigma_f=+1$ if $sf+e\le n$ and $\sigma_f=-1$ otherwise, and $\sigma_g=+1$ if
+$sg+e+Q\le n$ and $\sigma_g=-1$ otherwise.
+
+Let $0<t<p$ with $st\equiv1\pmod p$. From $s(f-g)\equiv Q\pmod m$ we get
+$f\equiv g+tQ\pmod m$. Recall $d=\min(t,p-t)$. Name the two indices $\mathrm{lo}$ and
+$\mathrm{hi}$ so that $\mathrm{hi}\equiv\mathrm{lo}+dQ\pmod m$:
+\[
+  (\mathrm{lo},\mathrm{hi})=(g,f)\ \text{ if } d=t,\qquad
+  (\mathrm{lo},\mathrm{hi})=(f,g)\ \text{ if } d=p-t .
+\]
+Which of the two holds does not depend on the monomial. Since $0<dQ<m$ and both indices are in
+$[0,m)$, either $\mathrm{hi}=\mathrm{lo}+dQ$ or $\mathrm{hi}=\mathrm{lo}+dQ-m$.
+
+\emph{Case 1: $\mathrm{hi}=\mathrm{lo}+dQ$.} The term at $\mathrm{hi}$ has the larger
+exponent: if $(\mathrm{lo},\mathrm{hi})=(g,f)$ the exponents are $sg+e+Q$ and
+$sf+e=sg+e+sdQ$, and if $(\mathrm{lo},\mathrm{hi})=(f,g)$ they are $sf+e$ and
+$sg+e+Q=sf+e+sdQ+Q$. So $\sigma_{\mathrm{hi}}=+1$ forces $\sigma_{\mathrm{lo}}=+1$, and two
+subcases remain.
+\begin{itemize}
+\item $\sigma_{\mathrm{lo}}=\sigma_{\mathrm{hi}}$. Then
+  $|P_e|=|T(\mathrm{hi})-T(\mathrm{lo})|\le2d$ by Lemma~\ref{lem:step}(a).
+\item $\sigma_{\mathrm{lo}}=+1$ and $\sigma_{\mathrm{hi}}=-1$ (the cut separates the pair).
+  Then $P_e=T(\mathrm{lo})+T(\mathrm{hi})$ if $(\mathrm{lo},\mathrm{hi})=(f,g)$, and
+  $P_e=-T(\mathrm{lo})-T(\mathrm{hi})$ if $(\mathrm{lo},\mathrm{hi})=(g,f)$. By
+  Lemma~\ref{lem:caps}, $T(\mathrm{lo})+T(\mathrm{hi})\in[-2V,2U]$.
+\end{itemize}
+
+\emph{Case 2: $\mathrm{hi}=\mathrm{lo}+dQ-m$.} Then $\mathrm{hi}<dQ$. Let
+$N=\lfloor\mathrm{hi}/Q\rfloor+1$, so $1\le N\le d$ and $\mathrm{hi}<NQ$. By
+Lemma~\ref{lem:step}(b), $|T(\mathrm{hi})|\le2N$. Also
+$\mathrm{lo}+(d-N+1)Q=\mathrm{hi}+m-(N-1)Q\ge m$, so $|T(\mathrm{lo})|\le2(d-N)$ by
+Lemma~\ref{lem:step}(c). Hence $|P_e|\le2d$, whatever the signs.
+
+Since $d\le U$ and $d\le V$, in every case
+\[
+  -2Y\le P_e\le2X,\qquad (X,Y)=\begin{cases}(U,V)&\text{if } d=p-t,\\ (V,U)&\text{if } d=t,\end{cases}
+\]
+with the same $X$, $Y$ for all monomials.
+
+\emph{Counting.} In~\eqref{eq:pairs} there are $p\,ab$ monomials with $w=+1$ and $p(ab-1)$
+with $w=-1$. So
+\[
+  2\,a_{pqrs}(n)\le p\,ab\cdot2X+p(ab-1)\cdot2Y,\qquad
+  -2\,a_{pqrs}(n)\le p\,ab\cdot2Y+p(ab-1)\cdot2X .
+\]
+With $X+Y=p$, $\max(X,Y)\le p-\mu$ and $\mu=\nrm{q^{-1}}=\min(b,p-b)$, both right sides are at
+most
+\[
+  2p\bigl((ab-1)(X+Y)+\max(X,Y)\bigr)\le2p\bigl((ab-1)p+p-\mu\bigr).
+\]
+From $ap=pq+1-bq$ we get $abp=qb(p-b)+b$. So
+\[
+  |a_{pqrs}(n)|\le p\bigl(qb(p-b)+b-\mu\bigr).
+\]
+Finally $p^2-4b(p-b)=(p-2b)^2$ and $b-\mu=\max(0,2b-p)\le|p-2b|$, so
+\[
+  p^2q-4\bigl(qb(p-b)+b-\mu\bigr)\ge q\,(p-2b)^2-4\,|p-2b|\ge0 :
+\]
+for odd $p$ we have $|p-2b|\ge1$ and $q\ge5$, and for $p=2$ we have $b=1$ and $p-2b=0$. This
+gives $4\,|a_{pqrs}(n)|\le p^3q$.
+\end{proof}
+
+\begin{remark}
+(1) For odd $p$ the inequality is strict, since $p^3q$ is odd.
+
+(2) The bound $2X$ or $2Y$ is only needed for the pairs that the cut separates; all other
+pairs are at most $2d$. A refinement would have to bound how many pairs the cut can separate.
+We have a computer-assisted argument of this kind for the constant $\frac7{30}$; it is not part
+of this note.
+
+(3) The proof uses $T(k)\le p-\beta$ and $-T(k)\le\beta$, whose sum is $p$, and not the bound
+$\frac23p$ for the height.
+\end{remark}
+
+\section{The Lean proof}\label{sec:lean}
+
+Theorem~\ref{thm:quarter} is proved in Lean~4 with Mathlib in the folder
+\texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak
+QuaternaryBound/} of the repository \texttt{github.com/jorisesch/math}:
+\begin{verbatim}
+theorem quaternary_bound_quarter {p q r s : Nat}
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (n : Nat) :
+    4 * |(cyclotomic (p * q * r * s) Int).coeff n| <= p ^ 3 * q
+\end{verbatim}
+(with Mathlib's notation for $\mathbb N$, $\mathbb Z$ and $\le$). It uses no \texttt{sorry}, no
+finite computation, and only the three standard axioms. The parts correspond as follows.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+In this note & In Lean\\
+\hline
+Identity~\eqref{eq:identity} & \texttt{quaternary\_identity}\\
+One term per class & \texttt{coeff\_expand\_geom\_eq}\\
+Lam--Leung form~\eqref{eq:LL} and the count & \texttt{lam\_leung}, \texttt{lam\_leung\_count}\\
+Bzd\k{e}ga's bounds~\eqref{eq:Bz} & \texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}\\
+Lemma~\ref{lem:class} & \texttt{lam\_half}\\
+Lemma~\ref{lem:step} & \texttt{ternary\_step}\\
+Lemma~\ref{lem:caps} & \texttt{caps\_arith}\\
+Equation~\eqref{eq:pairs} & \texttt{lam\_expand}, \texttt{pair\_lam}\\
+The cases for a pair & \texttt{pair\_bound}\\
+The count & \texttt{final\_arith}\\
+\hline
+\end{tabular}
+\end{center}
+Bzd\k{e}ga's bounds~\eqref{eq:Bz} are proved in Lean as part of the formal proof
+of~\eqref{eq:ternary} in the same repository; they are not assumed.
+
+\appendix
+
+\section{The constant $\frac12$}\label{app:half}
+
+This appendix and the next give two shorter proofs of weaker bounds. Each uses one of the two
+ideas of Section~\ref{sec:proof}. We first recall Bzd\k{e}ga's proof of the constant $\frac23$.
+
+\paragraph{Bzd\k{e}ga's argument~\cite{Bz12}.} Divide~\eqref{eq:identity} by $1-x^m$:
+\[
+  \Phi_{pqrs}(x)=G(x)\cdot\Phi_{pq}(x)\cdot\Phi_p(x^r)\cdot(1-x^{Q}),\qquad
+  G(x)=\Phi_m(x^s)\,(1+x^m+x^{2m}+\cdots).
+\]
+The coefficient of $x^t$ in $G$ is the sum of the coefficients of $\Phi_m(x^s)$ at the
+exponents $t,t-m,t-2m,\dots$. By ``One term per class'' it is $0$ or a single coefficient of
+$\Phi_m$, so it is at most $\frac23p$ in absolute value by~\eqref{eq:ternary}. By~\eqref{eq:LL}
+the absolute values of the coefficients of $\Phi_{pq}$ sum to at most $2ab-1$, and
+\begin{equation}\label{eq:count}
+  2\,(2ab-1)\le pq ,
+\end{equation}
+because $4ab\,pq\le(ap+bq)^2=(pq+1)^2$ gives $4ab\le pq+2$. The factor $\Phi_p(x^r)$ has $p$
+coefficients equal to $1$, and $1-x^{Q}$ has absolute sum $2$. Together
+$|a_{pqrs}(n)|\le\frac23p\cdot\frac{pq}2\cdot p\cdot2=\frac23p^3q$.
+
+\begin{theorem}\label{thm:half}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $2|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+Group the factors as $H=G\cdot(1-x^{Q})$ times $\Phi_{pq}(x)$ times $\Phi_p(x^r)$. The
+coefficient of $x^t$ in $H$ is the coefficient of $x^t$ in $G$ minus the coefficient of
+$x^{t-Q}$ in $G$, and each of these is $0$ or a coefficient of $\Phi_m$. By~\eqref{eq:Bz} the
+coefficients of $\Phi_m$ lie in $[-\beta,p-\beta]$, an interval of length $p$ that contains
+$0$. (That the largest minus the smallest coefficient is at most $p$ is due to
+Bachman~\cite{Bachman}.) So every coefficient of $H$ is at most $p$ in absolute value.
+Multiplying by $\Phi_{pq}$ costs a factor $2ab-1\le\frac{pq}2$ by~\eqref{eq:count}, and
+multiplying by $\Phi_p(x^r)$ costs a factor $p$. Together
+$|a_{pqrs}(n)|\le p\cdot\frac{pq}2\cdot p$.
+\end{proof}
+
+In Lean: \texttt{quaternary\_bound} (the constant $\frac23$), \texttt{ternary\_diameter} and
+\texttt{quaternary\_bound\_half}.
+
+\section{The constant $\frac13$}\label{app:third}
+
+\begin{theorem}\label{thm:third}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:class}, $2|a_{pqrs}(n)|\le\sum_{N\equiv n\ (\mathrm{mod}\ m)}|F_N|$. Let
+$\psi_c$ be the coefficients of $\Phi_{pq}(x)\Phi_p(x^r)(1-x^{Q})$, so that
+$F_N=\sum_c\psi_c\,E_{N-c}$ with $E_u$ the coefficients of $\Phi_m(x^s)$. For fixed $c$, at
+most one of the numbers $E_{N-c}$ with $N\equiv n\pmod m$ is nonzero, and it is a coefficient
+of $\Phi_m$ (``One term per class''). So by~\eqref{eq:ternary} and~\eqref{eq:count}
+\[
+  2|a_{pqrs}(n)|\le\sum_c|\psi_c|\cdot\tfrac23p\le\tfrac{pq}2\cdot p\cdot2\cdot\tfrac23p
+  =\tfrac23p^3q .\qedhere
+\]
+\end{proof}
+
+The same proof gives a general step. Let $n>1$ be squarefree, $\ell$ a prime not dividing $n$,
+and $\Psi_n=(x^n-1)/\Phi_n$. Then
+\[
+  2A(n\ell)\le A(n)\cdot S(\Psi_n),
+\]
+where $S$ is the sum of the absolute values of the coefficients. The step of Bateman,
+Pomerance and Vaughan~\cite{BPV} that underlies Bzd\k{e}ga's argument is the same inequality
+without the factor $2$.
+
+In Lean: \texttt{half\_step} (the general step, for any polynomial of degree below $n$ in
+place of $\Phi_n$) and \texttt{quaternary\_bound\_third}.
+
+\begin{thebibliography}{99}
+\bibitem{Bachman} G.~Bachman, On the coefficients of ternary cyclotomic polynomials, J. Number
+  Theory 100 (2003), 104--116.
+\bibitem{Bang} A.~S.~Bang, Om Ligningen $\varphi_n(x)=0$, Nyt Tidsskr. Math. (B) 6 (1895), 6--12.
+\bibitem{BPV} P.~T.~Bateman, C.~Pomerance and R.~C.~Vaughan, On the size of the coefficients of
+  the cyclotomic polynomial, in: Topics in Classical Number Theory, Colloq. Math. Soc. J\'anos
+  Bolyai 34, North-Holland, 1984, 171--202.
+\bibitem{Bloom} D.~M.~Bloom, On the coefficients of the cyclotomic polynomials,
+  Amer. Math. Monthly 75 (1968), 372--377.
+\bibitem{Bz10} B.~Bzd\k{e}ga, Bounds on ternary cyclotomic coefficients, Acta Arith. 144 (2010),
+  5--16.
+\bibitem{Bz12} B.~Bzd\k{e}ga, On the height of cyclotomic polynomials, Acta Arith. 152 (2012),
+  349--359; arXiv:1012.3897.
+\bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
+  (2016), 133--140; arXiv:1407.3359.
+\bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
+  corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
+  arXiv:2304.09250.
+\bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$, Amer. Math.
+  Monthly 103 (1996), 562--564.
+\bibitem{Lu} K.-U.~Lu, Some properties of the coefficients of cyclotomic polynomials, PhD
+  thesis, California Institute of Technology, 1968.
+\bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
+  (2022), 469--494; arXiv:2111.04034.
+\end{thebibliography}
+\end{document}

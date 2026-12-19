@@ -6,8 +6,8 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.Third
 Main result: `quaternary_bound_quarter`. For primes p < q < r < s, every coefficient a of Φ_pqrs
 satisfies 4·|a| ≤ p³·q.
 
-The argument is due to Ada Crumb (research draft "A complementary sum for cyclotomic heights",
-December 2026); this file formalizes it. Write m = pqr, Q = qr and T for the coefficients of Φ_m.
+The argument was found with an OpenAI model, prompted by the author (December 2026); this file
+formalizes it. Write-up: `notes/quaternary-quarter`. Write m = pqr, Q = qr and T for the coefficients of Φ_m.
 
 * Halving (`lam_half`): twice a coefficient of Φ_pqrs is a signed sum, over one residue class
   modulo m, of the coefficients of Φ_m(X^s)·Φ_pq·Φ_p(X^r)·(1 − X^Q).

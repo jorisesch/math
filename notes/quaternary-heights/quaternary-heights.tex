@@ -35,7 +35,8 @@ constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. A second ob
 halving step that uses that the coefficients of a multiple of $1-x^{pqr}$ sum to zero in each
 residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. Combining the two ideas
 pair by pair gives $\frac14$: $4|a|\le p^3q$. The halving step and the argument for $\frac14$
-are due to Ada Crumb; our part there is the Lean proof. The order $p^3q$ is known
+were found with an OpenAI model, prompted by the first author; a shorter write-up of the
+constant $\frac14$ alone is the note \emph{quaternary-quarter}. The order $p^3q$ is known
 to be optimal. To show how far the constant is from the truth for small primes, we work out two
 examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
 $M(3,7)=14$, against the general bound's $33$ and $47$. These rest on an exact coefficient
@@ -452,8 +453,8 @@ any $c<1$.
 
 \section{The constant $\frac13$: halving}\label{sec:third}
 
-The following step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic
-heights}, December 2026); we checked it and formalized it. It is independent of Section~\ref{sec:half}.
+The following step was found with an OpenAI model, prompted by the first author (December 2026); we checked
+it and formalized it. It is independent of Section~\ref{sec:half}.
 
 \begin{lemma}[halving step]\label{lem:halving}
 Let $m>1$ be squarefree, $\ell\nmid m$ a prime, and $\Psi_m=(x^m-1)/\Phi_m$. Then
@@ -498,8 +499,8 @@ Section~\ref{sec:quarter} combines them.
 
 \section{The constant $\frac14$: pairs}\label{sec:quarter}
 
-The argument of this section is due to Ada Crumb (research draft \emph{A complementary sum for
-cyclotomic heights}, December 2026). We checked it and formalized it in Lean.
+The argument of this section was found with an OpenAI model, prompted by the first author (December 2026).
+We checked it and formalized it in Lean. The note \emph{quaternary-quarter} gives it on its own.
 
 Write $m=pqr$, $Q=qr$, and $T(k)$ for the coefficient of $x^k$ in $\Phi_m$ ($T(k)=0$ for
 $k>\varphi(m)$). For an integer $x$ prime to $p$ let $\|x^{-1}\|$ be the distance from
@@ -576,8 +577,8 @@ only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{lem:
 \texttt{caps\_arith} with \texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}
 (Lemma~\ref{lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
 \texttt{lam\_expand}, \texttt{pair\_lam} (the signed class sum). For odd $p$ the inequality is
-strict, since $p^3q$ is odd. The draft goes on to a constant $\frac7{30}$ by a computer-assisted
-refinement of the count of separated pairs; that part is not formalized here.
+strict, since $p^3q$ is odd. A computer-assisted refinement of the count of
+separated pairs gives the constant $\frac7{30}$; that part is not formalized here.
 
 \section{Cancellation in the four-prime formula}\label{sec:p2q}
 
