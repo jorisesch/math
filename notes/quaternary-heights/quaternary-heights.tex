@@ -25,7 +25,7 @@
 For odd primes $p<q$ let $M(p,q)$ be the largest absolute value of a coefficient of a
 cyclotomic polynomial $\Phi_{pqrs}$, over all primes $q<r<s$. Bloom's bound shows that
 $M(p,q)$ is finite, and Bzd\k{e}ga's argument gives $M(p,q)\le\frac23p^3q$ now that the
-ternary bound $2p/3$ is proved. No exact value of $M(p,q)$ seems to be known. We prove, with a
+ternary bound $2p/3$ is proved; we check this bound in Lean. No exact value of $M(p,q)$ seems to be known. We prove, with a
 reduction to a finite computation, that $M(3,5)=10$ and $M(3,7)=14$. The reduction rests on an
 exact formula for the coefficients of $\Phi_{pqrs}$ in which both large primes are free. It also
 shows that for $r$ large the best height over $s$ depends only on $r \bmod pq$, and we give
@@ -159,13 +159,62 @@ be flat: Kaplan~\cite{K10} showed $A(3\cdot5\cdot31\cdot s)=1$ for every prime
 $s\equiv-1\pmod{465}$. We are not aware of any exact value of $M(p,q)$ in the literature; the
 survey~\cite{Sanna} lists none.
 
+We have also checked the general bound in Lean, with no finite computation and only the standard
+axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
+reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
+count of the second step made exact.
+
+\begin{theorem}\label{thm:general}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le 2p^3q$.
+\end{theorem}
+
+\begin{proof}
+Write $m=pqr$. Fact~(1) of Section~\ref{sec:primer}, applied three times, gives
+$\Phi_m(x^s)=\Phi_{ms}\Phi_m$, $\Phi_{pq}(x^r)=\Phi_m\Phi_{pq}$ and $\Phi_p(x^q)=\Phi_{pq}\Phi_p$.
+Since $\Phi_p(x)(x-1)=x^p-1$, it follows that
+\[
+  \Phi_{pqrs}(x)\,(1-x^{m}) = \Phi_m(x^s)\cdot\Phi_{pq}(x)\cdot\Phi_p(x^r)\cdot(1-x^{qr}).
+\]
+Divide by $1-x^m$, that is, multiply by $1+x^m+x^{2m}+\cdots$, and group the factors as
+$G=\Phi_m(x^s)(1+x^m+x^{2m}+\cdots)$ times $\Phi_{pq}(x)$ times $\Phi_p(x^r)(1-x^{qr})$.
+
+\emph{Each coefficient of $G$ is $0$ or a single coefficient of $\Phi_m$.} The coefficient of $x^t$
+in $G$ is the sum over $k\ge0$ of the coefficient of $x^{t-km}$ in $\Phi_m(x^s)$, which is
+$a_m((t-km)/s)$ when $s\mid t-km$ and $0$ otherwise. If two values $k<k'$ both contribute, then
+$s\mid (k'-k)m$, so $s\mid k'-k$ because $s$ is prime to $m$, and the two indices differ by
+$(k'-k)m/s\ge m$. But $\Phi_m$ has degree $\varphi(m)<m$, so they cannot both be nonzero
+coefficients. By the ternary bound, every coefficient of $G$ is at most $2p/3$ in size.
+
+\emph{The coefficients of $\Phi_{pq}$ have absolute sum $2ab-1\le pq/2$.} Choose $1\le a<q$ and
+$1\le b<p$ with $ap+bq=pq+1$ (take $a\equiv p^{-1}\pmod q$). Lam and Leung~\cite{LL} showed
+\[
+  \Phi_{pq}(x)=\Bigl(\sum_{i<a}x^{ip}\Bigr)\Bigl(\sum_{j<b}x^{jq}\Bigr)
+  -x\Bigl(\sum_{i<q-a}x^{ip}\Bigr)\Bigl(\sum_{j<p-b}x^{jq}\Bigr);
+\]
+to check it, multiply both sides by $(x^p-1)(x^q-1)$ and use $ap+bq=pq+1$. Both products have
+nonnegative coefficients, with sums $ab$ and $(q-a)(p-b)=ab-1$. So multiplying a series whose
+coefficients are at most $C$ in size by $\Phi_{pq}$ gives coefficients at most $(2ab-1)C$. Since
+$(ap+bq)^2\ge4\,ap\cdot bq$, we have $4ab\,pq\le(pq+1)^2$, hence $4ab\le pq+2$ and
+$2(2ab-1)\le pq$.
+
+\emph{The last factor.} $\Phi_p(x^r)(1-x^{qr})$ is the difference of two polynomials with
+nonnegative coefficients summing to $p$ each, so it multiplies the coefficient bound by at most
+$2p$.
+
+Together, $|a_{pqrs}(n)|\le \frac{2p}{3}\cdot(2ab-1)\cdot 2p\le\frac{2p}{3}\cdot\frac{pq}{2}\cdot2p
+=\frac23p^3q$.
+\end{proof}
+
+The bound is far from the truth for small $p$ and $q$: it gives $90$ for $(3,5)$ and $126$ for
+$(3,7)$, against the exact values $10$ and $14$ of Theorem~\ref{thm:main}.
+
 \begin{theorem}\label{thm:main}
 $M(3,5)=10$ and $M(3,7)=14$. That is, every coefficient of $\Phi_{15rs}$ ($5<r<s$ primes) lies
 in $[-10,10]$, every coefficient of $\Phi_{21rs}$ ($7<r<s$) lies in $[-14,14]$, and both bounds
 are attained: $A(3\cdot5\cdot71\cdot1039)=10$ and $A(3\cdot7\cdot139\cdot4801)=14$.
 \end{theorem}
 
-For comparison, the general bounds are $90$ and $126$. The proof (Sections~\ref{sec:formula}
+The proof (Sections~\ref{sec:formula}
 and~\ref{sec:cells}) reduces the statement to a finite search, independent of $r$ and $s$,
 that takes about a minute for $(3,5)$ and $18$ minutes for $(3,7)$ on four cores.
 
@@ -398,6 +447,11 @@ Lean's compiler as well as its kernel, as in the $M(17)$ proof.
   Classe der Kaiser. Akad. der Wiss., Wien 87 (1883), 7--14.
 \bibitem{Vaughan} R.~C.~Vaughan, Bounds for the coefficients of cyclotomic polynomials,
   Michigan Math. J. 21 (1974), 289--295.
+\bibitem{BPV} P.~T.~Bateman, C.~Pomerance and R.~C.~Vaughan, On the size of the coefficients of
+the cyclotomic polynomial, in: Topics in Classical Number Theory, Colloq. Math. Soc. J\'anos Bolyai
+34, North-Holland, 1984, 171--202.
+\bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$, Amer. Math.
+Monthly 103 (1996), 562--564.
 \bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
   (2022), 469--494; arXiv:2111.04034.
 \end{thebibliography}
