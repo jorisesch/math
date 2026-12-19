@@ -59,9 +59,8 @@ For comparison, the general bounds are $90$ and $126$. The proof (Sections~\ref{
 and~\ref{sec:cells}) reduces the statement to a finite search, independent of $r$ and $s$,
 that takes about a minute for $(3,5)$ and $18$ minutes for $(3,7)$ on four cores.
 
-The same search gives the best height in each residue class. Since Section~\ref{sec:cells} needs only one of
-the two large primes, call it $r$, to exceed $D=(p-1)(q-1)$, it bounds $A(pqrs)$ for all primes
-$r>D$ in a given class mod $pq$ and all primes $s\ne r$ above $q$:
+The same search gives the best height in each residue class: it bounds $A(pqrs)$ for all primes
+$r,s>D=(p-1)(q-1)$ with $r$ in a given class mod $pq$:
 
 \begin{center}
 \begin{tabular}{lcccccc}
@@ -121,7 +120,7 @@ including $3\cdot5\cdot31\cdot929$ (all $222\,721$ coefficients) and cases with 
 
 \section{Reduction to finitely many cells}\label{sec:cells}
 
-$\Phi_{Prs}$ is symmetric in $r$ and $s$; we only assume $r>D$.
+Assume $r,s>D$ (Lemma~\ref{lem:cell} uses both).
 
 Let $\bar s\in[1,r)$ be the inverse of $s$ mod $r$, $\sigma=\bar s/r$, and $x_e=B_e/r$. Since
 $B_e\equiv(n-e)\bar s\pmod r$, $x_e=\{x_0-e\sigma\}$ and $B_e=B_0-e\bar s+rw_e$ with
@@ -174,11 +173,14 @@ $1.33\cdot10^6$ residue tuples). The program also reports the maximum for each $
 gives the table in Section~1.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $p=3$, $q\in\{5,7\}$, and $r\ne s$ primes above $q$. At most one of them is at most
-$D$, because there is only one prime in $(q,D]$ ($7$ for $q=5$, $11$ for $q=7$); call the
-other one $r$. So
-Section~\ref{sec:cells} applies and Proposition~\ref{prop:scan} gives the upper bound. The two
-examples, computed directly (\texttt{code/h4.c}), give the lower bound.
+Let $p=3$, $q\in\{5,7\}$, and $r\ne s$ primes above $q$. There is only one prime in
+$(q,D]$: $7$ for $q=5$ and $11$ for $q=7$. If $r,s>D$, Section~\ref{sec:cells} applies and
+Proposition~\ref{prop:scan} gives the upper bound. Otherwise one of the primes is $7$ (resp.\
+$11$), and the one-prime formula of Section~\ref{sec:data} computes the largest coefficient of
+$\Phi_{105s}$ over all primes $s>7$ exactly: it is $7$; likewise the largest coefficient of
+$\Phi_{231s}$ over all primes $s>11$ is $7$ (\texttt{code/ms.c}, data in
+\texttt{code/data}). The two examples, computed directly (\texttt{code/h4.c}), give the lower
+bound.
 \end{proof}
 
 \section{Data and conjectures}\label{sec:data}
