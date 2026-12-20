@@ -115,8 +115,8 @@ to trust in its kernel; see Section~\ref{sec:verif}. The weaker constant $\frac1
 
 \paragraph{Use of AI systems.} This work was done by the author with two AI agents, and the
 credit for it is the author's and theirs. The halving step, the pairing argument behind
-$\frac14$ and the column argument behind $\frac7{30}$ were found by Ada, an agent of the author
-built on a model of OpenAI, in an unpublished draft (\emph{A complementary sum for cyclotomic
+$\frac14$ and the column argument behind $\frac7{30}$ were found by Ada, the author's agent
+running on OpenAI's ChatGPT, in an unpublished draft (\emph{A complementary sum for cyclotomic
 heights}, December 2026) written at the author's prompting. The diameter step behind $\frac12$,
 the Lean proofs, the computations and most of this text were done with Claude, a model of
 Anthropic. Every step was re-derived by hand and tested numerically before it was formalized,
@@ -598,7 +598,8 @@ $p^3q$ by~\cite{Bz16}, with a constant between $0.0055$ and $\frac7{30}$.
 
 The constant $\frac7{30}$ was not the first target. During our search, on 19 and 20 December
 2026, the constant in $A(pqrs)\le c\,p^3q$ came down in five steps, each checked in Lean before
-the next began. The times below are those of the commits to the repository (UTC).
+the next began. ``Ada'' is the author's agent running on OpenAI's ChatGPT, and
+``Claude'' is Anthropic's Claude. The times below are those of the commits to the repository (UTC).
 
 \begin{center}
 \small
@@ -608,9 +609,9 @@ $c$ & idea & by & Lean theorem (\texttt{quaternary\_bound\dots}) & in Lean\\
 \midrule
 $\frac23$ & Bzd\k{e}ga's chain, $A(pqr)\le\frac23p$ & \cite{Bz12,JMRSV} & \texttt{quaternary\_bound} & Dec 19, 16:37\\
 $\frac12$ & diameter of $\Phi_{pqr}$ & Claude & \texttt{\dots\_half} & Dec 19, 19:15\\
-$\frac13$ & halving & Ada & \texttt{\dots\_third} & Dec 19, 21:38\\
-$\frac14$ & pairs & Ada & \texttt{\dots\_quarter} & Dec 19, 22:04\\
-$\frac7{30}$ & columns & Ada & \texttt{\dots\_seven\_thirty} & Dec 20, 01:39\\
+$\frac13$ & halving & Ada (ChatGPT) & \texttt{\dots\_third} & Dec 19, 21:38\\
+$\frac14$ & pairs & Ada (ChatGPT) & \texttt{\dots\_quarter} & Dec 19, 22:04\\
+$\frac7{30}$ & columns & Ada (ChatGPT) & \texttt{\dots\_seven\_thirty} & Dec 20, 01:39\\
 \bottomrule
 \end{tabular}
 \end{center}
