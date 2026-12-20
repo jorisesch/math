@@ -18,6 +18,7 @@ three to six primes.
 | M(3,5) = 10, M(3,7) = 14 | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`M35`](lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean), [`M37`](lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean) | + `native_decide` | [paper](notes/lean-proven-bounds/lean-proven-bounds.pdf) App. B |
 | A non-flat five-prime family (extends Elder's Theorem 50) | For primes 3 ≤ p < q < r < s < t with s ≡ ±1 (mod pqr) and t ≡ ±1 (mod pqrs), Φ_pqrst has a coefficient ±2 (no condition on r) | [`exists_coeff_two`](lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean) | standard | [`quinary-not-flat`](notes/quinary-not-flat/quinary-not-flat.pdf) |
 | Flat five-prime polynomials have low parents | For primes v ∤ n with v > n − φ(n): a_n(i) = a_nv(vi) − a_nv(vi − n), so A(n) ≤ 2·A(nv). For m = pqr, D = φ(m), E = m − D and s > 2DE: if Φ_pqrst is flat then A(pqrs) ≤ 2 and A(pqrt) ≤ 2 (idea: a model of OpenAI) | [`quinary_parents`](lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean), [`coeff_parent`](lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean) | standard | [`quinary-not-flat`](notes/quinary-not-flat/quinary-not-flat.pdf) §4 |
+| Moments are affine along a residue class | For M ≥ 2, primes t, t + Md not dividing M and any f : ℤ → ℤ, the f-moment of the coefficients of Φ_{M(t+Md)} equals that of Φ_{Mt} plus d·W_f(M, t mod M), a walk energy; so D = Σa⁴ − Σa² never decreases along a class | [`moment_shift`](lean/Math/NumberTheory/Cyclotomic/Moments/Linear.lean), [`defect_mono`](lean/Math/NumberTheory/Cyclotomic/Moments/Linear.lean) | standard | [`moments`](notes/moments/moments.pdf) |
 
 "Standard" means the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). A row
 marked `native_decide` also trusts Lean's compiler for a finite check. No proof uses `sorry`.
@@ -43,6 +44,7 @@ notes/
     code/farey/                    further extrema and a periodicity example (outside Lean)
   seven-thirty/                    standalone proof of the four-prime bound
   quinary-not-flat/                note on the non-flat five-prime family
+  moments/                         note on moments along a residue class (and code/ checks)
   literature/                      what the literature says: notes on papers read, and a report
                                    on published bounds for four primes
 .github/workflows/lean.yml         CI that builds the Lean project

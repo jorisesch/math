@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\src}[2]{\href{https://github.com/jorisesch/math/blob/main/#1}{\texttt{#2}}}
+
+\title{Moments of cyclotomic coefficients along a residue class}
+\author{Joris Esch}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Use of AI systems.} The results, proofs and Lean code in this note were found
+and written with the help of AI systems (Anthropic's Claude), under the author's direction.
+
+\begin{abstract}
+Let $M\ge2$ and let $t$ be a prime not dividing $M$. We show that for every function $f$ on the
+integers, the moment $\sum_m f(a_{Mt}(m))$ of the coefficients of $\Phi_{Mt}$ is an affine
+function of $t$ on each residue class $t\bmod M$. The slope is the $f$-energy of a finite
+``walk'' that depends only on $M$ and $t\bmod M$. This is proved in Lean. Taking
+$f(a)=a^4-a^2$ shows that the flatness defect $D=\sum a^4-\sum a^2$ can only grow along a
+residue class. For $f(a)=a^2$ we also give an exact formula with $\varphi(M)$ terms, built from
+the coefficients of $\Phi_M^2$ and $\Phi_M^{-2}$. At three primes this is an explicit formula for
+the sum of squares of the coefficients of $\Phi_{pqr}$.
+\end{abstract}
+
+\section{Setup}
+
+Write $a_n(m)$ for the coefficient of $x^m$ in $\Phi_n$, $\varphi=\varphi(M)$, and
+$\psi_M=(x^M-1)/\Phi_M$. The power series $1/\Phi_M=-\psi_M/(1-x^M)$ has coefficients
+$g(0),g(1),\dots$ of period $M$; we read $g$ as a function on $\mathbb Z/M$. For a residue $u$ and
+$0\le k<\varphi$ define the \emph{walk vectors} $V_k=V_k^{(M,u)}\colon\mathbb Z/M\to\mathbb Z$,
+\[
+  V_k(x)=\sum_{j\le k}a_M(j)\,g(x-ju).
+\]
+In Lean this is \texttt{Moments.walk}, written with $-\psi_M$ in place of $g$.
+For a prime $t\nmid M$ we have $\Phi_{Mt}(x)=\Phi_M(x^t)/\Phi_M(x)$, so
+$a_{Mt}(m)=\sum_{j:\,tj\le m}a_M(j)\,g(m-tj)$. For $m=tk+c$ with $0\le c<t$ only $j\le k$ occur,
+and $g(m-tj)=g(c+t(k-j))$ depends on $t$ and $c$ only through their residues mod $M$:
+\begin{equation}\label{eq:class}
+  a_{Mt}(tk+c)=V_k^{(M,\,t\bmod M)}(c\bmod M)\qquad(0\le c<t).
+\end{equation}
+This is the residue-class formula
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Basic.lean}{Quinary.class\_formula}).
+For $f\colon\mathbb Z\to\mathbb Z$ define the \emph{walk energy}
+\[
+  W_f(M,u)=\sum_{k<\varphi}\ \sum_{x\in\mathbb Z/M}f\bigl(V_k^{(M,u)}(x)\bigr).
+\]
+
+\section{Every moment is affine along a residue class}
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Moments/Linear.lean}{Moments.moment\_shift}]\label{thm:affine}
+Let $M\ge2$ and let $t$ and $t+Md$ ($d\ge0$) be primes not dividing $M$. For every
+$f\colon\mathbb Z\to\mathbb Z$,
+\[
+  \sum_{m<\varphi\cdot(t+Md)}f\bigl(a_{M(t+Md)}(m)\bigr)
+  =\sum_{m<\varphi t}f\bigl(a_{Mt}(m)\bigr)+d\,W_f(M,t\bmod M).
+\]
+\end{theorem}
+
+The range $m<\varphi t$ covers all coefficients of $\Phi_{Mt}$, whose degree is $\varphi(t-1)$.
+The extra $\varphi-1$ positions hold zeros, so when $f(0)=0$ both sides are the full moments
+$\sum_mf(a(m))$.
+
+\begin{proof}
+Cut $[0,\varphi t)$ into the $\varphi$ blocks $[tk,tk+t)$. By \eqref{eq:class} the block sum is
+$\sum_{c<t}F_k(c\bmod M)$ with $F_k=f\circ V_k$. As $c$ runs over $t+Md$ consecutive integers,
+each residue mod $M$ occurs $d$ more times than when $c$ runs over $t$ consecutive integers.
+\end{proof}
+
+\begin{corollary}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Moments/Linear.lean}{Moments.defect\_mono}]
+Let $D(n)=\sum_m a_n(m)^4-\sum_m a_n(m)^2$. Then $D(M(t+Md))=D(Mt)+d\,W_D(M,t\bmod M)$ with
+$W_D=\sum_{k,x}V_k(x)^2(V_k(x)^2-1)\ge0$. In particular $D$ never decreases along a residue
+class.
+\end{corollary}
+
+Every term $a^2(a-1)(a+1)$ of $D$ is $\ge0$, and it is $0$ exactly when $|a|\le1$. So $D(n)=0$
+exactly when $\Phi_n$ is flat, and $D=12\#\{a=\pm2\}+72\#\{a=\pm3\}+240\#\{a=\pm4\}+\cdots$. Hence
+$W_D(M,u)=0$ exactly when every walk vector takes values in $\{-1,0,1\}$. By \eqref{eq:class}
+this is the case exactly when $\Phi_{Mt}$ is flat for one (equivalently every) prime $t>M$ in the
+class $u$. The corollary adds the rate: in a non-flat class, $D$ grows by $W_D(M,u)\ge12$ each time
+$t$ moves up by $M$.
+
+\begin{remark}[The base term]
+The proof of Theorem~\ref{thm:affine} uses only $\Phi_{Mt}=\Phi_M(x^t)/\Phi_M(x)$, which holds for
+every $t\ge1$ coprime to $M$ when the right side is read as a polynomial
+(the inclusion--exclusion polynomial $P_{M,t}$). Taking $t=u$ with $1\le u<M$, we get for
+$f(0)=0$ and every prime $t\equiv u\pmod M$:
+\[
+  \sum_mf(a_{Mt}(m))=\sum_mf\bigl([x^m]P_{M,u}\bigr)+\frac{t-u}{M}\,W_f(M,u).
+\]
+For $u=1$ we have $P_{M,1}=1$, so $\sum_m a_{Mt}(m)^2=1+\frac{t-1}M\,W_2(M,1)$. For $t\equiv-1$ the
+same formula gives $\frac{t+1}{M}W_2(M,-1)-1$. This is do Nascimento's
+law~\cite{dN}, $\sum a^2=kH_2(M)\pm1$ for $t=kM\pm1$, with $W_2(M,\pm1)=H_2(M)$. This remark is
+proved on paper and checked numerically (Section~\ref{sec:checks}); it is not in Lean.
+\end{remark}
+
+\section{The sum of squares as one coefficient}
+
+Since $\Phi_n$ is palindromic of degree $\varphi(n)$ for $n>1$, the sum of squares
+$Q(n)=\sum_ma_n(m)^2$ is the middle coefficient of $\Phi_n(x)^2$. For $n=Mt$,
+$\Phi_{Mt}^2=\Phi_M(x^t)^2\cdot\Phi_M(x)^{-2}$. Write $E_j=[x^j]\Phi_M^2$ and
+$c_m=[x^m]\Phi_M^{-2}$, and let $h(y)=\sum_{x\in\mathbb Z/M}g(x)g(y-x)$ be the cyclic
+self-convolution of $g$.
+
+\begin{proposition}\label{prop:Q}
+Let $t\nmid M$ be prime and $N=\varphi(Mt)=\varphi(t-1)$. Then
+\[
+  Q(Mt)=\sum_{j\le\varphi,\ tj\le N}E_j\,c_{N-tj},\qquad
+  c_m=\Bigl\lfloor\frac mM\Bigr\rfloor h(m\bmod M)+c_{m\bmod M}.
+\]
+The slope of Theorem~\ref{thm:affine} for $f(a)=a^2$ has $\varphi$ terms:
+\[
+  W_2(M,u)=\sum_{j<\varphi}(\varphi-j)\,E_j\,h\bigl(u(\varphi-j)-\varphi\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The first formula is the coefficient of $x^N$ in $\Phi_M(x^t)^2\cdot\Phi_M(x)^{-2}$. For the
+second, $c_{m+M}-c_m=\sum_{i=m+1}^{m+M}g(i)g(m-i)=h(m)$ by periodicity of $g$. For the slope,
+take $t\ge\varphi$, so that every $j<\varphi$ occurs (and $j=\varphi$ does not). Replacing $t$ by
+$t+M$ raises $N-tj=t(\varphi-j)-\varphi$ by $M(\varphi-j)$ without changing its residue, so
+$c_{N-tj}$ grows by $(\varphi-j)\,h(u(\varphi-j)-\varphi)$.
+\end{proof}
+
+At three primes, with $M=pq$ and $t=r$, everything is explicit. Here
+$g=\mathbf 1_{[0,p)}-\mathbf 1_{[q,q+p)}$ on $\mathbb Z/pq$, because
+$1/\Phi_{pq}=(1+x+\dots+x^{p-1})(1-x^q)/(1-x^{pq})$. Then $h(y)=C(y)-2C(y-q)+C(y-2q)$ with the tent
+$C(y)=\max(0,\,p-|y-(p-1)|)$, where $|\cdot|$ is the distance in $\mathbb Z/pq$. $E_j$ is the
+self-convolution of the Lam--Leung coefficients of $\Phi_{pq}$. So Proposition~\ref{prop:Q} gives
+$Q(pqr)$ as a sum of $\varphi(pq)$ explicit terms, and
+\[
+  Q(pqr)=Q(P_{pq,u})+\frac{r-u}{pq}\,W_2(pq,u),\qquad u=r\bmod pq.
+\]
+
+\begin{remark}[Four primes through $pq$ and $rs$]
+For coprime $n,m$ one has $\Phi_{nm}(x)=\prod_{d\mid m}\Phi_n(x^d)^{\mu(m/d)}$. In particular
+\[
+  \Phi_{pqrs}(x)=\frac{\Phi_{pq}(x^{rs})\,\Phi_{pq}(x)}{\Phi_{pq}(x^r)\,\Phi_{pq}(x^s)},
+\]
+so $Q(pqrs)=[x^{\varphi(pqrs)}]\,\Phi_{pq}(x^{rs})^2\Phi_{pq}(x)^2\Phi_{pq}(x^r)^{-2}\Phi_{pq}(x^s)^{-2}$
+involves only $\Phi_{pq}$ and the periodic series $1/\Phi_{pq}$. Proposition~\ref{prop:Q} with
+$M=pqr$, $t=s$ is the same identity, read one prime at a time.
+\end{remark}
+
+\section{What is open}
+
+\begin{itemize}
+\item \emph{A closed form for the slope at three primes.} For $u=\pm1$, do
+Nascimento~\cite{dN} evaluates $W_2(pq,\pm1)=H_2(pq)=\frac23\bigl[(p-1)(p+4)(q-1)-2\,\mathrm{Inv}(q\bmod p,p)\bigr]$,
+with $\mathrm{Inv}$ an inversion number (a Dedekind sum). For general $u$ the slope formula is a
+sum $\sum_mF(m)\,G(um\bmod pq)$ of two piecewise-linear functions. A least-squares fit of $W_2(pq,u)$
+against the ordinary Dedekind sums $s(u,p)$, $s(u,q)$, $s(u,pq)$, $s(uq^{\pm1},p)$ and
+$s(up^{\pm1},q)$ fails for $(p,q)=(5,7),(7,11),(5,13),(7,13)$. So a closed form, if there is one,
+needs higher-order (Apostol-type) Dedekind sums.
+\item \emph{The fourth moment.} $\sum a^4$ is not a coefficient of a product of polynomials, so
+there is no analogue of Proposition~\ref{prop:Q}. $W_4$ and $W_D$ are available only as walk
+energies (or as fourth-order Fourier sums over the primitive $M$-th roots of unity).
+\item \emph{Five primes.} With $M=pqrs$ and $t>M$, $W_D(M,u)>0$ is equivalent to non-flatness, so
+Theorem~\ref{thm:affine} does not by itself decide Elder's question. What it gives is the growth
+rate of $D$ in each class. A general lower bound for $W_D(M,u)$, or for $W_2(M,u)-W_{|\cdot|}(M,u)$
+(note $a^4-a^2\ge6(a^2-|a|)$), away from $u\equiv\pm1$ would prove non-flatness without a
+witness.
+\end{itemize}
+
+\section{Checks}\label{sec:checks}
+
+\texttt{code/moments\_check.py} (pure Python, exact integers) checks, for $M=15,21,33,35$ (primes
+$t<200$) and $M=105$ (primes $t<230$), with no failures:
+\begin{itemize}
+\item the base-term form of Theorem~\ref{thm:affine} for $f=a^2,a^4,a^4-a^2,|a|,a^6$;
+\item both formulas of Proposition~\ref{prop:Q}.
+\end{itemize}
+Theorem~\ref{thm:affine} and its corollary are proved in Lean using only the standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Some values ($W_2,W_4,W_D$
+are even in $u$):
+
+\begin{center}
+\begin{tabular}{rrrrr@{\qquad}rrrrr}
+\toprule
+$M$ & $u$ & $W_2$ & $W_4$ & $W_D$ & $M$ & $u$ & $W_2$ & $W_4$ & $W_D$\\
+\midrule
+15 & 1 & 36 & 36 & 0 & 21 & 1 & 56 & 56 & 0\\
+15 & 2 & 72 & 96 & 24 & 21 & 2 & 112 & 112 & 0\\
+15 & 4 & 120 & 288 & 168 & 21 & 4 & 204 & 396 & 192\\
+15 & 7 & 84 & 132 & 48 & 21 & 5 & 148 & 220 & 72\\
+ & & & & & 21 & 8 & 260 & 668 & 408\\
+ & & & & & 21 & 10 & 108 & 108 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{dN} R.~Lima do Nascimento, The number of terms of flat ternary cyclotomic polynomials,
+Carlitz's constant and cyclotomic Vandermonde matrices, preprint, Zenodo record 25050950
+(December 2026).
+\end{thebibliography}
+
+\end{document}
