@@ -10,14 +10,16 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{periodicity}{Proposition (eventual periodicity)}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with two worked examples}
+\title{A Lean formalization of Bzd\k{e}ga's bound for four-prime cyclotomic polynomials,\\ with the constants $\frac12$, $\frac13$ and $\frac14$ and two worked examples}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
 \date{December 19, 2026}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
@@ -29,12 +31,16 @@ Riekert, Schmitz and V\"ollmecke this reads $3|a|\le2p^3q$. This note is a forma
 that bound in Lean~4 with Mathlib, with only the standard axioms. The mathematics is
 Bzd\k{e}ga's reduction of the four-prime case to the three-prime one (going back to Bateman,
 Pomerance and Vaughan), with the count of the coefficients of $\Phi_{pq}$ made exact by the
-Lam--Leung form. The constant has since been improved to $\frac14$, that is $4|a|\le p^3q$, also
-checked in Lean; that proof, with the intermediate constants $\frac12$ and $\frac13$, is in the
-separate note \emph{quaternary-quarter}. The order $p^3q$ is known
+Lam--Leung form. We add one small observation: using the diameter of $\Phi_{pqr}$ (largest
+minus smallest coefficient, at most $p$ by Bachman) in place of twice its height improves the
+constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. A second observation, a
+halving step that uses that the coefficients of a multiple of $1-x^{pqr}$ sum to zero in each
+residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. Combining the two ideas
+pair by pair gives $\frac14$: $4|a|\le p^3q$. The halving step and the argument for $\frac14$
+are due to an OpenAI model; our part there is the Lean proof. The order $p^3q$ is known
 to be optimal. To show how far the constant is from the truth for small primes, we work out two
 examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
-$M(3,7)=14$, against $33$ and $47$ from the constant $\frac14$. These rest on an exact coefficient
+$M(3,7)=14$, against the general bound's $33$ and $47$. These rest on an exact coefficient
 formula with both large primes free and a reduction to a finite computation, checked in Lean
 with Lean's compiler (\texttt{native\_decide}). For $q=11,13,17,19$ and $p=5,7$ we record lower
 bounds and conjectures.
@@ -156,8 +162,8 @@ odd primes $p<q$ put
 \[
   M(p,q)=\sup\{A(pqrs) : r,s \text{ primes},\ q<r<s\}.
 \]
-Bloom~\cite{Bloom} proved $A(pqrs)\le p(p-1)(pq-1)$ (Section~\ref{sec:primer}), so
-$M(p,q)<\infty$. Bzd\k{e}ga~\cite{Bz12} sharpened this to $A(pqrs)\le \varepsilon_3\,p^3q$, where
+Bloom~\cite{Bloom} proved $A(pqrs)\le p(p-1)(pq-1)$ (Section~\ref{sec:primer}), so $M(p,q)<\infty$; in the same year Lu~\cite{Lu} proved $A(pqrs)\le p^2(q-1)(r-1)$, which depends on $r$ and is weaker than Bloom's bound for all $p<q<r$. Hence
+$M(p,q)$ is finite. Bzd\k{e}ga~\cite{Bz12} sharpened this to $A(pqrs)\le \varepsilon_3\,p^3q$, where
 $\varepsilon_3$ is the best constant in $A(pqr)\le\varepsilon_3 p$: his proof writes a coefficient
 of $\Phi_{pqrs}$ as a combination of about $p^2q$ sums, each of which behaves like a coefficient of a
 ternary $\Phi_{pq'r'}$ and so is at most $\varepsilon_3 p$ in size; the ternary bound $A(pqr)\le 2p/3$ (Gallot--Moree's corrected Beiter
@@ -165,13 +171,13 @@ conjecture, proved in~\cite{JMRSV} and formally in the note
 \emph{ternary-two-thirds} of this repository) gives $M(p,q)\le\frac23p^3q$. Quaternary cyclotomic polynomials can
 be flat: Kaplan~\cite{K10} showed $A(3\cdot5\cdot31\cdot s)=1$ for every prime
 $s\equiv-1\pmod{465}$. We are not aware of any exact value of $M(p,q)$ in the literature; the
-survey~\cite{Sanna} lists none.
+survey~\cite{Sanna} lists none. We also know of no published constant below $\frac23$ in $A(pqrs)\le c\,p^3q$; our search of the literature was not exhaustive.
 
 We prove this bound and check it in Lean, with no finite computation and only the standard
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
-count of the second step made exact. The note \emph{quaternary-quarter} improves the constant
-from $\frac23$ to $\frac14$; Section~\ref{sec:half} records one remark on that topic.
+count of the second step made exact. Section~\ref{sec:half} improves the constant from
+$\frac23$ to $\frac12$, Section~\ref{sec:third} to $\frac13$, and Section~\ref{sec:quarter} to $\frac14$.
 
 \begin{theorem}\label{thm:general}
 For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le 2p^3q$.
@@ -357,12 +363,14 @@ $\Phi_{231s}$ over all primes $s>11$ is $7$ (\texttt{code/ms.c}, data in
 bound.
 \end{proof}
 
-\section{Data and conjectures}\label{sec:data}
+\section{Search data and eventual periodicity}\label{sec:data}
 
 For fixed $p,q,r$ with $m=pqr$, Theorem~\ref{thm:formula}'s one-prime analogue
 \[
-  a_{ms}(n)=\sum_{0\le i\le n/s} a_m(i)\,\psi\bigl((n-si)\bmod m\bigr),\qquad
-  \psi=f(x)\,g(x^r)=\frac{(1-x)(1-x^{pq})(1-x^{pr})(1-x^{qr})}{(1-x^p)(1-x^q)(1-x^r)}
+  \begin{aligned}
+  a_{ms}(n)&=\sum_{0\le i\le n/s} a_m(i)\,\psi\bigl((n-si)\bmod m\bigr),\\
+  \psi&=f(x)\,g(x^r)=\frac{(1-x)(1-x^{pq})(1-x^{pr})(1-x^{qr})}{(1-x^p)(1-x^q)(1-x^r)}
+  \end{aligned}
 \]
 (valid for any prime $s\nmid m$) shows that the coefficient set of $\Phi_{ms}$ depends only on
 $s\bmod m$ when $s>m$ (Kaplan~\cite{K10}), and gives $\max_sA(pqrs)$ exactly for one $r$
@@ -387,34 +395,121 @@ $(7,11)$ & 104 & $r<90$ & \\
 \end{tabular}
 \end{center}
 
-\begin{conjecture}
-$M(3,11)=22$ and $M(3,13)=25$. For every $p<q$, $\max_sA(pqrs)$ depends only on $r\bmod pq$
-once $r$ is large, and $M(p,q)$ is attained at residues with $r^2\equiv1\pmod{pq}$,
-$r\not\equiv\pm1$.
-\end{conjecture}
+\paragraph{Larger witnesses.}
+The preceding table records the original search ranges. The following coefficients,
+found by an OpenAI model (Caf\'e Galois, posts 324--326), can each be checked by the
+one-prime formula above; we recomputed all five (\texttt{code/check\_witnesses.py}). The final column gives a lower bound on $M(p,q)$ after
+taking absolute values.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(p,q)$ & $r$ & $s$ & $n$ & $a_{pqrs}(n)$\\
+\midrule
+$(3,11)$ & 109 & 8\,867 & 7\,742\,206 & $+22$\\
+$(3,13)$ & 2\,237 & 85\,853 & 2\,118\,255\,566 & $+26$\\
+$(3,17)$ & 2\,719 & 16\,183 & 637\,499\,657 & $-34$\\
+$(3,19)$ & 2\,659 & 682\,327 & 30\,869\,888\,690 & $+38$\\
+$(5,7)$ & 743 & 26\,731 & 237\,912\,605 & $-44$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the second row disproves the conjecture $M(3,13)=25$ made in an earlier version of this note.
+For each of the four rows with $p=3$ the absolute value is $2q$.
 
-The rows for $(5,7)$, $(5,11)$ and $(7,11)$ were still rising at the end of the search and are
-only lower bounds. For $p=3$ the values stay near $2q$, about one ninth of the
-$\frac23p^3q$ bound. The cell method of Section~\ref{sec:cells} decides any single $(p,q)$ in
-principle; its cost grows roughly like $D^3\varphi(P)^2P^3$, so $(3,11)$ needs a better
-organised search.
+\paragraph{Computational status.}
+A separate exhaustive Farey-cell computation by the same model reports matching upper
+bounds of $22,26,34,38,44$, respectively. For $(5,7)$ it allows height $44$ only when
+\[
+ (r^{-1},s^{-1})\equiv(\pm4,\pm13)\quad\text{or}\quad
+ (\pm13,\pm4)\pmod{35}.
+\]
+Since $4^2\equiv16$ and $13^2\equiv29\pmod{35}$, neither entry squares to $1$.
+Thus the computation rules out the proposed general rule that a maximum is always
+attained with $r^2\equiv1\pmod{pq}$, which an earlier version of this note also conjectured. This conclusion uses the exhaustive upper
+bounds, which we have not reproduced and which are not formalized in Lean.
+The single coefficient $-44$ alone only proves $M(5,7)\ge44$.
+The entries for $(5,11)$ and $(7,11)$ remain lower bounds.
 
-\section{Better constants}\label{sec:half}
+We now prove the periodicity assertion using the cells of Section~\ref{sec:cells}.
 
-The constant $\frac23$ of Theorem~\ref{thm:general} is not the best known. The note
-\emph{quaternary-quarter} proves $4|a|\le p^3q$, with the constants $\frac12$ and $\frac13$ as
-appendices; all three are checked in Lean (\texttt{quaternary\_bound\_half},
-\texttt{quaternary\_bound\_third}, \texttt{quaternary\_bound\_quarter}). A constant valid for
-all primes cannot be below $\frac2{27}$, since $M(3,5)=10=\frac2{27}\cdot3^3\cdot5$ and
-$M(3,7)=14=\frac2{27}\cdot3^3\cdot7$. So the best uniform constant lies in
-$[\frac2{27},\frac14]$; for $p\to\infty$ the only lower bound known is $0.0055$
-(Section~\ref{sec:p2q}). The following remark on the constant $\frac12$ is not in that note.
+\begin{periodicity}
+Fix odd primes $p<q$, put $P=pq$ and $D=(p-1)(q-1)$, and fix a unit $c$ modulo $P$.
+For primes $r>PD(D+2)$, the quantity
+\[
+  \max_{\substack{s>r\ \mathrm{prime}\\s\equiv c\pmod P}} A(Prs)
+\]
+depends only on $r\bmod P$. The same holds without the restriction on $s\bmod P$.
+\end{periodicity}
+
+\begin{proof}
+Fix the class of $r$ modulo $P$. Take any pattern giving a nonzero coefficient
+for one admissible pair of primes. We reproduce its value for every prime $r$ in
+this class above the stated threshold, with arbitrarily large $s$.
+Keep the pattern's residues of $\bar s,B_0,n$ modulo $P$ and its integer $Z$.
+
+Let $a/b$ be the mediant of the endpoints of the pattern's Farey interval.
+Then $D<b<2D$. Choose $\bar s$ in its prescribed class modulo $P$ nearest to
+$ra/b$. Thus $|\sigma-a/b|\le P/(2r)$ for $\sigma=\bar s/r$.
+The points $\{ea/b\}$, $0\le e\le D$, are distinct on a grid of mesh $1/b$.
+During this change of slope each relative displacement changes by at most
+$DP/(2r)$, so each circular gap remains at least
+\[
+  \frac1b-\frac{DP}{2r}>\frac Pr.
+\]
+Since the point at zero is fixed, no floor or ordering changes. In particular
+$0<\bar s<r$ and $\sigma$ lies in the required Farey interval.
+Choose $B_0$ in its prescribed class with $B_0/r$ in the required open
+$x_0$-cell, possible by the gap estimate.
+
+By the Chinese remainder theorem and Dirichlet's theorem there are arbitrarily
+large primes $s\equiv c\pmod P$ with $s\bar s\equiv1\pmod r$.
+By Lemma~\ref{lem:cell}, $\sigma'$ lies in the same Farey interval.
+As $s$ grows, the width of the required $\zeta$-cell tends to a positive
+limit since $\sigma'\to\sigma$. Choose an integer $n$ in its prescribed class
+modulo $P$ with $n\equiv sB_0\pmod r$ and
+\[
+  \frac{n}{rs}-\frac{B_0}{r}\in Z+(\text{required open $\zeta$-cell}).
+\]
+Indeed, the two congruences give a progression of step $Pr$, hence mesh $P/s$
+in the display. These choices preserve all residues and cutoffs in
+Theorem~\ref{thm:formula}. Some cutoff is nonnegative since the original value
+was nonzero. For that $e$ we have $A_e\ge0$, so $n=e+rA_e+sB_e\ge0$.
+The formula therefore gives the same coefficient. This transfers every
+nonzero value in both directions. Maximizing over $c$ gives the last assertion.
+\end{proof}
+
+The proposition is proved on paper only; it is not formalized in Lean.
+
+\section{The constant $\frac12$}\label{sec:half}
+
+The proof of Theorem~\ref{thm:general} bounds the coefficients of $G$ by the height $2p/3$ of
+$\Phi_{pqr}$ and then pays a factor $2$ for $1-x^{qr}$. Taking the two together costs less,
+because a difference of two coefficients of $\Phi_{pqr}$ is bounded by its \emph{diameter}, the
+largest coefficient minus the smallest, and the diameter is smaller than twice the height.
+
+\begin{theorem}\label{thm:half}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $2|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+Keep the notation of the proof of Theorem~\ref{thm:general} and group the factors as
+$H=G\cdot(1-x^{qr})$ times $\Phi_{pq}(x)$ times $\Phi_p(x^r)$. The coefficient of $x^t$ in $H$ is
+the coefficient of $x^t$ in $G$ minus the coefficient of $x^{t-qr}$ in $G$, and each of these is
+$0$ or a coefficient of $\Phi_{pqr}$. Bachman~\cite{Bachman} proved that the coefficients of
+$\Phi_{pqr}$ lie in an interval $[-L,U]$ with $U+L\le p$; this also follows from Bzd\k{e}ga's
+bounds~\cite{Bz10}, $U=\min(2\alpha+\beta,\,p-\beta)$ and $L=\min(p+2\alpha-\beta,\,\beta)$ in his
+notation. Since $0$ lies in $[-L,U]$, every coefficient of $H$ is at most $U+L\le p$ in size.
+Multiplying by $\Phi_{pq}$ costs a factor $2ab-1\le pq/2$ as before, and multiplying by
+$\Phi_p(x^r)$, which has $p$ coefficients equal to $1$, costs a factor $p$. Together
+$|a_{pqrs}(n)|\le p\cdot\frac{pq}{2}\cdot p$.
+\end{proof}
+
+The Lean statement is \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak half}; the diameter bound is
+\texttt{ternary\_diameter}, deduced from the Lean versions of Bzd\k{e}ga's two bounds that the
+$2p/3$ proof already contains.
 
 \begin{remark}\label{rem:line}
-Write $H=G\cdot(1-x^{qr})$ with $G$ as in the proof of Theorem~\ref{thm:general}. A coefficient
-of $H$ is a difference of two coefficients of $G$, each $0$ or a coefficient of $\Phi_{pqr}$.
-The proof of the constant $\frac12$ bounds it by the diameter of $\Phi_{pqr}$ (largest minus
-smallest coefficient, at most $p$). It uses less than the diameter. Write $t=s^{-1}\bmod p$. When both coefficients of $G$
+The proof uses less than the diameter. Write $t=s^{-1}\bmod p$. When both coefficients of $G$
 are nonzero, their indices in $\Phi_{pqr}$ differ by $t\,qr$ modulo $pqr$: under the
 identification of residues modulo $pqr$ with triples of residues modulo $p$, $q$ and $r$, the two
 indices lie on a line in the $p$ direction. So what is needed is a bound for
@@ -428,9 +523,200 @@ $D_p/p$ are $0.60$, $0.71$, $0.64$, $0.62$ for $p=5,7,11,13$ and at most $0.59$ 
 $17\le p\le31$. For $t=1$ one has $D\le2$, since
 $\Phi_{pqr}(x)(1-x^{qr})=\Phi_{qr}(x^p)(1+x+\dots+x^{q-1})(1-x^r)$ and the nonzero coefficients of
 $\Phi_{qr}$ alternate in sign. A bound $D_p(pqr)\le cp$ for all $p<q<r$ with some $c<1$ would
-give $|a|\le\frac c2\,p^3q$ by that proof. We do not know the best $c$ and have no proof for
+give $|a|\le\frac c2\,p^3q$ by the proof above. We do not know the best $c$ and have no proof for
 any $c<1$.
 \end{remark}
+
+\section{The constant $\frac13$: halving}\label{sec:third}
+
+The following step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic
+heights}, December 2026); we checked it and formalized it. It is independent of Section~\ref{sec:half}.
+
+\begin{lemma}[halving step]\label{lem:halving}
+Let $m>1$ be squarefree, $\ell\nmid m$ a prime, and $\Psi_m=(x^m-1)/\Phi_m$. Then
+$2A(m\ell)\le A(m)\,S(\Psi_m)$, where $S$ is the sum of the absolute values of the coefficients.
+\end{lemma}
+
+\begin{proof}
+Put $F=\Phi_m(x^\ell)\,\Psi_m$. Since $\Phi_m(x^\ell)=\Phi_{m\ell}\Phi_m$, we have
+$F=(x^m-1)\Phi_{m\ell}$. Write $F=\sum_tF_tx^t$ and $\Phi_{m\ell}=\sum_na_nx^n$. Then
+$F_t=a_{t-m}-a_t$, so for every $n$
+\[
+  a_n=-\sum_{k\ge0}F_{n-km}=\sum_{k\ge1}F_{n+km}:
+\]
+both sums telescope, and the two together say that the coefficients of $F$ in the residue
+class of $n$ modulo $m$ sum to zero. Hence $2|a_n|\le\sum_{k\in\mathbb Z}|F_{n+km}|$. Now
+$F_t=\sum_c\psi_c\,e_{t-c}$, where $\psi_c$ are the coefficients of $\Psi_m$ and $e_u$ those of
+$\Phi_m(x^\ell)$. For fixed $c$, at most one of the numbers $e_{n+km-c}$, $k\in\mathbb Z$, is
+nonzero (the single-coefficient fact from the proof of Theorem~\ref{thm:general}), and it is a
+coefficient of $\Phi_m$. So $\sum_k|F_{n+km}|\le\sum_c|\psi_c|\,A(m)$.
+\end{proof}
+
+\begin{theorem}\label{thm:third}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:halving} with $m=pqr$, $\ell=s$: $A(pqr)\le2p/3$, and
+$\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ has $S(\Psi_{pqr})\le\frac{pq}2\cdot p\cdot2=p^2q$
+by the count in the proof of Theorem~\ref{thm:general}.
+\end{proof}
+
+In Lean: \texttt{QuaternaryBound.half\_step} (for any $f$ in place of $\Phi_m$ with
+$\deg f<m$) and \texttt{quaternary\_bound\_third}, with only the standard axioms.
+
+\begin{remark}
+(1) A constant valid for all primes cannot be below $\frac2{27}$: $M(3,5)=10=\frac2{27}\cdot3^3\cdot5$
+and $M(3,7)=14=\frac2{27}\cdot3^3\cdot7$. So the best uniform constant lies in
+$[\frac2{27},\frac14]$ (with Section~\ref{sec:quarter}); for $p\to\infty$ the lower end is $0.0055$.
+(2) Sections~\ref{sec:half} and~\ref{sec:third} gain a factor from different places.
+Section~\ref{sec:quarter} combines them.
+\end{remark}
+
+\section{The constant $\frac14$: pairs}\label{sec:quarter}
+
+The argument of this section is due to an OpenAI model (research draft \emph{A complementary sum for
+cyclotomic heights}, December 2026). We checked it and formalized it in Lean.
+
+Write $m=pqr$, $Q=qr$, and $T(k)$ for the coefficient of $x^k$ in $\Phi_m$ ($T(k)=0$ for
+$k>\varphi(m)$). For an integer $x$ prime to $p$ let $\|x^{-1}\|$ be the distance from
+$x^{-1}\bmod p$ to the nearest multiple of $p$. Since $\Phi_{pqrs}$ is symmetric in $r$ and $s$,
+we may assume $d:=\|s^{-1}\|\le\|r^{-1}\|$.
+
+\begin{lemma}[steps of length $Q$]\label{lem:step}
+$|T(k+Q)-T(k)|\le2$ for all $k\ge0$, and $|T(k)|\le2$ for $k<Q$. Hence
+$|T(k+NQ)-T(k)|\le2N$, $|T(k)|\le2N$ if $k<NQ$, and $|T(k)|\le2N$ if $k+(N+1)Q\ge m$.
+\end{lemma}
+
+\begin{proof}
+$\Phi_m(x)(1-x^{Q})=\Phi_{qr}(x^p)\,(1+x+\dots+x^{q-1})(1-x^r)$. The coefficient of $x^k$ in
+$\Phi_{qr}(x^p)(1+\dots+x^{q-1})$ is the sum of $a_{qr}(i)$ over the consecutive integers $i$ with
+$k-q<ip\le k$, so it is a difference of two partial sums of the coefficients of $\Phi_{qr}$. Each
+partial sum is $0$ or $1$ (it counts the representations $uq+vr$ of its index, at most one below $qr$, and equals $\Phi_{qr}(1)=1$ from $\varphi(qr)$ on). So these coefficients are in $\{-1,0,1\}$, and the factor $1-x^r$ at most doubles
+them. The other statements follow by adding steps, starting from $T=0$ below $0$ and above
+$\varphi(m)<m-Q$.
+\end{proof}
+
+\begin{lemma}[caps]\label{lem:caps}
+There are integers $U,V\ge d$ with $-V\le T(k)\le U$ for all $k$, $U+V\le p$ and
+$\max(U,V)\le p-\|q^{-1}\|$.
+\end{lemma}
+
+\begin{proof}
+Bzd\k{e}ga's bounds~\cite{Bz10} for the largest and the smallest coefficient of $\Phi_{pqr}$ are
+$y$ and $p-y$ in some order, with $y=\max(\|q^{-1}\|,\|r^{-1}\|)\le\frac p2$. Both are at least
+$\|r^{-1}\|\ge d$.
+\end{proof}
+
+\begin{theorem}\label{thm:quarter}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $4|a|\le p^3q$.
+\end{theorem}
+
+\begin{proof}
+By the halving step, $2a_n=\sum_N\pm F_N$ over $N\equiv n\pmod m$, with sign $+$ for $N\le n$
+and $-$ for $N>n$, where $F=\Phi_m(x^s)\,\Phi_{pq}(x)\,\Phi_p(x^r)\,(1-x^{Q})$. Expand
+$\Phi_{pq}(x)\Phi_p(x^r)=\sum_e w_ex^e$. For each $e$ there is exactly one $f\in[0,m)$ with
+$sf+e\equiv n$ and exactly one $g\in[0,m)$ with $sg+e+Q\equiv n\pmod m$, so
+\[
+  2a_n=\sum_e w_e\,P_e,\qquad P_e=\sigma_fT(f)-\sigma_gT(g),
+\]
+with $\sigma_f=+1$ if $sf+e\le n$ and $-1$ otherwise, and likewise $\sigma_g$ for $sg+e+Q$. Let
+$st\equiv1\pmod p$, $0<t<p$. Then $f\equiv g+tQ\pmod m$. Order the pair as $(\mathrm{lo},\mathrm{hi})$
+with $\mathrm{hi}\equiv\mathrm{lo}+dQ$: $(g,f)$ if $d=t$, and $(f,g)$ if $d=p-t$. There are three cases.
+
+\emph{The pair does not wrap and the cut separates it}: $\mathrm{hi}=\mathrm{lo}+dQ$,
+$\sigma_{\mathrm{lo}}=+1$, $\sigma_{\mathrm{hi}}=-1$ (the opposite signs cannot occur, since the
+exponent of the term at $\mathrm{hi}$ is the larger one). Then
+$\pm P_e=T(\mathrm{lo})+T(\mathrm{hi})\in[-2V,2U]$.
+
+\emph{The pair does not wrap and is not separated.} Then $|P_e|=|T(\mathrm{hi})-T(\mathrm{lo})|\le2d$
+by Lemma~\ref{lem:step}.
+
+\emph{The pair wraps}: $\mathrm{hi}=\mathrm{lo}+dQ-m$. Let $N=\lfloor\mathrm{hi}/Q\rfloor+1\le d$.
+Then $|T(\mathrm{hi})|\le2N$, and $\mathrm{lo}+(d-N+1)Q\ge m$ gives $|T(\mathrm{lo})|\le2(d-N)$, so
+$|P_e|\le2d$ whatever the signs.
+
+Since $d\le U,V$, in all cases $P_e\in[-2Y,2X]$ with $\{X,Y\}=\{U,V\}$, the same for all $e$.
+By Lam--Leung, $\Phi_{pq}$ has $ab$ coefficients $+1$ and $ab-1$ coefficients $-1$, where
+$ap+bq=pq+1$ and $b=q^{-1}\bmod p$. So
+\[
+  \begin{aligned}
+  2|a_n|&\le p\bigl(ab\cdot2\max(X,Y)+(ab-1)\cdot2\min(X,Y)\bigr)\\
+  &\le2p\bigl((ab-1)p+p-\mu\bigr),
+  \qquad\mu=\min(b,p-b)=\|q^{-1}\|.
+  \end{aligned}
+\]
+With $p(ab-1)=qb(p-b)-(p-b)$ this is $|a_n|\le p\bigl(qb(p-b)+b-\mu\bigr)$, and
+$4qb(p-b)+4(b-\mu)\le p^2q$ because $p^2-4b(p-b)=(2b-p)^2$ and $4|2b-p|\le q(2b-p)^2$
+(for odd $p$ we have $q\ge5$; for $p=2$ both sides vanish).
+\end{proof}
+
+In Lean: \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak quarter} (file \texttt{Quarter.lean}), with
+only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{lem:step}),
+\texttt{caps\_arith} with \texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}
+(Lemma~\ref{lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
+\texttt{lam\_expand}, \texttt{pair\_lam} (the signed class sum). For odd $p$ the inequality is
+strict, since $p^3q$ is odd. The draft goes on to a constant $\frac7{30}$ by a computer-assisted
+refinement of the count of separated pairs; see Section~\ref{sec:seventhirty}.
+
+\section{The constant $\frac7{30}$: columns}\label{sec:seventhirty}
+
+This section is a Lean formalization of the OpenAI model's argument for $\frac7{30}$ (same draft,
+Sections 3--5). We re-derived each step by hand and tested it numerically before formalizing it.
+
+\begin{theorem}\label{thm:seventhirty}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $30|a|\le7p^3q$.
+\end{theorem}
+
+\paragraph{Outline.} Keep the notation of Section~\ref{sec:quarter}, with $u=q^{-1}\bmod p$,
+$B=\|r^{-1}\|$, $d=\|s^{-1}\|\le B$, and $ap+uq=pq+1$.
+\begin{enumerate}
+\item \emph{Arcs.} By Kaplan's formula, $T(k)$ is a sum over $l<p$ of differences of indicator
+values on the rectangle of residues modulo $pq$. After normalizing the sign, the contributing
+positions form two arcs of lengths $b\in\{u,p-u\}$ and $B$ on the circle of residues modulo $p$.
+This bounds a single entry by $\min(M,\lfloor k/Q\rfloor+1+h)$ with $h=|b-B|$, $L=\max(b,B)$ and
+$M=\min(L,p-B)$.
+\item \emph{Pairs.} Using the palindromy $T(g)=T(\varphi(m)-g)$, a separated pair in the lower
+half is at most $C_1=\min(2M,p-d+2h)$, and every other pair at most
+$C_0=\min(2d,p-d+2H)$ with $H=\max(h,|p-b-B|)$.
+\item \emph{Columns.} The terms of the Lam--Leung expansion with the same $X$ coordinate form
+columns of $W\in\{a,q-a\}$ pairs whose lower indices agree modulo $p$ and are distinct modulo
+$q$. In a column at most $A_t=\bigl\lfloor(q(\frac{p-1}2-t)+\frac{p+1}2)/p\bigr\rfloor$ entries
+contribute at distance $t$ from the end of an arc, so the column sum is at most
+$J(b,W)=\min\bigl(W\max(C_0,C_1),\,W(L+M)-\sum_{w\in\mathrm{Sel}}(W-A'_w)\bigr)$ for any
+admissible set $\mathrm{Sel}$ of at most $L+M-C_0$ positions.
+\item \emph{Reduction.} $2|a_n|\le p\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)$ for $b=u$ and
+$b=p-u$ (\texttt{column\_reduction}).
+\item \emph{The finite inequality.} It remains to show
+$15\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)\le7p^2q$.
+\begin{itemize}
+\item For $p<101$ write $q=pK+\rho$. With a selection fixed from the slopes, each $J$ is at most
+two affine functions of $K$, and a program checks the four combinations for every odd prime
+$p<101$, every residue $\rho$, every $B$, $d$ and both orientations, from $K\ge1$ ($K\ge3$ for
+$(p,\rho)=(3,2)$, $K\ge2$ for $(5,2)$; prime values of $q$ in these classes other than $5$ and
+$7$ satisfy this).
+\item For $p\ge101$ we bound $A_t\le q(\frac12-\frac tp)_+$ and use two runs of positions as the
+selection. The resulting bound depends only on $(\min(u,p-u)/p,B/p,d/p)\in[0,\frac12]^3$, with
+an error term $\frac1{101}$ for the rounding. A bisection into $491{,}577$ boxes (depth at most
+$28$) certifies the inequality in exact rational arithmetic.
+\item The pairs $(3,5)$ and $(5,7)$ fail the inequality ($0.2444$ and $0.2371$). For $(3,5)$ the
+known bound $M(3,5)=10$ suffices. For $(5,7)$, $T(k)$ depends only on $r^{-1}\bmod35$,
+$r^{-1}k\bmod35$ and $\lfloor k/r\rfloor$, so the separated pairs in the lower half can be
+listed exactly: they lie in $[-4,5]$ or in $[-5,4]$, which gives
+$2|a|\le5(9\cdot5+8\cdot4)=385$.
+\item For $p=2$, $\Phi_{2m}(x)=\Phi_m(-x)$ and the ternary bound give $30|a|\le20q$.
+\end{itemize}
+\end{enumerate}
+
+\paragraph{In Lean.} \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak seven\_thirty} (folder
+\texttt{QuaternaryBound/\allowbreak SevenThirty}, file \texttt{Bound.lean}). Steps 1--4 are in
+\texttt{Arc}, \texttt{Pair}, \texttt{Column}, \texttt{Score}, \texttt{Lam} and
+\texttt{Reduction}. The finite inequality is in \texttt{Finite} ($p<101$), \texttt{Large}
+($p\ge101$) and \texttt{Pair57} ($(5,7)$). The three finite checks are plain Lean programs
+(\texttt{SevenThirtyChecker.lean}) run by \texttt{native\_decide}: \texttt{checkP\_small}
+(12~s), \texttt{boxes\_ok} (5~s) and \texttt{check57\_ok}. So the theorem depends, besides the
+standard axioms, on the compiler's evaluation of these three programs (and on the two
+\texttt{native\_decide} checks behind $M(3,5)=10$). Everything else is proved in the kernel.
 
 \section{Cancellation in the four-prime formula}\label{sec:p2q}
 
@@ -445,7 +731,7 @@ $p<q<r<s$, each much larger than the product of the previous ones, with
 \]
 His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
 $p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
-$0.0055$ and $\frac14$ (the latter from the note \emph{quaternary-quarter}).
+$0.0055$ and $\frac14$ (the latter from Theorem~\ref{thm:quarter}).
 
 This section records a reduction and an exact cancellation identity. They explain why the
 term-by-term argument behind Theorem~\ref{thm:general} is wasteful for small $p$, and they are a
@@ -547,8 +833,9 @@ large values come from.
 
 Theorem~\ref{thm:general} is proved in full in Lean (\texttt{QuaternaryBound.quaternary\_bound},
 in \texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms,
-and so are the constants $\frac12$, $\frac13$ and $\frac14$ of the note
-\emph{quaternary-quarter}, in the same folder.
+and so are Theorem~\ref{thm:half} (\texttt{quaternary\_bound\_half}) and Theorem~\ref{thm:third}
+(\texttt{quaternary\_bound\_third}, with the general step \texttt{half\_step}) and
+Theorem~\ref{thm:quarter} (\texttt{quaternary\_bound\_quarter}), in the same folder.
 The rest of this section is about the examples.
 
 The upper bound rests on: Theorem~\ref{thm:formula} (proved above, and checked numerically);
@@ -615,12 +902,18 @@ Lean's compiler as well as its kernel, as in the $M(17)$ proof.
 \bibitem{BPV} P.~T.~Bateman, C.~Pomerance and R.~C.~Vaughan, On the size of the coefficients of
 the cyclotomic polynomial, in: Topics in Classical Number Theory, Colloq. Math. Soc. J\'anos Bolyai
 34, North-Holland, 1984, 171--202.
+\bibitem{Lu} K.-U.~Lu, Some properties of the coefficients of cyclotomic polynomials, PhD thesis,
+  California Institute of Technology, 1968.
 \bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$, Amer. Math.
 Monthly 103 (1996), 562--564.
 \bibitem{Brookfield} G.~Brookfield, The coefficients of cyclotomic polynomials, Math. Mag. 89
 (2016), 179--188.
 \bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
 (2016), 133--140.
+\bibitem{Bachman} G.~Bachman, On the coefficients of ternary cyclotomic polynomials, J. Number
+Theory 100 (2003), 104--116.
+\bibitem{Bz10} B.~Bzd\k{e}ga, Bounds on ternary cyclotomic coefficients, Acta Arith. 144 (2010),
+5--16.
 \bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
   (2022), 469--494; arXiv:2111.04034.
 \end{thebibliography}

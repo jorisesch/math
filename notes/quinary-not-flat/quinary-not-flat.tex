@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Lean}{\textsc{Lean}}
+
+\title{A family of non-flat cyclotomic polynomials of order five,\\ with a \Lean\ proof}
+\author{Joris Esch}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Elder conjectured that no cyclotomic polynomial $\Phi_{pqrst}$ with five distinct odd prime
+factors is flat, and proved it for $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$,
+$t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$, apart from one subcase: if
+$s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, then $\Phi_{pqrst}$ has a coefficient
+equal to $\pm2$, unless $p=3$, $q\equiv2\pmod3$ and $r<4q$. The proof is elementary and short,
+and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
+conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
+is already not flat below index $s$. The general conjecture stays open, and the last section
+says exactly which cases are missing and why our method does not reach them.
+\end{abstract}
+
+\paragraph{Use of AI systems.} The family, the proof and the \Lean\ formalization were found
+and written with Claude (Anthropic), working under my direction. I checked the statements;
+the \Lean\ kernel checked the proof.
+
+\section{The statement}
+
+The \emph{order} of $\Phi_n$ is the number of distinct odd primes dividing $n$, and $\Phi_n$ is
+\emph{flat} when all its coefficients lie in $\{-1,0,1\}$. Every $\Phi_n$ of order at most two
+is flat. Many of order three are flat, and Kaplan found flat ones of order four
+($\Phi_{3\cdot5\cdot31\cdot s}$ for $s\equiv-1\pmod{465}$). For order five none is known: Arnold
+and Monagan found none with $pqrst<10^8$, and Elder
+\cite{elder} conjectured that there is none.
+Elder also proved the conjecture for one family (his Theorem~50): primes $2<p<q<r<s<t$ with
+$r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$.
+
+\begin{theorem}\label{thm:main}
+Let $3\le p<q<r<s<t$ be primes with
+\[ s\equiv\pm1\pmod{pqr},\qquad t\equiv\pm1\pmod{pqrs}. \]
+Suppose that $p\ge5$, or $q\not\equiv2\pmod3$, or $r>4q$, or ($s\equiv1\pmod{pqr}$ and $r>3q$).
+Then $\Phi_{pqrst}$ has a coefficient equal to $2$ or $-2$; in particular it is not flat.
+\end{theorem}
+
+\begin{corollary}[Elder, Theorem 50]
+If moreover $r\equiv\pm1\pmod{pq}$, then $\Phi_{pqrst}$ is not flat.
+\end{corollary}
+\begin{proof}
+Only $p=3$, $q\equiv2\pmod 3$ needs a word. Then $r\equiv\pm1\pmod{3q}$ with $r$ odd and $r>q$
+forces $r\ge6q-1>4q$, since $3q\pm1$ is even.
+\end{proof}
+
+So the only case of the family $s\equiv\pm1$, $t\equiv\pm1$ left open is $p=3$, $q\equiv 2\pmod3$,
+$q<r<4q$ (and, for $s\equiv1\pmod{3qr}$, only $q<r<3q$).
+
+In \Lean\ (folder \texttt{lean/Math/NumberTheory/Cyclotomic/Quinary}) the theorem is
+\texttt{Quinary.exists\_coeff\_two}, with the corollaries \texttt{Quinary.not\_flat} and
+\texttt{Quinary.elder\_theorem\_50}. They use only the standard axioms (\texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}); there is no \texttt{native\_decide} and no
+\texttt{sorry}.
+
+\paragraph{How new is this?} We searched zbMATH for papers on flat cyclotomic polynomials
+and read Elder's preprint, Kaplan's 2010 paper on periodicity and the survey
+literature. We found no result on order five beyond Elder's Theorem~50 and the computations
+of Arnold and Monagan. This is a search, not a guarantee. The theorem is a modest extension of
+Elder's: the key condition $t\equiv\pm1\pmod{pqrs}$ is his, and so is the idea of reducing
+to low coefficients of $\Phi_{pqrs}$.
+
+\section{The proof}
+
+Write $m=pqrs$ and $\psi_M=(X^M-1)/\Phi_M=\prod_{d\mid M,\,d<M}\Phi_d$, a polynomial of degree
+$M-\varphi(M)<M$ with $\psi_M(0)=-1$. We write $a_M(n)$ and $\psi_M(n)$ for coefficients.
+
+\subsection{Reduction to a short sum}
+
+\begin{lemma}[class formula]
+Let $M\ge2$, $\ell$ a prime not dividing $M$, and $0\le c<\ell$. Then
+\[ a_{M\ell}(\ell k+c)=-\sum_{j=0}^{k} a_M(j)\,\psi_M\bigl((\ell(k-j)+c)\bmod M\bigr). \]
+\end{lemma}
+\begin{proof}
+$\Phi_{M\ell}(X)=\Phi_M(X^\ell)/\Phi_M(X)=-\Phi_M(X^\ell)\psi_M(X)/(1-X^M)$; expand $1/(1-X^M)$
+and compare the coefficients of $X^{\ell k+c}$.
+\end{proof}
+
+If $\ell\equiv1\pmod M$, the residues $(\ell(k-j)+c)\bmod M=(k-j+c)\bmod M$ run through
+consecutive values, and the sum telescopes against $\sum_i a_M(N-i)\psi_M(i\bmod M)=0$ (which
+is $\Phi_M\psi_M=X^M-1$ read modulo $X^M-1$). What is left is a short sum: for $0<c\le M$,
+\[ a_{M\ell}(\ell k+c)=\sum_{n<c}\psi_M(n)\,a_M(k+c-n). \tag{1}\]
+For $\ell\equiv-1\pmod M$, the palindromy of $\Phi_M$ and the anti-palindromy of $\psi_M$ give
+the same sum with the opposite sign at position $\ell k+\deg\psi_M-c$.
+
+Apply this with $M=m$, $\ell=t$: \emph{if some short sum (1) with $c\le s$ equals $\pm2$, then
+$\Phi_{pqrst}$ has a coefficient $\pm2$}. The same formula one level down ($M=pqr$, $\ell=s$)
+gives, for $s\equiv1\pmod{pqr}$, $K+\gamma<pqr$,
+\[ a_m(sK+\gamma)=-\sum_{J\le K}a_{pqr}(J)\,\psi_{pqr}(K-J+\gamma), \]
+and a similar formula for $s\equiv-1$. Finally, for small indices everything is explicit:
+$\psi_m(n)=-a_{pqr}(n)$ for $n<s$ (from $\psi_{Ms}=\Phi_M(X)\psi_M(X^s)$), $a_{pqr}(J)=-\psi_{pq}(J\bmod pq)$
+for $J<r$, $\psi_{pqr}(i)=-a_{pq}(i)$ for $i<r$, and $\psi_{pq}(J)=[q\le J<q+p]-[J<p]$.
+
+\subsection{The witnesses}
+
+Let $\rho=q\bmod p$ and $\varepsilon\equiv s\pmod{pqr}$, $\varepsilon=\pm1$. In each case we
+give $K$, $\kappa$, $c$; the short sum (1) at $k=sK+\kappa$ then reduces to a finite
+combination of coefficients of $\Phi_{pq}$ (or of $\Phi_{3q}$), which we evaluate.
+
+\begin{itemize}
+\item $\rho\le p-2$: $K=\rho$, $c=\rho+1$, $\kappa=q-2\rho-1$ ($\varepsilon=1$) or $q-\rho-1$
+($\varepsilon=-1$). Here $c\le p$, so $\psi_m(n)=-1$ for all $n<c$, and the sum runs over
+coefficients of $\Phi_{pq}$ on the window $[q-2\rho,q]$. With $q=A+\rho$, $p\mid A$, the
+only nonzero ones there are $a_{pq}(A)=1$, $a_{pq}(A+1)=-1$ and $a_{pq}(q)$; the sum is $-2$.
+\item $\rho=p-1$, $p\ge5$: $K=1$, $c=2$, $\kappa=q-2$ or $q-1$. The sum uses
+$a_{pq}(q)=1$, $a_{pq}(q\pm1)=0$, and equals $-2$.
+\item $p=3$, $q\equiv2\pmod3$: $K=q$. We use $\Phi_3(X)\Phi_{3q}(X)=1+X^q+X^{2q}$ and
+$\deg\Phi_{3q}=2q-2$, so that $a_{3q}(x)+a_{3q}(x-1)+a_{3q}(x-2)=[x=q]+[x=2q]$ for $x\ge2$.
+For $\varepsilon=1$ take $\kappa=q-2$, $c=q+2$ (this needs $r>3q$); for $\varepsilon=-1$
+take $\kappa=q-1$, $c=3q+1$ (this needs $r>4q$). The sum is $2$ in both cases.
+\end{itemize}
+In the last case the window is longer than $p$, so the values of $\psi_m$ on it matter:
+$\psi_m(n)=-1$ at $n=0,1,2$ (and at $n=3q$), $+1$ at $n=q,q+1,q+2$, and $0$ elsewhere below $3q$.
+The bound on $r$ comes from needing the low-index formulas up to about $4q$.
+
+\begin{remark}
+We checked each witness numerically, by computing the coefficient directly, on the bases
+$3\cdot5\cdot31\cdot929$, $3\cdot5\cdot29\cdot1741$, $3\cdot5\cdot31\cdot1861$,
+$3\cdot5\cdot29\cdot2609$, $5\cdot7\cdot11\cdot769$, $5\cdot7\cdot11\cdot2311$,
+$3\cdot7\cdot11\cdot461$, $3\cdot7\cdot11\cdot463$, $5\cdot7\cdot13\cdot911$,
+$7\cdot11\cdot13\cdot2003$, $7\cdot11\cdot13\cdot4003$, $3\cdot5\cdot37\cdot1109$,
+$3\cdot5\cdot37\cdot2221$, $5\cdot11\cdot13\cdot1429$ and $3\cdot13\cdot17\cdot1327$. These
+checks are not part of the proof.
+\end{remark}
+
+\section{Bases that are already not flat}
+
+A second, much easier range needs no congruence condition. The class formula with $k=0$ gives
+$a_{M\ell}(n)=-\psi_M(n)$ for $n<\ell$ (a fact going back to Moree), and
+$\psi_{Ms}(n)=-a_M(n)$ for $n<s$. Applying both:
+\[ a_{Mst}(n)=a_M(n)\qquad(n<\min(s,t)). \]
+So if $\Phi_{pqr}$ has a coefficient of absolute value at least $2$ at an index below $s$, then
+$\Phi_{pqrst}$ is not flat for every prime $t>s$ (\texttt{Quinary.not\_flat\_of\_ternary}).
+This is not new mathematics; we record it because it settles most bases at once.
+
+\section{What remains open}
+
+Elder's conjecture in general remains open, and we want to be exact about how far the two
+results are from it. Split the bases by the three smallest primes.
+\begin{itemize}
+\item \emph{$\Phi_{pqr}$ not flat, first coefficient $\pm2$ at an index $n_0<s$.} Settled by
+the inheritance result, for all $t$.
+\item \emph{$\Phi_{pqr}$ not flat, $s\le n_0$.} Open in general.
+\item \emph{$\Phi_{pqr}$ flat.} Settled only for $s\equiv\pm1\pmod{pqr}$, $t\equiv\pm1\pmod{pqrs}$
+(Theorem~\ref{thm:main}, up to its exceptional subcase). Open otherwise.
+\end{itemize}
+One more reduction is formal (\texttt{Quinary.not\_flat\_of\_psi}): since
+$a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not flat whenever
+\[\psi_{pqrs}=\Phi_{pqr}(X)\,\Phi_{pq}(X^s)\,\Phi_p(X^{rs})\,(X^{qrs}-1)\]
+has a coefficient $\pm2$ at an index below $t$. On the $2053$ bases with $pqrs<10^5$ this
+product is flat for $101$ bases, and in $100$ of them $\Phi_{pqr}$ is flat. For a flat
+$\Phi_{pqr}$ the product was flat for $100$ of the $460$ values of $s$ in range, mostly the
+larger ones. (This is a computation, not a theorem.) So the hard core of the conjecture is: \emph{$\Phi_{pqr}$ flat, with two free
+primes $s$ and $t$ in arbitrary residue classes.}
+
+We do not know how to prove that case, for two reasons.
+\begin{itemize}
+\item The flat $\Phi_{pqr}$ are themselves not classified, as far as we know. A proof would
+have to use only flatness of $\Phi_{pqr}$, or work for every $\Phi_{pqr}$.
+\item There is no bounded-depth witness. For $n<st$ and $m'=pqr$ one has
+\[ \Phi_{m'st}(X)\equiv\frac{\Phi_{m'}(X)}{\Phi_{m'}(X^s)\,\Phi_{m'}(X^t)}\pmod{X^{st}},\qquad
+ a_{m'st}(n)=\sum_{i+sj+tk=n} a_{m'}(i)\,h_j\,h_k, \]
+where $h$ are the coefficients of $1/\Phi_{m'}$ (periodic modulo $m'$, equal to those of
+$-\psi_{m'}$). Each $N<st$ is $sj+tk$ in at most one way, so $a_{m'st}(n)$ is a sum over the
+elements of the numerical semigroup $\langle s,t\rangle$ in the window $[n-\varphi(m'),n]$.
+Those elements are the returns of a rotation by $s/t$ to a short interval, and the first place
+where two contributions of equal sign meet moves deeper as the continued fraction of $s/t$
+varies. The residues $\pm1$ are exactly the case where this structure is trivial. We checked
+the formula numerically on four examples.
+\end{itemize}
+Two further approaches we tried do not work: a mean-square count (in the families of Elder
+type coefficients $\pm2$ are too rare to be detected on average), and a size bound on the unit
+$\psi_m(\zeta^w)/\psi_m(\zeta)$ that governs the residue class of $t$ (its conjugates are far
+too small to contradict flatness).
+
+Finally, a conditional remark. Two other conjectures of Elder, his classification of flat
+$\Phi_{pqrs}$ ($q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$) and
+$A(n)>1\Rightarrow A(n\ell)>1$, would together with his Theorem~50 imply the full conjecture:
+$\Phi_{pqrst}$ flat would force $\Phi_{pqrs}$, $\Phi_{pqrt}$ and $\Phi_{pqst}$ flat, hence
+$t\equiv\pm1$ modulo $pqr$ and modulo $pqs$, hence $t\equiv\pm1\pmod{pqrs}$.
+
+\begin{thebibliography}{9}
+\bibitem{elder} S.~Elder, \emph{Flat cyclotomic polynomials: a new approach},
+arXiv:1207.5811 (2012).
+\bibitem{kaplan} N.~Kaplan, \emph{Flat cyclotomic polynomials of order four and higher},
+Integers 10 (2010).
+\bibitem{am} A.~Arnold and M.~Monagan, \emph{Calculating cyclotomic polynomials},
+Math.\ Comp.\ 80 (2011).
+\end{thebibliography}
+\end{document}
