@@ -24,7 +24,7 @@
 \emergencystretch=3em
 
 \title{Cyclotomic polynomials of order at most four:\\ coefficient bounds and their Lean proofs}
-\author{Joris Esch \and Claude (Anthropic) \and OpenAI}
+\author{Joris Esch}
 \date{December 19, 2026}
 
 \begin{document}
@@ -79,12 +79,12 @@ constants $\frac12$, $\frac13$, $\frac14$ and $\frac7{30}$ in turn.
 order four with both large primes free, orders five and six, and what exactly is machine checked.
 \end{itemize}
 
-\paragraph{Who did what.} The halving step behind the constant $\frac13$, the pairing
-argument behind $\frac14$, and the argument for $\frac7{30}$ were found by an OpenAI
-model; all three are checked in Lean here
-(Section~\ref{sec:quaternary}). The Lean proofs, the computations and the remaining text were
-written by Claude, an Anthropic model, working with Joris Esch, who posed the questions and
-directed the work. The theorems of others are attributed where they are stated.
+\paragraph{Use of AI systems.} I used two AI systems throughout this work and acknowledge
+them here. The halving step behind the constant $\frac13$, the pairing argument behind
+$\frac14$ and the argument for $\frac7{30}$ were found by a model of OpenAI (ChatGPT). The Lean
+proofs, the computations and most of the text were written with Claude, a model of Anthropic.
+Every statement marked \emph{in Lean} is checked by Lean and does not rest on trust in either
+system. The theorems of others are attributed where they are stated.
 
 \paragraph{Formal proofs.} All Lean code is in the repository
 \texttt{github.com/jorisesch/math}, folder \texttt{lean/}, and uses Lean~4 with Mathlib's
