@@ -70,7 +70,7 @@ forces $r\ge6q-1>4q$, since $3q\pm1$ is even.
 So the only case of the family $s\equiv\pm1$, $t\equiv\pm1$ left open is $p=3$, $q\equiv 2\pmod3$,
 $q<r<4q$ (and, for $s\equiv1\pmod{3qr}$, only $q<r<3q$).
 
-In \Lean\ (folder \texttt{lean/Math/NumberTheory/Cyclotomic/Quinary}) the theorem is
+In the \src{lean/Math/NumberTheory/Cyclotomic/Quinary/}{Quinary} folder the \Lean\ theorem is
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}, with the corollaries \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.not\_flat} and
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.elder\_theorem\_50}. They use only the standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}); there is no \texttt{native\_decide} and no
@@ -173,23 +173,24 @@ $a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not f
 has a coefficient $\pm2$ at an index below $t$. On the $2053$ bases with $pqrs<10^5$ this
 product is flat for $101$ bases, and in $100$ of them $\Phi_{pqr}$ is flat. For a flat
 $\Phi_{pqr}$ the product was flat for $100$ of the $460$ values of $s$ in range, mostly the
-larger ones. (This is a computation, not a theorem.) So the hard core of the conjecture is: \emph{$\Phi_{pqr}$ flat, with two free
+larger ones. The script \src{notes/quinary-not-flat/check_counts.py}{check\_counts.py} reproduces these finite counts. So the hard core of the conjecture is: \emph{$\Phi_{pqr}$ flat, with two free
 primes $s$ and $t$ in arbitrary residue classes.}
 
 We do not know how to prove that case, for two reasons.
 \begin{itemize}
 \item The flat $\Phi_{pqr}$ are themselves not classified, as far as we know. A proof would
 have to use only flatness of $\Phi_{pqr}$, or work for every $\Phi_{pqr}$.
-\item There is no bounded-depth witness. For $n<st$ and $m'=pqr$ one has
+\item We have not found a uniform bound on the depth of a witness.
+Here depth means $j+k$ for a contributing pair in the sum below. For $n<st$ and $m'=pqr$ one has
 \[ \Phi_{m'st}(X)\equiv\frac{\Phi_{m'}(X)}{\Phi_{m'}(X^s)\,\Phi_{m'}(X^t)}\pmod{X^{st}},\qquad
  a_{m'st}(n)=\sum_{i+sj+tk=n} a_{m'}(i)\,h_j\,h_k, \]
 where $h$ are the coefficients of $1/\Phi_{m'}$ (periodic modulo $m'$, equal to those of
 $-\psi_{m'}$). Each $N<st$ is $sj+tk$ in at most one way, so $a_{m'st}(n)$ is a sum over the
 elements of the numerical semigroup $\langle s,t\rangle$ in the window $[n-\varphi(m'),n]$.
-Those elements are the returns of a rotation by $s/t$ to a short interval, and the first place
-where two contributions of equal sign meet moves deeper as the continued fraction of $s/t$
-varies. The residues $\pm1$ are exactly the case where this structure is trivial. We checked
-the formula numerically on four examples.
+The relevant pairs depend on the spacing of the numbers $sj+tk$.
+We have no general bound on how far one must search to find a coefficient
+of magnitude at least two. We checked the displayed coefficient identity
+numerically in four examples.
 \end{itemize}
 Two further approaches we tried do not work: a mean-square count (in the families of Elder
 type coefficients $\pm2$ are too rare to be detected on average), and a size bound on the unit
@@ -200,7 +201,8 @@ Finally, a conditional remark. Two other conjectures of Elder, his classificatio
 $\Phi_{pqrs}$ ($q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$) and
 $A(n)>1\Rightarrow A(n\ell)>1$, would together with his Theorem~50 imply the full conjecture:
 $\Phi_{pqrst}$ flat would force $\Phi_{pqrs}$, $\Phi_{pqrt}$ and $\Phi_{pqst}$ flat, hence
-$t\equiv\pm1$ modulo $pqr$ and modulo $pqs$, hence $t\equiv\pm1\pmod{pqrs}$.
+$t\equiv\pm1$ modulo $pqr$ and modulo $pqs$, and the two signs agree modulo $pq$.
+Thus $t\equiv\pm1\pmod{pqrs}$ since $\mathrm{lcm}(pqr,pqs)=pqrs$.
 
 \section{Index of Lean declarations}\label{app:leanindex}
 

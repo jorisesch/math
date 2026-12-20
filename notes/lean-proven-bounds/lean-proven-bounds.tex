@@ -168,12 +168,12 @@ collects the results.
 of a product of distinct odd primes:
 \begin{itemize}
 \item If a prime $p$ divides $m$, then $\Phi_{pm}(x)=\Phi_m(x^p)$. Replacing $x$ by $x^p$ only
-  spreads the coefficients out, so $\Phi_{pm}$ and $\Phi_m$ have the same coefficients. For
-  example $\Phi_9(x)=\Phi_3(x^3)=x^6+x^3+1$. So repeated prime factors change nothing.
+  inserts zeros between successive coefficients, preserving their nonzero values and order. For
+  example $\Phi_9(x)=\Phi_3(x^3)=x^6+x^3+1$. Repeated prime factors therefore preserve height and flatness.
 \item If $m$ is odd and $m>1$, then $\Phi_{2m}(x)=\Phi_m(-x)$. This only changes signs. For
-  example $\Phi_{30}(x)=\Phi_{15}(-x)=x^8+x^7-x^5-x^4-x^3+x+1$. So the prime $2$ changes nothing.
+  example $\Phi_{30}(x)=\Phi_{15}(-x)=x^8+x^7-x^5-x^4-x^3+x+1$. Height and flatness are again unchanged.
 \end{itemize}
-The \emph{order} of $\Phi_n$ is the number of distinct odd primes dividing $n$. With one prime the
+The \emph{order} of $\Phi_n$ is the number of distinct odd primes dividing $n$. For prime index $p$ the
 coefficients are all $1$, since $\Phi_p(x)=1+x+\dots+x^{p-1}$. With two primes $p<q$, Migotti
 (1883)~\cite{Migotti} showed that they are always $-1$, $0$ or $1$. The reason: by fact~(2)
 below, $\Phi_{pq}(x)=(1-x)\,(1-x^{pq})/\bigl((1-x^p)(1-x^q)\bigr)$, and since $\Phi_{pq}$ has degree
@@ -221,7 +221,7 @@ Throughout, $p<q<r<s$ are odd primes, $\Psi_n=(x^n-1)/\Phi_n$ is the inverse cyc
 polynomial, and $a,b$ are the integers with $ap+bq=pq+1$, $0<a<q$, $0<b<p$.
 
 \begin{center}\small
-\begin{tabular}{p{2.9cm}p{1.1cm}p{2.3cm}p{3.6cm}p{4.1cm}}
+\begin{tabular}{p{2.9cm}p{1.1cm}p{2.3cm}p{3.6cm}p{3.95cm}}
 \toprule
  & $\Phi_p$ & $\Phi_{pq}$ & $\Phi_{pqr}$ & $\Phi_{pqrs}$ \\
 \midrule
@@ -431,15 +431,19 @@ Both inequalities are formalized (\src{lean/Math/NumberTheory/Cyclotomic/Ternary
 via Bloom's description of the coefficients.
 
 \subsubsection{Reduction to a chain}
-Every partial sum of the Zhao--Zhang sum is itself a coefficient of $\Phi_{pqr'}$ for any
+Every partial sum of the Zhao--Zhang sum is itself a coefficient of $\Phi_{pqr'}$ for any prime
 $r'\equiv r \pmod{pq}$ with $r'\ge pq$ (a periodicity in the spirit of Kaplan~\cite{K07}). Dirichlet's theorem
-(available in Mathlib) supplies a prime $r'$ in that class. Since $\Phi_{pq}$ is
-palindromic, the value set is also invariant under $r\mapsto -r \bmod pq$, and swapping $q$
-and $r$ is free. The paper reaches the same normal form through results of Bachman and Moree;
+(available in Mathlib) supplies a prime $r'$ in that class. For any coefficient $c$ we can also choose an arbitrarily large prime
+$r'\equiv-r\pmod{pq}$ for which $-c$ occurs
+(\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dtGood\_negR}).
+This preserves absolute values. For example $43\equiv-17\pmod{15}$, yet
+$\Phi_{255}$ has coefficient set $\{-1,0,1,2\}$ and $\Phi_{645}$ has
+$\{-2,-1,0,1\}$. Interchanging $q$ and $r$ leaves the polynomial unchanged.
+The paper reaches the same normal form through results of Bachman and Moree;
 since those are not in Mathlib, the formalization uses the elementary route just described:
 
 \begin{proposition}[\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_reduction}]
-If $c$ is a coefficient of some $\Phi_{pqr}$ with $p\ge 3$, then $\pm c$ is a coefficient of
+If $c$ is a coefficient of some $\Phi_{pqr}$ with $p\ge 3$, then either $c$ or $-c$ is a coefficient of
 some $\Phi_{pq_2r_2}$ with $p<q_2<r_2$ primes and
 \[
   1\le p-q_2^*\le r_2^* < p-r_2^* \le q_2^* \le p-1. \tag{7}
@@ -807,7 +811,7 @@ $p,q$ and from each other with $\|s^{-1}\|_p\le\|r^{-1}\|_p$, for every admissib
 selected positions.
 \end{theorem}
 
-This is \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reduction.lean}{QuaternaryBound.column\_reduction}, in the folder
+This is \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reduction.lean}{QuaternaryBound.column\_reduction}, in
 \texttt{QuaternaryBound/\allowbreak SevenThirty/}; it uses only the standard axioms. Its
 ingredients are also in Lean: the palindromy of $\Phi_n$ for every $n\ge2$
 (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reverse.lean}{cyclotomic\_reverse}), Kaplan's formula in rectangle coordinates
@@ -865,8 +869,8 @@ $18225\,|a|\le49\,p^{15}q^7r^3s$.
 
 So $A(pqrst)\le\frac7{135}p^7q^3r\approx0.052\,p^7q^3r$ and
 $A(pqrstu)\le\frac{49}{18225}p^{15}q^7r^3s\approx0.0027\,p^{15}q^7r^3s$. The lower bounds
-of Bzd\k{e}ga~\cite{Bz16} for these orders are far smaller ($2.5\cdot10^{-5}$ and
-$5.1\cdot10^{-10}$), so we do not claim that these constants are close to the truth.
+of Bzd\k{e}ga~\cite{Bz16} for these orders are far smaller ($2.46\cdot10^{-5}$ and
+$5.05\cdot10^{-10}$), so we do not claim that these constants are close to the truth.
 
 \paragraph{Two facts about $\Psi_n=(x^n-1)/\Phi_n$.} Let $\ell$ be a prime with $\ell\nmid n$.
 Since $\Phi_n(x^\ell)=\Phi_{n\ell}(x)\Phi_n(x)$,
@@ -1344,19 +1348,9 @@ $(5,7)$ & 743 & 26\,731 & 237\,912\,605 & $-44$\\
 In particular, the second row disproves the conjecture $M(3,13)=25$ made in an earlier version of this note.
 For each of the four rows with $p=3$ the absolute value is $2q$.
 
-\paragraph{Computational status.}
-A separate exhaustive Farey-cell computation by the same model reports matching upper
-bounds of $22,26,34,38,44$, respectively. For $(5,7)$ it allows height $44$ only when
-\[
- (r^{-1},s^{-1})\equiv(\pm4,\pm13)\quad\text{or}\quad
- (\pm13,\pm4)\pmod{35}.
-\]
-Since $4^2\equiv16$ and $13^2\equiv29\pmod{35}$, neither entry squares to $1$.
-Thus the computation rules out the proposed general rule that a maximum is always
-attained with $r^2\equiv1\pmod{pq}$, which an earlier version of this note also conjectured. This conclusion uses the exhaustive upper
-bounds, which we have not reproduced and which are not formalized in Lean.
-The single coefficient $-44$ alone only proves $M(5,7)\ge44$.
-The entries for $(5,11)$ and $(7,11)$ remain lower bounds.
+The upper bounds require a search over both free primes.
+Appendix~\ref{Q:extrema} gives the computation and explains why it also
+settles the question about maximizing residue classes.
 
 We now prove the periodicity assertion using the cells of Section~\ref{Q:sec:cells}.
 
@@ -1366,7 +1360,8 @@ For primes $r>PD(D+2)$, the quantity
 \[
   \max_{\substack{s>r\ \mathrm{prime}\\s\equiv c\pmod P}} A(Prs)
 \]
-depends only on $r\bmod P$. The same holds without the restriction on $s\bmod P$.
+depends only on $r\bmod P$. Infinitely many primes $s$ in the prescribed
+class attain the maximum. The same holds without the restriction on $s\bmod P$.
 \end{periodicity}
 
 \begin{proof}
@@ -1403,16 +1398,180 @@ in the display. These choices preserve all residues and cutoffs in
 Theorem~\ref{Q:thm:formula}. Some cutoff is nonnegative since the original value
 was nonzero. For that $e$ we have $A_e\ge0$, so $n=e+rA_e+sB_e\ge0$.
 The formula therefore gives the same coefficient. This transfers every
-nonzero value in both directions. Maximizing over $c$ gives the last assertion.
+nonzero value in both directions. Starting with a coefficient of largest
+absolute value gives the assertion about infinitely many primes. Maximizing over $c$ gives the last assertion.
 \end{proof}
 
 The proposition is proved on paper only; it is not formalized in Lean.
 
 
+\subsection{Which residues attain the maximum?}\label{Q:extrema}
+For units $u,v$ modulo $N=pq$, let $E(u,v)$ be the maximum of $A(pqrs)$
+over primes $q<r<s$ with $r\equiv u$ and $s\equiv v\pmod N$.
+The computer search below gives every ordered pair with $E(u,v)=M(p,q)$.
+The signs vary independently. The last column is a sufficient threshold for
+periodicity, with $D=(p-1)(q-1)$.
+
+\begin{center}
+\begin{tabular}{@{}crlr@{}}
+\toprule
+$(p,q)$ & $M(p,q)$ & $(u,v)$ modulo $pq$ & $ND(D+2)$\\
+\midrule
+$(3,11)$ & 22 & $(\pm10,\pm10)$ & $14\,520$\\
+$(3,13)$ & 26 & $(\pm14,\pm14)$ & $24\,336$\\
+$(3,17)$ & 34 & $(\pm16,\pm16)$ & $55\,488$\\
+$(3,19)$ & 38 & $(\pm20,\pm20)$ & $77\,976$\\
+$(5,7)$ & 44 & $(\pm9,\pm8)$ or $(\pm8,\pm9)$ & $21\,840$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are computer-assisted results from the exhaustive search below.
+These results have not been formalized in Lean. The witnesses give the lower bounds independently. The upper bounds and
+classification of all maximizing pairs rely on the integer verifier and await
+independent review. The earlier entries for $(5,11)$ and $(7,11)$ remain lower bounds.
+
+For the first four rows both residues square to $1$ modulo $pq$.
+For $(5,7)$ the squares are $11$ and $29$ modulo $35$.
+Thus no maximizing $r$ in that row satisfies $r^2\equiv1\pmod{35}$.
+A single coefficient of magnitude $44$ would not suffice for this conclusion.
+The verifier prints inverse residues. In the last row these are
+$(\pm4,\pm13)$ and their reversals, since $4\cdot9\equiv1$ and
+$13\cdot(-8)\equiv1\pmod{35}$.
+
+\subsection{A coefficient with two possible cutoffs}
+We give the search and realization argument of Ada Crumb (Caf\'e Galois,
+posts 324--326). Here we strengthen the preceding periodicity result by identifying the eventual
+maximum with the maximum over the entire class, including small primes.
+This variant of Section~\ref{Q:sec:cells} also handles primes below
+$D$. In the rest of this appendix, $N$ denotes the earlier modulus $pq$,
+and $P,B$ denote the earlier polynomials $f,g$.\par
+\begingroup
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\ind}{\mathbf{1}}
+Put $H=D/2$. Use $[x]_L$ for the least nonnegative residue, also for real $x$. Let $P=\Phi_N$, $B=(1-x^q)\sum_{i=0}^{p-1}x^i$ and denote polynomial coefficients by subscripts. Extend them by zero. Since $P B=1-x^N$, prime extension gives
+\[
+ \Phi_{Nrs}(x)=\frac{P(x) B(x^r)\Phi_{Nr}(x^s)}{1-x^{Nr}},
+ \qquad
+ \Phi_{Nr}(x)=\frac{P(x^r)B(x)}{1-x^N}.
+\]
+By reciprocity it suffices to use $0\le n\le H(r-1)(s-1)$. Write
+\[
+ R=[r^{-1}]_N,\quad S=[s^{-1}]_N,\quad h=[nRS]_N,\quad
+ \sigma=[s^{-1}]_{Nr},\qquad C=\frac{n}{rs}=m+\tau,
+\]
+where $m=\fl C<H$ and $0\le\tau<1$.
+
+\paragraph{One residue for each shift}
+Fix a term $P_jB_v$. Its only candidate in $\Phi_{Nr}$ is $f_v=[(n-j-rv)\sigma]_{Nr}$ since $\deg\Phi_{Nr}<Nr$. It contributes precisely if $sf_v\le n$. Indeed $n-sf_v\equiv j+rv\bmod Nr$ and $0\le j+rv<Nr$ since $j\le D$, $v\le N-D$ and $r>1$.
+
+Set
+\[
+ X_j=(n-j)\sigma/r,\quad k_j=[\fl{X_j}]_N,\quad
+ \beta_j=\fr{X_j},\quad z_j=[h-jRS]_N,\quad t_j=\fl{C-\beta_j}.
+\]
+Then $f_v/r=[k_j-vS]_N+\beta_j$ and $[Rf_v]_N=[z_j-vS]_N$. In particular the term is retained exactly when $[k_j-vS]_N\le t_j$. Every $j$ uses either $m-1$ or $m$ as cutoff. The latter occurs exactly when $\beta_j\le\tau$.
+
+\paragraph{The finite tables}
+Define, for $0\le K<H$ and $-1\le t<H$,
+\begin{align*}
+ T(K,Z)&=\sum_{u:B_u\ne0} B_u P_{[Z-uR]_N}\ind_{[Z-uR]_N\le K},\\
+ G(z,k,t)&=\sum_{\substack{v:B_v\ne0\\K=[k-vS]_N\le t}}
+ B_v T(K,[z-vS]_N).
+\end{align*}
+The second prime-extension identity gives $[x^{f_v}]\Phi_{Nr}=T(K,[Rf_v]_N)$ for $K=\fl{f_v/r}<H$. The index of $P$ is fixed modulo $N$, and the nonnegative remainder for the $B_u$ term is at least $u$ because it is congruent to $u<N$. Thus
+\[
+ \boxed{[x^n]\Phi_{Nrs}=\sum_{j=0}^D P_j G(z_j,k_j,t_j).}
+\]
+This argument covers small $r$ or $s$ as well. There is no assumption $r>D$.
+
+\subsection{Exhaustive search for the extrema}
+For each unit pair $R,S$ modulo $N$, each $0\le h<N$, $0\le m<H$, and global sign $\epsilon=\pm1$, bound the signed sum above. The program keeps a case whenever its upper bound is at least the target in the witness table, including equality.
+
+\paragraph{First two filters}
+First choose $k_j$ and $t_j\in\{m-1,m\}$ independently for each $j$. Next write $\sigma/r=A+\delta$ with $A$ integral and $0\le\delta<1$. Enumerate all $0\le A<N$. The residue $x_j=[k_j+jA]_N$ stays put or decreases by one modulo $N$. If it stays put, $\beta_j$ cannot increase, so $t_j$ cannot fall. If it decreases, $\beta_j$ increases and $t_j$ cannot rise.
+
+Keep the best running total for each $x$ at cutoffs $m-1,m$ in arrays $L,U$. Initialize both to zero. Before adding the next signed contribution at $k=[x-jA]_N$, replace the arrays simultaneously by
+\[
+ L'(x)=\max(L(x),L(x+1),U(x+1)),\qquad
+ U'(x)=\max(U(x),U(x+1),L(x)).
+\]
+Include every $j$, even if $P_j=0$. Cyclic subscripts are understood. Maximizing both arrays after the final addition bounds every valid path.
+
+\paragraph{One slope for all positions}
+Put $\beta=\beta_0$. Then $k_j=[k_0-jA+\fl{\beta-j\delta}]_N$ and $\beta_j=\fr{\beta-j\delta}$. Between consecutive Farey fractions of order $D$, the order of $\fr{j\delta}$ and the integer parts of $j\delta$ are constant. Use the mediant as a representative. Vary $\beta$ over the left endpoints $\fr{j\delta}$ for $j$ in the support of $P$. Between endpoints all needed floors and the order of the $\beta_j$ are constant. For each $k_0$ start with all cutoffs low and raise them in increasing order of $\beta_j$, visiting every prefix.
+
+This includes boundary patterns. First increase $\beta$ by a sufficiently small $\eta>0$ and $\tau$ by $2\eta$. All floors and cutoff decisions are preserved, including equality. Now perturb $\delta$ into an open Farey interval without changing any decision. A prefix at a left endpoint can also be represented strictly inside its interval by moving $\beta$ slightly right and placing $\tau$ in the corresponding open gap. This includes the empty and full prefixes.
+
+\paragraph{Integer search results}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(p,q)$ & First bound & Path bound & Final bound & Paths retained & Maximizers\\
+\midrule
+$(3,11)$&23&22&22&8&8\\
+$(3,13)$&26&26&26&4&4\\
+$(3,17)$&35&34&34&8&8\\
+$(3,19)$&41&38&38&4&4\\
+$(5,7)$&53&46&44&72&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns count tuples $(R,S,h,m,\epsilon,A)$, including both orders of the residue classes. The program records every ordered pair $(R,S)$ reaching the target.
+Inverting both entries modulo $N$ gives the table in Appendix~\ref{Q:extrema}.
+No residue symmetry was used. The search stops within a tuple if it reaches the path bound.
+
+\subsection{Eventual periodicity and realization of extrema}
+\begin{periodicity}
+For any units $u,v$ modulo $N$ and every prime $r>ND(D+2)$ with
+$r\equiv u\pmod N$,
+\[
+ \max_{\substack{s>r\ \mathrm{prime}\\s\equiv v\pmod N}} A(pqrs)=E(u,v).
+\]
+Infinitely many such primes $s$ attain this value. Consequently the unrestricted
+maximum over $s>r$ is $\max_v E(u,v)$ and depends only on $r\bmod N$.
+\end{periodicity}
+\begin{proof}
+Fix $R=u^{-1}$ and $S=v^{-1}$ modulo $N$. The finite search over the patterns of the preceding subsection, without pruning, defines an upper bound depending only on $R,S$. We show that every pattern is attained for each sufficiently large $r$ with $r^{-1}\equiv R\bmod N$ and infinitely many primes $s$ with $s^{-1}\equiv S\bmod N$.
+
+\paragraph{Choose the slope}
+Represent the desired open Farey interval by its mediant $a/b$, with $D<b<2D$. Take $\sigma\equiv S\bmod N$ nearest to $r(A+a/b)$. Its error after division by $r$ is at most $N/(2r)$. At the mediant, all $D+1$ points $\fr{ja/b}$, $0\le j\le D$, are distinct on a grid of mesh $1/b$. As the slope moves to $\sigma/r$, any pair's relative displacement changes by at most $DN/(2r)$. Thus the circular gaps remain at least
+\[
+ \frac1b-\frac{DN}{2r}>\frac Nr.
+\]
+The point at zero remains fixed, so the order and floors are preserved. In particular $0<\sigma<Nr$ and $r\nmid\sigma$. Together with $\gcd(S,N)=1$ this makes $\sigma$ a unit modulo $Nr$.
+
+\paragraph{Choose the intercept and cutoff}
+In the requested open interval for $\beta$, take $\beta=e/r$ with $e\equiv r(h-k_0)\bmod N$. The gap just proved exceeds the spacing $N/r$, so this is possible. Then choose arbitrarily large primes $s\equiv\sigma^{-1}\bmod Nr$ by Dirichlet's theorem, and take
+\[
+ n\equiv s(rk_0+e)\pmod{Nr}.
+\]
+This fixes $[nRS]_N=h$, $[\fl{X_0}]_N=k_0$ and $\fr{X_0}=e/r$. As $n$ runs through the progression, $n/(rs)$ has mesh $N/s$. For sufficiently large $s$ it therefore meets the desired open interval for $m+\tau$. The coefficient identity above applies directly to any such $n$ with $0\le n/(rs)<H$, even beyond the midpoint. Thus each cell value is attained, including the largest absolute value. The search covers even the small primes, so this largest absolute value equals $E(u,v)$.
+
+\end{proof}
+\endgroup
+
+In particular, the classification in the table applies to arbitrarily large
+primes in each displayed class. For example, every prime $r>21\,840$ with
+$r\equiv9\pmod{35}$ admits infinitely many primes $s>r$ in each of the classes
+$8$ and $-8$ modulo $35$ giving height $44$. The threshold is sufficient
+and need not be minimal. The theorem concerns a maximum over $s$ and makes
+no assertion that every $s$ in the prescribed class gives that height.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 code/quaternary/check\_witnesses.py} for the five coefficients.
+Then change to \src{notes/lean-proven-bounds/code/farey/}{code/farey/}.
+Compile \texttt{verify.cpp} with \texttt{g++ -O3 -std=c++17 verify.cpp -o verify}
+and compare the output of \texttt{./verify} with \texttt{results.txt}.
+The script \texttt{lift.py} checks a second coefficient $+26$ with
+$r=24\,623$, $s=5\,594\,447$ and $n=1\,518\,478\,420\,691$, beyond the threshold
+for $(3,13)$.
+
 \section{Cancellation in the four-prime formula}\label{Q:sec:p2q}
 
-For the small $p$ in the table above the heights look like $p^2q$, not $p^3q$. The quotients
-$A/(p^2q)$ of the largest heights found are $0.22$, $0.22$, $0.20$, $0.25$ and $0.19$ for $(3,5)$,
+For the small $p$ in Appendix~\ref{app:examples} the heights look like $p^2q$, not $p^3q$. The quotients
+$A/(p^2q)$ of the largest heights found are $0.22$, $0.22$, $0.22$, $0.25$ and $0.19$ for $(3,5)$,
 $(3,7)$, $(3,11)$, $(5,7)$ and $(7,11)$, while the quotients $A/(p^3q)$ fall from $0.074$ to
 $0.028$ as $p$ grows. This is misleading for large $p$: Bzd\k{e}ga~\cite{Bz16} proved that the
 order $p^3q$ of Theorem~\ref{Q:thm:general} is optimal. For every $\varepsilon>0$ there are primes
@@ -1420,9 +1579,11 @@ $p<q<r<s$, each much larger than the product of the previous ones, with
 \[
   A(pqrs)>(1-\varepsilon)\,c_4\,p^3q,\qquad c_4=\frac1{12}\Bigl(\frac2\pi\Bigr)^6\approx0.0055 .
 \]
-His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
-$p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
-$0.0055$ and $\frac7{30}$ (the latter from Theorem~\ref{thm:seventhirty}).
+For sufficiently small $\varepsilon$ the lower estimate beats $0.25\,p^2q$
+when $p>0.25/c_4\approx45.07$. This comparison concerns the estimate alone.
+No uniform bound of order $p^2q$ is possible. The best uniform constant
+lies in $[2/27,7/30]$, whereas the limsup as $p\to\infty$ lies in
+$[0.0055,7/30]$.
 
 This section records a reduction and an exact cancellation identity. They explain why the
 term-by-term argument behind Theorem~\ref{Q:thm:general} is wasteful for small $p$, and they are a
@@ -1491,7 +1652,7 @@ where $a_{pqr}(j)=0$ for $j>\varphi(pqr)$. Term by term, $|K|\le\frac23p\cdot\fr
 
 For the small cases we can compute, $|K|$ is far below the term-by-term bound.
 
-The maximum of $|K|$ over all $\lambda$ and $\nu$ (\src{notes/lean-proven-bounds/code/quaternary/apc.c}{code/quaternary/apc.c}; $\max|B|$ by \src{notes/lean-proven-bounds/code/quaternary/h.c}{code/quaternary/h.c}, the formula and Lemma~\ref{Q:lem:cancel} by \texttt{code/quaternary/check\_*.py}) never exceeds $0.58\,pq$ in our runs, far below the term-by-term $\frac13p^2q$:
+The maximum of $|K|$ over all $\lambda$ and $\nu$ (\src{notes/lean-proven-bounds/code/quaternary/apc.c}{code/quaternary/apc.c}; $\max|B|$ by \src{notes/lean-proven-bounds/code/quaternary/h.c}{code/\allowbreak quaternary/h.c}, the formula and Lemma~\ref{Q:lem:cancel} by \texttt{code/quaternary/check\_*.py}) never exceeds $0.58\,pq$ in our runs, far below the term-by-term $\frac13p^2q$:
 
 \begin{center}
 \begin{tabular}{lcc}
@@ -1539,8 +1700,22 @@ The comparison product is
   M_k=\prod_{i=1}^{k-2}p_i^{\,2^{k-1-i}-1}:\qquad
   M_3=p,\quad M_4=p^3q,\quad M_5=p^7q^3r,\quad M_6=p^{15}q^7r^3s .
 \]
-It does not involve the two largest primes. Following Bzd\k{e}ga~\cite{Bz16}, the $k$-th
-\emph{Beiter constant} is $B_k=\limsup A(n)/M_k$ over all $n$ with $k$ prime factors.
+It does not involve the two largest primes. As in Section~\ref{sec:summary} and~\cite{Bz17}, write
+$B_k=\limsup_{p_1\to\infty} A(n)/M_k$ and let $C_k$ denote the supremum
+over all such tuples. The earlier definition in~\cite{Bz16} takes the
+limsup over products $n\to\infty$ of fixed order, allowing $p_1$ to stay bounded.
+
+For order four this latter limsup equals $C_4$. Fix $m=pqr$ and a prime $s>r$.
+Write the index of a coefficient of largest magnitude in $\Phi_{ms}$ as
+$js+c$, $0\le c<s$. For any prime $S>s$ congruent to $s$ modulo $m$,
+the one-prime formula in Appendix~\ref{Q:sec:data} gives
+\[
+ a_{mS}(jS+c)=a_{ms}(js+c).
+\]
+Both sums end at $j$ and the residues $(j-i)S+c$ and $(j-i)s+c$ agree modulo $m$.
+Dirichlet's theorem supplies arbitrarily large such $S$. Thus $A(mS)\ge A(ms)$
+with the same denominator $p^3q$. Taking the supremum proves the lower
+inequality, and the reverse is immediate. Whether $B_4<C_4$ remains open.
 
 \paragraph{The array picture.} By the Chinese remainder theorem an exponent $m$ modulo $n$ is the
 same as a $k$-tuple of residues $(m\bmod p_1,\dots,m\bmod p_k)$. Since $\deg\Phi_n<n$, the
@@ -1605,14 +1780,14 @@ constant in $A(n)\le\varepsilon_kM_k$.
 \subsection{The table}
 
 \begin{center}
-\begin{tabular}{cllll}
+\begin{tabular}{@{}clllp{6cm}@{}}
 \toprule
 $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
 $4$ & $p^3q$ & $0.0055$ & $\frac7{30}\approx0.233$ & \cite{Bz12} gives $\frac23$; $\frac14$, $\frac7{30}$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{B:prop:five}; \cite{Bz12} states $\frac29$; in Lean \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{B:prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{B:rem:count}; in Lean \\
+$5$ & $p^7q^3r$ & $2.46\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{B:prop:five}; \cite{Bz12} states $\frac29$; in Lean \\
+$6$ & $p^{15}q^7r^3s$ & $5.05\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{B:prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{B:rem:count}; in Lean \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1622,7 +1797,7 @@ $6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & P
 \[
   c_k=\frac1k\Bigl(\frac2\pi\Bigr)^{3\cdot2^{k-3}}\prod_{j=3}^{k-1}j^{-2^{k-1-j}},
 \]
-which gives the numbers in the table (for $k=3$ it gives $0.086$, weaker than $\frac23$). His
+which gives the lower bounds in the table after rounding down (for $k=3$ it gives $0.086$, weaker than $\frac23$). His
 examples have each prime much larger than the product of the previous ones. In particular
 $M_k$ is the right order for every $k$.
 
@@ -1631,7 +1806,7 @@ Bzd\k{e}ga~\cite{Bz12} proved $B_k\le(C+o(1))^{2^k}$ with $C\approx0.946$, impro
 $C<0.8592$ in~\cite{Bz17}, and \cite{Bz16} gives $c_k^{2^{-k}}\to0.71$. So for large $k$ the
 number $B_k^{2^{-k}}$ lies between about $0.71$ and $0.86$.
 
-\paragraph{Asymptotic constants.} The table lists bounds valid for all primes. If only the
+\paragraph{Asymptotic constants.} The upper estimates in the table hold for all primes. If only the
 limit $p_1\to\infty$ is wanted, better constants are known for the mass. Write
 $B_k^\Sigma=\limsup S(n)/(nM_k)$ as $p_1\to\infty$. Bzd\k{e}ga~\cite{Bz17} evaluates $|\Phi_n|$ on
 the unit circle in the coordinates of the array picture and proves
@@ -1709,7 +1884,7 @@ Propositions~\ref{B:prop:five} and~\ref{B:prop:six} give, which is below the sta
 \subsection{Where the arguments lose}
 
 \begin{question}[mass of $\Phi_{pqr}$]\label{B:q:mass}
-What is $\sup S(pqr)/(p^2qr)$, and what is its limit $B_3^\Sigma$? For all primes the proved
+What is $\sup S(pqr)/(p^2qr)$, and what is its limsup $B_3^\Sigma$? For all primes the proved
 bound is $d\le\frac49$; as $p\to\infty$, Bzd\k{e}ga~\cite{Bz17} proves
 $0.1013\approx\frac1{\pi^2}\le B_3^\Sigma<0.2731$. Computed values of
 $\max S(pqr)/(p^2qr)$ over $q\le p+40$, $r\le p+200$:
@@ -1737,10 +1912,10 @@ $\Phi_{pqrs}$ below $2\varepsilon_4M_4$ would improve $k=5$.
 \end{question}
 
 \begin{question}[the gap]
-For $k=4$ the constant lies between $0.0055$ and $\frac7{30}\approx0.233$, for $k=5$ between $2.5\cdot10^{-5}$ and
-$0.052$ (or $0.032$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
-$M(3,5)=10$ against $31.5$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
-say little about $B_k$.
+How far apart are $B_k$ and $C_k$? We have $0.0055\le B_4\le C_4\le7/30$
+and $C_4\ge2/27$. For order five, $2.46\cdot10^{-5}\le B_5<0.032$
+and $B_5\le C_5\le7/135$. Small cases such as $M(3,5)=10$ against
+$31.5$ give information on $C_4$ but say little about $B_4$.
 \end{question}
 
 
@@ -1751,7 +1926,10 @@ in \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/}{lean/\allowbreak Mat
 and so are Theorem~\ref{Q:thm:half} (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{quaternary\_bound\_half}) and Theorem~\ref{Q:thm:third}
 (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{quaternary\_bound\_third}, with the general step \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{half\_step}) and
 Theorem~\ref{Q:thm:quarter} (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{quaternary\_bound\_quarter}), in the same folder.
-The rest of this section is about the examples.
+Theorem~\ref{thm:seventhirty} also uses three compiled checks of its own
+and two from $M(3,5)$, as detailed in Section~\ref{sec:seventhirty}.
+The remaining verification discussion concerns $M(3,5)$ and $M(3,7)$.
+The five further extrema in Appendix~\ref{Q:extrema} use a separate C++ search.
 
 The upper bound rests on: Theorem~\ref{Q:thm:formula} (proved above, and checked numerically);
 Lemma~\ref{Q:lem:cell} and the cell argument (proved above); and the program \texttt{cells.c},
@@ -1783,7 +1961,7 @@ uses a slightly simpler finite reduction than Section~\ref{Q:sec:cells}, in four
   \item $Z<D$;
   \item every upper set $U$.
   \end{itemize}
-  It checks that every resulting sum lies in $[-M,M]$. Lean runs it compiled
+  It checks that each sum lies in $[-M,M]$. Lean runs it compiled
   (\texttt{native\_decide}): about one minute for $(3,5)$ and about half an hour of CPU time
   for $(3,7)$, split over the 12 classes of $r$.
 \end{enumerate}

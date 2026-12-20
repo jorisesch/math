@@ -15,10 +15,10 @@ Gary Brookfield, *Mathematics Magazine* 89(3), 2016, 179–188.
 **What it is.** An expository introduction for undergraduates.
 
 **What it proves:**
-- the standard facts x^n − 1 = ∏_{d|n} Φ_d, integer coefficients, and that Φ_n is palindromic;
+- the standard facts x^n − 1 = ∏_{d|n} Φ_d, integer coefficients, and that Φ_n is palindromic for n > 1;
 - Φ_{mn}(x) = Φ_n(x^m) when every prime of m divides n;
-- Φ_{2n}(x) = Φ_n(−x) for odd n;
-- Φ_q(x^p) = Φ_pq(x)·Φ_q(x);
+- Φ_{2n}(x) = Φ_n(−x) for odd n > 1;
+- Φ_q(x^p) = Φ_pq(x)·Φ_q(x) for distinct primes p and q;
 - Migotti's theorem: the coefficients of Φ_pq lie in {−1, 0, 1}. The proof goes through Φ_q(x^p)Φ_p(x^q), whose coefficients are 0 or 1;
 - the same holds for n with at most two odd prime factors, so 105 is the first n with a coefficient outside {−1, 0, 1}.
 
@@ -44,6 +44,9 @@ For four primes M_n = p³q and c_4 = (2/π)^6/12 ≈ 0.0055.
 time so that the product formula for |Φ_n(e^{ix})| is large near a zero of the previous factor.
 
 **Relevance here.** It shows that no bound of order p²q holds for all p, so the conjecture in our
-first draft of the "Cancellation" appendix of the paper was false. Only the constant
-in A(pqrs) ≤ (2/3)p³q can still be improved, and it lies between 0.0055 and 2/3. Our data for
-p ≤ 7 looked like p²q because Bzdęga's examples need p > 45 to exceed 0.25·p²q.
+first draft of the "Cancellation" appendix of the paper was false. The best uniform constant C₄ in A(pqrs) ≤ C₄p³q satisfies
+2/27 ≤ C₄ ≤ 7/30 by the [repository results](../lean-proven-bounds/lean-proven-bounds.pdf).
+The lower bound comes from M(3,5) = 10. For the separate limit as p → ∞,
+Bzdęga gives a lower bound of c₄. The estimate c₄p³q exceeds 0.25p²q when
+p > 0.25/c₄ ≈ 45.07. This compares the two estimates and places no restriction
+on when an individual example can exceed 0.25p²q.
