@@ -21,6 +21,7 @@ general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclot
 | General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 4·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/4: pairs" |
 | Four-prime bound 7/30 | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 30·\|a\| ≤ 7p³q (`quaternary_bound_seven_thirty`; three finite checks by `native_decide`) | [`Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 7/30: columns" |
 | Five- and six-prime bounds (Bzdęga's chain with the halving step and 7/30) | For primes p < q < r < s < t < u: 135·\|a\| ≤ 7p⁷q³r for every coefficient of Φ_pqrst, and 18225·\|a\| ≤ 49p¹⁵q⁷r³s for every coefficient of Φ_pqrstu; on the way, 9·S(Φ_pqr) ≤ 4p²qr for the sum S of the absolute values of the coefficients | [`Math/NumberTheory/Cyclotomic/HigherBound`](lean/Math/NumberTheory/Cyclotomic/HigherBound) | [`notes/cyclotomic-bounds`](notes/cyclotomic-bounds), Propositions "k=5", "k=6" |
+| Non-flat five-prime family (extends Elder's Theorem 50) | For primes 3 ≤ p < q < r < s < t with s ≡ ±1 (mod pqr) and t ≡ ±1 (mod pqrs), Φ_pqrst has a coefficient ±2, unless p = 3, q ≡ 2 (mod 3) and r < 4q | [`Math/NumberTheory/Cyclotomic/Quinary`](lean/Math/NumberTheory/Cyclotomic/Quinary) | [`notes/quinary-not-flat`](notes/quinary-not-flat) |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -153,6 +154,25 @@ theorem senary_bound {p q r s t u : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
 `ternary_mass` uses only the three standard axioms. The two bounds use 7/30, so they inherit its
 `native_decide` checks. Write-up: Propositions "k=5" and "k=6" of
 [`notes/cyclotomic-bounds`](notes/cyclotomic-bounds).
+
+### A non-flat five-prime family
+
+```lean
+theorem exists_coeff_two {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r) (hrs : r < s)
+    (hs1 : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1)
+    (ht1 : t % (p * q * r * s) = 1 ∨ t % (p * q * r * s) = p * q * r * s - 1)
+    (hcase : 5 ≤ p ∨ q % 3 = 1 ∨ 4 * q < r ∨ (s % (p * q * r) = 1 ∧ 3 * q < r)) :
+    ∃ N, |(cyclotomic (p * q * r * s * t) ℤ).coeff N| = 2
+```
+
+`elder_theorem_50` (Elder, arXiv 1207.5811: also r ≡ ±1 (mod pq)) follows as a corollary.
+`not_flat_of_ternary` covers a different range, with no congruence conditions: if Φ_pqr has a
+coefficient of absolute value ≥ 2 at an index below s, then Φ_pqrst is not flat (low coefficients
+are inherited, `coeff_inherit`: a_Mst(n) = a_M(n) for n < min(s, t)). Only the
+three standard axioms. Elder's conjecture that no Φ_pqrst is flat stays open; the case p = 3,
+q ≡ 2 (mod 3), r < 4q of this family is open too. Write-up:
+[`notes/quinary-not-flat`](notes/quinary-not-flat).
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 
