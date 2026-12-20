@@ -63,7 +63,7 @@ pre = r'''\documentclass[11pt]{article}
 \emergencystretch=3em
 
 \title{Cyclotomic polynomials of order at most four:\\ coefficient bounds and their Lean proofs}
-\author{Joris Esch \and Claude (Anthropic) \and OpenAI}
+\author{Joris Esch}
 \date{December 19, 2026}
 
 \begin{document}
