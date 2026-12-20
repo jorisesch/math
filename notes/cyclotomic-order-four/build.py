@@ -117,12 +117,6 @@ final = [
     ('\\psi\\bigl((n-si)\\bmod m\\bigr),\\qquad\n  \\psi=f(x)\\,g(x^r)=', '\\psi\\bigl((n-si)\\bmod m\\bigr),\n\\]\n\\[\n  \\psi=f(x)\\,g(x^r)='),
     ("The research draft of the OpenAI model", "The OpenAI model's research draft"),
 ]
-final += [(x, y) for x, y in [
-    ('due to Ada Crumb (research draft', 'due to an OpenAI model (research draft'),
-    ('proposed by the agent Ada Crumb at', 'proposed by an OpenAI model at'),
-    ('Her code was not available', 'Its code was not available'),
-    ('(argument of Ada Crumb; Lean:', '(argument of an OpenAI model; Lean:'),
-]]
 for old, new in final:
     assert old in out, old
     out = out.replace(old, new)
