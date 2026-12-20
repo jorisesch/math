@@ -20,7 +20,7 @@
 
 \title{A family of non-flat cyclotomic polynomials of order five,\\ with a \Lean\ proof}
 \author{Joris Esch}
-\date{December 20, 2026}
+\date{December 20, 2026 (revised the same day)}
 
 \begin{document}
 \maketitle
@@ -28,10 +28,9 @@
 \begin{abstract}
 Elder conjectured that no cyclotomic polynomial $\Phi_{pqrst}$ with five distinct odd prime
 factors is flat, and proved it for $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$,
-$t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$, apart from one subcase: if
+$t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$ entirely: if
 $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, then $\Phi_{pqrst}$ has a coefficient
-equal to $\pm2$, unless $p=3$, $q\equiv2\pmod3$ and $r<4q$. The proof is elementary and short,
-and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
+equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
 conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
 is already not flat below index $s$. The general conjecture stays open, and the last section
 says exactly which cases are missing and why our method does not reach them.
@@ -55,20 +54,15 @@ $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$.
 \begin{theorem}\label{thm:main}
 Let $3\le p<q<r<s<t$ be primes with
 \[ s\equiv\pm1\pmod{pqr},\qquad t\equiv\pm1\pmod{pqrs}. \]
-Suppose that $p\ge5$, or $q\not\equiv2\pmod3$, or $r>4q$, or ($s\equiv1\pmod{pqr}$ and $r>3q$).
 Then $\Phi_{pqrst}$ has a coefficient equal to $2$ or $-2$; in particular it is not flat.
 \end{theorem}
 
 \begin{corollary}[Elder, Theorem 50]
 If moreover $r\equiv\pm1\pmod{pq}$, then $\Phi_{pqrst}$ is not flat.
 \end{corollary}
-\begin{proof}
-Only $p=3$, $q\equiv2\pmod 3$ needs a word. Then $r\equiv\pm1\pmod{3q}$ with $r$ odd and $r>q$
-forces $r\ge6q-1>4q$, since $3q\pm1$ is even.
-\end{proof}
 
-So the only case of the family $s\equiv\pm1$, $t\equiv\pm1$ left open is $p=3$, $q\equiv 2\pmod3$,
-$q<r<4q$ (and, for $s\equiv1\pmod{3qr}$, only $q<r<3q$).
+An earlier version of this note left open the subcase $p=3$, $q\equiv2\pmod3$, $q<r<4q$
+(only $q<r<3q$ when $s\equiv1\pmod{3qr}$). Section~\ref{sec:exc} closes it.
 
 In the \src{lean/Math/NumberTheory/Cyclotomic/Quinary/}{Quinary} folder the \Lean\ theorem is
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}, with the corollaries \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.not\_flat} and
@@ -146,6 +140,73 @@ $3\cdot5\cdot37\cdot2221$, $5\cdot11\cdot13\cdot1429$ and $3\cdot13\cdot17\cdot1
 checks are not part of the proof.
 \end{remark}
 
+\subsection{The range $p=3$, $q\equiv2\pmod3$, $r<4q$}\label{sec:exc}
+
+The witnesses above need $r>3q$ ($\varepsilon=1$) or $r>4q$ ($\varepsilon=-1$). For smaller $r$
+we keep $p=3$, $q\equiv2\pmod3$ (so $q\ge5$), write $a=a_{3q}$, $M=3qr$, $m=Ms$, and use the
+short sum (1) with $k+c=N$, that is $S(N,c)=\sum_{n<c}\psi_m(n)\,a_m(N-n)$. The point is that
+for $N$ near $r$ or near $s+r$ every coefficient in $S$ comes from $\Phi_{3q}$, now also at
+indices between $r$ and $2r$. The ingredients:
+\begin{itemize}
+\item $a(x)=e(x)$ for $x<q$, $a(x)=e(x)+e(x-q)$ for $q\le x<2q$, and $a(x)=0$ for $x\ge 2q-1$,
+where $e(x)=[x\equiv0]-[x\equiv1]\pmod 3$ (Lam--Leung for $p=3$).
+\item $\psi_m(n)=\psi_{3q}(n\bmod 3q)$ for $n<\min(r,s)$; on $n<3q+2$ it is $-1$ at
+$n=0,1,2,3q,3q+1$, $+1$ at $n=q,q+1,q+2$, and $0$ elsewhere.
+\item $\psi_M=\Phi_{3q}(X)\,\psi_{3q}(X^r)$ and $\psi_{3q}=-1-X-X^2+\dots$ give
+$b(i):=-\psi_M(i)=a(i)+[i\ge r]\,a(i-r)$ for $i<2r$.
+\item $a_m(N)=b(N)$ for $N<s$ (Moree), and, from the class formula one level down with
+$K=1$ and $a_M(0)=a_M(1)=1$: $a_m(s+\gamma)=b(\gamma)+b(\gamma+1)$ if $\varepsilon=1$, and
+$a_m(s+\gamma)=b(\gamma-1)+b(\gamma)$ if $\varepsilon=-1$, $\gamma\ge1$.
+\end{itemize}
+We need $s>5r$, which holds because $s\ge 3qr-1$. Since $r$ is a prime $>3$, $r\equiv1$ or
+$2\pmod 3$; also $r\ne 2q,3q,4q$. The witnesses, each with $S=-2$:
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+range & $r\bmod3$ & $\varepsilon$ & $N$ & $c$\\
+\midrule
+$q<r<2q$ & 2 & $\pm1$ & $r$ & $1$\\
+$q<r<2q$ & 1 & $\pm1$ & $r$ & $q+2$\\
+$2q<r<3q$ & 1 & $-1$ & $s+r$ & $q+2$\\
+$2q<r<3q$ & 1 & $+1$ & $s+r-1$ & $q+2$\\
+$2q<r<3q$ & 2 & $-1$ & $s+r+1$ & $q+1$\\
+$2q<r<3q$ & 2 & $+1$ & $s+r$ & $q+1$\\
+$3q<r<4q$ & 1 & $-1$ & $s+r$ & $3q+2$\\
+$3q<r<4q$ & 2 & $-1$ & $s+r+1$ & $3q+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The evaluation is a finite check of residues mod $3$. For $r<2q$: $S(r,1)=-b(r)=-(a(r)+1)$,
+and $a(r)=e(r)+e(r-q)=0+1$ when $r\equiv2$. For $r\equiv1$,
+$S(r,q+2)=-(a(r)+a(r-1)+a(r-2))-1+a(r-q)+a(r-q-1)=0-1+0-1$, using
+$a(x)+a(x-1)+a(x-2)=[x=q]+[x=2q]$. For $r>2q$ the useful values are $b(r)=1$, $b(r+1)=-1$,
+$b(i)=0$ for $2q-1\le i<r$, and the values of $a$ near $r-q$ or $r-3q$. For example, in the
+third row the sum is
+\[-\bigl(b(r-1)+b(r)\bigr)-\bigl(b(r-2)+b(r-1)\bigr)-\bigl(b(r-3)+b(r-2)\bigr)
+ +\bigl(b(r-q-1)+b(r-q)\bigr)+\bigl(b(r-q-2)+b(r-q-1)\bigr),\]
+which is $-1-0-0+(-1+1)+(0-1)=-2$, since $r-q\equiv2$, $r-q-1\equiv1$, $r-q-2\equiv0\pmod 3$ lie in
+$[q,2q)$ (here $r\ge 2q+3$). The other rows are the same kind of computation.
+In \Lean\ the eight sums are \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{witness\_A}
+to \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{witness\_F\_neg}, assembled in
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{Quinary.Base.exceptional}; each
+is proved by rewriting with the closed forms above and deciding the residues with \texttt{omega}.
+
+Before the proof, we tested the table for every $q<200$ and every $r$ in range, evaluating
+$S$ from the exact coefficients of $\Phi_{3qr}$ and $\psi_{3qr}$.
+The witnesses were found by searching all short sums with $c\le 4q+2$ and $N=sK+g$, $K\le4$, on
+the bases with $q<60$ and fitting the hits to linear forms in $q$ and $r$.
+
+\begin{remark}
+The first two rows use only indices below $s$, so for $q<r<2q$ the polynomial $\Phi_{3qrs}$ has a
+coefficient $\pm2$ for every prime $s>5r$, whatever its residue. In the whole open range,
+$\Phi_{3qrs}$ itself is never flat once $s\equiv\pm1\pmod{3qr}$: we found a short sum $\pm2$ already
+at level $s$ in every case with $q<200$, even when $\Phi_{3qr}$ is flat (for example
+$3\cdot11\cdot41$). This agrees with Elder's conjectured classification of flat $\Phi_{pqrs}$,
+which needs $r\equiv\pm1\pmod{3q}$, impossible for $q<r<4q$.
+\end{remark}
+
 \section{Bases that are already not flat}
 
 A second, much easier range needs no congruence condition. The class formula with $k=0$ gives
@@ -165,7 +226,7 @@ results are from it. Split the bases by the three smallest primes.
 the inheritance result, for all $t$.
 \item \emph{$\Phi_{pqr}$ not flat, $s\le n_0$.} Open in general.
 \item \emph{$\Phi_{pqr}$ flat.} Settled only for $s\equiv\pm1\pmod{pqr}$, $t\equiv\pm1\pmod{pqrs}$
-(Theorem~\ref{thm:main}, up to its exceptional subcase). Open otherwise.
+(Theorem~\ref{thm:main}). Open otherwise.
 \end{itemize}
 One more reduction is formal (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_psi}): since
 $a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not flat whenever
@@ -217,6 +278,7 @@ Declaration & File\\
 \midrule
 \endhead
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{elder\_theorem\_50} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{Base.exceptional} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{Quinary/\allowbreak Exceptional.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{exists\_coeff\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
