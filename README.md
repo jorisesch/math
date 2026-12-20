@@ -18,7 +18,7 @@ general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclot
 | Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) §5 |
 | General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 4·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/4: pairs" |
-| Reduction for the constant 7/30 (four primes; partial) | 2·\|a\| is at most an explicit finite expression in p, q and the residues q⁻¹, r⁻¹, s⁻¹ mod p (`column_reduction`). The check that this expression is ≤ (7/15)p³q for all p, q is not yet formal, so 7/30 is not proved here | [`Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty) | [`notes/cyclotomic-order-four`](notes/cyclotomic-order-four), section "Towards the constant 7/30" |
+| Four-prime bound 7/30 | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 30·\|a\| ≤ 7p³q (`quaternary_bound_seven_thirty`; three finite checks by `native_decide`) | [`Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 7/30: columns" |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -56,7 +56,7 @@ is in [`notes/ternary-two-thirds/m17`](notes/ternary-two-thirds/m17).
 
 A Lean formalization of Bzdęga's bound for Φ_pqrs (2012); the mathematics is his, with one small
 observation of ours that improves the constant to 1/2, a halving step that improves it to 1/3, and a
-pairing argument that improves it to 1/4 (the last two are an OpenAI model's; here they are checked in Lean).
+pairing argument that improves it to 1/4, and a column count that improves it to 7/30 (the last three are an OpenAI model's; here they are checked in Lean).
 
 ```lean
 theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
@@ -108,6 +108,18 @@ theorem quaternary_bound_quarter {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (
 ```
 
 Same three standard axioms. Write-up: the section "The constant 1/4: pairs".
+
+```lean
+theorem quaternary_bound_seven_thirty {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hr : r.Prime) (hs : s.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (n : ℕ) :
+    30 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ 7 * p ^ 3 * q
+```
+
+Besides the standard axioms this uses `native_decide` for three finite checks, written as plain
+Lean programs in `lean/SevenThirtyChecker.lean`: the finite inequality for each odd prime p < 101
+(`checkP_small`), a box certificate for p ≥ 101 (`boxes_ok`, 491,577 boxes) and the exact
+separated pairs for (p, q) = (5, 7) (`check57_ok`); and the two existing checks behind M(3,5) = 10.
+Write-up: the section "The constant 7/30: columns".
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 
