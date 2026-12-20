@@ -62,7 +62,7 @@ pre = r'''\documentclass[11pt]{article}
 \newcommand{\Lean}{\textsc{Lean}}
 \emergencystretch=3em
 
-\title{Cyclotomic polynomials of order at most four:\\ coefficient bounds and their Lean proofs}
+\title{Lean-proven bounds on cyclotomic polynomials}
 \author{Joris Esch}
 \date{December 19, 2026}
 

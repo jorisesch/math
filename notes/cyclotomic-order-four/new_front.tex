@@ -9,12 +9,24 @@ Riekert, Schmitz and V\"ollmecke of the bound $A(pqr)\le\frac23p$ (the corrected
 conjecture). For order four we prove in Lean that $A(pqrs)\le\frac7{30}p^3q$, improving the
 constant $\frac23$ that follows from Bzd\k{e}ga's bound; the best constant is at least
 $\frac2{27}$. The proof of $\frac7{30}$ uses three finite computations that Lean runs as
-compiled programs; the weaker constant $\frac14$ is proved without any. The appendices
-contain exact maxima for small primes ($M(17)=10$ for order three, $M(3,5)=10$ and $M(3,7)=14$
-for order four, all in Lean), bounds for orders five and six, and a list of what is checked and how.
+compiled programs; the weaker constant $\frac14$ is proved without any. Following
+Bzd\k{e}ga's chain, this gives in Lean $A(pqrst)\le\frac7{135}p^7q^3r$ and
+$A(pqrstu)\le\frac{49}{18225}p^{15}q^7r^3s$ for orders five and six, with the same
+computations. The appendices contain exact maxima for small primes ($M(17)=10$ for order
+three, $M(3,5)=10$ and $M(3,7)=14$ for order four, all in Lean), an overview of general order,
+and a list of what is checked and how.
+This work was done with the help of AI systems, as described at the start of the
+introduction.
 \end{abstract}
 
 \section{Introduction}
+
+\paragraph{Use of AI systems.} I used two AI systems throughout this work and acknowledge
+them here. The halving step behind the constant $\frac13$, the pairing argument behind
+$\frac14$ and the argument for $\frac7{30}$ were found by a model of OpenAI (ChatGPT). The Lean
+proofs, the computations and most of the text were written with Claude, a model of Anthropic.
+Every statement marked \emph{in Lean} is checked by Lean and does not rest on trust in either
+system. The theorems of others are attributed where they are stated.
 
 For a positive integer $n$ the cyclotomic polynomial $\Phi_n$ is the monic polynomial whose
 roots are the primitive $n$-th roots of unity. Its coefficients are integers, and for small $n$
@@ -42,16 +54,12 @@ Moree, Riekert, Schmitz and V\"ollmecke. Our contribution is a Lean formalizatio
 \item Section~\ref{sec:quaternary} is about order four. Bzd\k{e}ga proved $A(pqrs)\le\varepsilon\,p^3q$
 with $\varepsilon$ the constant of order three, so $\varepsilon=\frac23$. We prove, in Lean, the
 constants $\frac12$, $\frac13$, $\frac14$ and $\frac7{30}$ in turn.
+\item Section~\ref{sec:higher} carries the bounds over to orders five and six, by
+Bzd\k{e}ga's chain with the halving step and the constant $\frac7{30}$, again in Lean.
 \item The appendices contain everything else: exact maxima for small primes, a formula for
-order four with both large primes free, orders five and six, and what exactly is machine checked.
+order four with both large primes free, an overview of general order, and what exactly is
+machine checked.
 \end{itemize}
-
-\paragraph{Use of AI systems.} I used two AI systems throughout this work and acknowledge
-them here. The halving step behind the constant $\frac13$, the pairing argument behind
-$\frac14$ and the argument for $\frac7{30}$ were found by a model of OpenAI (ChatGPT). The Lean
-proofs, the computations and most of the text were written with Claude, a model of Anthropic.
-Every statement marked \emph{in Lean} is checked by Lean and does not rest on trust in either
-system. The theorems of others are attributed where they are stated.
 
 \paragraph{Formal proofs.} All Lean code is in the repository
 \texttt{github.com/jorisesch/math}, folder \texttt{lean/}, and uses Lean~4 with Mathlib's
