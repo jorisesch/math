@@ -1,4 +1,4 @@
-# Code for "The largest coefficients of Φ_{3·5·r·s} and Φ_{3·7·r·s}"
+# Code for the four-prime examples and data (appendix on M(3,5) and M(3,7) of the paper)
 
     gcc -O3 -march=native -fopenmp cells.c -o cells && ./cells 3 5   # cell scan, prints sup 10 (~1 min, 4 cores)
     ./cells 3 7                                                      # sup 14 (~18 min, 4 cores)

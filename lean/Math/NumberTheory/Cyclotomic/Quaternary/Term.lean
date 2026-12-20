@@ -1,5 +1,5 @@
 /-
-Theorem 3 of notes/quaternary-heights: one term per exponent e ≤ D of f = Φ_pq,
+The coefficient formula of notes/lean-proven-bounds (appendix on M(3,5) and M(3,7)): one term per exponent e ≤ D of f = Φ_pq,
   a(n) = Σ_{e ≤ D, sB + e ≤ n} f_e · Σ_{j + t ≤ A/s} f_t g(B + r j) g(A − s(j+t)),
 with B = (n − e)s⁻¹ mod r and A = (n − e − sB)/r.
 -/
