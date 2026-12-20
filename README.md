@@ -5,9 +5,10 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 
 ## Results
 
-The combined paper, covering orders one to four (Φ_p, Φ_pq, Φ_pqr, Φ_pqrs): a summary of known
-results, the Lean proof of the 2p/3 bound, the best four-prime constant we can prove, and the rest in
-appendices: [`notes/cyclotomic-order-four`](notes/cyclotomic-order-four) (assembled from the topic
+The combined paper, *Lean-proven bounds on cyclotomic polynomials*: a summary of known results
+for orders one to four (Φ_p, Φ_pq, Φ_pqr, Φ_pqrs), the Lean proof of the 2p/3 bound, the best
+four-prime constant we can prove, its consequences for five and six primes, and the rest in
+appendices: [`notes/lean-proven-bounds`](notes/lean-proven-bounds) (assembled from the topic
 notes below by `build.py`).
 
 Overview of what is known for products of k primes (upper and lower bounds for k = 3, 4, 5, 6 and
