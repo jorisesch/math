@@ -55,6 +55,7 @@ pre = r'''\documentclass[11pt]{article}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{periodicity}{Proposition (eventual periodicity)}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{question}[theorem]{Question}
@@ -83,19 +84,19 @@ doc = [pre, new('new_front.tex'),
        '\\section{Order three: a Lean proof of $A(pqr)\\le\\frac23p$}\\label{sec:ternary}\n\n',
        chunk('T', 154, 278, demote=1),
        '\\section{Order four: the best constant we can prove}\\label{sec:quaternary}\n\n',
-       chunk('Q', 156, 220, demote=1),
-       chunk('Q', 406, 581, demote=1),
+       chunk('Q', 158, 222, demote=1),
+       chunk('Q', 483, 661, demote=1),
        new('new_730.tex'),
        new('new_56.tex'),
        '\\appendix\n\n',
        chunk('T', 279, 472),
        '\\section{Order four: two examples, $M(3,5)=10$ and $M(3,7)=14$}\\label{app:examples}\n\n',
-       chunk('Q', 221, 405, demote=1),
-       chunk('Q', 641, 751),
+       chunk('Q', 223, 482, demote=1),
+       chunk('Q', 721, 831),
        '\\section{Orders five and six, and general order}\\label{app:higher}\n\n',
        chunk('B', 38, 218, demote=1),
        chunk('B', 333, 369, demote=1),
-       chunk('Q', 752, 802),
+       chunk('Q', 832, 882),
        bib(), '\\end{document}\n']
 out = '\n'.join(doc)
 # wording that referred to the three separate notes
@@ -113,9 +114,6 @@ final = [
     ('\\texttt{quaternary\\_bound\\_half}; note \\emph{quaternary-heights})', '\\texttt{quaternary\\_bound\\_half}; Section~\\ref{Q:sec:half})'),
     ('\\texttt{quaternary\\_bound\\_quarter}; note \\emph{quaternary-heights})', '\\texttt{quaternary\\_bound\\_quarter}; Section~\\ref{Q:sec:quarter})'),
     ('see\n\\emph{quaternary-heights}, the remark after the constant $\\frac12$.', 'see\nthe remark at the end of Section~\\ref{Q:sec:half}.'),
-    ('\\le2p\\bigl((ab-1)p+p-\\mu\\bigr),\n  \\qquad\\mu=\\min(b,p-b)=\\|q^{-1}\\|.\n\\]\nWith',
-     '\\le2p\\bigl((ab-1)p+p-\\mu\\bigr),\n\\]\nwhere $\\mu=\\min(b,p-b)=\\|q^{-1}\\|$. With'),
-    ('\\psi\\bigl((n-si)\\bmod m\\bigr),\\qquad\n  \\psi=f(x)\\,g(x^r)=', '\\psi\\bigl((n-si)\\bmod m\\bigr),\n\\]\n\\[\n  \\psi=f(x)\\,g(x^r)='),
     ("The research draft of the OpenAI model", "The OpenAI model's research draft"),
     ('and Section~\\ref{Q:sec:quarter} to $\\frac14$.', 'Section~\\ref{Q:sec:quarter} to $\\frac14$, and Section~\\ref{sec:seventhirty} to $\\frac7{30}$.'),
     ('$[\\frac2{27},\\frac14]$ (with Section~\\ref{Q:sec:quarter})', '$[\\frac2{27},\\frac7{30}]$ (with Section~\\ref{sec:seventhirty})'),
