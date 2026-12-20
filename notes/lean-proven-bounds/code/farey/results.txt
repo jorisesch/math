@@ -1,0 +1,19 @@
+(p,q) = (3,11)   raw / path / Farey maxima = 23 / 22 / 22
+blocks tested = 264000, blocks retained = 940, paths retained = 8, maximizing tuples = 8
+maximizing inverse pairs (10,10) (10,23) (23,10) (23,23)
+
+(p,q) = (3,13)   raw / path / Farey maxima = 26 / 26 / 26
+blocks tested = 539136, blocks retained = 68, paths retained = 4, maximizing tuples = 4
+maximizing inverse pairs (14,14) (14,25) (25,14) (25,25)
+
+(p,q) = (3,17)   raw / path / Farey maxima = 35 / 34 / 34
+blocks tested = 1671168, blocks retained = 1156, paths retained = 8, maximizing tuples = 8
+maximizing inverse pairs (16,16) (16,35) (35,16) (35,35)
+
+(p,q) = (3,19)   raw / path / Farey maxima = 41 / 38 / 38
+blocks tested = 2659392, blocks retained = 468, paths retained = 4, maximizing tuples = 4
+maximizing inverse pairs (20,20) (20,37) (37,20) (37,37)
+
+(p,q) = (5,7)   raw / path / Farey maxima = 53 / 46 / 44
+blocks tested = 483840, blocks retained = 15408, paths retained = 72, maximizing tuples = 8
+maximizing inverse pairs (4,13) (4,22) (13,4) (13,31) (22,4) (22,31) (31,13) (31,22)

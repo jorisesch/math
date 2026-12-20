@@ -587,9 +587,12 @@ is described in Appendix~B of the paper \texttt{notes/\allowbreak lean-proven-bo
 
 The reduction loses in several places: the caps $C_0,C_1$ use only one floor bound per index,
 the column count uses only the first coordinate, and the relaxation for $p\ge101$ uses linear
-bounds for $A_t$. For small $p$ the true heights are far below the bound: the largest known
-values are $A=10,14,22,26,34,38$ for $(p,q)=(3,5),(3,7),(3,11),(3,13),(3,17),(3,19)$ and $44$
-for $(5,7)$, between $0.2\,p^2q$ and $0.26\,p^2q$, against $\frac7{30}p^3q$. For large $p$ the truth is of order
+bounds for $A_t$. For $(p,q)=(3,5),(3,7)$ the Lean proofs give exact maxima $10,14$.
+Appendix~B of the companion paper \emph{Lean-proven bounds on cyclotomic polynomials}
+gives coefficients of magnitudes $22,26,34,38,44$ for $(3,11),(3,13),(3,17),(3,19),(5,7)$,
+respectively. The matching upper bounds use a separate computer search.
+These magnitudes lie between $0.2\,p^2q$ and $0.26\,p^2q$.
+For large $p$ the truth is of order
 $p^3q$ by~\cite{Bz16}, with a constant between $0.0055$ and $\frac7{30}$.
 
 \appendix
