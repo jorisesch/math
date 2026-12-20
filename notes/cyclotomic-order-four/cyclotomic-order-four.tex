@@ -221,7 +221,7 @@ sum $S(\Phi_n)$ & $p$ & $2ab-1\le\frac12pq$ & $\le\frac49p^2qr$ & $\le\frac14p^4
 sum $S(\Psi_n)$ & $2$ & $2p$ & $\le p^2q$ & $\le\frac49p^4q^2r$ \\
 sum of squares & $p$ & $2ab-1$ & no formula known & no formula known \\
 spread & $1$ & $2$ & $\le p$ \ (in Lean) & $\le\frac12p^3q$ \\
-flat ($A=1$)? & always & always & for every $p$ some $q,r$ & examples exist \\
+flat ($A=1$)? & always & always & yes, e.g.\ $r\equiv\pm1\pmod{pq}$ (Kaplan~\cite{K07}) & yes: $n=3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$ (Kaplan~\cite{K10}) \\
 exact maxima & & & $M(p)$ for $p\le19$ & $M(3,5)=10$, $M(3,7)=14$ \\
 \bottomrule
 \end{tabular}
@@ -328,8 +328,8 @@ $\Phi_n$ is \emph{flat} if $A(n)=1$. $\Phi_p$ and $\Phi_{pq}$ are flat. For thre
 consecutive coefficients differ by at most one (Gallot and Moree~\cite{GM09}), so the
 coefficients of $\Phi_{pqr}$ form an interval of integers; flat $\Phi_{pqr}$ exist for every
 $p$, for instance when $r\equiv\pm1\pmod{pq}$ (Bachman~\cite{Bachman06}, Kaplan~\cite{K07}).
-For four primes flat examples exist: $\Phi_{3\cdot5\cdot31\cdot s}$ with $s\equiv-1\pmod{465}$
-(Kaplan~\cite{K10}); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
+For four primes Kaplan~\cite{K10} proved that $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime
+$s\equiv-1\pmod{465}$ (the smallest is $s=929$); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
 $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. For five primes no flat example is known,
 and Elder conjectures that there is none. None of this is in Lean.
 
