@@ -3,6 +3,10 @@
 Short notes on papers we read, with what they contain and how they relate to the work here.
 Summaries only; follow the links for the papers themselves.
 
+A longer report on the published bounds for four primes (upper and lower constants, Bzdęga's
+asymptotic constants, techniques, and what was not checked) is in
+[`four-prime-constant.md`](four-prime-constant.md).
+
 ## Brookfield, "The Coefficients of Cyclotomic Polynomials" (2016)
 
 Gary Brookfield, *Mathematics Magazine* 89(3), 2016, 179–188.
@@ -23,9 +27,9 @@ Gary Brookfield, *Mathematics Magazine* 89(3), 2016, 179–188.
 - four or more primes: Schur's unboundedness, and record heights for products of nine odd primes.
 
 **Relevance here.** It is a good readable reference for the primer sections of
-`notes/ternary-two-thirds` and `notes/quaternary-heights`. It contains nothing on bounds for four
+the paper (`notes/lean-proven-bounds`). It contains nothing on bounds for four
 primes (Bloom, Bateman–Pomerance–Vaughan, Bzdęga), on inverse cyclotomic polynomials, or on
-p²q- or p³q-type bounds, so it doesn't bear on the four-prime work in `notes/quaternary-heights`.
+p²q- or p³q-type bounds, so it doesn't bear on the four-prime work there.
 
 ## Bzdęga, "On a generalization of the Beiter conjecture" (2016)
 
@@ -40,6 +44,6 @@ For four primes M_n = p³q and c_4 = (2/π)^6/12 ≈ 0.0055.
 time so that the product formula for |Φ_n(e^{ix})| is large near a zero of the previous factor.
 
 **Relevance here.** It shows that no bound of order p²q holds for all p, so the conjecture in our
-first draft of the "Cancellation" section of `notes/quaternary-heights` was false. Only the constant
+first draft of the "Cancellation" appendix of the paper was false. Only the constant
 in A(pqrs) ≤ (2/3)p³q can still be improved, and it lies between 0.0055 and 2/3. Our data for
 p ≤ 7 looked like p²q because Bzdęga's examples need p > 45 to exceed 0.25·p²q.

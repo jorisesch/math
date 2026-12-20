@@ -4,7 +4,10 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{amssymb,amsmath,amsthm}
-\usepackage[hidelinks]{hyperref}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -12,6 +15,8 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newcommand{\Lean}{\textsc{Lean}}
+\newcommand{\repo}{https://github.com/jorisesch/math/blob/main/}
+\newcommand{\src}[2]{\href{\repo #1}{\texttt{#2}}}
 
 \title{A family of non-flat cyclotomic polynomials of order five,\\ with a \Lean\ proof}
 \author{Joris Esch}
@@ -66,8 +71,8 @@ So the only case of the family $s\equiv\pm1$, $t\equiv\pm1$ left open is $p=3$, 
 $q<r<4q$ (and, for $s\equiv1\pmod{3qr}$, only $q<r<3q$).
 
 In \Lean\ (folder \texttt{lean/Math/NumberTheory/Cyclotomic/Quinary}) the theorem is
-\texttt{Quinary.exists\_coeff\_two}, with the corollaries \texttt{Quinary.not\_flat} and
-\texttt{Quinary.elder\_theorem\_50}. They use only the standard axioms (\texttt{propext},
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}, with the corollaries \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.not\_flat} and
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.elder\_theorem\_50}. They use only the standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}); there is no \texttt{native\_decide} and no
 \texttt{sorry}.
 
@@ -148,7 +153,7 @@ $a_{M\ell}(n)=-\psi_M(n)$ for $n<\ell$ (a fact going back to Moree), and
 $\psi_{Ms}(n)=-a_M(n)$ for $n<s$. Applying both:
 \[ a_{Mst}(n)=a_M(n)\qquad(n<\min(s,t)). \]
 So if $\Phi_{pqr}$ has a coefficient of absolute value at least $2$ at an index below $s$, then
-$\Phi_{pqrst}$ is not flat for every prime $t>s$ (\texttt{Quinary.not\_flat\_of\_ternary}).
+$\Phi_{pqrst}$ is not flat for every prime $t>s$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_ternary}).
 This is not new mathematics; we record it because it settles most bases at once.
 
 \section{What remains open}
@@ -162,7 +167,7 @@ the inheritance result, for all $t$.
 \item \emph{$\Phi_{pqr}$ flat.} Settled only for $s\equiv\pm1\pmod{pqr}$, $t\equiv\pm1\pmod{pqrs}$
 (Theorem~\ref{thm:main}, up to its exceptional subcase). Open otherwise.
 \end{itemize}
-One more reduction is formal (\texttt{Quinary.not\_flat\_of\_psi}): since
+One more reduction is formal (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_psi}): since
 $a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not flat whenever
 \[\psi_{pqrs}=\Phi_{pqr}(X)\,\Phi_{pq}(X^s)\,\Phi_p(X^{rs})\,(X^{qrs}-1)\]
 has a coefficient $\pm2$ at an index below $t$. On the $2053$ bases with $pqrs<10^5$ this
@@ -196,6 +201,26 @@ $\Phi_{pqrs}$ ($q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr
 $A(n)>1\Rightarrow A(n\ell)>1$, would together with his Theorem~50 imply the full conjecture:
 $\Phi_{pqrst}$ flat would force $\Phi_{pqrs}$, $\Phi_{pqrt}$ and $\Phi_{pqst}$ flat, hence
 $t\equiv\pm1$ modulo $pqr$ and modulo $pqs$, hence $t\equiv\pm1\pmod{pqrs}$.
+
+\section{Index of Lean declarations}\label{app:leanindex}
+
+Every Lean declaration named in this paper, with the file that contains it. Paths are relative to
+\src{lean/Math/NumberTheory/Cyclotomic}{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/} in the repository
+\href{https://github.com/jorisesch/math}{\texttt{github.com/jorisesch/math}}, except for the checkers, which are in \texttt{lean/}.
+In the PDF each name is a link to its source file, here and in the text.
+
+{\small\begin{longtable}{@{}ll@{}}
+\toprule
+Declaration & File\\
+\midrule
+\endhead
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{elder\_theorem\_50} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{exists\_coeff\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_ternary} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
+\bottomrule
+\end{longtable}}
 
 \begin{thebibliography}{9}
 \bibitem{elder} S.~Elder, \emph{Flat cyclotomic polynomials: a new approach},
