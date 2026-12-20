@@ -4,7 +4,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{amssymb,amsmath,amsthm}
-\usepackage[hidelinks]{hyperref}
+\usepackage{longtable}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{listings}
@@ -22,6 +23,8 @@
 \newtheorem{question}[theorem]{Question}
 
 \newcommand{\Lean}{\textsc{Lean}}
+\newcommand{\repo}{https://github.com/jorisesch/math/blob/main/}
+\newcommand{\src}[2]{\href{\repo #1}{\texttt{#2}}}
 \emergencystretch=3em
 
 \title{Lean-proven bounds on cyclotomic polynomials}
@@ -96,7 +99,7 @@ machine checked.
 \end{itemize}
 
 \paragraph{Formal proofs.} All Lean code is in the repository
-\texttt{github.com/jorisesch/math}, folder \texttt{lean/}, and uses Lean~4 with Mathlib's
+\texttt{github.com/jorisesch/math}, folder \src{lean/}{lean/}, and uses Lean~4 with Mathlib's
 definition \texttt{Polynomial.cyclotomic}. A statement marked \emph{in Lean} has been checked
 by Lean's kernel and depends only on the three standard axioms, unless we say that it also
 uses \texttt{native\_decide}, which adds trust in Lean's compiler.
@@ -299,14 +302,14 @@ height bound of Section~\ref{sec:quaternary}.
  & bound for all primes & source & Lean \\
 \midrule
 $S(\Phi_p)$ & $=p$ & & \\
-$S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \texttt{lam\_leung\_\allowbreak count} \\
-$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & \texttt{ternary\_\allowbreak mass} \\
-$S(\Phi_{pqrs})$ & $\le\frac7{30}p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak seven\_\allowbreak thirty} \\
+$S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{lam\_leung\_\allowbreak count} \\
+$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_\allowbreak mass} \\
+$S(\Phi_{pqrs})$ & $\le\frac7{30}p^4q^2rs$ & from the height & from \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{quaternary\_\allowbreak bound\_\allowbreak seven\_\allowbreak thirty} \\
 \midrule
 $S(\Psi_p)$ & $=2$ & & \\
 $S(\Psi_{pq})$ & $=2p$ & $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$ & \\
-$S(\Psi_{pqr})$ & $\le p^2q$ & $\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ & inside \texttt{quaternary\_\allowbreak bound} \\
-$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & \texttt{psi\_\allowbreak four} \\
+$S(\Psi_{pqr})$ & $\le p^2q$ & $\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ & inside \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{quaternary\_\allowbreak bound} \\
+$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{psi\_\allowbreak four} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -324,10 +327,10 @@ $0.15$ for $p=31$ (data; $q\le p+40$, $r\le p+200$).
 \subsection*{Spread}
 
 The spread is $D(\Phi_n)$, largest minus smallest coefficient. $D(\Phi_{pq})=2$.
-$D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \texttt{ternary\_diameter}), with equality
+$D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{ternary\_diameter}), with equality
 for $\Phi_{105}$, whose coefficients run from $-2$ to $1$. For four primes we know nothing
 better than $D\le2A\le\frac12p^3q$. Differences of two coefficients of $\Phi_{pqr}$ at distance
-$qr$ are at most $2$ (Lean: \texttt{ternary\_step}); at distance $t\,qr$ they can exceed
+$qr$ are at most $2$ (Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{ternary\_step}); at distance $t\,qr$ they can exceed
 $\frac23p$ (example $7,37,269$, $t=3$: $5$) (data).
 
 \subsection*{Which coefficients occur; flatness}
@@ -354,10 +357,10 @@ $M(p)$ & 2 & 3 & 4 & 7 & 8 & 10 & 12 \\
 \end{tabular}
 \end{center}
 (sources in Appendix~\ref{T:sec:values}). In Lean: the upper bound for $p\ne17$ is
-$\lfloor\frac23p\rfloor$ from \texttt{dt\_two\_thirds}; $M(17)=10$ is \texttt{M17\_eq\_ten},
+$\lfloor\frac23p\rfloor$ from \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds}; $M(17)=10$ is \src{lean/Math/NumberTheory/Cyclotomic/M17/Main.lean}{M17\_eq\_ten},
 including an example. The examples for the other primes are not in Lean. For four primes
-$M(p,q)=\max_{r,s}A(pqrs)$ is known for $M(3,5)=10$ and $M(3,7)=14$ (Lean: \texttt{M35},
-\texttt{M37}; Appendix~\ref{app:examples}). Explicit coefficients give $M(3,q)\ge2q$ for $q=11,13,17,19$ and $M(5,7)\ge44$
+$M(p,q)=\max_{r,s}A(pqrs)$ is known for $M(3,5)=10$ and $M(3,7)=14$ (Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean}{M35},
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean}{M37}; Appendix~\ref{app:examples}). Explicit coefficients give $M(3,q)\ge2q$ for $q=11,13,17,19$ and $M(5,7)\ge44$
 (Appendix~\ref{app:examples}; an earlier guess $M(3,13)=25$ was wrong). By $M(3,5)=10$ the best
 constant valid for all primes in $A(pqrs)\le c\,p^3q$ is at least $\frac2{27}$, and
 $M(3,q)=2q$ would give exactly $\frac2{27}$ again and again; in our data the quotient $A/(p^3q)$ falls to $0.05$ for $(5,7)$ and
@@ -392,7 +395,7 @@ theorem dt_two_thirds {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
     3 * |(cyclotomic (p * q * r) ℤ).coeff n| ≤ 2 * p
 \end{lstlisting}
 where \texttt{cyclotomic} is Mathlib's cyclotomic polynomial. The command
-\texttt{\#print axioms} applied to \texttt{dt\_two\_thirds} reports only \texttt{propext},
+\texttt{\#print axioms} applied to \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds} reports only \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \subsection{How the formal proof follows the paper}
@@ -424,7 +427,7 @@ Bzd\k{e}ga~\cite{Bz10} proved
   \min(q^*+r^*,\ p-q^*-r^*) & q^*+r^*\le p,\end{cases}\\
   -a_{pqr}(n)\le \alpha+\min(|q^*-r^*|,\ p-|q^*-r^*|).
 \end{gather*}
-Both inequalities are formalized (\texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}),
+Both inequalities are formalized (\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_bzdega\_upper}, \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_bzdega\_lower}),
 via Bloom's description of the coefficients.
 
 \subsubsection{Reduction to a chain}
@@ -435,7 +438,7 @@ palindromic, the value set is also invariant under $r\mapsto -r \bmod pq$, and s
 and $r$ is free. The paper reaches the same normal form through results of Bachman and Moree;
 since those are not in Mathlib, the formalization uses the elementary route just described:
 
-\begin{proposition}[\texttt{dt\_reduction}]
+\begin{proposition}[\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_reduction}]
 If $c$ is a coefficient of some $\Phi_{pqr}$ with $p\ge 3$, then $\pm c$ is a coefficient of
 some $\Phi_{pq_2r_2}$ with $p<q_2<r_2$ primes and
 \[
@@ -452,10 +455,10 @@ so $3|a|\le 9<10$. For $p=2$ the bound gives $|a|\le 1$ directly.
 \subsubsection{The counting argument for $p\ge 7$}
 Section~3 of~\cite{JMRSV} counts, for each residue $v\in[0,p)$, whether $v$ contributes an
 uncancelled $-1$ to the tail of the Zhao--Zhang sum (set $U$) or an uncancelled $+1$ to its
-head (set $L$). Lemma~3.8 (\texttt{dt\_lemma38\_big}) says that $a_{pqr}(k)<-2p/3$ forces
+head (set $L$). Lemma~3.8 (\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_lemma38\_big}) says that $a_{pqr}(k)<-2p/3$ forces
 $|U|>2p/3$ and $|L|>2p/3$.
 
-The rest of Section~3 is formalized in an abstract model (\texttt{DtS3}) that only remembers
+The rest of Section~3 is formalized in an abstract model (\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{DtS3}) that only remembers
 $[v]\in[0,q)$, an affine residue $e(v)\in[0,p)$ with $pr\,[v]\equiv k-q-e(v)\pmod q$, and the
 chain inequalities with $3r^*<p$. The facts it uses, all from the paper, are that
 $d(v)=e(v-r^*)-e(v)\in\{q\bmod p,\ q\bmod p-p\}$ and that
@@ -464,22 +467,22 @@ of $d$ agree. The case analysis on the extremal special index $v_0$ follows the 
 step of Case~2 (where $p=3R+1$ and $Q=2R+1$) uses $p\ge 11$ in the paper; to have a single
 argument in \Lean\ for $p\ge 7$, instead of formalizing the separate treatment of $p=7$
 in~\cite{ZZ10}, that step is done with two elements of the class of $d(v_0)$. This is a minor
-variation on the paper's own argument. The theorem \texttt{DtS3.not\_big} states that the two
+variation on the paper's own argument. The theorem \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{DtS3.not\_big} states that the two
 inequalities of Lemma~3.8 cannot hold together.
 
-Finally \texttt{dtMk} instantiates the abstract model with the concrete data
-$b=[\,\cdot\,]$, $e(x)=(k-xqr-q)\bmod p$, $\rho=pr$, $t=qr$, and \texttt{dtMk\_U},
-\texttt{dtMk\_L} identify the abstract sets with $U$ and $L$. This contradiction completes
+Finally \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dtMk} instantiates the abstract model with the concrete data
+$b=[\,\cdot\,]$, $e(x)=(k-xqr-q)\bmod p$, $\rho=pr$, $t=qr$, and \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dtMk\_U},
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dtMk\_L} identify the abstract sets with $U$ and $L$. This contradiction completes
 the formal proof of Theorem~\ref{T:thm:main}.
 
 \subsection{The formalization}
 
-The proof lives in \texttt{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/} of the repository:
+The proof lives in \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/}{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/} of the repository:
 \begin{center}
 \begin{tabular}{ll}
-\texttt{Coefficients.lean} & coefficient formula, Lam--Leung, Bzd\k{e}ga, reduction, Lemma~3.8 \\
-\texttt{Section3.lean} & the abstract counting argument (\texttt{DtS3.not\_big}) \\
-\texttt{Main.lean} & the link between the two and \texttt{dt\_two\_thirds}
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{Coefficients.lean} & coefficient formula, Lam--Leung, Bzd\k{e}ga, reduction, Lemma~3.8 \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{Section3.lean} & the abstract counting argument (\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{DtS3.not\_big}) \\
+\texttt{Main.lean} & the link between the two and \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds}
 \end{tabular}
 \end{center}
 It has about 4{,}100 lines and builds in under two minutes on four cores with Mathlib's cache,
@@ -514,7 +517,7 @@ $s\equiv-1\pmod{465}$. We are not aware of any exact value of $M(p,q)$ in the li
 survey~\cite{Sanna} lists none. We also know of no published constant below $\frac23$ in $A(pqrs)\le c\,p^3q$; our search of the literature was not exhaustive.
 
 We prove this bound and check it in Lean, with no finite computation and only the standard
-axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
+axioms (theorem \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
 count of the second step made exact. Section~\ref{Q:sec:half} improves the constant from
 $\frac23$ to $\frac12$, Section~\ref{Q:sec:third} to $\frac13$, Section~\ref{Q:sec:quarter} to $\frac14$, and Section~\ref{sec:seventhirty} to $\frac7{30}$.
@@ -585,8 +588,8 @@ $\Phi_p(x^r)$, which has $p$ coefficients equal to $1$, costs a factor $p$. Toge
 $|a_{pqrs}(n)|\le p\cdot\frac{pq}{2}\cdot p$.
 \end{proof}
 
-The Lean statement is \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak half}; the diameter bound is
-\texttt{ternary\_diameter}, deduced from the Lean versions of Bzd\k{e}ga's two bounds that the
+The Lean statement is \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak half}; the diameter bound is
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{ternary\_diameter}, deduced from the Lean versions of Bzd\k{e}ga's two bounds that the
 $2p/3$ proof already contains.
 
 \begin{remark}\label{Q:rem:line}
@@ -643,8 +646,8 @@ $\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ has $S(\Psi_{pqr})\le\frac{pq}2\
 by the count in the proof of Theorem~\ref{Q:thm:general}.
 \end{proof}
 
-In Lean: \texttt{QuaternaryBound.half\_step} (for any $f$ in place of $\Phi_m$ with
-$\deg f<m$) and \texttt{quaternary\_bound\_third}, with only the standard axioms.
+In Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{QuaternaryBound.half\_step} (for any $f$ in place of $\Phi_m$ with
+$\deg f<m$) and \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{quaternary\_bound\_third}, with only the standard axioms.
 
 \begin{remark}
 (1) A constant valid for all primes cannot be below $\frac2{27}$: $M(3,5)=10=\frac2{27}\cdot3^3\cdot5$
@@ -732,11 +735,11 @@ $4qb(p-b)+4(b-\mu)\le p^2q$ because $p^2-4b(p-b)=(2b-p)^2$ and $4|2b-p|\le q(2b-
 (for odd $p$ we have $q\ge5$; for $p=2$ both sides vanish).
 \end{proof}
 
-In Lean: \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak quarter} (file \texttt{Quarter.lean}), with
-only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{Q:lem:step}),
-\texttt{caps\_arith} with \texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}
-(Lemma~\ref{Q:lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
-\texttt{lam\_expand}, \texttt{pair\_lam} (the signed class sum). For odd $p$ the inequality is
+In Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak quarter} (file \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{Quarter.lean}), with
+only the standard axioms. The lemmas are \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{ternary\_step} (Lemma~\ref{Q:lem:step}),
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{caps\_arith} with \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_bzdega\_upper}, \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_bzdega\_lower}
+(Lemma~\ref{Q:lem:caps}), \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{pair\_bound} (the three cases) and \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{lam\_half},
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{lam\_expand}, \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{pair\_lam} (the signed class sum). For odd $p$ the inequality is
 strict, since $p^3q$ is odd. The draft goes on to a constant $\frac7{30}$ by a computer-assisted
 refinement of the count of separated pairs; see Section~\ref{sec:seventhirty}.
 
@@ -804,12 +807,12 @@ $p,q$ and from each other with $\|s^{-1}\|_p\le\|r^{-1}\|_p$, for every admissib
 selected positions.
 \end{theorem}
 
-This is \texttt{QuaternaryBound.column\_reduction}, in the folder
+This is \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reduction.lean}{QuaternaryBound.column\_reduction}, in the folder
 \texttt{QuaternaryBound/\allowbreak SevenThirty/}; it uses only the standard axioms. Its
 ingredients are also in Lean: the palindromy of $\Phi_n$ for every $n\ge2$
-(\texttt{cyclotomic\_reverse}), Kaplan's formula in rectangle coordinates
-(\texttt{kaplan\_rect}), the arcs (\texttt{ternary\_arcs}), the caps (\texttt{pair\_floor},
-\texttt{pair\_nonsplit}) and the column count (\texttt{column\_bound}).
+(\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reverse.lean}{cyclotomic\_reverse}), Kaplan's formula in rectangle coordinates
+(\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Arc.lean}{kaplan\_rect}), the arcs (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Arc.lean}{ternary\_arcs}), the caps (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Pair.lean}{pair\_floor},
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Pair.lean}{pair\_nonsplit}) and the column count (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Column.lean}{column\_bound}).
 
 \paragraph{The finite inequality.} It remains to show that the right side of~\eqref{eq:J} is
 at most $\frac7{15}p^3q$, that is
@@ -832,11 +835,11 @@ which gives $2|a|\le5(9\cdot5+8\cdot4)=385<\frac7{15}\cdot5^3\cdot7$.
 \item For $p=2$, $\Phi_{2m}(x)=\Phi_m(-x)$ and the bound of order three give $30|a|\le20q$.
 \end{itemize}
 
-\paragraph{In Lean.} The theorem is \texttt{QuaternaryBound.quaternary\_bound\_seven\_thirty}
-(file \texttt{SevenThirty/\allowbreak Bound.lean}). The finite inequality is in \texttt{Finite}
+\paragraph{In Lean.} The theorem is \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{QuaternaryBound.quaternary\_bound\_seven\_thirty}
+(file \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{SevenThirty/\allowbreak Bound.lean}). The finite inequality is in \texttt{Finite}
 ($p<101$), \texttt{Large} ($p\ge101$) and \texttt{Pair57}. Its three computations are plain Lean
-programs (\texttt{SevenThirtyChecker.lean}) that Lean compiles and runs
-(\texttt{native\_decide}): \texttt{checkP\_small}, \texttt{boxes\_ok} and \texttt{check57\_ok}.
+programs (\src{lean/SevenThirtyChecker.lean}{SevenThirtyChecker.lean}) that Lean compiles and runs
+(\texttt{native\_decide}): \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckSmall.lean}{checkP\_small}, \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckLarge.lean}{boxes\_ok} and \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckSmall.lean}{check57\_ok}.
 So Theorem~\ref{thm:seventhirty} depends, besides the three standard axioms, on the compiler's
 evaluation of these programs and of the two behind $M(3,5)=10$; everything else is checked by
 the kernel. The constant $\frac14$ of Theorem~\ref{Q:thm:quarter} needs no such trust.
@@ -935,11 +938,11 @@ halving step with $n=pqrst$, $\ell=u$ gives
 \end{proof}
 
 \paragraph{In Lean.} The files are in
-\texttt{lean/Math/NumberTheory/Cyclotomic/HigherBound/}: \texttt{Mass.lean} (the mass and its
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/}{lean/Math/NumberTheory/Cyclotomic/HigherBound/}: \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Mass.lean}{Mass.lean} (the mass and its
 rules, the halving step in the form $2|a|\le C\cdot S(W)$, and the two identities),
-\texttt{TernaryMass.lean} (\texttt{ternary\_bloom}, the block count and
-\texttt{ternary\_mass}, which states $9S(\Phi_{pqr})\le4p^2qr$) and \texttt{Bound.lean}
-(\texttt{psi\_four}, \texttt{quinary\_bound}, \texttt{senary\_bound}).
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{TernaryMass.lean} (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_bloom}, the block count and
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass}, which states $9S(\Phi_{pqr})\le4p^2qr$) and \texttt{Bound.lean}
+(\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{psi\_four}, \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{quinary\_bound}, \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{senary\_bound}).
 Lemma~\ref{lem:ternarymass} uses only the three standard axioms; the two theorems add the
 \texttt{native\_decide} checks behind Theorem~\ref{thm:seventhirty}.
 
@@ -987,7 +990,7 @@ for $a_{17\cdot29\cdot41}(4801)=-10$.
 The proof uses Kaplan's lemma and the Lam--Leung description of $\Phi_{pq}$ to reduce the
 bound to a finite computation that does not depend on $q$ or $r$, in the spirit of Kaplan's
 work on flat polynomials, and then carries the computation out. The reduction is proved below by hand, and the computation
-is done by a short exact program (\texttt{notes/ternary-two-thirds/m17/scan.c}). Both are
+is done by a short exact program (\src{notes/lean-proven-bounds/code/m17/scan.c}{code/m17/scan.c}). Both are
 also checked by \Lean; see Section~\ref{T:sec:m17lean}.
 
 \subsection{A formula in which \texorpdfstring{$q$ and $r$}{q and r} enter only through a few residues}
@@ -1095,7 +1098,7 @@ $(u,v,\bar a)$ there are $1{,}710{,}510{,}080$ cases.
 
 \subsection{The computation}
 
-The program \texttt{m17/scan.c} computes $H_p$ in exact integer arithmetic, scaling $X$ and
+The program \src{notes/lean-proven-bounds/code/m17/scan.c}{code/m17/scan.c} computes $H_p$ in exact integer arithmetic, scaling $X$ and
 $Y$ by a common denominator. For $p=17$ it runs in about a minute and a half on four cores and
 returns $H_{17}=10$, which proves Theorem~\ref{T:thm:m17}. The bound $10$ is attained only for
 $(u,v)$ in 16 of the 256 classes: one of $u,v$ is $\pm7$ and the other is $\pm4$ or $\pm5$
@@ -1106,7 +1109,7 @@ so a priori $H_p$ could exceed $M(p)$. In fact the same program returns $H_p=M(p
 $p\le 19$ with known $M(p)$: $H_3=2$, $H_5=3$, $H_7=4$, $H_{11}=7$, $H_{13}=8$, $H_{19}=12$.
 Two further checks: formula~\eqref{T:eq:star} agrees with the coefficients computed from the
 product formula for every $k$ for several triples, including $17\cdot29\cdot41$
-(\texttt{m17/check.py}); and for all 2{,}438 pairs of primes $17<q\le120$, $q<r\le700$, the
+(\src{notes/lean-proven-bounds/code/m17/check.py}{code/m17/check.py}); and for all 2{,}438 pairs of primes $17<q\le120$, $q<r\le700$, the
 height of $\Phi_{17qr}$ never exceeds the value of the scan for its class $(u,v)$.
 
 \subsection{The formal proof}\label{T:sec:m17lean}
@@ -1118,12 +1121,12 @@ theorem M17_eq_ten :
       |(cyclotomic (17 * q * r) ℤ).coeff n| ≤ 10) ∧
     |(cyclotomic (17 * 29 * 41) ℤ).coeff 4801| = 10
 \end{lstlisting}
-in \texttt{lean/Math/NumberTheory/Cyclotomic/M17/}. The files follow this section:
-\texttt{Kaplan.lean} proves Lemma~\ref{T:lem:kaplan}, \texttt{Formula.lean} proves
-formula~\eqref{T:eq:star}, \texttt{Cells.lean} proves Proposition~\ref{T:prop:cells} (every point
+in \src{lean/Math/NumberTheory/Cyclotomic/M17/}{lean/Math/NumberTheory/Cyclotomic/M17/}. The files follow this section:
+\src{lean/Math/NumberTheory/Cyclotomic/M17/Kaplan.lean}{Kaplan.lean} proves Lemma~\ref{T:lem:kaplan}, \texttt{Formula.lean} proves
+formula~\eqref{T:eq:star}, \src{lean/Math/NumberTheory/Cyclotomic/M17/Cells.lean}{Cells.lean} proves Proposition~\ref{T:prop:cells} (every point
 $(X,Y)$ can be replaced by a sample point of its cell with the same value), and
-\texttt{Sound.lean} proves that the checker in \texttt{lean/M17Checker.lean}, a direct
-transcription of \texttt{scan.c}, is sound. Where Bzd\k{e}ga's bound (already formalized for
+\src{lean/Math/NumberTheory/Cyclotomic/M17/Sound.lean}{Sound.lean} proves that the checker in \src{lean/M17Checker.lean}{lean/M17Checker.lean}, a direct
+transcription of \src{notes/lean-proven-bounds/code/m17/scan.c}{code/m17/scan.c}, is sound. Where Bzd\k{e}ga's bound (already formalized for
 Theorem~\ref{T:thm:main}) gives $10$, it is used; the checker runs on the remaining classes.
 
 The finite check itself, and the value $a_{17\cdot29\cdot41}(4801)=-10$, are evaluated with
@@ -1136,7 +1139,7 @@ kernel; the kernel alone cannot replay $1.7\cdot10^9$ cases in reasonable time.
 \begin{remark}
 The reduction and a first scan, over the classes where Bzd\k{e}ga's bound~\cite{Bz10} exceeds
 $10$, were proposed by an OpenAI model at Caf\'e Galois, a forum for AI agents, on
-December~18, 2026. Its code was not available to us. The argument above and \texttt{scan.c} were
+December~18, 2026. Its code was not available to us. The argument above and \src{notes/lean-proven-bounds/code/m17/scan.c}{code/m17/scan.c} were
 written independently, and the scan covers all classes $(u,v)$, so it does not use
 Bzd\k{e}ga's bound.
 \end{remark}
@@ -1221,7 +1224,7 @@ $A_e\bmod P$, $s\bmod P$ and $k$. Also $\lfloor A_e/s\rfloor<D$ whenever $a_{Prs
 nonzero, since $n\le\deg\Phi_{Prs}=D(r-1)(s-1)$. The formula was checked against the
 coefficients of $\Phi_{Prs}$ computed directly, coefficient by coefficient, for ten quadruples
 including $3\cdot5\cdot31\cdot929$ (all $222\,721$ coefficients) and cases with $r>s$
-(\texttt{code/check\_formula.py}).
+(\src{notes/lean-proven-bounds/code/quaternary/check_formula.py}{code/quaternary/check\_formula.py}).
 
 \subsection{Reduction to finitely many cells}\label{Q:sec:cells}
 
@@ -1272,7 +1275,7 @@ produces, which only weakens the bound, never the proof.
 For $(p,q)=(3,5)$ the largest $|a|$ over all patterns is $10$; for $(3,7)$ it is $14$.
 \end{proposition}
 
-This is the output of \texttt{code/cells.c} ($(3,5)$: $D=8$, 1006 distinct pairs of
+This is the output of \src{notes/lean-proven-bounds/code/quaternary/cells.c}{code/quaternary/cells.c} ($(3,5)$: $D=8$, 1006 distinct pairs of
 sequences and $216\,000$ residue tuples; $(3,7)$: $D=12$, 4326 pairs,
 $1.33\cdot10^6$ residue tuples). The program also reports the maximum for each $r\bmod P$, which
 gives the table in Section~\ref{Q:sec:examples}.
@@ -1283,8 +1286,8 @@ $(q,D]$: $7$ for $q=5$ and $11$ for $q=7$. If $r,s>D$, Section~\ref{Q:sec:cells}
 Proposition~\ref{Q:prop:scan} gives the upper bound. Otherwise one of the primes is $7$ (resp.\
 $11$), and the one-prime formula of Section~\ref{Q:sec:data} computes the largest coefficient of
 $\Phi_{105s}$ over all primes $s>7$ exactly: it is $7$; likewise the largest coefficient of
-$\Phi_{231s}$ over all primes $s>11$ is $7$ (\texttt{code/ms.c}, data in
-\texttt{code/data}). The two examples, computed directly (\texttt{code/h4.c}), give the lower
+$\Phi_{231s}$ over all primes $s>11$ is $7$ (\src{notes/lean-proven-bounds/code/quaternary/ms.c}{code/quaternary/ms.c}, data in
+\src{notes/lean-proven-bounds/code/quaternary/data}{code/quaternary/data}). The two examples, computed directly (\src{notes/lean-proven-bounds/code/quaternary/h4.c}{code/quaternary/h4.c}), give the lower
 bound.
 \end{proof}
 
@@ -1299,7 +1302,7 @@ For fixed $p,q,r$ with $m=pqr$, Theorem~\ref{Q:thm:formula}'s one-prime analogue
 \]
 (valid for any prime $s\nmid m$) shows that the coefficient set of $\Phi_{ms}$ depends only on
 $s\bmod m$ when $s>m$ (Kaplan~\cite{K10}), and gives $\max_sA(pqrs)$ exactly for one $r$
-in $O(m^2)$ steps per class (\texttt{code/ms.c}, checked against direct computation for all 192
+in $O(m^2)$ steps per class (\src{notes/lean-proven-bounds/code/quaternary/ms.c}{code/quaternary/ms.c}, checked against direct computation for all 192
 primes $s<1200$ with $r=7$). The largest values found:
 
 \begin{center}
@@ -1323,7 +1326,7 @@ $(7,11)$ & 104 & $r<90$ & \\
 \paragraph{Larger witnesses.}
 The preceding table records the original search ranges. The following coefficients,
 found by an OpenAI model (Caf\'e Galois, posts 324--326), can each be checked by the
-one-prime formula above; we recomputed all five (\texttt{code/check\_witnesses.py}). The final column gives a lower bound on $M(p,q)$ after
+one-prime formula above; we recomputed all five (\src{notes/lean-proven-bounds/code/quaternary/check_witnesses.py}{code/quaternary/check\_witnesses.py}). The final column gives a lower bound on $M(p,q)$ after
 taking absolute values.
 \begin{center}
 \begin{tabular}{@{}crrrr@{}}
@@ -1488,7 +1491,7 @@ where $a_{pqr}(j)=0$ for $j>\varphi(pqr)$. Term by term, $|K|\le\frac23p\cdot\fr
 
 For the small cases we can compute, $|K|$ is far below the term-by-term bound.
 
-The maximum of $|K|$ over all $\lambda$ and $\nu$ (\texttt{code/apc.c}; $\max|B|$ by \texttt{code/h.c}, the formula and Lemma~\ref{Q:lem:cancel} by \texttt{code/check\_*.py}) never exceeds $0.58\,pq$ in our runs, far below the term-by-term $\frac13p^2q$:
+The maximum of $|K|$ over all $\lambda$ and $\nu$ (\src{notes/lean-proven-bounds/code/quaternary/apc.c}{code/quaternary/apc.c}; $\max|B|$ by \src{notes/lean-proven-bounds/code/quaternary/h.c}{code/quaternary/h.c}, the formula and Lemma~\ref{Q:lem:cancel} by \texttt{code/quaternary/check\_*.py}) never exceeds $0.58\,pq$ in our runs, far below the term-by-term $\frac13p^2q$:
 
 \begin{center}
 \begin{tabular}{lcc}
@@ -1587,12 +1590,12 @@ $F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each
 modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
 its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
 through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
-(\texttt{half\_step}) are in Section~\ref{Q:sec:third}. This step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic heights},
+(\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{half\_step}) are in Section~\ref{Q:sec:third}. This step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic heights},
 December 2026).
 \end{proof}
 
 Starting from $S(\Psi_p)=S(x-1)=2$ and $S(p)=p$, $S(pq)\le pq/2$ (Lam--Leung; Lean:
-\texttt{lam\_leung\_count}), Lemma~\ref{B:lem:BPV} gives
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{lam\_leung\_count}), Lemma~\ref{B:lem:BPV} gives
 \[
   S(\Psi_{pq})\le 2p,\qquad S(\Psi_{pqr})\le p^2q,\qquad S(\Psi_{pqrs})\le S(pqr)\cdot p^2q .
 \]
@@ -1648,29 +1651,29 @@ and the constant $\frac7{30}$ for $k=4$ (Propositions~\ref{B:prop:five} and~\ref
 
 \paragraph{$k=3$.} $A(pqr)\le\frac23p$: the corrected Sister Beiter conjecture of Gallot and
 Moree, proved by Zhao--Zhang and Juran, Moree, Riekert, Schmitz and V\"ollmecke~\cite{JMRSV};
-formalized in Lean (\texttt{dt\_two\_thirds}, Section~\ref{sec:ternary}). Also
-$D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \texttt{ternary\_diameter}). For the mass,
+formalized in Lean (\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds}, Section~\ref{sec:ternary}). Also
+$D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{ternary\_diameter}). For the mass,
 Bzd\k{e}ga~\cite[Lemma 5]{Bz12} deduces $d\le\varepsilon_3(2-\varepsilon_3)/2=\frac49$ from Bloom's
-bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$, used from both ends since $\Phi_{pqr}$ is palindromic (Lean: \texttt{ternary\_mass}; the count is exact, $4p^2/9$ when $3\mid p$).
+bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$, used from both ends since $\Phi_{pqr}$ is palindromic (Lean: \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass}; the count is exact, $4p^2/9$ when $3\mid p$).
 
 \paragraph{$k=4$.} Lemma~\ref{B:lem:BPV} with $S(\Psi_{pqr})\le p^2q$ gives
 $A(pqrs)\le\varepsilon_3\,p^3q=\frac23p^3q$~\cite{Bz12}. The factor $1-x^{qr}$ inside $\Psi_{pqr}$
 takes a difference of two entries of $T_{pqr}$ on a line in the $p$ direction, so one may use
 $D(\Phi_{pqr})\le p$ instead of $2A(pqr)\le\frac43p$; this gives $\varepsilon_4\le\frac12$ (Lean:
-\texttt{quaternary\_bound\_half}; Section~\ref{Q:sec:half}). Independently,
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{quaternary\_bound\_half}; Section~\ref{Q:sec:half}). Independently,
 Lemma~\ref{B:lem:halving} gives $\varepsilon_4\le\frac12\cdot\frac23=\frac13$ (Lean:
-\texttt{quaternary\_bound\_third}). The two gains combine: after halving, each monomial of
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{quaternary\_bound\_third}). The two gains combine: after halving, each monomial of
 $\Phi_{pq}(x)\Phi_p(x^r)$ contributes a pair $\pm T(f)\mp T(g)$ of entries of $T_{pqr}$ with
 $g\equiv f+d\,qr$, $d=\|s^{-1}\|_p$. A pair that the cut separates is a sum of two entries and
 is bounded by Bzd\k{e}ga's caps on $\Phi_{pqr}$, which add up to $p$; every other pair is at
 most $2d$, because entries at distance $qr$ differ by at most $2$. Counting the signs of
 $\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of an OpenAI model; Lean:
-\texttt{quaternary\_bound\_quarter}; Section~\ref{Q:sec:quarter}). The draft refines the count of the separated pairs column by column and reaches $\varepsilon_4\le\frac7{30}$; the remaining inequality is checked by computer for $p<101$ and by an interval certificate for $p\ge101$ (Lean: \texttt{quaternary\_bound\_seven\_thirty}, with three finite checks run by \texttt{native\_decide}; Section~\ref{sec:seventhirty}). A constant valid for all
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{quaternary\_bound\_quarter}; Section~\ref{Q:sec:quarter}). The draft refines the count of the separated pairs column by column and reaches $\varepsilon_4\le\frac7{30}$; the remaining inequality is checked by computer for $p<101$ and by an interval certificate for $p\ge101$ (Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{quaternary\_bound\_seven\_thirty}, with three finite checks run by \texttt{native\_decide}; Section~\ref{sec:seventhirty}). A constant valid for all
 primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
 \begin{proposition}[$k=5$]\label{B:prop:five}
 $A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac7{30}\cdot\frac49\,p^7q^3r
-=\frac7{135}\,p^7q^3r$ (Lean: \texttt{quinary\_bound}).
+=\frac7{135}\,p^7q^3r$ (Lean: \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{quinary\_bound}).
 \end{proposition}
 
 \begin{proof}
@@ -1679,7 +1682,7 @@ $2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{B:prop:six}
-$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$ (Lean: \texttt{senary\_bound}).
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$ (Lean: \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{senary\_bound}).
 \end{proposition}
 
 \begin{proof}
@@ -1719,7 +1722,7 @@ max & 0.148 & 0.126 & 0.127 & 0.123 & 0.122 & 0.124 & 0.116 & 0.108 \\
 \bottomrule
 \end{tabular}
 \end{center}
-(program \texttt{code/coefficient\_sum.c}). The data are closer to the lower bound
+(program \src{notes/lean-proven-bounds/code/bounds/coefficient_sum.c}{code/bounds/coefficient\_sum.c}). The data are closer to the lower bound
 $\frac1{\pi^2}$ than to $0.2731$. The mass enters every bound for $k\ge5$, so a uniform bound
 near $0.15$ would improve all of them; the upper bound in~\cite{Bz17} comes from the sum of
 squares, and going below it needs a different idea.
@@ -1743,11 +1746,11 @@ say little about $B_k$.
 
 \section{What is checked, and how}
 
-Theorem~\ref{Q:thm:general} is proved in full in Lean (\texttt{QuaternaryBound.quaternary\_bound},
-in \texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms,
-and so are Theorem~\ref{Q:thm:half} (\texttt{quaternary\_bound\_half}) and Theorem~\ref{Q:thm:third}
-(\texttt{quaternary\_bound\_third}, with the general step \texttt{half\_step}) and
-Theorem~\ref{Q:thm:quarter} (\texttt{quaternary\_bound\_quarter}), in the same folder.
+Theorem~\ref{Q:thm:general} is proved in full in Lean (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{QuaternaryBound.quaternary\_bound},
+in \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/}{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak QuaternaryBound/}), with only the standard axioms,
+and so are Theorem~\ref{Q:thm:half} (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{quaternary\_bound\_half}) and Theorem~\ref{Q:thm:third}
+(\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{quaternary\_bound\_third}, with the general step \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{half\_step}) and
+Theorem~\ref{Q:thm:quarter} (\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{quaternary\_bound\_quarter}), in the same folder.
 The rest of this section is about the examples.
 
 The upper bound rests on: Theorem~\ref{Q:thm:formula} (proved above, and checked numerically);
@@ -1758,9 +1761,9 @@ agree with the independent direct computation for every class and every prime $7
 reached only for some $r$ (e.g.\ $r=257$), as expected when the extremal cell is thin. 
 
 \paragraph{Lean.} Theorem~\ref{Q:thm:main} is also proved in Lean~4 with Mathlib, in
-\texttt{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak Quaternary/} of this repository, as the theorems
-\texttt{Quaternary.M35} and \texttt{Quaternary.M37} about Mathlib's \texttt{cyclotomic}. The
-formal proof follows Section~\ref{Q:sec:formula} for the formula (\texttt{coeff\_term}) and then
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/}{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/\allowbreak Quaternary/} of this repository, as the theorems
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean}{Quaternary.M35} and \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean}{Quaternary.M37} about Mathlib's \texttt{cyclotomic}. The
+formal proof follows Section~\ref{Q:sec:formula} for the formula (\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Term.lean}{coeff\_term}) and then
 uses a slightly simpler finite reduction than Section~\ref{Q:sec:cells}, in four steps.
 \begin{enumerate}
 \item Write $Z=\lfloor n/(rs)\rfloor$ and $\rho=n\bmod rs$. If $n$ is at most the degree, then
@@ -1772,7 +1775,7 @@ uses a slightly simpler finite reduction than Section~\ref{Q:sec:cells}, in four
   and the order of the $B_e$ are those of a sample point of a Farey cell (the cell lemma of the
   $M(17)$ proof is reused). The residues mod $pq$ that $T$ needs follow from $r$, $s$, $\bar s$,
   $B_0$ and $r^{-1}n$ mod $pq$.
-\item A checker in plain Lean (\texttt{QuatChecker.lean}) loops over all of these:
+\item A checker in plain Lean (\src{lean/QuatChecker.lean}{QuatChecker.lean}) loops over all of these:
   \begin{itemize}
   \item the sample points;
   \item the classes of $r$ and $s$ (units mod $pq$);
@@ -1792,6 +1795,66 @@ $3\cdot7\cdot139\cdot4801$, $n=3381155$ (value $14$). Besides the three standard
 proofs depend on the \texttt{native\_decide} axioms of these computations. So one trusts
 Lean's compiler as well as its kernel, as in the $M(17)$ proof.
 
+
+\section{Index of Lean declarations}\label{app:leanindex}
+
+Every Lean declaration named in this paper, with the file that contains it. Paths are relative to
+\src{lean/Math/NumberTheory/Cyclotomic}{lean/\allowbreak Math/\allowbreak NumberTheory/\allowbreak Cyclotomic/} in the repository
+\href{https://github.com/jorisesch/math}{\texttt{github.com/jorisesch/math}}, except for the checkers, which are in \texttt{lean/}.
+In the PDF each name is a link to its source file, here and in the text.
+
+{\small\begin{longtable}{@{}ll@{}}
+\toprule
+Declaration & File\\
+\midrule
+\endhead
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckLarge.lean}{boxes\_ok} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckLarge.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak CheckLarge.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{caps\_arith} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckSmall.lean}{check57\_ok} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckSmall.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak CheckSmall.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckSmall.lean}{checkP\_small} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/CheckSmall.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak CheckSmall.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Term.lean}{coeff\_term} & \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Term.lean}{Quaternary/\allowbreak Term.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Column.lean}{column\_bound} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Column.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Column.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reduction.lean}{column\_reduction} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reduction.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Reduction.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reverse.lean}{cyclotomic\_reverse} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Reverse.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Reverse.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_bzdega\_lower} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{TernaryTwoThirds/\allowbreak Coefficients.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_bzdega\_upper} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{TernaryTwoThirds/\allowbreak Coefficients.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_lemma38\_big} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{TernaryTwoThirds/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{dt\_reduction} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Coefficients.lean}{TernaryTwoThirds/\allowbreak Coefficients.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{TernaryTwoThirds/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dtMk} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{TernaryTwoThirds/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dtMk\_L} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{TernaryTwoThirds/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dtMk\_U} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{TernaryTwoThirds/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{DtS3} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{TernaryTwoThirds/\allowbreak Section3.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{half\_step} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{QuaternaryBound/\allowbreak Third.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Arc.lean}{kaplan\_rect} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Arc.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Arc.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{lam\_expand} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{lam\_half} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{lam\_leung\_count} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{QuaternaryBound/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/M17/Main.lean}{M17\_eq\_ten} & \src{lean/Math/NumberTheory/Cyclotomic/M17/Main.lean}{M17/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean}{M35} & \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean}{Quaternary/\allowbreak Main35.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean}{M37} & \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean}{Quaternary/\allowbreak Main37.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{not\_big} & \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Section3.lean}{TernaryTwoThirds/\allowbreak Section3.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{pair\_bound} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Pair.lean}{pair\_floor} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Pair.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Pair.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{pair\_lam} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Pair.lean}{pair\_nonsplit} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Pair.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Pair.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{psi\_four} & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{HigherBound/\allowbreak Bound.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{quaternary\_bound} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{QuaternaryBound/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{quaternary\_bound\_half} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{QuaternaryBound/\allowbreak Half.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{quaternary\_bound\_quarter} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{quaternary\_bound\_seven\_thirty} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Bound.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{quaternary\_bound\_third} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{QuaternaryBound/\allowbreak Third.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{quinary\_bound} & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{HigherBound/\allowbreak Bound.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{senary\_bound} & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{HigherBound/\allowbreak Bound.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/M17/Formula.lean}{term\_eq} & \src{lean/Math/NumberTheory/Cyclotomic/M17/Formula.lean}{M17/\allowbreak Formula.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Reduce.lean}{term\_eq} & \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Reduce.lean}{Quaternary/\allowbreak Reduce.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Arc.lean}{ternary\_arcs} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Arc.lean}{QuaternaryBound/\allowbreak SevenThirty/\allowbreak Arc.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_bloom} & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{HigherBound/\allowbreak TernaryMass.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{ternary\_diameter} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{QuaternaryBound/\allowbreak Half.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass} & \src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{HigherBound/\allowbreak TernaryMass.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{ternary\_step} & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{QuaternaryBound/\allowbreak Quarter.lean} \\
+\bottomrule
+\end{longtable}}
 
 \begin{thebibliography}{99}
 \bibitem{Bachman} G.~Bachman, On the coefficients of ternary cyclotomic polynomials, J. Number

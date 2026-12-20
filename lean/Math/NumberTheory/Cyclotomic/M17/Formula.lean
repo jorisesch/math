@@ -1,6 +1,6 @@
 /-
 Kaplan's lemma rewritten so that q, r and k enter only through a few residues and two
-rational numbers X = α/q and Y = b/q (Section 5.1 of notes/ternary-two-thirds).
+rational numbers X = α/q and Y = b/q (notes/lean-proven-bounds, appendix on M(p)).
 -/
 import Math.NumberTheory.Cyclotomic.M17.Kaplan
 
