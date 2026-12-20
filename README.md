@@ -5,6 +5,11 @@ Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org
 
 ## Results
 
+The combined paper, covering orders one to four (Φ_p, Φ_pq, Φ_pqr, Φ_pqrs): a summary of known
+results, the Lean proof of the 2p/3 bound, the best four-prime constant we can prove, and the rest in
+appendices: [`notes/cyclotomic-order-four`](notes/cyclotomic-order-four) (assembled from the topic
+notes below by `build.py`).
+
 Overview of what is known for products of k primes (upper and lower bounds for k = 3, 4, 5, 6 and
 general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclotomic-bounds).
 
@@ -13,6 +18,7 @@ general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclot
 | Gallot–Moree bound (corrected Sister Beiter conjecture; formalization of Juran et al.) | For primes p < q < r, every coefficient of Φ_pqr satisfies 3·\|a\| ≤ 2p | [`Math/NumberTheory/Cyclotomic/TernaryTwoThirds`](lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) |
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) §5 |
 | General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 4·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/4: pairs" |
+| Reduction for the constant 7/30 (four primes; partial) | 2·\|a\| is at most an explicit finite expression in p, q and the residues q⁻¹, r⁻¹, s⁻¹ mod p (`column_reduction`). The check that this expression is ≤ (7/15)p³q for all p, q is not yet formal, so 7/30 is not proved here | [`Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty) | [`notes/cyclotomic-order-four`](notes/cyclotomic-order-four), section "Towards the constant 7/30" |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound

@@ -1,0 +1,77 @@
+\subsection{Towards the constant $\frac7{30}$}\label{sec:seventhirty}
+
+Ada Crumb's draft continues the pairing argument and claims
+\[
+  A(pqrs)\le\tfrac7{30}\,p^3q\qquad\text{for all odd primes }p<q<r<s .
+\]
+We have re-derived the argument by hand, tested its intermediate claims by exact computation,
+and formalized its structural half in Lean. The remaining half is a finite verification that
+is so far done only by a script, so the statement above is \emph{not} a theorem of this paper.
+This subsection describes the argument and says precisely what is checked.
+
+\paragraph{Setting.} Keep the notation of Theorem~\ref{Q:thm:quarter}: $Q=qr$, $m=pQ$, $T(k)$
+the coefficient of $\Phi_m$, $u=q^{-1}$, $\rho=r^{-1}$ and $t=s^{-1}$ modulo $p$,
+$B=\min(\rho,p-\rho)$, $d=\min(t,p-t)$, and exchange $r$ and $s$ if necessary so that $d\le B$.
+Let $a$ be the integer with $ap+uq=pq+1$. As before, twice a coefficient of $\Phi_{pqrs}$ is a
+sum, over the monomials of $\Phi_{pq}(x)\Phi_p(x^r)$, of pairs $\pm T(f)\mp T(g)$ with
+$g\equiv f+dQ\pmod m$; by the palindromy of $\Phi_{pqrs}$ one may take the index in the lower
+half, and then a pair that is \emph{split} by the cut (both terms with the same sign) has its
+smaller index at most half the degree of $\Phi_m$.
+
+\paragraph{Arcs.} Index a residue $\tau$ modulo $pq$ by $(X,Y)$ with $\tau\equiv qY+pX$,
+$0\le X<q$, $0\le Y<p$. In these coordinates $\Phi_{pq}$ has coefficient $+1$ on the rectangle
+$X<a$, $Y<u$, and $-1$ on the rectangle $X\ge a$, $Y\ge u$ (Lam--Leung), and Kaplan's formula
+reads
+\[
+  T(k)=\sum_{l=0}^{p-1}\bigl(F(X_l,Y_l)-F(X_l,Y_l-\rho)\bigr),
+\]
+where $F$ keeps the rectangle value only when $r$ times the index is at most $k$. A term of a
+given sign forces $Y_l$ into one of two arcs of the circle $\mathbb Z/p$, of lengths $B$ and
+$b$, which end at the same point; here $b=p-u$ for one sign and $b=u$ for the other. Hence, with
+$L=\max(b,B)$ and $h=|b-B|$, a coefficient of that sign is at most $\min(L,\,p-B)$ and at most
+$\lfloor k/Q\rfloor+1+h$.
+
+\paragraph{Caps for a pair.} Using the second bound at the smaller index and, reflected, at the
+larger one, a split pair is at most $C_1=\min(2M,\,p-d+2h)$ with $M=\min(L,p-B)$, and any other
+pair is at most $C_0=\min(2d,\,p-d+2H)$, $H=\max(h,|p-b-B|)$.
+
+\paragraph{Columns.} Group the monomials $x^j$ of $\Phi_{pq}$ of one sign by $j$ modulo $p$:
+this gives $u$ columns of $W=a$ positive entries and $p-u$ columns of $W=q-a$ negative
+entries. Along a column the smaller indices of the pairs agree modulo $p$ and are distinct
+modulo $q$, so at a fixed position of an arc the coordinates $X$ are distinct, and at most
+\[
+  A_t=\Bigl\lfloor\frac{q(\frac{p-1}2-t)+\frac{p+1}2}{p}\Bigr\rfloor_+
+\]
+entries of the column can contribute at distance $t$ from the start of an arc. So many
+contributions are missing, and for every set of at most $L+M-C_0$ positions the column sum
+is at most
+\[
+  J(b,W)=\min\Bigl(W\max(C_0,C_1),\ W(L+M)-\sum_{\text{selected }w}\bigl(W-\mathrm{cnt}(w)\bigr)_+\Bigr),
+\]
+with $\mathrm{cnt}(w)$ the sum of the two values $A_t$ at the position $w$. Summing the columns,
+\begin{equation}\label{eq:J}
+  2\,A(pqrs)\ \le\ p\cdot\max_{b\in\{u,\,p-u\}}\bigl(u\,J(b,a)+(p-u)\,J(p-b,\,q-a)\bigr).
+\end{equation}
+
+\begin{theorem}[in Lean]\label{thm:reduction}
+Inequality~\eqref{eq:J} holds for all primes $3\le p<q$ and all primes $r,s$ different from
+$p,q$ and from each other with $\|s^{-1}\|_p\le\|r^{-1}\|_p$, for every admissible choice of the
+selected positions.
+\end{theorem}
+
+This is \texttt{QuaternaryBound.column\_reduction}, in the folder
+\texttt{QuaternaryBound/\allowbreak SevenThirty/}; it uses only the standard axioms. Its
+ingredients are also in Lean: the palindromy of $\Phi_n$ for every $n\ge2$
+(\texttt{cyclotomic\_reverse}), Kaplan's formula in rectangle coordinates
+(\texttt{kaplan\_rect}), the arcs (\texttt{ternary\_arcs}), the caps (\texttt{pair\_floor},
+\texttt{pair\_nonsplit}) and the column count (\texttt{column\_bound}).
+
+\paragraph{What is not yet formal.} To conclude $\frac7{30}$ one needs the right side
+of~\eqref{eq:J} to be at most $\frac7{15}p^3q$ for all $p,q,u,B,d$. The draft's script checks
+this with integer arithmetic: for $p<101$ by tables, with a monotonicity argument for large
+$q$; for $p>101$ by $431{,}004$ boxes in $(u/p,B/p,d/p)$; and for $(p,q)=(3,5)$ and $(5,7)$,
+where \eqref{eq:J} gives only $0.244$ and $0.237$, by a direct computation with Kaplan's
+formula. We ran the script and a separate implementation of~\eqref{eq:J} that follows the Lean
+definitions; both agree (largest value of the right side for $p<31$, $q<100$ outside the two
+exceptional pairs: $0.2311\cdot2p^3q$). Turning these three verifications into Lean proofs is
+work in progress. Until then the best constant proved in this paper is $\frac14$.
