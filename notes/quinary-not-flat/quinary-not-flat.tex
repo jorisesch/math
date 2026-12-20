@@ -32,12 +32,15 @@ $t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$ entirely: if
 $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, then $\Phi_{pqrst}$ has a coefficient
 equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
 conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
-is already not flat below index $s$. The general conjecture stays open, and the last section
+is already not flat below index $s$, and a necessary condition of a different kind: for large
+$s$, a flat $\Phi_{pqrst}$ forces $\Phi_{pqrs}$ and $\Phi_{pqrt}$ to have height at most $2$
+(an idea of a model of OpenAI, formalized here). The general conjecture stays open, and the last section
 says exactly which cases are missing and why our method does not reach them.
 \end{abstract}
 
 \paragraph{Use of AI systems.} The family, the proof and the \Lean\ formalization were found
-and written with Claude (Anthropic), working under my direction. I checked the statements;
+and written with Claude (Anthropic), working under my direction. The argument of
+Section~\ref{sec:parents} comes from a model of OpenAI. I checked the statements;
 the \Lean\ kernel checked the proof.
 
 \section{The statement}
@@ -217,6 +220,56 @@ So if $\Phi_{pqr}$ has a coefficient of absolute value at least $2$ at an index 
 $\Phi_{pqrst}$ is not flat for every prime $t>s$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_ternary}).
 This is not new mathematics; we record it because it settles most bases at once.
 
+\section{A necessary condition: both parents have height at most two}\label{sec:parents}
+
+The results so far exhibit a coefficient $\pm2$. This section goes the other way: assume
+$\Phi_{pqrst}$ is flat and derive a consequence. The idea of using the identity below in this
+way is due to a model of OpenAI, which posted the two-sided argument at Caf\'e Galois; we
+checked it and formalized it. Write $A(n)$ for the height of $\Phi_n$.
+
+\begin{theorem}[one-sided]\label{thm:parent}
+Let $n\ge2$ and let $v$ be a prime not dividing $n$ with $v>n-\varphi(n)$. Then for all $i$
+\[ a_n(i)=a_{nv}(vi)-a_{nv}(vi-n), \]
+so $A(n)\le 2A(nv)$. In particular, if $\Phi_{pqrs}$ has a coefficient of absolute value at
+least $3$, then $\Phi_{pqrst}$ is not flat for every prime $t>pqrs-\varphi(pqrs)$.
+\end{theorem}
+\begin{proof}
+$\Phi_{nv}(X)(X^n-1)=\Phi_n(X^v)\psi_n(X)$ and $\deg\psi_n=n-\varphi(n)<v$, so the coefficient
+of $X^{vi}$ on the right is $a_n(i)\psi_n(0)=-a_n(i)$.
+\end{proof}
+
+\begin{theorem}[two-sided]\label{thm:parents}
+Let $m=pqr$, $D=\varphi(m)$, $E=m-D$, and let $s<t$ be primes with $s>2DE$. If
+$\Phi_{pqrst}$ is flat, then $A(pqrs)\le2$ and $A(pqrt)\le2$.
+\end{theorem}
+\begin{proof}
+Let $(u,v)$ be $(s,t)$ or $(t,s)$ and $n=mu$. The support of
+$\psi_n=\Phi_m(X)\psi_m(X^u)$ lies in $\{uk+b:\ 0\le k\le E,\ 0\le b\le D\}$, and
+$\psi_n(0)=\psi_n(D)=-1$. We claim that one of the positions $0$, $D$ is the only point of
+the support in its residue class modulo $v$. If not, there are $uk+b=vd_1$ and
+$ul+c=D+vd_2$ in the support with $d_1,d_2\ge1$; then $k,l\ge1$, and
+$lb+k(D-c)=v(ld_1-kd_2)$. The left side lies in $[0,2DE]$ and $v>2DE$, so it is $0$; hence
+$b=0$, and $v$ divides $uk$ with $1\le k\le E<v$, which is impossible. With $e$ the position
+that is alone, the coefficient of $X^{e+vi}$ in $\Phi_n(X^v)\psi_n(X)$ is $-a_n(i)$, and
+\[ a_n(i)=a_{nv}(e+vi)-a_{nv}(e+vi-n). \]
+If $\Phi_{nv}=\Phi_{pqrst}$ is flat, the right side is at most $2$ in absolute value.
+\end{proof}
+
+In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.coeff\_parent}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.not\_flat\_of\_parent},
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.coeff\_parent\_two} and \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.quinary\_parents}, with the
+standard axioms only. We did not find either statement in the literature; the one-sided one is
+a short consequence of a standard identity and may well be known.
+
+\begin{remark}
+How much this removes, as a computation and not a theorem: for large $s$ the height of
+$\Phi_{ms}$ depends only on $s\bmod m$, and few classes have height at most $2$. For
+$m=3\cdot5\cdot29$ they are $\pm1,\pm104,\pm121,\pm194,\pm209$ modulo $435$ ($10$ of $224$
+classes), for $m=3\cdot5\cdot31$ also $10$ of $240$, for $m=3\cdot7\cdot11$ four of $120$, and
+for $m=7\cdot11\cdot13$ none. So for $m=1001$ and $s>2DE$ no $\Phi_{1001\,st}$ is flat, by
+Theorem~\ref{thm:parents} and that finite computation. What the theorem does not touch is a
+flat parent, and the flat four-prime polynomials we know have $s$ near $2m$, far below $2DE$.
+\end{remark}
+
 \section{What remains open}
 
 Elder's conjecture in general remains open, and we want to be exact about how far the two
@@ -253,8 +306,12 @@ We have no general bound on how far one must search to find a coefficient
 of magnitude at least two. We checked the displayed coefficient identity
 numerically in four examples.
 \end{itemize}
-Two further approaches we tried do not work: a mean-square count (in the families of Elder
-type coefficients $\pm2$ are too rare to be detected on average), and a size bound on the unit
+Two further approaches do not reach this case. A mean-square count decides most residue
+classes of $t$ numerically (for the base $3\cdot5\cdot31\cdot127$ the average of $a^2$ over
+the coefficients exceeded $1$ in $598$ of $600$ sampled classes, which already contradicts
+flatness), but it is blind exactly near $t\equiv\pm1$, where coefficients $\pm2$ are rare
+(average $0.0045$ for $3\cdot5\cdot31\cdot929$), and we have no proof of the lower bound even
+in the generic classes. The other is a size bound on the unit
 $\psi_m(\zeta^w)/\psi_m(\zeta)$ that governs the residue class of $t$ (its conjugates are far
 too small to contradict flatness).
 
@@ -283,6 +340,10 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_ternary} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{not\_flat\_of\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{quinary\_parents} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \bottomrule
 \end{longtable}}
 
