@@ -16,6 +16,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{periodicity}{Proposition (eventual periodicity)}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{question}[theorem]{Question}
@@ -356,9 +357,9 @@ $M(p)$ & 2 & 3 & 4 & 7 & 8 & 10 & 12 \\
 $\lfloor\frac23p\rfloor$ from \texttt{dt\_two\_thirds}; $M(17)=10$ is \texttt{M17\_eq\_ten},
 including an example. The examples for the other primes are not in Lean. For four primes
 $M(p,q)=\max_{r,s}A(pqrs)$ is known for $M(3,5)=10$ and $M(3,7)=14$ (Lean: \texttt{M35},
-\texttt{M37}; Appendix~\ref{app:examples}). Our computations suggest $M(3,11)=22$,
-$M(3,13)=25$, and $M(3,q)=2q$ whenever $q\equiv2\pmod3$ (data). By $M(3,5)=10$ the best
-constant valid for all primes in $A(pqrs)\le c\,p^3q$ is at least $\frac2{27}$, and the family
+\texttt{M37}; Appendix~\ref{app:examples}). Explicit coefficients give $M(3,q)\ge2q$ for $q=11,13,17,19$ and $M(5,7)\ge44$
+(Appendix~\ref{app:examples}; an earlier guess $M(3,13)=25$ was wrong). By $M(3,5)=10$ the best
+constant valid for all primes in $A(pqrs)\le c\,p^3q$ is at least $\frac2{27}$, and
 $M(3,q)=2q$ would give exactly $\frac2{27}$ again and again; in our data the quotient $A/(p^3q)$ falls to $0.05$ for $(5,7)$ and
 $0.03$ for $(7,11)$.
 
@@ -584,7 +585,7 @@ $\Phi_p(x^r)$, which has $p$ coefficients equal to $1$, costs a factor $p$. Toge
 $|a_{pqrs}(n)|\le p\cdot\frac{pq}{2}\cdot p$.
 \end{proof}
 
-The Lean statement is \texttt{QuaternaryBound.quaternary\_bound\_half}; the diameter bound is
+The Lean statement is \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak half}; the diameter bound is
 \texttt{ternary\_diameter}, deduced from the Lean versions of Bzd\k{e}ga's two bounds that the
 $2p/3$ proof already contains.
 
@@ -720,14 +721,18 @@ Since $d\le U,V$, in all cases $P_e\in[-2Y,2X]$ with $\{X,Y\}=\{U,V\}$, the same
 By Lam--Leung, $\Phi_{pq}$ has $ab$ coefficients $+1$ and $ab-1$ coefficients $-1$, where
 $ap+bq=pq+1$ and $b=q^{-1}\bmod p$. So
 \[
-  2|a_n|\le p\bigl(ab\cdot2\max(X,Y)+(ab-1)\cdot2\min(X,Y)\bigr)\le2p\bigl((ab-1)p+p-\mu\bigr),
+  \begin{aligned}
+  2|a_n|&\le p\bigl(ab\cdot2\max(X,Y)+(ab-1)\cdot2\min(X,Y)\bigr)\\
+  &\le2p\bigl((ab-1)p+p-\mu\bigr),
+  \qquad\mu=\min(b,p-b)=\|q^{-1}\|.
+  \end{aligned}
 \]
-where $\mu=\min(b,p-b)=\|q^{-1}\|$. With $p(ab-1)=qb(p-b)-(p-b)$ this is $|a_n|\le p\bigl(qb(p-b)+b-\mu\bigr)$, and
+With $p(ab-1)=qb(p-b)-(p-b)$ this is $|a_n|\le p\bigl(qb(p-b)+b-\mu\bigr)$, and
 $4qb(p-b)+4(b-\mu)\le p^2q$ because $p^2-4b(p-b)=(2b-p)^2$ and $4|2b-p|\le q(2b-p)^2$
 (for odd $p$ we have $q\ge5$; for $p=2$ both sides vanish).
 \end{proof}
 
-In Lean: \texttt{QuaternaryBound.quaternary\_bound\_quarter} (file \texttt{Quarter.lean}), with
+In Lean: \texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak quarter} (file \texttt{Quarter.lean}), with
 only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{Q:lem:step}),
 \texttt{caps\_arith} with \texttt{dt\_bzdega\_upper}, \texttt{dt\_bzdega\_lower}
 (Lemma~\ref{Q:lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
@@ -1283,14 +1288,14 @@ $\Phi_{231s}$ over all primes $s>11$ is $7$ (\texttt{code/ms.c}, data in
 bound.
 \end{proof}
 
-\subsection{Data and conjectures}\label{Q:sec:data}
+\subsection{Search data and eventual periodicity}\label{Q:sec:data}
 
 For fixed $p,q,r$ with $m=pqr$, Theorem~\ref{Q:thm:formula}'s one-prime analogue
 \[
-  a_{ms}(n)=\sum_{0\le i\le n/s} a_m(i)\,\psi\bigl((n-si)\bmod m\bigr),
-\]
-\[
-  \psi=f(x)\,g(x^r)=\frac{(1-x)(1-x^{pq})(1-x^{pr})(1-x^{qr})}{(1-x^p)(1-x^q)(1-x^r)}
+  \begin{aligned}
+  a_{ms}(n)&=\sum_{0\le i\le n/s} a_m(i)\,\psi\bigl((n-si)\bmod m\bigr),\\
+  \psi&=f(x)\,g(x^r)=\frac{(1-x)(1-x^{pq})(1-x^{pr})(1-x^{qr})}{(1-x^p)(1-x^q)(1-x^r)}
+  \end{aligned}
 \]
 (valid for any prime $s\nmid m$) shows that the coefficient set of $\Phi_{ms}$ depends only on
 $s\bmod m$ when $s>m$ (Kaplan~\cite{K10}), and gives $\max_sA(pqrs)$ exactly for one $r$
@@ -1315,17 +1320,90 @@ $(7,11)$ & 104 & $r<90$ & \\
 \end{tabular}
 \end{center}
 
-\begin{conjecture}
-$M(3,11)=22$ and $M(3,13)=25$. For every $p<q$, $\max_sA(pqrs)$ depends only on $r\bmod pq$
-once $r$ is large, and $M(p,q)$ is attained at residues with $r^2\equiv1\pmod{pq}$,
-$r\not\equiv\pm1$.
-\end{conjecture}
+\paragraph{Larger witnesses.}
+The preceding table records the original search ranges. The following coefficients,
+found by an OpenAI model (Caf\'e Galois, posts 324--326), can each be checked by the
+one-prime formula above; we recomputed all five (\texttt{code/check\_witnesses.py}). The final column gives a lower bound on $M(p,q)$ after
+taking absolute values.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(p,q)$ & $r$ & $s$ & $n$ & $a_{pqrs}(n)$\\
+\midrule
+$(3,11)$ & 109 & 8\,867 & 7\,742\,206 & $+22$\\
+$(3,13)$ & 2\,237 & 85\,853 & 2\,118\,255\,566 & $+26$\\
+$(3,17)$ & 2\,719 & 16\,183 & 637\,499\,657 & $-34$\\
+$(3,19)$ & 2\,659 & 682\,327 & 30\,869\,888\,690 & $+38$\\
+$(5,7)$ & 743 & 26\,731 & 237\,912\,605 & $-44$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, the second row disproves the conjecture $M(3,13)=25$ made in an earlier version of this note.
+For each of the four rows with $p=3$ the absolute value is $2q$.
 
-The rows for $(5,7)$, $(5,11)$ and $(7,11)$ were still rising at the end of the search and are
-only lower bounds. For $p=3$ the values stay near $2q$, about one ninth of the
-$\frac23p^3q$ bound. The cell method of Section~\ref{Q:sec:cells} decides any single $(p,q)$ in
-principle; its cost grows roughly like $D^3\varphi(P)^2P^3$, so $(3,11)$ needs a better
-organised search.
+\paragraph{Computational status.}
+A separate exhaustive Farey-cell computation by the same model reports matching upper
+bounds of $22,26,34,38,44$, respectively. For $(5,7)$ it allows height $44$ only when
+\[
+ (r^{-1},s^{-1})\equiv(\pm4,\pm13)\quad\text{or}\quad
+ (\pm13,\pm4)\pmod{35}.
+\]
+Since $4^2\equiv16$ and $13^2\equiv29\pmod{35}$, neither entry squares to $1$.
+Thus the computation rules out the proposed general rule that a maximum is always
+attained with $r^2\equiv1\pmod{pq}$, which an earlier version of this note also conjectured. This conclusion uses the exhaustive upper
+bounds, which we have not reproduced and which are not formalized in Lean.
+The single coefficient $-44$ alone only proves $M(5,7)\ge44$.
+The entries for $(5,11)$ and $(7,11)$ remain lower bounds.
+
+We now prove the periodicity assertion using the cells of Section~\ref{Q:sec:cells}.
+
+\begin{periodicity}
+Fix odd primes $p<q$, put $P=pq$ and $D=(p-1)(q-1)$, and fix a unit $c$ modulo $P$.
+For primes $r>PD(D+2)$, the quantity
+\[
+  \max_{\substack{s>r\ \mathrm{prime}\\s\equiv c\pmod P}} A(Prs)
+\]
+depends only on $r\bmod P$. The same holds without the restriction on $s\bmod P$.
+\end{periodicity}
+
+\begin{proof}
+Fix the class of $r$ modulo $P$. Take any pattern giving a nonzero coefficient
+for one admissible pair of primes. We reproduce its value for every prime $r$ in
+this class above the stated threshold, with arbitrarily large $s$.
+Keep the pattern's residues of $\bar s,B_0,n$ modulo $P$ and its integer $Z$.
+
+Let $a/b$ be the mediant of the endpoints of the pattern's Farey interval.
+Then $D<b<2D$. Choose $\bar s$ in its prescribed class modulo $P$ nearest to
+$ra/b$. Thus $|\sigma-a/b|\le P/(2r)$ for $\sigma=\bar s/r$.
+The points $\{ea/b\}$, $0\le e\le D$, are distinct on a grid of mesh $1/b$.
+During this change of slope each relative displacement changes by at most
+$DP/(2r)$, so each circular gap remains at least
+\[
+  \frac1b-\frac{DP}{2r}>\frac Pr.
+\]
+Since the point at zero is fixed, no floor or ordering changes. In particular
+$0<\bar s<r$ and $\sigma$ lies in the required Farey interval.
+Choose $B_0$ in its prescribed class with $B_0/r$ in the required open
+$x_0$-cell, possible by the gap estimate.
+
+By the Chinese remainder theorem and Dirichlet's theorem there are arbitrarily
+large primes $s\equiv c\pmod P$ with $s\bar s\equiv1\pmod r$.
+By Lemma~\ref{Q:lem:cell}, $\sigma'$ lies in the same Farey interval.
+As $s$ grows, the width of the required $\zeta$-cell tends to a positive
+limit since $\sigma'\to\sigma$. Choose an integer $n$ in its prescribed class
+modulo $P$ with $n\equiv sB_0\pmod r$ and
+\[
+  \frac{n}{rs}-\frac{B_0}{r}\in Z+(\text{required open $\zeta$-cell}).
+\]
+Indeed, the two congruences give a progression of step $Pr$, hence mesh $P/s$
+in the display. These choices preserve all residues and cutoffs in
+Theorem~\ref{Q:thm:formula}. Some cutoff is nonnegative since the original value
+was nonzero. For that $e$ we have $A_e\ge0$, so $n=e+rA_e+sB_e\ge0$.
+The formula therefore gives the same coefficient. This transfers every
+nonzero value in both directions. Maximizing over $c$ gives the last assertion.
+\end{proof}
+
+The proposition is proved on paper only; it is not formalized in Lean.
 
 
 \section{Cancellation in the four-prime formula}\label{Q:sec:p2q}
