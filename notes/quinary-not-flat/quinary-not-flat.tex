@@ -138,7 +138,20 @@ $3\cdot5\cdot37\cdot2221$, $5\cdot11\cdot13\cdot1429$ and $3\cdot13\cdot17\cdot1
 checks are not part of the proof.
 \end{remark}
 
+\section{Bases that are already not flat}
+
+A second, much easier range needs no congruence condition. The class formula with $k=0$ gives
+$a_{M\ell}(n)=-\psi_M(n)$ for $n<\ell$ (a fact going back to Moree), and
+$\psi_{Ms}(n)=-a_M(n)$ for $n<s$. Applying both:
+\[ a_{Mst}(n)=a_M(n)\qquad(n<\min(s,t)). \]
+So if $\Phi_{pqr}$ has a coefficient of absolute value at least $2$ at an index below $s$, then
+$\Phi_{pqrst}$ is not flat for every prime $t>s$ (\texttt{Quinary.not\_flat\_of\_ternary}).
+This is not new mathematics; we record it because it settles most bases at once.
+
 \section{What remains open}
+
+After the two results, the open cases are those where $\Phi_{pqr}$ is flat, or has its first
+coefficient $\pm2$ at an index $\ge s$, and the residues of $s$ and $t$ are not both $\pm1$.
 
 \begin{itemize}
 \item The subcase $p=3$, $q\equiv2\pmod3$, $q<r<4q$ of the family above. Low-index witnesses

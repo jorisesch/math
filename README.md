@@ -166,7 +166,10 @@ theorem exists_coeff_two {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r
     ∃ N, |(cyclotomic (p * q * r * s * t) ℤ).coeff N| = 2
 ```
 
-`elder_theorem_50` (Elder, arXiv 1207.5811: also r ≡ ±1 (mod pq)) follows as a corollary. Only the
+`elder_theorem_50` (Elder, arXiv 1207.5811: also r ≡ ±1 (mod pq)) follows as a corollary.
+`not_flat_of_ternary` covers a different range, with no congruence conditions: if Φ_pqr has a
+coefficient of absolute value ≥ 2 at an index below s, then Φ_pqrst is not flat (low coefficients
+are inherited, `coeff_inherit`: a_Mst(n) = a_M(n) for n < min(s, t)). Only the
 three standard axioms. Elder's conjecture that no Φ_pqrst is flat stays open; the case p = 3,
 q ≡ 2 (mod 3), r < 4q of this family is open too. Write-up:
 [`notes/quinary-not-flat`](notes/quinary-not-flat).
