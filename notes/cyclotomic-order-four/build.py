@@ -90,11 +90,11 @@ doc = [pre, new('new_front.tex'),
        chunk('T', 279, 472),
        '\\section{Order four: two examples, $M(3,5)=10$ and $M(3,7)=14$}\\label{app:examples}\n\n',
        chunk('Q', 221, 405, demote=1),
-       chunk('Q', 582, 692),
+       chunk('Q', 641, 751),
        '\\section{Orders five and six, and general order}\\label{app:higher}\n\n',
        chunk('B', 38, 218, demote=1),
        chunk('B', 333, 369, demote=1),
-       chunk('Q', 693, 743),
+       chunk('Q', 752, 802),
        bib(), '\\end{document}\n']
 out = '\n'.join(doc)
 # wording that referred to the three separate notes
@@ -104,7 +104,7 @@ final = [
     ('this note is about its formal verification', 'this section is about its formal verification'),
     ('Section~\\ref{Q:sec:primer}', 'Section~\\ref{T:sec:primer}'),
     ('and formally in the note\n\\emph{ternary-two-thirds} of this repository)', 'and formally in Section~\\ref{sec:ternary})'),
-    ('that part is not formalized here.', 'Section~\\ref{sec:seventhirty} describes it and says how much of it is formal.'),
+    ('Section~\\ref{Q:sec:seventhirty}', 'Section~\\ref{sec:seventhirty}'),
     ('gives the table in Section~1.', 'gives the table in Section~\\ref{Q:sec:examples}.'),
     ('see Theorem~1 of \\emph{quaternary-heights}:', 'see the proof of Theorem~\\ref{Q:thm:general}:'),
     ('are in \\emph{quaternary-heights}.', 'are in Section~\\ref{Q:sec:third}.'),
@@ -116,6 +116,10 @@ final = [
      '\\le2p\\bigl((ab-1)p+p-\\mu\\bigr),\n\\]\nwhere $\\mu=\\min(b,p-b)=\\|q^{-1}\\|$. With'),
     ('\\psi\\bigl((n-si)\\bmod m\\bigr),\\qquad\n  \\psi=f(x)\\,g(x^r)=', '\\psi\\bigl((n-si)\\bmod m\\bigr),\n\\]\n\\[\n  \\psi=f(x)\\,g(x^r)='),
     ("The research draft of the OpenAI model", "The OpenAI model's research draft"),
+    ('and Section~\\ref{Q:sec:quarter} to $\\frac14$.', 'Section~\\ref{Q:sec:quarter} to $\\frac14$, and Section~\\ref{sec:seventhirty} to $\\frac7{30}$.'),
+    ('$[\\frac2{27},\\frac14]$ (with Section~\\ref{Q:sec:quarter})', '$[\\frac2{27},\\frac7{30}]$ (with Section~\\ref{sec:seventhirty})'),
+    ('$0.0055$ and $\\frac14$ (the latter from Theorem~\\ref{Q:thm:quarter})', '$0.0055$ and $\\frac7{30}$ (the latter from Theorem~\\ref{thm:seventhirty})'),
+    ('run by \\texttt{native\\_decide}; note \\emph{quaternary-heights})', 'run by \\texttt{native\\_decide}; Section~\\ref{sec:seventhirty})'),
 ]
 for old, new in final:
     assert old in out, old

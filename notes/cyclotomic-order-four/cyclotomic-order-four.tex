@@ -39,10 +39,10 @@ coefficient in absolute value) from above and from below, the sum of the absolut
 coefficients, the sum of their squares, the spread, and which coefficients occur. It then gives
 two machine-checked proofs. For order three we formalize in Lean~4 the proof of Juran, Moree,
 Riekert, Schmitz and V\"ollmecke of the bound $A(pqr)\le\frac23p$ (the corrected Sister Beiter
-conjecture). For order four we prove in Lean that $A(pqrs)\le\frac14p^3q$, improving the
+conjecture). For order four we prove in Lean that $A(pqrs)\le\frac7{30}p^3q$, improving the
 constant $\frac23$ that follows from Bzd\k{e}ga's bound; the best constant is at least
-$\frac2{27}$. A further improvement to $\frac7{30}$ is reduced, in Lean, to a finite inequality
-for each pair $p,q$, whose verification for all $p,q$ is not yet formalized. The appendices
+$\frac2{27}$. The proof of $\frac7{30}$ uses three finite computations that Lean runs as
+compiled programs; the weaker constant $\frac14$ is proved without any. The appendices
 contain exact maxima for small primes ($M(17)=10$ for order three, $M(3,5)=10$ and $M(3,7)=14$
 for order four, all in Lean), bounds for orders five and six, and a list of what is checked and how.
 \end{abstract}
@@ -74,16 +74,15 @@ conjectured by Gallot and Moree, proved by Zhao and Zhang, and written out in fu
 Moree, Riekert, Schmitz and V\"ollmecke. Our contribution is a Lean formalization of that proof.
 \item Section~\ref{sec:quaternary} is about order four. Bzd\k{e}ga proved $A(pqrs)\le\varepsilon\,p^3q$
 with $\varepsilon$ the constant of order three, so $\varepsilon=\frac23$. We prove, in Lean, the
-constants $\frac12$, $\frac13$ and $\frac14$ in turn, and describe an argument for $\frac7{30}$
-whose structural half is formalized.
+constants $\frac12$, $\frac13$, $\frac14$ and $\frac7{30}$ in turn.
 \item The appendices contain everything else: exact maxima for small primes, a formula for
 order four with both large primes free, orders five and six, and what exactly is machine checked.
 \end{itemize}
 
 \paragraph{Who did what.} The halving step behind the constant $\frac13$, the pairing
 argument behind $\frac14$, and the argument for $\frac7{30}$ were found by an OpenAI
-model; the first two are checked in Lean here, the third in part
-(Section~\ref{sec:seventhirty}). The Lean proofs, the computations and the remaining text were
+model; all three are checked in Lean here
+(Section~\ref{sec:quaternary}). The Lean proofs, the computations and the remaining text were
 written by Claude, an Anthropic model, working with Joris Esch, who posed the questions and
 directed the work. The theorems of others are attributed where they are stated.
 
@@ -214,10 +213,10 @@ polynomial, and $a,b$ are the integers with $ap+bq=pq+1$, $0<a<q$, $0<b<p$.
 \toprule
  & $\Phi_p$ & $\Phi_{pq}$ & $\Phi_{pqr}$ & $\Phi_{pqrs}$ \\
 \midrule
-height, from above & $1$ & $1$ & $\frac23p$ \ (in Lean) & $\frac14p^3q$ \ (in Lean) \\
+height, from above & $1$ & $1$ & $\frac23p$ \ (in Lean) & $\frac7{30}p^3q$ \ (in Lean) \\
 height, from below & $1$ & $1$ & $>(\frac23-\varepsilon)p$ for large $p$; exact for $p\le19$ &
   $\frac2{27}p^3q$ at $(p,q)=(3,5)$; $>0.0055\,p^3q$ for suitable large primes \\
-sum $S(\Phi_n)$ & $p$ & $2ab-1\le\frac12pq$ & $\le\frac49p^2qr$ & $\le\frac14p^4q^2rs$ \\
+sum $S(\Phi_n)$ & $p$ & $2ab-1\le\frac12pq$ & $\le\frac49p^2qr$ & $\le\frac7{30}p^4q^2rs$ \\
 sum $S(\Psi_n)$ & $2$ & $2p$ & $\le p^2q$ & $\le\frac49p^4q^2r$ \\
 sum of squares & $p$ & $2ab-1$ & no formula known & no formula known \\
 spread & $1$ & $2$ & $\le p$ \ (in Lean) & $\le\frac12p^3q$ \\
@@ -232,7 +231,7 @@ exact maxima & & & $M(p)$ for $p\le19$ & $M(3,5)=10$, $M(3,7)=14$ \\
 corrected Sister Beiter conjecture, proved by Zhao--Zhang and by Juran, Moree, Riekert,
 Schmitz and V\"ollmecke~\cite{JMRSV}; Section~\ref{sec:ternary} is its Lean formalization. For order four,
 Bzd\k{e}ga~\cite{Bz12} proved $A(pqrs)\le\frac23p^3q$ (given the bound of order three);
-Section~\ref{sec:quaternary} proves $\frac14p^3q$ in Lean and discusses $\frac7{30}p^3q$. Neither bound involves the two largest primes.
+Section~\ref{sec:quaternary} proves $\frac14p^3q$ and then $\frac7{30}p^3q$ in Lean. Neither bound involves the two largest primes.
 
 \paragraph{Height from below.} For order three the constant $\frac23$ cannot be improved
 (Gallot and Moree~\cite{GM}), and the exact maximum $M(p)=\max_{q,r}A(pqr)$ is known for
@@ -240,7 +239,7 @@ $p\le19$ (Appendix~\ref{T:sec:values}). For order four the exponent pattern $p^3
 Bzd\k{e}ga~\cite{Bz16} constructs primes, each much larger than the product of the previous
 ones, with $A(pqrs)>0.0055\,p^3q$. For small primes much more is true: $M(3,5)=10$
 (Appendix~\ref{app:examples}), so no constant below $\frac2{27}\approx0.074$ works for all
-primes. Where between $\frac2{27}$ and $\frac14$ the best constant lies is open.
+primes. Where between $\frac2{27}\approx0.074$ and $\frac7{30}\approx0.233$ the best constant lies is open.
 
 The rest of this section gives the other quantities in more detail. An entry marked
 \emph{data} is a computation of ours and not a theorem.
@@ -274,13 +273,13 @@ quantity & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
 \midrule
 $B_k^\circ$ (unit circle) & $1$ & $\frac4{\pi^2}$ \cite{Bz17} & $\frac1{\pi^2}$ \cite{Bz17} & $\ge0.0055$ \cite{Bz16} \\
 $B_k^\Sigma$ (mass) & $1$ & $\frac12$ \cite{Carlitz} & $[\frac1{\pi^2},\,0.2731)$ \cite{Bz17} & $[0.0055,\,\frac16]$ \cite{Bz16,Bz17} \\
-$B_k^\square$ (root mean square) & $1$ & $\frac{\sqrt2}2$ \cite{Carlitz} & $[0.124,\,0.289]$ \cite{Bz17} & $[0.0055,\,\frac14]$ \\
-$B_k$ (height) & $1$ & $1$ & $\frac23$ & $[0.0055,\,\frac14]$ \\
+$B_k^\square$ (root mean square) & $1$ & $\frac{\sqrt2}2$ \cite{Carlitz} & $[0.124,\,0.289]$ \cite{Bz17} & $[0.0055,\,\frac7{30}]$ \\
+$B_k$ (height) & $1$ & $1$ & $\frac23$ & $[0.0055,\,\frac7{30}]$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 These are constants for $p_1\to\infty$. The entries $0.124$ and $0.289$ are
-$\sqrt{3/2}/\pi^2$ and $\sqrt{1/12}$. The upper entries $\frac14$ for $k=4$ come from the
+$\sqrt{3/2}/\pi^2$ and $\sqrt{1/12}$. The upper entries $\frac7{30}$ for $k=4$ come from the
 height bound of Section~\ref{sec:quaternary}.
 
 \subsection*{Mass, for all primes}
@@ -293,7 +292,7 @@ height bound of Section~\ref{sec:quaternary}.
 $S(\Phi_p)$ & $=p$ & & \\
 $S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \texttt{lam\_leung\_\allowbreak count} \\
 $S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & no \\
-$S(\Phi_{pqrs})$ & $\le\frac14p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak quarter} \\
+$S(\Phi_{pqrs})$ & $\le\frac7{30}p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak seven\_\allowbreak thirty} \\
 \midrule
 $S(\Psi_p)$ & $=2$ & & \\
 $S(\Psi_{pq})$ & $=2p$ & $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$ & \\
@@ -509,7 +508,7 @@ We prove this bound and check it in Lean, with no finite computation and only th
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
 reduction~\cite{Bz12} (which goes back to Bateman, Pomerance and Vaughan~\cite{BPV}), with the
 count of the second step made exact. Section~\ref{Q:sec:half} improves the constant from
-$\frac23$ to $\frac12$, Section~\ref{Q:sec:third} to $\frac13$, and Section~\ref{Q:sec:quarter} to $\frac14$.
+$\frac23$ to $\frac12$, Section~\ref{Q:sec:third} to $\frac13$, Section~\ref{Q:sec:quarter} to $\frac14$, and Section~\ref{sec:seventhirty} to $\frac7{30}$.
 
 \begin{theorem}\label{Q:thm:general}
 For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $3|a|\le 2p^3q$.
@@ -641,7 +640,7 @@ $\deg f<m$) and \texttt{quaternary\_bound\_third}, with only the standard axioms
 \begin{remark}
 (1) A constant valid for all primes cannot be below $\frac2{27}$: $M(3,5)=10=\frac2{27}\cdot3^3\cdot5$
 and $M(3,7)=14=\frac2{27}\cdot3^3\cdot7$. So the best uniform constant lies in
-$[\frac2{27},\frac14]$ (with Section~\ref{Q:sec:quarter}); for $p\to\infty$ the lower end is $0.0055$.
+$[\frac2{27},\frac7{30}]$ (with Section~\ref{sec:seventhirty}); for $p\to\infty$ the lower end is $0.0055$.
 (2) Sections~\ref{Q:sec:half} and~\ref{Q:sec:third} gain a factor from different places.
 Section~\ref{Q:sec:quarter} combines them.
 \end{remark}
@@ -726,19 +725,21 @@ only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{Q:le
 (Lemma~\ref{Q:lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
 \texttt{lam\_expand}, \texttt{pair\_lam} (the signed class sum). For odd $p$ the inequality is
 strict, since $p^3q$ is odd. The draft goes on to a constant $\frac7{30}$ by a computer-assisted
-refinement of the count of separated pairs; Section~\ref{sec:seventhirty} describes it and says how much of it is formal.
+refinement of the count of separated pairs; see Section~\ref{sec:seventhirty}.
 
 
-\subsection{Towards the constant $\frac7{30}$}\label{sec:seventhirty}
+\subsection{The constant $\frac7{30}$: columns}\label{sec:seventhirty}
 
-The OpenAI model's research draft continues the pairing argument and claims
-\[
-  A(pqrs)\le\tfrac7{30}\,p^3q\qquad\text{for all odd primes }p<q<r<s .
-\]
-We have re-derived the argument by hand, tested its intermediate claims by exact computation,
-and formalized its structural half in Lean. The remaining half is a finite verification that
-is so far done only by a script, so the statement above is \emph{not} a theorem of this paper.
-This subsection describes the argument and says precisely what is checked.
+The OpenAI model's research draft continues the pairing argument to the constant
+$\frac7{30}$. We re-derived each step by hand, tested it by exact computation, and formalized
+it in Lean.
+
+\begin{theorem}[in Lean, with three compiled computations]\label{thm:seventhirty}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $30|a|\le7p^3q$.
+\end{theorem}
+
+The proof has two halves: a reduction to an inequality in $p$, $q$ and three residues
+(Theorem~\ref{thm:reduction}), and the verification of that inequality.
 
 \paragraph{Setting.} Keep the notation of Theorem~\ref{Q:thm:quarter}: $Q=qr$, $m=pQ$, $T(k)$
 the coefficient of $\Phi_m$, $u=q^{-1}$, $\rho=r^{-1}$ and $t=s^{-1}$ modulo $p$,
@@ -784,7 +785,7 @@ with $\mathrm{cnt}(w)$ the sum of the two values $A_t$ at the position $w$. Summ
   2\,A(pqrs)\ \le\ p\cdot\max_{b\in\{u,\,p-u\}}\bigl(u\,J(b,a)+(p-u)\,J(p-b,\,q-a)\bigr).
 \end{equation}
 
-\begin{theorem}[in Lean]\label{thm:reduction}
+\begin{theorem}[reduction; in Lean]\label{thm:reduction}
 Inequality~\eqref{eq:J} holds for all primes $3\le p<q$ and all primes $r,s$ different from
 $p,q$ and from each other with $\|s^{-1}\|_p\le\|r^{-1}\|_p$, for every admissible choice of the
 selected positions.
@@ -797,15 +798,35 @@ ingredients are also in Lean: the palindromy of $\Phi_n$ for every $n\ge2$
 (\texttt{kaplan\_rect}), the arcs (\texttt{ternary\_arcs}), the caps (\texttt{pair\_floor},
 \texttt{pair\_nonsplit}) and the column count (\texttt{column\_bound}).
 
-\paragraph{What is not yet formal.} To conclude $\frac7{30}$ one needs the right side
-of~\eqref{eq:J} to be at most $\frac7{15}p^3q$ for all $p,q,u,B,d$. The draft's script checks
-this with integer arithmetic: for $p<101$ by tables, with a monotonicity argument for large
-$q$; for $p>101$ by $431{,}004$ boxes in $(u/p,B/p,d/p)$; and for $(p,q)=(3,5)$ and $(5,7)$,
-where \eqref{eq:J} gives only $0.244$ and $0.237$, by a direct computation with Kaplan's
-formula. We ran the script and a separate implementation of~\eqref{eq:J} that follows the Lean
-definitions; both agree (largest value of the right side for $p<31$, $q<100$ outside the two
-exceptional pairs: $0.2311\cdot2p^3q$). Turning these three verifications into Lean proofs is
-work in progress. Until then the best constant proved in this paper is $\frac14$.
+\paragraph{The finite inequality.} It remains to show that the right side of~\eqref{eq:J} is
+at most $\frac7{15}p^3q$, that is
+$15\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)\le7p^2q$, for all $p,q,u,B,d$ and both $b$.
+\begin{itemize}
+\item For $p<101$ write $q=pK+\rho$. With a selection fixed from the slopes, each $J$ is at most
+two affine functions of $K$, and a program checks the four combinations for every odd prime
+$p<101$, every residue $\rho$, every $B$, $d$ and both orientations, from $K\ge1$ on ($K\ge3$
+for $(p,\rho)=(3,2)$ and $K\ge2$ for $(5,2)$; every prime $q$ in these classes other than $5$
+and $7$ satisfies this).
+\item For $p\ge101$ one bounds $A_t\le q(\frac12-\frac tp)_+$ and selects two runs of positions.
+The resulting bound depends only on $(\min(u,p-u)/p,\,B/p,\,d/p)\in[0,\frac12]^3$, with an error
+term $\frac1{101}$ for the rounding. A bisection into $491{,}577$ boxes certifies the inequality
+in exact rational arithmetic.
+\item The pairs $(p,q)=(3,5)$ and $(5,7)$ fail the inequality: \eqref{eq:J} gives only $0.2444$
+and $0.2371$. For $(3,5)$ the bound $M(3,5)=10$ of Appendix~\ref{app:examples} suffices. For
+$(5,7)$, $T(k)$ depends only on $r^{-1}\bmod35$, $r^{-1}k\bmod35$ and $\lfloor k/r\rfloor$, so
+the split pairs in the lower half can be listed exactly: they lie in $[-4,5]$ or in $[-5,4]$,
+which gives $2|a|\le5(9\cdot5+8\cdot4)=385<\frac7{15}\cdot5^3\cdot7$.
+\item For $p=2$, $\Phi_{2m}(x)=\Phi_m(-x)$ and the bound of order three give $30|a|\le20q$.
+\end{itemize}
+
+\paragraph{In Lean.} The theorem is \texttt{QuaternaryBound.quaternary\_bound\_seven\_thirty}
+(file \texttt{SevenThirty/\allowbreak Bound.lean}). The finite inequality is in \texttt{Finite}
+($p<101$), \texttt{Large} ($p\ge101$) and \texttt{Pair57}. Its three computations are plain Lean
+programs (\texttt{SevenThirtyChecker.lean}) that Lean compiles and runs
+(\texttt{native\_decide}): \texttt{checkP\_small}, \texttt{boxes\_ok} and \texttt{check57\_ok}.
+So Theorem~\ref{thm:seventhirty} depends, besides the three standard axioms, on the compiler's
+evaluation of these programs and of the two behind $M(3,5)=10$; everything else is checked by
+the kernel. The constant $\frac14$ of Theorem~\ref{Q:thm:quarter} needs no such trust.
 
 
 \appendix
@@ -1210,7 +1231,7 @@ $p<q<r<s$, each much larger than the product of the previous ones, with
 \]
 His examples beat $0.25\,p^2q$ only once $p>45$, far beyond our data. So no bound of order
 $p^2q$ holds for all $p$; what can still be improved is the constant, which lies between
-$0.0055$ and $\frac14$ (the latter from Theorem~\ref{Q:thm:quarter}).
+$0.0055$ and $\frac7{30}$ (the latter from Theorem~\ref{thm:seventhirty}).
 
 This section records a reduction and an exact cancellation identity. They explain why the
 term-by-term argument behind Theorem~\ref{Q:thm:general} is wasteful for small $p$, and they are a
@@ -1398,9 +1419,9 @@ constant in $A(n)\le\varepsilon_kM_k$.
 $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
-$4$ & $p^3q$ & $0.0055$ & $\frac14$ & \cite{Bz12} gives $\frac23$; $\frac14$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac1{18}\approx0.056$ & Proposition~\ref{B:prop:five}; \cite{Bz12} states $\frac29$ \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{1}{324}\approx0.0031$ & Proposition~\ref{B:prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{B:rem:count} \\
+$4$ & $p^3q$ & $0.0055$ & $\frac7{30}\approx0.233$ & \cite{Bz12} gives $\frac23$; $\frac14$, $\frac7{30}$ here; in Lean \\
+$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{B:prop:five}; \cite{Bz12} states $\frac29$ \\
+$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{B:prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{B:rem:count} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1429,10 +1450,10 @@ the unit circle in the coordinates of the array picture and proves
 \]
 with $B_1^\Sigma=1$, $B_2^\Sigma=\frac12$. This gives $B_5\le\frac34\cdot0.2731<0.205$ and
 $B_6<0.0094$. Combining $B_3^\Sigma<0.2731$ and $B_4^\Sigma\le\frac16$ with the halving step
-and the constant $\frac14$ for $k=4$ (Propositions~\ref{B:prop:five} and~\ref{B:prop:six}) gives
+and the constant $\frac7{30}$ for $k=4$ (Propositions~\ref{B:prop:five} and~\ref{B:prop:six}) gives
 \[
-  B_5\le\tfrac12\cdot\tfrac14\cdot0.2731<0.035,\qquad
-  B_6\le\tfrac12\,B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.0008 .
+  B_5\le\tfrac12\cdot\tfrac7{30}\cdot0.2731<0.032,\qquad
+  B_6\le\tfrac12\,B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.00073 .
 \]
 
 \subsection{The cases}
@@ -1456,12 +1477,12 @@ $g\equiv f+d\,qr$, $d=\|s^{-1}\|_p$. A pair that the cut separates is a sum of t
 is bounded by Bzd\k{e}ga's caps on $\Phi_{pqr}$, which add up to $p$; every other pair is at
 most $2d$, because entries at distance $qr$ differ by at most $2$. Counting the signs of
 $\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of an OpenAI model; Lean:
-\texttt{quaternary\_bound\_quarter}; Section~\ref{Q:sec:quarter}). A constant valid for all
+\texttt{quaternary\_bound\_quarter}; Section~\ref{Q:sec:quarter}). The draft refines the count of the separated pairs column by column and reaches $\varepsilon_4\le\frac7{30}$; the remaining inequality is checked by computer for $p<101$ and by an interval certificate for $p\ge101$ (Lean: \texttt{quaternary\_bound\_seven\_thirty}, with three finite checks run by \texttt{native\_decide}; Section~\ref{sec:seventhirty}). A constant valid for all
 primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
 \begin{proposition}[$k=5$]\label{B:prop:five}
-$A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac14\cdot\frac49\,p^7q^3r
-=\frac1{18}\,p^7q^3r$.
+$A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac7{30}\cdot\frac49\,p^7q^3r
+=\frac7{135}\,p^7q^3r$.
 \end{proposition}
 
 \begin{proof}
@@ -1470,13 +1491,13 @@ $2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{B:prop:six}
-$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac1{324}\,p^{15}q^7r^3s$.
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$.
 \end{proposition}
 
 \begin{proof}
 $S(\Psi_{pqrst})\le S(pqrs)\,S(\Psi_{pqrs})$, and $S(pqrs)\le(\deg\Phi_{pqrs}+1)A(pqrs)\le
 pqrs\cdot\varepsilon_4p^3q$. So $2A(pqrstu)\le\varepsilon_5p^7q^3r\cdot\varepsilon_4p^4q^2rs\cdot
-d\,p^4q^2r$, with $\varepsilon_5=\frac1{18}$, $\varepsilon_4=\frac14$, $d=\frac49$.
+d\,p^4q^2r$, with $\varepsilon_5=\frac7{135}$, $\varepsilon_4=\frac7{30}$, $d=\frac49$.
 \end{proof}
 
 \begin{remark}\label{B:rem:count}
@@ -1520,14 +1541,14 @@ squares, and going below it needs a different idea.
 For $k=4$ only differences of two entries of $T_{pqr}$ on a line in the $p$ direction are needed.
 These can exceed $\frac23p$ (example $7,37,269$: $5$) but stay below $0.72p$ in our data; see
 the remark at the end of Section~\ref{Q:sec:half}. Any bound $cp$ with $c<1$
-gives $\varepsilon_4\le c/2$ by that route, which no longer competes with $\frac14$. The same device applies one level up: a bound for the diameter of
+gives $\varepsilon_4\le c/2$ by that route, which no longer competes with $\frac7{30}$. The same device applies one level up: a bound for the diameter of
 $\Phi_{pqrs}$ below $2\varepsilon_4M_4$ would improve $k=5$.
 \end{question}
 
 \begin{question}[the gap]
-For $k=4$ the constant lies between $0.0055$ and $0.25$, for $k=5$ between $2.5\cdot10^{-5}$ and
-$0.056$ (or $0.035$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
-$M(3,5)=10$ against $33$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
+For $k=4$ the constant lies between $0.0055$ and $\frac7{30}\approx0.233$, for $k=5$ between $2.5\cdot10^{-5}$ and
+$0.052$ (or $0.032$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
+$M(3,5)=10$ against $31.5$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
 say little about $B_k$.
 \end{question}
 

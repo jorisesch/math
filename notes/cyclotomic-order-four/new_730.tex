@@ -1,13 +1,15 @@
-\subsection{Towards the constant $\frac7{30}$}\label{sec:seventhirty}
+\subsection{The constant $\frac7{30}$: columns}\label{sec:seventhirty}
 
-The research draft of the OpenAI model continues the pairing argument and claims
-\[
-  A(pqrs)\le\tfrac7{30}\,p^3q\qquad\text{for all odd primes }p<q<r<s .
-\]
-We have re-derived the argument by hand, tested its intermediate claims by exact computation,
-and formalized its structural half in Lean. The remaining half is a finite verification that
-is so far done only by a script, so the statement above is \emph{not} a theorem of this paper.
-This subsection describes the argument and says precisely what is checked.
+The research draft of the OpenAI model continues the pairing argument to the constant
+$\frac7{30}$. We re-derived each step by hand, tested it by exact computation, and formalized
+it in Lean.
+
+\begin{theorem}[in Lean, with three compiled computations]\label{thm:seventhirty}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $30|a|\le7p^3q$.
+\end{theorem}
+
+The proof has two halves: a reduction to an inequality in $p$, $q$ and three residues
+(Theorem~\ref{thm:reduction}), and the verification of that inequality.
 
 \paragraph{Setting.} Keep the notation of Theorem~\ref{Q:thm:quarter}: $Q=qr$, $m=pQ$, $T(k)$
 the coefficient of $\Phi_m$, $u=q^{-1}$, $\rho=r^{-1}$ and $t=s^{-1}$ modulo $p$,
@@ -53,7 +55,7 @@ with $\mathrm{cnt}(w)$ the sum of the two values $A_t$ at the position $w$. Summ
   2\,A(pqrs)\ \le\ p\cdot\max_{b\in\{u,\,p-u\}}\bigl(u\,J(b,a)+(p-u)\,J(p-b,\,q-a)\bigr).
 \end{equation}
 
-\begin{theorem}[in Lean]\label{thm:reduction}
+\begin{theorem}[reduction; in Lean]\label{thm:reduction}
 Inequality~\eqref{eq:J} holds for all primes $3\le p<q$ and all primes $r,s$ different from
 $p,q$ and from each other with $\|s^{-1}\|_p\le\|r^{-1}\|_p$, for every admissible choice of the
 selected positions.
@@ -66,12 +68,32 @@ ingredients are also in Lean: the palindromy of $\Phi_n$ for every $n\ge2$
 (\texttt{kaplan\_rect}), the arcs (\texttt{ternary\_arcs}), the caps (\texttt{pair\_floor},
 \texttt{pair\_nonsplit}) and the column count (\texttt{column\_bound}).
 
-\paragraph{What is not yet formal.} To conclude $\frac7{30}$ one needs the right side
-of~\eqref{eq:J} to be at most $\frac7{15}p^3q$ for all $p,q,u,B,d$. The draft's script checks
-this with integer arithmetic: for $p<101$ by tables, with a monotonicity argument for large
-$q$; for $p>101$ by $431{,}004$ boxes in $(u/p,B/p,d/p)$; and for $(p,q)=(3,5)$ and $(5,7)$,
-where \eqref{eq:J} gives only $0.244$ and $0.237$, by a direct computation with Kaplan's
-formula. We ran the script and a separate implementation of~\eqref{eq:J} that follows the Lean
-definitions; both agree (largest value of the right side for $p<31$, $q<100$ outside the two
-exceptional pairs: $0.2311\cdot2p^3q$). Turning these three verifications into Lean proofs is
-work in progress. Until then the best constant proved in this paper is $\frac14$.
+\paragraph{The finite inequality.} It remains to show that the right side of~\eqref{eq:J} is
+at most $\frac7{15}p^3q$, that is
+$15\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)\le7p^2q$, for all $p,q,u,B,d$ and both $b$.
+\begin{itemize}
+\item For $p<101$ write $q=pK+\rho$. With a selection fixed from the slopes, each $J$ is at most
+two affine functions of $K$, and a program checks the four combinations for every odd prime
+$p<101$, every residue $\rho$, every $B$, $d$ and both orientations, from $K\ge1$ on ($K\ge3$
+for $(p,\rho)=(3,2)$ and $K\ge2$ for $(5,2)$; every prime $q$ in these classes other than $5$
+and $7$ satisfies this).
+\item For $p\ge101$ one bounds $A_t\le q(\frac12-\frac tp)_+$ and selects two runs of positions.
+The resulting bound depends only on $(\min(u,p-u)/p,\,B/p,\,d/p)\in[0,\frac12]^3$, with an error
+term $\frac1{101}$ for the rounding. A bisection into $491{,}577$ boxes certifies the inequality
+in exact rational arithmetic.
+\item The pairs $(p,q)=(3,5)$ and $(5,7)$ fail the inequality: \eqref{eq:J} gives only $0.2444$
+and $0.2371$. For $(3,5)$ the bound $M(3,5)=10$ of Appendix~\ref{app:examples} suffices. For
+$(5,7)$, $T(k)$ depends only on $r^{-1}\bmod35$, $r^{-1}k\bmod35$ and $\lfloor k/r\rfloor$, so
+the split pairs in the lower half can be listed exactly: they lie in $[-4,5]$ or in $[-5,4]$,
+which gives $2|a|\le5(9\cdot5+8\cdot4)=385<\frac7{15}\cdot5^3\cdot7$.
+\item For $p=2$, $\Phi_{2m}(x)=\Phi_m(-x)$ and the bound of order three give $30|a|\le20q$.
+\end{itemize}
+
+\paragraph{In Lean.} The theorem is \texttt{QuaternaryBound.quaternary\_bound\_seven\_thirty}
+(file \texttt{SevenThirty/\allowbreak Bound.lean}). The finite inequality is in \texttt{Finite}
+($p<101$), \texttt{Large} ($p\ge101$) and \texttt{Pair57}. Its three computations are plain Lean
+programs (\texttt{SevenThirtyChecker.lean}) that Lean compiles and runs
+(\texttt{native\_decide}): \texttt{checkP\_small}, \texttt{boxes\_ok} and \texttt{check57\_ok}.
+So Theorem~\ref{thm:seventhirty} depends, besides the three standard axioms, on the compiler's
+evaluation of these programs and of the two behind $M(3,5)=10$; everything else is checked by
+the kernel. The constant $\frac14$ of Theorem~\ref{Q:thm:quarter} needs no such trust.
