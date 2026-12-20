@@ -232,4 +232,132 @@ lemma binary_rect {p q a u : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) 
     obtain ⟨r1, r2⟩ := rect_unique cpq (by omega) (by omega) hX hY hm
     exact Prod.ext r1 r2
 
+/-! ## Kaplan's formula in rectangle coordinates -/
+
+lemma kaplan_val_rect {p q r a u : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (haq : a ≤ q)
+    (hup : u ≤ p) (hLL : a * p + u * q = p * q + 1) (k : ℕ) {τ X Y : ℕ} (hτ : τ < p * q)
+    (hX : X < q) (hY : Y < p) (hmod : q * Y + p * X ≡ τ [MOD p * q]) :
+    (if r * τ ≤ k then (cyclotomic (p * q) ℤ).coeff τ else 0) = rectF p q r u a k X Y := by
+  obtain ⟨hc, h1, h2⟩ := binary_rect hp hq hpq haq hup hLL hτ hX hY hmod
+  unfold rectF
+  rw [hc]
+  by_cases hXa : X < a
+  · rw [if_pos hXa]
+    by_cases hYu : Y < u
+    · rw [← h1 hXa hYu]
+      by_cases hg : r * τ ≤ k <;> simp [hg, hXa, hYu, not_le.2 hXa]
+    · simp [hXa, hYu, not_le.2 hXa]
+  · rw [if_neg hXa]
+    by_cases hYu : u ≤ Y
+    · have e : q * (Y - u) + p * (X - a) + 1 = τ := by
+        have := h2 (by omega) hYu
+        rw [Nat.mul_sub, Nat.mul_sub]
+        have c1 : q * u = u * q := mul_comm _ _
+        have c2 : p * a = a * p := mul_comm _ _
+        have b1 : q * u ≤ q * Y := Nat.mul_le_mul_left q hYu
+        have b2 : p * a ≤ p * X := Nat.mul_le_mul_left p (by omega)
+        omega
+      rw [e]
+      by_cases hg : r * τ ≤ k <;> simp [hg, hXa, hYu, not_lt.1 hXa]
+    · simp [hXa, hYu]
+
+/-- **Kaplan's formula in rectangle coordinates.** With a·p + u·q = pq + 1 and ρ·r ≡ 1 (mod p),
+the coefficient of Φ_pqr at k is Σ_{l<p} (F(X_l, Y_l) − F(X_l, Y_l − ρ)), where (X_l, Y_l) are
+the coordinates of the residue τ with r·τ + l ≡ k (mod pq). -/
+theorem kaplan_rect {p q r a u ρ : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) (haq : a ≤ q) (hup : u ≤ p)
+    (hLL : a * p + u * q = p * q + 1) (hρ : ρ * r ≡ 1 [MOD p]) (hρp : ρ < p) :
+    ∃ Xf Yf : ℕ → ℕ → ℕ,
+      (∀ k l, l < p → Xf k l < q ∧ Yf k l < p ∧
+        r * (q * Yf k l + p * Xf k l) + l ≡ k [MOD p * q]) ∧
+      ∀ k, (cyclotomic (p * q * r) ℤ).coeff k = ∑ l ∈ range p,
+        (rectF p q r u a k (Xf k l) (Yf k l)
+          - rectF p q r u a k (Xf k l) ((Yf k l + p - ρ) % p)) := by
+  haveI := Fact.mk hp
+  haveI := Fact.mk hq
+  haveI := Fact.mk hr
+  have cpq : Nat.Coprime p q := (Nat.coprime_primes hp hq).2 hpq
+  have cqr : Nat.Coprime q r := (Nat.coprime_primes hq hr).2 hqr
+  have hc := M17.coprime_r_pq p q r hpr hqr
+  obtain ⟨f, hf⟩ := M17.kaplan_exists p q r hc
+  have hpos : 0 < p * q := Nat.mul_pos hp.pos hq.pos
+  have hsum : p + q ≤ p * q := by nlinarith [hp.two_le, hq.two_le]
+  have huq : (u : ZMod p) * q = 1 := by
+    have := congrArg (Nat.cast : ℕ → ZMod p) hLL
+    push_cast at this
+    rw [ZMod.natCast_self] at this
+    simpa using this
+  have hap : (a : ZMod q) * p = 1 := by
+    have := congrArg (Nat.cast : ℕ → ZMod q) hLL
+    push_cast at this
+    rw [ZMod.natCast_self] at this
+    simpa using this
+  have hρ' : (ρ : ZMod p) * r = 1 := by
+    have := (ZMod.natCast_eq_natCast_iff _ _ _).2 hρ
+    push_cast at this
+    exact this
+  have coord : ∀ τ, q * (τ * u % p) + p * (τ * a % q) ≡ τ [MOD p * q] := by
+    intro τ
+    rw [← Nat.modEq_and_modEq_iff_modEq_mul cpq]
+    constructor
+    · apply (ZMod.natCast_eq_natCast_iff _ _ _).1
+      simp only [Nat.cast_add, Nat.cast_mul, ZMod.natCast_mod, ZMod.natCast_self, zero_mul,
+        add_zero]
+      linear_combination (τ : ZMod p) * huq
+    · apply (ZMod.natCast_eq_natCast_iff _ _ _).1
+      simp only [Nat.cast_add, Nat.cast_mul, ZMod.natCast_mod, ZMod.natCast_self, zero_mul,
+        zero_add]
+      linear_combination (τ : ZMod q) * hap
+  refine ⟨fun k l => f (k + p * q - l) * a % q, fun k l => f (k + p * q - l) * u % p, ?_, ?_⟩
+  · intro k l hl
+    refine ⟨Nat.mod_lt _ hq.pos, Nat.mod_lt _ hp.pos, ?_⟩
+    have h1 := ((coord (f (k + p * q - l))).mul_left r).trans (hf (k + p * q - l)).2
+    have h2 := h1.add_right l
+    rw [show k + p * q - l + l = k + p * q by omega] at h2
+    exact h2.trans (Nat.add_mod_right _ _)
+  · intro k
+    rw [M17.kaplan_formula p q r hpq hpr hqr f hf k]
+    apply Finset.sum_congr rfl
+    intro l hl
+    rw [Finset.mem_range] at hl
+    set τ := f (k + p * q - l) with hτ
+    set τ' := f (k + p * q - (l + q)) with hτ'
+    have e1 : M17.kaplanB p q r f k l
+        = rectF p q r u a k (τ * a % q) (τ * u % p) := by
+      rw [M17.kaplanB_alt p q r hc f hf k l (by omega)]
+      exact kaplan_val_rect hp hq hpq haq hup hLL k (hf _).1 (Nat.mod_lt _ hq.pos)
+        (Nat.mod_lt _ hp.pos) (coord _)
+    have e2 : M17.kaplanB p q r f k (l + q)
+        = rectF p q r u a k (τ' * a % q) (τ' * u % p) := by
+      rw [M17.kaplanB_alt p q r hc f hf k (l + q) (by omega)]
+      exact kaplan_val_rect hp hq hpq haq hup hLL k (hf _).1 (Nat.mod_lt _ hq.pos)
+        (Nat.mod_lt _ hp.pos) (coord _)
+    have hn : k + p * q - l = (k + p * q - (l + q)) + q := by omega
+    have m1 := (hf (k + p * q - (l + q))).2
+    have m2 := (hf (k + p * q - l)).2
+    rw [hn] at m2
+    rw [← hn] at m2
+    -- the X coordinate does not change
+    have eX : τ' * a % q = τ * a % q := by
+      have a1 : r * τ' ≡ k + p * q - (l + q) [MOD q] := m1.of_mul_left p
+      have a2 : r * τ ≡ k + p * q - l [MOD q] := m2.of_mul_left p
+      rw [hn] at a2
+      have a3 : k + p * q - (l + q) + q ≡ k + p * q - (l + q) [MOD q] := Nat.add_mod_right _ _
+      have a4 : r * τ' ≡ r * τ [MOD q] := a1.trans (a2.trans a3).symm
+      exact (Nat.ModEq.cancel_left_of_coprime cqr a4).mul_right a
+    -- the Y coordinate moves back by ρ
+    have eY : τ' * u % p = (τ * u % p + p - ρ) % p := by
+      have b1 := (ZMod.natCast_eq_natCast_iff _ _ _).2 (m1.of_mul_right q)
+      have b2 := (ZMod.natCast_eq_natCast_iff _ _ _).2 (m2.of_mul_right q)
+      have hcast : ((k + p * q - l : ℕ) : ZMod p) = ((k + p * q - (l + q) : ℕ) : ZMod p) + q := by
+        rw [← Nat.cast_add]; exact congrArg _ hn
+      rw [Nat.cast_mul] at b1 b2
+      rw [hcast] at b2
+      apply (ZMod.natCast_eq_natCast_iff' _ _ _).1
+      rw [Nat.cast_sub (by omega)]
+      simp only [Nat.cast_add, Nat.cast_mul, ZMod.natCast_mod, ZMod.natCast_self, add_zero]
+      linear_combination (-(ρ : ZMod p)) * huq - (ρ : ZMod p) * u * (b2 - b1)
+        + (u : ZMod p) * ((τ : ZMod p) - τ') * hρ'
+    rw [e1, e2, eX, eY]
+
 end QuaternaryBound
