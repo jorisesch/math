@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\nrm}[1]{\lVert #1\rVert}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\Sel}{\mathrm{Sel}}
+
+\title{The height of four-prime cyclotomic polynomials:\\ $A(pqrs)\le\frac{7}{30}\,p^3q$}
+\author{Joris Esch}
+\date{December 20, 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For primes $p<q<r<s$ we prove that every coefficient $a$ of the cyclotomic polynomial
+$\Phi_{pqrs}$ satisfies $30|a|\le 7p^3q$, that is, $A(pqrs)\le\frac7{30}\,p^3q$. The order
+$p^3q$ is known to be optimal. The best constant known before was $\frac23$, which follows from
+Bzd\k{e}ga's reduction of the four-prime case to the three-prime case together with the bound
+$A(pqr)\le\frac23p$ of Zhao--Zhang and Juran, Moree, Riekert, Schmitz and V\"ollmecke. The proof
+writes twice a coefficient of $\Phi_{pqrs}$ as a signed sum of pairs of coefficients of
+$\Phi_{pqr}$, describes the coefficients of $\Phi_{pqr}$ through two arcs on the circle
+$\mathbb Z/p$ by Kaplan's lemma, and counts how many entries of a column of pairs can be large
+at the same time. This reduces the theorem to an inequality in $p$, $q$ and three residues
+modulo $p$, which we verify by computer: exactly for $p<101$, and by a certified bisection of a
+unit cube for $p\ge101$. The whole proof is checked in Lean~4 with Mathlib; the three finite
+computations, and those behind the value $M(3,5)=10$ that settles the case $(p,q)=(3,5)$, are
+run by Lean as compiled programs. The constant came down in several steps during our search
+($\frac23$, $\frac12$, $\frac13$, $\frac14$, $\frac7{30}$); an appendix tells that story.
+This work was done with the help of AI agents, as described at the end of the introduction.
+\end{abstract}
+
+\section{Introduction}
+
+Write $\Phi_n(x)=\sum_k a_n(k)x^k$ for the $n$-th cyclotomic polynomial and
+$A(n)=\max_k|a_n(k)|$ for its \emph{height}. Repeated prime factors and the prime $2$ change
+the coefficients only by the substitutions $x\mapsto x^m$ and $x\mapsto-x$, so the interesting
+case is $n$ odd and squarefree, and the basic parameter is the number of prime factors. For two
+primes all coefficients are $0$ or $\pm1$ (Migotti). For three primes $p<q<r$, Bang showed
+$A(pqr)\le p-1$, and the corrected Sister Beiter conjecture of Gallot and Moree~\cite{GM},
+$A(pqr)\le\frac23p$, was proved by Zhao and Zhang~\cite{ZZ} and written out in full by Juran,
+Moree, Riekert, Schmitz and V\"ollmecke~\cite{JMRSV}. For four primes $p<q<r<s$, Bloom~\cite{Bloom}
+proved $A(pqrs)\le p(p-1)(pq-1)$, and Bzd\k{e}ga~\cite{Bz12} reduced the four-prime case to the
+three-prime case:
+\[
+  A(pqrs)\le\varepsilon_3\,p^3q,\qquad \varepsilon_3=\sup_{p<q<r}\frac{A(pqr)}{p}.
+\]
+With $\varepsilon_3\le\frac23$ this gives $A(pqrs)\le\frac23p^3q$. The order $p^3q$ cannot be
+improved: Bzd\k{e}ga~\cite{Bz16} constructed primes with $A(pqrs)>(c_4-\epsilon)\,p^3q$,
+$c_4=\frac1{12}(\frac2\pi)^6\approx0.0055$. We are not aware of a published constant below
+$\frac23$; our search of the literature (arXiv, zbMATH, the papers citing~\cite{Bz12,Bz16,JMRSV})
+found none, but did not include MathSciNet.
+
+\begin{theorem}\label{thm:main}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $30\,|a|\le7\,p^3q$.
+\end{theorem}
+
+The best constant valid for all primes is at least $\frac2{27}\approx0.074$, because
+$A(3\cdot5\cdot71\cdot1039)=10=\frac2{27}\cdot3^3\cdot5$; and $M(3,5)=\max_{r,s}A(15rs)$ is exactly
+$10$ (Section~\ref{sec:verif}). So the best uniform constant lies in $[\frac2{27},\frac7{30}]$, and
+the limit superior of $A(pqrs)/p^3q$ as $p\to\infty$ lies in $[0.0055,\frac7{30}]$.
+
+\paragraph{The idea.} Bzd\k{e}ga's proof bounds a coefficient of $\Phi_{pqrs}$ by a sum of
+about $p^2q$ terms, each a coefficient of $\Phi_{pqr}$, and bounds each term by the height of
+$\Phi_{pqr}$. We improve this in three ways.
+\begin{enumerate}
+\item \emph{Halving} (Lemma~\ref{lem:pairing}). The coefficients of $\Phi_{pqrs}(1-x^{pqr})$ in
+each residue class modulo $pqr$ sum to zero. So a coefficient of $\Phi_{pqrs}$ is a partial sum
+of such a class, and also minus the complementary partial sum; adding the two gives twice the
+coefficient as a signed sum over the whole class. The terms then come in pairs
+$\pm T(\lo)\mp T(\hi)$ of coefficients of $\Phi_{pqr}$ whose indices differ by $d\,qr$ modulo
+$pqr$, where $d=\nrm{s^{-1}}$ is the distance of $s^{-1}\bmod p$ from $0$.
+\item \emph{Arcs} (Proposition~\ref{prop:arcs}). By Kaplan's lemma a coefficient $T(k)$ of
+$\Phi_{pqr}$ is a sum of $p$ terms in $\{-1,0,1\}$. A term of a given sign can only occur at
+positions on two arcs of the circle $\mathbb Z/p$, of lengths fixed by $q^{-1}$ and $r^{-1}$
+modulo $p$, and only if a size condition holds. This bounds a pair of coefficients by quantities
+that depend on $\lfloor k/qr\rfloor$ and on the arc lengths.
+\item \emph{Columns} (Proposition~\ref{prop:column}). The pairs come in columns of up to $q$
+pairs, whose lower indices agree modulo $p$ and are distinct modulo $q$. At a fixed position of
+an arc only few entries of a column can contribute, because the size condition then forces
+distinct values of a coordinate below a bound. So in every column many contributions are
+missing.
+\end{enumerate}
+Putting these together gives an explicit bound (Theorem~\ref{thm:reduction}) of the form
+$2A(pqrs)\le p\cdot\max_b\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)$ in terms of $p$, $q$, the
+Lam--Leung numbers $a,u$ of $\Phi_{pq}$ and the residues of $r^{-1}$ and $s^{-1}$ modulo $p$.
+Showing that the right side is at most $\frac7{15}p^3q$ is a finite problem for each $p$ and a
+problem about a piecewise polynomial function on a cube in the limit; we solve it by computer
+(Section~\ref{sec:finite}). Two pairs fail it, $(3,5)$ and $(5,7)$, and are treated separately.
+
+\paragraph{Formal proof.} Theorem~\ref{thm:main} is the Lean theorem
+\texttt{QuaternaryBound.\allowbreak quaternary\_bound\_\allowbreak seven\_thirty} in the
+repository \texttt{github.com/\allowbreak jorisesch/\allowbreak math}, folder \texttt{lean/},
+about Mathlib's \texttt{Polynomial.\allowbreak cyclotomic}. It has no \texttt{sorry}. Besides the three standard axioms it
+depends on five computations run by \texttt{native\_decide}, which adds trust in Lean's compiler
+to trust in its kernel; see Section~\ref{sec:verif}. The weaker constant $\frac14$
+(Appendix~\ref{app:history}) is proved in Lean with no computation at all.
+
+\paragraph{Use of AI systems.} This work was done by the author with two AI agents, and the
+credit for it is the author's and theirs. The halving step, the pairing argument behind
+$\frac14$ and the column argument behind $\frac7{30}$ were found by Ada, an agent of the author
+built on a model of OpenAI, in an unpublished draft (\emph{A complementary sum for cyclotomic
+heights}, December 2026) written at the author's prompting. The diameter step behind $\frac12$,
+the Lean proofs, the computations and most of this text were done with Claude, a model of
+Anthropic. Every step was re-derived by hand and tested numerically before it was formalized,
+and every statement of this paper marked as checked in Lean is checked by Lean and does not rest
+on trust in either system. The results of others are attributed where they are used.
+
+\paragraph{Plan.} Section~\ref{sec:prelim} collects known facts. Sections~\ref{sec:pairing}
+to~\ref{sec:columns} prove the reduction, Section~\ref{sec:finite} the finite inequality, and
+Section~\ref{sec:proof} the theorem. Section~\ref{sec:verif} describes the formal proof.
+Appendix~\ref{app:history} tells how the constant fell from $\frac23$ to $\frac7{30}$.
+
+\section{Notation and known facts}\label{sec:prelim}
+
+Throughout, $p<q$ are odd primes and $r\ne s$ are primes different from $p$ and $q$. (The
+reduction in Sections~\ref{sec:pairing}--\ref{sec:columns} does not need $q<r<s$.) Put
+\[
+  Q=qr,\qquad m=pqr=pQ,\qquad D=\varphi(m)=(p-1)(q-1)(r-1),\qquad T(k)=a_m(k),
+\]
+with $T(k)=0$ for $k<0$ and $k>D$. Note $D+Q<m$. For $x$ prime to $p$ let
+$\nrm{x}=\min(\bar x,p-\bar x)$ where $\bar x\in[1,p)$ represents $x^{-1}\bmod p$. Let
+\[
+  u\equiv q^{-1}\pmod p,\ 0<u<p,\qquad a=\frac{pq+1-uq}{p},\qquad\text{so } ap+uq=pq+1,\ 0<a<q,
+\]
+and $\rho\equiv r^{-1}$, $t\equiv s^{-1}\pmod p$ with $0<\rho,t<p$, $B=\nrm{r}=\min(\rho,p-\rho)$
+and $d=\nrm{s}=\min(t,p-t)$. Since $\Phi_{pqrs}$ is symmetric in $r$ and $s$ we may and do
+assume $d\le B$. Note $1\le d\le B\le\frac{p-1}2$.
+
+\begin{lemma}[product identity]\label{lem:product}
+$\Phi_{pqrs}(x)\,(1-x^m)=\Phi_m(x^s)\cdot\Phi_{pq}(x)\cdot\Phi_p(x^r)\cdot(1-x^Q)$.
+\end{lemma}
+
+\begin{proof}
+For a prime $\ell\nmid n$, $\Phi_n(x^\ell)=\Phi_{n\ell}(x)\Phi_n(x)$. Apply this to
+$\Phi_m(x^s)$, $\Phi_{pq}(x^r)$ and $\Phi_p(x^q)$, and use $\Phi_p(x)(x-1)=x^p-1$.
+\end{proof}
+
+\begin{lemma}[Lam--Leung~\cite{LL}]\label{lem:LL}
+$\displaystyle\Phi_{pq}(x)=\sum_{i<a}\sum_{j<u}x^{ip+jq}-\sum_{i<q-a}\sum_{j<p-u}x^{1+ip+jq}.$
+In coordinates: write a residue $\tau$ modulo $pq$ as $\tau\equiv pX+qY$ with $0\le X<q$,
+$0\le Y<p$, and let $\tau^\circ\in[0,pq)$ be its representative. Then $a_{pq}(\tau^\circ)=1$ if
+$X<a$ and $Y<u$, and then $\tau^\circ=pX+qY$; $a_{pq}(\tau^\circ)=-1$ if $X\ge a$ and $Y\ge u$,
+and then $\tau^\circ=1+p(X-a)+q(Y-u)$; and $a_{pq}(\tau^\circ)=0$ otherwise.
+\end{lemma}
+
+\begin{lemma}[Kaplan~\cite{Kap}]\label{lem:kaplan}
+For $k\ge0$ and $0\le l<p+q$ let $f(l)\in[0,pq)$ be the residue with $r f(l)+l\equiv k\pmod{pq}$.
+Then
+\[
+  T(k)=\sum_{l=0}^{p-1}\Bigl(a^*_{pq}(f(l))-a^*_{pq}(f(l+q))\Bigr),\qquad
+  a^*_{pq}(j)=\begin{cases}a_{pq}(j)& rj\le k,\\0&\text{otherwise.}\end{cases}
+\]
+\end{lemma}
+
+\begin{lemma}[steps of length $Q$]\label{lem:step}
+$|T(k+NQ)-T(k)|\le2N$ for all $k$ and $N\ge0$. Hence $|T(k)|\le2N$ if $k<NQ$, and
+$|T(k)|\le2N$ if $k+(N+1)Q\ge m$.
+\end{lemma}
+
+\begin{proof}
+It suffices to take $N=1$. We have
+$\Phi_m(x)(1-x^Q)=\Phi_{qr}(x^p)(1+x+\dots+x^{q-1})(1-x^r)$. The coefficient of $x^k$ in
+$\Phi_{qr}(x^p)(1+\dots+x^{q-1})$ is a difference of two partial sums of the coefficients of
+$\Phi_{qr}$; each partial sum is $0$ or $1$ (it counts representations $iq+jr$ of its index,
+at most one below $qr$, and equals $\Phi_{qr}(1)=1$ from $\varphi(qr)$ on). So these
+coefficients lie in $\{-1,0,1\}$ and the factor $1-x^r$ at most doubles them. The other two
+statements follow by adding steps from $T=0$ below $0$ and above $D$, using $D<m-Q$.
+\end{proof}
+
+\begin{lemma}[Bzd\k{e}ga's caps~\cite{Bz10}]\label{lem:caps}
+There are integers $U,V\ge B$ with $-V\le T(k)\le U$ for all $k$ and $U+V\le p$. In particular
+$|T(k)|\le p-B$.
+\end{lemma}
+
+\begin{proof}
+Bzd\k{e}ga~\cite{Bz10} gives explicit upper bounds $U_0$ for the largest and $V_0$ for minus the
+smallest coefficient of $\Phi_{pqr}$ in terms of $\nrm q$ and $\nrm r$; a case check on his
+formulas shows $\max(U_0,B)+\max(V_0,B)\le p$. Take $U=\max(U_0,B)$, $V=\max(V_0,B)$.
+\end{proof}
+
+\begin{lemma}[palindromy]\label{lem:palin}
+For $n\ge2$, $a_n(k)=a_n(\varphi(n)-k)$ for $0\le k\le\varphi(n)$.
+\end{lemma}
+
+\section{The pairing formula}\label{sec:pairing}
+
+\begin{lemma}[pairing formula]\label{lem:pairing}
+Expand $\Phi_{pq}(x)\Phi_p(x^r)$ by Lemma~\ref{lem:LL} into a list of signed monomials
+$\epsilon_\mu x^{e_\mu}$ ($\epsilon_\mu=\pm1$, repetitions allowed). Fix $n\ge0$. For each $\mu$
+there are unique $f_\mu,g_\mu\in[0,m)$ with
+\[
+  sf_\mu+e_\mu\equiv n,\qquad sg_\mu+e_\mu+Q\equiv n\pmod m,
+\]
+and then $f_\mu\equiv g_\mu+tQ\pmod m$ and
+\[
+  2a_{pqrs}(n)=\sum_\mu\epsilon_\mu\bigl(\sigma_{f}T(f_\mu)-\sigma_{g}T(g_\mu)\bigr),
+\]
+where $\sigma_f=1$ if $sf_\mu+e_\mu\le n$ and $\sigma_f=-1$ otherwise, and likewise
+$\sigma_g=1$ if $sg_\mu+e_\mu+Q\le n$ and $-1$ otherwise.
+\end{lemma}
+
+\begin{proof}
+Let $F=\Phi_{pqrs}(1-x^m)$, with coefficients $F_N=a_{pqrs}(N)-a_{pqrs}(N-m)$. Over the
+residue class of $n$ modulo $m$ these telescope: $\sum_{N\le n}F_N=a_{pqrs}(n)$ and
+$\sum_{N>n}F_N=-a_{pqrs}(n)$. Hence $2a_{pqrs}(n)=\sum_{N\equiv n}\pm F_N$ with sign $+$ for
+$N\le n$ and $-$ for $N>n$. By Lemma~\ref{lem:product}, $F=\sum_\mu\epsilon_\mu x^{e_\mu}
+\Phi_m(x^s)(1-x^Q)$. The terms of $x^{e_\mu}\Phi_m(x^s)$ with exponent $\equiv n$ are the
+$T(f')x^{e_\mu+sf'}$ with $sf'\equiv n-e_\mu\pmod m$; since $s$ is a unit modulo $m$ and $T$
+vanishes outside $[0,D]\subset[0,m)$, only $f'=f_\mu$ can contribute. The same holds for the
+term $-x^{e_\mu+Q}\Phi_m(x^s)$. Finally $s(f_\mu-g_\mu)\equiv Q$ and $s\cdot tQ\equiv Q\pmod{pQ}$
+because $st\equiv1\pmod p$.
+\end{proof}
+
+\paragraph{Ordering a pair.} Let $\lo,\hi$ be $g_\mu,f_\mu$ if $d=t$ and $f_\mu,g_\mu$ if
+$d=p-t$. Then $\hi\equiv\lo+dQ\pmod m$, so either $\hi=\lo+dQ$ (the pair does not wrap) or
+$\hi=\lo+dQ-m$ (it wraps). Write $\sigma_\lo,\sigma_\hi$ for the corresponding signs and put
+$\eta=1$ if $d=p-t$, $\eta=-1$ if $d=t$. Then
+\begin{equation}\label{eq:pair}
+  2a_{pqrs}(n)=\eta\sum_\mu\epsilon_\mu\,\mathrm{sc}_T(\mu),\qquad
+  \mathrm{sc}_S(\mu)=\sigma_\lo S(\lo)-\sigma_\hi S(\hi)
+\end{equation}
+for any function $S$. We call the pair \emph{split} if it does not wrap and
+$\sigma_\lo=1$, $\sigma_\hi=-1$. If it does not wrap, then the exponent belonging to $\hi$ is
+larger than the one belonging to $\lo$ (for $d=p-t$ it exceeds it by $Q+sdQ$; for $d=t$ by
+$sdQ-Q>0$), so $\sigma_\hi=1$ implies $\sigma_\lo=1$: a pair that does not wrap is either split or
+has $\sigma_\lo=\sigma_\hi$.
+
+\paragraph{The lower half.} By Lemma~\ref{lem:palin} it suffices to bound $a_{pqrs}(n)$ for
+$2n\le\varphi(pqrs)=D(s-1)$. Then $\sigma_\lo=1$ implies $s\cdot\lo\le n<Ds/2$, so
+\begin{equation}\label{eq:lowhalf}
+  \sigma_\lo=1\ \Longrightarrow\ 2\,\lo\le D.
+\end{equation}
+
+\section{Arcs}\label{sec:arcs}
+
+\begin{definition}\label{def:arcs}
+Let $\lambda_A,\lambda_B\ge1$. A function $S:\mathbb N\to\mathbb Z$ \emph{has arcs
+$(\lambda_A,\lambda_B)$} if there are maps $w(k,l)\in[0,p)$ and $X(k,l)\in[0,q)$, for $k\ge0$
+and $0\le l<p$, such that
+\begin{enumerate}
+\item[(i)] $w(k,l)$ depends only on $k\bmod p$ and $l$, and $l\mapsto w(k,l)$ is injective;
+\item[(ii)] for fixed $l$, $X(k,l)$ determines $k\bmod q$;
+\item[(iii)] $S(k)$ is at most the number of $l<p$ that are \emph{occupied at $k$}: with $w=w(k,l)$
+and $X=X(k,l)$, either
+\[
+  \begin{aligned}
+  &\text{(A)}\quad X<a,\quad w<\lambda_A,\quad r\bigl(q(\lambda_A-1-w)+pX\bigr)\le k,\quad\text{or}\\
+  &\text{(B)}\quad X\ge a,\quad w<\lambda_B,\quad r\bigl(q(\lambda_B-1-w)+p(X-a)+1\bigr)\le k.
+  \end{aligned}
+\]
+\end{enumerate}
+We call $w$ the \emph{position} of $l$; it is counted back from the common end of two arcs of
+lengths $\lambda_A$ and $\lambda_B$, and $\lambda-1-w$ is its distance from the start of its arc.
+\end{definition}
+
+\begin{proposition}[arcs]\label{prop:arcs}
+There is $b\in\{u,p-u\}$ such that $T$ has arcs $(B,b)$ or $(b,B)$, and $-T$ has arcs
+$(B,p-b)$ or $(p-b,B)$.
+\end{proposition}
+
+\begin{proof}
+Write $f(l)\equiv pX_l+qY_l$ as in Lemma~\ref{lem:LL}. From $rf(l)\equiv k-l$ we get
+$Y_l\equiv(qr)^{-1}(k-l)\pmod p$ and $X_l\equiv(pr)^{-1}(k-l)\pmod q$, so $Y_l$ depends only on
+$k\bmod p$ and is injective in $l$, and $X_l$ determines $k\bmod q$ for fixed $l$. Since
+$f(l+q)\equiv f(l)-r^{-1}q$, its coordinates are $(X_l,Y_l-\rho)$. Let $F(X,Y)$ be the value
+$a^*_{pq}$ at the residue with coordinates $(X,Y)$; by Lemma~\ref{lem:LL},
+\[
+  F(X,Y)=[X<a][Y<u]\,[r(pX+qY)\le k]-[X\ge a][Y\ge u]\,[r(1+p(X-a)+q(Y-u))\le k],
+\]
+and Lemma~\ref{lem:kaplan} reads $T(k)=\sum_{l<p}\bigl(F(X_l,Y_l)-F(X_l,Y_l-\rho)\bigr)$. Each
+term lies in $\{-1,0,1\}$, so $T(k)$ is at most the number of terms equal to $1$, and $-T(k)$ at
+most the number equal to $-1$. The size conditions are monotone: they get weaker when $Y$
+decreases.
+
+Suppose first $\rho=B$, and consider a term $F(X,Y)-F(X,Y-B)$ (second argument modulo $p$).
+\begin{itemize}
+\item If it is $1$ and $X<a$, then $F(X,Y)=1$, so $Y<u$ and $r(pX+qY)\le k$. If $Y\ge B$ then
+$0\le Y-B<Y$ and $F(X,Y-B)=1$ by monotonicity, a contradiction. So $Y<B$, and with $w=B-1-Y$ this
+is condition (A) with $\lambda_A=B$.
+\item If it is $1$ and $X\ge a$, then $F(X,Y-B)=-1$: $Y'=(Y-B)\bmod p\ge u$ and the size
+condition holds at $Y'$. With $w=p-1-Y'<p-u$, $Y'-u=(p-u)-1-w$: condition (B) with
+$\lambda_B=p-u$.
+\item If it is $-1$ and $X<a$, then $F(X,Y-B)=1$: $Y'<u$ with its size condition; $w=u-1-Y'$
+gives (A) with $\lambda_A=u$.
+\item If it is $-1$ and $X\ge a$, then $F(X,Y)=-1$, so $Y\ge u$ with its size condition. If
+$Y\ge u+B$ then $Y-B\ge u$ and $F(X,Y-B)=-1$ by monotonicity, a contradiction. So
+$u\le Y<u+B$, and $w=u+B-1-Y$ gives (B) with $\lambda_B=B$.
+\end{itemize}
+In the first two cases $w\equiv B-1-Y$, in the last two $w\equiv u+B-1-Y\pmod p$; so for each
+sign the position is a fixed translate of $-Y_l$ and (i) holds. Thus $T$ has arcs $(B,p-u)$ and
+$-T$ has arcs $(u,B)$. If $\rho=p-B$, then $F(X,Y)-F(X,Y+B)=-\bigl(F(X,Y')-F(X,Y'-B)\bigr)$
+with $Y'=Y+B$, and the same argument with the signs exchanged shows that $T$ has arcs $(u,B)$
+and $-T$ has arcs $(B,p-u)$. Take $b=p-u$ in the first case and $b=u$ in the second.
+\end{proof}
+
+\begin{corollary}\label{cor:one}
+If $S$ has arcs $(\lambda_A,\lambda_B)$, let $L=\max(\lambda_A,\lambda_B)$ and
+$h=|\lambda_A-\lambda_B|$. Then $S(k)\le L$ and $S(k)\le\lfloor k/Q\rfloor+1+h$ for all $k$.
+\end{corollary}
+
+\begin{proof}
+The occupied positions are distinct and lie in $[0,L)$. The size condition gives
+$rq(\lambda-1-w)\le k$, so $w\ge\lambda-1-\lfloor k/Q\rfloor$ on each arc; hence the occupied
+positions lie in $[\min(\lambda_A,\lambda_B)-1-\lfloor k/Q\rfloor,\,L)$.
+\end{proof}
+
+\section{Caps for a pair}\label{sec:caps}
+
+\begin{lemma}\label{lem:pairfloor}
+Let $S,S'$ satisfy $S(k)\le\lfloor k/Q\rfloor+1+h$ and $S'(k)\le\lfloor k/Q\rfloor+1+h'$ for
+all $k$, be palindromic on $[0,D]$ and vanish above $D$. If $\lo,\hi\in[0,m)$ and
+$\hi\equiv\lo+dQ\pmod m$, then $S(\lo)+S'(\hi)\le p-d+h+h'$.
+\end{lemma}
+
+\begin{proof}
+Note $\lfloor D/Q\rfloor\le p-2$. If $\hi=\lo+dQ$ and $\hi\le D$, use the bound at $\lo$ and,
+after reflecting, at $D-\hi$: $\lfloor\lo/Q\rfloor+\lfloor(D-\lo-dQ)/Q\rfloor\le\lfloor D/Q\rfloor-d
+\le p-2-d$. If $\hi>D$ then $S'(\hi)=0$ and $\lfloor\lo/Q\rfloor\le p-1-d$. If
+$\hi=\lo+dQ-m$ and $\lo\le D$, reflect at $\lo$ instead: $\lfloor(D-\hi-(p-d)Q)/Q\rfloor+
+\lfloor\hi/Q\rfloor\le d-2$, and the sum is at most $d+h+h'\le p-d+h+h'$ since $2d\le p$. If
+$\lo>D$ then $S(\lo)=0$ and $\lfloor\hi/Q\rfloor\le d-1$.
+\end{proof}
+
+Fix $b\in\{u,p-u\}$ and let $S$ have arcs $\{b,B\}$ (in either order) and $-S$ arcs
+$\{p-b,B\}$. Define
+\[
+  L=\max(b,B),\quad h=|b-B|,\quad M=\min(L,p-B),\quad H=\max\bigl(|b-B|,\,|p-b-B|\bigr),
+\]
+\[
+  C_1=\min(2M,\ p-d+2h),\qquad C_0=\min(2d,\ p-d+2H).
+\]
+Note $d\le B\le M\le L$ and $C_0\le2d\le L+M$.
+
+\begin{lemma}[caps]\label{lem:paircaps}
+Let $|S|\le p-B$ and $S=\pm T$. For a pair of the pairing formula with $2n\le D(s-1)$:
+\begin{enumerate}
+\item if it is split, then $\mathrm{sc}_S=S(\lo)+S(\hi)\le S(\lo)+M$ and $\mathrm{sc}_S\le C_1$;
+\item otherwise $\mathrm{sc}_S\le C_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $S(\hi)\le M$ by Corollary~\ref{cor:one} and the cap, and the same for $S(\lo)$, so
+$\mathrm{sc}_S\le2M$; Lemma~\ref{lem:pairfloor} with $S'=S$ gives $\mathrm{sc}_S\le p-d+2h$. (2)
+If the pair does not wrap, then $\sigma_\lo=\sigma_\hi$, so $|\mathrm{sc}_S|=|S(\hi)-S(\lo)|\le2d$
+by Lemma~\ref{lem:step}; and $\mathrm{sc}_S$ is $S(\lo)+(-S)(\hi)$ or $(-S)(\lo)+S(\hi)$, so
+Lemma~\ref{lem:pairfloor} (with $h,h'$ the differences of the arc lengths of $S$ and $-S$) gives
+$\mathrm{sc}_S\le p-d+h+h'\le p-d+2H$. If the pair wraps, let $N=\lfloor\hi/Q\rfloor+1\le d$.
+Then $|T(\hi)|\le2N$ and, since $\lo+(d-N+1)Q\ge m$, $|T(\lo)|\le2(d-N)$ by
+Lemma~\ref{lem:step}, so $|\mathrm{sc}_S|\le2d$ whatever the signs. Each of $\sigma_\lo S$ and
+$-\sigma_\hi S$ is $S$ or $-S$, so both satisfy the floor bound with $H$, and
+Lemma~\ref{lem:pairfloor} gives $\mathrm{sc}_S\le p-d+2H$.
+\end{proof}
+
+\section{Columns}\label{sec:columns}
+
+The monomials of Lemma~\ref{lem:LL}, multiplied by $\Phi_p(x^r)=\sum_{l<p}x^{lr}$, are
+$x^{ip+jq+lr}$ ($i<a$, $j<u$, $l<p$) with sign $+$ and $x^{1+ip+jq+lr}$ ($i<q-a$, $j<p-u$, $l<p$)
+with sign $-$. A \emph{column} is the set of monomials of one sign with the same $j$ and $l$; so
+there are $pu$ positive columns of $W=a$ monomials and $p(p-u)$ negative columns of $W=q-a$
+monomials. In a column the exponents are $e_0+ip$, $i<W$.
+
+\begin{lemma}\label{lem:colcongr}
+In a column, the lower indices $\lo_i$ of the pairs agree modulo $p$ and are pairwise distinct
+modulo $q$.
+\end{lemma}
+
+\begin{proof}
+$s\,\lo_i+e_0+ip+c\equiv n\pmod m$ with $c\in\{0,Q\}$ fixed. Modulo $p$ this fixes $s\,\lo_i$.
+Modulo $q$, $\lo_i\equiv\lo_{i'}$ gives $p(i-i')\equiv0$, so $i=i'$ as $|i-i'|<W\le q$.
+\end{proof}
+
+For $t\ge0$ let
+\[
+  A_t=\Bigl\lfloor\frac{q\,(\frac{p-1}2-t)_++\frac{p+1}2}{p}\Bigr\rfloor,\qquad
+  \mathrm{cnt}(w)=[w<b]\,A_{b-1-w}+[w<B]\,A_{B-1-w}.
+\]
+If $r(qt+pX+e)\le k$ with $e\ge0$ and $2k\le D$, then $X<A_t$: indeed $qt+pX<\frac{(p-1)(q-1)}2$,
+which rearranges to this.
+
+\begin{definition}\label{def:J}
+A set $\Sel\subseteq[0,L)$ of positions is \emph{admissible} if $|\Sel|+C_0\le L+M$. For such a
+set and $W\ge0$ put
+\[
+  J(b,W)=J(b,W;\Sel)=\min\Bigl(W\max(C_0,C_1),\ W(L+M)-\sum_{w\in\Sel}\bigl(W-\mathrm{cnt}(w)\bigr)_+\Bigr).
+\]
+\end{definition}
+
+\begin{proposition}[column bound]\label{prop:column}
+Let $S=\pm T$ have arcs $\{b,B\}$ and $-S$ arcs $\{p-b,B\}$, and let $2n\le D(s-1)$. For a
+column of $W$ pairs and every admissible $\Sel$, $\sum_{i<W}\mathrm{sc}_S(i)\le J(b,W;\Sel)$.
+\end{proposition}
+
+\begin{proof}
+Every pair scores at most $\max(C_0,C_1)$ by Lemma~\ref{lem:paircaps}, which gives the first
+term. For the second, let $P_i\subseteq[0,L)$ be the set of occupied positions at $\lo_i$ for $S$,
+so $S(\lo_i)\le|P_i|$, and put $\iota(i,w)=0$ if pair $i$ is split and $w\in P_i$, and
+$\iota(i,w)=1$ otherwise. If pair $i$ is split, Lemma~\ref{lem:paircaps} gives
+\[
+  \mathrm{sc}_S(i)\le|P_i|+M\le L+M-\#\{w\in\Sel:w\notin P_i\}=L+M-\sum_{w\in\Sel}\iota(i,w),
+\]
+since $P_i$ and $\Sel\setminus P_i$ are disjoint subsets of $[0,L)$. Otherwise
+$\mathrm{sc}_S(i)\le C_0\le L+M-|\Sel|$ by admissibility. Summing,
+$\sum_i\mathrm{sc}_S(i)\le W(L+M)-\sum_{w\in\Sel}\sum_i\iota(i,w)$.
+
+It remains to show that, for each $w$, at most $\mathrm{cnt}(w)$ split pairs $i$ have $w\in P_i$.
+All $\lo_i$ agree modulo $p$ (Lemma~\ref{lem:colcongr}), so by (i) of Definition~\ref{def:arcs}
+the position $w$ belongs to the same $l$ for all of them. Their coordinates $X(\lo_i,l)$ are
+distinct by (ii), since the $\lo_i$ are distinct modulo $q$. A split pair has $\sigma_\lo=1$, so
+$2\lo_i\le D$ by~\eqref{eq:lowhalf}. If $w$ is occupied through (A), then $X<a$ and the size
+condition with $2\lo_i\le D$ gives $X<A_{\lambda_A-1-w}$; through (B), $X-a<A_{\lambda_B-1-w}$.
+So at most $A_{\lambda_A-1-w}+A_{\lambda_B-1-w}$ (each term present only if $w<\lambda$) split
+pairs occupy $w$, which is $\mathrm{cnt}(w)$.
+\end{proof}
+
+\begin{theorem}[reduction]\label{thm:reduction}
+Let $p<q$ be odd primes and $r\ne s$ primes different from $p,q$, with $\nrm s\le\nrm r$. Then
+\[
+  2\,A(pqrs)\le p\cdot\max_{b\in\{u,\,p-u\}}\Bigl(u\,J(b,a)+(p-u)\,J(p-b,\,q-a)\Bigr)
+\]
+for any choice of admissible selections in each $J$.
+\end{theorem}
+
+\begin{proof}
+Let $2n\le D(s-1)$ and let $b$ be as in Proposition~\ref{prop:arcs}. By~\eqref{eq:pair},
+$2\eta\,a_{pqrs}(n)=\sum_{\text{pos.\ col.}}\sum_i\mathrm{sc}_T(i)+\sum_{\text{neg.\ col.}}
+\sum_i\mathrm{sc}_{-T}(i)$. Proposition~\ref{prop:column} with $S=T$ (arcs $\{b,B\}$) on the
+positive columns and with $S=-T$ (arcs $\{p-b,B\}$) on the negative ones gives
+$2\eta a_{pqrs}(n)\le p\bigl(uJ(b,a)+(p-u)J(p-b,q-a)\bigr)$. Likewise
+$-2\eta a_{pqrs}(n)\le p\bigl(uJ(p-b,a)+(p-u)J(b,q-a)\bigr)$, which is the same expression for
+$p-b$. Palindromy covers $2n>D(s-1)$.
+\end{proof}
+
+\section{The finite inequality}\label{sec:finite}
+
+By Theorem~\ref{thm:reduction}, Theorem~\ref{thm:main} follows for $(p,q)$ once
+\begin{equation}\label{eq:finite}
+  15\bigl(u\,J(b,a)+(p-u)\,J(p-b,\,q-a)\bigr)\le7p^2q
+\end{equation}
+for both $b\in\{u,p-u\}$, all $1\le d\le B\le\frac{p-1}2$, and suitable admissible selections:
+then $2|a|\le\frac7{15}p^3q$. The left side depends only on $p$, $q$, $u$, $B$, $d$, $b$.
+
+\begin{proposition}\label{prop:finite}
+Inequality~\eqref{eq:finite} holds for all odd primes $p<q$ except $(p,q)=(3,5)$ and $(5,7)$.
+\end{proposition}
+
+\paragraph{Odd primes $p<101$.} Write $q=pK+\rho_0$ with $1\le\rho_0<p$; then $u$ is the
+inverse of $\rho_0$ modulo $p$, and
+\[
+  a=K(p-u)+a_0,\quad q-a=Ku+(\rho_0-a_0),\quad a_0=\frac{\rho_0(p-u)+1}p,
+\]
+\[
+  A_t=K\bigl(\tfrac{p-1}2-t\bigr)+\Bigl\lfloor\frac{\rho_0(\frac{p-1}2-t)+\frac{p+1}2}p\Bigr\rfloor
+\]
+for $t\le\frac{p-1}2$. So for fixed $(p,\rho_0,B,d,b)$ the width $W$, every count
+$\mathrm{cnt}(w)$ and every deficit $W-\mathrm{cnt}(w)$ is an affine function of $K$. We select the
+positions whose deficit is lexicographically positive as a pair (slope, intercept), at most
+$L+M-C_0$ of them with the largest deficits. Since $(x)_+\ge x$, each $J$ is then at most each of
+two affine functions of $K$: $W\max(C_0,C_1)$ and $W(L+M)-\sum_{\Sel}(W-\mathrm{cnt}(w))$. A
+program checks, for every odd prime $p<101$, every $\rho_0$, every $1\le d\le B\le\frac{p-1}2$
+and both $b$, that one of the four resulting affine combinations has the form $\alpha K+\beta$
+with $\alpha\le0$ and $\alpha K_0+\beta\le0$, where the combination is
+$15(uJ_1+(p-u)J_2)-7p^2q$. Here $K_0=1$, except $K_0=3$ for $(p,\rho_0)=(3,2)$ and $K_0=2$ for
+$(5,2)$. Every prime $q>p$ has $K\ge1$, and the only primes in the two exceptional classes with
+$K<K_0$ are $q=5$ for $p=3$ and $q=7$ for $p=5$. The check runs in about 12 seconds.
+
+\paragraph{Primes $p\ge101$.} Here we use a continuous relaxation. Since $q>p$,
+$A_t\le q\,(\frac12-\frac tp)_+$. Let $\ell=\min(b,B)$. As selection take two runs: the $x$
+positions $w\in[\ell,\ell+x)$, where only the longer arc is present and
+$\mathrm{cnt}(\ell+j)=A_{h-1-j}$, and the $y$ positions $w<y$, where both arcs are present and
+$\mathrm{cnt}(j)=A_{L-1-j}+A_{\ell-1-j}$; admissible if $x\le h$, $y\le\ell$ and
+$x+y\le L+M-C_0$. Summing the linear bounds, the deficits of the two runs are at least
+\[
+  q\Bigl(xW/q-x\bigl(\tfrac12-\tfrac hp\bigr)_+-\tfrac{x(x+1)}{2p}\Bigr)\quad\text{and}\quad
+  q\Bigl(yW/q-y\bigl[\bigl(\tfrac12-\tfrac Lp\bigr)_++\bigl(\tfrac12-\tfrac\ell p\bigr)_+\bigr]-\tfrac{y(y+1)}p\Bigr).
+\]
+Dividing by $pq$, everything depends on the normalized lengths $b/p$, $B/p$, $d/p$, the
+normalized widths $\omega=W/q$, and the normalized run lengths $\bar x=x/p$, $\bar y=y/p$, up
+to rounding errors of size $1/p\le\frac1{101}$. We choose $\bar x$ and $\bar y$ near the
+maximizers of these two concave quadratics, scaled down to fit the budget $L+M-C_0$, and obtain an
+explicit function $\hat J$ of a box of values of $(b/p,B/p,d/p)$ and of a bound $\omega$ on
+$W/q$ with $J(b,W)\le pq\,\hat J$. The widths satisfy $a/q\le\frac{p-u}p+\frac1{101^2}$ and
+$(q-a)/q\le\frac up$, and the weights are $\frac up$ and $\frac{p-u}p$. Inequality~\eqref{eq:finite}
+for all $p\ge101$ follows if, for every point $(\nu,\gamma,\delta)\in[0,\frac12]^3$ with
+$\delta\le\gamma$, where $\nu=\min(u,p-u)/p$, $\gamma=B/p$, $\delta=d/p$, the two weighted sums
+(for the two orientations of $b$) of the values of $\hat J$ are at most $\frac7{15}$. A program
+bisects the cube $[0,\frac12]^3$ along its widest side until on each box either $\gamma_{\max}<
+\delta_{\min}$ or the bound, evaluated with interval endpoints in exact rational arithmetic,
+is at most $\frac7{15}$. It finishes with $491{,}577$ boxes, at depth at most $28$, in about
+5 seconds.
+
+\paragraph{The exceptions.} For $(p,q)=(3,5)$ and $(5,7)$ inequality~\eqref{eq:finite} fails:
+there Theorem~\ref{thm:reduction} gives only $A(pqrs)\le0.2444\,p^3q$ and $A(pqrs)\le0.2371\,p^3q$,
+above $\frac7{30}\approx0.2333$. These two pairs are treated in Section~\ref{sec:proof}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $p<q<r<s$ be primes and $a$ a coefficient of $\Phi_{pqrs}$.
+
+\emph{$p=2$.} $\Phi_{2qrs}(x)=\Phi_{qrs}(-x)$, so $3|a|\le2q$ by the ternary bound, and
+$30|a|\le20q<56q=7\cdot2^3q$.
+
+\emph{$(p,q)=(3,5)$.} $|a|\le M(3,5)=10$ (Section~\ref{sec:verif}), and $300\le945=7\cdot27\cdot5$.
+
+\emph{$(p,q)=(5,7)$.} Exchange $r,s$ if needed so that $d\le B$. Here we compute the split pairs
+exactly. By Lemma~\ref{lem:kaplan}, $T(k)$ depends only on $R=r^{-1}\bmod35$, $Rk\bmod35$ and
+$\lfloor k/r\rfloor$, and in the lower half $\lfloor k/r\rfloor\le11$. A split pair is
+$T(\lo)+T(\lo+7dr)$, which is again a function of these data. A program checks, for each unit $R$
+modulo $35$ and each $1\le d\le\nrm{r}$, that all split pairs in the lower half lie in $[-4,5]$
+or all lie in $[-5,4]$. Every other pair is at most $2d\le4$ in size (Lemma~\ref{lem:paircaps}).
+Here $u=3$ and $a=3$, so $\Phi_{35}$ has $au=9$ coefficients $+1$ and $8$ coefficients $-1$, and
+the pairing formula gives $2|a|\le5\,(9\cdot5+8\cdot4)=385$. Then $30|a|\le5775<6125=7\cdot5^3\cdot7$.
+
+\emph{All other $(p,q)$ with $p$ odd.} Exchange $r,s$ if needed so that $\nrm s\le\nrm r$
+(this keeps $\Phi_{pqrs}$). Theorem~\ref{thm:reduction} and Proposition~\ref{prop:finite} give
+$2|a|\le\frac7{15}p^3q$. \qed
+
+\begin{remark}
+The proof uses $q<r<s$ only through $p<q$ and the case $(3,5)$. The reduction holds for any
+distinct primes $r,s\notin\{p,q\}$.
+\end{remark}
+
+\section{The formal proof}\label{sec:verif}
+
+Everything above is formalized in Lean~4 with Mathlib (toolchain \texttt{v4.38.0-rc1}, Mathlib
+commit \texttt{9f65929}), in \texttt{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/} of
+\texttt{github.com/jorisesch/math}, and builds in continuous integration.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean (folder \texttt{SevenThirty/} unless noted)\\
+\midrule
+Theorem~\ref{thm:main} & \texttt{quaternary\_bound\_seven\_thirty} (\texttt{Bound.lean})\\
+Lemma~\ref{lem:pairing}, columns & \texttt{lam\_pair}, \texttt{column\_congr} (\texttt{Lam.lean})\\
+Lemma~\ref{lem:LL}, \ref{lem:kaplan} in coordinates & \texttt{binary\_rect}, \texttt{kaplan\_rect} (\texttt{Arc.lean})\\
+Proposition~\ref{prop:arcs} & \texttt{ternary\_arcs} (\texttt{Arc.lean})\\
+Corollary~\ref{cor:one}, Lemma~\ref{lem:pairfloor} & \texttt{ArcSign.le\_max}, \texttt{le\_floor}, \texttt{pair\_floor} (\texttt{Pair.lean})\\
+Lemma~\ref{lem:palin} & \texttt{cyclotomic\_reverse} (\texttt{Reverse.lean})\\
+Lemma~\ref{lem:step}, \ref{lem:caps} & \texttt{ternary\_step}, \texttt{dt\_bzdega\_upper/lower} (\texttt{Quarter.lean})\\
+Proposition~\ref{prop:column} & \texttt{column\_bound} (\texttt{Column.lean}), \texttt{column\_pairs} (\texttt{Score.lean})\\
+Theorem~\ref{thm:reduction} & \texttt{column\_reduction} (\texttt{Reduction.lean})\\
+Proposition~\ref{prop:finite}, $p<101$ & \texttt{small\_good} (\texttt{Finite.lean}), check \texttt{checkP\_small}\\
+Proposition~\ref{prop:finite}, $p\ge101$ & \texttt{large\_good} (\texttt{Large.lean}), check \texttt{boxes\_ok}\\
+Case $(5,7)$ & \texttt{main57} (\texttt{Pair57.lean}), check \texttt{check57\_ok}\\
+Case $(3,5)$ & \texttt{Quaternary.M35\_upper}, checks \texttt{check35}, \texttt{check35s}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is trusted.} The finite checks are plain Lean programs without Mathlib
+(\texttt{lean/\allowbreak SevenThirtyChecker.lean} and \texttt{lean/\allowbreak QuatChecker.lean}), compiled to native
+code and run by \texttt{native\_decide}; their soundness lemmas (that a passing check implies
+the mathematical statement) are proved in the kernel. So Theorem~\ref{thm:main} depends on the
+three standard axioms \texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound} and on the
+correct compilation and evaluation of five programs: \texttt{checkP\_small} ($p<101$),
+\texttt{boxes\_ok} ($p\ge101$), \texttt{check57\_ok} ($(5,7)$), and \texttt{check35},
+\texttt{check35s} ($M(3,5)=10$). The constants $\frac12$, $\frac13$ and $\frac14$ of
+Appendix~\ref{app:history} use the standard axioms only.
+
+\paragraph{The value $M(3,5)=10$.} The theorem \texttt{Quaternary.M35} states that every
+coefficient of $\Phi_{15rs}$ for primes $5<r<s$ has absolute value at most $10$, with equality
+for $\Phi_{3\cdot5\cdot71\cdot1039}$ at $n=157039$. Its proof proves an exact formula for the
+coefficients of $\Phi_{pqrs}$ with both large primes free, reduces the bound by hand-checked lemmas
+to finitely many Farey cells independent of $r$ and $s$, and checks those (about one minute). It
+is described in the note \texttt{notes/quaternary-heights} of the repository.
+
+\section{Remarks}
+
+The reduction loses in several places: the caps $C_0,C_1$ use only one floor bound per index,
+the column count uses only the first coordinate, and the relaxation for $p\ge101$ uses linear
+bounds for $A_t$. For small $p$ the true heights are far below the bound: the largest known
+values are $A=10,14,22,26,34,38$ for $(p,q)=(3,5),(3,7),(3,11),(3,13),(3,17),(3,19)$ and $44$
+for $(5,7)$, between $0.2\,p^2q$ and $0.26\,p^2q$, against $\frac7{30}p^3q$. For large $p$ the truth is of order
+$p^3q$ by~\cite{Bz16}, with a constant between $0.0055$ and $\frac7{30}$.
+
+\appendix
+
+\section{How the bound fell}\label{app:history}
+
+The constant $\frac7{30}$ was not the first target. During our search, on 19 and 20 December
+2026, the constant in $A(pqrs)\le c\,p^3q$ came down in five steps, each checked in Lean before
+the next began. The times below are those of the commits to the repository (UTC).
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$c$ & idea & by & Lean theorem (\texttt{quaternary\_bound\dots}) & in Lean\\
+\midrule
+$\frac23$ & Bzd\k{e}ga's chain, $A(pqr)\le\frac23p$ & \cite{Bz12,JMRSV} & \texttt{quaternary\_bound} & Dec 19, 16:37\\
+$\frac12$ & diameter of $\Phi_{pqr}$ & Claude & \texttt{\dots\_half} & Dec 19, 19:15\\
+$\frac13$ & halving & Ada & \texttt{\dots\_third} & Dec 19, 21:38\\
+$\frac14$ & pairs & Ada & \texttt{\dots\_quarter} & Dec 19, 22:04\\
+$\frac7{30}$ & columns & Ada & \texttt{\dots\_seven\_thirty} & Dec 20, 01:39\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{$\frac23$: Bzd\k{e}ga's chain.} Divide Lemma~\ref{lem:product} by $1-x^m$ and group
+the factors as $G=\Phi_m(x^s)/(1-x^m)$, $\Phi_{pq}$ and $\Phi_p(x^r)(1-x^Q)$. Each coefficient of
+$G$ is $0$ or a single coefficient of $\Phi_m$ (two contributions would have indices differing
+by a multiple of $m>D$), so at most $\frac23p$ in size. By Lemma~\ref{lem:LL}, $\Phi_{pq}$ has
+$au$ coefficients $+1$ and $au-1$ coefficients $-1$, and $2au-1\le\frac{pq}2$ because
+$4\,ap\,uq\le(ap+uq)^2=(pq+1)^2$. The last factor has absolute coefficient sum $2p$. Together
+$A(pqrs)\le\frac23p\cdot\frac{pq}2\cdot2p=\frac23p^3q$. This is Bzd\k{e}ga's argument~\cite{Bz12}
+(Lemma~4, $\varepsilon_4\le\varepsilon_3$); with~\cite{JMRSV} it gives $\frac23$, a value that
+Bzd\k{e}ga already mentions conditionally. Our part was the Lean proof, which uses our Lean
+proof of $A(pqr)\le\frac23p$.
+
+\paragraph{$\frac12$: the diameter.} Take $G$ and $1-x^Q$ together: a coefficient of
+$G(1-x^Q)$ is a difference of two coefficients of $\Phi_m$ (or of one and $0$), so at most the
+\emph{diameter} of $\Phi_m$, the largest minus the smallest coefficient. By Bachman~\cite{Bach},
+or by Bzd\k{e}ga's two caps, the diameter is at most $p$, smaller than twice the height $\frac43p$.
+So $A(pqrs)\le p\cdot\frac{pq}2\cdot p=\frac12p^3q$.
+
+\paragraph{$\frac13$: halving.} The first half of Lemma~\ref{lem:pairing}: $2|a_{pqrs}(n)|$ is at
+most the sum of $|F_N|$ over the class of $n$, and for each monomial of $\Psi=\Phi_{pq}\Phi_p(x^r)
+(1-x^Q)$ only one coefficient of $\Phi_m$ enters that class. So $2A(pqrs)\le A(pqr)\,S(\Psi)$, where
+$S(\Psi)\le\frac{pq}2\cdot p\cdot2=p^2q$ is the absolute coefficient sum. With
+$A(pqr)\le\frac23p$ this is $A(pqrs)\le\frac13p^3q$. In Lean the step is \texttt{half\_step},
+stated for any factor in place of $\Phi_m$.
+
+\paragraph{$\frac14$: pairs.} The halving step and the diameter step gain in different places;
+Lemma~\ref{lem:pairing} combines them monomial by monomial. Lemma~\ref{lem:caps} gives
+caps $-V\le T\le U$ with $U+V\le p$ and $U,V\ge B\ge d$. A split pair $T(\lo)+T(\hi)$ lies in
+$[-2V,2U]$; any other pair is at most $2d$ in size by Lemma~\ref{lem:step} (and the wrap
+argument of Lemma~\ref{lem:paircaps}). So every pair lies in $[-2Y,2X]$ with $\{X,Y\}=\{U,V\}$,
+the same interval for all monomials, and
+$2|a|\le p\bigl(au\cdot2\max(X,Y)+(au-1)\cdot2\min(X,Y)\bigr)\le2p\bigl((au-1)p+p-\nrm q\bigr)$,
+which is at most $\frac12p^3q$ after a short computation with $ap+uq=pq+1$. So
+$A(pqrs)\le\frac14p^3q$.
+
+\paragraph{$\frac7{30}$: columns.} The bound $\frac14$ treats all $au$ positive monomials alike.
+The draft observed that the pairs of a column cannot all be large at once, because their lower
+indices are distinct modulo $q$ and large values need small indices; this is the argument of
+Sections~\ref{sec:arcs}--\ref{sec:finite}. Formalizing it took about three and a half hours
+after the $\frac14$ proof, most of it on the finite inequality.
+
+\paragraph{The lower side.} For comparison: Bzd\k{e}ga's examples give $0.0055$ as $p\to\infty$,
+and for a constant valid for all primes the exact values $M(3,5)=10$ and
+$M(3,7)=14=\frac2{27}\cdot3^3\cdot7$, both proved in Lean, give $\frac2{27}$. The gap $[\frac2{27},\frac7{30}]$ is
+open.
+
+\begin{thebibliography}{99}
+\bibitem{Bach} G.~Bachman, On the coefficients of ternary cyclotomic polynomials, J. Number
+Theory 100 (2003), 104--116.
+\bibitem{Bloom} D.~M.~Bloom, On the coefficients of the cyclotomic polynomials, Amer. Math.
+Monthly 75 (1968), 372--377.
+\bibitem{Bz10} B.~Bzd\k{e}ga, Bounds on ternary cyclotomic coefficients, Acta Arith. 144 (2010),
+5--16.
+\bibitem{Bz12} B.~Bzd\k{e}ga, On the height of cyclotomic polynomials, Acta Arith. 152 (2012),
+349--359; arXiv:1012.3897.
+\bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith. 173
+(2016), 133--140.
+\bibitem{GM} Y.~Gallot and P.~Moree, Ternary cyclotomic polynomials having a large coefficient,
+J. Reine Angew. Math. 632 (2009), 105--125.
+\bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz and J.~V\"ollmecke, A proof of the
+corrected Sister Beiter cyclotomic coefficient conjecture inspired by Zhao and Zhang,
+arXiv:2304.09250 (2023).
+\bibitem{Kap} N.~Kaplan, Flat cyclotomic polynomials of order three, J. Number Theory 127
+(2007), 118--126.
+\bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$, Amer. Math.
+Monthly 103 (1996), 562--564.
+\bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, Expo. Math. 40
+(2022), 469--494.
+\bibitem{ZZ} J.~Zhao and X.~Zhang, A proof of the corrected Beiter conjecture, arXiv:0910.2770
+(2009).
+\end{thebibliography}
+\end{document}
