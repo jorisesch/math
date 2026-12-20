@@ -56,4 +56,24 @@ theorem not_flat_of_ternary {p q r s t n : ℕ} (hp : p.Prime) (hq : q.Prime) (h
   rw [h] at this
   omega
 
+/-- One level up, the low coefficients are those of `-ψ_M` (Moree). -/
+theorem coeff_low {M t n : ℕ} (hM : 2 ≤ M) (ht : t.Prime) (htM : ¬ t ∣ M) (hnt : n < t)
+    (hnM : n < M) : (cyclotomic (M * t) ℤ).coeff n = - (psi M).coeff n := by
+  have h := class_formula hM ht htM 0 n hnt
+  rw [Nat.mul_zero, Nat.zero_add] at h
+  rw [h, sum_range_one, Nat.sub_zero, Nat.mul_zero, Nat.zero_add, Nat.mod_eq_of_lt hnM,
+    cyclotomic_coeff_zero ℤ (by omega)]
+  ring
+
+/-- If `ψ_M` has a coefficient of absolute value `≥ 2` at an index below `t`, then
+`Φ_{Mt}` is not flat. For `M = pqrs` this reduces flatness of `Φ_{pqrst}`, for large `t`, to
+flatness of `ψ_{pqrs} = Φ_{pqr}(X) Φ_{pq}(X^s) Φ_p(X^{rs}) (X^{qrs} - 1)`. -/
+theorem not_flat_of_psi {M t n : ℕ} (hM : 2 ≤ M) (ht : t.Prime) (htM : ¬ t ∣ M) (hnt : n < t)
+    (hnM : n < M) (h2 : 2 ≤ |(psi M).coeff n|) :
+    ¬ ∀ k, |(cyclotomic (M * t) ℤ).coeff k| ≤ 1 := by
+  intro hflat
+  have := hflat n
+  rw [coeff_low hM ht htM hnt hnM, abs_neg] at this
+  omega
+
 end Quinary

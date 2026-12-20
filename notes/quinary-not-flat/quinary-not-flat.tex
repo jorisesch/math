@@ -26,7 +26,10 @@ factors is flat, and proved it for $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr
 $t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$, apart from one subcase: if
 $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, then $\Phi_{pqrst}$ has a coefficient
 equal to $\pm2$, unless $p=3$, $q\equiv2\pmod3$ and $r<4q$. The proof is elementary and short,
-and it is checked in \Lean~4 with Mathlib. The general conjecture stays open.
+and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
+conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
+is already not flat below index $s$. The general conjecture stays open, and the last section
+says exactly which cases are missing and why our method does not reach them.
 \end{abstract}
 
 \paragraph{Use of AI systems.} The family, the proof and the \Lean\ formalization were found
@@ -150,21 +153,49 @@ This is not new mathematics; we record it because it settles most bases at once.
 
 \section{What remains open}
 
-After the two results, the open cases are those where $\Phi_{pqr}$ is flat, or has its first
-coefficient $\pm2$ at an index $\ge s$, and the residues of $s$ and $t$ are not both $\pm1$.
-
+Elder's conjecture in general remains open, and we want to be exact about how far the two
+results are from it. Split the bases by the three smallest primes.
 \begin{itemize}
-\item The subcase $p=3$, $q\equiv2\pmod3$, $q<r<4q$ of the family above. Low-index witnesses
-of the kind used here do not reach it; the first nonzero values of the short sum sit deeper.
-\item Elder's conjecture in general. For a fixed base $pqrs$ the coefficients of $\Phi_{pqrst}$
-depend only on $t\bmod pqrs$ (for $t>pqrs$), and the witnesses for other residues come from
-returns of a rotation by $t$ into a short interval; their depth grows with $s$, so we see no
-uniform low-index argument. Two other conjectures of Elder, his classification of flat
+\item \emph{$\Phi_{pqr}$ not flat, first coefficient $\pm2$ at an index $n_0<s$.} Settled by
+the inheritance result, for all $t$.
+\item \emph{$\Phi_{pqr}$ not flat, $s\le n_0$.} Open in general.
+\item \emph{$\Phi_{pqr}$ flat.} Settled only for $s\equiv\pm1\pmod{pqr}$, $t\equiv\pm1\pmod{pqrs}$
+(Theorem~\ref{thm:main}, up to its exceptional subcase). Open otherwise.
+\end{itemize}
+One more reduction is formal (\texttt{Quinary.not\_flat\_of\_psi}): since
+$a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not flat whenever
+\[\psi_{pqrs}=\Phi_{pqr}(X)\,\Phi_{pq}(X^s)\,\Phi_p(X^{rs})\,(X^{qrs}-1)\]
+has a coefficient $\pm2$ at an index below $t$. On the $2053$ bases with $pqrs<10^5$ this
+product is flat for $101$ bases, and in $100$ of them $\Phi_{pqr}$ is flat. For a flat
+$\Phi_{pqr}$ the product was flat for $100$ of the $460$ values of $s$ in range, mostly the
+larger ones. (This is a computation, not a theorem.) So the hard core of the conjecture is: \emph{$\Phi_{pqr}$ flat, with two free
+primes $s$ and $t$ in arbitrary residue classes.}
+
+We do not know how to prove that case, for two reasons.
+\begin{itemize}
+\item The flat $\Phi_{pqr}$ are themselves not classified, as far as we know. A proof would
+have to use only flatness of $\Phi_{pqr}$, or work for every $\Phi_{pqr}$.
+\item There is no bounded-depth witness. For $n<st$ and $m'=pqr$ one has
+\[ \Phi_{m'st}(X)\equiv\frac{\Phi_{m'}(X)}{\Phi_{m'}(X^s)\,\Phi_{m'}(X^t)}\pmod{X^{st}},\qquad
+ a_{m'st}(n)=\sum_{i+sj+tk=n} a_{m'}(i)\,h_j\,h_k, \]
+where $h$ are the coefficients of $1/\Phi_{m'}$ (periodic modulo $m'$, equal to those of
+$-\psi_{m'}$). Each $N<st$ is $sj+tk$ in at most one way, so $a_{m'st}(n)$ is a sum over the
+elements of the numerical semigroup $\langle s,t\rangle$ in the window $[n-\varphi(m'),n]$.
+Those elements are the returns of a rotation by $s/t$ to a short interval, and the first place
+where two contributions of equal sign meet moves deeper as the continued fraction of $s/t$
+varies. The residues $\pm1$ are exactly the case where this structure is trivial. We checked
+the formula numerically on four examples.
+\end{itemize}
+Two further approaches we tried do not work: a mean-square count (in the families of Elder
+type coefficients $\pm2$ are too rare to be detected on average), and a size bound on the unit
+$\psi_m(\zeta^w)/\psi_m(\zeta)$ that governs the residue class of $t$ (its conjugates are far
+too small to contradict flatness).
+
+Finally, a conditional remark. Two other conjectures of Elder, his classification of flat
 $\Phi_{pqrs}$ ($q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$) and
 $A(n)>1\Rightarrow A(n\ell)>1$, would together with his Theorem~50 imply the full conjecture:
-$\Phi_{pqrst}$ flat would force $\Phi_{pqrs}$ and $\Phi_{pqrt}$ flat, hence
-$t\equiv\pm1\pmod{pqr}$ and $\pmod{pqs}$, hence $t\equiv\pm1\pmod{pqrs}$.
-\end{itemize}
+$\Phi_{pqrst}$ flat would force $\Phi_{pqrs}$, $\Phi_{pqrt}$ and $\Phi_{pqst}$ flat, hence
+$t\equiv\pm1$ modulo $pqr$ and modulo $pqs$, hence $t\equiv\pm1\pmod{pqrs}$.
 
 \begin{thebibliography}{9}
 \bibitem{elder} S.~Elder, \emph{Flat cyclotomic polynomials: a new approach},
