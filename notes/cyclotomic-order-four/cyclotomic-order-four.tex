@@ -291,13 +291,13 @@ height bound of Section~\ref{sec:quaternary}.
 \midrule
 $S(\Phi_p)$ & $=p$ & & \\
 $S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \texttt{lam\_leung\_\allowbreak count} \\
-$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & no \\
+$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & \texttt{ternary\_\allowbreak mass} \\
 $S(\Phi_{pqrs})$ & $\le\frac7{30}p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak seven\_\allowbreak thirty} \\
 \midrule
 $S(\Psi_p)$ & $=2$ & & \\
 $S(\Psi_{pq})$ & $=2p$ & $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$ & \\
 $S(\Psi_{pqr})$ & $\le p^2q$ & $\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ & inside \texttt{quaternary\_\allowbreak bound} \\
-$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & no \\
+$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & \texttt{psi\_\allowbreak four} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -827,6 +827,108 @@ programs (\texttt{SevenThirtyChecker.lean}) that Lean compiles and runs
 So Theorem~\ref{thm:seventhirty} depends, besides the three standard axioms, on the compiler's
 evaluation of these programs and of the two behind $M(3,5)=10$; everything else is checked by
 the kernel. The constant $\frac14$ of Theorem~\ref{Q:thm:quarter} needs no such trust.
+
+
+\section{Orders five and six}\label{sec:higher}
+
+The bounds of this section are not new ideas: they are Bzd\k{e}ga's chain from~\cite{Bz12},
+with the halving step (Lemma~\ref{Q:lem:halving}) and the constant $\frac7{30}$
+(Theorem~\ref{thm:seventhirty}) put in. We formalized the chain in Lean so that the constants
+for five and six primes are checked as well. Because they use Theorem~\ref{thm:seventhirty},
+they rest on the same three compiled computations.
+
+\begin{theorem}[in Lean, with the computations of Theorem~\ref{thm:seventhirty}]\label{thm:five}
+For primes $p<q<r<s<t$, every coefficient $a$ of $\Phi_{pqrst}$ satisfies
+$135\,|a|\le7\,p^7q^3r$.
+\end{theorem}
+
+\begin{theorem}[in Lean, with the computations of Theorem~\ref{thm:seventhirty}]\label{thm:six}
+For primes $p<q<r<s<t<u$, every coefficient $a$ of $\Phi_{pqrstu}$ satisfies
+$18225\,|a|\le49\,p^{15}q^7r^3s$.
+\end{theorem}
+
+So $A(pqrst)\le\frac7{135}p^7q^3r\approx0.052\,p^7q^3r$ and
+$A(pqrstu)\le\frac{49}{18225}p^{15}q^7r^3s\approx0.0027\,p^{15}q^7r^3s$. The lower bounds
+of Bzd\k{e}ga~\cite{Bz16} for these orders are far smaller ($2.5\cdot10^{-5}$ and
+$5.1\cdot10^{-10}$), so we do not claim that these constants are close to the truth.
+
+\paragraph{Two facts about $\Psi_n=(x^n-1)/\Phi_n$.} Let $\ell$ be a prime with $\ell\nmid n$.
+Since $\Phi_n(x^\ell)=\Phi_{n\ell}(x)\Phi_n(x)$,
+\[
+  \Phi_{n\ell}(x)\,(1-x^n)=\Phi_n(x^\ell)\cdot\bigl(-\Psi_n(x)\bigr),\qquad
+  \Psi_{n\ell}(x)=\Phi_n(x)\,\Psi_n(x^\ell).
+\]
+The first identity is the form in which the halving step applies: $2A(n\ell)\le A(n)\,S(\Psi_n)$.
+The second gives $S(\Psi_{n\ell})\le S(\Phi_n)\,S(\Psi_n)$, because the mass is
+submultiplicative and does not change under $x\mapsto x^\ell$. Starting from $\Psi_p=x-1$:
+\[
+  S(\Psi_{pq})\le p\cdot2,\qquad
+  S(\Psi_{pqr})\le S(\Phi_{pq})\cdot2p\le\tfrac{pq}2\cdot2p=p^2q,\qquad
+  S(\Psi_{pqrs})\le S(\Phi_{pqr})\,p^2q,
+\]
+with $S(\Phi_{pq})\le\frac{pq}2$ from Lam and Leung. The one new ingredient is a bound for
+$S(\Phi_{pqr})$.
+
+\begin{lemma}[Bzd\k{e}ga~{\cite[Lemma 5]{Bz12}}; in Lean]\label{lem:ternarymass}
+For primes $p<q<r$, $S(\Phi_{pqr})\le\frac49\,p^2qr$.
+\end{lemma}
+
+\begin{proof}
+Write $a_m$ for the coefficients of $\Phi_{pqr}$, $Q=qr$, and $D=(p-1)(q-1)(r-1)$ for the
+degree. Three bounds hold for every $m\le D$.
+\begin{itemize}
+\item $|a_m|\le2(\lfloor m/Q\rfloor+1)$. The coefficients of $\Phi_{pqr}(x)(1-x^Q)$ are at
+most $2$ in size (Lemma~\ref{Q:lem:step}), and $a_m$ is the sum of the coefficients of that
+product at $m,m-Q,m-2Q,\dots$, which are $\lfloor m/Q\rfloor+1$ numbers.
+\item $|a_m|\le2(\lfloor (D-m)/Q\rfloor+1)$, the same bound read from the top, because
+$\Phi_{pqr}$ is palindromic: $a_m=a_{D-m}$.
+\item $|a_m|\le A:=\lfloor2p/3\rfloor$ (Section~\ref{sec:ternary}).
+\end{itemize}
+Since $D<(p-1)Q$, the indices fall into the blocks $jQ\le m<(j+1)Q$ with $0\le j\le p-2$. In
+block $j$ we have $\lfloor(D-m)/Q\rfloor\le p-2-j$, so each of its at most $Q$ coefficients is
+at most $c_j=\min\bigl(2(j+1),\,2(p-1-j),\,A\bigr)$. Hence $S(\Phi_{pqr})\le Q\sum_{j=0}^{p-2}c_j$.
+To evaluate the sum, note that $2(j+1)+2(p-1-j)=2p\ge2A$, so
+$c_j=\min(2(j+1),A)+\min(2(p-1-j),A)-A$, and the two sums of minima are equal after
+reflecting $j\mapsto p-2-j$. With $t=\lfloor A/2\rfloor$, the terms $\min(2(j+1),A)$ are
+$2,4,\dots,2t$ and then $A$, so
+\[
+  \sum_{j=0}^{p-2}c_j=2t(t+1)+(p-1-2t)A .
+\]
+If $A=2t$ the sum is $2t(p-t)$ and
+$4p^2-18t(p-t)=(2p-3t)(2p-6t)\ge0$, since $6t=3A\le2p$. If $A=2t+1$ the sum is
+$2t(p-t)+p-2t-1$ and
+$4p^2-9\bigl(2t(p-t)+p-2t-1\bigr)=(2p-6t-3)(2p-3t-3)+3(p-3t)>0$, since $6t+3=3A\le2p$.
+In both cases $9\sum_jc_j\le4p^2$, which is the claim.
+\end{proof}
+
+The counting in this proof is exact: when $3\mid p$ (so for $p=3$) the sum is exactly
+$\frac49p^2$, so the constant $\frac49$ is the best this argument gives. The true mass appears
+to be much smaller; in our data $S(\Phi_{pqr})/(p^2qr)$ is near $0.15$ for $p=3$.
+
+\begin{proof}[Proof of Theorems~\ref{thm:five} and~\ref{thm:six}]
+By the lemma, $S(\Psi_{pqrs})\le\frac49p^4q^2r$. The halving step with $n=pqrs$, $\ell=t$ and
+Theorem~\ref{thm:seventhirty} give
+\[
+  2A(pqrst)\le\tfrac7{30}p^3q\cdot\tfrac49p^4q^2r,\qquad\text{so}\qquad
+  A(pqrst)\le\tfrac7{135}\,p^7q^3r .
+\]
+For six primes, $S(\Phi_{pqrs})\le(\deg\Phi_{pqrs}+1)A(pqrs)\le pqrs\cdot\frac7{30}p^3q$, so
+$S(\Psi_{pqrst})\le S(\Phi_{pqrs})\,S(\Psi_{pqrs})\le\frac7{30}\cdot\frac49\,p^8q^4r^2s$, and the
+halving step with $n=pqrst$, $\ell=u$ gives
+\[
+  A(pqrstu)\le\tfrac12\cdot\tfrac7{135}p^7q^3r\cdot\tfrac7{30}\cdot\tfrac49\,p^8q^4r^2s
+  =\tfrac{49}{18225}\,p^{15}q^7r^3s .\qedhere
+\]
+\end{proof}
+
+\paragraph{In Lean.} The files are in
+\texttt{lean/Math/NumberTheory/Cyclotomic/HigherBound/}: \texttt{Mass.lean} (the mass and its
+rules, the halving step in the form $2|a|\le C\cdot S(W)$, and the two identities),
+\texttt{TernaryMass.lean} (\texttt{ternary\_bloom}, the block count and
+\texttt{ternary\_mass}, which states $9S(\Phi_{pqr})\le4p^2qr$) and \texttt{Bound.lean}
+(\texttt{psi\_four}, \texttt{quinary\_bound}, \texttt{senary\_bound}).
+Lemma~\ref{lem:ternarymass} uses only the three standard axioms; the two theorems add the
+\texttt{native\_decide} checks behind Theorem~\ref{thm:seventhirty}.
 
 
 \appendix
@@ -1420,8 +1522,8 @@ $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
 $4$ & $p^3q$ & $0.0055$ & $\frac7{30}\approx0.233$ & \cite{Bz12} gives $\frac23$; $\frac14$, $\frac7{30}$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{B:prop:five}; \cite{Bz12} states $\frac29$ \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{B:prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{B:rem:count} \\
+$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{B:prop:five}; \cite{Bz12} states $\frac29$; in Lean \\
+$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{B:prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{B:rem:count}; in Lean \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1463,7 +1565,7 @@ Moree, proved by Zhao--Zhang and Juran, Moree, Riekert, Schmitz and V\"ollmecke~
 formalized in Lean (\texttt{dt\_two\_thirds}, Section~\ref{sec:ternary}). Also
 $D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \texttt{ternary\_diameter}). For the mass,
 Bzd\k{e}ga~\cite[Lemma 5]{Bz12} deduces $d\le\varepsilon_3(2-\varepsilon_3)/2=\frac49$ from Bloom's
-bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$.
+bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$, used from both ends since $\Phi_{pqr}$ is palindromic (Lean: \texttt{ternary\_mass}; the count is exact, $4p^2/9$ when $3\mid p$).
 
 \paragraph{$k=4$.} Lemma~\ref{B:lem:BPV} with $S(\Psi_{pqr})\le p^2q$ gives
 $A(pqrs)\le\varepsilon_3\,p^3q=\frac23p^3q$~\cite{Bz12}. The factor $1-x^{qr}$ inside $\Psi_{pqr}$
@@ -1482,7 +1584,7 @@ primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
 \begin{proposition}[$k=5$]\label{B:prop:five}
 $A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac7{30}\cdot\frac49\,p^7q^3r
-=\frac7{135}\,p^7q^3r$.
+=\frac7{135}\,p^7q^3r$ (Lean: \texttt{quinary\_bound}).
 \end{proposition}
 
 \begin{proof}
@@ -1491,7 +1593,7 @@ $2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{B:prop:six}
-$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$.
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$ (Lean: \texttt{senary\_bound}).
 \end{proposition}
 
 \begin{proof}
