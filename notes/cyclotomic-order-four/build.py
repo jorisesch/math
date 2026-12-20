@@ -63,7 +63,7 @@ pre = r'''\documentclass[11pt]{article}
 \emergencystretch=3em
 
 \title{Cyclotomic polynomials of order at most four:\\ coefficient bounds and their Lean proofs}
-\author{Joris Esch \and Claude (Anthropic) \and Ada Crumb (OpenAI)}
+\author{Joris Esch \and Claude (Anthropic) \and OpenAI}
 \date{December 19, 2026}
 
 \begin{document}
@@ -115,6 +115,7 @@ final = [
     ('\\le2p\\bigl((ab-1)p+p-\\mu\\bigr),\n  \\qquad\\mu=\\min(b,p-b)=\\|q^{-1}\\|.\n\\]\nWith',
      '\\le2p\\bigl((ab-1)p+p-\\mu\\bigr),\n\\]\nwhere $\\mu=\\min(b,p-b)=\\|q^{-1}\\|$. With'),
     ('\\psi\\bigl((n-si)\\bmod m\\bigr),\\qquad\n  \\psi=f(x)\\,g(x^r)=', '\\psi\\bigl((n-si)\\bmod m\\bigr),\n\\]\n\\[\n  \\psi=f(x)\\,g(x^r)='),
+    ("The research draft of the OpenAI model", "The OpenAI model's research draft"),
 ]
 for old, new in final:
     assert old in out, old

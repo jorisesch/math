@@ -29,7 +29,7 @@ $M_k=\prod_{i\le k-2}p_i^{2^{k-1-i}-1}$, and this product is the right order. Th
 collects, for $k=3,4,5,6$ and for general $k$, the best constants we know from above and from
 below, says who proved them, and marks which statements are checked in Lean in this
 repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaughan and to
-Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$ and $\frac14$ for $k=4$ (both arguments are due to Ada Crumb), the consequences for
+Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$ and $\frac14$ for $k=4$ (both arguments are due to an OpenAI model), the consequences for
 $k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. Section~\ref{sec:other} does the same for the other sizes of $\Phi_n$: the mass, the sum of squares, the spread, the values on the unit circle, flatness, and the exact maxima that are known. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
 \emph{quaternary-heights} ($k=4$).
@@ -101,7 +101,7 @@ $F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each
 modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
 its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
 through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
-(\texttt{half\_step}) are in \emph{quaternary-heights}. This step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic heights},
+(\texttt{half\_step}) are in \emph{quaternary-heights}. This step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic heights},
 December 2026).
 \end{proof}
 
@@ -178,7 +178,7 @@ $\Phi_{pq}(x)\Phi_p(x^r)$ contributes a pair $\pm T(f)\mp T(g)$ of entries of $T
 $g\equiv f+d\,qr$, $d=\|s^{-1}\|_p$. A pair that the cut separates is a sum of two entries and
 is bounded by Bzd\k{e}ga's caps on $\Phi_{pqr}$, which add up to $p$; every other pair is at
 most $2d$, because entries at distance $qr$ differ by at most $2$. Counting the signs of
-$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of Ada Crumb; Lean:
+$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of an OpenAI model; Lean:
 \texttt{quaternary\_bound\_quarter}; note \emph{quaternary-heights}). A constant valid for all
 primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
@@ -303,8 +303,8 @@ $\Phi_n$ is \emph{flat} if $A(n)=1$. $\Phi_p$ and $\Phi_{pq}$ are flat. For thre
 consecutive coefficients differ by at most one (Gallot and Moree~\cite{GM09}), so the
 coefficients of $\Phi_{pqr}$ form an interval of integers; flat $\Phi_{pqr}$ exist for every
 $p$, for instance when $r\equiv\pm1\pmod{pq}$ (Bachman~\cite{Bachman06}, Kaplan~\cite{K07}).
-For four primes flat examples exist: $\Phi_{3\cdot5\cdot31\cdot s}$ with $s\equiv-1\pmod{465}$
-(Kaplan~\cite{K10}); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
+For four primes Kaplan~\cite{K10} proved that $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime
+$s\equiv-1\pmod{465}$ (the smallest is $s=929$); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
 $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. For five primes no flat example is known,
 and Elder conjectures that there is none. None of this is in Lean.
 

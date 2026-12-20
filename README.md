@@ -56,7 +56,7 @@ is in [`notes/ternary-two-thirds/m17`](notes/ternary-two-thirds/m17).
 
 A Lean formalization of Bzdęga's bound for Φ_pqrs (2012); the mathematics is his, with one small
 observation of ours that improves the constant to 1/2, a halving step that improves it to 1/3, and a
-pairing argument that improves it to 1/4 (the last two are Ada Crumb's; here they are checked in Lean).
+pairing argument that improves it to 1/4 (the last two are an OpenAI model's; here they are checked in Lean).
 
 ```lean
 theorem quaternary_bound {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
@@ -84,7 +84,7 @@ Same three standard axioms. Write-up: the section "The constant 1/2" of the same
 A different step gives 1/3. The product Φ_pqr(x^s)·Ψ_pqr equals (x^pqr − 1)·Φ_pqrs, so its
 coefficients sum to zero in each residue class mod pqr; a coefficient of Φ_pqrs is a partial sum
 of such a class and also minus the complementary partial sum, which halves the bound
-(`half_step`, stated for a general factor). The idea is Ada Crumb's (research draft, December 2026);
+(`half_step`, stated for a general factor). The idea is an OpenAI model's (research draft, December 2026);
 it is checked here.
 
 ```lean
@@ -99,7 +99,7 @@ Combining the two ideas pair by pair gives 1/4. After halving, each monomial of 
 contributes a pair of coefficients of Φ_pqr whose indices differ by d·qr modulo pqr, with d the
 distance of s⁻¹ mod p from 0. A pair separated by the cut is bounded by Bzdęga's two caps on
 Φ_pqr, which add up to p; any other pair is at most 2d, because coefficients of Φ_pqr at
-distance qr differ by at most 2 (`ternary_step`). The argument is Ada Crumb's (same draft).
+distance qr differ by at most 2 (`ternary_step`). The argument is an OpenAI model's (same draft).
 
 ```lean
 theorem quaternary_bound_quarter {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)

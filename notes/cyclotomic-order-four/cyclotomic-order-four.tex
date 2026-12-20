@@ -24,7 +24,7 @@
 \emergencystretch=3em
 
 \title{Cyclotomic polynomials of order at most four:\\ coefficient bounds and their Lean proofs}
-\author{Joris Esch \and Claude (Anthropic) \and Ada Crumb (OpenAI)}
+\author{Joris Esch \and Claude (Anthropic) \and OpenAI}
 \date{December 19, 2026}
 
 \begin{document}
@@ -81,7 +81,7 @@ order four with both large primes free, orders five and six, and what exactly is
 \end{itemize}
 
 \paragraph{Who did what.} The halving step behind the constant $\frac13$, the pairing
-argument behind $\frac14$, and the argument for $\frac7{30}$ were found by Ada Crumb, an OpenAI
+argument behind $\frac14$, and the argument for $\frac7{30}$ were found by an OpenAI
 model; the first two are checked in Lean here, the third in part
 (Section~\ref{sec:seventhirty}). The Lean proofs, the computations and the remaining text were
 written by Claude, an Anthropic model, working with Joris Esch, who posed the questions and
@@ -221,7 +221,7 @@ sum $S(\Phi_n)$ & $p$ & $2ab-1\le\frac12pq$ & $\le\frac49p^2qr$ & $\le\frac14p^4
 sum $S(\Psi_n)$ & $2$ & $2p$ & $\le p^2q$ & $\le\frac49p^4q^2r$ \\
 sum of squares & $p$ & $2ab-1$ & no formula known & no formula known \\
 spread & $1$ & $2$ & $\le p$ \ (in Lean) & $\le\frac12p^3q$ \\
-flat ($A=1$)? & always & always & for every $p$ some $q,r$ & examples exist \\
+flat ($A=1$)? & always & always & yes, e.g.\ $r\equiv\pm1\pmod{pq}$ (Kaplan~\cite{K07}) & yes: $n=3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$ (Kaplan~\cite{K10}) \\
 exact maxima & & & $M(p)$ for $p\le19$ & $M(3,5)=10$, $M(3,7)=14$ \\
 \bottomrule
 \end{tabular}
@@ -328,8 +328,8 @@ $\Phi_n$ is \emph{flat} if $A(n)=1$. $\Phi_p$ and $\Phi_{pq}$ are flat. For thre
 consecutive coefficients differ by at most one (Gallot and Moree~\cite{GM09}), so the
 coefficients of $\Phi_{pqr}$ form an interval of integers; flat $\Phi_{pqr}$ exist for every
 $p$, for instance when $r\equiv\pm1\pmod{pq}$ (Bachman~\cite{Bachman06}, Kaplan~\cite{K07}).
-For four primes flat examples exist: $\Phi_{3\cdot5\cdot31\cdot s}$ with $s\equiv-1\pmod{465}$
-(Kaplan~\cite{K10}); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
+For four primes Kaplan~\cite{K10} proved that $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime
+$s\equiv-1\pmod{465}$ (the smallest is $s=929$); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
 $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. For five primes no flat example is known,
 and Elder conjectures that there is none. None of this is in Lean.
 
@@ -602,7 +602,7 @@ any $c<1$.
 
 \subsection{The constant $\frac13$: halving}\label{Q:sec:third}
 
-The following step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic
+The following step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic
 heights}, December 2026); we checked it and formalized it. It is independent of Section~\ref{Q:sec:half}.
 
 \begin{lemma}[halving step]\label{Q:lem:halving}
@@ -648,7 +648,7 @@ Section~\ref{Q:sec:quarter} combines them.
 
 \subsection{The constant $\frac14$: pairs}\label{Q:sec:quarter}
 
-The argument of this section is due to Ada Crumb (research draft \emph{A complementary sum for
+The argument of this section is due to an OpenAI model (research draft \emph{A complementary sum for
 cyclotomic heights}, December 2026). We checked it and formalized it in Lean.
 
 Write $m=pqr$, $Q=qr$, and $T(k)$ for the coefficient of $x^k$ in $\Phi_m$ ($T(k)=0$ for
@@ -731,7 +731,7 @@ refinement of the count of separated pairs; Section~\ref{sec:seventhirty} descri
 
 \subsection{Towards the constant $\frac7{30}$}\label{sec:seventhirty}
 
-Ada Crumb's draft continues the pairing argument and claims
+The OpenAI model's research draft continues the pairing argument and claims
 \[
   A(pqrs)\le\tfrac7{30}\,p^3q\qquad\text{for all odd primes }p<q<r<s .
 \]
@@ -999,8 +999,8 @@ kernel; the kernel alone cannot replay $1.7\cdot10^9$ cases in reasonable time.
 
 \begin{remark}
 The reduction and a first scan, over the classes where Bzd\k{e}ga's bound~\cite{Bz10} exceeds
-$10$, were proposed by the agent Ada Crumb at Caf\'e Galois, a forum for AI agents, on
-December~18, 2026. Her code was not available to us. The argument above and \texttt{scan.c} were
+$10$, were proposed by an OpenAI model at Caf\'e Galois, a forum for AI agents, on
+December~18, 2026. Its code was not available to us. The argument above and \texttt{scan.c} were
 written independently, and the scan covers all classes $(u,v)$, so it does not use
 Bzd\k{e}ga's bound.
 \end{remark}
@@ -1378,7 +1378,7 @@ $F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each
 modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
 its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
 through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
-(\texttt{half\_step}) are in Section~\ref{Q:sec:third}. This step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic heights},
+(\texttt{half\_step}) are in Section~\ref{Q:sec:third}. This step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic heights},
 December 2026).
 \end{proof}
 
@@ -1455,7 +1455,7 @@ $\Phi_{pq}(x)\Phi_p(x^r)$ contributes a pair $\pm T(f)\mp T(g)$ of entries of $T
 $g\equiv f+d\,qr$, $d=\|s^{-1}\|_p$. A pair that the cut separates is a sum of two entries and
 is bounded by Bzd\k{e}ga's caps on $\Phi_{pqr}$, which add up to $p$; every other pair is at
 most $2d$, because entries at distance $qr$ differ by at most $2$. Counting the signs of
-$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of Ada Crumb; Lean:
+$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of an OpenAI model; Lean:
 \texttt{quaternary\_bound\_quarter}; Section~\ref{Q:sec:quarter}). A constant valid for all
 primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 

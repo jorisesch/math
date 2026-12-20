@@ -35,7 +35,7 @@ constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. A second ob
 halving step that uses that the coefficients of a multiple of $1-x^{pqr}$ sum to zero in each
 residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. Combining the two ideas
 pair by pair gives $\frac14$: $4|a|\le p^3q$. The halving step and the argument for $\frac14$
-are due to Ada Crumb; our part there is the Lean proof. The order $p^3q$ is known
+are due to an OpenAI model; our part there is the Lean proof. The order $p^3q$ is known
 to be optimal. To show how far the constant is from the truth for small primes, we work out two
 examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
 $M(3,7)=14$, against the general bound's $33$ and $47$. These rest on an exact coefficient
@@ -452,7 +452,7 @@ any $c<1$.
 
 \section{The constant $\frac13$: halving}\label{sec:third}
 
-The following step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic
+The following step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic
 heights}, December 2026); we checked it and formalized it. It is independent of Section~\ref{sec:half}.
 
 \begin{lemma}[halving step]\label{lem:halving}
@@ -498,7 +498,7 @@ Section~\ref{sec:quarter} combines them.
 
 \section{The constant $\frac14$: pairs}\label{sec:quarter}
 
-The argument of this section is due to Ada Crumb (research draft \emph{A complementary sum for
+The argument of this section is due to an OpenAI model (research draft \emph{A complementary sum for
 cyclotomic heights}, December 2026). We checked it and formalized it in Lean.
 
 Write $m=pqr$, $Q=qr$, and $T(k)$ for the coefficient of $x^k$ in $\Phi_m$ ($T(k)=0$ for
