@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Assemble cyclotomic-order-four.tex from the three topic notes and the new_*.tex files.
-Run from this folder: python3 build.py && pdflatex cyclotomic-order-four (twice)."""
+"""Assemble lean-proven-bounds.tex from the three topic notes and the new_*.tex files.
+Run from this folder: python3 build.py && pdflatex lean-proven-bounds (twice)."""
 import re
 src = {'T': '../ternary-two-thirds/ternary-two-thirds.tex',
        'Q': '../quaternary-heights/quaternary-heights.tex',
@@ -86,6 +86,7 @@ doc = [pre, new('new_front.tex'),
        chunk('Q', 156, 220, demote=1),
        chunk('Q', 406, 581, demote=1),
        new('new_730.tex'),
+       new('new_56.tex'),
        '\\appendix\n\n',
        chunk('T', 279, 472),
        '\\section{Order four: two examples, $M(3,5)=10$ and $M(3,7)=14$}\\label{app:examples}\n\n',
@@ -124,4 +125,4 @@ final = [
 for old, new in final:
     assert old in out, old
     out = out.replace(old, new)
-open('cyclotomic-order-four.tex', 'w').write(out)
+open('lean-proven-bounds.tex', 'w').write(out)
