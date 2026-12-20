@@ -4,7 +4,7 @@ import Math.NumberTheory.Cyclotomic.M17.Kaplan
 /-!
 # Kaplan's formula in rectangle coordinates, and the arcs
 
-Part of the formalization of Ada Crumb's bound 7/30 for four primes (research draft
+Part of the formalization of an OpenAI model's bound 7/30 for four primes (research draft
 "A complementary sum for cyclotomic heights", December 2026, Section 3).
 
 Write a·p + u·q = pq + 1 (Lam–Leung numbers) and index a residue τ modulo pq by the pair

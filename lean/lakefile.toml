@@ -20,3 +20,7 @@ precompileModules = true
 [[lean_lib]]
 name = "QuatChecker"
 precompileModules = true
+
+[[lean_lib]]
+name = "SevenThirtyChecker"
+precompileModules = true

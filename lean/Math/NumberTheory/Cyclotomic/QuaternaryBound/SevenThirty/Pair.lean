@@ -3,7 +3,7 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Arc
 /-!
 # Caps for one coefficient and for a pair
 
-Consequences of the arc bounds (`ArcSign`), following Sections 3 and 4 of Ada Crumb's draft:
+Consequences of the arc bounds (`ArcSign`), following Sections 3 and 4 of an OpenAI model's draft:
 
 * a coefficient of the given sign is at most the longer arc (`ArcSign.le_max`) and at most
   ⌊k/Q⌋ + 1 + h, h the difference of the arc lengths (`ArcSign.le_floor`);

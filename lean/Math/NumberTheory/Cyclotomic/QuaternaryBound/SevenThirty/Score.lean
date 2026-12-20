@@ -5,7 +5,7 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Column
 
 Combines the caps for a pair (`pair_floor`, `pair_nonsplit`) with the column count
 (`column_bound`): the sum of the scores σl·S(lo) − σh·S(hi) over a column is at most `Jgen`.
-This is the function J of Section 4 of Ada Crumb's draft.
+This is the function J of Section 4 of an OpenAI model's draft.
 -/
 
 open Finset

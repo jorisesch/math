@@ -3,7 +3,7 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Pair
 /-!
 # The column count
 
-Section 4 of Ada Crumb's draft, in abstract form. A column is a family of W pairs whose lower
+Section 4 of an OpenAI model's draft, in abstract form. A column is a family of W pairs whose lower
 indices agree modulo p and are distinct modulo q. On a split pair the score is at most the number
 of contributing arc positions at the lower index plus a cap Mc; other pairs score at most C0.
 Because the coordinates X of the entries of a column are distinct, only `Acnt` of them can

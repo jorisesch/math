@@ -5,4 +5,5 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.Half
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.Main
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.Quarter
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Reduction
+import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Bound
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.Third

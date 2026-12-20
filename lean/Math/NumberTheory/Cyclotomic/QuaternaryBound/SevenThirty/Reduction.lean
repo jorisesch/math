@@ -9,7 +9,7 @@ Main result: `column_reduction`. For odd primes p < q and further primes r, s wi
   p · (u · J(b, a) + (p − u) · J(p − b, q − a))    for b = u or b = p − u,
 
 where a·p + u·q = pq + 1 and J is the column bound `Jcol`. This is inequality (1) in Section 4
-of Ada Crumb's draft "A complementary sum for cyclotomic heights" (December 2026).
+of an OpenAI model's draft "A complementary sum for cyclotomic heights" (December 2026).
 -/
 
 open Polynomial Finset
