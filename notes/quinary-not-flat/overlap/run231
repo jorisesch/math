@@ -1,0 +1,20 @@
+unit 1 height 2
+unit 115 height 2
+unit 116 height 2
+unit 230 height 2
+1 1 2018 cumulative 20089 0
+1 115 1206 cumulative 40308 0
+1 116 1206 cumulative 60407 0
+1 230 2018 cumulative 80792 0
+115 1 1206 cumulative 100974 0
+115 115 2318 cumulative 121351 0
+115 116 2318 cumulative 141453 0
+115 230 1206 cumulative 161850 0
+116 1 1206 cumulative 182247 0
+116 115 2318 cumulative 202349 0
+116 116 2318 cumulative 222726 0
+116 230 1206 cumulative 242908 0
+230 1 2018 cumulative 263293 0
+230 115 1206 cumulative 283392 0
+230 116 1206 cumulative 303611 0
+230 230 2018 cumulative 323700 0

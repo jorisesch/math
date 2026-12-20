@@ -1,0 +1,20 @@
+unit 1 height 2
+unit 331 height 2
+unit 332 height 2
+unit 662 height 2
+1 1 948 cumulative 154479 0
+1 331 2640 cumulative 311874 0
+1 332 2640 cumulative 467527 0
+1 662 948 cumulative 629313 0
+331 1 2640 cumulative 786288 0
+331 331 8808 cumulative 948008 0
+331 332 8808 cumulative 1103313 0
+331 662 2640 cumulative 1265195 0
+332 1 2640 cumulative 1427077 0
+332 331 8808 cumulative 1582382 0
+332 332 8808 cumulative 1744102 0
+332 662 2640 cumulative 1901077 0
+662 1 948 cumulative 2062863 0
+662 331 2640 cumulative 2218516 0
+662 332 2640 cumulative 2375911 0
+662 662 948 cumulative 2530390 0
