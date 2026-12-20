@@ -16,7 +16,7 @@
 
 \title{Upper and lower bounds for the coefficients of $\Phi_n$\\ when $n$ is a product of $k$ primes: an overview}
 \author{Joris (github.com/jorisesch), with Claude (Anthropic)}
-\date{December 19, 2026}
+\date{December 20, 2026}
 
 \emergencystretch=3em
 \begin{document}
@@ -29,8 +29,8 @@ $M_k=\prod_{i\le k-2}p_i^{2^{k-1-i}-1}$, and this product is the right order. Th
 collects, for $k=3,4,5,6$ and for general $k$, the best constants we know from above and from
 below, says who proved them, and marks which statements are checked in Lean in this
 repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaughan and to
-Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$, $\frac14$ and $\frac7{30}$ for $k=4$ (all three arguments are due to an OpenAI model; the proof of $\frac7{30}$ uses three finite checks run by \texttt{native\_decide}), the consequences for
-$k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. Section~\ref{sec:other} does the same for the other sizes of $\Phi_n$: the mass, the sum of squares, the spread, the values on the unit circle, flatness, and the exact maxima that are known. The
+Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$, $\frac14$ and $\frac7{30}$ for $k=4$ (all three arguments are due to an OpenAI model; the proof of $\frac7{30}$ uses three finite checks run by \texttt{native\_decide}), Lean proofs of the consequences for
+$k=5$ and $k=6$ (which inherit those checks), and a list of the places where the known arguments visibly lose. Section~\ref{sec:other} does the same for the other sizes of $\Phi_n$: the mass, the sum of squares, the spread, the values on the unit circle, flatness, and the exact maxima that are known. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
 \emph{quaternary-heights} ($k=4$).
 \end{abstract}
@@ -122,8 +122,8 @@ $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
 $4$ & $p^3q$ & $0.0055$ & $\frac7{30}\approx0.233$ & \cite{Bz12} gives $\frac23$; $\frac14$, $\frac7{30}$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{prop:five}; \cite{Bz12} states $\frac29$ \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
+$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{prop:five}; \cite{Bz12} states $\frac29$; in Lean \\
+$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count}; in Lean \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -165,7 +165,7 @@ Moree, proved by Zhao--Zhang and Juran, Moree, Riekert, Schmitz and V\"ollmecke~
 formalized in Lean (\texttt{dt\_two\_thirds}, note \emph{ternary-two-thirds}). Also
 $D(\Phi_{pqr})\le p$ (Bachman~\cite{Bachman}; Lean: \texttt{ternary\_diameter}). For the mass,
 Bzd\k{e}ga~\cite[Lemma 5]{Bz12} deduces $d\le\varepsilon_3(2-\varepsilon_3)/2=\frac49$ from Bloom's
-bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$.
+bound $|a_{pqr}(m)|\le2(\lfloor m/qr\rfloor+1)$, used from both ends since $\Phi_{pqr}$ is palindromic (Lean: \texttt{ternary\_mass}; the count is exact, $4p^2/9$ when $3\mid p$).
 
 \paragraph{$k=4$.} Lemma~\ref{lem:BPV} with $S(\Psi_{pqr})\le p^2q$ gives
 $A(pqrs)\le\varepsilon_3\,p^3q=\frac23p^3q$~\cite{Bz12}. The factor $1-x^{qr}$ inside $\Psi_{pqr}$
@@ -184,7 +184,7 @@ primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
 \begin{proposition}[$k=5$]\label{prop:five}
 $A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac7{30}\cdot\frac49\,p^7q^3r
-=\frac7{135}\,p^7q^3r$.
+=\frac7{135}\,p^7q^3r$ (Lean: \texttt{quinary\_bound}).
 \end{proposition}
 
 \begin{proof}
@@ -193,7 +193,7 @@ $2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{prop:six}
-$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$.
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$ (Lean: \texttt{senary\_bound}).
 \end{proposition}
 
 \begin{proof}
@@ -267,13 +267,13 @@ height bound of Section~4.
 \midrule
 $S(\Phi_p)$ & $=p$ & & \\
 $S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \texttt{lam\_leung\_\allowbreak count} \\
-$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & no \\
+$S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & \texttt{ternary\_\allowbreak mass} \\
 $S(\Phi_{pqrs})$ & $\le\frac7{30}p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak seven\_\allowbreak thirty} \\
 \midrule
 $S(\Psi_p)$ & $=2$ & & \\
 $S(\Psi_{pq})$ & $=2p$ & $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$ & \\
 $S(\Psi_{pqr})$ & $\le p^2q$ & $\Psi_{pqr}=-\Phi_{pq}(x)\Phi_p(x^r)(1-x^{qr})$ & inside \texttt{quaternary\_\allowbreak bound} \\
-$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & no \\
+$S(\Psi_{pqrs})$ & $\le\frac49p^4q^2r$ & $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ & \texttt{psi\_\allowbreak four} \\
 \bottomrule
 \end{tabular}
 \end{center}

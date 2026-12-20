@@ -7,3 +7,4 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.Quarter
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Reduction
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Bound
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.Third
+import Math.NumberTheory.Cyclotomic.HigherBound.Bound

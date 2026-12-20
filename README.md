@@ -19,6 +19,7 @@ general k, with sources and open gaps): [`notes/cyclotomic-bounds`](notes/cyclot
 | M(17) = 10 | For primes 17 < q < r, every coefficient of Φ_17qr has \|a\| ≤ 10, and 10 occurs | [`Math/NumberTheory/Cyclotomic/M17`](lean/Math/NumberTheory/Cyclotomic/M17) | [`notes/ternary-two-thirds`](notes/ternary-two-thirds) §5 |
 | General four-prime bound | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 4·\|a\| ≤ p³q | [`Math/NumberTheory/Cyclotomic/QuaternaryBound`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 1/4: pairs" |
 | Four-prime bound 7/30 | For primes p < q < r < s, every coefficient of Φ_pqrs satisfies 30·\|a\| ≤ 7p³q (`quaternary_bound_seven_thirty`; three finite checks by `native_decide`) | [`Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty`](lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty) | [`notes/quaternary-heights`](notes/quaternary-heights), section "The constant 7/30: columns" |
+| Five- and six-prime bounds (Bzdęga's chain with the halving step and 7/30) | For primes p < q < r < s < t < u: 135·\|a\| ≤ 7p⁷q³r for every coefficient of Φ_pqrst, and 18225·\|a\| ≤ 49p¹⁵q⁷r³s for every coefficient of Φ_pqrstu; on the way, 9·S(Φ_pqr) ≤ 4p²qr for the sum S of the absolute values of the coefficients | [`Math/NumberTheory/Cyclotomic/HigherBound`](lean/Math/NumberTheory/Cyclotomic/HigherBound) | [`notes/cyclotomic-bounds`](notes/cyclotomic-bounds), Propositions "k=5", "k=6" |
 | M(3,5) = 10, M(3,7) = 14 (four primes) | For primes 5 < r < s, every coefficient of Φ_15rs has \|a\| ≤ 10; for 7 < r < s, every coefficient of Φ_21rs has \|a\| ≤ 14; both occur | [`Math/NumberTheory/Cyclotomic/Quaternary`](lean/Math/NumberTheory/Cyclotomic/Quaternary) | [`notes/quaternary-heights`](notes/quaternary-heights) |
 
 ### Gallot–Moree bound
@@ -120,6 +121,37 @@ Lean programs in `lean/SevenThirtyChecker.lean`: the finite inequality for each 
 (`checkP_small`), a box certificate for p ≥ 101 (`boxes_ok`, 491,577 boxes) and the exact
 separated pairs for (p, q) = (5, 7) (`check57_ok`); and the two existing checks behind M(3,5) = 10.
 Write-up: the section "The constant 7/30: columns".
+
+### Five and six primes
+
+A Lean formalization of the step from four primes to five and six in Bzdęga's paper (2012),
+with the halving step and the constant 7/30 in place of his constants. For a prime ℓ not dividing
+n, Φ_nℓ·(1 − x^n) = Φ_n(x^ℓ)·(−Ψ_n) with Ψ_n = (x^n − 1)/Φ_n, so the halving step gives
+2·A(nℓ) ≤ A(n)·S(Ψ_n), and Ψ_nℓ = Φ_n·Ψ_n(x^ℓ) gives S(Ψ_nℓ) ≤ S(Φ_n)·S(Ψ_n). The new piece is
+the mass bound S(Φ_pqr) ≤ (4/9)p²qr (Bzdęga's Lemma 5), proved from three bounds on a coefficient
+a_m of Φ_pqr: 2(⌊m/qr⌋ + 1) (Bloom, from `ternary_step`), the same from the top end (Φ_pqr is
+palindromic), and 2p/3 (`dt_two_thirds`).
+
+```lean
+theorem ternary_mass {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hpq : p < q) (hqr : q < r) :
+    9 * mass (cyclotomic (p * q * r) ℤ) ≤ 4 * p ^ 2 * (q * r)
+
+theorem quinary_bound {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (hst : s < t)
+    (n : ℕ) :
+    135 * |(cyclotomic (p * q * r * s * t) ℤ).coeff n| ≤ 7 * p ^ 7 * q ^ 3 * r
+
+theorem senary_bound {p q r s t u : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hu : u.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s)
+    (hst : s < t) (htu : t < u) (n : ℕ) :
+    18225 * |(cyclotomic (p * q * r * s * t * u) ℤ).coeff n| ≤
+      49 * p ^ 15 * q ^ 7 * r ^ 3 * s
+```
+
+`ternary_mass` uses only the three standard axioms. The two bounds use 7/30, so they inherit its
+`native_decide` checks. Write-up: Propositions "k=5" and "k=6" of
+[`notes/cyclotomic-bounds`](notes/cyclotomic-bounds).
 
 ### M(3,5) = 10 and M(3,7) = 14 (four primes)
 
