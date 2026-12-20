@@ -162,8 +162,8 @@ odd primes $p<q$ put
 \[
   M(p,q)=\sup\{A(pqrs) : r,s \text{ primes},\ q<r<s\}.
 \]
-Bloom~\cite{Bloom} proved $A(pqrs)\le p(p-1)(pq-1)$ (Section~\ref{sec:primer}), so
-$M(p,q)<\infty$. Bzd\k{e}ga~\cite{Bz12} sharpened this to $A(pqrs)\le \varepsilon_3\,p^3q$, where
+Bloom~\cite{Bloom} proved $A(pqrs)\le p(p-1)(pq-1)$ (Section~\ref{sec:primer}), so $M(p,q)<\infty$; in the same year Lu~\cite{Lu} proved $A(pqrs)\le p^2(q-1)(r-1)$, which depends on $r$ and is weaker than Bloom's bound for all $p<q<r$. Hence
+$M(p,q)$ is finite. Bzd\k{e}ga~\cite{Bz12} sharpened this to $A(pqrs)\le \varepsilon_3\,p^3q$, where
 $\varepsilon_3$ is the best constant in $A(pqr)\le\varepsilon_3 p$: his proof writes a coefficient
 of $\Phi_{pqrs}$ as a combination of about $p^2q$ sums, each of which behaves like a coefficient of a
 ternary $\Phi_{pq'r'}$ and so is at most $\varepsilon_3 p$ in size; the ternary bound $A(pqr)\le 2p/3$ (Gallot--Moree's corrected Beiter
@@ -171,7 +171,7 @@ conjecture, proved in~\cite{JMRSV} and formally in the note
 \emph{ternary-two-thirds} of this repository) gives $M(p,q)\le\frac23p^3q$. Quaternary cyclotomic polynomials can
 be flat: Kaplan~\cite{K10} showed $A(3\cdot5\cdot31\cdot s)=1$ for every prime
 $s\equiv-1\pmod{465}$. We are not aware of any exact value of $M(p,q)$ in the literature; the
-survey~\cite{Sanna} lists none.
+survey~\cite{Sanna} lists none. We also know of no published constant below $\frac23$ in $A(pqrs)\le c\,p^3q$; our search of the literature was not exhaustive.
 
 We prove this bound and check it in Lean, with no finite computation and only the standard
 axioms (theorem \texttt{QuaternaryBound.quaternary\_bound}). The proof follows Bzd\k{e}ga's
@@ -589,10 +589,10 @@ $|T(k+NQ)-T(k)|\le2N$, $|T(k)|\le2N$ if $k<NQ$, and $|T(k)|\le2N$ if $k+(N+1)Q\g
 \end{lemma}
 
 \begin{proof}
-$\Phi_m(x)(1-x^{Q})=\Phi_{qr}(x^p)\,(1+x+\dots+x^{q-1})(1-x^r)$. The partial sums of the
-coefficients of $\Phi_{qr}$ are $0$ or $1$ (they count the representations $ir+jq$, $i<q$), so
-the coefficients of $\Phi_{qr}(x^p)(1+\dots+x^{p-1})$ are $0$ or $1$, those of
-$\Phi_{qr}(x^p)(1+\dots+x^{q-1})$ are in $\{-1,0,1\}$, and the factor $1-x^r$ at most doubles
+$\Phi_m(x)(1-x^{Q})=\Phi_{qr}(x^p)\,(1+x+\dots+x^{q-1})(1-x^r)$. The coefficient of $x^k$ in
+$\Phi_{qr}(x^p)(1+\dots+x^{q-1})$ is the sum of $a_{qr}(i)$ over the consecutive integers $i$ with
+$k-q<ip\le k$, so it is a difference of two partial sums of the coefficients of $\Phi_{qr}$. Each
+partial sum is $0$ or $1$ (it counts the representations $uq+vr$ of its index, at most one below $qr$, and equals $\Phi_{qr}(1)=1$ from $\varphi(qr)$ on). So these coefficients are in $\{-1,0,1\}$, and the factor $1-x^r$ at most doubles
 them. The other statements follow by adding steps, starting from $T=0$ below $0$ and above
 $\varphi(m)<m-Q$.
 \end{proof}
@@ -902,6 +902,8 @@ Lean's compiler as well as its kernel, as in the $M(17)$ proof.
 \bibitem{BPV} P.~T.~Bateman, C.~Pomerance and R.~C.~Vaughan, On the size of the coefficients of
 the cyclotomic polynomial, in: Topics in Classical Number Theory, Colloq. Math. Soc. J\'anos Bolyai
 34, North-Holland, 1984, 171--202.
+\bibitem{Lu} K.-U.~Lu, Some properties of the coefficients of cyclotomic polynomials, PhD thesis,
+  California Institute of Technology, 1968.
 \bibitem{LL} T.~Y.~Lam and K.~H.~Leung, On the cyclotomic polynomial $\Phi_{pq}(X)$, Amer. Math.
 Monthly 103 (1996), 562--564.
 \bibitem{Brookfield} G.~Brookfield, The coefficients of cyclotomic polynomials, Math. Mag. 89
