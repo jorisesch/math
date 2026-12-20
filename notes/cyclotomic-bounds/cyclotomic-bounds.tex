@@ -29,7 +29,7 @@ $M_k=\prod_{i\le k-2}p_i^{2^{k-1-i}-1}$, and this product is the right order. Th
 collects, for $k=3,4,5,6$ and for general $k$, the best constants we know from above and from
 below, says who proved them, and marks which statements are checked in Lean in this
 repository. Almost all of the mathematics is due to Bateman, Pomerance and Vaughan and to
-Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$ and $\frac14$ for $k=4$ (both arguments are due to Ada Crumb), the consequences for
+Bzd\k{e}ga (three papers). Our own additions are small: the constant $\frac12$ for $k=4$, Lean proofs of the constants $\frac13$, $\frac14$ and $\frac7{30}$ for $k=4$ (all three arguments are due to an OpenAI model; the proof of $\frac7{30}$ uses three finite checks run by \texttt{native\_decide}), the consequences for
 $k=5$ and $k=6$, and a list of the places where the known arguments visibly lose. Section~\ref{sec:other} does the same for the other sizes of $\Phi_n$: the mass, the sum of squares, the spread, the values on the unit circle, flatness, and the exact maxima that are known. The
 individual cases have their own notes: \emph{ternary-two-thirds} ($k=3$) and
 \emph{quaternary-heights} ($k=4$).
@@ -101,7 +101,7 @@ $F=\Phi_n(x^\ell)\Psi_n=(x^n-1)\Phi_{n\ell}$, so the coefficients of $F$ in each
 modulo $n$ sum to zero, and a coefficient of $\Phi_{n\ell}$ is minus the sum of those below it in
 its class and plus the sum of those above. Each coefficient of $\Psi_n$ contributes to a class
 through at most one nonzero coefficient of $\Phi_n(x^\ell)$. Details and the Lean statement
-(\texttt{half\_step}) are in \emph{quaternary-heights}. This step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic heights},
+(\texttt{half\_step}) are in \emph{quaternary-heights}. This step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic heights},
 December 2026).
 \end{proof}
 
@@ -121,9 +121,9 @@ constant in $A(n)\le\varepsilon_kM_k$.
 $k$ & $M_k$ & $B_k\ge$ & $B_k\le$ & source of the upper bound \\
 \midrule
 $3$ & $p$ & $\frac23$ & $\frac23$ & Zhao--Zhang, \cite{JMRSV}; in Lean \\
-$4$ & $p^3q$ & $0.0055$ & $\frac14$ & \cite{Bz12} gives $\frac23$; $\frac14$ here; in Lean \\
-$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac1{18}\approx0.056$ & Proposition~\ref{prop:five}; \cite{Bz12} states $\frac29$ \\
-$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{1}{324}\approx0.0031$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
+$4$ & $p^3q$ & $0.0055$ & $\frac7{30}\approx0.233$ & \cite{Bz12} gives $\frac23$; $\frac14$, $\frac7{30}$ here; in Lean \\
+$5$ & $p^7q^3r$ & $2.5\cdot10^{-5}$ & $\frac7{135}\approx0.052$ & Proposition~\ref{prop:five}; \cite{Bz12} states $\frac29$ \\
+$6$ & $p^{15}q^7r^3s$ & $5.1\cdot10^{-10}$ & $\frac{49}{18225}\approx0.0027$ & Proposition~\ref{prop:six}; \cite{Bz12} states $\frac{32}{729}$, see Remark~\ref{rem:count} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -152,10 +152,10 @@ the unit circle in the coordinates of the array picture and proves
 \]
 with $B_1^\Sigma=1$, $B_2^\Sigma=\frac12$. This gives $B_5\le\frac34\cdot0.2731<0.205$ and
 $B_6<0.0094$. Combining $B_3^\Sigma<0.2731$ and $B_4^\Sigma\le\frac16$ with the halving step
-and the constant $\frac14$ for $k=4$ (Propositions~\ref{prop:five} and~\ref{prop:six}) gives
+and the constant $\frac7{30}$ for $k=4$ (Propositions~\ref{prop:five} and~\ref{prop:six}) gives
 \[
-  B_5\le\tfrac12\cdot\tfrac14\cdot0.2731<0.035,\qquad
-  B_6\le\tfrac12\,B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.0008 .
+  B_5\le\tfrac12\cdot\tfrac7{30}\cdot0.2731<0.032,\qquad
+  B_6\le\tfrac12\,B_5\cdot B_4^\Sigma\cdot B_3^\Sigma<0.00073 .
 \]
 
 \section{The cases}
@@ -178,13 +178,13 @@ $\Phi_{pq}(x)\Phi_p(x^r)$ contributes a pair $\pm T(f)\mp T(g)$ of entries of $T
 $g\equiv f+d\,qr$, $d=\|s^{-1}\|_p$. A pair that the cut separates is a sum of two entries and
 is bounded by Bzd\k{e}ga's caps on $\Phi_{pqr}$, which add up to $p$; every other pair is at
 most $2d$, because entries at distance $qr$ differ by at most $2$. Counting the signs of
-$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of Ada Crumb; Lean:
-\texttt{quaternary\_bound\_quarter}; note \emph{quaternary-heights}). A constant valid for all
+$\Phi_{pq}$ then gives $\varepsilon_4\le\frac14$ (argument of an OpenAI model; Lean:
+\texttt{quaternary\_bound\_quarter}; note \emph{quaternary-heights}). The draft refines the count of the separated pairs column by column and reaches $\varepsilon_4\le\frac7{30}$; the remaining inequality is checked by computer for $p<101$ and by an interval certificate for $p\ge101$ (Lean: \texttt{quaternary\_bound\_seven\_thirty}, with three finite checks run by \texttt{native\_decide}; note \emph{quaternary-heights}). A constant valid for all
 primes cannot be below $\frac2{27}$, since $M(3,5)=10$.
 
 \begin{proposition}[$k=5$]\label{prop:five}
-$A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac14\cdot\frac49\,p^7q^3r
-=\frac1{18}\,p^7q^3r$.
+$A(pqrst)\le\frac12\,\varepsilon_4\,d\;p^7q^3r\le\frac12\cdot\frac7{30}\cdot\frac49\,p^7q^3r
+=\frac7{135}\,p^7q^3r$.
 \end{proposition}
 
 \begin{proof}
@@ -193,13 +193,13 @@ $2A(pqrst)\le A(pqrs)\,S(\Psi_{pqrs})\le\varepsilon_4p^3q\cdot d\,p^2qr\cdot p^2
 \end{proof}
 
 \begin{proposition}[$k=6$]\label{prop:six}
-$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac1{324}\,p^{15}q^7r^3s$.
+$A(pqrstu)\le\frac12\,\varepsilon_5\,\varepsilon_4\,d\;p^{15}q^7r^3s\le\frac{49}{18225}\,p^{15}q^7r^3s$.
 \end{proposition}
 
 \begin{proof}
 $S(\Psi_{pqrst})\le S(pqrs)\,S(\Psi_{pqrs})$, and $S(pqrs)\le(\deg\Phi_{pqrs}+1)A(pqrs)\le
 pqrs\cdot\varepsilon_4p^3q$. So $2A(pqrstu)\le\varepsilon_5p^7q^3r\cdot\varepsilon_4p^4q^2rs\cdot
-d\,p^4q^2r$, with $\varepsilon_5=\frac1{18}$, $\varepsilon_4=\frac14$, $d=\frac49$.
+d\,p^4q^2r$, with $\varepsilon_5=\frac7{135}$, $\varepsilon_4=\frac7{30}$, $d=\frac49$.
 \end{proof}
 
 \begin{remark}\label{rem:count}
@@ -249,13 +249,13 @@ quantity & $k=1$ & $k=2$ & $k=3$ & $k=4$ \\
 \midrule
 $B_k^\circ$ (unit circle) & $1$ & $\frac4{\pi^2}$ \cite{Bz17} & $\frac1{\pi^2}$ \cite{Bz17} & $\ge0.0055$ \cite{Bz16} \\
 $B_k^\Sigma$ (mass) & $1$ & $\frac12$ \cite{Carlitz} & $[\frac1{\pi^2},\,0.2731)$ \cite{Bz17} & $[0.0055,\,\frac16]$ \cite{Bz16,Bz17} \\
-$B_k^\square$ (root mean square) & $1$ & $\frac{\sqrt2}2$ \cite{Carlitz} & $[0.124,\,0.289]$ \cite{Bz17} & $[0.0055,\,\frac14]$ \\
-$B_k$ (height) & $1$ & $1$ & $\frac23$ & $[0.0055,\,\frac14]$ \\
+$B_k^\square$ (root mean square) & $1$ & $\frac{\sqrt2}2$ \cite{Carlitz} & $[0.124,\,0.289]$ \cite{Bz17} & $[0.0055,\,\frac7{30}]$ \\
+$B_k$ (height) & $1$ & $1$ & $\frac23$ & $[0.0055,\,\frac7{30}]$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 These are constants for $p_1\to\infty$. The entries $0.124$ and $0.289$ are
-$\sqrt{3/2}/\pi^2$ and $\sqrt{1/12}$. The upper entries $\frac14$ for $k=4$ come from the
+$\sqrt{3/2}/\pi^2$ and $\sqrt{1/12}$. The upper entries $\frac7{30}$ for $k=4$ come from the
 height bound of Section~4.
 
 \subsection*{Mass, for all primes}
@@ -268,7 +268,7 @@ height bound of Section~4.
 $S(\Phi_p)$ & $=p$ & & \\
 $S(\Phi_{pq})$ & $=2ab-1\le\frac12pq$ & Carlitz~\cite{Carlitz}, Lam--Leung~\cite{LL} & \texttt{lam\_leung\_\allowbreak count} \\
 $S(\Phi_{pqr})$ & $\le\frac49p^2qr$ & Bzd\k{e}ga~\cite{Bz12} with $A\le\frac23p$ & no \\
-$S(\Phi_{pqrs})$ & $\le\frac14p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak quarter} \\
+$S(\Phi_{pqrs})$ & $\le\frac7{30}p^4q^2rs$ & from the height & from \texttt{quaternary\_\allowbreak bound\_\allowbreak seven\_\allowbreak thirty} \\
 \midrule
 $S(\Psi_p)$ & $=2$ & & \\
 $S(\Psi_{pq})$ & $=2p$ & $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$ & \\
@@ -303,8 +303,8 @@ $\Phi_n$ is \emph{flat} if $A(n)=1$. $\Phi_p$ and $\Phi_{pq}$ are flat. For thre
 consecutive coefficients differ by at most one (Gallot and Moree~\cite{GM09}), so the
 coefficients of $\Phi_{pqr}$ form an interval of integers; flat $\Phi_{pqr}$ exist for every
 $p$, for instance when $r\equiv\pm1\pmod{pq}$ (Bachman~\cite{Bachman06}, Kaplan~\cite{K07}).
-For four primes flat examples exist: $\Phi_{3\cdot5\cdot31\cdot s}$ with $s\equiv-1\pmod{465}$
-(Kaplan~\cite{K10}); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
+For four primes Kaplan~\cite{K10} proved that $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime
+$s\equiv-1\pmod{465}$ (the smallest is $s=929$); Elder~\cite{Elder} conjectures that flat $\Phi_{pqrs}$ need $q\equiv-1\pmod p$,
 $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. For five primes no flat example is known,
 and Elder conjectures that there is none. None of this is in Lean.
 
@@ -356,14 +356,14 @@ squares, and going below it needs a different idea.
 For $k=4$ only differences of two entries of $T_{pqr}$ on a line in the $p$ direction are needed.
 These can exceed $\frac23p$ (example $7,37,269$: $5$) but stay below $0.72p$ in our data; see
 \emph{quaternary-heights}, the remark after the constant $\frac12$. Any bound $cp$ with $c<1$
-gives $\varepsilon_4\le c/2$ by that route, which no longer competes with $\frac14$. The same device applies one level up: a bound for the diameter of
+gives $\varepsilon_4\le c/2$ by that route, which no longer competes with $\frac7{30}$. The same device applies one level up: a bound for the diameter of
 $\Phi_{pqrs}$ below $2\varepsilon_4M_4$ would improve $k=5$.
 \end{question}
 
 \begin{question}[the gap]
-For $k=4$ the constant lies between $0.0055$ and $0.25$, for $k=5$ between $2.5\cdot10^{-5}$ and
-$0.056$ (or $0.035$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
-$M(3,5)=10$ against $33$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
+For $k=4$ the constant lies between $0.0055$ and $\frac7{30}\approx0.233$, for $k=5$ between $2.5\cdot10^{-5}$ and
+$0.052$ (or $0.032$ as $p\to\infty$). For small primes the heights we computed are far below the upper bounds (for example
+$M(3,5)=10$ against $31.5$), but Bzd\k{e}ga's lower bounds need very large primes, so small cases
 say little about $B_k$.
 \end{question}
 

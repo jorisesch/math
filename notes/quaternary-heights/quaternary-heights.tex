@@ -35,7 +35,7 @@ constant to $\frac12$, that is $2|a|\le p^3q$, also checked in Lean. A second ob
 halving step that uses that the coefficients of a multiple of $1-x^{pqr}$ sum to zero in each
 residue class, gives $\frac13$: $3|a|\le p^3q$, again checked in Lean. Combining the two ideas
 pair by pair gives $\frac14$: $4|a|\le p^3q$. The halving step and the argument for $\frac14$
-are due to Ada Crumb; our part there is the Lean proof. The order $p^3q$ is known
+are due to an OpenAI model; our part there is the Lean proof. The order $p^3q$ is known
 to be optimal. To show how far the constant is from the truth for small primes, we work out two
 examples exactly: with $M(p,q)$ the largest $|a|$ over all $r,s$, we find $M(3,5)=10$ and
 $M(3,7)=14$, against the general bound's $33$ and $47$. These rest on an exact coefficient
@@ -452,7 +452,7 @@ any $c<1$.
 
 \section{The constant $\frac13$: halving}\label{sec:third}
 
-The following step is due to Ada Crumb (research draft \emph{A complementary sum for cyclotomic
+The following step is due to an OpenAI model (research draft \emph{A complementary sum for cyclotomic
 heights}, December 2026); we checked it and formalized it. It is independent of Section~\ref{sec:half}.
 
 \begin{lemma}[halving step]\label{lem:halving}
@@ -498,7 +498,7 @@ Section~\ref{sec:quarter} combines them.
 
 \section{The constant $\frac14$: pairs}\label{sec:quarter}
 
-The argument of this section is due to Ada Crumb (research draft \emph{A complementary sum for
+The argument of this section is due to an OpenAI model (research draft \emph{A complementary sum for
 cyclotomic heights}, December 2026). We checked it and formalized it in Lean.
 
 Write $m=pqr$, $Q=qr$, and $T(k)$ for the coefficient of $x^k$ in $\Phi_m$ ($T(k)=0$ for
@@ -577,7 +577,66 @@ only the standard axioms. The lemmas are \texttt{ternary\_step} (Lemma~\ref{lem:
 (Lemma~\ref{lem:caps}), \texttt{pair\_bound} (the three cases) and \texttt{lam\_half},
 \texttt{lam\_expand}, \texttt{pair\_lam} (the signed class sum). For odd $p$ the inequality is
 strict, since $p^3q$ is odd. The draft goes on to a constant $\frac7{30}$ by a computer-assisted
-refinement of the count of separated pairs; that part is not formalized here.
+refinement of the count of separated pairs; see Section~\ref{sec:seventhirty}.
+
+\section{The constant $\frac7{30}$: columns}\label{sec:seventhirty}
+
+This section is a Lean formalization of the OpenAI model's argument for $\frac7{30}$ (same draft,
+Sections 3--5). We re-derived each step by hand and tested it numerically before formalizing it.
+
+\begin{theorem}\label{thm:seventhirty}
+For primes $p<q<r<s$, every coefficient $a$ of $\Phi_{pqrs}$ satisfies $30|a|\le7p^3q$.
+\end{theorem}
+
+\paragraph{Outline.} Keep the notation of Section~\ref{sec:quarter}, with $u=q^{-1}\bmod p$,
+$B=\|r^{-1}\|$, $d=\|s^{-1}\|\le B$, and $ap+uq=pq+1$.
+\begin{enumerate}
+\item \emph{Arcs.} By Kaplan's formula, $T(k)$ is a sum over $l<p$ of differences of indicator
+values on the rectangle of residues modulo $pq$. After normalizing the sign, the contributing
+positions form two arcs of lengths $b\in\{u,p-u\}$ and $B$ on the circle of residues modulo $p$.
+This bounds a single entry by $\min(M,\lfloor k/Q\rfloor+1+h)$ with $h=|b-B|$, $L=\max(b,B)$ and
+$M=\min(L,p-B)$.
+\item \emph{Pairs.} Using the palindromy $T(g)=T(\varphi(m)-g)$, a separated pair in the lower
+half is at most $C_1=\min(2M,p-d+2h)$, and every other pair at most
+$C_0=\min(2d,p-d+2H)$ with $H=\max(h,|p-b-B|)$.
+\item \emph{Columns.} The terms of the Lam--Leung expansion with the same $X$ coordinate form
+columns of $W\in\{a,q-a\}$ pairs whose lower indices agree modulo $p$ and are distinct modulo
+$q$. In a column at most $A_t=\bigl\lfloor(q(\frac{p-1}2-t)+\frac{p+1}2)/p\bigr\rfloor$ entries
+contribute at distance $t$ from the end of an arc, so the column sum is at most
+$J(b,W)=\min\bigl(W\max(C_0,C_1),\,W(L+M)-\sum_{w\in\mathrm{Sel}}(W-A'_w)\bigr)$ for any
+admissible set $\mathrm{Sel}$ of at most $L+M-C_0$ positions.
+\item \emph{Reduction.} $2|a_n|\le p\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)$ for $b=u$ and
+$b=p-u$ (\texttt{column\_reduction}).
+\item \emph{The finite inequality.} It remains to show
+$15\bigl(u\,J(b,a)+(p-u)\,J(p-b,q-a)\bigr)\le7p^2q$.
+\begin{itemize}
+\item For $p<101$ write $q=pK+\rho$. With a selection fixed from the slopes, each $J$ is at most
+two affine functions of $K$, and a program checks the four combinations for every odd prime
+$p<101$, every residue $\rho$, every $B$, $d$ and both orientations, from $K\ge1$ ($K\ge3$ for
+$(p,\rho)=(3,2)$, $K\ge2$ for $(5,2)$; prime values of $q$ in these classes other than $5$ and
+$7$ satisfy this).
+\item For $p\ge101$ we bound $A_t\le q(\frac12-\frac tp)_+$ and use two runs of positions as the
+selection. The resulting bound depends only on $(\min(u,p-u)/p,B/p,d/p)\in[0,\frac12]^3$, with
+an error term $\frac1{101}$ for the rounding. A bisection into $491{,}577$ boxes (depth at most
+$28$) certifies the inequality in exact rational arithmetic.
+\item The pairs $(3,5)$ and $(5,7)$ fail the inequality ($0.2444$ and $0.2371$). For $(3,5)$ the
+known bound $M(3,5)=10$ suffices. For $(5,7)$, $T(k)$ depends only on $r^{-1}\bmod35$,
+$r^{-1}k\bmod35$ and $\lfloor k/r\rfloor$, so the separated pairs in the lower half can be
+listed exactly: they lie in $[-4,5]$ or in $[-5,4]$, which gives
+$2|a|\le5(9\cdot5+8\cdot4)=385$.
+\item For $p=2$, $\Phi_{2m}(x)=\Phi_m(-x)$ and the ternary bound give $30|a|\le20q$.
+\end{itemize}
+\end{enumerate}
+
+\paragraph{In Lean.} \texttt{QuaternaryBound.quaternary\_bound\_seven\_thirty} (folder
+\texttt{QuaternaryBound/SevenThirty}, file \texttt{Bound.lean}). Steps 1--4 are in
+\texttt{Arc}, \texttt{Pair}, \texttt{Column}, \texttt{Score}, \texttt{Lam} and
+\texttt{Reduction}. The finite inequality is in \texttt{Finite} ($p<101$), \texttt{Large}
+($p\ge101$) and \texttt{Pair57} ($(5,7)$). The three finite checks are plain Lean programs
+(\texttt{SevenThirtyChecker.lean}) run by \texttt{native\_decide}: \texttt{checkP\_small}
+(12~s), \texttt{boxes\_ok} (5~s) and \texttt{check57\_ok}. So the theorem depends, besides the
+standard axioms, on the compiler's evaluation of these three programs (and on the two
+\texttt{native\_decide} checks behind $M(3,5)=10$). Everything else is proved in the kernel.
 
 \section{Cancellation in the four-prime formula}\label{sec:p2q}
 
