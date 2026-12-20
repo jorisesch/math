@@ -337,4 +337,57 @@ theorem column_reduction_core {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr 
   obtain ⟨bn1, bn2⟩ := bn
   rcases abs_cases (Φ.coeff n) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h] <;> linarith
 
+/-- **The finite inequality for each pair of primes** (inequality (1) of the draft). Let p < q
+be odd primes and r, s further primes with ‖s⁻¹‖ ≤ ‖r⁻¹‖ modulo p. Write u = q⁻¹, B = ‖r⁻¹‖,
+d = ‖s⁻¹‖ modulo p and a·p + u·q = pq + 1. If Z bounds
+p·(u·J(b, a) + (p − u)·J(p − b, q − a)) for b = u and for b = p − u, with any admissible
+selections of positions, then twice every coefficient of Φ_pqrs is at most Z in absolute value. -/
+theorem column_reduction {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hpq : p < q) (hrp : r ≠ p) (hrq : r ≠ q) (hsp : s ≠ p) (hsq : s ≠ q)
+    (hsr : s ≠ r) (hp3 : 3 ≤ p)
+    (hd : min (dtA p q s q) (p - dtA p q s q) ≤ min (dtA p q r q) (p - dtA p q r q))
+    (sel : ℕ → ℕ → Finset ℕ)
+    (hsel : ∀ b W, SelOK p (min (dtA p q r q) (p - dtA p q r q))
+      (min (dtA p q s q) (p - dtA p q s q)) b (sel b W))
+    (Z : ℤ)
+    (hZ : ∀ a a' b, a + a' = q → a * p + dtA p q r r * q = p * q + 1 →
+      (b = dtA p q r r ∨ b = p - dtA p q r r) →
+      ((p * (dtA p q r r * Jcol p q (min (dtA p q r q) (p - dtA p q r q))
+            (min (dtA p q s q) (p - dtA p q s q)) b a (sel b a)
+          + (p - dtA p q r r) * Jcol p q (min (dtA p q r q) (p - dtA p q r q))
+            (min (dtA p q s q) (p - dtA p q s q)) (p - b) a' (sel (p - b) a')) : ℕ) : ℤ) ≤ Z)
+    (n : ℕ) : 2 * |(cyclotomic (p * q * r * s) ℤ).coeff n| ≤ Z := by
+  have core := column_reduction_core hp hq hr hs hpq hrp hrq hsp hsq hsr hp3 hd sel hsel Z hZ
+  have cpq : Nat.Coprime p q := (Nat.coprime_primes hp hq).2 hpq.ne
+  have cqr : Nat.Coprime q r := (Nat.coprime_primes hq hr).2 (Ne.symm hrq)
+  have crp : Nat.Coprime r p := (Nat.coprime_primes hr hp).2 hrp
+  have cqs : Nat.Coprime q s := (Nat.coprime_primes hq hs).2 (Ne.symm hsq)
+  have csp : Nat.Coprime s p := (Nat.coprime_primes hs hp).2 hsp
+  have csr : Nat.Coprime s r := (Nat.coprime_primes hs hr).2 hsr
+  have htot : Nat.totient (p * q * r * s) = (p - 1) * (q - 1) * (r - 1) * (s - 1) := by
+    rw [Nat.totient_mul (Nat.Coprime.mul_left (Nat.Coprime.mul_left csp.symm cqs) csr.symm),
+      Nat.totient_mul (Nat.Coprime.mul_left crp.symm cqr), Nat.totient_mul cpq,
+      Nat.totient_prime hp, Nat.totient_prime hq, Nat.totient_prime hr, Nat.totient_prime hs]
+  have hN2 : 2 ≤ p * q * r * s := by
+    have := Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hp.two_le hq.two_le) hr.two_le)
+      hs.two_le
+    omega
+  set Dg := (p - 1) * (q - 1) * (r - 1) with hDg
+  have hmono : Dg * (s - 1) ≤ Dg * s := Nat.mul_le_mul_left Dg (Nat.sub_le s 1)
+  have hZ0 : 0 ≤ Z := by
+    have := core 0 (by omega)
+    have := abs_nonneg ((cyclotomic (p * q * r * s) ℤ).coeff 0)
+    linarith
+  by_cases h1 : 2 * n ≤ Dg * (s - 1)
+  · exact core n (by omega)
+  · by_cases h2 : n ≤ Dg * (s - 1)
+    · have hsymm := cyclotomic_coeff_symm (p * q * r * s) hN2 (k := n) (by rw [htot]; exact h2)
+      rw [htot] at hsymm
+      rw [← hsymm]
+      exact core (Dg * (s - 1) - n) (by omega)
+    · have : (cyclotomic (p * q * r * s) ℤ).coeff n = 0 := by
+        apply coeff_eq_zero_of_natDegree_lt
+        rw [natDegree_cyclotomic, htot]; omega
+      rw [this]; simpa using hZ0
+
 end QuaternaryBound
