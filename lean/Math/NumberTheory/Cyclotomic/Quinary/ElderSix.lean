@@ -742,40 +742,38 @@ lemma deg_psi {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hlt : 
   rw [key] at h1
   omega
 
-lemma first_witness {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
-    (hlt : p < q) (hqr : q < r) (hsdiv : ¬ s ∣ p * q * r)
-    (hs1 : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1) {d : ℕ} (hd0 : 1 ≤ d)
+/-- A short sum of the base `m`, of absolute value at least `2`, that ends at degree `y`. -/
+def ShortTwo (m y : ℕ) : Prop :=
+  ∃ k c, 0 < c ∧ k + c = y ∧
+    2 ≤ |∑ n ∈ range c, (psi m).coeff n * (cyclotomic m ℤ).coeff (k + c - n)|
+
+/-- A short sum of absolute value at least `2` is a coefficient of `Φ_{ms}` in the classes
+`s ≡ ±1 (mod m)`. -/
+lemma ShortTwo.exists_coeff {m s y : ℕ} (hm : 2 ≤ m) (hs : s.Prime) (hdiv : ¬ s ∣ m)
+    (h1 : s % m = 1 ∨ s % m = m - 1) (hym : y ≤ m) (hyD : y ≤ (psi m).natDegree)
+    (h : ShortTwo m y) : ∃ i, 2 ≤ |(cyclotomic (m * s) ℤ).coeff i| := by
+  obtain ⟨k, c, hc0, hy, h2⟩ := h
+  exact exists_of_sum hm hs hdiv h1 k c hc0 (by omega) (by omega) rfl h2
+
+lemma first_short {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hlt : p < q) (hqr : q < r) {d : ℕ} (hd0 : 1 ≤ d)
     (hdr : d ≤ r) (hdg : d ≤ (p - 1) * (q - 1) + 1) (hW : 1 ≤ W p q (r % (p * q)) d) :
-    ∃ i, 2 ≤ |(cyclotomic (p * q * r * s) ℤ).coeff i| := by
-  have hsum := sum_first hp hq hr hlt hqr hd0 hdr hdg
-  have hdeg := deg_psi hp hq hr hlt hqr
-  have h1 : r ≤ p * r := Nat.le_mul_of_pos_left r hp.pos
-  have h2 : p * r ≤ p * q * r := by
-    rw [mul_assoc]
-    exact Nat.mul_le_mul_left p (Nat.le_mul_of_pos_left r hq.pos)
-  refine exists_of_sum (two_le_mul3 hp hq hr) hs hsdiv hs1 (r - d) d (by omega) (by omega)
-    (by omega) hsum ?_
-  rw [abs_of_nonneg (by linarith)]
+    ShortTwo (p * q * r) r := by
+  refine ⟨r - d, d, by omega, by omega, ?_⟩
+  rw [sum_first hp hq hr hlt hqr hd0 hdr hdg, abs_of_nonneg (by linarith)]
   linarith
 
-lemma second_witness {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
-    (hs : s.Prime) (hlt : p < q) (hqr : q < r) (hsdiv : ¬ s ∣ p * q * r)
-    (hs1 : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1)
+lemma second_short {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hlt : p < q) (hqr : q < r)
     (hrg : (p - 1) * (q - 1) < r) {h d : ℕ} (hh2 : 2 ≤ h) (hhp : h < p) (hd0 : 1 ≤ d)
     (hdg : d ≤ (p - 1) * (q - 1))
     (hW : W p q ((h * r) % (p * q)) d - W p q (((h - 1) * r) % (p * q)) d ≤ -1) :
-    ∃ i, 2 ≤ |(cyclotomic (p * q * r * s) ℤ).coeff i| := by
-  have hsum := sum_second hp hq hr hlt hqr hrg hh2 hhp hdg
-  have hdeg := deg_psi hp hq hr hlt hqr
+    ShortTwo (p * q * r) (p * r) := by
   have e1 : (p - h) * r = p * r - h * r := Nat.sub_mul p h r
   have e2 : h * r ≤ p * r := Nat.mul_le_mul_right r (by omega)
   have e3 : r ≤ h * r := Nat.le_mul_of_pos_left r (by omega)
-  have h2 : p * r ≤ p * q * r := by
-    rw [mul_assoc]
-    exact Nat.mul_le_mul_left p (Nat.le_mul_of_pos_left r hq.pos)
-  refine exists_of_sum (two_le_mul3 hp hq hr) hs hsdiv hs1 (h * r - d) ((p - h) * r + d)
-    (by omega) (by omega) (by omega) hsum ?_
-  rw [abs_of_nonpos (by linarith)]
+  refine ⟨h * r - d, (p - h) * r + d, by omega, by omega, ?_⟩
+  rw [sum_second hp hq hr hlt hqr hrg hh2 hhp hdg, abs_of_nonpos (by linarith)]
   linarith
 
 /-! ### The combinatorial core -/
@@ -911,20 +909,15 @@ lemma small_gap_witness {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hp3 : 3 ≤ p
 
 /-! ### The theorem -/
 
-/-- **Main theorem.** For odd primes `p < q < r < s` with `s ≡ ±1 (mod pqr)` and
-`r ≢ ±1 (mod pq)`, the polynomial `Φ_pqrs` has a coefficient of absolute value at least `2`. -/
-theorem exists_coeff_two {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
-    (hs : s.Prime) (hp3 : 3 ≤ p) (hlt : p < q) (hqr : q < r) (hrs : r < s)
-    (hs1 : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1)
+/-- **The short sums.** For odd primes `p < q < r` with `r ≢ ±1 (mod pq)`, the base `pqr` has a
+short sum of absolute value at least `2`: one that ends at degree `r`, or, when `r` is within
+`q` of a multiple of `pq`, one that ends at degree `p r`. Nothing here depends on a fourth
+prime. -/
+theorem exists_short {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hp3 : 3 ≤ p) (hlt : p < q) (hqr : q < r)
     (hr1 : r % (p * q) ≠ 1) (hr2 : r % (p * q) ≠ p * q - 1) :
-    ∃ i, 2 ≤ |(cyclotomic (p * q * r * s) ℤ).coeff i| := by
-  have hsdiv : ¬ s ∣ p * q * r := by
-    intro h
-    rcases (Nat.Prime.dvd_mul hs).1 h with h | h
-    · rcases (Nat.Prime.dvd_mul hs).1 h with h | h
-      · exact absurd (Nat.le_of_dvd hp.pos h) (by omega)
-      · exact absurd (Nat.le_of_dvd hq.pos h) (by omega)
-    · exact absurd (Nat.le_of_dvd hr.pos h) (by omega)
+    ShortTwo (p * q * r) r ∨ (ShortTwo (p * q * r) (p * r)
+      ∧ (r % (p * q) < q ∨ p * q - r % (p * q) < q)) := by
   have hn := pq_eq hp.pos hq.pos
   have hg1 : 0 < (p - 1) * (q - 1) := Nat.mul_pos (by omega) (by omega)
   have hRn : r % (p * q) < p * q := Nat.mod_lt r (Nat.mul_pos hp.pos hq.pos)
@@ -957,7 +950,7 @@ theorem exists_coeff_two {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
         by_contra hc
         have : r % (p * q) = r := Nat.mod_eq_of_lt (by omega)
         omega
-      refine second_witness hp hq hr hs hlt hqr hsdiv hs1 hrg hh2 hhp hd1 hd2 ?_
+      refine Or.inr ⟨second_short hp hq hr hlt hqr hrg hh2 hhp hd1 hd2 ?_, Or.inl hRq⟩
       rw [hmodh h, hmodh (h - 1), Nat.mod_eq_of_lt hyn, Nat.mod_eq_of_lt hwn, hW]
     · -- a large gap: the coefficient at `r`
       have hRq' : q < R := by
@@ -966,8 +959,8 @@ theorem exists_coeff_two {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
         · exact absurd (by rw [show R = q by omega] : q ∣ R) hqR
       have hW := W_large_pos hp hq hlt hRn hpR hqR hV hRq'
       have hdm := Nat.mul_div_le (R - q) p
-      refine first_witness hp hq hr hs hlt hqr hsdiv hs1 (d := 1 + p * ((R - q) / p))
-        (by omega) (by omega) (by omega) ?_
+      refine Or.inl (first_short hp hq hr hlt hqr (d := 1 + p * ((R - q) / p))
+        (by omega) (by omega) (by omega) ?_)
       rw [hR, hW]
   · -- `pq - R` is a gap
     have hz0 : 0 < p * q - R := by omega
@@ -1008,8 +1001,8 @@ theorem exists_coeff_two {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
       have hr1' := W_reflect hp hq hlt.ne (z := h * (p * q - R)) (d := d) hx0 hyn (by omega)
       have hr2' := W_reflect hp hq hlt.ne (z := (h - 1) * (p * q - R)) (d := d) hw0 hwn
         (by omega)
-      refine second_witness hp hq hr hs hlt hqr hsdiv hs1 hrg hh2 hhp
-        (d := (p - 1) * (q - 1) + 1 - d) (by omega) (by omega) ?_
+      refine Or.inr ⟨second_short hp hq hr hlt hqr hrg hh2 hhp
+        (d := (p - 1) * (q - 1) + 1 - d) (by omega) (by omega) ?_, Or.inr hzq⟩
       rw [hmodh h, hmodh (h - 1), hres h (by omega) hyn, hres (h - 1) (by omega) hwn,
         hr1', hr2', hW]
     · -- a large gap, reflected
@@ -1023,10 +1016,33 @@ theorem exists_coeff_two {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.P
       have hrefl := W_reflect hp hq hlt.ne (z := p * q - R)
         (d := 1 + p * ((p * q - R - q) / p)) hz0 hzn (by omega)
       rw [show p * q - (p * q - R) = R by omega, hW] at hrefl
-      refine first_witness hp hq hr hs hlt hqr hsdiv hs1
+      refine Or.inl (first_short hp hq hr hlt hqr
         (d := (p - 1) * (q - 1) + 1 - (1 + p * ((p * q - R - q) / p)))
-        (by omega) (by omega) (by omega) ?_
+        (by omega) (by omega) (by omega) ?_)
       rw [hR, hrefl]
+
+/-- **Main theorem.** For odd primes `p < q < r < s` with `s ≡ ±1 (mod pqr)` and
+`r ≢ ±1 (mod pq)`, the polynomial `Φ_pqrs` has a coefficient of absolute value at least `2`. -/
+theorem exists_coeff_two {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hp3 : 3 ≤ p) (hlt : p < q) (hqr : q < r) (hrs : r < s)
+    (hs1 : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1)
+    (hr1 : r % (p * q) ≠ 1) (hr2 : r % (p * q) ≠ p * q - 1) :
+    ∃ i, 2 ≤ |(cyclotomic (p * q * r * s) ℤ).coeff i| := by
+  have hsdiv : ¬ s ∣ p * q * r := by
+    intro h
+    rcases (Nat.Prime.dvd_mul hs).1 h with h | h
+    · rcases (Nat.Prime.dvd_mul hs).1 h with h | h
+      · exact absurd (Nat.le_of_dvd hp.pos h) (by omega)
+      · exact absurd (Nat.le_of_dvd hq.pos h) (by omega)
+    · exact absurd (Nat.le_of_dvd hr.pos h) (by omega)
+  have hdeg := deg_psi hp hq hr hlt hqr
+  have h1 : r ≤ p * r := Nat.le_mul_of_pos_left r hp.pos
+  have h2 : p * r ≤ p * q * r := by
+    rw [mul_assoc]
+    exact Nat.mul_le_mul_left p (Nat.le_mul_of_pos_left r hq.pos)
+  rcases exists_short hp hq hr hp3 hlt hqr hr1 hr2 with h | ⟨h, _⟩
+  · exact h.exists_coeff (two_le_mul3 hp hq hr) hs hsdiv hs1 (by omega) (by omega)
+  · exact h.exists_coeff (two_le_mul3 hp hq hr) hs hsdiv hs1 h2 hdeg
 
 /-- In the classes `s ≡ ±1 (mod pqr)`, a flat `Φ_pqrs` forces `r ≡ ±1 (mod pq)`. -/
 theorem r_of_flat {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
