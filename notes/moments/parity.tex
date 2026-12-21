@@ -1,0 +1,65 @@
+\section{Parity bounds for varying fourth prime}
+Keep $m,M,A,H,B$ as above, with coefficients $a_i$ of $A$ extended
+by zero and $h_j$ of $H$ extended periodically modulo $m$.
+Suppose $t=Ls+y>s$ with $L\ge1$, $y\ne0$, and $s>B+K|y|$
+for an integer $1\le K\le m-B$. For $0\le k\le K$ put
+\[
+ T_k(i,j)=\sum_{b=0}^k h_b\,a_{i+(k-b)y}h_{j+(k-b)L}.
+\]
+Then
+\[
+ Q(Mt)-O(Mt)\ge
+ 4\sum_{k=0}^K\sum_{i=0}^B\sum_{j=0}^{\min(m,L)-1}
+ [|T_k(i,j)|\ge2].
+\]
+Indeed these are coefficients at distinct indices $kt+i+js$,
+since $i+js<t$. The coefficients of $\Phi_M$ through $K$ are
+$h_b$ because $K<s$. In $G=A(X)H(X^s)$ the shifted offsets lie
+between $-K|y|$ and $B+K|y|$. Negative offsets land above degree
+$B$ in the preceding block. This proves the formula by the class
+identity. Each indicated coefficient contributes at least four.
+In particular, when $K=1$ and $0<|y|<p$, each such $j$ with
+$h_jh_{j+L}<0$ gives at least $4(p-|y|)$, by keeping both
+$i$ and $i+y$ in $[0,p-1]$.
+
+\begin{theorem}[Computer-assisted]\label{thm:rays}
+For $m\in\{465,885,915,903\}$ and primes $r<s<t$ with $r$
+the largest prime factor of $m$, $\Phi_{mst}$ is not flat if
+$t\equiv\pm1\pmod s$. For $m=465$ this holds also for
+$t\equiv\pm b\pmod s$ with $b\in\{2,3,4,5,6,7,8,12,14,16\}$.
+\end{theorem}
+\begin{proof}
+First let $|y|=1$ and $m\nmid L$. The short test in
+\texttt{code/prefix.cpp} finds a contribution for each $v=L\bmod m$
+and each sign, using $j<v$. The sufficient $K$ for $m=465,885,915,903$
+respectively are $32,295,305,43$. For the other offsets at $m=465$,
+\texttt{code/rays.cpp} succeeds with $K=32$ using $1\le v\le m$
+as representative. A common prime divisor of $v,y,m$ would divide $t$,
+so such cases are omitted. When $v,y$ are both even, $L$ must be odd
+and therefore exceeds $m$, permitting every $j<m$.
+
+Both programs add $h_k a_i h_j$ at coordinates
+$(i+ky,j+kv\bmod m)$, translating the first coordinate by a fixed
+constant if necessary. After that update the entry is $T_k(i,j)$.
+Within a row the coordinates are distinct. Only successful prefixes
+through the indicated $K$ are used.
+
+For $r<s\le B+K|y|$, \texttt{code/short.cpp} tests each possible unit
+$u=(vs+y)\bmod M$. It uses the same prefix test as
+Theorem~\ref{thm:allclasses} with $c<u$ if $u>s$ is prime and $c<M$
+otherwise. The latter suffices since then any admissible $t$ exceeds
+$M$. The four runs checked respectively 410306, 108342, 114002 and
+87522 cases, with repetitions allowed and no misses.
+
+Finally take $|y|=1$ and $m\mid L$, so $t\equiv\pm1\bmod M$.
+The program \texttt{code/flatparents.py} checks every prime $r<s<m$
+and every unit class for $s>m$ using the single-prime class formula.
+No smaller prime gives a flat parent. For $s>m$ only $\pm1\bmod m$
+can give a flat parent, and neither does for $m=903$.
+A non-flat parent persists: at offset 1 in the plus case the row
+$k$ coefficient is $-a_M(k+1)$ by completing the convolution
+$\Phi_M G$. In the minus case use offset $M-d-1$ and anti-reciprocity
+to negate this value. The remaining signs are covered by Theorem~1
+of the companion note \emph{Coefficients of cyclotomic polynomials
+of order five} (the theorem labelled \texttt{thm:main} in its source).
+\end{proof}
