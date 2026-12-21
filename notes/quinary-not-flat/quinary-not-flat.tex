@@ -354,6 +354,60 @@ Programs and logs are in \src{notes/quinary-not-flat/overlap}{overlap/}. Stateme
 as far as we know, the first base $pqr$ with $\Phi_{pqr}$ flat for which both remaining
 primes are settled; it is one base, not a theorem about all $p,q,r$.
 
+\section{A two-prime class formula, and primes that are close}\label{sec:twoprime}
+
+The class formula of Section~2 moves one prime. Moving two at once gives an exact formula
+that is elementary but that we use repeatedly; we have not searched the literature for it
+and expect it to be folklore.
+
+\begin{theorem}[two-prime class formula]\label{thm:twoprime}
+Let $m\ge2$, $A=\Phi_m$ with coefficients $a_b$ and degree $D$, and let $g$ be the
+coefficients of $1/A$ (periodic modulo $m$). Let $s,t$ be distinct primes not dividing $m$.
+Every $N\ge0$ is uniquely $N=Kst+it+js$ with $0\le i<s$, $0\le j<t$ and an integer
+$K\ge-1$. Put
+\[ Q(K;i,j)=\sum_{k+c+e=K}a_k\,g(i+cs)\,g(j+et)\quad(K\ge0),\qquad Q(-1;i,j)=0 . \]
+Then $a_{mst}(n)=\sum_{b=0}^{D}a_b\,Q(K_b;i_b,j_b)$, where $(K_b,i_b,j_b)$ belongs to $N=n-b$
+(terms with $n<b$ omitted). $Q$ depends on $i$, $j$, $s$, $t$ only modulo $m$.
+\end{theorem}
+\begin{proof}
+$\Phi_{mst}=A(X)A(X^{st})/(A(X^s)A(X^t))$, so $a_{mst}(n)=\sum a_b\,a_k\,g(j')\,g(i')$ over
+$b+kst+j's+i't=n$. For fixed $N=n-b$ the solutions are $(k,j',i')=(K-c-e,\ j+ct,\ i+es)$,
+$c,e\ge0$.
+\end{proof}
+
+The program \src{notes/quinary-not-flat/overlap/two.cpp}{overlap/two.cpp} evaluates any
+coefficient this way; it agreed with the one-prime formula on $4500$ random coefficients for
+real primes. Two consequences.
+
+\begin{theorem}[close primes]\label{thm:close}
+Let $m=pqr$, and let $s<t$ be primes with $s>\varphi(m)$ and $\delta=t-s$. If $\Phi_m$ has
+two equal nonzero coefficients $a_b=a_{b-\delta}$, then $a_{mst}(s+b)=-(a_b+a_{b-\delta})=\mp2$.
+In particular $\Phi_{pqrst}$ is not flat whenever $t-s<p$; for example whenever $s$, $t$ are
+twin primes.
+\end{theorem}
+\begin{proof}
+Modulo $X^{2s}$ we have $1/A(X^s)\equiv1-X^s$, $1/A(X^t)\equiv1-X^t$ and
+$A(X^{st})\equiv1$, so $\Phi_{mst}\equiv A(X)-X^sA(X)-X^tA(X)$. At $s+b<2s$ this gives
+$a_{s+b}-a_b-a_{b-\delta}$, and $a_{s+b}=0$ because $s>\deg A$. For $\delta<p$ take
+$b=\delta$: $a_0=a_\delta=1$, since $\Phi_{pqr}\equiv1+X+\dots+X^{p-1}\pmod{X^{q}}$.
+\end{proof}
+
+This needs no congruence condition on $s$ or $t$, only that they are close; it is not in
+\Lean\ yet. It is the simplest case of a general pattern: below $st$ the formula reads
+$a_{mst}(n)=\sum a_b\,g(i_b)g(j_b)$ over the $b$ with $n-b$ in the semigroup
+$\langle s,t\rangle$, and two such elements are within $D$ of each other exactly when there
+is a relation $ls-dt=\delta$ with $|\delta|\le D$. On $28$ pairs $s<t$ with
+$s,t\equiv\pm1\pmod{435}$, $s\in\{1741,2609\}$, the first coefficient of absolute value $2$ was
+always such a two-term sum, with small $d$ and $l$.
+
+The second consequence is data for the classes that Theorem~\ref{thm:overlap}(2) leaves
+open, $m=435$ and $s,t\equiv\pm1\pmod{435}$: for $36$ pairs of primes with $s$ near $10^5$
+and $t\not\equiv\pm1\pmod s$, between $30\%$ and $45\%$ of $200000$ randomly chosen
+coefficients had absolute value at least $2$ (heights $7$ to $12$). So in that corner
+non-flatness is the rule; what is missing is a proof. Two-term sums do not suffice for all
+$t$ when $s$ is large, because the support of $1/\Phi_m$ is too thin for the two terms to
+meet.
+
 \section{What remains open}
 
 Elder's conjecture in general remains open, and we want to be exact about how far the two
