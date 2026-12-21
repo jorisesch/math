@@ -1,0 +1,183 @@
+\section{Two steps in the class of $1$}\label{sec:tower}
+
+This section takes two primes on top of a base $M$, both in the class of $1$: $s\equiv1\pmod M$
+and $t\equiv1\pmod{Ms}$. With $M=pqr$ these are polynomials $\Phi_{pqrs}$ (one step) and
+$\Phi_{pqrst}$ (two steps). After one step the coefficients are the entries of the walk of $M$,
+that is, coefficients of truncations $A_{\le K}/A$ with $A=\Phi_M$. We show that after two steps
+they are coefficients of products of \emph{two} truncations, $A_{\le K}A_{\le e}/A$, times a
+coefficient of $\psi_M$, and that the count of every value is exactly proportional to
+$(s-1)(t-1)$.
+
+Throughout, $A=\Phi_M$, $a(i)=a_M(i)$, $\varphi=\varphi(M)$, $A_{\le K}=\sum_{i\le K}a(i)x^i$,
+and $V_K=V_K^{(M,1)}$ is the walk of $M$ in the class of $1$. As a polynomial,
+$\sum_xV_K(x)x^x=A_{\le K}\cdot\Gamma$ with $\Gamma=\sum_{j<M}g(j)x^j=(1-x^M)/A$, of degree
+$K+M-\varphi<M$; since $A_{\le K}/A\equiv1\pmod{x^{K+1}}$, we have $V_K(0)=1$ and $V_K(x)=0$ for
+$1\le x\le K$. For $K,e<\varphi$ define $B_{K,e}\colon\mathbb Z/M\to\mathbb Z$ by
+\[
+  B_{K,e}(N)=\sum_{i\le K}\ \sum_{i'\le e}a(i)\,a(i')\,g(N-i-i')=\sum_{i'\le e}a(i')\,V_K(N-i'),
+\]
+the coefficients of $A_{\le K}A_{\le e}/A$ read modulo $x^M-1$. It is symmetric in $K$ and $e$:
+$B_{K,e}$ is the cyclic convolution of the two rows $V_K$ and $V_e$ with $\Phi_M$.
+
+\begin{theorem}[two steps]\label{thm:tower}
+Let $M\ge2$, $m\ge1$ and $s=1+Mm$. Let $W_k=V_k^{(Ms,1)}$ be the walk of $Ms$ in the class of
+$1$, for $0\le k<\varphi\cdot(s-1)$, and write $k=Ks+\rho$ with $0\le\rho<s$.
+\begin{enumerate}
+\item If $\rho<s-\varphi$, then $W_k$ is zero except for
+\[
+  W_k(sx)=V_K(x)\quad(x\in\mathbb Z/M),\qquad
+  W_k(k+1+js+e)=-g(j)\,B_{K,e}(k+1+e)\quad(j<M,\ e<\varphi),
+\]
+and these $M+M\varphi$ positions are distinct modulo $Ms$.
+\item For every $f$ with $f(0)=0$,
+\[
+  W_f(Ms,1)=m\cdot H_f(M),\qquad
+  H_f(M)=M\,W_f(M,1)+\sum_{K,e<\varphi}\ \sum_{N,j\in\mathbb Z/M}f\bigl(-g(j)\,B_{K,e}(N)\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:tower}
+Let $s\equiv1\pmod M$ and $t\equiv1\pmod{Ms}$ be primes. For every $f$ with $f(0)=0$,
+\[
+  \sum_nf\bigl(a_{Mst}(n)\bigr)=f(1)+\frac{(s-1)(t-1)}{M^2s}\,H_f(M).
+\]
+In particular the number of coefficients $\pm v$ of $\Phi_{Mst}$, $v\ge2$, is
+$\frac{(s-1)(t-1)}{M^2s}\,h_v(M)$, where $h_v(M)$ is $M$ times the number of entries $\pm v$ of
+the walk of $M$ plus the number of $(K,e,N,j)$ with $|g(j)B_{K,e}(N)|=v$. The height of
+$\Phi_{Mst}$ is the larger of the height of the walk of $M$ and $\max|g(j)B_{K,e}(N)|$; neither depends on $s$ or
+$t$.
+\end{corollary}
+
+\begin{proof}
+The remark after Theorem~\ref{thm:affine} with base $Ms$ and $u=1$ gives
+$\sum f(a_{Mst})=f(1)+\frac{t-1}{Ms}W_f(Ms,1)$, and $W_f(Ms,1)=\frac{s-1}MH_f(M)$ by the
+theorem. For the height apply this to the indicator of $|a|=v$: the value $\pm v$ occurs
+in $\Phi_{Mst}$ exactly when $h_v(M)>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tower}]
+\emph{The rows.} We have $\Phi_{Ms}=A(x^s)/A(x)$ and the period of $1/\Phi_{Ms}$ is the
+polynomial $(1-x^{Ms})/\Phi_{Ms}=A(x)\,\Gamma(x^s)$. Let $h(n)$ be the coefficients of $1/A$
+(so $h(n)=g(n\bmod M)$). For $n\ge0$,
+$A\cdot(1/A)_{\le n}=1-x^{n+1}T_n$ with $T_n=\sum_{e<\varphi}\bigl(\sum_{i'\le e}a(i')h(n+1+e-i')\bigr)x^e$,
+which depends only on $n\bmod M$. Truncating $A(x^s)/A(x)$ at degree $k=Ks+\rho$ gives
+$\sum_{i\le K}a(i)x^{is}(1/A)_{\le k-is}$. Multiplying by $A(x)\Gamma(x^s)$, and using
+$k-is\equiv k-i\pmod M$,
+\[
+  W_k\equiv\Gamma(x^s)A_{\le K}(x^s)-x^{k+1}\,\Gamma(x^s)\,U(x)\pmod{x^{Ms}-1},\qquad
+  U=\sum_{i\le K}a(i)T_{k-i}=\sum_{e<\varphi}B_{K,e}(k+1+e)\,x^e .
+\]
+The first term is $V_K$ placed on the multiples of $s$. The second has the entries
+$-g(j)B_{K,e}(k+1+e)$ at the exponents $k+1+js+e=(K+j)s+(\rho+1+e)$. Since $e<\varphi<s$, these
+exponents are distinct modulo $Ms$, and one of them is a multiple of $s$ only if
+$e=s-1-\rho$, which needs $\rho\ge s-\varphi$. This proves part~1.
+
+\emph{The colliding rows.} Let $\rho=s-1-e_0$ with $e_0<\varphi$; this occurs for $K\le\varphi-2$
+only, because $k<\varphi(s-1)=(\varphi-1)s+(s-\varphi)$. Now $k\equiv K-e_0\pmod M$, the columns
+$e\ne e_0$ are as before with entries $-g(j)B_{K,e}(K+1+e-e_0)$, and the column $e_0$ falls on
+the multiples of $s$: the entry at $s(K+1+j)$ is $V_K(K+1+j)-g(j)B_{K,e_0}(K+1)$.
+
+\emph{Three boundary values.} As power series,
+$R=A_{\le K}A_{\le e}/A=A-A_{>K}-A_{>e}+A_{>K}A_{>e}/A$, and the last term has order at least
+$K+e+2$. The polynomial $A_{\le K}A_{\le e}\Gamma=(1-x^M)R$ has degree at most $K+e+M-\varphi<2M$,
+so for $0\le N<M$ we get $B_{K,e}(N)=[x^{N+M}]R$, and $B_{K,e}(N)=[x^N]R$ when $N>K+e-\varphi$. Hence
+\begin{equation}\label{eq:bdry}
+  B_{K,e}(K+1)=-a(K+1)\,[e\le K],\qquad B_{K,e}(K+e+1)=-a(K+e+1),
+\end{equation}
+where $a(n)=0$ for $n>\varphi$ (for $K+e+1\ge M$ use the first form: $[x^{K+e+1}]R=-a(K+e+1)=0$).
+Also $A_{\le\varphi-1}=A-x^\varphi$ and $A\cdot V_e\equiv0$, so
+$B_{\varphi-1,e}(\varphi+\delta)=-V_e(\delta)$, which for $e-\varphi<\delta<e$ is $-1$ if
+$\delta=0$ and $0$ otherwise.
+
+By \eqref{eq:bdry} the entry of a colliding row at $s(K+1+j)$ is
+$V_K(K+1+j)+a(K+1)g(j)[e_0\le K]$, which is $V_{K+1}(K+1+j)$ if $e_0\le K$ and $V_K(K+1+j)$ if
+$e_0>K$.
+
+\emph{Counting.} Put $S(K)=\sum_xf(V_K(x))$, $G(d)=\sum_jf(-g(j)d)$ and
+\[
+  F(K,\kappa)=S(K)+\sum_{e<\varphi}G\bigl(B_{K,e}(\kappa+1+e)\bigr).
+\]
+A row with $\rho<s-\varphi$
+contributes $F(K,(K+\rho)\bmod M)$. For each $K<\varphi$ these are the $\rho$ in $[0,s-\varphi)$;
+adding the $\varphi-1$ values $\rho=s-1-e'$, $1\le e'<\varphi$, would make $Mm$ consecutive
+values of $\rho$, with total $m\sum_{\kappa}F(K,\kappa)$. Summed over $K$ this is $m\,H_f(M)$.
+So part~2 is the identity
+\[
+  \sum_{K\le\varphi-2}\ \sum_{e_0<\varphi}C(K,e_0)=\sum_{K<\varphi}\ \sum_{e'=1}^{\varphi-1}F(K,K-e'),
+\]
+where $C(K,e_0)=S(K+[e_0\le K])+\sum_{e\ne e_0}G(B_{K,e}(K+1+e-e_0))$ is the contribution of a
+colliding row. The terms with $S$: the left side is
+$\sum_{K\le\varphi-2}\bigl((K+1)S(K+1)+(\varphi-1-K)S(K)\bigr)=(\varphi-1)\sum_{K<\varphi}S(K)$,
+the right side. The terms with $G$: for $K\le\varphi-2$ all terms with $e_0\ge1$ on the left
+cancel against the right except the terms $e=e'$ on the right, and the terms $e_0=0$ remain on
+the left, so by \eqref{eq:bdry} the difference left minus right is
+\[
+  \sum_{K\le\varphi-2}\Bigl(\sum_{e=1}^{\varphi-1}G(-a(K+e+1))-K\,G(-a(K+1))\Bigr)
+  -(\varphi-1)\,G(-1),
+\]
+the last term being the row $K=\varphi-1$ of the right side (third boundary value). Collecting
+by $n=K+e+1$ and $n=K+1$, the first sum is $\sum_{n=2}^{\varphi}(n-1)G(-a(n))$ and the second
+is $\sum_{n=1}^{\varphi-1}(n-1)G(-a(n))$. Their difference is $(\varphi-1)G(-a(\varphi))=(\varphi-1)G(-1)$.
+So the total is $0$.
+\end{proof}
+
+\paragraph{What it says about three, four and five primes.} Take $M=pqr$. The rows $V_K$ are
+the coefficients of $\Phi_{pqrs}$ for $s\equiv1$, and equally of $\Phi_{pqrt}$ for $t\equiv1\pmod{pqr}$. The
+coefficients of $\Phi_{pqrst}$ are, up to the factor $\psi_{pqr}(j)$, the entries of
+\[
+  B_{K,e}=V_K*V_e*\Phi_{pqr}\qquad\text{(cyclic convolution modulo $x^{pqr}-1$)},
+\]
+one row from each four-prime parent. So in this tower $\Phi_{pqrst}$ is flat exactly when
+$\Phi_{pqrs}$ is flat and all these convolutions of two of its rows stay in $\{-1,0,1\}$ (when
+$\psi_{pqr}$ is flat). One order lower the same statement holds with $M=pq$: there the
+convolutions do stay in $\{-1,0,1\}$ for $M=15$, $33$ and $95$ (where $q\equiv-1\pmod p$; we
+find $h_v=0$ for all $v\ge2$, in line with the known flat $\Phi_{pqrs}$), and they do not for
+$M=21$ and $M=35$. For $M=pqr$ they never do, that is $h_2(pqr)>0$ for all odd primes $p<q<r$: this is the
+$\pm1$ theorem
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}) read
+in this tower. The corollary adds the exact count. Some values of $h_v(M)$:
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+$M$ & walk of $M$: $\#\pm2$ & $h_2(M)$ & $h_3(M)$ & $h_4(M)$\\
+\midrule
+$3\cdot5$ & 0 & 0 & 0 & 0\\
+$3\cdot7$ & 0 & 12 & 0 & 0\\
+$5\cdot7$ & 0 & 1720 & 0 & 0\\
+$3\cdot5\cdot7$ & 8 & 389332 & 25792 & 52\\
+$3\cdot5\cdot17$ & 34 & 7039050 & 395304 & 5208\\
+$3\cdot5\cdot29$ & 0 & 1183896 & 0 & 0\\
+$3\cdot5\cdot31$ & 0 & 1413888 & 4032 & 0\\
+$3\cdot7\cdot43$ & 24 & 7081848 & 15984 & 0\\
+$3\cdot11\cdot67$ & 0 & 152793000 & 414720 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, for primes $s\equiv1\pmod{435}$ and $t\equiv1\pmod{435s}$ the polynomial
+$\Phi_{3\cdot5\cdot29\cdot s}$ is flat and $\Phi_{3\cdot5\cdot29\cdot s\cdot t}$ has height $2$
+with exactly $1183896\,(s-1)(t-1)/(435^2s)$ coefficients $\pm2$. Theorem~\ref{thm:tower} is
+proved on paper; \src{notes/moments/code/tower\_check.py}{code/tower\_check.py} checks both
+parts (rows with their signs, and the total for $m\le5$) for $M=15,21,33,35,105$, and the
+table was computed with \src{notes/moments/code/walk\_count.c}{code/walk\_count.c}
+(base $M(1+M)$, which gives $H(M)$ by the theorem). It is not in Lean. We have no closed
+formula for $h_2(pqr)$ in terms of $p,q,r$.
+
+\paragraph{Four primes on top of Theorem~\ref{thm:two} (computed, not proved).} Let
+$q\equiv-1\pmod p$ and $r\equiv2\pmod{pq}$ as in Theorem~\ref{thm:two}, so $\Phi_{pqr}$ has
+height $2$ with $n_2=(p^2-1)(q+1)(r-2)/(8p^2q)$ coefficients $\pm2$. For a prime
+$s\equiv1\pmod{pqr}$ the number of coefficients $\pm2$ of $\Phi_{pqrs}$ is $\frac{s-1}{pqr}S$ with
+$S$ the number of entries $\pm2$ of the walk of $pqr$. In every case computed the walk has
+height $2$ and $S=\mathcal A_p(q)\,n_2+\mathcal B_p(q)$ with
+\begin{align*}
+  \mathcal A_3&=\tfrac16(7q^2-19q-8), & \mathcal B_3&=\tfrac1{18}(q+1)(11q-25),\\
+  \mathcal A_5&=\tfrac1{36}(173q^2+52q-441), & \mathcal B_5&=\tfrac3{10}(q+1)(13q-7),\\
+  \mathcal A_7&=\tfrac1{24}(209q^2+190q-1167), & \mathcal B_7&=\tfrac12(q+1)(19q-7).
+\end{align*}
+These were fitted on three values of $q$ each and then hold exactly for all $21$ primes
+$q<200$ at $p=3$, for $10$ values of $q$ at $p=5$ and for $6$ at $p=7$, with two or three
+primes $r$ each (\src{notes/moments/code/four\_family.py}{code/four\_family.py}). For $p=11$,
+$13$, $17$ the count is again linear in $n_2$; we have too few values to fit a formula in $p$.
+Unlike at three primes, the quadratics $\mathcal A_p$ do not factor, and we have no proof.
