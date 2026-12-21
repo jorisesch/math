@@ -16,5 +16,6 @@ import Math.NumberTheory.Cyclotomic.Quinary.Close
 import Math.NumberTheory.Cyclotomic.Quinary.ClassTwo
 import Math.NumberTheory.Cyclotomic.Quinary.ElderSix
 import Math.NumberTheory.Cyclotomic.Quinary.Transfer
+import Math.NumberTheory.Cyclotomic.Quinary.SmallFour
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
 import Math.NumberTheory.Cyclotomic.Moments.Linear
