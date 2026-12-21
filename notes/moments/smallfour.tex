@@ -171,9 +171,10 @@ $q<4p$, $r<90$, $s<pr$.
 
 \begin{remark}[what is left in this family]
 For $t\equiv\pm1\pmod{pqrs}$ and $p\ge5$, Corollary~\ref{cor:smallfour} leaves $s>pr$ with
-$r\equiv\pm1\pmod{pq}$. There the short sums of the base $pqr$ are flat when
-$q\equiv-1\pmod p$, so a witness must end above $s$; the notes of the same model of OpenAI
-argue this case on paper, using Elder's Theorem~47 \cite{Elder}, and it is not in Lean. For
+$r\equiv\pm1\pmod{pq}$. Section~\ref{sec:fortyseven} settles the part of it with
+$q\not\equiv-1\pmod p$ and $s\ge pr+pq$. When $q\equiv-1\pmod p$ the short sums of the base
+$pqr$ are flat, so a witness must use the prime $s$; the notes of the same model of OpenAI
+argue this case on paper, and it is not in Lean. For
 $p=3$ two steps above fail as written: the three translates (which need $3d\not\equiv0$) and
 $A\ne p-1$ in the last case. The same script, run with $p=3$, still finds a prefix
 coefficient of absolute value at least $2$ in all $6{,}465$ quadruples with $q<30$, $r<150$,
