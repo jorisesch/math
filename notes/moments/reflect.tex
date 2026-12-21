@@ -113,14 +113,19 @@ Proposition~\ref{prop:units}.
                           0/1/{Thm.~\ref{thm:smallthree}},1/1/{Thm.~\ref{thm:far}},2/1/{Cor.~\ref{cor:fortyseven-five}},
                           0/0/{Thm.~\ref{thm:smallthree}},1/0/{Thm.~\ref{thm:far}}}
     \draw[fill=lean] (\i,\j) rectangle ++(1,1) node[pos=.5,align=center] {Lean\\ \lab};
-  \draw[fill=papr] (2,0) rectangle ++(1,1)
-    node[pos=.5,align=center] {$p\ge5$: paper only\\ $p=3$: open};
+  \draw[fill=lean] (2,0.5) rectangle ++(1,0.5)
+    node[pos=.5,align=center] {Lean, Thm.~\ref{thm:last}};
+  \draw[fill=papr] (2,0) rectangle ++(1,0.5)
+    node[pos=.5,align=center] {three families left};
 \end{tikzpicture}
 \caption{The family $t\equiv\pm1\pmod{pqrs}$, all primes $3\le p<q<r<s$. Here $s$ is
 \emph{near} $pqr\,\mathbb Z$ if $|s-k\,pqr|<(p-1)r$ for some $k\ge1$, and \emph{far}
-otherwise. Every quadruple lies in exactly one cell ($s=pr$ is not prime). In the eight green
+otherwise. Every quadruple lies in exactly one cell ($s=pr$ is not prime). In the green
 cells $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$, proved in Lean; that
-there is no other case is Corollary~\ref{cor:covered-near}. The classes
+there is no other case is Corollary~\ref{cor:covered-near}. In the last cell
+Theorem~\ref{thm:last} of Section~\ref{sec:chain} does the same for all classes of $s$ modulo
+$pqr$ except three thin families (Corollary~\ref{cor:covered-last}); for those there is
+an argument on paper for $p\ge5$ only, and none for $p=3$. The classes
 $t\not\equiv\pm1\pmod{pqrs}$ are not in this picture: nothing here applies to
 them.}\label{fig:coverage}
 \end{figure}
@@ -140,8 +145,5 @@ $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$. There all short sums of the base 
 flat (the other half of Elder's Theorem~47), so a witness has to use $s$. A single column is
 not enough for it: the column of $z=1$ is nonnegative, so this test sees nothing for
 $s\equiv\pm1\pmod{pqr}$, and by the count above some other columns pass it too. Sums of two
-or more translates of a row are needed. For $p\ge5$ the notes of a model of OpenAI argue this
-on paper; it is not in Lean, and for $p=3$ we know of no argument. For
-$t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no argument at
-all.
+or more shifted entries of a row are needed. Section~\ref{sec:chain} takes the first step.
 \end{remark}
