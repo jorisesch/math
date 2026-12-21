@@ -16,8 +16,10 @@ Let $3\le p<q<r<s$ be primes with $s\equiv\pm1\pmod{pqr}$. Then $\Phi_{pqrs}$ is
 if $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$.
 \end{corollary}
 
-The corollary is Theorem~\ref{thm:eldersix} together with Elder's Theorem~47 (which is not in
-Lean). What is left of Conjecture~6 is the statement that a flat $\Phi_{pqrs}$ has
+The corollary is Theorem~\ref{thm:eldersix} together with Elder's Theorem~47. The ``only if''
+direction is in Lean (Section~\ref{sec:fortyseven} proves the necessity of
+$q\equiv-1\pmod p$); the ``if'' direction, flatness, is Elder's and Kaplan's and is not in
+Lean. What is left of Conjecture~6 is the statement that a flat $\Phi_{pqrs}$ has
 $s\equiv\pm1\pmod{pqr}$.
 
 The argument was found by a model of OpenAI: it reads two coefficients of each row of the class
