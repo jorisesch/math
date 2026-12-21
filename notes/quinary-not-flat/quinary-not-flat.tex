@@ -18,9 +18,9 @@
 \newcommand{\repo}{https://github.com/jorisesch/math/blob/main/}
 \newcommand{\src}[2]{\href{\repo #1}{\texttt{#2}}}
 
-\title{A family of non-flat cyclotomic polynomials of order five,\\ with a \Lean\ proof}
+\title{Coefficients of cyclotomic polynomials of order five:\\ what is proved, checked and open}
 \author{Joris Esch}
-\date{December 20, 2026 (revised the same day)}
+\date{December 20, 2026 (revised December 21)}
 
 \begin{document}
 \maketitle
@@ -32,13 +32,40 @@ $t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$ entirely: if
 $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, then $\Phi_{pqrst}$ has a coefficient
 equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
 conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
-is already not flat below index $s$. The general conjecture stays open, and the last section
+is already not flat below index $s$, and a necessary condition of a different kind: for large
+$s$, a flat $\Phi_{pqrst}$ forces $\Phi_{pqrs}$ and $\Phi_{pqrt}$ to have height at most $2$
+(an idea of a model of OpenAI, formalized here). A refinement of that idea, computer-assisted
+and not formalized, settles one full base: $\Phi_{3\cdot7\cdot11\cdot s\cdot t}$ is never flat. The general conjecture stays open, and the last section
 says exactly which cases are missing and why our method does not reach them.
 \end{abstract}
 
 \paragraph{Use of AI systems.} The family, the proof and the \Lean\ formalization were found
-and written with Claude (Anthropic), working under my direction. I checked the statements;
-the \Lean\ kernel checked the proof.
+and written with Claude (Anthropic), working under my direction. The arguments of
+Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as do the programs of Section~\ref{sec:overlap}. I checked the statements;
+the \Lean\ kernel checked the proofs, except in Section~\ref{sec:overlap}, which is computer-assisted only.
+
+\section*{Summary of results}
+
+The note began as the proof of one family (Theorem~\ref{thm:main}) and now collects what we
+know about the coefficients $a_{pqrst}(n)$ of $\Phi_{pqrst}$, $p<q<r<s<t$ odd primes,
+$m=pqr$, $D=\varphi(m)$, $E=m-D$. ``Lean'' means formalized with the standard axioms unless
+said otherwise; ``paper'' means a written proof only; ``computer'' means a finite computation
+we reran; ``data'' means observation.
+
+{\small\begin{longtable}{@{}p{0.27\textwidth}p{0.52\textwidth}p{0.15\textwidth}@{}}
+\emph{Feature} & \emph{Statement} & \emph{Status}\\\hline
+Height, upper bound & $135\,|a|\le 7p^7q^3r$ (in the companion paper on bounds) & Lean (uses \texttt{native\_decide})\\
+Not flat, $\pm1$ family & $s\equiv\pm1\ (pqr)$, $t\equiv\pm1\ (pqrs)$: a coefficient $\pm2$ (Thm.~\ref{thm:main}; contains Elder's Thm.~50) & Lean\\
+Inheritance & $a_{pqrst}(n)=a_{pqr}(n)$ for $n<s$; $=-\psi_{pqrs}(n)$ for $n<t$ & Lean\\
+Parents & $s>2DE$ and flat $\Rightarrow$ $A(pqrs),A(pqrt)\le2$ (Thm.~\ref{thm:parents}) & Lean\\
+Moments along a class & $\sum f(a)$ is affine in $t$ along $t\bmod pqrs$ (companion note on moments) & Lean\\
+Two-prime formula & exact $a_{mst}(n)$ from a table depending on $s,t\bmod m$ (Thm.~\ref{thm:twoprime}) & paper, checked\\
+Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\ref{thm:close}) & paper, checked\\
+Two differences & four-corner inequality; one direction for $s>2DE$ (Lemma~\ref{lem:direction}) & paper\\
+Single bases & no flat $\Phi_{mst}$, $s>2DE$, for $m=231,399,483,663,1353$; $\Phi_{231st}$ never flat (Thm.~\ref{thm:overlap}) & computer\\
+Mean square, small angle & closed formula for the average of $a^2$ when $D\cdot(t^{-1}\bmod s)<s$ (Section~\ref{sec:twoprime}) & paper sketch, data\\
+Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
+\end{longtable}}
 
 \section{The statement}
 
@@ -217,6 +244,213 @@ So if $\Phi_{pqr}$ has a coefficient of absolute value at least $2$ at an index 
 $\Phi_{pqrst}$ is not flat for every prime $t>s$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_ternary}).
 This is not new mathematics; we record it because it settles most bases at once.
 
+\section{A necessary condition: both parents have height at most two}\label{sec:parents}
+
+The results so far exhibit a coefficient $\pm2$. This section goes the other way: assume
+$\Phi_{pqrst}$ is flat and derive a consequence. The idea of using the identity below in this
+way is due to a model of OpenAI, which posted the two-sided argument at Caf\'e Galois; we
+checked it and formalized it. Write $A(n)$ for the height of $\Phi_n$.
+
+\begin{theorem}[one-sided]\label{thm:parent}
+Let $n\ge2$ and let $v$ be a prime not dividing $n$ with $v>n-\varphi(n)$. Then for all $i$
+\[ a_n(i)=a_{nv}(vi)-a_{nv}(vi-n), \]
+so $A(n)\le 2A(nv)$. In particular, if $\Phi_{pqrs}$ has a coefficient of absolute value at
+least $3$, then $\Phi_{pqrst}$ is not flat for every prime $t>pqrs-\varphi(pqrs)$.
+\end{theorem}
+\begin{proof}
+$\Phi_{nv}(X)(X^n-1)=\Phi_n(X^v)\psi_n(X)$ and $\deg\psi_n=n-\varphi(n)<v$, so the coefficient
+of $X^{vi}$ on the right is $a_n(i)\psi_n(0)=-a_n(i)$.
+\end{proof}
+
+\begin{theorem}[two-sided]\label{thm:parents}
+Let $m=pqr$, $D=\varphi(m)$, $E=m-D$, and let $s<t$ be primes with $s>2DE$. If
+$\Phi_{pqrst}$ is flat, then $A(pqrs)\le2$ and $A(pqrt)\le2$.
+\end{theorem}
+\begin{proof}
+Let $(u,v)$ be $(s,t)$ or $(t,s)$ and $n=mu$. The support of
+$\psi_n=\Phi_m(X)\psi_m(X^u)$ lies in $\{uk+b:\ 0\le k\le E,\ 0\le b\le D\}$, and
+$\psi_n(0)=\psi_n(D)=-1$. We claim that one of the positions $0$, $D$ is the only point of
+the support in its residue class modulo $v$. If not, there are $uk+b=vd_1$ and
+$ul+c=D+vd_2$ in the support with $d_1,d_2\ge1$; then $k,l\ge1$, and
+$lb+k(D-c)=v(ld_1-kd_2)$. The left side lies in $[0,2DE]$ and $v>2DE$, so it is $0$; hence
+$b=0$, and $v$ divides $uk$ with $1\le k\le E<v$, which is impossible. With $e$ the position
+that is alone, the coefficient of $X^{e+vi}$ in $\Phi_n(X^v)\psi_n(X)$ is $-a_n(i)$, and
+\[ a_n(i)=a_{nv}(e+vi)-a_{nv}(e+vi-n). \]
+If $\Phi_{nv}=\Phi_{pqrst}$ is flat, the right side is at most $2$ in absolute value.
+\end{proof}
+
+In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.coeff\_parent}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.not\_flat\_of\_parent},
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.coeff\_parent\_two} and \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.quinary\_parents}, with the
+standard axioms only. We did not find either statement in the literature; the one-sided one is
+a short consequence of a standard identity and may well be known.
+
+\begin{remark}
+How much this removes, as a computation and not a theorem: for large $s$ the height of
+$\Phi_{ms}$ depends only on $s\bmod m$, and few classes have height at most $2$. For
+$m=3\cdot5\cdot29$ they are $\pm1,\pm104,\pm121,\pm194,\pm209$ modulo $435$ ($10$ of $224$
+classes), for $m=3\cdot5\cdot31$ also $10$ of $240$, for $m=3\cdot7\cdot11$ four of $120$, and
+for $m=7\cdot11\cdot13$ none. So for $m=1001$ and $s>2DE$ no $\Phi_{1001\,st}$ is flat, by
+Theorem~\ref{thm:parents} and that finite computation. What the theorem does not touch is a
+flat parent, and the flat four-prime polynomials we know have $s$ near $2m$, far below $2DE$.
+\end{remark}
+
+\section{Two differences at once}\label{sec:overlap}
+
+This section is computer-assisted and is \emph{not} formalized in \Lean. The argument and the
+programs are due to a model of OpenAI; we checked the argument by hand, reran the programs,
+and repeated the main enumeration with a program of our own (see the end of the section).
+
+Theorem~\ref{thm:parents} uses one difference of $F=\Phi_{mst}$, $m=pqr$, at a time. Using
+both at the same position gives much more. Write $A=\Phi_m$ with coefficients $a_b$,
+$H=(1-X^m)/\Phi_m$ with coefficients $h_i$ (degree $E$), $f_n$ for the coefficients of $F$,
+and $B_u(e)$ for the coefficients of $\Phi_{mu}$. Then
+\[ (1-X^{ms})F=A(X)H(X^s)\Phi_{ms}(X^t),\qquad (1-X^{mt})F=A(X)H(X^t)\Phi_{mt}(X^s), \]
+\[ (1-X^{ms})(1-X^{mt})F=A(X)A(X^{st})H(X^s)H(X^t). \]
+For a position $n$ put $U=f_n-f_{n-ms}$, $V=f_n-f_{n-mt}$ and let $W$ be the coefficient of
+the third product at $n$. The four values $f_n$, $f_n-U$, $f_n-V$, $f_n-U-V+W$ are
+coefficients of $F$, so if $F$ is flat then
+\begin{equation}\label{eq:corner}
+\max\bigl(|U|,\ |V|,\ |U-V|,\ |U+V-W|\bigr)\le 2 .
+\end{equation}
+
+Take $n=kst+it+js+b$ with $0\le k\le D$, $h_i,h_j\ne0$, $a_b\ne0$. The term
+$(j,b)$ of $A(X)H(X^s)$ contributes $a_bh_jB_s(ks+i)$ to $U$, and similarly for $V$ and $W$.
+Other terms contribute exactly when their exponent is congruent to $js+b$ modulo $t$ (for
+$U$) or to $it+b$ modulo $s$ (for $V$). Either way one gets a relation
+\begin{equation}\label{eq:rel}
+ls-dt=\delta,\qquad 1\le d\le E,\quad l\ge d,\quad 0<|\delta|\le D .
+\end{equation}
+
+\begin{lemma}[one direction]\label{lem:direction}
+If $s>2DE$, all relations \eqref{eq:rel} are integer multiples of a single primitive one
+(with $\gcd(l,d)=1$), and $\gcd(d,\delta)=1$.
+\end{lemma}
+\begin{proof}
+From two relations, $s$ divides $d_2\delta_1-d_1\delta_2$, which is at most $2DE<s$ in
+absolute value, hence zero; so $(l_1,d_1,\delta_1)$ and $(l_2,d_2,\delta_2)$ are
+proportional. A common prime factor of $d$ and $\delta$ would divide $ls$ and not $l$, so it
+would be $s>d$.
+\end{proof}
+
+So for $s>2DE$ the overlapping terms are indexed by one integer $z$:
+with $I_z=i-zd$, $J_z=j+zl$, $C_z=b-z\delta$,
+\[ U=\sum_z a_{C_z}h_{J_z}\,B_s(ks+I_z),\qquad V=\sum_z a_{C_z}h_{I_z}\,B_t(kt+J_z),\qquad
+ W=a_k\sum_z a_{C_z}h_{I_z}h_{J_z}, \]
+over $|z|\le\min(\lfloor E/d\rfloor,\lfloor D/|\delta|\rfloor)$, terms outside the supports
+being zero (only $z=0$ if there is no relation). For $u>m$ the numbers $B_u(ku+z)$, $|z|<u$,
+depend only on $u\bmod m$, $k$, the sign of $z$ and $z\bmod m$. Hence, for a fixed $m$,
+whether \eqref{eq:corner} fails somewhere depends only on $s\bmod m$, $t\bmod m$ and the
+primitive relation, and of $l$ only its exact value when $l\le E$, or its residue modulo $m$
+when $l>E$. That is a finite list of cases, and a violation of \eqref{eq:corner} in every
+case proves that no $\Phi_{mst}$ with $s>2DE$ is flat.
+
+\begin{theorem}[computer-assisted]\label{thm:overlap}
+\begin{enumerate}
+\item For $m=3\cdot7\cdot11$, $3\cdot7\cdot19$, $3\cdot7\cdot23$, $3\cdot13\cdot17$ and
+$3\cdot11\cdot41$, no $\Phi_{mst}$ with primes $t>s>2DE$ is flat.
+\item For $m=3\cdot5\cdot29$ and primes $t>s>2DE=94528$, if $\Phi_{mst}$ is flat then
+$s\equiv\pm1$ and $t\equiv\pm1\pmod{435}$.
+\item $\Phi_{3\cdot7\cdot11\cdot s\cdot t}$ is not flat for \emph{all} primes $11<s<t$.
+\end{enumerate}
+\end{theorem}
+
+For (1) and (2) the residues of $s$ and $t$ are first restricted to the classes of parent
+height at most two (Theorem~\ref{thm:parents}); for the first five bases every remaining
+case violates \eqref{eq:corner}. For $m=435$ the four sign pairs $(\pm1,\pm1)$ have no
+violation, and among the other $96$ pairs eight relation cases remain, all with $d=1$,
+$\delta=\pm1$, $l\equiv0\pmod{435}$, that is $t\equiv\pm1\pmod{435s}$ with $A(435s)=2$. Those
+are not flat because $t\equiv\pm1\pmod M$ gives $A(Mt)\ge A(M)$ (by $\Phi_M\psi_M=X^M-1$ and the class formula at position $(j-1)t+c$ with $c=1$, respectively $c=\deg\psi_M-1$, where $|a_M(j)|=A(M)$). For (3) the primes $11<s\le 26640$ are handled one by one: each prime
+$t$ up to $\deg\psi_{231s}$ individually and each unit class of $t$ modulo $231s$ beyond,
+by one of four sufficient tests (a coefficient $\pm2$ of $\psi_{231s}$ below $t$; a parent
+of height above two with an isolated term; the single-term form of \eqref{eq:corner}; an
+explicit coefficient). The program records zero misses.
+
+\paragraph{What was checked, and how far to trust it.} The identities and
+Lemma~\ref{lem:direction} we verified by hand. On $32$ pairs of actual primes $s,t>26640$
+(with and without a relation) the predicted corner values agreed with the coefficients of
+$\Phi_{231st}$ computed by the class formula, and each pair showed a coefficient of absolute
+value at least $2$. The enumeration for $s>2DE$ was repeated with a second program written
+from the statement above; it finds no surviving case for the five bases of (1) and the same
+eight for $435$. The part $s\le26640$ of (3) rests on the supplied program (two versions
+agree, and we reviewed each test); independently, our own search confirms it for $s\le2801$.
+Programs and logs are in \src{notes/quinary-not-flat/overlap}{overlap/}. Statement (3) is,
+as far as we know, the first base $pqr$ with $\Phi_{pqr}$ flat for which both remaining
+primes are settled; it is one base, not a theorem about all $p,q,r$.
+
+\section{A two-prime class formula, and primes that are close}\label{sec:twoprime}
+
+The class formula of Section~2 moves one prime. Moving two at once gives an exact formula
+that is elementary but that we use repeatedly; we have not searched the literature for it
+and expect it to be folklore.
+
+\begin{theorem}[two-prime class formula]\label{thm:twoprime}
+Let $m\ge2$, $A=\Phi_m$ with coefficients $a_b$ and degree $D$, and let $g$ be the
+coefficients of $1/A$ (periodic modulo $m$). Let $s,t$ be distinct primes not dividing $m$.
+Every $N\ge0$ is uniquely $N=Kst+it+js$ with $0\le i<s$, $0\le j<t$ and an integer
+$K\ge-1$. Put
+\[ Q(K;i,j)=\sum_{k+c+e=K}a_k\,g(i+cs)\,g(j+et)\quad(K\ge0),\qquad Q(-1;i,j)=0 . \]
+Then $a_{mst}(n)=\sum_{b=0}^{D}a_b\,Q(K_b;i_b,j_b)$, where $(K_b,i_b,j_b)$ belongs to $N=n-b$
+(terms with $n<b$ omitted). $Q$ depends on $i$, $j$, $s$, $t$ only modulo $m$.
+\end{theorem}
+\begin{proof}
+$\Phi_{mst}=A(X)A(X^{st})/(A(X^s)A(X^t))$, so $a_{mst}(n)=\sum a_b\,a_k\,g(j')\,g(i')$ over
+$b+kst+j's+i't=n$. For fixed $N=n-b$ the solutions are $(k,j',i')=(K-c-e,\ j+ct,\ i+es)$,
+$c,e\ge0$.
+\end{proof}
+
+The program \src{notes/quinary-not-flat/overlap/two.cpp}{overlap/two.cpp} evaluates any
+coefficient this way; it agreed with the one-prime formula on $4500$ random coefficients for
+real primes. Two consequences.
+
+\begin{theorem}[close primes]\label{thm:close}
+Let $m=pqr$, and let $s<t$ be primes with $s>\varphi(m)$ and $\delta=t-s$. If $\Phi_m$ has
+two equal nonzero coefficients $a_b=a_{b-\delta}$, then $a_{mst}(s+b)=-(a_b+a_{b-\delta})=\mp2$.
+In particular $\Phi_{pqrst}$ is not flat whenever $t-s<p$; for example whenever $s$, $t$ are
+twin primes.
+\end{theorem}
+\begin{proof}
+Modulo $X^{2s}$ we have $1/A(X^s)\equiv1-X^s$, $1/A(X^t)\equiv1-X^t$ and
+$A(X^{st})\equiv1$, so $\Phi_{mst}\equiv A(X)-X^sA(X)-X^tA(X)$. At $s+b<2s$ this gives
+$a_{s+b}-a_b-a_{b-\delta}$, and $a_{s+b}=0$ because $s>\deg A$. For $\delta<p$ take
+$b=\delta$: $a_0=a_\delta=1$, since $\Phi_{pqr}\equiv1+X+\dots+X^{p-1}\pmod{X^{q}}$.
+\end{proof}
+
+This needs no congruence condition on $s$ or $t$, only that they are close; it is not in
+\Lean\ yet. It is the simplest case of a general pattern: below $st$ the formula reads
+$a_{mst}(n)=\sum a_b\,g(i_b)g(j_b)$ over the $b$ with $n-b$ in the semigroup
+$\langle s,t\rangle$, and two such elements are within $D$ of each other exactly when there
+is a relation $ls-dt=\delta$ with $|\delta|\le D$. On $28$ pairs $s<t$ with
+$s,t\equiv\pm1\pmod{435}$, $s\in\{1741,2609\}$, the first coefficient of absolute value $2$ was
+always such a two-term sum, with small $d$ and $l$.
+
+The second consequence is data for the classes that Theorem~\ref{thm:overlap}(2) leaves
+open, $m=435$ and $s,t\equiv\pm1\pmod{435}$: for $36$ pairs of primes with $s$ near $10^5$
+and $t\not\equiv\pm1\pmod s$, between $30\%$ and $45\%$ of $200000$ randomly chosen
+coefficients had absolute value at least $2$ (heights $7$ to $12$). So in that corner
+non-flatness is the rule; what is missing is a proof. Two-term sums do not suffice for all
+$t$ when $s$ is large, because the support of $1/\Phi_m$ is too thin for the two terms to
+meet.
+
+\paragraph{The mean square at a small angle.} Let $w=t^{-1}\bmod s$, $x=s\bmod m$,
+$y=t\bmod m$, $\nu=w\bmod m$, and $\mu$ with $\nu y-\mu x\equiv1\pmod m$. If $Dw<s$, the
+representations of $n-b$ for $b=0,\dots,D$ have $i_b=I-bw$ and $j_b=J+b\lambda$,
+$\lambda=(wt-1)/s\equiv\mu$, without wrapping, as long as $I\ge Dw$ and $J+D\lambda<t$; and
+then Theorem~\ref{thm:twoprime} says that $a_{mst}(Kst+It+Js)$ is the coefficient of
+$Z^KX^IY^J$ in
+\[ \frac{A(Z)\,A(X^{\nu}Y^{-\mu})\,H(X)\,H(Y)}{(1-X^{-x}Z)(1-Y^{-y}Z)},\qquad
+H=(1-X^m)/A, \]
+with $X$ and $Y$ taken modulo $X^m-1$, $Y^m-1$. By Parseval the average of $a^2$ over these
+positions is an explicit sum of $|A(\omega^{\nu\alpha-\mu\beta})|^2$ over pairs of $m$th roots
+of unity (\src{notes/quinary-not-flat/overlap/gen.py}{overlap/gen.py}), and a flat polynomial
+needs it to be at most $1$ up to an error of order $Dw/s$, which we have not bounded
+rigorously. For $m=435$, $x=y=1$, $s=50000641$ the formula gave $3.2195$, $1.0420$,
+$1.5672$, $0$ for four values of $\nu$, and $300000$ sampled coefficients gave $3.209$,
+$1.044$, $1.575$, $0.0009$. Over all $\nu$ the value exceeds $1$ for $397$ of $435$ residues
+at $m=435$, for $223$ of $231$ at $m=231$ ($x=y=1$) and for $419$ of $465$ at $m=465$ ($x=1$, $y=-1$); it is exactly
+$0$ for a few residues, among them $\nu=1$ (the family $t\equiv1\pmod s$). This is evidence,
+and a possible route, for the case that the difference arguments miss; it is not a theorem
+here, it covers only the smallest angles, and the counts are per base.
+
 \section{What remains open}
 
 Elder's conjecture in general remains open, and we want to be exact about how far the two
@@ -226,7 +460,8 @@ results are from it. Split the bases by the three smallest primes.
 the inheritance result, for all $t$.
 \item \emph{$\Phi_{pqr}$ not flat, $s\le n_0$.} Open in general.
 \item \emph{$\Phi_{pqr}$ flat.} Settled only for $s\equiv\pm1\pmod{pqr}$, $t\equiv\pm1\pmod{pqrs}$
-(Theorem~\ref{thm:main}). Open otherwise.
+(Theorem~\ref{thm:main}). and, with computer assistance, for the single base
+$pqr=3\cdot7\cdot11$ (Theorem~\ref{thm:overlap}). Open otherwise.
 \end{itemize}
 One more reduction is formal (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_psi}): since
 $a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not flat whenever
@@ -253,8 +488,12 @@ We have no general bound on how far one must search to find a coefficient
 of magnitude at least two. We checked the displayed coefficient identity
 numerically in four examples.
 \end{itemize}
-Two further approaches we tried do not work: a mean-square count (in the families of Elder
-type coefficients $\pm2$ are too rare to be detected on average), and a size bound on the unit
+Two further approaches do not reach this case. A mean-square count decides most residue
+classes of $t$ numerically (for the base $3\cdot5\cdot31\cdot127$ the average of $a^2$ over
+the coefficients exceeded $1$ in $598$ of $600$ sampled classes, which already contradicts
+flatness), but it is blind exactly near $t\equiv\pm1$, where coefficients $\pm2$ are rare
+(average $0.0045$ for $3\cdot5\cdot31\cdot929$), and we have no proof of the lower bound even
+in the generic classes. The other is a size bound on the unit
 $\psi_m(\zeta^w)/\psi_m(\zeta)$ that governs the residue class of $t$ (its conjugates are far
 too small to contradict flatness).
 
@@ -283,6 +522,10 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_ternary} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{not\_flat\_of\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{quinary\_parents} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \bottomrule
 \end{longtable}}
 

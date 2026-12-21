@@ -8,5 +8,6 @@ import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Reduction
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.SevenThirty.Bound
 import Math.NumberTheory.Cyclotomic.QuaternaryBound.Third
 import Math.NumberTheory.Cyclotomic.HigherBound.Bound
+import Math.NumberTheory.Cyclotomic.Quinary.Parent
 import Math.NumberTheory.Cyclotomic.Quinary.Inherit
 import Math.NumberTheory.Cyclotomic.Moments.Linear
