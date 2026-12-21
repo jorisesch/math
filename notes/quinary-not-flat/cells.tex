@@ -1,0 +1,75 @@
+\section{Two cuts determine the full coefficient set}\label{sec:cuts}
+Fix any odd primes $p<q<r$, let $m=pqr$, $A=\Phi_m$, $D=\varphi(m)$ and $H=(1-X^m)/A$. Take primes $r<s<t$ with $s>D$. No other lower bound on $r$ or restriction on $t\bmod s$ is used. Write $a_e$ for coefficients of $A$ and $h_i$ for coefficients of $H$ padded with zeros and repeated modulo $m$.
+
+For fixed $m$ we give an exact finite table for the height of $\Phi_{mst}$. For fixed units $x=s\bmod m$, $y=t\bmod m$, the main part of the table has $m\sum_{j=1}^D\varphi(j)$ entries. Every main entry is realized by infinitely many prime pairs. The boundary has a separate exact rule. The table can be enormous and we have \emph{not} shown every entry has height at least two.
+
+\subsection{Two independent cuts}
+
+Let $w$ be the inverse of $t$ modulo $s$ in $[1,s-1]$. For each $e$ with $a_e\ne0$ set
+\[
+ R_e=[ew]_s,\qquad L_e=(R_e t-e)/s .
+\]
+Sort by $R_e$. These values are distinct since $s>D$. The first point is $(0,0)$, the last has $L_e<t$, and each successive $L$ gap is at least the corresponding $R$ gap, since the difference of indices $e$ has absolute value less than $s$. Append the sentinel $(s,t)$ with index zero for gap calculations only.
+
+Every integer has a unique representation $n=It+Js+Kst$ with $0\le I<s,0\le J<t$ and $K$ integral. The exact coefficient is
+\[
+ \sum_{e,k}a_e a_k
+ \sum_{u=\mathbf{1}_{I<R_e}}^{K-k+\mathbf{1}_{J+L_e\ge t}}
+ h_{I-R_e+us}\, h_{J+L_e+(K-k-u)t}. \tag{C1}
+\]
+An empty sum contributes zero. Indeed
+\[
+ \Phi_{mst}=\frac{A(X)A(X^{st})}{A(X^s)A(X^t)}.
+\]
+For given $e,k$ the nonnegative indices of the two reciprocal series must be $I-R_e+us$ and $J+L_e+(K-k-u)t$. Their nonnegativity gives precisely the indicated bounds. All polynomial indices occur for $-1\le K\le D$ by the degree formula $D(s-1)(t-1)$. Extra indices supply zeros.
+
+Between consecutive points $(R,L),(R',L')$, the first indicator pattern is fixed on $I\in[R,R')$ and the second on $J\in[t-L',t-L)$. These cuts are independent. Only the starting residues and the two lengths capped at $m$ matter because the summands are periodic in $I,J$. This proves the exactness of the computation in \texttt{cuts/cells.py}.
+
+\subsection{Four bounded integers suffice}
+
+Take consecutive Farey fractions $a/b<c/d$ of order $D$ bracketing $w/s$ (strict since $s>D$). Thus $bc-ad=1$. Set
+\[
+ U=bw-as,\quad V=cs-dw,\quad W=(Ut-b)/s,\quad Z=(Vt+d)/s.
+\]
+They are positive integers with
+\[
+ UZ-VW=1,\quad s=dU+bV,\quad t=dW+bZ,\quad w=cU+aV,\quad W\ge U,\quad Z\ge V .
+\]
+Let $f_e=\lfloor ew/s\rfloor$. Both these floors and the sorted order are constant on the open Farey interval, since changes need a rational with denominator at most $D$. Use the mediant to compute them. Then
+\[
+ R_e=(ec-f_e d)U+(ea-f_e b)V,\qquad
+ L_e=(ec-f_e d)W+(ea-f_e b)Z.
+\]
+The second identity uses $cW+aZ=(wt-1)/s$. Each gap has nonnegative integer weights in these coordinates. Indeed the first gap is positive throughout the open cone $U,V>0$, so neither weight is negative. The second uses the same weights. Consequently all capped gap lengths are determined by $U,V,W,Z$ individually capped at $m$.
+
+Starting residues follow from $w\bmod m,x,y$ via $R_e\equiv ew-f_e x$ and $L_e\equiv (R_e y-e)x^{-1}$ modulo $m$. This proves that the Farey neighbors, three residues and four capped integers determine the full value set with zero adjoined. The reconstruction in \texttt{cuts/table.py} does not use $s,t$ after these data are supplied.
+
+\subsection{A rational density and an infinite-family criterion}
+
+Call an entry saturated when $U,V\ge m$. Then $W,Z\ge m$ as well. For each Farey interval and each $w_0\bmod m$, let $T(a/b,c/d,w_0;x,y)$ be the height from (C1) with all caps set to $m$. It is well defined without computing any primes.
+
+For fixed $s$, each integer $w=1,\dots,s-1$ corresponds to one reduced class of $t$ modulo $ms$ over $y$ by CRT. If $U<m$ or $V<m$, some $1\le h\le D$ satisfies $hw\equiv\pm j\bmod s$ for $1\le j<m$. This excludes at most $2D(m-1)$ classes from saturation, \emph{not} a bound on possible flat classes unless the saturated table has been eliminated.
+
+The number of saturated $w$ in the specified interval and residue is $s/(mbd)+O_m(1)$ by its length $1/(bd)$. Thus every saturated entry occurs for all sufficiently large primes $s\equiv x\bmod m$, and each corresponding class contains infinitely many primes $t>s$ by Dirichlet's theorem. In particular even a single flat saturated entry disproves universal non-flatness.
+
+For any height $h$, the proportion of reduced classes over $y$ having that height in the saturated region tends to
+\[
+ \sum_{a/b<c/d}\ \sum_{w_0\bmod m}\frac{\mathbf{1}_{T(a/b,c/d,w_0;x,y)=h}}{mbd}.
+\]
+The first sum is over consecutive neighbors. The boundary has vanishing relative size, so the same limit holds if one chooses any prime representative above $s$ in each class. This is a statement about residue classes, not a count of primes up to a common finite bound.
+
+\subsection{Where a sporadic counterexample could hide}
+
+For $s>2mD$, $U,V$ cannot both be below $m$. Suppose $U<m$. If $W\ge m$, the only unsaturated cap is $U$. Even one flat example in this case produces an infinite family. To see it, take arbitrarily large primes $s'$ congruent to $s$ modulo $bm$ and put $w'=(a s'+U)/b$. This is integral, agrees with $w$ modulo $m$ and lies strictly in the same interval after division by $s'$ for sufficiently large $s'$. Choose primes $t'$ congruent to $y$ modulo $m$ and to the inverse of $w'$ modulo $s'$, large enough that $W'\ge m$. Then the signature is identical. When $V<m$ and $Z\ge m$, use $s'\equiv s\bmod dm$ and $w'=(c s'-V)/d$.
+
+The remaining possibilities obey one of the finite list of equations
+\[
+ Ut-Ws=b,\quad 1\le U\le W<m,\quad 1\le b\le D,
+\]
+or
+\[
+ Vt-Zs=-d,\quad 1\le V\le Z<m,\quad 1\le d\le D.
+\]
+These involve simultaneous primality, so Dirichlet alone does not justify an infinite family here. For each fixed set of parameters with $s>2mD$, all other caps are saturated. A proof excluding the resulting signatures does not need a conjecture about prime pairs. The formula remains exact also for $D<s\le2mD$.
+
+For $s\le D$, there are only finitely many $s$ for each base. Put $M=ms$. The usual single-prime expansion $\Phi_{Mt}=\Phi_M(X^t)H_M(X)/(1-X^M)$ shows that for $t>M$ its value set with zero depends only on $t\bmod M$. Indeed in each block $kt+z$, $0\le z<t$, the sum uses all $i\le k$ and periodic offsets $(k-i)t+z\bmod M$, with all residues attained. The finitely many smaller $t$ can be treated directly.

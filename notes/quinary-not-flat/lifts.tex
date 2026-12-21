@@ -1,0 +1,178 @@
+\section{Overlaps for a family with first primes 3 and 7}\label{sec:lifts}
+Let $p<q<r<s<t$ be odd primes, $m=pqr$, $D=\varphi(m)$, $E=m-D$, $g=\varphi(pq)$ and $F=\Phi_{mst}$. Flat means all coefficients have absolute value at most one.
+
+\textbf{Small denominator criterion.} Suppose $q>2p$, $\rho=q\bmod p\le p-2$, $r\equiv1\bmod pq$, and $s,t$ are independently $\pm1\bmod m$. Put $i=q-p-\rho+1$, $w=g-i$, $B=\max(i,w)$. If $s>E(D+g)$, flatness forces
+\[
+ \ell s-dt=\delta,\qquad 1\le d\le B,\quad \ell\ge d,\quad 0<|\delta|\le D.
+\]
+The bound on $d$ is independent of $r$. The gap argument below also works for other residue classes whenever the stated opposite peaks exist.
+
+\textbf{Four-sign result (computer-assisted).} For $(p,q)=(3,7)$ under the same hypotheses, $F$ is never flat, with \textbf{no spacing condition} on $t$. Explicitly $r\equiv1\bmod21$, $s,t\equiv\pm1\bmod 21r$ independently and $s>12r(9r+12)$. Dirichlet's theorem gives infinitely many choices at each stage. This does not cover arbitrary residues or the full range of $s$.
+
+\subsection{Two peaks from a short tail}\label{sec:lift1}
+
+Write $P=\Phi_{pq}$, $C=(1-X^{pq})/P=(1-X^q)\sum_{j=0}^{p-1}X^j$, $A=\Phi_m=P(X^r)/P(X)$ and $H=(1-X^m)/A=P(X)C(X^r)$. Use lower case $a,h$ for coefficients of $A,H$, zero outside their supports. Brackets $[u]_m$ denote least residues. Fix $k=pr+\rho$ and define
+\[
+ V_x(L)=\sum_{b=0}^k a_b h_{[L+x(k-b)]_m}.
+\]
+For a prime $u>m$ of residue $x$, expansion of $A(X^u)H(X)/(1-X^m)$ gives, for $-u<L<u$,
+\[
+ [X^{ku+L}]\Phi_{mu}=Q_x(L)=V_x(L)-\mathbf{1}_{L<0}a_k h_{[L]_m}.
+\]
+For $0\le z\le i$, expansion of $P(X^r)C(X)/(1-X^{pq})$ uses only $P_0=1,P_1=-1,P_p=1$ among the first $p+1$ entries, since $q>2p$. As $r\equiv1\bmod pq$,
+\[
+ a_{k+z}=C_{p+\rho+z}-C_{p-1+\rho+z}+C_{\rho+z}
+ =\mathbf{1}_{\rho+z<p}-\mathbf{1}_{z=i-1}.
+\]
+Here $p+\rho+i=q+1$. Also $h_u=P_u=\mathbf{1}_{u\equiv0\bmod p}-\mathbf{1}_{u\equiv1\bmod p}$ for $0\le u\le i<q$. Thus $a_k=1,h_i=-1$. Completing the convolution $AH=1-X^m$ gives
+\[
+ V_1(i)=-\sum_{z=1}^i a_{k+z}h_{i-z}=-2.
+\]
+Indeed $i\equiv1\bmod p$, and only $z=1,i-1$ contribute, each with product one.
+
+Set $e=p+q-1$, so $E=er+g$. Starting at $er$ the coefficients of $H$ are $-P_u$ at offset $u\ge0$ with zero extension. Since $er+i+k<m$, completing the convolution $AP=P(X^r)$ at $i+k$ (not divisible by $r$) gives $V_1(E-w)=+2$, with $h_{E-w}=1$. Anti-reciprocity gives $V_{-1}(L)=-V_1(E-L)$ and $h_{E-L}=-h_L$ on $[0,E]$. For either sign there are low and high positions with $h_L=\pm1$ and $V_x(L)=2h_L$. Their distances from the respective ends are $(i,w)$ for plus and $(w,i)$ for minus.
+
+\subsection{The gap argument}\label{sec:lift2}
+
+Every gap between consecutive support indices of $A$ is at most $g$. Otherwise cutting there gives two nonzero parts whose products with $P$ have disjoint ordered degree ranges. The first product is a proper prefix of $P(X^r)$. At a primitive $pq$-th root $\zeta$ it vanishes, so a nonzero polynomial of degree less than $g$ over the rationals vanishes at $\zeta^r$, impossible. This step works for every triple of distinct primes.
+
+Let $f_n=[X^n]F$, $\Delta_v f(n)=f_n-f_{n-v}$. Put $U=\Delta_{ms}f(n)$, $V=\Delta_{mt}f(n)$ and $W=\Delta_{mt}\Delta_{ms}f(n)$. Flatness implies $|U+V-W|=|f_n-f_{n-ms-mt}|\le2$. Use
+\[
+ (1-X^{ms})F=A(X)H(X^s)\Phi_{ms}(X^t)
+\]
+and its swap. Multiplying by both difference factors gives $A(X)A(X^{st})H(X^s)H(X^t)$.
+
+Choose a low peak $I$ for $x=s\bmod m$ and high peak $J$ for $y=t\bmod m$. At $n=kst+It+Js+b$ the original terms of $U+V-W$ give
+\[
+ a_b(h_J V_x(I)+h_I V_y(J)-a_k h_I h_J)=3a_b h_I h_J.
+\]
+For another term in $U$, $(J'-J)s+c-b$ must be divisible by $t$ with $0\le c\le D$. In $V$ interchange $I,t$ with $J,s$. Consequently every extra term requires a relation as in Result 1 with $d\le E$ instead of $B$. Indeed in $U$, $\ell=|J'-J|\le E$ and $1\le d\le\ell$ since $s>D,t>s$. In $V$, $d=|I'-I|\le E$ and $\ell\ge d$ may be large. Zero discrepancy is impossible by $d<s$ and primality. The possible triples of offsets and coefficient index are
+\[
+ (I-d,J+\ell,b-\delta),\qquad (I+d,J-\ell,b+\delta).
+\]
+Only the $J$ offset needs to belong to the support of $H$ for $U$, only the $I$ offset for $V$, and both for $W$. These rules follow also by taking the second difference in $U$, using $(1-X^m)\Phi_{ms}=A(X^s)H(X)$ and $|I\pm d|\le2E<s$ with $2E+D<s$.
+
+If all relations have $d>B$, the first triple misses both supports. For the second, choose $b=D$ if only positive discrepancies occur, $b=0$ if only negative or none. If both occur, let $u,v$ be the least magnitudes of positive and negative discrepancies respectively. Eliminating $t$ gives a positive multiple of $s$ equal to $d_-u+d_+v\le E(u+v)$. Thus $u+v>D+g$. The open interval $(v,D-u)$ has length greater than $g$ and contains a support index $b$ by the gap bound. Now $b+\delta$ always misses $[0,D]$. The original terms alone contradict flatness, proving the small denominator criterion.
+\subsection{Resolving the remaining directions for 3 and 7}\label{sec:lift3}
+
+Now $D=12(r-1)$, $E=9r+12$, $i=4,w=8$. Under flatness take a relation from the small denominator criterion, dividing by $\gcd(d,\ell)$ to make it primitive. Every other relation with $d'\le E$ is parallel. Indeed
+\[
+ s\mid d'\delta-d\delta',\qquad |d'\delta-d\delta'|\le D(E+8)<E(D+12)<s.
+\]
+Thus all are multiples of one direction. This uses the small denominator first. Without that step the determinant estimate would need $s>2DE$.
+
+Try orientations $\epsilon=\pm1$ and $\beta=0,1$. Set $i_0=4$ if $x\epsilon=1$ and $8$ otherwise, $j_0=8$ if $y\epsilon=1$ and $4$ otherwise. For positive orientation take $(I,J)=(i_0,E-j_0)$, otherwise $(E-i_0,j_0)$. Take $b=\beta$ if $\epsilon\delta<0$, else $D-\beta$. For
+\[
+ -\beta\le z\le\max(\lfloor i_0/d\rfloor,\lfloor j_0/\ell\rfloor)
+\]
+put $L=I-\epsilon zd,\ R=J+\epsilon z\ell,\ c=b-\epsilon z\delta$. The exact diagonal is
+\[
+ U+V-W=\sum_z a_c\big(h_R Q_x(L)+h_L Q_y(R)-a_k h_Lh_R\big).
+\]
+Indeed $Rs+c=Js+b+\epsilon zdt$ and $Lt+c=It+b-\epsilon z\ell s$. More negative $z$ miss $[0,D]$ in $c$ and larger positive $z$ miss both $H$ supports. For contributing terms $|zd|\le E$ (even $8\cdot8<E$), $|z\delta|\le D$. Thus $|L|\le2E<s$ and $|R|\le E+(Et+D)/s<t$, as required by the coefficient formula.
+
+Write $\ell_0=[x(\delta+dy)]_m$. Try $\ell_0$ if in $[d,E]$ and also $\ell_0+m$ for all $\ell>E$. In the latter range, for nonzero $z$, $h_R=0$, the sign of $R$ is fixed and only its residue and sign enter $Q_y$. The representative is used solely in the formula. The program includes nonprimitive and unrealizable parameters, a harmless enlargement.
+
+If $d=1,\ell_0=0,\delta=-y$, then $t\equiv y\bmod ms$. Section~\ref{sec:lift5} implies non-flatness because $\Phi_{ms}$ has a peak of magnitude two by Section~\ref{sec:lift1}. These are the only skipped cases.
+
+\subsection{Why a finite check suffices}\label{sec:lift4}
+
+As $r$ is odd, $r\equiv1\bmod42$ and $r\ge43$. Put $a=|\delta|$. It suffices to preserve residues of $(r,a)$ modulo 42 and signs, including zero, of
+\[
+ Br+za+c,\qquad B\in\mathbb Z,\quad |z|\le8,\quad |c|\le128.
+\]
+Here $B$ is a free integer slope. To see sufficiency, fix signs, $d,\epsilon,\beta$ and the branch for $\ell$. Choosing the quotient for reduction modulo $m=21r$ only compares affine expressions to multiples of $21r$. The constant in $\ell$ has magnitude at most 8. For $L,R$ it is at most $8+8\cdot8=72$, and for the coefficient index $b-\epsilon z\delta$ at most 13. The loop bound can be implemented by checking each $z=1,\ldots,8$ against $zd\le i_0$ or $z\ell\le j_0$.
+
+\begin{itemize}
+\item The nonzero entries of $H$ are among $u+vr$, $0\le u\le12,0\le v\le9$, with values $P_u C_v$. This handles ordinary and cyclic evaluations.
+\item For $0\le n\le D$, $a_n=\sum_{\lambda=0}^{12}\mathbf{1}_{n\ge\lambda r}P_\lambda C_{[n-\lambda r]_{21}}$.
+\item To compute $V_x(L)$ from a support entry $u+vr$, the unique possible index is $[k+x(L-u-vr)]_m$. Keep it only if at most $k$. The same holds for $R,y$. Thus constants are bounded by $72+12+1=85$, or 97 after comparison with $D$. Reductions modulo 21 use the preserved residues. Discrepancy bounds and the skipped branch also fit.
+\end{itemize}
+
+Enclose $a/r$ between consecutive reduced fractions $A/b,C/d'$ of denominator at most 8 in $[0,12]$, using translated Farey sequences of order 8. Endpoints are allowed. Then $bC-d'A=1$. Set
+\[
+ u=ba-Ar,\quad v=Cr-d'a,\qquad r=d'u+bv,\quad a=Cu+Av.
+\]
+Both coordinates are nonnegative. Replace each coordinate above 128 by the least integer above 128 in its residue class modulo 42, at most 170. A nonzero homogeneous form $Br+za$ cannot change sign in the open sector, since any root there would have denominator at most 8. Hence its two integer coefficients in $u,v$ have the same weak sign. If a changed coordinate has nonzero coefficient, both old and new absolute values exceed 128. Otherwise the form is unchanged. All required signs survive, even with the constant term. The new $r$ is at most $16\cdot170=2720$ and at least 43, since a change leaves a coordinate above 128. All bounds including $1\le a\le D$ survive.
+
+The verifier therefore uses $r=43,85,\ldots,2689$, including composite representatives. It computes the formal quotients $P(X^r)/P(X)$ and $P(X)C(X^r)$, valid since $\gcd(r,21)=1$. The series routine omits factors starting at degree $m$ or above. The profile array is formed by summing over support entries. See \texttt{cuts/lift.cpp}.
+
+
+
+Each row gives $r$, four first-success counts in order $(\beta,\epsilon)=(0,+),(0,-),(1,+),(1,-)$, then the skipped count. The final line gives total and skipped. The counts are 92,279,802, 12,293, 257, 0 and 256 respectively, totaling 92,292,608. Every non-skipped case has absolute diagonal greater than two. This proves the four-sign result subject to the finite computation.
+
+\subsection{Lifting an obstruction through either sign}\label{sec:lift5}
+
+The squared-energy formula in the abstract of \href{https://doi.org/10.5281/zenodo.25050950}{Zenodo 25050950} suggests counting large coefficients directly.
+
+Write $B=\Phi_M$, $G=(1-X^M)/B$, $d=\deg B$, $R=M-d>1$, with $M>2$. For prime $t=hM\pm1$ with $h\ge1$, let $T$ be any even nonnegative function vanishing at 0 and 1. Put $S_j(c)=\sum_{i=0}^j B_i G_{[j-i+c]_M}$. Then
+\[
+ \sum_n T([X^n]\Phi_{Mt})=h\sum_{j=0}^{d-1}\sum_{c=0}^{M-1}T(S_j(c))
+ \ \ge\ 2h\sum_{i=0}^d T(B_i).
+\]
+Indeed the $d$ blocks of length $t$ cover the degree $d(t-1)$. At offset $c$ the coefficients are $S_j(c)$ for plus and $-S_j(R-c)$ for minus by anti-reciprocity. The extra offset for plus gives $S_j(0)=\mathbf{1}_{j=0}$. The missing offset for minus gives $S_j(R+1)=\mathbf{1}_{j=d-1}$ since only the wrap at $M$ can contribute. Neither affects $T$. Two distinct columns satisfy $S_j(1)=-B_{j+1}$ by completing $BG$ and $S_j(R)=-B_j$ by support. This proves the inequality.
+
+Taking $T(u)=\mathbf{1}_{|u|\ge2}$ shows every non-flat parent persists. As a check, direct expansion for $M=105$ gives 2 large coefficients in the parent and 16 and 32 for $t=211,419$ respectively. The identity alone cannot exclude a flat parent.
+
+
+\subsection{Twelve more residue pairs}\textbf{Computer-assisted theorem.} Let $7<r<s<t$ be primes, $r\equiv1\pmod{21}$, $s>12r(9r+12)$. If each of $s,t$ is congruent to one of $1,-1,2,-2$ modulo $21r$, then $\Phi_{21rst}$ is non-flat.
+
+The four sign pairs were handled above. For the other twelve, keep the notation of the preceding argument with $p=3,q=7$, $x,y$ signed representatives for $s,t$, and now set $k=3r+5$. In particular $D=12(r-1), E=9r+12$. Read the profile and the two differences from Sections~\ref{sec:lift1}--\ref{sec:lift2} with this new $k$.
+
+\subsection{One location for every new pair}
+
+We have $a_k=0$, $h_6=1$ and
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+$x$ & 1 & -1 & 2 & -2\\
+\midrule
+$V_x(6)$ & 1 & 1 & 1 & 2\\\bottomrule
+\end{tabular}\end{center}
+
+Here are details for direct verification. With $P=\Phi_{21}$, $C=(1-X^7)(1+X+X^2)$,
+\[
+ a_n=\sum_{\lambda=0}^{12}P_\lambda\mathbf{1}_{n\ge\lambda r}C_{[n-\lambda r]_{21}},\qquad
+ H=P(X)(1+X^r+X^{2r})(1-X^{7r}).
+\]
+For $n=k-6,\ldots,k+6$, this gives $(0,0,1,1,0,-1,0,0,0,-1,-1,0,0)$. The first seven coefficients of $H$ are $(1,-1,0,1,-1,0,1)$. For $x=1$ use the negative tail of $AH$ at $k+6$. For $x=-1,-2$ only $0\le j\le6/|x|$ need be retained in $\sum_{j=0}^k a_{k-j}h_{[6+xj]_m}$, since wrapped indices exceed $E$.
+
+For $x=2$ the only $j$ with nonzero $h_{6+2j}$ are
+\[
+ r+3,r+1,r,r-1,r-3,(r+5)/2,(r+3)/2,(r-3)/2,(r-5)/2,3,1,0.
+\]
+In that order the two rows to dot together are
+\begin{verbatim}
+a    0  0 -1  0  1  0  0  0  1  1 -1  0
+h    1 -1  1 -1  1 -1  1  1 -1  1 -1  1
+\end{verbatim}
+These evaluations hold throughout because $r\equiv1\pmod{42}$ and $r\ge43$.
+
+By reflection $h_{E-6}V_x(E-6)=V_{-x}(6)$. Choose $(I,J)=(6,E-6)$ or its reverse so that at least one normalized value is 2 and the other at least 1. At an isolated translate the magnitude of the diagonal is at least $3|a_b|$. Section~\ref{sec:lift2} now forces a relation with $d\le6$ under flatness. All relations are multiples of one primitive direction by $D(E+6)<E(D+12)<s$.
+
+\subsection{Checking that direction}
+
+Use the exact sums of Section~\ref{sec:lift3}. The mixed difference vanishes because $a_k=0$, and $Q_x=V_x$ even at negative offsets. Both $U+V$ and $U-V$ are differences of two coefficients. Thus $|U|+|V|\le2$ is necessary.
+
+For $1\le d\le6$, $0<|\delta|\le D$, compute $\ell_0=[(\delta+dy)x^{-1}]_m$. As before test the admissible small representative and $\ell_0+m$ for all large ones. If $d=1,\ell_0=0,|\delta|=1$, we have $t\equiv\pm1\pmod{ms}$ and $|y|=1$. Thus $|x|=2$, so the parent has a coefficient of magnitude 2 by the table and reflection. Section~\ref{sec:lift5} excludes this case.
+
+The verifier tries the following sufficient tests in order.
+
+\begin{enumerate}
+\item Use both orientations $f=\pm1$ as in Section~\ref{sec:lift3}, with endpoint distances $i,j\le6$ giving normalized sum above two. Try $b=\beta$ if $f\delta<0$, else $D-\beta$, for $\beta=0,1,2$.
+\item Allow all distances $0\le i<7d$, $0\le j<\min(7\ell,42)$, even if their isolated terms do not suffice. For both tests the exact range is $-\lfloor\beta/|\delta|\rfloor\le z\le\max(\lfloor i/d\rfloor,\lfloor j/\ell\rfloor)$. Outside it the coefficient index or both support indices are out of bounds.
+\item If $7|\delta|>D$, try all $I,J$ in the support of $H$ with $b=0,1,D,D-1$. Only $-6\le z\le6$ can contribute.
+\end{enumerate}
+
+\subsection{Finite reduction and audit}
+
+Apply Section~\ref{sec:lift4} with Farey order 6, constant bound 222, period 84. Here are the bounds for the modified tests. Fix $a=|\delta|$, the signs and all discrete choices. Preserve signs of $Br+za+c$ for integer $B$, $|z|\le6$, $|c|\le222$, together with residues of $r,a$ modulo 84. One additional sign is needed for the guard $7a>D$.
+
+\begin{itemize}
+\item Write $\ell=(\delta+dy+nm)/x$ for an integer $n$. Its selection uses comparisons and divisibility by at most 2. The constant in its numerator is at most 12 in magnitude. Bounds involving $7\ell$ in the second test are just $j<7\ell$ for $0\le j\le41$. For this comparison one must also preserve the sign of $7\ell-j$. Its homogeneous part after clearing $x$ is $7(\delta+nm)$, whose root has \textbf{integer} slope, already in the partition. The constant is at most $84+82=166$. Alternatively the loop bound can be tested by comparing $\ell$ with $\lfloor j/7\rfloor$.
+\item Offset constants in $I,J$ have magnitude at most 53, including the $12$ in $E$. For $L=I-fzd$ the bound is 89. For $R=J+fz\ell$ after clearing $x$ it is $2\cdot53+6\cdot12=178$. The support comparisons with $u+vr$ add at most 24.
+\item In $V_y(R)$ the candidate index for this support entry is $k+(R-u-vr+nm)/y$ with integer $n$ chosen for integrality and reduction into $[0,m)$. Clearing $xy$ in the comparisons against $0,m,k,\lambda r$ costs at most $178+24+4\cdot5=222$ in the constant. For $V_x(L)$ the analogous bound is smaller. Once the quotient choices are fixed, residues modulo 84 preserve divisibility and the resulting residues modulo 21 even after division by 4. The direct $a_{b-fz\delta}$ calculation has smaller constants. The initial profile search uses the same comparisons with $z=0$.
+\item Insert $12/7$ between $5/3$ and $7/4$ in the order-6 partition of $[0,12]$ to preserve the sign of $7a-12r+12$. The two new neighbor determinants are one, and the denominator sums are 10 and 11. All sums are at most 12. Capping the two lattice coordinates above 222 at the congruent values in $[223,306]$ now gives $r\le12\cdot306=3672$. The same weak-sign argument as in proof.md applies to every comparison. All auxiliary representatives remain at least 43 and congruent to 1 modulo 42.
+\end{itemize}
+
+
+In \texttt{cuts/two.log} the rows are cumulative, giving $r$, total, direct lifts, then first successes for the three values of $\beta$ in test 1, test 2 and test 3. The 87 representatives end at $r=3655$. The counts are 348 direct lifts and 392,988,414, 485,868, 117,092, 55,610, 12,704 successes respectively. They exhaust 393,660,036 parameter cases. These counts include composite representatives and unnecessary directions and are not counts of prime tuples. The exhaustive check is the accompanying C++ computation.

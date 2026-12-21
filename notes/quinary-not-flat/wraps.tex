@@ -1,0 +1,121 @@
+\section{Cancellation across several Farey intervals}\label{sec:wraps}
+Let $p<q<r<s<t$ be odd primes, $m=pqr$, $D=\varphi(m)$ and $E=m-D$. Suppose $s,t$ have residues $x,y\in\{1,-1\}$ modulo $m$. Let $w$ be the least positive inverse of $t$ modulo $s$, $v=(wt-1)/s$. Choose $(l,j,n)$ from Section~\ref{sec:short}, using its $i$ as $l$, and set $k=D-1-j$.
+
+Pick a row satisfying the first two columns. All residue conditions are modulo $m$.
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+signs & $w$ & $S,T$ & $u,V$ & $\sigma$\\
+\midrule
+$x=-y$ & $y$ & $s,t$ & $w,v$ & $+1$\\
+$x=y$ & $x+y$ & $s,t$ & $s-w,t-v$ & $-1$\\
+$x=y$ & $0$ & $t,s$ & $v,w$ & $-1$\\
+$x=-y$ & $x$ & $t,s$ & $t-v,s-w$ & $+1$\\\bottomrule
+\end{tabular}\end{center}
+
+If
+\[
+ S-lu\ge m,\qquad (k+1)S-Du\ge m,\qquad T-lV\ge m,
+\]
+then $\Phi_{mst}$ has a coefficient of magnitude exactly two. There is no restriction on the number of changes of order among the residues of $eu$ modulo $S$ beyond these inequalities.
+
+In particular for $p\ge5$ and $q\equiv\pm1\bmod p$, $l=j=1$. The first and third rows allow any fixed limiting $w/s<1-1/D$ and the second and fourth any fixed limiting $1-w/s<1-1/D$ as $s$ grows. The indicated residue of $w$ is still required.
+
+\subsection{Cancellation in the reciprocal series}
+
+Write $X_0=S\bmod m$, $Y_0=T\bmod m$ using signed representatives. In each row
+\[
+ uT-VS=\sigma,\qquad V\equiv0,\qquad u\equiv\sigma Y_0=-X_0\pmod m.
+\]
+Here $0<u<S$ and $0<V<T$. Let $A=\Phi_m$, $A_l$ its prefix through degree $l$, and $H=(1-X^m)/A$. Write $a_e$ for coefficients of $A$ and $h_i$ for the periodic coefficients of $H$ padded to length $m$. All polynomials in the prefix argument are read modulo $X^m-1$.
+
+Choose
+\[
+ \max(lu,Du-kS)\le I<S,\quad
+ \max(0,T-(l+1)V)\le J<T-lV .
+\]
+Both intervals have length at least $m$ since $V$ is a positive multiple of $m$. Set $J\equiv1$ if $Y_0=1$ and $J\equiv E-1$ otherwise. Write $B_e=\lfloor(J+eV)/T\rfloor$ and $L_e=\lceil(eu-I)/S\rceil$. Then $0\le L_e\le k$, $0\le B_e\le D$. For $e\le l$ both are zero, and for $e>l$ we have $B_e\ge1$.
+
+Consider the degree
+\[
+ M=(1-\sigma)D/2+IT+JS+(k-1)ST .
+\]
+In the identity $\Phi_{mst}=A(X)A(X^{ST})/(A(X^S)A(X^T))$, take the exponent $(1-\sigma)D/2+\sigma e$ from the first factor. Its coefficient is $a_e$ by reciprocity. Keep $eu,eV$ unreduced. The nonnegative reciprocal indices must be $I-eu+zS$ and $J+eV+(k-1-b-z)T$, where $b$ comes from $A(X^{ST})$. Thus for fixed $e$ and $z\ge L_e$ the contribution summed over $b$ is
+\[
+ a_e h_{I-eu+zX_0}Y_0
+ \sum_{0\le b\le\min(D,k-1+B_e-z)} a_b h_{k-z-b}.
+\]
+This uses $h_{E-i}=-h_i$ for the negative sign. The smallest possible index $k-z-b$ is at least $1-B_e\ge1-D$. Every negative index in that range hits the zero gap of $H$ modulo $m$.
+
+For $B_e\ge1$, the sum therefore equals $[z=k]$ by $AH=1-X^m$. For $B_e=0$ it equals $-a_{k-z}$ when $z<k$ and zero otherwise. Combining the surviving terms gives
+\[
+ [X^M]\Phi_{mst}=-Y_0[X^{I+kX_0}]\,H A_l(X^{u})A_k(X^{X_0}).
+\]
+Indeed the $z=k$ terms for $e>l$ can be replaced by the negative of those for $e\le l$ because $HA(X^u)=0$ cyclically.
+
+Let $c=[X^n]HA_l A_j=\pm2$ from Section~\ref{sec:short}. For $u\equiv1$, $X_0=-1$, use $HA_k(X^{-1})=-X^{-D}HA_j(X)$ and choose $I+kX_0\equiv n-D$. For $u\equiv-1$, $X_0=1$, invert $X$ and use $H(X^{-1})=-X^{-E}H(X)$, choosing $I+kX_0\equiv-n$. This proves the theorem.
+
+\subsection{Size of the family}
+
+For fixed $m,x,y$, let $\theta=\min(1/l,(D-j)/D)$, dropping $1/l$ when $l=0$. Since $v/t=w/s-1/(st)$, each forward row covers an interval of length $\theta s+O_m(1)$ in $w$ and each reflected row covers the analogous interval at the opposite end. There are two rows per sign pair with distinct required residues modulo $m$. Hence the sufficient conditions certify an asymptotic fraction $2\theta/m$ of the $s-1$ reduced classes for $t$ over $y$, uniformly over prime representatives $t>s$. This is a lower bound on non-flatness, not a full classification. For $l=j=1$ the ratio to the previous outer-only fraction $4/(mD)$ is $(D-1)/2$.
+
+\subsection{An example}
+
+For $(p,q,r,s,t)=(3,5,7,1259,467671)$, $D=48$, $w=106$, $v=39375$, and $\lfloor Dw/s\rfloor=4$. Choose $l=5,j=1,k=46,I=530,J=231421$. The coefficient at $27035125174$ is $+2$.
+
+
+
+\subsection{Removing all three inequalities for two classes of the second prime}
+\begin{theorem}\label{thm:unbounded}
+Let $p\ge5$ and $q\equiv\pm1\bmod p$. In each of the four rows of
+Section~\ref{sec:wraps}, the sign and inverse residue conditions alone
+force a coefficient of magnitude two. There is no further restriction
+on $r$ or on the angle $w/s$.
+\end{theorem}
+\begin{proof}
+Keep the notation of the preceding proof. First exclude the joint case
+$q\equiv-1\bmod p$, $r=q+2$. Take $l=j=1$, $k=D-2$ and let $n=q$
+for $q\equiv1$, $n=q+1$ otherwise. Choose $0\le I<S$ in the prescribed
+class and choose $J$ in $[T-2V,T-V)$ in its prescribed class, allowing
+negative $J$. Both choices exist since $S\ge2m-1$ and $m\mid V$.
+The reciprocal-index derivation is unchanged for signed $J$.
+
+Now $0\le L_e\le e$. For $e\ge2$, $1\le B_e\le D$,
+so only $e=D-1,D$ could lose the term $z=k$. Its factor
+$h_{I-eu+kX_0}$ equals $h_{E+n-e}$ or $h_{e-n}$ and vanishes
+since $D-E\ge n+2$. In fact
+\[
+ (D-E)/m\ge 2(4/5)(6/7)(10/11)-1=19/77,
+ \qquad m\ge55q .
+\]
+For $e=1$, $B_1=0$ and the only possible loss is $z=0$.
+Its factor $h_{I-u}$ is, up to sign, $h_{n-3}=0$ by the coefficients
+of $\Phi_{pq}$ below $q$.
+
+Finally $L_0=0$ and $B_0$ can be $-1$ instead of zero.
+This deletes the terms $b=k-1-z$, $0\le z\le k-1$.
+Apart from a common sign their sum is
+\[
+ [X^{I+(k-1)X_0}] H A_{k-1}(X^{X_0})
+   =\pm [X^{n+1}]H A_2(X)
+\]
+by prefix reversal and anti-reciprocity. As $n+1<r$, the latter
+coefficient is the difference of the representation counts by $p,q$
+at $n+1$ and $n-2$. Both vanish by the two congruences on $q$.
+
+In the excluded case use $l=0$, $j=2$, $n=2q+2$, $k=D-3$.
+Here $[X^n]H A_2=2$. Indeed $H=\Phi_{pq} C(X^r)$ and $n<2r$,
+so there are contributions at $n$ and $n-r=q$. Each equals one
+since $n=2r-2$ is divisible by $p$, and neither $2q-1$ nor $q-3$
+is representable by $p,q$. Take $J$ in $[T-V,T)$.
+Then $L_0=B_0=0$. For $e\ge1$ only $e\ge D-2$ could lose the term
+$z=k$, and its factor vanishes as before since $D-E\ge2q+5$.
+\end{proof}
+
+In particular, in each fixed sign pair, two distinct inverse residues
+are now excluded throughout the full interval. They account for an
+asymptotic fraction $2/m$ of the reduced classes over $y$.
+
+The supplementary check \texttt{cuts/bounds\_fast.py} evaluates the
+resulting coefficient using (C1) in the original coordinates for 24 prime
+tuples, including $p=5,q=29,r=31$. It uses sparse supports to evaluate the
+sum independently of the cancellation.
