@@ -1,7 +1,7 @@
 \section{Five primes: the fourth prime below $pr$}\label{sec:smallfour}
 
 Section~\ref{sec:transfer} left open, inside the family $t\equiv\pm1\pmod{pqrs}$, the case
-$s<pr$ with $r\bmod pq$ near $0$. This section closes it for $p\ge5$.
+$s<pr$ with $r\bmod pq$ near $0$. This section closes it for $p\ge5$; Section~\ref{sec:smallthree} treats $p=3$.
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourFinal.lean}{Quinary.SmallFour.exists\_coeff\_two\_of\_lt}]\label{thm:smallfour}
 Let $5\le p<q<r<s$ be primes with $s<pr$, and let $t$ be a prime with
@@ -176,7 +176,6 @@ $q\not\equiv-1\pmod p$ and $s\ge pr+pq$. When $q\equiv-1\pmod p$ the short sums 
 $pqr$ are flat, so a witness must use the prime $s$; the notes of the same model of OpenAI
 argue this case on paper, and it is not in Lean. For
 $p=3$ two steps above fail as written: the three translates (which need $3d\not\equiv0$) and
-$A\ne p-1$ in the last case. The same script, run with $p=3$, still finds a prefix
-coefficient of absolute value at least $2$ in all $6{,}465$ quadruples with $q<30$, $r<150$,
-$s<3r$; this is a computation, not a proof.
+$A\ne p-1$ in the last case. Section~\ref{sec:smallthree} gives a different, shorter argument
+for $p=3$.
 \end{remark}

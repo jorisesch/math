@@ -1,4 +1,4 @@
-import Math.NumberTheory.Cyclotomic.Quinary.SmallFourFinal
+import Math.NumberTheory.Cyclotomic.Quinary.SmallFourThree
 
 /-!
 # Elder's Theorem 47, the necessary half: `q ≡ -1 (mod p)`
@@ -486,16 +486,16 @@ theorem exists_coeff_two_of_ge (B : Base p q r s) (ht : t.Prime)
     (Nat.mul_pos (Nat.mul_pos B.hp.pos B.hq.pos) B.hr.pos)
   exact Transfer.exists_coeff_of_short B ht ht1 (by omega) (by omega) h
 
-/-- **Five primes, `t ≡ ±1 (mod pqrs)`, `p ≥ 5`: what a flat `Φ_pqrst` forces.** Then
+/-- **Five primes, `t ≡ ±1 (mod pqrs)`, every `p ≥ 3`: what a flat `Φ_pqrst` forces.** Then
 `s > p r`, `r ≡ ±1 (mod pq)`, and either `q ≡ -1 (mod p)` or `s < p r + p q`. -/
-theorem of_flat_five (B : Base p q r s) (hp5 : 5 ≤ p) (ht : t.Prime)
+theorem of_flat_five (B : Base p q r s) (ht : t.Prime)
     (ht1 : t % (p * q * r * s) = 1 ∨ t % (p * q * r * s) = p * q * r * s - 1)
     (hflat : ∀ N, |(cyclotomic (p * q * r * s * t) ℤ).coeff N| ≤ 1) :
     p * r < s ∧ (r % (p * q) = 1 ∨ r % (p * q) = p * q - 1)
       ∧ (q % p = p - 1 ∨ s < p * r + p * q) := by
   have hno : ¬ (s < p * r ∨ (r % (p * q) ≠ 1 ∧ r % (p * q) ≠ p * q - 1)) := by
     intro h
-    obtain ⟨N, hN⟩ := exists_coeff_two_of_lt_or B hp5 ht ht1 h
+    obtain ⟨N, hN⟩ := exists_coeff_two_of_lt_or' B ht ht1 h
     have := hflat N
     omega
   have hne : s ≠ p * r := by
