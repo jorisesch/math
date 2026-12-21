@@ -27,5 +27,6 @@ import Math.NumberTheory.Cyclotomic.Quinary.FortySeven
 import Math.NumberTheory.Cyclotomic.Quinary.Strip
 import Math.NumberTheory.Cyclotomic.Quinary.Column
 import Math.NumberTheory.Cyclotomic.Quinary.Groups
+import Math.NumberTheory.Cyclotomic.Quinary.Reflect
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
 import Math.NumberTheory.Cyclotomic.Moments.Linear
