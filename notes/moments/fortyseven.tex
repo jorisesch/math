@@ -1,0 +1,173 @@
+\section{Elder's Theorem 47: the necessity of $q\equiv-1\pmod p$}\label{sec:fortyseven}
+
+Elder's Theorem~47 \cite{Elder} says that for $r\equiv\pm1\pmod{pq}$ and
+$s\equiv\pm1\pmod{pqr}$ the polynomial $\Phi_{pqrs}$ is flat exactly when $q\equiv-1\pmod p$.
+Sections~\ref{sec:eldersix}--\ref{sec:smallfour} used the ``only if'' half of it as an outside
+result. This section proves that half in Lean, as a statement about short sums of the base
+$pqr$, so that the duality of Section~\ref{sec:transfer} carries it to five primes. Notation
+is that of Section~\ref{sec:eldersix}: $n=pq$, $g=(p-1)(q-1)$, $m=pqr$,
+$\Phi_{pq}=\sum_jb_jx^j$, $V(N)=\sum_{j<N}b_j$, and the test sums $W_z(d)$.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{Quinary.FortySeven.exists\_short}]\label{thm:fortyseven}
+Let $3\le p<q<r$ be primes with $r\equiv\pm1\pmod{pq}$ and $q\not\equiv-1\pmod p$. Then there
+are $k\ge0$ and $c\ge1$ with $k+c<pr+pq$ and $|S_m(k,c)|\ge2$.
+\end{theorem}
+
+\begin{corollary}[four primes; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{FortySeven.of\_flat}]\label{cor:fortyseven-four}
+Let $3\le p<q<r<s$ be primes with $s\equiv\pm1\pmod{pqr}$. If $r\equiv\pm1\pmod{pq}$ and
+$q\not\equiv-1\pmod p$, then $\Phi_{pqrs}$ has a coefficient of absolute value at least $2$
+(\texttt{exists\_coeff\_two}). Hence a flat $\Phi_{pqrs}$ with $s\equiv\pm1\pmod{pqr}$ has $r\equiv\pm1\pmod{pq}$ and
+$q\equiv-1\pmod p$.
+\end{corollary}
+
+\begin{corollary}[five primes; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{FortySeven.of\_flat\_five}]\label{cor:fortyseven-five}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. If
+$r\equiv\pm1\pmod{pq}$, $q\not\equiv-1\pmod p$ and $s\ge pr+pq$, then $\Phi_{pqrst}$ has a
+coefficient of absolute value at least $2$; there is no condition on the class of $s$ modulo
+$pqr$ (\texttt{exists\_coeff\_two\_of\_ge}). Hence a flat $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ has $s>pr$ (by Theorem~\ref{thm:smallfour} for $p\ge5$ and Theorem~\ref{thm:smallthree} for $p=3$),
+$r\equiv\pm1\pmod{pq}$, and either $q\equiv-1\pmod p$ or $s<pr+pq$.
+\end{corollary}
+
+The first corollary follows from the theorem because short sums are coefficients in the
+classes of $\pm1$, and the degree $pr+pq$ is below $\deg\psi_m$; its second sentence adds
+Theorem~\ref{thm:eldersix}. The second corollary follows from
+Proposition~\ref{prop:dual}, and its second sentence adds Corollary~\ref{cor:smallfour}. All
+statements use only the standard Lean axioms.
+
+\medskip\noindent\emph{Credit and scope.} The necessity of $q\equiv-1\pmod p$ at four primes is
+Elder's; he proves it with forbidden binomials, in two cases given by the inverses of $p$
+modulo $q$ and of $q$ modulo $p$. The proof below is different: it names one short sum
+directly, in two families given by $q-p$, and this is what makes the statement available as a
+short sum for Corollary~\ref{cor:fortyseven-five}. The ``if'' half of Theorem~47, that
+$\Phi_{pqrs}$ is flat when all three congruences hold (Kaplan~\cite{Kaplan} and Elder), is
+not in Lean and is not used here.
+
+\subsection*{A short sum that ends just above $pr$}
+
+\begin{proposition}[Lean: \texttt{FortySeven.sum\_top}]\label{prop:sumtop}
+Let $p<q<r$ be primes, $0\le\delta<r$ and $1\le c\le\min(\delta+1,\,g+1)$, and assume that
+none of $pr+\delta$, $(p-1)r+\delta$, $\delta$ is divisible by $n$. Then
+\[
+  \sum_{i<c}\psi_m(i)\,a_m(pr+\delta-i)
+   =W_{(pr+\delta)\bmod n}(c)-W_{((p-1)r+\delta)\bmod n}(c)+W_{\delta\bmod n}(c).
+\]
+\end{proposition}
+
+\begin{proof}
+For $i<r$ we have $\psi_m(i)=-b_i$. The class formula \eqref{eq:class} for $\Phi_{pqr}$ at
+$pr+e$, $e<r$, has the terms $j\le p$, and $b_0=1$, $b_1=-1$, $b_2=\dots=b_{p-1}=0$, $b_p=1$.
+So $a_m(pr+e)$ is the coefficient of $C$ at $(pr+e)\bmod n$, minus the one at
+$((p-1)r+e)\bmod n$, plus the one at $e\bmod n$ (\texttt{apqr\_top}). With $e=\delta-i$ these
+are $\kappa(z,i)$ for the three residues $z$ of the statement, and the sum over $i<c$ is the
+definition of $W_z(c)$.
+\end{proof}
+
+Put
+\[
+  E(\delta,c)=W_{\delta+p}(c)-W_{\delta+p-1}(c)+W_{\delta}(c).
+\]
+For $r\equiv1\pmod n$ and $1\le c\le\delta\le g$ the three residues are $\delta+p$,
+$\delta+p-1$, $\delta$, so the short sum that ends at $pr+\delta$ with prefix length $c$ is
+$E(\delta,c)$ (\texttt{sum\_pos}). For $r\equiv-1\pmod n$ take the pair
+$(n-\delta,\;g+1-c)$ instead: the residues are $n-(\delta+p)$, $n-(\delta+p-1)$, $n-\delta$,
+and the reflection \eqref{eq:six-reflect}, $W_{n-z}(g+1-d)=W_z(d)$, gives the same value
+$E(\delta,c)$ (\texttt{sum\_neg}; it needs $c\ge2$ and $\delta<c+p$). So for both signs it is
+enough to find $\delta$ and $c$ with
+\begin{equation}\label{eq:fs-need}
+  2\le c\le\delta\le g,\qquad \delta<c+p,\qquad |E(\delta,c)|\ge2 .
+\end{equation}
+The short sum then ends at $pr+\delta$ or at $pr+n-\delta$, below $pr+pq$.
+
+\subsection*{The closed form of $E$}
+
+By the closed form \eqref{eq:six-closed}, for $\delta-p<c\le\delta$ (and $V$ of a negative
+number read as $0$)
+\begin{equation}\label{eq:fs-closed}
+\begin{aligned}
+  E(\delta,c)={}&-V(c)+V(\delta+1-p)+V(\min(\delta+p+1-q,c))-V(\min(\delta+p-q,c))\\
+     &+V(\delta-q)-V(\delta+1-q-p)
+\end{aligned}
+\end{equation}
+(\texttt{E\_closed}). Recall that $V(N+1)$ is the indicator of the semigroup
+$\langle p,q\rangle$ at $N$, for $N<n$. Its elements below $n$ are the integers $jq+pa$ with
+$0\le j<p$, $a\ge0$, and its gaps are the positive integers $jq-pa$ with $1\le j<p$,
+$a\ge1$ (\texttt{V\_rep}, \texttt{V\_gap}, \texttt{exists\_rep}). We also use the step
+\eqref{eq:six-step}: $V(M+1)-V(M+1-q)=1$ if $p\mid M$ and $M<n$, and $0$ otherwise.
+
+\begin{proposition}[first family; Lean: \texttt{FortySeven.E\_first}]\label{lem:fs-first}
+Let $v\ge0$, $w\ge1$ and $\kappa\ge0$ with
+\[
+  (v+1)q=p+\kappa+pw,\qquad v+1<p,\qquad \kappa\le p-2,\qquad \kappa<q-p,
+\]
+and assume $p\nmid iq+1$ for $0\le i\le v$. Then $E(\delta,c)=-2$ for
+$\delta=(v+1)q-p+1$ and $c=pw+1$.
+\end{proposition}
+
+\begin{proof}
+Here $\delta-c=\kappa$. In \eqref{eq:fs-closed}: $V(c)=1$, since $pw$ is in the semigroup.
+Next, $V(\delta+1-p)-V(\delta+1-q-p)$ is the step at $M=\delta-p=p(w-1)+\kappa+1$, which is
+not a multiple of $p$ because $1\le\kappa+1\le p-1$; so it is $0$. Since $\kappa<q-p$, the two
+minima are $\delta+p+1-q=vq+2$ and $vq+1$, and $V(vq+1)=1$. Further $V(vq+2)=0$: if $vq+1$ were
+in the semigroup, then $vq+1-jq=(v-j)q+1$ would be a multiple of $p$ for some $j\le v$,
+against the assumption. Last, $V(\delta-q)=V(vq-p+1)=0$, since $vq-p$ is a gap or negative.
+The total is $-1+0+(0-1)+0=-2$.
+\end{proof}
+
+\begin{proposition}[second family; Lean: \texttt{FortySeven.E\_second}]\label{lem:fs-second}
+Let $p=\nu d+1$ and $q=p+d$ with $\nu\ge2$ and $d\ge2$. Then $E(\delta,c)=2$ for
+$\delta=(\nu+1)p=\nu q+1$ and $c=\nu p+2$.
+\end{proposition}
+
+\begin{proof}
+Here $\delta-c=p-2\ge q-p$, so both minima in \eqref{eq:fs-closed} are $c$ and cancel. We have
+$V(c)=0$ because $\nu p+1=(p-\nu)q-p(q-2\nu-1)$ is a gap ($q>2\nu+1$), and
+$V(\delta+1-p)=V(\nu p+1)=1$. Further $V(\delta-q)=V((\nu-1)q+1)=1$, and
+$V(\delta+1-q-p)=0$ because $(\nu-1)q+1-p=(p-1)q-p(q-\nu)$ is a gap. The total is
+$0+1+0+1-0=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fortyseven}]
+We find $(\delta,c)$ with \eqref{eq:fs-need}. Put $d=q-p$; it is even, and $d\ne p-1$ because
+$q\not\equiv-1\pmod p$.
+
+\emph{If $q>2p$:} Proposition~\ref{lem:fs-first} with $v=0$, $\kappa=q\bmod p$ and
+$w=\lfloor q/p\rfloor-1$. The condition on $i=0$ is trivial, and $\kappa\le p-2$ is the
+hypothesis on $q$. Here $\delta=q-p+1$.
+
+\emph{If $q<2p$ and $d\mid p-1$:} Proposition~\ref{lem:fs-second} with $\nu=(p-1)/d\ge2$.
+
+\emph{If $q<2p$ and $d\nmid p-1$:} let $h=\lfloor p/d\rfloor$. Then $hd\le p-2$, because
+$d\nmid p$ and $d\nmid p-1$, and $d\le p-2$. Proposition~\ref{lem:fs-first} applies with $v=h$,
+$w=h+1$ and $\kappa=(h+1)d-p$: indeed $0\le\kappa<d$, $\kappa\le p-2$, and for $i\le h$ we
+have $iq+1\equiv id+1\pmod p$ with $1\le id+1\le p-1$.
+
+In each case $c\ge2$, $\delta<c+p$ and $\delta\le g$ (\texttt{exists\_E}).
+\end{proof}
+
+\begin{remark}[what $E$ is]
+Since $W_z(c)=-[x^z]\,(\Phi_{pq})_{<c}\,C$ for $z<n$, we have
+\[
+  E(\delta,c)=-[x^{\delta+p}]\;(\Phi_{pq})_{<c}\,(1-x+x^p)\,C,
+\]
+and $1-x+x^p$ is $\Phi_{pq}$ cut off after degree $p$. So the witness is one entry of a product of two truncations of
+$\Phi_{pq}$ with $C=(1-x^n)/\Phi_{pq}$, the shape met in Section~\ref{sec:tower}.
+\end{remark}
+
+\begin{remark}[checks]
+The script \texttt{code/forty\_seven\_check.py} computes $E(\delta,c)$ from the definition for
+the $46$ pairs $p<q<40$ with $q\not\equiv-1\pmod p$, compares it with the short sums of the
+base $pqr$ computed from the two power series, for two primes $r\equiv1$ and two primes
+$r\equiv-1\pmod{pq}$ each ($184$ cases), and finds the predicted coefficient $\pm2$ directly in
+$10$ polynomials $\Phi_{pqrs}$ and in $3$ polynomials $\Phi_{pqrst}$ with $s\ge pr+pq$ in a
+class other than $\pm1$. For the $6$ pairs $p<q<24$ with $q\equiv-1\pmod p$ it finds no pair
+$1\le c\le\delta\le g$ with $|E(\delta,c)|\ge2$, as Theorem~47 requires.
+\end{remark}
+
+\begin{remark}[what is left in the family $t\equiv\pm1\pmod{pqrs}$]
+Corollary~\ref{cor:fortyseven-five} leaves $s>pr$ with $r\equiv\pm1\pmod{pq}$
+and $q\equiv-1\pmod p$, and the short range $pr<s<pr+pq$ with $r\equiv\pm1\pmod{pq}$. In the
+first of these the short sums of the base $pqr$ are flat, by the other half of Theorem~47, so
+a witness has to use the prime $s$ itself; the notes of a model of OpenAI argue this case on
+paper for $p\ge5$, and it is not in Lean. The case $p=3$ of Theorem~\ref{thm:smallfour} is
+Section~\ref{sec:smallthree}.
+\end{remark}
