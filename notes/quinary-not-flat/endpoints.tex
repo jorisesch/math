@@ -1,0 +1,117 @@
+\section{A single gap and two endpoint tests}\label{sec:endpoints}
+Keep the notation of Section~\ref{sec:cuts}. Write $N$ for the number of
+nonzero coefficients of $A$, $E=m-D$, $x=s\bmod m$, $y=t\bmod m$.
+For any unit $z$ modulo $m$ define
+\[
+ C_z(k)=\sum_{c=0}^k a_c h_{(k-c)z}\qquad(0\le k\le D).
+\]
+Here $h$ is periodic. These are the coefficients at the starts of
+the blocks in the single-prime expansion.
+
+\begin{theorem}\label{thm:endpoints}
+Suppose $s>m$ and some circular gap between consecutive points
+$R_b$ in (C1) exceeds $E$. If $\Phi_{mst}$ is flat then both
+parents have height at most two. Moreover for every $0\le k\le D$,
+\[
+ |C_x(k)-C_{-y}(k)|\le2,\qquad
+ |C_x(k)+C_{-y}(k)-a_k|\le2,
+\]
+and the same inequalities hold with $x,y$ interchanged.
+All conclusions hold for \emph{every} inverse residue if $s>EN$.
+\end{theorem}
+\begin{proof}
+The circular gaps sum to $s$. Also $N\ge p$ by the first $p$
+coefficients and $E>m/p$, so $s>EN$ suffices for both hypotheses.
+
+Let $b$ index the right endpoint of the gap in increasing circular
+order. There is no support index $c$ with
+$c-b\equiv-dt\pmod s$ for $1\le d\le E$, since this puts
+$R_c$ inside the gap. Use the differences $U,V,W$ of
+Section~\ref{sec:overlap} at
+$n=kst+Es+b$. In $U$ a competing term has offset $J'<E$ from
+$H(X^s)$ and demands
+$c-b=(E-J')s-dt$ for an integer $d$. Since $|c-b|\le D<s<t$,
+$1\le d\le E-J'$, which is impossible. The offset $E$ itself
+forces $c=b$. In $V$ any competing offset $1\le I'\le E$ from
+$H(X^t)$ directly gives the forbidden congruence with $d=I'$.
+The same restrictions apply to $W$.
+
+In fact the isolation for $U$ holds for every $n=Es+b+it$,
+and for $V$ for every $n=b+js$. Thus each parent coefficient
+multiplied by $\pm a_b$ is a difference of two coefficients of
+$\Phi_{mst}$. This proves the height bound.
+
+At the chosen $n$, use $h_0=1$, $h_E=-1$ and
+$h_{E-i}=-h_i$ periodically. The class formula gives
+\[
+ (U,V,W)=-a_b\big(C_x(k), C_{-y}(k),a_k\big).
+\]
+Apply \eqref{eq:corner}. At the left endpoint take $n=kst+Et+b$
+instead, now excluding $c-b\equiv dt\pmod s$ for $1\le d\le E$.
+The two offsets are reversed, giving
+$-a_b(C_{-x}(k),C_y(k),a_k)$, as required.
+\end{proof}
+
+\begin{corollary}\label{cor:positive}
+For arbitrary odd primes $p<q<r$ and $s>EN$, if $h_x=h_{-y}=1$
+or $h_y=h_{-x}=1$, then $\Phi_{mst}$ is not flat, without any
+condition on $t^{-1}\bmod s$.
+\end{corollary}
+\begin{proof}
+Take $k=1$. Since $a_1=1$, the second expression inside absolute
+values becomes $1+h_x+h_{-y}$, or its transpose.
+\end{proof}
+
+\paragraph{An explicit supply of unit classes.}
+For $r>g=(p-1)(q-1)$ let $\alpha,\beta$ be the least positive
+inverses of $p$ modulo $q$ and $q$ modulo $p$, respectively. Then
+at least
+\[
+ L=2(p-2)(\alpha\beta-1)
+\]
+units $x$ satisfy $h_x=1$, hence at least $L^2$ ordered pairs
+are excluded. Indeed $\alpha p+\beta q=pq+1$.
+Each $u=ip+jq$ with $0\le i<\alpha$, $0\le j<\beta$ lies in
+$[0,g]$ and has coefficient $+1$ in $P=\Phi_{pq}$.
+The representation is unique below $pq$, and $u-1$ is not
+representable: its least possible nonnegative multipliers are
+$i-\alpha+q$ and $j-\beta+p$, whose weighted sum is $u-1+pq$.
+In $H=P(X)(1-X^{qr})\sum_{b=0}^{p-1}X^{br}$ the blocks are disjoint.
+The coefficients of $P$ through $g$ are differences of consecutive
+representation indicators, so they lie in $\{0,\pm1\}$. Since
+$P(1)=1$, there are at least $\alpha\beta-1$ negative coefficients
+as well. Use each positive coefficient except the constant with
+$0\le b<p$, and each negative coefficient with $q\le b<q+p$.
+In either case $h_{br+u}=1$ and $0<u<r$. Among the $p$ choices of
+$b$ at most one each makes $br+u$ divisible by $p$ or $q$, and
+none by $r$. All retained indices are distinct and below $m$.
+
+\paragraph{Finite comparison.}
+The columns on the right count ordered pairs of units modulo $m$
+surviving the parent height test alone and after imposing both
+endpoint tests in both orders. For $s>EN$ the counts apply to every
+inverse class. They are necessary conditions only.
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+$m$ & $N$ & $2DE$ & $EN$ & Parents & With endpoints\\\midrule
+231 & 57 & 26640 & 6327 & 16 & 12\\
+435 & 71 & 94528 & 14981 & 100 & 48\\
+465 & 73 & 108000 & 16425 & 100 & 58\\
+885 & 143 & 390688 & 60203 & 196 & 64\\
+903 & 113 & 402192 & 45087 & 100 & 80\\
+1743 & 223 & 1493712 & 169257 & 400 & 192\\\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{cuts/endpoints.py} computes the parent heights by
+testing every prefix $\sum_{c\le k}a_c h_{i-cx}$ over all $i\bmod m$,
+which is exact since $s,t>m$. It also checks the three differences
+directly by (C1) at 96 positions. The smaller cutoff here does not
+replace $2DE$ in the one-direction lemma.
+
+\paragraph{Limitation for the sign pairs.}
+For $z=1$ the convolution $AH=1-X^m$ gives $C_1(k)=[k=0]$.
+For $z=-1$ the zero gap of $H$ gives $C_{-1}(k)=a_k$ for $k<D$,
+and $C_{-1}(D)=a_D+h_E=0$. Consequently if $A$ is flat,
+the two displayed endpoint inequalities by themselves never rule out
+$x,y\in\{1,-1\}$. The separate cancellation argument remains necessary
+for the inverse classes treated in Section~\ref{sec:wraps}.

@@ -34,7 +34,7 @@ equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Math
 conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
 is already not flat below index $s$, and a necessary condition of a different kind: for large
 $s$, a flat $\Phi_{pqrst}$ forces $\Phi_{pqrs}$ and $\Phi_{pqrt}$ to have height at most $2$
-(an idea of a model of OpenAI, formalized here). A refinement of that idea, computer-assisted
+(an idea of a model of OpenAI, formalized here). We lower the sufficient cutoff to $s>(pqr-\varphi(pqr))N$, where $N$ counts nonzero coefficients of $\Phi_{pqr}$, and derive two additional tests independent of the inverse residue. A refinement of that idea, computer-assisted
 and not formalized, settles $m=pqr=231$ and $435$ for all larger primes $s,t$. We give a finite
 description of the entire coefficient set for each fixed base and derive
 explicit witnesses across several Farey intervals. For every $p\ge5$,
@@ -74,6 +74,7 @@ Single bases & no flat $\Phi_{mst}$, $s>2DE$, for $m=231,399,483,663,1353$; $\Ph
 Mean square, small angle & closed formula for the average of $a^2$ when $D\cdot(t^{-1}\bmod s)<s$ (Section~\ref{sec:twoprime}) & paper sketch, data\\
 Two contributions & Non-flat members above every pair of unit classes modulo $m$ when $r>\varphi(pq)$ (Section~\ref{sec:uniform}) & paper\\
 Height table & Exact finite reduction for fixed $m$ (Section~\ref{sec:cuts}) & paper\\
+Single gap & Both parent heights at most two and two endpoint tests for $s>EN$ at all inverse residues (Theorem~\ref{thm:endpoints}) & paper\\
 Second full base & $\Phi_{435st}$ never flat (Theorem~\ref{thm:435}) & computer\\
 Cancellation & For $p\ge5$, two inverse residues per sign pair at all angles (Theorem~\ref{thm:allq}) & paper\\
 Sixteen pairs & $m=21r$, $r\equiv1\bmod21$, $s>12r(9r+12)$, $s,t\equiv\pm1,\pm2\bmod m$ (Section~\ref{sec:lifts}) & computer\\
@@ -482,6 +483,7 @@ treats the remaining overlaps for a family with $m=21r$.
 
 \input{returns}
 \input{cells}
+\input{endpoints}
 \input{base435}
 \input{outer}
 \input{wraps}
