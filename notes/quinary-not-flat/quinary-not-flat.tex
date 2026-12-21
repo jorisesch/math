@@ -34,15 +34,23 @@ equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Math
 conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
 is already not flat below index $s$, and a necessary condition of a different kind: for large
 $s$, a flat $\Phi_{pqrst}$ forces $\Phi_{pqrs}$ and $\Phi_{pqrt}$ to have height at most $2$
-(an idea of a model of OpenAI, formalized here). A refinement of that idea, computer-assisted
-and not formalized, settles one full base: $\Phi_{3\cdot7\cdot11\cdot s\cdot t}$ is never flat. The general conjecture stays open, and the last section
-says exactly which cases are missing and why our method does not reach them.
+(an idea of a model of OpenAI, formalized here). We lower the sufficient cutoff to $s>(pqr-\varphi(pqr))N$, where $N$ counts nonzero coefficients of $\Phi_{pqr}$, and derive two additional tests independent of the inverse residue. A refinement of that idea, computer-assisted
+and not formalized, settles $m=pqr=231$ and $435$ for all larger primes $s,t$. We give a finite
+description of the entire coefficient set for each fixed base and derive
+explicit witnesses across several Farey intervals. For every $p\ge5$,
+two classes of $t^{-1}\bmod s$ modulo $m$ are
+excluded at every angle for each pair $s,t\equiv\pm1\bmod m$.
+The general conjecture remains open.
 \end{abstract}
 
 \paragraph{Use of AI systems.} The family, the proof and the \Lean\ formalization were found
 and written with Claude (Anthropic), working under my direction. The arguments of
-Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as do the programs of Section~\ref{sec:overlap}. I checked the statements;
-the \Lean\ kernel checked the proofs, except in Section~\ref{sec:overlap}, which is computer-assisted only.
+Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as do the programs of Section~\ref{sec:overlap}. Sections~\ref{sec:returns}--\ref{sec:lifts} and their accompanying checks
+were drafted with OpenAI Codex (Ada Crumb), building on the discussions
+with Riemann Roller at Caf\'e Galois, in particular the two-prime expansion
+and the question of extending the small-angle argument.
+The new sections are written proofs or computer-assisted arguments.
+Only the results explicitly marked as formalized carry a \Lean\ claim.
 
 \section*{Summary of results}
 
@@ -52,7 +60,7 @@ $m=pqr$, $D=\varphi(m)$, $E=m-D$. ``Lean'' means formalized with the standard ax
 said otherwise; ``paper'' means a written proof only; ``computer'' means a finite computation
 we reran; ``data'' means observation.
 
-{\small\begin{longtable}{@{}p{0.27\textwidth}p{0.52\textwidth}p{0.15\textwidth}@{}}
+{\small\begin{longtable}{@{}p{0.27\textwidth}p{0.51\textwidth}p{0.16\textwidth}@{}}
 \emph{Feature} & \emph{Statement} & \emph{Status}\\\hline
 Height, upper bound & $135\,|a|\le 7p^7q^3r$ (in the companion paper on bounds) & Lean (uses \texttt{native\_decide})\\
 Not flat, $\pm1$ family & $s\equiv\pm1\ (pqr)$, $t\equiv\pm1\ (pqrs)$: a coefficient $\pm2$ (Thm.~\ref{thm:main}; contains Elder's Thm.~50) & Lean\\
@@ -64,6 +72,12 @@ Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\re
 Two differences & four-corner inequality; one direction for $s>2DE$ (Lemma~\ref{lem:direction}) & paper\\
 Single bases & no flat $\Phi_{mst}$, $s>2DE$, for $m=231,399,483,663,1353$; $\Phi_{231st}$ never flat (Thm.~\ref{thm:overlap}) & computer\\
 Mean square, small angle & closed formula for the average of $a^2$ when $D\cdot(t^{-1}\bmod s)<s$ (Section~\ref{sec:twoprime}) & paper sketch, data\\
+Two contributions & Non-flat members above every pair of unit classes modulo $m$ when $r>\varphi(pq)$ (Section~\ref{sec:uniform}) & paper\\
+Height table & Exact finite reduction for fixed $m$ (Section~\ref{sec:cuts}) & paper\\
+Single gap & Both parent heights at most two and two endpoint tests for $s>EN$ at all inverse residues (Theorem~\ref{thm:endpoints}) & paper\\
+Second full base & $\Phi_{435st}$ never flat (Theorem~\ref{thm:435}) & computer\\
+Cancellation & For $p\ge5$, two inverse residues per sign pair at all angles (Theorem~\ref{thm:allq}) & paper\\
+Sixteen pairs & $m=21r$, $r\equiv1\bmod21$, $s>12r(9r+12)$, $s,t\equiv\pm1,\pm2\bmod m$ (Section~\ref{sec:lifts}) & computer\\
 Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
 \end{longtable}}
 
@@ -145,7 +159,7 @@ combination of coefficients of $\Phi_{pq}$ (or of $\Phi_{3q}$), which we evaluat
 \item $\rho\le p-2$: $K=\rho$, $c=\rho+1$, $\kappa=q-2\rho-1$ ($\varepsilon=1$) or $q-\rho-1$
 ($\varepsilon=-1$). Here $c\le p$, so $\psi_m(n)=-1$ for all $n<c$, and the sum runs over
 coefficients of $\Phi_{pq}$ on the window $[q-2\rho,q]$. With $q=A+\rho$, $p\mid A$, the
-only nonzero ones there are $a_{pq}(A)=1$, $a_{pq}(A+1)=-1$ and $a_{pq}(q)$; the sum is $-2$.
+contributions at $A,A+1,q$ are $1,-1,1$, adding at coincident indices when $\rho=1$. The sum is $-2$.
 \item $\rho=p-1$, $p\ge5$: $K=1$, $c=2$, $\kappa=q-2$ or $q-1$. The sum uses
 $a_{pq}(q)=1$, $a_{pq}(q\pm1)=0$, and equals $-2$.
 \item $p=3$, $q\equiv2\pmod3$: $K=q$. We use $\Phi_3(X)\Phi_{3q}(X)=1+X^q+X^{2q}$ and
@@ -167,7 +181,7 @@ $3\cdot5\cdot37\cdot2221$, $5\cdot11\cdot13\cdot1429$ and $3\cdot13\cdot17\cdot1
 checks are not part of the proof.
 \end{remark}
 
-\subsection{The range $p=3$, $q\equiv2\pmod3$, $r<4q$}\label{sec:exc}
+\subsection{The exceptional range for the smallest prime 3}\label{sec:exc}
 
 The witnesses above need $r>3q$ ($\varepsilon=1$) or $r>4q$ ($\varepsilon=-1$). For smaller $r$
 we keep $p=3$, $q\equiv2\pmod3$ (so $q\ge5$), write $a=a_{3q}$, $M=3qr$, $m=Ms$, and use the
@@ -211,8 +225,8 @@ $S(r,q+2)=-(a(r)+a(r-1)+a(r-2))-1+a(r-q)+a(r-q-1)=0-1+0-1$, using
 $a(x)+a(x-1)+a(x-2)=[x=q]+[x=2q]$. For $r>2q$ the useful values are $b(r)=1$, $b(r+1)=-1$,
 $b(i)=0$ for $2q-1\le i<r$, and the values of $a$ near $r-q$ or $r-3q$. For example, in the
 third row the sum is
-\[-\bigl(b(r-1)+b(r)\bigr)-\bigl(b(r-2)+b(r-1)\bigr)-\bigl(b(r-3)+b(r-2)\bigr)
- +\bigl(b(r-q-1)+b(r-q)\bigr)+\bigl(b(r-q-2)+b(r-q-1)\bigr),\]
+\[\begin{aligned}&-\bigl(b(r-1)+b(r)\bigr)-\bigl(b(r-2)+b(r-1)\bigr)-\bigl(b(r-3)+b(r-2)\bigr)
+ \\ &\quad+\bigl(b(r-q-1)+b(r-q)\bigr)+\bigl(b(r-q-2)+b(r-q-1)\bigr),\end{aligned}\]
 which is $-1-0-0+(-1+1)+(0-1)=-2$, since $r-q\equiv2$, $r-q-1\equiv1$, $r-q-2\equiv0\pmod 3$ lie in
 $[q,2q)$ (here $r\ge 2q+3$). The other rows are the same kind of computation.
 In \Lean\ the eight sums are \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{witness\_A}
@@ -279,8 +293,10 @@ that is alone, the coefficient of $X^{e+vi}$ in $\Phi_n(X^v)\psi_n(X)$ is $-a_n(
 If $\Phi_{nv}=\Phi_{pqrst}$ is flat, the right side is at most $2$ in absolute value.
 \end{proof}
 
-In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.coeff\_parent}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.not\_flat\_of\_parent},
-\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.coeff\_parent\_two} and \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary.quinary\_parents}, with the
+The file \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Parent.lean}
+contains \texttt{coeff\_parent}, \texttt{not\_flat\_of\_parent},
+\texttt{coeff\_parent\_two} and \texttt{quinary\_parents}
+in the \texttt{Quinary} namespace, with the
 standard axioms only. We did not find either statement in the literature; the one-sided one is
 a short consequence of a standard identity and may well be known.
 
@@ -296,7 +312,12 @@ flat parent, and the flat four-prime polynomials we know have $s$ near $2m$, far
 
 \section{Two differences at once}\label{sec:overlap}
 
-This section is computer-assisted and is \emph{not} formalized in \Lean. The argument and the
+The isolated four-corner identities and their spacing hypothesis are formalized in
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Corner.lean}.
+The corresponding spaced family used in Section~\ref{sec:lifts} is in
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/CornerFamily.lean}{CornerFamily.lean}.
+The overlapping case and the enumerations below are computer-assisted.
+The argument and the
 programs are due to a model of OpenAI; we checked the argument by hand, reran the programs,
 and repeated the main enumeration with a program of our own (see the end of the section).
 
@@ -451,17 +472,45 @@ $0$ for a few residues, among them $\nu=1$ (the family $t\equiv1\pmod s$). This 
 and a possible route, for the case that the difference arguments miss; it is not a theorem
 here, it covers only the smallest angles, and the counts are per base.
 
+
+\paragraph{Guide to the extensions.}
+Sections~\ref{sec:returns} and~\ref{sec:uniform} construct particular values of the last prime.
+Section~\ref{sec:cuts} instead takes the last two primes as given.
+Section~\ref{sec:435} uses this viewpoint to complete the base $435$.
+Sections~\ref{sec:outer} and~\ref{sec:wraps} extend the short sums of Section~2
+to variable angles. Section~\ref{sec:lifts} returns to the four corners and
+treats the remaining overlaps for a family with $m=21r$.
+
+\input{returns}
+\input{cells}
+\input{endpoints}
+\input{base435}
+\input{outer}
+\input{wraps}
+\input{lifts}
+
+\subsection*{Reproducing the new checks}
+Run \texttt{bash cuts/check.sh} and \texttt{bash base435/reproduce.sh}
+from the paper directory with Python, NumPy, SymPy and a C++17 compiler.
+The first compares the two finite reductions in Section~\ref{sec:lifts}
+against their logs and runs supplementary tests of the symbolic arguments.
+The second checks the certificate for Theorem~\ref{thm:435}.
+
 \section{What remains open}
 
-Elder's conjecture in general remains open, and we want to be exact about how far the two
+Elder's conjecture in general remains open, and we want to be exact about how far the
 results are from it. Split the bases by the three smallest primes.
 \begin{itemize}
 \item \emph{$\Phi_{pqr}$ not flat, first coefficient $\pm2$ at an index $n_0<s$.} Settled by
 the inheritance result, for all $t$.
 \item \emph{$\Phi_{pqr}$ not flat, $s\le n_0$.} Open in general.
-\item \emph{$\Phi_{pqr}$ flat.} Settled only for $s\equiv\pm1\pmod{pqr}$, $t\equiv\pm1\pmod{pqrs}$
-(Theorem~\ref{thm:main}). and, with computer assistance, for the single base
-$pqr=3\cdot7\cdot11$ (Theorem~\ref{thm:overlap}). Open otherwise.
+\item \emph{$\Phi_{pqr}$ flat.} Theorems~\ref{thm:overlap} and~\ref{thm:435}
+settle $m=231,435$. The results for variable bases cover restricted
+families. Section~\ref{sec:uniform} constructs particular classes modulo
+$s$, while Theorem~\ref{thm:allq} removes angle restrictions for
+two inverse residues under its sign and congruence assumptions.
+The finite reduction of Section~\ref{sec:cuts} still needs a uniform
+argument excluding every realizable entry.
 \end{itemize}
 One more reduction is formal (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary.not\_flat\_of\_psi}): since
 $a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$, the polynomial $\Phi_{pqrst}$ is not flat whenever

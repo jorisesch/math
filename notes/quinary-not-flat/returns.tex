@@ -1,0 +1,174 @@
+\section{Two contributions of the same sign}\label{sec:returns}
+Let $p<q<r<s<t$ be odd primes. Set $m=pqr$, $D=(p-1)(q-1)(r-1)$, $A=\Phi_m$, and $H=(1-X^m)/A$. Write $a_b$ for coefficients of $A$, and $h_i$ for coefficients of $H$ padded with zeros to length $m$ and repeated periodically. Put $F=\Phi_{mst}$.
+
+\textbf{Main consequence.} For every $p,q,r$, every sufficiently large prime $s$ in any residue class, and either $y=\pm1$, a positive proportion of the reduced residue classes for $t$ modulo $ms$ with $t\equiv y\bmod m$ force a coefficient of magnitude two. The lower bound depends on $p,q,r$, and does not approach full coverage. The second construction gives smaller cutoffs for $s\equiv\pm1\bmod m$.
+
+\subsection{The two-term lemma}
+
+Fix $0<u\le D$, $\delta=\pm u$, $d\ge1$, $\gcd(d,u)=1$. Suppose
+\[
+ dt=\ell s+\delta,\quad 0\le i,j<d,\quad 0\le b,b+\delta\le D,\quad
+ s>dD+(d+i)u.
+\]
+Here $\ell>0$. At $n=(d+i)t+js+b$ we have
+\[
+ [X^n]F=h_{d+i}h_j a_b+h_i h_{j+\ell}a_{b+\delta}.
+\]
+
+To prove this, $s>3d$ and $b<s<t$ give $n<st$. The prime extension identity
+\[
+ F=A(X)A(X^{st})/(A(X^s)A(X^t))
+\]
+gives contributions from $n=It+Js+c$ with $I,J\ge0$, $0\le c\le D$. Write $I=d+i-w$. Then $-j\le w\le d+i$ since $js+b<(j+1)t$. We have
+\[
+ s\mid w\delta-d(c-b),\qquad |w\delta-d(c-b)|\le(d+i)u+dD<s.
+\]
+Thus $d\mid w$, leaving only $w=0,d$. The two displayed terms follow. The sum may have either sign.
+
+\subsection{Arbitrary fourth prime above a cutoff}
+
+Choose
+\[
+ (u,i)=
+ \begin{cases}
+ (p-1,q)&q\equiv-1\bmod p,\\
+ (q+1,q+1)&\text{otherwise}.
+ \end{cases}
+\]
+Take any $k\ge1$ coprime to $u$, $d=km-u$, and any prime $s>dD+(d+i)u$. For either $y=\pm1$, take primes $t>s$ satisfying
+\[
+ t\equiv y\bmod m,\qquad dt\equiv-yu\bmod s.
+\]
+Then $F$ has a coefficient of magnitude exactly two.
+
+Indeed $\gcd(m,u)=1$ in both cases, so $\gcd(d,u)=1$. We have $i<d$, and the congruences imply $dt=\ell s-yu$ with $m\mid\ell$. Take $j=0$ and $b=0$ for $y=-1$, $b=u$ for $y=1$. For $n<r$, $H$ agrees with $\Phi_{pq}$ and $A$ with $1/\Phi_{pq}$. Through $q+1<r$ these are respectively
+\[
+ (1-X)\sum_{\alpha,\beta\ge0}X^{\alpha p+\beta q},
+ \qquad (1-X^q)(1+X+\cdots+X^{p-1}).
+\]
+If $q\equiv-1\bmod p$, then $q-p+1$ is a positive multiple of $p$ below $q$, and $h_q=h_{q-p+1}=a_{p-1}=1$. Otherwise $q+1$ has no representation by $p,q$, whereas $q$ has one, so $h_{q+1}=a_{q+1}=-1$ and $h_0=1$. In either case $h_{d+i}=h_{i-u}=1$ and $h_i=a_u=\pm1$. The lemma gives $2$ for $y=-1$ and $2a_u$ for $y=1$.
+
+\textbf{Counting.} Put $K=\lfloor(s-1-iu+u(D+u))/(m(D+u))\rfloor$. Each $1\le k\le K$ coprime to $u$ gives a distinct reduced class modulo $ms$ by the Chinese remainder theorem, since $0<d<s$ and $-yu$ is invertible modulo $s$. Each class contains infinitely many primes by Dirichlet's theorem. For fixed $p,q,r$ and each $y$, the guaranteed fraction among the $s-1$ admissible classes has limit
+\[
+ \frac{\varphi(u)}{u\,m(D+u)}
+\]
+as $s$ grows, by counting complete periods modulo $u$. This counts only this construction.
+
+\subsection{Short returns in all four sign combinations}
+
+Take $s\equiv x$, $t\equiv y\bmod m$ with $x,y=\pm1$. Choose the row below.
+
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+condition & $d_0$ & $i$ & $u$ & $B$ & $c=d_0-u$\\
+\midrule
+$q\not\equiv1\bmod p$ & $q$ & $0$ & $q-1$ & 1 & 1\\
+$q\equiv1\bmod p$ & $q+1-p$ & $p$ & $q+1$ & 0 & $-p$\\\bottomrule
+\end{tabular}\end{center}
+
+Let $d=d_0+km$ for any $k\ge0$ with $\gcd(d,u)=1$ (always true for $k=0$). Require
+\[
+ s>dD+(d+i)u,\qquad dt\equiv yu\bmod s.
+\]
+Then $\ell=(dt-yu)/s\equiv xyc\bmod m$. Set $j=\max(0,-xyc)$ and $b=B$ for $y=1$, $B+u$ otherwise. In the second row $q\ge2p+1$, so $i,j<d$ in both rows. The three products
+\[
+ a_B a_{B+u},\qquad h_i h_{d+i},\qquad h_j h_{j+\ell}
+\]
+are $(-1,1,-1)$ in the first row and $(-1,-1,1)$ in the second, by the same short series. Hence the two terms have the same sign, proving the claim. The congruence modulo $s$ still restricts $t$ even when both signs are specified.
+
+For $m=435$, $s=1741$, $t=909151$, the first row gives $5t+1=2611s+5=4545756$ with coefficient $+2$. This gives a direct witness in one flat-parent class.
+
+\subsection{General sign test and numerical checks}
+
+For units $x,y\bmod m$ and a trial $u$, take $v=d\bmod m$, $w=x^{-1}(vy-u)\bmod m$. Seek a positive product
+\[
+ (a_B a_{B+u})(h_i h_{i+v})(h_j h_{j+w})>0.
+\]
+If $\gcd(v,m,u)=1$, one can lift $d=v+km$ coprime to $u$ above $\max(i,j)$ by avoiding one residue for each prime divisor of $u$ not dividing $m$. For primes $s\equiv x$ above the lemma's cutoff, take primes $t\equiv y\bmod m$ with $dt\equiv u\bmod s$. The lemma gives non-flatness. This is a sufficient criterion, not a classification.
+
+
+\subsection{Why discrepancy one cannot be universal}
+
+Let $g=(p-1)(q-1)$ and take any prime $r>4g+2$. Choose a unit $z\bmod m$ with $z\equiv2g+1\bmod r$ and $z\equiv1\bmod pq$. Take $x=y=z^{-1}\bmod m$. Every support index of $H=\Phi_{pq}(X)C(X^r)$, where $C=(1-X^{pq})/\Phi_{pq}$, is in $[0,g]$ modulo $r$. Hence nonzero products in the sign test require both $v,w$ to be represented in $[-g,g]$ modulo $r$. But $v-w\equiv z$ for discrepancy 1, which is impossible since $2g+1$ is outside $[-2g,2g]$ modulo $r$. The same holds for discrepancy $-1$. This obstructs the test at those two discrepancies only. For instance take $p=3,q=5,r=37$, $z=91$ and $x=y=61$ modulo $555$ (since $91\cdot61=5551$).
+
+\section{Prescribing both residues modulo the ternary base}\label{sec:uniform}
+Let $p<q<r$ be odd primes, $N=pq$, $g=(p-1)(q-1)$, $m=Nr$ and $D=g(r-1)$. Assume $r>g$. Fix any units $x,y$ modulo $m$.
+
+For every prime $s\equiv x\bmod m$ with
+\[
+ s>2mD(D+1)+mD,
+\]
+there exist infinitely many primes $t>s$ with $t\equiv y\bmod m$ for which $\Phi_{mst}$ has a coefficient of magnitude at least two below degree $st$. In fact, among the $s-1$ reduced classes modulo $ms$ over $y$, the proportion certified has lower limit at least $1/(2mD^2)$ as $s$ tends to infinity.
+
+The construction still selects classes modulo $s$. It does not exclude a flat polynomial for every $t$ in a prescribed class modulo $m$. The bound on $s$ is sufficient and deliberately loose.
+
+\subsection{A periodic convolution}
+
+Write $P=\Phi_N$, $C=(1-X^N)/P=(1-X^q)\sum_{j=0}^{p-1}X^j$,
+\[
+ A=\Phi_m=P(X^r)/P(X), \qquad H=(1-X^m)/A=P(X)C(X^r).
+\]
+Use $a_b$ for ordinary coefficients of $A$ and $h_i$ for coefficients of $H$ extended periodically with period $m$. Since $r>g$, each nonzero $P_e C_j$ gives $h_{e+rj}=P_e C_j$ without interference.
+
+Take positive representatives of units. In the cyclic ring modulo $X^m-1$, let
+\[
+ B=A(X)C(X^{xr}).
+\]
+At an $m$-th root $\zeta$, the factor $C(\zeta^{xr})$ is nonzero exactly when $\zeta^{xr}$ has order $N$. This permits orders $N,m$ for $\zeta$. The factor $A$ removes exactly order $m$. Hence $B$ is nonzero and $(X^N-1)B=0$ in the cyclic ring, proving $B_{z+N}=B_z$.
+
+\subsection{Opposite signs with a prescribed displacement}
+
+We claim there are $0\le i<m$ and a unit $v\bmod m$ such that
+\[
+ h_i h_{i+v}=-1,\qquad yv\equiv x\pmod N,\qquad yv\not\equiv x\pmod r.
+\]
+
+First $P$ has a constant-sign progression of coefficients of magnitude one, step $p$, length at least $(q+1)/2$. Indeed let $1\le a<q,1\le b<p$ satisfy $ap+bq=pq+1$ (take the inverses modulo the respective primes). Its positive exponents are $ip+jq$ for $0\le i<a,0\le j<b$, and its negative ones are $ip+jq-pq$ for $a\le i<q,b\le j<p$. The two rectangles have distinct residues modulo $pq$ by the Chinese remainder theorem. The formula follows by summing the two geometric products and multiplying by $(1-X^p)(1-X^q)$ to obtain $(1-X)(1-X^{pq})$. Use the longer of the two lengths $a,q-a$.
+
+Put $z=xy^{-1}\bmod N$. Seek a displacement
+\[
+ v=pk+r(\epsilon q+c),\qquad \epsilon\in\{1,-1\},\quad |c|<p.
+\]
+For each sign impose $r(\epsilon q+c)\equiv z\bmod p$. A nonzero residue of $c$ has two representatives in this range, zero only one. The two residues are different, giving at least three choices. They are distinct modulo $q$ as well. Within one sign their difference is $p$. Across signs a nonzero multiple of $q$ could only be $\pm q$, forcing $2\equiv\pm1\bmod p$. For $p=3$, one residue is zero because $z$ is a unit and the two choices of $\epsilon q$ exhaust the nonzero residues modulo 3. Then the cross-sign difference is smaller than $q$.
+
+For each choice solve $pk\equiv z-rc\bmod q$ with $|k|\le(q-1)/2$. These $k$ are distinct modulo $q$ and hence distinct modulo $r$ since the interval has width $q-1<r$. Discard at most one with $pk=0\bmod r$ and at most one with $ypk=x\bmod r$. The remaining displacement is a unit with the required congruences. Realize $pk$ as a difference in the progression of $P$ and $\epsilon q+c$ as a difference of opposite signs in $C$. The corresponding entries of $H$ have opposite signs, proving the claim.
+
+\subsection{Turning periodicity into two actual terms}
+
+Choose any $Z$ with $B_Z\ne0$. Since $B_{Z+yv-x}=B_Z$, pick one summand with the sign of that sum from each side, say
+\[
+ a_b C_j,\quad a_c C_l,\qquad
+ b+xrj\equiv Z,\quad c+xrl\equiv Z+yv-x\pmod m.
+\]
+The indices $b,c$ lie in $[0,D]$. Put $\delta=c-b$. It is nonzero modulo $r$ by the displacement construction, so $0<|\delta|\le D$. Since $P_0=1,P_1=-1$, the products
+\[
+ a_b h_{i+v}h_{rj},\qquad a_c h_i h_{1+rl}
+\]
+have the same nonzero sign. This step needs no assumption that $A$ is flat.
+
+Let $L$ be the product of the distinct primes dividing $|\delta|$ but not $m$, with empty product one. Choose $d>m$ satisfying $d\equiv v\bmod m$ and $d\equiv1\bmod L$. Then $\gcd(d,\delta)=1$. The first choice has $d\le m+mL\le m(D+1)$. For any such $d$ with
+\[
+ s>dD+(d+i)|\delta|,
+\]
+impose $dt\equiv\delta\bmod s$ as well as $t\equiv y\bmod m$. This is one reduced class modulo $ms$, so Dirichlet's theorem supplies infinitely many primes $t>s$. Put $\ell=(dt-\delta)/s$. The two congruences for the summands give $\ell\equiv1+rl-rj\bmod m$.
+
+Set $n=(d+i)t+rjs+b$. We have $i,rj<m<d$, $b<s<t$ and $s>3d$, so $n<st$. Expanding
+\[
+ \Phi_{mst}=A(X)A(X^{st})/(A(X^s)A(X^t))
+\]
+below $st$ gives terms $h_I h_J a_e$ for $It+Js+e=n$ with $I,J\ge0$, $0\le e\le D$. Write $I=d+i-w$. Then $-rj\le w\le d+i$, and
+\[
+ s\mid w\delta-d(e-b),\qquad |w\delta-d(e-b)|\le(d+i)|\delta|+dD<s.
+\]
+Thus $d\mid w$, so only $w=0,d$ are possible. Both occur and give exactly the two same-sign products above. If $A$ is flat their sum has magnitude exactly two.
+
+Finally $s>2mD(D+1)+mD$ suffices for the first choice of $d$. Every subsequent choice with $m<d<(s-mD)/(2D)$ in the same progression of step $mL$ also works. Distinct $d<s$ give distinct residues of $t\bmod s$ since $\delta$ is invertible there. Counting this progression and dividing by $s-1$ gives a lower limit at least $1/(2DmL)\ge1/(2mD^2)$.
+
+\subsection{An example with discrepancy 196}
+
+Take $m=555=3\cdot5\cdot37$, $x=y=61$. The inverse of 61 is 91 modulo 555. Both differences of support indices of $H$ are in $[-8,8]$ modulo 37, so their difference cannot be $91\equiv17\bmod37$ or its negative. This rules out discrepancies $\pm1$ in this two-term test.
+
+The construction instead gives $d=1261,\delta=196$, $s=637201$, $t=2705812651$, both primes in class 61. The actual bound for this witness is $1261\cdot288+1340\cdot196=625808<s$. The only terms at
+\[
+ n=1340t=79t+5354715s+196=3625788952340
+\]
+are both $-1$. Thus $[X^n]\Phi_{555st}=-2$.
