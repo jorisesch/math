@@ -71,7 +71,10 @@ declarations, so that results don't clash when imported together.
 The [inverse-gap note](notes/inverse-gap/inverse-gap.pdf) studies Elder's Conjecture 6
 when the least absolute inverse of s modulo pqr is at most r/φ(pq). The argument is
 on paper, with [exact coefficient checks](notes/inverse-gap/code/inverse_gap_check.py).
-The general case remains open.
+The [follow-up note](notes/inverse-gap/overlap.pdf) excludes both classes
+2s ≡ ±1 (mod pqr) for every odd prime tuple p < q < r < s and extends the
+inverse bound. Its [checks](notes/inverse-gap/code/overlap_check.py) accompany a
+paper proof. The general case remains open.
 
 ## Building
 
