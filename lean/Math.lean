@@ -14,6 +14,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.CornerFamily
 import Math.NumberTheory.Cyclotomic.Quinary.Inherit
 import Math.NumberTheory.Cyclotomic.Quinary.Close
 import Math.NumberTheory.Cyclotomic.Quinary.ClassTwo
+import Math.NumberTheory.Cyclotomic.Quinary.FiveClassTwo
 import Math.NumberTheory.Cyclotomic.Quinary.ElderSix
 import Math.NumberTheory.Cyclotomic.Quinary.Transfer
 import Math.NumberTheory.Cyclotomic.Quinary.SmallFour
