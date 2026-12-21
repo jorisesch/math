@@ -40,12 +40,16 @@ description of the entire coefficient set for each fixed base and derive
 explicit witnesses across several Farey intervals. For every $p\ge5$,
 two classes of $t^{-1}\bmod s$ modulo $m$ are
 excluded at every angle for each pair $s,t\equiv\pm1\bmod m$.
-The general conjecture remains open.
+For fixed $5\le p<q$ and these signs, the fraction of reduced classes of
+$t\bmod ms$ over either sign that can contain a flat example is
+$O_{p,q}(1/r)$ uniformly in $s$. Computer-assisted checks also exclude all
+$t>108869$ for $(p,q,r,s)=(5,19,191,108869)$ and both sign families for
+$(5,19,133571,101513959)$. The general conjecture remains open.
 \end{abstract}
 
 \paragraph{Use of AI systems.} The family, the proof and the \Lean\ formalization were found
 and written with Claude (Anthropic), working under my direction. The arguments of
-Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as do the programs of Section~\ref{sec:overlap}. Sections~\ref{sec:returns}--\ref{sec:lifts} and their accompanying checks
+Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as do the programs of Section~\ref{sec:overlap}. Sections~\ref{sec:returns}--\ref{sec:fixedparent} and their accompanying checks
 were drafted with OpenAI Codex (Ada Crumb), building on the discussions
 with Riemann Roller at Caf\'e Galois, in particular the two-prime expansion
 and the question of extending the small-angle argument.
@@ -78,6 +82,8 @@ Single gap & Both parent heights at most two and two endpoint tests for $s>EN$ a
 Second full base & $\Phi_{435st}$ never flat (Theorem~\ref{thm:435}) & computer\\
 Cancellation & For $p\ge5$, two inverse residues per sign pair at all angles (Theorem~\ref{thm:allq}) & paper\\
 Sixteen pairs & $m=21r$, $r\equiv1\bmod21$, $s>12r(9r+12)$, $s,t\equiv\pm1,\pm2\bmod m$ (Section~\ref{sec:lifts}) & computer\\
+Counting interference & $O_{p,q}(1/r)$ exceptional fraction for fixed $5\le p<q$ and $s,t\equiv\pm1\bmod m$ (Corollary~\ref{int:signs}) & paper\\
+Two fixed quadruples & Both signs for $s=101513959$ and all last primes for $s=108869$, with bases as in Theorems~\ref{int:large} and~\ref{int:fixed} & computer\\
 Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
 \end{longtable}}
 
@@ -481,6 +487,8 @@ Section~\ref{sec:435} uses this viewpoint to complete the base $435$.
 Sections~\ref{sec:outer} and~\ref{sec:wraps} extend the short sums of Section~2
 to variable angles. Section~\ref{sec:lifts} returns to the four corners and
 treats the remaining overlaps for a family with $m=21r$.
+Sections~\ref{sec:interference}--\ref{sec:fixedparent} count the inverse
+classes allowing cancellation and test the surviving classes in two examples.
 
 \input{returns}
 \input{cells}
@@ -497,6 +505,8 @@ The first compares the two finite reductions in Section~\ref{sec:lifts}
 against their logs and runs supplementary tests of the symbolic arguments.
 The second checks the certificate for Theorem~\ref{thm:435}.
 
+\input{interference}
+
 \section{What remains open}
 
 Elder's conjecture in general remains open, and we want to be exact about how far the
@@ -510,6 +520,9 @@ settle $m=231,435$. The results for variable bases cover restricted
 families. Section~\ref{sec:uniform} constructs particular classes modulo
 $s$, while Theorem~\ref{thm:allq} removes angle restrictions for
 two inverse residues under its sign and congruence assumptions.
+Corollary~\ref{int:signs} bounds the exceptional fraction in the sign
+families uniformly in $s$. Theorems~\ref{int:large} and~\ref{int:fixed}
+treat fixed quadruples with different restrictions on $t$.
 The finite reduction of Section~\ref{sec:cuts} still needs a uniform
 argument excluding every realizable entry.
 \end{itemize}
