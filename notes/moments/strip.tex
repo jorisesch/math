@@ -2,7 +2,8 @@
 
 Corollary~\ref{cor:smallthree} left, inside the family $t\equiv\pm1\pmod{pqrs}$, a short range
 of $s$ just above $pr$. This section closes the whole range $pr<s<(p+1)r$, with no condition
-on $q$ or $r$. After it one case is left; Figure~\ref{fig:coverage} shows the split.
+on $q$ or $r$. Section~\ref{sec:column} widens the range to $pr<s<qr$ by the same route;
+Figure~\ref{fig:coverage} there shows the split of the family.
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Strip.lean}{Quinary.Strip.exists\_coeff\_two\_of\_strip}]\label{thm:strip}
 Let $3\le p<q<r<s$ be primes with $pr<s<(p+1)r$, and let $t$ be a prime with
@@ -79,30 +80,6 @@ $\Lambda_A\in\{p-1,\,-g\}$, while $p\nmid s-pr$ gives $\Lambda_p\in\{-1,\,q-1\}$
 these values differ by at most $1$.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=3.6cm,y=1.25cm,font=\small]
-  \definecolor{lean}{RGB}{198,232,204}
-  \definecolor{papr}{RGB}{250,226,170}
-  \foreach \i/\lab in {0/{$r<s<pr$},1/{$pr<s<(p+1)r$},2/{$s>(p+1)r$}}
-    \node at (\i+0.5,3.35) {\lab};
-  \node[anchor=east] at (-0.05,2.5) {$r\not\equiv\pm1\ (pq)$};
-  \node[anchor=east,align=right] at (-0.05,1.5) {$r\equiv\pm1\ (pq)$,\\ $q\not\equiv-1\ (p)$};
-  \node[anchor=east,align=right] at (-0.05,0.5) {$r\equiv\pm1\ (pq)$,\\ $q\equiv-1\ (p)$};
-  \foreach \i/\j/\lab in {0/2/{Thm.~\ref{thm:smallthree}},1/2/{Thm.~\ref{thm:strip}, \ref{thm:transfer}},2/2/{Thm.~\ref{thm:transfer}},
-                          0/1/{Thm.~\ref{thm:smallthree}},1/1/{Thm.~\ref{thm:strip}},2/1/{Cor.~\ref{cor:fortyseven-five}},
-                          0/0/{Thm.~\ref{thm:smallthree}},1/0/{Thm.~\ref{thm:strip}}}
-    \draw[fill=lean] (\i,\j) rectangle ++(1,1) node[pos=.5,align=center] {Lean\\ \lab};
-  \draw[fill=papr] (2,0) rectangle ++(1,1)
-    node[pos=.5,align=center] {$p\ge5$: paper only\\ $p=3$: open};
-\end{tikzpicture}
-\caption{The family $t\equiv\pm1\pmod{pqrs}$, all primes $3\le p<q<r<s$. Every quadruple lies
-in exactly one cell ($s=pr$ and $s=(p+1)r$ are not prime). In the eight green cells
-$\Phi_{pqrst}$ has a coefficient of absolute value at least $2$, proved in Lean; that there is
-no other case is Corollary~\ref{cor:covered}. The classes $t\not\equiv\pm1\pmod{pqrs}$ are not
-in this picture: nothing here applies to them.}\label{fig:coverage}
-\end{figure}
-
 \begin{remark}[checks]
 The script \texttt{code/strip\_check.py} compares Proposition~\ref{prop:short-at} with the
 power series ($468$ sums), Proposition~\ref{prop:R} with the sums $R$ computed directly
@@ -113,10 +90,7 @@ $R(c)$ is negative.
 \end{remark}
 
 \begin{remark}[what is left]
-In the family $t\equiv\pm1\pmod{pqrs}$ one cell is left: $s>(p+1)r$ with
-$r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$. There all short sums of the base $pqr$ are flat
-(the other half of Elder's Theorem~47), so a witness has to use $s$. For $p\ge5$ the notes of a
-model of OpenAI argue it on paper; it is not in Lean, and for $p=3$ we know of no argument.
-For $t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no argument
-at all.
+After this section the cell $s>(p+1)r$ with $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$
+is left in the family $t\equiv\pm1\pmod{pqrs}$. Section~\ref{sec:column} removes the part
+$s<qr$ of it.
 \end{remark}
