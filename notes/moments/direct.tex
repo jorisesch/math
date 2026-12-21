@@ -1,0 +1,59 @@
+\section{A fourth moment bound from two translates}
+Let $p<q<r<s<t$ be odd primes, $m=pqr$, $M=ms$, $d=\varphi(M)$,
+$u=t\bmod M$, $G=(1-X^M)/\Phi_M$ with periodic coefficients $g_i$.
+Write $P(z)=z^4-z^2$.
+\begin{proposition}
+For every such base,
+\[
+ W_D(M,u)\ \ge\ 2(p-1)\sum_{x\bmod M}P(g_x-g_{x-u}).
+\]
+\end{proposition}
+\begin{proof}
+Below degree $p$ the polynomial $\Phi_M$ agrees with $1-X$ by
+the cyclotomic product. Hence rows $1,\ldots,p-1$ all give this
+same sum. The full row vanishes as in the span formula. Replacing
+a prefix by its negative complementary suffix, using reciprocity
+of $\Phi_M$ and $g_{M-d-i}=-g_i$, yields
+$V_{d-1-k}(x)=V_k(M-d-x+du)$. The reflected rows are disjoint
+from the original ones since $d>2p$. All remaining terms are nonnegative.
+\end{proof}
+
+Write $A=\Phi_m$, $H=(1-X^m)/A$, $B=\varphi(m)$.
+When $s>B$, $G=A(X)H(X^s)$ has disjoint blocks. Count the ordered
+pairs of nonzero entries of $G$ at cyclic difference $u$ with opposite
+signs, calling this number $N_u$. They contribute at least
+$24(p-1)N_u$ to $W_D$. They can be counted using the signed difference
+counts of $A$ and $H$ separately, since an index has the unique form
+$i+sj$ with $0\le i\le B$ and $0\le j\le m-B$.
+For example $A_i=1$ for $0\le i<p$ and $H_0=1,H_1=-1$, so
+$N_{\pm(s+b)}\ge p-|b|$ for $|b|<p$.
+The program \texttt{code/energy.py} finds $N_u>0$ for 47024 of
+222720 units when $M=431985$. For $u=1,2$ it gives zero.
+
+\begin{theorem}[Computer-assisted]\label{thm:allclasses}
+For $M=3\cdot5\cdot31\cdot929=431985$ and every prime $t>929$,
+\[
+ D(Mt)\ \ge\ 24\max(1,\lfloor t/M\rfloor).
+\]
+\end{theorem}
+\begin{proof}
+For each unit $1\le u<M$, \texttt{code/allclasses.cpp} finds
+$0\le k\le4649$ and $0\le c<M$ with
+\[
+ \left|\sum_{j=0}^k a_M(k-j)g_{c+ju}\right|\ge2.
+\]
+When $u>929$ require also $c<u$. This makes $c<t$ even when
+$t<M$. The program updates the prefix at $x=c+ku\bmod M$.
+For fixed $k$ distinct updates have distinct $x$, so early exit
+within that row is valid. Of all 222720 classes, 222583 were
+certified with $k\le100$.
+
+The independent checker \texttt{code/verify\_classes.py} reads the
+tuples in unit order and evaluates each displayed sum directly using
+$A=\Phi_{465}$, $H=(1-X^{465})/A$ and
+$\Phi_M=A(X^{929})/A(X)$, $G=A(X)H(X^{929})$.
+The coefficient at $kt+c$ thus contributes at least 12.
+For $t>M$ there are at least $\lfloor t/M\rfloor$ copies by adding
+multiples of $M$ to $c$ within its block. All these indices are below
+$4650t<\varphi(M)(t-1)/2$, so reciprocity doubles the bound.
+\end{proof}
