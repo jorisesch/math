@@ -20,5 +20,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.SmallFour
 import Math.NumberTheory.Cyclotomic.Quinary.SmallFourTails
 import Math.NumberTheory.Cyclotomic.Quinary.SmallFourFirst
 import Math.NumberTheory.Cyclotomic.Quinary.SmallFourPairs
+import Math.NumberTheory.Cyclotomic.Quinary.SmallFourMono
+import Math.NumberTheory.Cyclotomic.Quinary.SmallFourFinal
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
 import Math.NumberTheory.Cyclotomic.Moments.Linear
