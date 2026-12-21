@@ -68,7 +68,7 @@ Inheritance & $a_{pqrst}(n)=a_{pqr}(n)$ for $n<s$; $=-\psi_{pqrs}(n)$ for $n<t$ 
 Parents & $s>2DE$ and flat $\Rightarrow$ $A(pqrs),A(pqrt)\le2$ (Thm.~\ref{thm:parents}) & Lean\\
 Moments along a class & $\sum f(a)$ is affine in $t$ along $t\bmod pqrs$ (companion note on moments) & Lean\\
 Two-prime formula & exact $a_{mst}(n)$ from a table depending on $s,t\bmod m$ (Thm.~\ref{thm:twoprime}) & paper, checked\\
-Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\ref{thm:close}) & paper, checked\\
+Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\ref{thm:close}) & \Lean\\
 Two differences & four-corner inequality; one direction for $s>2DE$ (Lemma~\ref{lem:direction}) & paper\\
 Single bases & no flat $\Phi_{mst}$, $s>2DE$, for $m=231,399,483,663,1353$; $\Phi_{231st}$ never flat (Thm.~\ref{thm:overlap}) & computer\\
 Mean square, small angle & closed formula for the average of $a^2$ when $D\cdot(t^{-1}\bmod s)<s$ (Section~\ref{sec:twoprime}) & paper sketch, data\\
@@ -436,8 +436,9 @@ $a_{s+b}-a_b-a_{b-\delta}$, and $a_{s+b}=0$ because $s>\deg A$. For $\delta<p$ t
 $b=\delta$: $a_0=a_\delta=1$, since $\Phi_{pqr}\equiv1+X+\dots+X^{p-1}\pmod{X^{q}}$.
 \end{proof}
 
-This needs no congruence condition on $s$ or $t$, only that they are close; it is not in
-\Lean\ yet. It is the simplest case of a general pattern: below $st$ the formula reads
+This needs no congruence condition on $s$ or $t$, only that they are close. It is in \Lean\ as
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Close.lean}{Quinary.coeff\_close} and
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Close.lean}{Quinary.not\_flat\_of\_close}. It is the simplest case of a general pattern: below $st$ the formula reads
 $a_{mst}(n)=\sum a_b\,g(i_b)g(j_b)$ over the $b$ with $n-b$ in the semigroup
 $\langle s,t\rangle$, and two such elements are within $D$ of each other exactly when there
 is a relation $ls-dt=\delta$ with $|\delta|\le D$. On $28$ pairs $s<t$ with
@@ -571,6 +572,8 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_ternary} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Close.lean}{coeff\_close} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Close.lean}{Quinary/\allowbreak Close.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Close.lean}{not\_flat\_of\_close} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Close.lean}{Quinary/\allowbreak Close.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{not\_flat\_of\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
