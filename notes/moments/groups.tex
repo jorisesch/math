@@ -1,0 +1,99 @@
+\section{Five primes: the fourth prime between $qr$ and $(p-1)qr$}\label{sec:groups}
+
+Sections~\ref{sec:strip} and~\ref{sec:column} used the first $p$ centers $0,r,\dots,(p-1)r$ of
+$\psi_{pqr}=\Phi_{pq}(x)\,\psi_{pq}(x^r)$. For $s>qr$ the column also meets the second group of
+centers $qr,\dots,(q+p-1)r$, where $\psi_{pq}$ has the opposite sign. Comparing the two groups
+gives a short proof for every $s$ up to $(p-1)qr$, again for all $p\ge3$ and with no condition
+on $q$ or $r$. Section~\ref{sec:reflect} then treats $s>pqr$;
+Figure~\ref{fig:coverage} there shows what is left of the family
+$t\equiv\pm1\pmod{pqrs}$.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Groups.lean}{Quinary.Column.exists\_coeff\_two\_of\_mid}]\label{thm:mid}
+Let $3\le p<q<r<s$ be primes with $pr<s<(p-1)qr$, and let $t$ be a prime with
+$t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+\begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Groups.lean}{Column.covered\_mid}, \texttt{Column.of\_flat\_five\_mid}]\label{cor:covered-mid}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
+has a coefficient of absolute value at least $2$, or
+\[
+  s>(p-1)qr,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
+\]
+\end{corollary}
+
+As in Section~\ref{sec:column} the theorem comes from a statement about one column of the
+base $pqr$,
+\[
+  R_z(c)=\sum_{n<c}a_{pqr}(n)\,\psi_{pqr}(z-n)\qquad(0<c\le z).
+\]
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Groups.lean}{Column.lt\_qr\_of\_column}]\label{thm:groups}
+Let $3\le p<q<r$ be primes with $g=(p-1)(q-1)<r$, and let $z<(p-1)qr$ be prime to $pqr$. If
+$R_z(c)\ge0$ for all $0<c\le z$, then $z<qr$.
+\end{theorem}
+
+With Theorem~\ref{thm:column} such a $z$ is below $pr$. Theorem~\ref{thm:mid} is the case
+$z=s$. Only the standard Lean axioms are used.
+
+\medskip\noindent\emph{Credit.} The unpublished notes of a model of OpenAI cited in
+Section~\ref{sec:strip} reach, for $p\ge5$, the bound $z<(p-1)r$ for $z$ below $pqr/2$, by
+comparing the same sums modulo $q$ and modulo $p$. The comparison of the two groups below, the
+case $p=3$ and the Lean proof are ours.
+
+\begin{proposition}[the column at every center; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Groups.lean}{Column.R\_eq\_all}, \texttt{Lam\_ineq\_all}]\label{prop:R-centers}
+Let $g<r$, $r\nmid z$, and let $\alpha r\le z$. For $x=z-\alpha r$ and $1\le d\le\min(g,x)$,
+\[
+  R_z(x+1-d)=\psi_{pq}(\alpha)\sum_{l\le x/r}b_l\,W_{x-lr}(d).
+\]
+If $R_z\ge0$, then $\psi_{pq}(\alpha)\,T(\alpha)\ge0$, where
+$T(\alpha)=\sum_{l}b_l\,\Lambda\bigl(z-(\alpha+l)r\bigr)$.
+\end{proposition}
+
+\begin{proof}
+The first part is the proof of Proposition~\ref{prop:R-all} with
+$\psi_{pqr}=\Phi_{pq}(x)\psi_{pq}(x^r)$ at every degree (\texttt{psi\_pqr\_all}). For the
+second, sum over $1\le d\le g$ with~\eqref{eq:lam}; for $d>x$ every $W_{x-lr}(d)$ is an empty
+sum.
+\end{proof}
+
+Recall $\psi_{pq}(\alpha)=-1$ for $\alpha<p$, $\psi_{pq}(\alpha)=1$ for $q\le\alpha<q+p$, and
+$0$ otherwise. So a nonnegative column has $T(\alpha)\le0$ in the first group and
+$T(\alpha)\ge0$ in the second.
+
+\begin{proposition}[a group of $p$ centers; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Groups.lean}{Column.group\_sum}]\label{lem:group}
+Put $h=\lfloor z/r\rfloor$ and $\Lambda_k=\Lambda(z-kr)$. For every $a\ge0$,
+\[
+  \sum_{\substack{i<p\\ a+i\le h}}T(a+i)=\sum_{\substack{j<p\\ a+jq\le h}}\Lambda_{a+jq}.
+\]
+\end{proposition}
+
+\begin{proof}
+The left side is $\sum_k\Lambda_k\sum_{i<p}b_{k-a-i}$, and
+$\Phi_{pq}(x)(1+x+\dots+x^{p-1})=1+x^q+\dots+x^{(p-1)q}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:groups}]
+Assume $R_z\ge0$ and $qr\le z<(p-1)qr$. Put $J=\lfloor h/q\rfloor$, so $1\le J\le p-2$, and
+\[
+  G=\sum_{j=1}^{J}\Lambda_{jq}.
+\]
+By Proposition~\ref{lem:group} the first group sums to $\Lambda_0+G=G-1$ and the second to $G$. By
+Proposition~\ref{prop:R-centers} the first is at most $0$ and the second at least $0$, so
+$G\in\{0,1\}$. But $q\nmid z-jqr$, so every $\Lambda_{jq}$ is $-1$ or $p-1$, and $p\mid z-jqr$
+for at most one $j\le J<p$. Hence $G=-J<0$ or $G=p-J\ge2$.
+\end{proof}
+
+\begin{remark}[checks]
+The script \texttt{code/groups\_check.py} compares $\psi_{pqr}=\Phi_{pq}(x)\psi_{pq}(x^r)$ with
+the power series ($1{,}484$ coefficients), Proposition~\ref{prop:R-centers} with the sums
+$R_z$ computed directly at the centers of both groups ($17{,}157$ values), and
+Proposition~\ref{lem:group} for $a=0$ and $a=q$ ($495{,}816$ sums). For Theorem~\ref{thm:groups} it
+checks $G\notin\{0,1\}$ for all $247{,}908$ integers $z$ prime to $pqr$ with $qr\le z<(p-1)qr$
+($p\in\{3,5,7\}$, $q<30$, three values of $r$ each), and it finds a negative $R_z(c)$ directly
+in each of $1{,}008$ such columns.
+\end{remark}
+
+\begin{remark}[what is left]
+Theorem~\ref{thm:groups} is about a column of any $z$ prime to $pqr$, not only a prime $s$.
+Section~\ref{sec:reflect} uses this for $z=s\bmod pqr$ and for $pqr-z$.
+\end{remark}
