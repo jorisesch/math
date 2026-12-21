@@ -1,0 +1,161 @@
+\section{Three primes on a grid}\label{sec:grid}
+
+This section treats $M=pq$ with odd primes $p<q$, so that the polynomials are $\Phi_{pqr}$ with
+$r\equiv u\pmod{pq}$. The walk of Section~1 becomes a sum over a $q\times p$ grid in which every
+grid point switches at most four times. The identity is elementary and holds for every class
+$u$; we then use it for $u=2$.
+
+\paragraph{The grid.} Let $\varphi=(p-1)(q-1)$ and let $\mu,\lambda$ be the inverses of $p$
+modulo $q$ and of $q$ modulo $p$, so $\mu p+\lambda q=M+1$. Every $x\in\mathbb Z/M$ is
+$\alpha p+\beta q$ for a unique \emph{grid point} $(\alpha,\beta)\in\mathbb Z/q\times\mathbb Z/p$,
+and $x-1$ has grid point $(\alpha-\mu,\beta-\lambda)$. Let $c(j)=1$ if $j=ap+bq$ with integers
+$a,b\ge0$ and $c(j)=0$ otherwise. Since
+$\Phi_{pq}=(1-x)(1-x^{M})/\bigl((1-x^p)(1-x^q)\bigr)$,
+\[
+ a_M(j)=c(j)-c(j-1)\quad(0\le j<M),\qquad
+ g(x)=\begin{cases}1&0\le x<p,\\-1&q\le x<q+p,\\0&\text{otherwise}\end{cases}\quad(0\le x<M),
+\]
+the second because $1/\Phi_{pq}=(1-x^p)(1-x^q)/\bigl((1-x)(1-x^M)\bigr)$. For an integer $n$ write
+$[n]_q$ for its least non-negative residue modulo $q$.
+
+\begin{theorem}[grid formula]\label{thm:grid}
+Let $1\le u<M$ be prime to $M$, with inverses $\bar u$ modulo $q$ and modulo $p$. For a grid
+point $P=(\alpha,\beta)$ and $\varepsilon,\varepsilon'\in\{0,1\}$ put
+\[
+ T_{\varepsilon\varepsilon'}(P)=[(\alpha-\varepsilon)\bar u]_q\,p+[(\beta-\varepsilon')\bar u]_p\,q,
+ \qquad
+ E_k(P)=\sum_{\varepsilon,\varepsilon'}(-1)^{\varepsilon+\varepsilon'}\,
+ \bigl[T_{\varepsilon\varepsilon'}(P)\le k\bigr].
+\]
+Then for $0\le k<\varphi$ and $x\in\mathbb Z/M$, reading $E_k$ at the grid point of its argument,
+\[
+ V_k^{(M,u)}(x)=\sum_{i=0}^{u-1}E_k(x-i)\;+\;c(k)\,g\bigl(x-u(k+1)\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Let $A_k(y)=\sum_{j\le k}a_M(j)y^j$ and $C_k(y)=\sum_{j\le k}c(j)y^j$. From $a_M(j)=c(j)-c(j-1)$,
+$A_k(y)=(1-y)C_k(y)+c(k)y^{k+1}$. With $g(X)=(1-X^p)(1-X^q)/(1-X)$, the definition of the walk
+reads $\sum_xV_k(x)X^x\equiv g(X)A_k(X^u)\pmod{X^M-1}$, and
+$g(X)(1-X^u)=(1-X^p)(1-X^q)(1+X+\dots+X^{u-1})$. Now
+\[
+ (1-X^p)(1-X^q)\,C_k(X^u)=\sum_{ap+bq\le k}\ \sum_{\varepsilon,\varepsilon'}
+ (-1)^{\varepsilon+\varepsilon'}X^{(ua+\varepsilon)p+(ub+\varepsilon')q}.
+\]
+Since $k<M$, the pairs have $a<q$ and $b<p$. The exponent has grid point
+$(ua+\varepsilon,ub+\varepsilon')$, which equals $P$ exactly for $a=[(\alpha-\varepsilon)\bar u]_q$,
+$b=[(\beta-\varepsilon')\bar u]_p$, and the term is present exactly when
+$ap+bq=T_{\varepsilon\varepsilon'}(P)\le k$. So the coefficient at $P$ is $E_k(P)$. The factor
+$1+X+\dots+X^{u-1}$ gives the sum over $i$, and $c(k)X^{u(k+1)}g(X)$ is the last term.
+\end{proof}
+
+So $|E_k|\le2$, each grid point changes value at most four times as $k$ runs, and by
+\eqref{eq:class} every coefficient of $\Phi_{pqr}$, $r\equiv u\pmod{pq}$, is a sum of $u$ values of
+$E_k$ at consecutive residues plus one boundary term in $\{-1,0,1\}$. The identity was checked for
+every class $u$ and every $k$ for $(p,q)=(3,5),(3,7),(5,7),(5,19),(7,13)$
+(\src{notes/moments/code/grid_check.py}{code/grid\_check.py}).
+
+\paragraph{The class $u=2$.} Take representatives $0\le\alpha<q$, $0\le\beta<p$ and write
+$\alpha\bmod2$ for the parity. For $u=2$ the four times of $P=(\alpha,\beta)$ are
+\[
+ t_0=\Bigl\lfloor\frac\alpha2\Bigr\rfloor p+\Bigl\lfloor\frac\beta2\Bigr\rfloor q,\qquad
+ t_1=t_0+p\Bigl(\frac{q-1}2+(\alpha\bmod2)\Bigr),\qquad
+ t_2=t_0+q\Bigl(\frac{p-1}2+(\beta\bmod2)\Bigr),
+\]
+and $t_1+t_2-t_0\ge M-\frac{p+q}2>\varphi-1$, which never counts. With $s=(-1)^{\alpha+\beta}$,
+\begin{equation}\label{eq:phases}
+ E_k(P)=s\bigl([t_0\le k]-[t_1\le k]-[t_2\le k]\bigr):
+\end{equation}
+the value is $s$ on the \emph{first phase} $t_0\le k<\min(t_1,t_2)$, zero up to $\max(t_1,t_2)$,
+and $-s$ on the \emph{second phase} $\max(t_1,t_2)\le k<\varphi$. Here $t_1>t_2$ if $\beta$ is even
+and $t_1<t_2$ if $\beta$ is odd. The walk is
+$V_k(x)=E_k(P)+E_k(P')+c(k)g(x-2k-2)$ with $P'=(\alpha-\mu,\beta-\lambda)$ the neighbour.
+
+\begin{proposition}[main term, $q\equiv-1\bmod p$]\label{prop:main}
+Let $q\equiv-1\pmod p$, so $\lambda=p-1$ and $\mu=(q+1)/p$, an even number. The pairs $(k,P)$ with
+$0\le k<\varphi$ and $E_k(P)+E_k(P')=\pm2$ are exactly those with $\alpha$ even, $\alpha<\mu$,
+$\beta$ even, $\beta\le p-3$ and
+\[
+ t_0+\frac{M-q-1-p}2\ \le\ k\ <\ t_0+\frac{M-q}2 .
+\]
+There are $\frac\mu2\cdot\frac{p-1}2$ such points and $\frac{p+1}2$ values of $k$ for each, in
+total $\dfrac{(p^2-1)(q+1)}{8p}$ pairs.
+\end{proposition}
+\begin{proof}
+Write $t_0',t_1',t_2',s'$ for the data of $P'=(\alpha',\beta')$. Here $\beta'=\beta+1$ for
+$\beta\le p-2$ and $\beta'=0$ for $\beta=p-1$; $\alpha'=\alpha-\mu$ for $\alpha\ge\mu$ and
+$\alpha'=\alpha+q-\mu$ for $\alpha<\mu$. Since $\mu$ is even and $q$ odd, the parity of
+$\alpha'$ equals that of $\alpha$ in the first case and differs in the second. We use
+$p\mu=q+1$ and $p(q-\mu)=M-q-1$. A sum $\pm2$ needs both values non-zero and equal.
+
+\emph{Case $\alpha<\mu$, $\beta\le p-2$.} Then $s'=s$, so we need two first phases or two second
+phases to meet. One finds $t_0'=t_0+\frac12(M-q-1\mp p)+q\,(\beta\bmod2)$ with the upper sign for
+$\alpha$ even. A second phase of $P'$ starts at
+$\max(t_1',t_2')\ge t_0'+\frac{M-p}2\ge t_0+M-p-\frac{q+1}2>\varphi$, so second phases never
+meet. The first phase of $P$ ends at $t_2=t_0+\frac{M-q}2$ for $\beta$ even and at
+$t_1=t_0+\frac{M-p}2+p\,(\alpha\bmod2)$ for $\beta$ odd. Comparing with $t_0'$: for $\beta$ odd,
+and for $\beta$ even with $\alpha$ odd, $t_0'$ is not smaller than that end, so the first phases
+are disjoint. For $\alpha,\beta$ even, $t_0'=t_0+\frac12(M-q-1-p)<t_2$, the first phase of $P'$
+ends at $t_1'=t_0'+\frac{M+p}2>t_2$, and
+$t_2\le\frac12(M-2q+1)-p+\frac{M-q}2<\varphi$ because $t_0\le(\frac\mu2-1)p+\frac{p-3}2q$. So
+the two first phases meet exactly on $t_0'\le k<t_2$, which has $\frac{p+1}2$ elements.
+
+\emph{Case $\alpha\ge\mu$, $\beta=p-1$.} Then $s'=s$ and $t_0'=t_0-\frac{M+1}2$. The first
+phase of $P'$ ends at $t_2'=t_0-\frac{q+1}2<t_0$, and the second phase of $P$ starts at
+$t_1\ge\frac{M+1}2+\frac{M-p}2>\varphi$. No meeting.
+
+\emph{Case $\alpha\ge\mu$, $\beta\le p-2$.} Then $s'=-s$, so a first phase must meet a second
+phase, and $t_0'=t_0-\frac{q+1}2+q\,(\beta\bmod2)$. For $\beta$ even the second phase of $P'$
+starts at $t_2'=t_0+\frac{M-1}2$, after the first phase of $P$ ends at $t_0+\frac{M-q}2$; and
+the first phase of $P'$ ends at $t_1'=t_1-\frac{q+1}2$, before the second phase of $P$ starts at
+$t_1$. For $\beta$ odd the second phase of $P'$ starts at $t_1'=t_1+\frac{q-1}2$, after the first
+phase of $P$ ends at $t_1$; and the first phase of $P'$ ends at $t_2'=t_0+\frac{M-1}2$, before
+the second phase of $P$ starts at $t_2=t_0+\frac{M+q}2$. No meeting.
+
+\emph{Case $\alpha<\mu$, $\beta=p-1$.} Then $s'=-s$ and $t_0'=t_0-\frac{p+1}2$ for $\alpha$
+even, $t_0+\frac{p-1}2$ for $\alpha$ odd. In both cases the second phase of $P'$ starts at
+$t_1'=t_0+\frac{M-1}2$, after the first phase of $P$ ends at $t_0+\frac{M-q}2$; and the second
+phase of $P$ starts at $t_1\ge\frac{p-1}2q+\frac{M-p}2>\varphi$. No meeting.
+\end{proof}
+
+\paragraph{The boundary term, and the count of coefficients $\pm2$.} The boundary term
+$c(k)g(x-2k-2)$ moves some of these pairs: in every case computed it removes exactly as many
+entries $\pm2$ as it creates, the created ones sitting at the grid points $(\alpha+1,\beta+1)$
+at times shifted by $p\bigl(\frac{q-1}2-\mu\bigr)$. We have not written a proof of this
+matching. With it, Proposition~\ref{prop:main} and Theorem~\ref{thm:affine} give:
+
+\begin{quote}
+\emph{Statement (checked, boundary term not proved).} Let $p<q$ be odd primes with
+$q\equiv-1\pmod p$. The walk $V^{(pq,2)}$ has height $2$ and exactly
+$(p^2-1)(q+1)/(8p)$ entries $\pm2$. Hence for every prime $r\equiv2\pmod{pq}$ the polynomial
+$\Phi_{pqr}$ has height $2$, exactly
+\[
+ \frac{(p^2-1)(q+1)(r-2)}{8p^2q}
+\]
+coefficients equal to $\pm2$, and $\sum a^4-\sum a^2$ is $12$ times that number.
+\end{quote}
+
+The base term is zero because $\Phi_{pq}(x^2)/\Phi_{pq}(x)=\Phi_{pq}(-x)$ is flat. The count of
+walk entries was checked for all $63$ pairs with $q\equiv-1\pmod p$ and $pq<4000$, and the count
+of coefficients directly on $\Phi_{3\cdot5\cdot17}$, $\Phi_{3\cdot5\cdot47}$ and
+$\Phi_{5\cdot19\cdot97}$ ($2$, $6$ and $12$ coefficients $\pm2$)
+(\src{notes/moments/code/grid_two.py}{code/grid\_two.py}). For the other residues of $q$ modulo
+$p$ the computation shows the same shape: the height is at most $2$ (all $p\le13$), the number
+of entries $\pm2$ is $\alpha\,k+\gamma$ for $q=\rho+pk$ with integers $\alpha,\gamma$ depending
+on $p$ and $\rho$, and it is zero for $\rho=1$. For $p=5$ the values of $(\alpha,\gamma)$ at
+$\rho=2,3,4$ are $(5,1),(3,2),(3,3)$; for $p=7$ at $\rho=2,\dots,6$ they are
+$(13,3),(8,2),(11,5),(8,6),(6,6)$. We have no formula for them.
+
+\paragraph{Four and five primes.} The same computation can be set up for a base $M$ with $n$
+primes: modulo $y^M$, $\Phi_M$ is a signed sum of translates of
+$\prod_d(1-y^d)^{-1}$, the product over the $2^{n-1}$ divisors $d<M$ of $M$ with
+$\mu(M/d)=-1$, so $C_k$ becomes a count of lattice points in dimension $2^{n-1}$, while
+$\mathbb Z/M$ has only $n$ independent directions. For $n\le2$ the two numbers agree and each
+grid point switches a bounded number of times ($4$ for $n=2$). For $n=3$ (the polynomials
+$\Phi_{pqrs}$) there are $4$ generators $1,pq,pr,qr$ for $3$ directions, and the number of
+switches per residue is no longer bounded: the maximum is $36$ for $M=105$, $88$ for $M=231$,
+$205$ for $M=385$ and $172$ for $M=435$, about $M/4$ on average
+(\src{notes/moments/code/grid_four.py}{code/grid\_four.py}). The values of the analogue of
+$E_k$ reach $35$ to $193$ in these cases while the walk has height $3$ to $5$, so the split into
+a main and a boundary term is no longer useful as it stands. For $n=4$ (the polynomials
+$\Phi_{pqrst}$) there are $8$ generators for $4$ directions. We have no formula for
+$\sum a^4-\sum a^2$ at four or five primes.
