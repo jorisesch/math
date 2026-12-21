@@ -13,4 +13,5 @@ import Math.NumberTheory.Cyclotomic.Quinary.Corner
 import Math.NumberTheory.Cyclotomic.Quinary.CornerFamily
 import Math.NumberTheory.Cyclotomic.Quinary.Inherit
 import Math.NumberTheory.Cyclotomic.Quinary.Close
+import Math.NumberTheory.Cyclotomic.Quinary.ClassTwo
 import Math.NumberTheory.Cyclotomic.Moments.Linear
