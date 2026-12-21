@@ -57,6 +57,7 @@ notes/
   seven-thirty/                    standalone proof of the four-prime bound
   quinary-not-flat/                note on the non-flat five-prime family
   moments/                         note on moments along a residue class (and code/ checks)
+  inverse-gap/                     small inverses and four-prime flatness (paper only)
   literature/                      what the literature says: notes on papers read, and a report
                                    on published bounds for four primes
 .github/workflows/lean.yml         CI that builds the Lean project
@@ -66,6 +67,11 @@ To add a proof, put it in a new folder `lean/Math/<Area>/<Result>/`, import its 
 `lean/Math.lean`, write it up in `notes/`, and add a row to the table. Area names follow
 Mathlib's top-level folders where possible. Use a namespace or a prefix for new top-level
 declarations, so that results don't clash when imported together.
+
+The [inverse-gap note](notes/inverse-gap/inverse-gap.pdf) studies Elder's Conjecture 6
+when the least absolute inverse of s modulo pqr is at most r/φ(pq). The argument is
+on paper, with [exact coefficient checks](notes/inverse-gap/code/inverse_gap_check.py).
+The general case remains open.
 
 ## Building
 
