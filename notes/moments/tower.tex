@@ -17,7 +17,9 @@ $1\le x\le K$. For $K,e<\varphi$ define $B_{K,e}\colon\mathbb Z/M\to\mathbb Z$ b
   B_{K,e}(N)=\sum_{i\le K}\ \sum_{i'\le e}a(i)\,a(i')\,g(N-i-i')=\sum_{i'\le e}a(i')\,V_K(N-i'),
 \]
 the coefficients of $A_{\le K}A_{\le e}/A$ read modulo $x^M-1$. It is symmetric in $K$ and $e$:
-$B_{K,e}$ is the cyclic convolution of the two rows $V_K$ and $V_e$ with $\Phi_M$.
+$B_{K,e}$ is the cyclic convolution of the row $V_K$ with the truncation $A_{\le e}$, or of
+$V_e$ with $A_{\le K}$. (It is not $V_K*V_e*\Phi_M$: that convolution is identically zero,
+because $A\,V_K\equiv A_{\le K}(1-x^M)\equiv0$ for every row.)
 
 \begin{theorem}[two steps]\label{thm:tower}
 Let $M\ge2$, $m\ge1$ and $s=1+Mm$. Let $W_k=V_k^{(Ms,1)}$ be the walk of $Ms$ in the class of
@@ -126,10 +128,11 @@ So the total is $0$.
 the coefficients of $\Phi_{pqrs}$ for $s\equiv1$, and equally of $\Phi_{pqrt}$ for $t\equiv1\pmod{pqr}$. The
 coefficients of $\Phi_{pqrst}$ are, up to the factor $\psi_{pqr}(j)$, the entries of
 \[
-  B_{K,e}=V_K*V_e*\Phi_{pqr}\qquad\text{(cyclic convolution modulo $x^{pqr}-1$)},
+  B_{K,e}=V_K*(\Phi_{pqr})_{\le e}\qquad\text{(cyclic convolution modulo $x^{pqr}-1$)},
 \]
-one row from each four-prime parent. So in this tower $\Phi_{pqrst}$ is flat exactly when
-$\Phi_{pqrs}$ is flat and all these convolutions of two of its rows stay in $\{-1,0,1\}$ (when
+a row of a four-prime parent convolved with a truncation of the three-prime base. So in this
+tower $\Phi_{pqrst}$ is flat exactly when $\Phi_{pqrs}$ is flat and all these convolutions of
+its rows with truncations of $\Phi_{pqr}$ stay in $\{-1,0,1\}$ (when
 $\psi_{pqr}$ is flat). One order lower the same statement holds with $M=pq$: there the
 convolutions do stay in $\{-1,0,1\}$ for $M=15$, $33$ and $95$ (where $q\equiv-1\pmod p$; we
 find $h_v=0$ for all $v\ge2$, in line with the known flat $\Phi_{pqrs}$), and they do not for
