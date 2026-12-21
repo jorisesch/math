@@ -1,0 +1,60 @@
+\section{A second complete base}\label{sec:435}
+
+\begin{theorem}[computer-assisted]\label{thm:435}
+For all primes $29<s<t$, $\Phi_{435st}$ is not flat.
+\end{theorem}
+
+\begin{proof}
+Here $m=435$, $D=224$, $E=211$ and $2DE=94528$.
+For $s>94528$ Theorem~\ref{thm:overlap} leaves only $x,y=\pm1$.
+The following interval test excludes those signs for every $s>D$.
+
+Continue the sorted list of Section~\ref{sec:cuts} periodically, translating
+the coordinates by $(s,t)$ each turn. Write its entries as $(R_i,L_i,e_i)$
+and let $N$ be the period in entries. For $0\le j-i\le N-2$ choose
+\[
+ 0\le\alpha<R_{j+1}-R_j,\qquad 0\le\beta<L_i-L_{i-1}.
+\]
+At $n=(R_j+\alpha)t-(L_i-\beta)s$ the coefficient is
+\[
+ \sum_{k=i}^j a_{e_k}h_{R_j+\alpha-R_k}h_{L_k-L_i+\beta}.
+\]
+Indeed $e_i\le n\le st+e_{i-1}-s-t<st$. The two nonnegative
+reciprocal indices select exactly the indicated translates of each entry.
+
+For each Farey interval and each $x,y,w\bmod m$, use the least positive
+representatives of $U,V$ modulo $m$ as lower bounds in the gap formulas.
+The $L$ gaps dominate the $R$ gaps. If $b=1,U=1,y=1$, then $w=1$
+and $t\equiv1\bmod ms$. Similarly $d=1,V=1,y=-1$ gives
+$t\equiv-1\bmod ms$. Theorem~\ref{thm:main} applies in either case,
+so in the remaining cases the corresponding lower bound of 1 can be
+raised to $m+1$. The program \texttt{base435/auditwindows.cpp} uses
+the first offsets giving each possible sign of an endpoint product
+$h_z h_{z+\Delta}$, then evaluates the entire sum.
+All $15308\cdot4\cdot435=26635920$ cases have a witness, using at most
+22 terms.
+
+For $29<s\le94528$ the independent small-prime check
+\texttt{base435/finite.cpp} uses $M=435s$, $R=M-\varphi(M)$.
+It splits $t$ into primes $s<t\le R$ and the units modulo $M$ for $t>R$.
+In the latter range all offsets $0\le z\le R$ are available, and
+\[
+ a_{Mt}(jt+z)=\sum_{i=0}^j a_M(j-i)
+ [X^{[it+z]_M}]\left(\frac{1-X^M}{\Phi_M(X)}\right)
+\]
+for $0\le z\le R<t$.
+A representative $M+u$ of a unit class is used only in formulas
+depending on this residue and valid offsets. The filters use inheritance,
+the isolated differences of Section~\ref{sec:parents}, \eqref{eq:corner},
+and this block formula. In particular $s>D$ and $t>2DE$ suffice for
+isolating an endpoint of $A(X)H(X^s)$ modulo $t$ by the same determinant
+argument. When $s>m$, isolation modulo $s$ depends only on $t\bmod s$,
+so an entire group of high parent classes may be discarded at once.
+For the last 15 pairs the supplied index $n<st$ is checked by summing
+over $e$ with $a_e\ne0$, using $i=[(n-e)w]_s$ and $j=(n-e-it)/s$,
+retaining precisely $j\ge0$. Every pair is excluded.
+\end{proof}
+
+The script \texttt{base435/reproduce.sh} regenerates the polynomials,
+the interval audit, the large-prime enumeration and the finite check.
+Its counters include grouped tests and do not count distinct prime pairs.

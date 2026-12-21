@@ -1,0 +1,106 @@
+\section{The two outer Farey intervals}\label{sec:outer}
+Let $p<q<r<s<t$ be odd primes, $m=pqr$, $D=\varphi(m)$, $E=m-D$. Suppose
+\[
+ s\equiv x,\quad t\equiv y\pmod m,\qquad x,y\in\{1,-1\}.
+\]
+Write $w$ for the least positive inverse of $t$ modulo $s$. In each row of the following table the indicated conditions force a coefficient of magnitude \textbf{exactly two} in $\Phi_{mst}$.
+
+\begin{center}\small\begin{tabular}{@{}lc@{}}\toprule
+Interval & allowed $w\bmod m$\\
+\midrule
+$Dw<s$ & $0$ or $y$\\
+$D(s-w)<s$ & $x$ or $x+y$\\\bottomrule
+\end{tabular}\end{center}
+
+There is no spacing hypothesis inside either row. In particular both $t\equiv1$ and $t\equiv-1\bmod ms$ are covered for $s\equiv\pm1\bmod m$. Indeed then $w=1$ or $s-1$ and $s\ge2m-1>D$. The four entries per sign pair have total asymptotic weight $4/(mD)$ among reduced classes above $y$ as $s$ tends to infinity in class $x$. This follows by counting inverse residues in the two intervals of length $s/D$.
+
+\subsection{A short polynomial obstruction}\label{sec:short}
+
+Put $A=\Phi_m$, $H=(1-X^m)/A$ and $A_j=\sum_{e=0}^j a_e X^e$ for $a_e=[X^e]A$. Work in the cyclic ring modulo $X^m-1$, writing $h_j$ for the periodic coefficients of $H$. There are indices $i,j<D-1$ with
+\[
+ [X^n]H A_i A_j=\pm2.
+\]
+Here is an explicit list. Put $\rho=q\bmod p$.
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+condition & $i$ & $j$ & $n$ & value\\
+\midrule
+$\rho<p-1$ & $\rho$ & $\rho$ & $q$ & 2\\
+$\rho=p-1,\ p\ge5$ & 1 & 1 & $q+1$ & 2\\
+$p=3,\rho=2,\ r<2q,\ r\equiv2\bmod3$ & 0 & 0 & $r$ & 2\\
+$p=3,\rho=2,\ r<2q,\ r\equiv1\bmod3$ & $q$ & 1 & $r$ & 2\\
+$p=3,\rho=2,\ 2q<r<3q,\ r\equiv1\bmod3$ & $q$ & $q$ & $r$ & 2\\
+$p=3,\rho=2,\ 2q<r<3q,\ r\equiv2\bmod3$ & $q$ & 1 & $r+1$ & 2\\
+$p=3,\rho=2,\ r>3q$ & $q+1$ & $q$ & $3q$ & -2\\\bottomrule
+\end{tabular}\end{center}
+
+Write $P=\Phi_{pq}$, $C=(1-X^q)(1+\cdots+X^{p-1})$. We have $H=P C(X^r)$ and $A=P(X^r)/P(X)$, so $A$ agrees with $C$ below $r$. All products in the table have degree at most $E+2(q+1)<m$.
+
+In the first two rows $n<r$ and $P$ agrees through $n$ with $(1-X)\sum_{\alpha,\beta\ge0}X^{\alpha p+\beta q}$. The kernel $(1-X)(1+\cdots+X^i)^2$ has coefficients $+1$ through $i$, then $-1$ through $2i+1$. For $i=\rho$ only $q$ and $q-\rho$ contribute at $q$, since $\rho+p>2\rho+1$. In the second row only $q,q+1$ contribute at $q+1$, since the preceding multiple of $p$ is at distance $p>3$.
+
+For the last five rows let $S=1+X+X^2$, $T=S-X^q=A_q$, $B=1+X^q+X^{2q}$. Then
+\[
+ PS=B,\qquad PT=B-X^q P,\qquad PT^2=SB-2X^q B+X^{2q}P.
+\]
+For $0\le u<3q$ use $P_u=\sum_{0\le b\le u/q} f(u-bq)$ with $f$ taking values $1,-1,0$ on residues $0,1,2$ modulo three. In the four rows with $r<3q$, the translate $X^r$ in $C(X^r)$ contributes one, as the remaining offset is zero or (for $PT(1+X)$) one. The unshifted contributions in order are
+
+\begin{itemize}
+\item $P_r=1$.
+\item $-P_{r-q}-P_{r-q-1}=1$ since $r-q\equiv2\bmod3$ and $r-q\ge2$.
+\item $P_{r-2q}=1$ since $r-2q$ is a positive multiple of three below $q$.
+\item $-P_{r+1-q}-P_{r-q}=1$ since $r-q\equiv0\bmod3$ and $q<r-q<r+1-q<2q$.
+\end{itemize}
+
+In the last row $[X^{3q}]P(T-X^{q+1})T=-2+P_q+P_{q-1}=-2$.
+
+For either prefix we may prescribe either direction using reciprocity and $HA=0$ cyclically:
+\[
+ H A_{D-i-1}(X^{-1})=-X^{-D}H A_i(X).
+\]
+Consequently for any $f,g=\pm1$ we may pick $l,k$ in $[0,D-1]$ and an offset $n_0$ with
+\[
+ [X^{n_0}]H A_l(X^f) A_k(X^g)=\pm2. \tag{P1}
+\]
+If the original $j=0$, either index 0 or $D-1$ is usable for the second prefix in either direction because $H A_{D-1}(X^g)=-X^{gD}H$. Thus we can require $k>0$ in Case R or $k<D-1$ in Case L below.
+
+\subsection{Coordinates and vanishing full sum}
+
+Use $(\sigma,u)=(1,w)$ in the left interval and $(-1,s-w)$ in the right. Put $v=(ut-\sigma)/s$. We have $v\ge u$, $Du<s$, $Dv<t$. In the reflected case use $a_e=a_{D-e}$ and write the degree as
+\[
+ N_0=(1-\sigma)D/2+It+Js+Kst,\qquad 0\le I<s,\quad 0\le J<t .
+\]
+In the expansion $A(X)A(X^{st})/(A(X^s)A(X^t))$, the first factor contributes exponent $(1-\sigma)D/2+\sigma e$ with coefficient $a_e$. Since $eu t-ev s=\sigma e$, the coefficient equals
+\[
+ \sum_{e,b=0}^D a_e a_b
+ \sum_{z=\mathbf{1}_{I<eu}}^{K-b+\mathbf{1}_{J+ev\ge t}}
+ h_{I-eu+zx}h_{J+ev+(K-b-z)y}. \tag{P2}
+\]
+This follows by requiring both original reciprocal indices to be nonnegative. An empty sum is zero. The formula works at every integer degree with zero extension.
+
+The table gives two cases. In R we have $v\equiv0$ and $u\equiv\sigma y\bmod m$. In L we have $u\equiv0$ and $v\equiv-\sigma x\bmod m$. If both indicators in (P2) are set to zero the result vanishes for any residues $I,J$. Indeed for fixed $b,z$ the sum over $e$ is a coefficient of $H A(X^{\sigma y})$ in R or $H A(X^{\sigma x})$ in L, times a constant, and these products vanish cyclically.
+
+\subsection{Moving the cuts}
+
+\textbf{Case R.} Use (P1) with $f=\sigma y,g=x,k>0$. Put $K=k-1$. Choose $t-(l+1)v\le J<t-lv$ with $J-y\equiv z_0$ modulo $m$, where $z_0=0$ for $y=1$ and $z_0=E$ for $y=-1$. This is possible since $v$ is a positive multiple of $m$. The upper endpoint in (P2) increases by one exactly for $e>l$.
+
+First treat the lower indicator as zero. Relative to the vanishing full sum, the new terms at $z=k-b$ for $0\le b\le k$ give
+\[
+ -h_{z_0}[X^{I+kx}] H A_l(X^f) A_k(X^x),
+\]
+using the full cyclic annihilation to replace the suffix by minus the prefix. We need $I\equiv n_0-kx$. If the last gap $[Du,s)$ cannot supply this residue, use $[(D-1)u,Du)$ as well. Their combined length $s-(D-1)u$ is at least $m$: if $u<m$ it is either $1$ or $m-1$, and for $u=1$ use $s\ge2m-1$.
+
+In the penultimate gap the lower indicator is one only for $e=D$. The removed $z=0$ contribution is proportional to
+\[
+ \sum_{b=0}^k a_b h_{z_0+(k-b)y}=0.
+\]
+For $y=1$ this is $[X^k]AH=0$ since $0<k<D$. For $y=-1$ use $h_{E-z}=-h_z$ cyclically. Since $|h_{z_0}|=1$, the magnitude is two in either gap.
+
+\textbf{Case L.} Use (P1) with $f=\sigma x,g=y,k<D-1$. Put $K=k$. Choose $lu\le I<(l+1)u$ with $I\equiv E$ for $x=1$ or $I\equiv0$ for $x=-1$, possible since $m\mid u$. First treat the upper indicator as zero. Deleting the $z=0$ terms for $e>l$ from the vanishing full sum gives
+\[
+ h_I [X^{J+ky}]H A_l(X^f) A_k(X^y).
+\]
+Choose $J\equiv n_0-ky$ in $[0,t-(D-1)v)$, which has length greater than $v\ge u\ge m$. If $J\ge t-Dv$, only $e=D$ gains an upper endpoint. The lower indicator there is one, so the added terms have $0\le b\le k$ and are proportional to
+\[
+ \sum_{b=0}^k a_b h_{I+(k+1-b)x}=0 .
+\]
+For $x=1$ the indices run from $E+1$ to at most $m-1$, and for $x=-1$ the residues lie in the same zero region. This proves the assertion.
