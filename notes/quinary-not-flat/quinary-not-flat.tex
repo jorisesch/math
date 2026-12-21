@@ -61,7 +61,9 @@ Parents & $s>2DE$ and flat $\Rightarrow$ $A(pqrs),A(pqrt)\le2$ (Thm.~\ref{thm:pa
 Moments along a class & $\sum f(a)$ is affine in $t$ along $t\bmod pqrs$ (companion note on moments) & Lean\\
 Two-prime formula & exact $a_{mst}(n)$ from a table depending on $s,t\bmod m$ (Thm.~\ref{thm:twoprime}) & paper, checked\\
 Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\ref{thm:close}) & paper, checked\\
-Two differences & four-corner inequality; one direction for $s>2DE$ (Lemma~\ref{lem:direction}) & paper\\
+Two differences & four-corner identities and inequality when no relation $|dt-cs|\le D$, $d\le E$, exists (Section~\ref{sec:overlap}) & Lean\\
+Family, all primes free & $q>2p$, $q\bmod p\le p-2$, $r\equiv1\ (pq)$, $s,t\equiv\pm1\ (pqr)$, no such relation: not flat & Lean\\
+One direction & for $s>2DE$ all relations are multiples of one (Lemma~\ref{lem:direction}) & paper\\
 Single bases & no flat $\Phi_{mst}$, $s>2DE$, for $m=231,399,483,663,1353$; $\Phi_{231st}$ never flat (Thm.~\ref{thm:overlap}) & computer\\
 Mean square, small angle & closed formula for the average of $a^2$ when $D\cdot(t^{-1}\bmod s)<s$ (Section~\ref{sec:twoprime}) & paper sketch, data\\
 Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
@@ -296,7 +298,7 @@ flat parent, and the flat four-prime polynomials we know have $s$ near $2m$, far
 
 \section{Two differences at once}\label{sec:overlap}
 
-This section is computer-assisted and is \emph{not} formalized in \Lean. The argument and the
+This section is computer-assisted; only the part named in the paragraph ``What is in \Lean'' below is formalized. The argument and the
 programs are due to a model of OpenAI; we checked the argument by hand, reran the programs,
 and repeated the main enumeration with a program of our own (see the end of the section).
 
@@ -343,6 +345,18 @@ whether \eqref{eq:corner} fails somewhere depends only on $s\bmod m$, $t\bmod m$
 primitive relation, and of $l$ only its exact value when $l\le E$, or its residue modulo $m$
 when $l>E$. That is a finite list of cases, and a violation of \eqref{eq:corner} in every
 case proves that no $\Phi_{mst}$ with $s>2DE$ is flat.
+
+\paragraph{What is in \Lean.} When there is no relation at all, that is no $1\le d\le E$ and
+integer $c$ with $|dt-cs|\le D$, each of $U$, $V$, $W$ is a single term:
+$U=h_jB_s(ks+i)$, $V=h_iB_t(kt+j)$, $W=a_kh_ih_j$ at $n=kst+it+js$. This and
+\eqref{eq:corner} are \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Quinary.Corner.four\_corners} and
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Quinary.Corner.four\_corners\_flat}, with the standard axioms. They give a
+family in which all five primes are free
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/CornerFamily.lean}{Quinary.CornerFamily.not\_flat}): if $q>2p$, $\rho=q\bmod p\le p-2$,
+$r\equiv1\pmod{pq}$, $s,t\equiv\pm1\pmod{pqr}$ and there is no relation, then $\Phi_{pqrst}$
+is not flat. Indeed both parents have a coefficient $-2$ at $k=pr+\rho$, offset
+$i=q-p-\rho+1$ (or $E-i$ for the residue $-1$), where $h_i=-1$ and $a_k=1$, so
+$|U+V-W|=3$. The witness is due to a model of OpenAI.
 
 \begin{theorem}[computer-assisted]\label{thm:overlap}
 \begin{enumerate}
@@ -526,6 +540,9 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{not\_flat\_of\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{quinary\_parents} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Corner.four\_corners} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Quinary/\allowbreak Corner.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Corner.four\_corners\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Quinary/\allowbreak Corner.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/CornerFamily.lean}{CornerFamily.not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/CornerFamily.lean}{Quinary/\allowbreak CornerFamily.lean} \\
 \bottomrule
 \end{longtable}}
 
