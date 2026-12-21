@@ -1,0 +1,90 @@
+\section{A fourth moment formula and a parity test}
+
+For any polynomial $F=\sum a_iX^i$ the fourth moment is a single
+multivariate constant term:
+\[
+ \sum_i a_i^4=\operatorname{CT}_{X,Y,Z}
+ F(X)F(Y)F(Z)F((XYZ)^{-1}).
+\]
+Indeed the three zero exponents force all four indices to agree.
+The middle coefficient of $F^4$ does not impose those three equalities.
+
+\begin{proposition}[Span formula]
+Write $A_j=a_M(j)$ and $d=\varphi(M)$. For a unit $u$ modulo $M$ put
+\[
+ R_u(\mathbf j)=\sum_{x\bmod M}\prod_{\nu=1}^4g(x-u j_\nu).
+\]
+Then the fourth moment increment per step of length $M$ is
+\[
+ W_4(M,u)=-\frac12\sum_{\mathbf j\in\{0,\ldots,d\}^4}
+ (\max\mathbf j-\min\mathbf j)\,R_u(\mathbf j)
+ \prod_{\nu=1}^4 A_{j_\nu}.
+\]
+\end{proposition}
+\begin{proof}
+Write $b_j(x)=A_jg(x-uj)$. The full sum through $d$ vanishes
+for each $x$: modulo $X^M-1$ the product
+$\Phi_M(X^u)(1-X^M)/\Phi_M(X)$ is zero because
+$\Phi_M(X)$ divides $\Phi_M(X^u)$.
+Expand the fourth powers of the prefixes through $k=0,\ldots,d-1$.
+Each ordered tuple occurs $d-\max\mathbf j$ times. The same powers
+are obtained from the complementary suffixes, where each tuple occurs
+$\min\mathbf j$ times. Average the two counts and discard the constant
+$d/2$ times the fourth power of the full sum.
+\end{proof}
+
+This eliminates the prefix index at the cost of a four-point
+correlation. The terms have mixed signs. For proving strict positivity
+of the defect, a different reduction uses only the second moment and
+binary arithmetic.
+
+\begin{proposition}[Parity test]
+Let $O$ count odd coefficients of an integer polynomial and $Q$ be
+its sum of squares. Then
+\[
+ D\ge3(Q-O)\ge0,\qquad D=0\ \Longleftrightarrow\ Q=O.
+\]
+The first inequality is an equality exactly at height at most two.
+The same statements hold for $W_D,W_2,W_{\rm odd}$, with height
+taken over all walk entries.
+\end{proposition}
+\begin{proof}
+For $a$ even the difference $a^4-a^2-3(a^2-[a\text{ odd}])$
+is $a^2(a^2-4)$, and for $a$ odd it is $(a^2-1)(a^2-3)$.
+Both are nonnegative for their respective parities. Also
+$a^2-[a\text{ odd}]$ vanishes precisely at $0,\pm1$.
+\end{proof}
+
+In particular, for $M=pqrs$ and prime $t>M$, it suffices and is
+necessary that $W_2>W_{\rm odd}$ for non-flatness. To compute
+$W_{\rm odd}$, start with an empty $M$-bit vector. For each
+$0\le k<d$ with odd $A_k$, toggle the cyclic translate by $ku$ of
+the odd support of $g$. Add the number of set bits after every step,
+including unchanged steps. This follows by reducing the prefix
+modulo two. Equivalently, for each $x$ list in order the indices
+$j_1<\cdots<j_{2b}$ where $A_jg(x-uj)$ is odd, including $j=d$
+if applicable. The list has even length by the full-sum identity.
+Its contribution is $\sum_{i=1}^b(j_{2i}-j_{2i-1})$.
+
+\paragraph{A flat four-prime parent.}
+Take $M=3\cdot5\cdot31\cdot929=431985$.
+The program \texttt{code/fourth.cpp} checks flatness of $\Phi_M$
+and updates the three energies only at changed coordinates. These
+are exact increments, not the moments of a single polynomial.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+$u$ & $W_2$ & $W_4$ & $W_{\rm odd}$ & $W_D$\\\midrule
+1 & 431629536 & 466143456 & 420253920 & 34513920\\
+2 & 7904554920 & 14254702800 & 6400046064 & 6350147880\\
+464 & 78566132688 & 468308422344 & 28636016168 & 389742289656\\
+466 & 137613414564 & 1015136153700 & 41844349124 & 877522739136\\
+\bottomrule\end{tabular}
+\end{center}
+For $u=1$ the bound gives $34126848$ and the base term has defect
+zero. Thus for every prime $t=1+bM$ the defect is exactly
+$34513920b$. For $u=2$ the mean square over all $96211699200$ walk
+positions is below $0.083$, yet the parity test proves non-flatness
+for all primes $t>M$ in that class. The program
+\texttt{code/span\_check.py} checks the span identity directly on
+smaller bases. These computations do not prove strict inequality
+uniformly over five primes.
