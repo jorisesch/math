@@ -1,0 +1,179 @@
+\section{Counting coefficients between successive changes}\label{sec:switches}
+
+Fix $M>1$, $1\le u<M$ coprime to $M$, and $t=u+LM$ with
+$L\ge0$. We count occurrences of each nonzero signed value in
+$P_{M,t}=\Phi_M(X^t)/\Phi_M(X)$, which is $\Phi_{Mt}$ for prime $t$.
+The method works in particular at four and five primes. It uses the
+walk itself, so large intermediate terms in the grid expansion do
+not enter the calculation.
+
+\subsection{A formula for both the base term and the increment}
+Write $v=u^{-1}\bmod M$, $H_M=(1-X^M)/\Phi_M$, and
+$T=\operatorname{supp} H_M$. Thus $[X^i]H_M=g(i)$ for $0\le i<M$.
+Pad the coefficients $a_M$ by zeros. For each $0\le z<M$ sort the
+indices $i\in T$ by increasing
+\[
+ b_i=[z-iv]_M .
+\]
+These numbers are distinct. At $b_i$ add $g(i)a_M(b_i)$ to a running
+sum initially zero. Denote its value just after the addition by $S_i$.
+For each consecutive pair $i,i'$ in this order put $\Delta=b_{i'}-b_i$.
+There is no pair across the end of the list.
+
+\begin{theorem}\label{thm:switchcount}
+For $h\ne0$ the number of coefficients equal to $h$ is
+$B_h+L I_h$, where the sums below run over all $z$ and consecutive
+pairs with $S_i=h$:
+\[
+ \boxed{\displaystyle
+ B_h=\sum\frac{u\Delta-i+i'}{M},\qquad I_h=\sum\Delta .}
+\]
+Each summand is a nonnegative integer. In particular, the defect
+is $\sum_{|h|\ge2}(h^4-h^2)(B_h+LI_h)$.
+\end{theorem}
+\begin{proof}
+At $x=[uz]_M$, the walk $V_k(x)$ receives exactly the displayed
+additions, since $[x-ub_i]_M=i$. The final sum is zero:
+$H_M(X)\Phi_M(X^u)=0$ modulo $X^M-1$, as is seen by evaluation
+at all $M$th roots of unity. Thus we can extend the walk through
+$k=M-1$ without adding nonzero entries. Before the first addition and
+after the last one there is nothing to count.
+
+For $b_i\le k<b_{i'}$ set $c_k=[x-ku]_M$. By \eqref{eq:class} the
+number of times $V_k(x)$ occurs at this coordinate in the block starting
+at $kt$ equals the number of $0\le c<t$ with $c\equiv c_k\pmod M$.
+It is
+\[
+ L+\mathbf 1_{c_k<u}=L+\frac{u-c_k+c_{k+1}}{M}.
+\]
+Sum over the interval. The two endpoint residues are $i,i'$, giving
+$L\Delta+(u\Delta-i+i')/M$ as claimed.
+\end{proof}
+
+When $L\ge1$ every nonempty interval is sampled. When $L=0$ an interval
+can be missed entirely. For example, let $N_j$ count coefficients
+of magnitude $j$. The formulas give
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$M$ & $u$ & $N_2$ & largest magnitude in the walk and its count\\
+\midrule
+$5\cdot7\cdot11$ & 17 & $944+21278L$ & $N_{10}=2L$\\
+$3\cdot5\cdot7\cdot11$ & 23 & $552+30484L$ & $N_{65}=4L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script at the end of this section compares signed counts with direct divisor-product expansions
+at $L=0,2$ in both rows and finds agreement. Both first representatives
+miss the largest magnitude attained later.
+
+\subsection{Grouping coordinates when the penultimate prime varies}
+
+Write $M=NR$ where $N>1$ and $R\nmid N$ is prime. Put
+$P=\Phi_N$, $C=(1-X^N)/P$, $d_*=\varphi(N)$, and denote their
+coefficients by $P_d,C_c$, with zero extension. Then
+\[
+ H_M=P(X)C(X^R),\qquad
+ a_M(b)=\sum_{0\le j\le\lfloor b/R\rfloor}P_j C_{[b-jR]_N}.
+\]
+Indeed $\Phi_M=P(X^R)/P(X)$ and $1/P=C/(1-X^N)$.
+In particular the two data $\lfloor b/R\rfloor$ and $b\bmod N$
+determine $a_M(b)$.
+
+Cut each block $[lR,(l+1)R)$ of $z$ at the offsets $[iv]_R$ for
+$i\in T$. Within any resulting half-open interval, every $b_i$
+increases by one at each step, without crossing a multiple of $R$.
+Thus the order, the gaps, and the quotients $\lfloor b_i/R\rfloor$
+are fixed. The running sums repeat with period $N$ within the interval.
+For width $w$, the multiplicity of the offset $e$ modulo $N$ from
+its left endpoint is
+\[
+ m_e=1+\left\lfloor\frac{w-1-e}{N}\right\rfloor
+ \qquad(0\le e<N).
+\]
+Each $i$ has the form $cR+d$ with $0\le d\le d_*$, so there are at
+most $d_*+1$ distinct cut offsets, including zero. At most
+$N^2(d_*+1)$ lists suffice, independently of $R$. Each has length
+at most $|\operatorname{supp} P|\,|\operatorname{supp} C|$.
+
+\begin{theorem}[Transfer to larger penultimate primes]\label{thm:switchtransfer}
+Fix $N,u$ with $\gcd(N,u)=1$. Let $R>d_*$ run through primes in a
+fixed reduced residue class modulo $Nu$, with $NR>u$.
+For each $h\ne0$, $B_h$ and $I_h$ are polynomials in $R$ of degrees
+at most one and two, respectively. Both are nondecreasing on this
+class. Hence any signed value occurring for $t=u+LNR$ persists
+when $R$ increases in this class and $L$ stays fixed or increases.
+\end{theorem}
+\begin{proof}
+Since $R>d_*$ the copies in $H_M$ are disjoint, so $i=cR+d$
+has fixed weight $C_c P_d$. Its cut offset is
+$(d+n_dR)/u$ with $0\le n_d<u$ chosen for divisibility by $u$.
+This choice is fixed, and the order of the cuts is fixed since
+$|d-d'|<R$. Their differences, including the last width up to $R$,
+are affine in $R$ and change by multiples of $N$ when $R$ changes
+by $Nu$. Widths are nondecreasing, by ordering first on $n_d$ and
+then on $d$. Hence every $m_e$ is affine and nondecreasing.
+
+At a left endpoint $z_0=lR+(d_0+n_{d_0}R)/u$ we have
+\[
+ u b_i=(ul+n_{d_0}-c+k_iN)R+d_0-d,
+ \qquad 0\le u b_i<uNR .
+\]
+Divisibility by $u$ fixes $k_i$ modulo $u$, independently of $R$.
+The displayed bounds then select a fixed lift since $|d_0-d|<R$.
+Again the order is fixed by the coefficient of $R$, breaking ties
+by the constant term. Each gap is affine and nondecreasing.
+Also $\lfloor b_i/R\rfloor$ is fixed by the same comparison with
+multiples of $uR$, and $b_i\bmod N$ is fixed on the progression.
+For each offset $e$ the running sums are therefore fixed using
+these quotients and residues shifted by $e$ modulo $N$. If $m_e=0$
+this rule simply assigns a formal value with weight zero.
+
+Finally $u\Delta-i+i'=(k_{i'}-k_i)NR$ by subtraction. Each
+contribution to $B_h$ is a fixed nonnegative integer times $m_e$,
+and each contribution to $I_h$ is $\Delta m_e$. This proves both
+assertions.
+\end{proof}
+
+\paragraph{An exact four-prime family in class two.}
+Let $R=70n+1$ and $t=2+35RL$ be primes, $n\ge1$. For
+$\Phi_{5\cdot7\cdot R\cdot t}$ the complete list above magnitude one is
+\[
+ N_2=L(13160n^2+7824n),\qquad N_3=L(280n^2+242n),\qquad N_4=6Ln .
+\]
+For a computer-assisted proof apply Theorem~\ref{thm:switchtransfer}
+with $N=35,u=2$. The base counts above magnitude one vanish at
+$n=1,3,4$. The corresponding increments are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$R$ & $I_2^{\rm abs}$ & $I_3^{\rm abs}$ & $I_4^{\rm abs}$\\
+\midrule
+71 & 20984 & 522 & 6\\
+211 & 141912 & 3246 & 18\\
+281 & 241856 & 5448 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $I_j^{\rm abs}=I_j+I_{-j}$ counts magnitude $j$ in the walk.
+All higher counts vanish in these three evaluations. Polynomial
+interpolation now proves the formulas for the whole family.
+The script \src{notes/moments/code/switch_counts.py}{code/switch\_counts.py}
+also checks the increments independently by updating the ordinary walk,
+the base terms by $P_{M,2}=\Phi_M(-X)$ for odd $M>1$, and a fourth
+instance $R=421$.
+
+\paragraph{Consequence at five primes.}
+For example, the computer-assisted fixed-quadruple theorem in
+\src{notes/quinary-not-flat/interference.tex}{the quinary note} covers
+$N=5\cdot19\cdot191$ and $R_0=108869$. Fix any unit
+$1\le u<NR_0$ modulo $NR_0$. For all primes
+\[
+ R\ge R_0,\qquad R\equiv R_0\pmod{Nu},\qquad
+ t>NR,\qquad t\equiv u\pmod{NR},
+\]
+$\Phi_{NRt}$ is non-flat. Indeed Dirichlet's theorem supplies a prime
+above $NR_0$ in the original class. Its non-flatness forces some
+$I_h>0$ for $|h|\ge2$, which persists by the transfer theorem.
+The progression for $R$ depends on $u$. This leaves open the uniform
+positivity of the defect and the general case $R<t<NR$.
