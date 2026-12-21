@@ -1,0 +1,122 @@
+\section{Five primes: the fourth prime between $pr$ and $(p+1)r$}\label{sec:strip}
+
+Corollary~\ref{cor:smallthree} left, inside the family $t\equiv\pm1\pmod{pqrs}$, a short range
+of $s$ just above $pr$. This section closes the whole range $pr<s<(p+1)r$, with no condition
+on $q$ or $r$. After it one case is left; Figure~\ref{fig:coverage} shows the split.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Strip.lean}{Quinary.Strip.exists\_coeff\_two\_of\_strip}]\label{thm:strip}
+Let $3\le p<q<r<s$ be primes with $pr<s<(p+1)r$, and let $t$ be a prime with
+$t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+\begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Strip.lean}{Strip.covered}, \texttt{of\_flat\_five'}]\label{cor:covered}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
+has a coefficient of absolute value at least $2$, or
+\[
+  s>(p+1)r,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
+\]
+\end{corollary}
+
+The corollary joins the theorem with Corollary~\ref{cor:smallthree}: there $s<pr+pq$ and
+$r\equiv\pm1\pmod{pq}$ give $r>pq$, so $s<(p+1)r$. Only the standard Lean axioms are used.
+
+\medskip\noindent\emph{Credit.} Unpublished notes of a model of OpenAI argue on paper a
+stronger statement for $p\ge5$ (no flat case when the distance from $s$ to the nearest
+multiple of $pqr$ is at least $(p-1)r$). The duality at degree $s$ below, the short proof of
+the range $pr<s<(p+1)r$ and the Lean proof are ours.
+
+\begin{proposition}[duality at degree $s$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Strip.lean}{Strip.short\_at}]\label{prop:short-at}
+Let $m\ge2$ and let $s<m$ be a prime not dividing $m$. For $0<c\le s$,
+\[
+  \sum_{n<c}\psi_{ms}(n)\,a_{ms}(s-n)=\sum_{n<c}a_m(n)\,\psi_m(s-n)\;-\;a_m(1).
+\]
+\end{proposition}
+
+\begin{proof}
+Below $s$ we have $\psi_{ms}=-\Phi_m$ and $\Phi_{ms}=-\psi_m$, as in the duality of
+Section~\ref{sec:transfer}. The only new term is $n=0$: by the class formula
+$a_{ms}(s)=-\psi_m(s)+a_m(1)$.
+\end{proof}
+
+The left side is a short sum of the base $ms$ that ends exactly at $s$; Section~\ref{sec:transfer}
+treated the sums that end below $s$. For $m=pqr$ we have $a_m(1)=1$. So if $\Phi_{pqrst}$ is
+flat and $t\equiv\pm1\pmod{pqrs}$, then
+\[
+  R(c)=\sum_{n<c}a_{pqr}(n)\,\psi_{pqr}(s-n)\ \in\{0,1,2\}\qquad(0<c\le s)
+\]
+(\texttt{exists\_coeff\_of\_at}).
+
+\begin{proposition}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Strip.lean}{Strip.R\_eq}]\label{prop:R}
+Let $g<r$ and $pr<s<(p+1)r$ with $r\nmid s$. For $x=s-c_0r$ with $0\le c_0<p$ and $1\le d\le g$,
+\[
+  R(x+1-d)=-\bigl(W_x(d)-W_{x-r}(d)+W_{x-pr}(d)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Below $qr$, $-\psi_{pqr}=\Phi_{pq}(x)\sum_{\alpha<p}x^{\alpha r}$ (\texttt{psi\_pqr\_low}), so
+$R(c)$ is minus a sum over the centers $\alpha r$ of a prefix of $\Phi_{pqr}$ against
+$\Phi_{pq}$, read at the remaining degree $s-\alpha r$. Take $c=x+1-d$. For $\alpha<c_0$ the
+remaining degree is above the prefix by more than $g$, and the term vanishes. For
+$\alpha>c_0$ the prefix reaches the remaining degree, the term is a coefficient of
+$\Phi_{pqr}\Phi_{pq}=\Phi_{pq}(x^r)$ at $s-\alpha r$, and this is $0$ because $r\nmid s$. For
+$\alpha=c_0$ we get a tail, and below $(p+1)r$ the coefficients of $\Phi_{pqr}$ are those of
+$(1-x^r+x^{pr})/\Phi_{pq}$ (\texttt{apqr\_mid}, \texttt{tail\_mid}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strip}]
+Assume $\Phi_{pqrst}$ is flat. Then $r>(p-1)q>g$ by Theorem~\ref{thm:transfer}, and $R\ge0$.
+Sum Proposition~\ref{prop:R} over $1\le d\le g$ with~\eqref{eq:lam}: for every $c_0<p$ and
+$x=s-c_0r$,
+\[
+  \Lambda(x)-\Lambda(x-r)+\Lambda(x-pr)\le0
+\]
+(\texttt{Lam\_ineq}). Put $\Lambda_k=\Lambda(s-kr)$. For $1\le c_0\le p-1$ the third term is
+$\Lambda(0)=0$, so $\Lambda_1\le\Lambda_2\le\dots\le\Lambda_p$. For $c_0=0$ we get
+$-1-\Lambda_1+\Lambda_p\le0$. Hence all of $\Lambda_1,\dots,\Lambda_p$ lie in
+$[\Lambda_1,\Lambda_1+1]$. Now $p\mid s-Ar$ for exactly one $A\in[1,p-1]$, so
+$\Lambda_A\in\{p-1,\,-g\}$, while $p\nmid s-pr$ gives $\Lambda_p\in\{-1,\,q-1\}$. No two of
+these values differ by at most $1$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.6cm,y=1.25cm,font=\small]
+  \definecolor{lean}{RGB}{198,232,204}
+  \definecolor{papr}{RGB}{250,226,170}
+  \foreach \i/\lab in {0/{$r<s<pr$},1/{$pr<s<(p+1)r$},2/{$s>(p+1)r$}}
+    \node at (\i+0.5,3.35) {\lab};
+  \node[anchor=east] at (-0.05,2.5) {$r\not\equiv\pm1\ (pq)$};
+  \node[anchor=east,align=right] at (-0.05,1.5) {$r\equiv\pm1\ (pq)$,\\ $q\not\equiv-1\ (p)$};
+  \node[anchor=east,align=right] at (-0.05,0.5) {$r\equiv\pm1\ (pq)$,\\ $q\equiv-1\ (p)$};
+  \foreach \i/\j/\lab in {0/2/{Thm.~\ref{thm:smallthree}},1/2/{Thm.~\ref{thm:strip}, \ref{thm:transfer}},2/2/{Thm.~\ref{thm:transfer}},
+                          0/1/{Thm.~\ref{thm:smallthree}},1/1/{Thm.~\ref{thm:strip}},2/1/{Cor.~\ref{cor:fortyseven-five}},
+                          0/0/{Thm.~\ref{thm:smallthree}},1/0/{Thm.~\ref{thm:strip}}}
+    \draw[fill=lean] (\i,\j) rectangle ++(1,1) node[pos=.5,align=center] {Lean\\ \lab};
+  \draw[fill=papr] (2,0) rectangle ++(1,1)
+    node[pos=.5,align=center] {$p\ge5$: paper only\\ $p=3$: open};
+\end{tikzpicture}
+\caption{The family $t\equiv\pm1\pmod{pqrs}$, all primes $3\le p<q<r<s$. Every quadruple lies
+in exactly one cell ($s=pr$ and $s=(p+1)r$ are not prime). In the eight green cells
+$\Phi_{pqrst}$ has a coefficient of absolute value at least $2$, proved in Lean; that there is
+no other case is Corollary~\ref{cor:covered}. The classes $t\not\equiv\pm1\pmod{pqrs}$ are not
+in this picture: nothing here applies to them.}\label{fig:coverage}
+\end{figure}
+
+\begin{remark}[checks]
+The script \texttt{code/strip\_check.py} compares Proposition~\ref{prop:short-at} with the
+power series ($468$ sums), Proposition~\ref{prop:R} with the sums $R$ computed directly
+($165{,}524$ values, $p\in\{3,5,7\}$), and checks the theorem on all $9{,}469$ quadruples with
+$p\in\{3,5,7\}$, $q<4p+2$, $r<200$ and $pr<s<(p+1)r$: in $9{,}149$ a short sum of the base
+$pqr$ ending below $s$ already has absolute value at least $2$, and in the other $320$ some
+$R(c)$ is negative.
+\end{remark}
+
+\begin{remark}[what is left]
+In the family $t\equiv\pm1\pmod{pqrs}$ one cell is left: $s>(p+1)r$ with
+$r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$. There all short sums of the base $pqr$ are flat
+(the other half of Elder's Theorem~47), so a witness has to use $s$. For $p\ge5$ the notes of a
+model of OpenAI argue it on paper; it is not in Lean, and for $p=3$ we know of no argument.
+For $t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no argument
+at all.
+\end{remark}
