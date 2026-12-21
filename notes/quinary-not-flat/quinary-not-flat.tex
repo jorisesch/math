@@ -18,9 +18,9 @@
 \newcommand{\repo}{https://github.com/jorisesch/math/blob/main/}
 \newcommand{\src}[2]{\href{\repo #1}{\texttt{#2}}}
 
-\title{A family of non-flat cyclotomic polynomials of order five,\\ with a \Lean\ proof}
+\title{Coefficients of cyclotomic polynomials of order five:\\ what is proved, checked and open}
 \author{Joris Esch}
-\date{December 20, 2026 (revised the same day)}
+\date{December 20, 2026 (revised December 21)}
 
 \begin{document}
 \maketitle
@@ -43,6 +43,29 @@ says exactly which cases are missing and why our method does not reach them.
 and written with Claude (Anthropic), working under my direction. The arguments of
 Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as do the programs of Section~\ref{sec:overlap}. I checked the statements;
 the \Lean\ kernel checked the proofs, except in Section~\ref{sec:overlap}, which is computer-assisted only.
+
+\section*{Summary of results}
+
+The note began as the proof of one family (Theorem~\ref{thm:main}) and now collects what we
+know about the coefficients $a_{pqrst}(n)$ of $\Phi_{pqrst}$, $p<q<r<s<t$ odd primes,
+$m=pqr$, $D=\varphi(m)$, $E=m-D$. ``Lean'' means formalized with the standard axioms unless
+said otherwise; ``paper'' means a written proof only; ``computer'' means a finite computation
+we reran; ``data'' means observation.
+
+{\small\begin{longtable}{@{}p{0.27\textwidth}p{0.52\textwidth}p{0.15\textwidth}@{}}
+\emph{Feature} & \emph{Statement} & \emph{Status}\\\hline
+Height, upper bound & $135\,|a|\le 7p^7q^3r$ (in the companion paper on bounds) & Lean (uses \texttt{native\_decide})\\
+Not flat, $\pm1$ family & $s\equiv\pm1\ (pqr)$, $t\equiv\pm1\ (pqrs)$: a coefficient $\pm2$ (Thm.~\ref{thm:main}; contains Elder's Thm.~50) & Lean\\
+Inheritance & $a_{pqrst}(n)=a_{pqr}(n)$ for $n<s$; $=-\psi_{pqrs}(n)$ for $n<t$ & Lean\\
+Parents & $s>2DE$ and flat $\Rightarrow$ $A(pqrs),A(pqrt)\le2$ (Thm.~\ref{thm:parents}) & Lean\\
+Moments along a class & $\sum f(a)$ is affine in $t$ along $t\bmod pqrs$ (companion note on moments) & Lean\\
+Two-prime formula & exact $a_{mst}(n)$ from a table depending on $s,t\bmod m$ (Thm.~\ref{thm:twoprime}) & paper, checked\\
+Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\ref{thm:close}) & paper, checked\\
+Two differences & four-corner inequality; one direction for $s>2DE$ (Lemma~\ref{lem:direction}) & paper\\
+Single bases & no flat $\Phi_{mst}$, $s>2DE$, for $m=231,399,483,663,1353$; $\Phi_{231st}$ never flat (Thm.~\ref{thm:overlap}) & computer\\
+Mean square, small angle & closed formula for the average of $a^2$ when $D\cdot(t^{-1}\bmod s)<s$ (Section~\ref{sec:twoprime}) & paper sketch, data\\
+Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
+\end{longtable}}
 
 \section{The statement}
 
@@ -407,6 +430,26 @@ coefficients had absolute value at least $2$ (heights $7$ to $12$). So in that c
 non-flatness is the rule; what is missing is a proof. Two-term sums do not suffice for all
 $t$ when $s$ is large, because the support of $1/\Phi_m$ is too thin for the two terms to
 meet.
+
+\paragraph{The mean square at a small angle.} Let $w=t^{-1}\bmod s$, $x=s\bmod m$,
+$y=t\bmod m$, $\nu=w\bmod m$, and $\mu$ with $\nu y-\mu x\equiv1\pmod m$. If $Dw<s$, the
+representations of $n-b$ for $b=0,\dots,D$ have $i_b=I-bw$ and $j_b=J+b\lambda$,
+$\lambda=(wt-1)/s\equiv\mu$, without wrapping, as long as $I\ge Dw$ and $J+D\lambda<t$; and
+then Theorem~\ref{thm:twoprime} says that $a_{mst}(Kst+It+Js)$ is the coefficient of
+$Z^KX^IY^J$ in
+\[ \frac{A(Z)\,A(X^{\nu}Y^{-\mu})\,H(X)\,H(Y)}{(1-X^{-x}Z)(1-Y^{-y}Z)},\qquad
+H=(1-X^m)/A, \]
+with $X$ and $Y$ taken modulo $X^m-1$, $Y^m-1$. By Parseval the average of $a^2$ over these
+positions is an explicit sum of $|A(\omega^{\nu\alpha-\mu\beta})|^2$ over pairs of $m$th roots
+of unity (\src{notes/quinary-not-flat/overlap/gen.py}{overlap/gen.py}), and a flat polynomial
+needs it to be at most $1$ up to an error of order $Dw/s$, which we have not bounded
+rigorously. For $m=435$, $x=y=1$, $s=50000641$ the formula gave $3.2195$, $1.0420$,
+$1.5672$, $0$ for four values of $\nu$, and $300000$ sampled coefficients gave $3.209$,
+$1.044$, $1.575$, $0.0009$. Over all $\nu$ the value exceeds $1$ for $397$ of $435$ residues
+at $m=435$, for $223$ of $231$ at $m=231$ ($x=y=1$) and for $419$ of $465$ at $m=465$ ($x=1$, $y=-1$); it is exactly
+$0$ for a few residues, among them $\nu=1$ (the family $t\equiv1\pmod s$). This is evidence,
+and a possible route, for the case that the difference arguments miss; it is not a theorem
+here, it covers only the smallest angles, and the counts are per base.
 
 \section{What remains open}
 
