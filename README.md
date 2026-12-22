@@ -68,6 +68,8 @@ notes/
   quinary-not-flat/                note on the non-flat five-prime family
   quinary-pm-one/                  no flat Φ_pqrst for t ≡ ±1 mod pqrs: the proof and its Lean code
                                    (and code/ checks)
+  quinary-edges/                   the ten mixed differences of the coefficients of Φ_pqrst: seven
+                                   closed forms and a reduction of the other three (and code/ check)
   moments/                         note on moments along a residue class (and code/ checks)
   inverse-gap/                     small inverses and four-prime flatness (paper only)
   literature/                      what the literature says: notes on papers read, and a report

@@ -1,0 +1,8 @@
+1. 3*5*7*11*13: height 23, ten master identities, four edges at t, three at s, three seeds: exact
+1. 5*7*11*13*17: height 67, ten master identities, four edges at t, three at s, three seeds: exact
+2. 3*5*7*11*677: M - phi(M) = 675 < t; first difference and four edges at t at all 586281 degrees (883008 nonzero values): 0 mismatches
+2. 3*5*7*13*797: M - phi(M) = 789 < t; first difference and four edges at t at all 822497 degrees (1008600 nonzero values): 0 mismatches
+3. base 3*5*7, s = 2851, t = 5653 (spaced): 400 degrees, 269 with one way and 131 with none; three edges at s each, 517 nonzero values: 0 mismatches
+3. base 3*5*11, s = 6977, t = 10141 (spaced): 200 degrees, 139 with one way and 61 with none; three edges at s each, 239 nonzero values: 0 mismatches
+4. 15 four-vertex comparisons, 3 of them without pq, pr, qr; 15 two-triangle comparisons, 0 of them without pq, pr, qr
+all checks passed
