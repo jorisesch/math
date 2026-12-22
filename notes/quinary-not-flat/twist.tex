@@ -1,0 +1,92 @@
+\section{The classes $t\equiv\pm1\pmod s$}\label{sec:twist}
+Let $p<q<r<s<t$ be odd primes, $m=pqr$, $D=\varphi(m)$, $A=\Phi_m$ with coefficients $a_b$
+($a_b=0$ for $b<0$ and for $D<b$), and $h_i$ the coefficients of $1/A$, periodic modulo $m$,
+so $h_i=-\psi_m(i\bmod m)$. By Theorem~\ref{thm:twoprime}, for $N<st$ the coefficient of
+$X^N$ in $F=\Phi_{mst}$ is the sum of $a_b\,h_\beta\,h_\gamma$ over $b+s\beta+t\gamma=N$.
+Here we take $t$ next to a multiple of $s$ and let its class modulo $m$ be arbitrary.
+Sections~\ref{sec:outer} and~\ref{sec:wraps} treat $s,t\equiv\pm1\pmod m$ at all angles; this
+section treats two angles and all classes modulo $m$.
+
+\begin{theorem}\label{thm:twist}
+Let $D<s$ and let $t=s\ell+1$ be prime. For $N=s\beta_0+y$ with $0\le y<s$ and $N<t(s-D)$,
+\[
+ [X^N]F=\sum_{\gamma}a_{y-\gamma}\,h_\gamma\,h_{\beta_0-\ell\gamma},
+\]
+the sum over $0\le\gamma\le y$ with $\ell\gamma\le\beta_0$. For a prime $t=s\ell-1$ and
+$N=s\beta_0+y$ with $D-s<y\le D$ and $N<t(s-D)$,
+\[
+ [X^N]F=\sum_{\delta}a_{y+\delta}\,h_\delta\,h_{\beta_0-\ell\delta},
+\]
+the sum over $0\le\delta$ with $0\le y+\delta\le D$ and $\ell\delta\le\beta_0$.
+\end{theorem}
+\begin{proof}
+Let $t=s\ell+1$. A term $b+s\beta+t\gamma=N$ has $s(\beta+\ell\gamma-\beta_0)=y-b-\gamma$. Since
+$t\gamma\le N<t(s-D)$ we have $\gamma<s-D$, so $-s<y-b-\gamma<s$, hence $\gamma=y-b$ and
+$\beta=\beta_0-\ell\gamma$. For $t=s\ell-1$ the same computation gives
+$s(\beta+\ell\gamma-\beta_0)=y+\gamma-b$ and $\gamma=b-y$.
+\end{proof}
+
+Put $\tau=\ell\bmod m$ and
+\[
+ T_\tau(y,K,\beta)=\sum_{j=0}^{K}h_j\,a_{y-j}\,h_{\beta-j\tau}.
+\]
+The first sum of the theorem is $T_\tau(y,K,\beta_0)$ with $K=\lfloor\beta_0/\ell\rfloor$. If
+$m\le\ell$, every residue of $\beta_0$ modulo $m$ occurs for every $K<s-D-1$. So a flat $F$
+with $t=s\ell+1$ and $m\le\ell$ has $|T_\tau(y,K,\beta)|\le1$ for all $y<s$, all $\beta$ and
+all $K<s-D-1$. For $K\le D$ and $2D+1<s$ these sums do not involve $s$: they belong to the
+base $m$ and the residue $\tau$, and $t\equiv s\tau+1\pmod m$.
+
+For $\tau=0$, that is $t\equiv1\pmod{ms}$, the sum is $h_\beta\sum_{j\le K}h_ja_{y-j}$, and for
+$K<y<m$ the inner sum is, up to sign, the coefficient of $X^{s'(y-K-1)+K+1}$ in $\Phi_{ms'}$
+for primes $s'\equiv1\pmod m$ with $K+1<s'$, by the class formula and $A\cdot(1-X^m)/A=1-X^m$.
+So for $t\equiv\pm1\pmod{ms}$ these rows see only the base $m$.
+
+\medskip\noindent\textbf{Observation} (data, not proved). For the twelve triples
+$(p,q,r)=(3,5,29)$, $(3,5,31)$, $(3,5,59)$, $(3,5,61)$, $(3,5,89)$, $(3,5,149)$, $(3,7,11)$,
+$(3,7,41)$, $(3,7,43)$, $(3,7,83)$, $(3,11,67)$, $(5,7,71)$ and every $0<\tau<m$ that is not
+a multiple of $pq$, there are $y\le D$, $K\le y$ and $\beta$ with
+$2\le|T_\tau(y,K,\beta)|$. For the multiples of $pq$, which are the classes with
+$t\equiv1\pmod{pqs}$, the same holds in ten of the triples, but $8$ residues for $(3,5,89)$
+and $62$ for $(3,5,149)$ have no such sum with $y\le D$. If the first statement holds for all
+$p<q<r$, then no $\Phi_{pqrst}$ with $t\equiv\pm1\pmod s$, $t\not\equiv\pm1\pmod{pqs}$,
+$2\varphi(pqr)+1<s$ and $pqrs<t$ is flat, with no condition on the class of $s$. The sums
+have the three primes and one residue as parameters.
+
+\subsection{A product that is flat below degree $st$}\label{sec:flatlow}
+Two terms of the formula below degree $st$ meet only along a relation
+$s\beta-t\gamma=\lambda$ with $0<|\lambda|\le D$ (Section~\ref{sec:twoprime}), and both are
+nonzero only if $\beta$ and $\gamma$ are differences of two elements of the support of $h$
+modulo $m$. For $p=3$, $q=5$ that difference set has $255$ elements for $r=1021$ and for the
+larger $r$ we tried, while $m=15r$ grows. For
+\[
+ (p,q,r,s,t)=(3,5,1021,8161,379343)
+\]
+none of the $2D=16320$ relations qualifies, so every coefficient of $\Phi_{pqrst}$ below
+degree $st=3{,}095{,}818{,}223$ is $0$ or a single product, hence $-1$, $0$ or $1$, although
+$t\not\equiv\pm1\pmod{pqrs}$. This makes precise the remark of Section~\ref{sec:twoprime}
+that two-term sums cannot suffice. Above degree $st$ the terms with $A(X^{st})$ enter and
+each exponent has more and more representations. For the same product, the absolute values
+of the coefficients at $400$ random degrees in each block $Kst\le N<(K+1)st$, computed from
+Theorem~\ref{thm:twoprime}, are:
+
+\begin{center}\small\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$K$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ or more\\
+\midrule
+1 & 376 & 24 & & & &\\
+2 & 348 & 48 & 4 & & &\\
+4 & 328 & 70 & 2 & & &\\
+8 & 241 & 135 & 22 & 2 & &\\
+16 & 142 & 181 & 58 & 16 & 3 &\\
+32 & 70 & 127 & 102 & 65 & 24 & 12\\
+64 & 29 & 74 & 64 & 60 & 40 & 133\\\bottomrule
+\end{tabular}\end{center}
+
+\noindent The coefficient at $N=7{,}734{,}484{,}687$ is $-2$, so this polynomial is not flat.
+The coefficients grow with the block; the degree of the polynomial is about $8160$ blocks.
+
+A script,
+\src{notes/quinary-not-flat/twist/twist_check.py}{twist/twist\_check.py},
+checks Theorem~\ref{thm:twist} against coefficients computed from the definition
+($77{,}208$ coefficients, both signs), the count of qualifying relations, and the
+coefficient $-2$.
+The table and the observation were computed with separate programs and are data only.

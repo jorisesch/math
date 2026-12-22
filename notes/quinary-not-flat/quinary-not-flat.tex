@@ -20,7 +20,7 @@
 
 \title{Coefficients of cyclotomic polynomials of order five:\\ what is proved, checked and open}
 \author{Joris Esch}
-\date{December 20, 2026 (revised December 21)}
+\date{December 20, 2026 (revised December 22)}
 
 \begin{document}
 \maketitle
@@ -84,6 +84,7 @@ Cancellation & For $p\ge5$, two inverse residues per sign pair at all angles (Th
 Sixteen pairs & $m=21r$, $r\equiv1\bmod21$, $s>12r(9r+12)$, $s,t\equiv\pm1,\pm2\bmod m$ (Section~\ref{sec:lifts}) & computer\\
 Counting interference & $O_{p,q}(1/r)$ exceptional fraction for fixed $5\le p<q$ and $s,t\equiv\pm1\bmod m$ (Corollary~\ref{int:signs}) & paper\\
 Two fixed quadruples & Both signs for $s=101513959$ and all last primes for $s=108869$, with bases as in Theorems~\ref{int:large} and~\ref{int:fixed} & computer\\
+Classes $t\equiv\pm1\bmod s$ & the coefficients are sums over the base $pqr$ with one twist and do not involve $s$ (Theorem~\ref{thm:twist}); a product that is flat below degree $st$ (Section~\ref{sec:flatlow}) & paper, checked; data\\
 Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
 \end{longtable}}
 
@@ -506,6 +507,8 @@ against their logs and runs supplementary tests of the symbolic arguments.
 The second checks the certificate for Theorem~\ref{thm:435}.
 
 \input{interference}
+
+\input{twist}
 
 \section{What remains open}
 
