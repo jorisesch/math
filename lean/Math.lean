@@ -11,6 +11,7 @@ import Math.NumberTheory.Cyclotomic.HigherBound.Bound
 import Math.NumberTheory.Cyclotomic.Quinary.Parent
 import Math.NumberTheory.Cyclotomic.Quinary.Corner
 import Math.NumberTheory.Cyclotomic.Quinary.CornerFamily
+import Math.NumberTheory.Cyclotomic.Quinary.Neighbor
 import Math.NumberTheory.Cyclotomic.Quinary.Inherit
 import Math.NumberTheory.Cyclotomic.Quinary.Close
 import Math.NumberTheory.Cyclotomic.Quinary.ClassTwo
