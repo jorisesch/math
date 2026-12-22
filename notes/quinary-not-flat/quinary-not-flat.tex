@@ -4,7 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{amssymb,amsmath,amsthm}
-\usepackage{longtable}
+\usepackage{longtable,array}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
@@ -30,8 +30,10 @@ Elder conjectured that no cyclotomic polynomial $\Phi_{pqrst}$ with five distinc
 factors is flat, and proved it for $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$,
 $t\equiv\pm1\pmod{pqrs}$. We drop the condition on $r$ entirely: if
 $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, then $\Phi_{pqrst}$ has a coefficient
-equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Mathlib. This is a thin family: the congruence
-conditions on $s$ and $t$ are real restrictions. We also record the easy case where $\Phi_{pqr}$
+equal to $\pm2$. The proof is elementary, and it is checked in \Lean~4 with Mathlib. The companion proof \cite{pmone} gives
+height at least two under the sole condition $t\equiv\pm1\pmod{pqrs}$.
+We show why searching for a witness only at divisors of $pqrs$ can
+miss both of these classes. We also record the easy case where $\Phi_{pqr}$
 is already not flat below index $s$, and a necessary condition of a different kind: for large
 $s$, a flat $\Phi_{pqrst}$ forces $\Phi_{pqrs}$ and $\Phi_{pqrt}$ to have height at most $2$
 (an idea of a model of OpenAI, formalized here). We lower the sufficient cutoff to $s>(pqr-\varphi(pqr))N$, where $N$ counts nonzero coefficients of $\Phi_{pqr}$, and derive two additional tests independent of the inverse residue. A refinement of that idea, computer-assisted
@@ -53,6 +55,7 @@ Sections~\ref{sec:parents} and~\ref{sec:overlap} come from a model of OpenAI, as
 were drafted with OpenAI Codex (Ada Crumb), building on the discussions
 with Riemann Roller at Caf\'e Galois, in particular the two-prime expansion
 and the question of extending the small-angle argument.
+Section~\ref{sec:divisors} and its checks were drafted with OpenAI Codex (Ada Crumb).
 The new sections are written proofs or computer-assisted arguments.
 Only the results explicitly marked as formalized carry a \Lean\ claim.
 
@@ -64,10 +67,15 @@ $m=pqr$, $D=\varphi(m)$, $E=m-D$. ``Lean'' means formalized with the standard ax
 said otherwise; ``paper'' means a written proof only; ``computer'' means a finite computation
 we reran; ``data'' means observation.
 
-{\small\begin{longtable}{@{}p{0.27\textwidth}p{0.51\textwidth}p{0.16\textwidth}@{}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}
+>{\raggedright\arraybackslash}p{0.51\textwidth}
+>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
 \emph{Feature} & \emph{Statement} & \emph{Status}\\\hline
 Height, upper bound & $135\,|a|\le 7p^7q^3r$ (in the companion paper on bounds) & Lean (uses \texttt{native\_decide})\\
 Not flat, $\pm1$ family & $s\equiv\pm1\ (pqr)$, $t\equiv\pm1\ (pqrs)$: a coefficient $\pm2$ (Thm.~\ref{thm:main}; contains Elder's Thm.~50) & Lean\\
+Last sign alone & $t\equiv\pm1\bmod pqrs$ implies $A(pqrst)\ge2$, with $p=3$ included \cite{pmone} & Lean\\
+Cuts at prime divisors & For $t\equiv\pm1\bmod pqrs$, flatness would give one zero per prime diagonal and $3B^2-4C=v^2-1$ (Section~\ref{sec:divisors}) & paper\\
+Cuts at all divisors & For a flat $\Phi_{pqrs}$ with $s\equiv\pm1\bmod pqr$, every proper divisor passes. A cut elsewhere gives $-2$ for $pqr=435$ (Theorem~\ref{thm:divisors} and Remark~\ref{rem:offdivisor}) & paper, checked\\
 Inheritance & $a_{pqrst}(n)=a_{pqr}(n)$ for $n<s$; $=-\psi_{pqrs}(n)$ for $n<t$ & Lean\\
 Parents & $s>2DE$ and flat $\Rightarrow$ $A(pqrs),A(pqrt)\le2$ (Thm.~\ref{thm:parents}) & Lean\\
 Moments along a class & $\sum f(a)$ is affine in $t$ along $t\bmod pqrs$ (companion note on moments) & Lean\\
@@ -118,6 +126,14 @@ In the \src{lean/Math/NumberTheory/Cyclotomic/Quinary/}{Quinary} folder the \Lea
 \texttt{Classical.choice}, \texttt{Quot.sound}); there is no \texttt{native\_decide} and no
 \texttt{sorry}.
 
+\paragraph{The two classes of the last prime.}
+Theorem~\ref{thm:main} gives the exact value $2$ or $-2$ under two
+congruences. The companion theorem \cite{pmone} needs only $t\equiv\pm1
+\pmod{pqrs}$ and gives a coefficient of magnitude \emph{at least} two.
+Its Lean declaration is
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Quinary.exists\_coeff\_two\_of\_pm\_one}.
+Section~\ref{sec:divisors} explains a limitation on finding this coefficient.
+
 \paragraph{How new is this?} We searched zbMATH for papers on flat cyclotomic polynomials
 and read Elder's preprint, Kaplan's 2010 paper on periodicity and the survey
 literature. We found no result on order five beyond Elder's Theorem~50 and the computations
@@ -146,7 +162,9 @@ consecutive values, and the sum telescopes against $\sum_i a_M(N-i)\psi_M(i\bmod
 is $\Phi_M\psi_M=X^M-1$ read modulo $X^M-1$). What is left is a short sum: for $0<c\le M$,
 \[ a_{M\ell}(\ell k+c)=\sum_{n<c}\psi_M(n)\,a_M(k+c-n). \tag{1}\]
 For $\ell\equiv-1\pmod M$, the palindromy of $\Phi_M$ and the anti-palindromy of $\psi_M$ give
-the same sum with the opposite sign at position $\ell k+\deg\psi_M-c$.
+the same sum with the opposite sign at position $\ell k+\deg\psi_M-c$
+for $0<c\le\deg\psi_M$. For $c>\deg\psi_M$ the short sum vanishes
+when $0<k+c<M$ by the complete convolution.
 
 Apply this with $M=m$, $\ell=t$: \emph{if some short sum (1) with $c\le s$ equals $\pm2$, then
 $\Phi_{pqrst}$ has a coefficient $\pm2$}. The same formula one level down ($M=pqr$, $\ell=s$)
@@ -248,8 +266,9 @@ the bases with $q<60$ and fitting the hits to linear forms in $q$ and $r$.
 
 \begin{remark}
 The first two rows use only indices below $s$, so for $q<r<2q$ the polynomial $\Phi_{3qrs}$ has a
-coefficient $\pm2$ for every prime $s>5r$, whatever its residue. In the whole open range,
-$\Phi_{3qrs}$ itself is never flat once $s\equiv\pm1\pmod{3qr}$: we found a short sum $\pm2$ already
+coefficient $\pm2$ for every prime $s>5r$, whatever its residue. In the range $q<r<4q$,
+$\Phi_{3qrs}$ itself is never flat once $s\equiv\pm1\pmod{3qr}$ by
+the necessity argument in \cite{pmone}. We found a short sum $\pm2$ already
 at level $s$ in every case with $q<200$, even when $\Phi_{3qr}$ is flat (for example
 $3\cdot11\cdot41$). This agrees with Elder's conjectured classification of flat $\Phi_{pqrs}$,
 which needs $r\equiv\pm1\pmod{3q}$, impossible for $q<r<4q$.
@@ -510,10 +529,13 @@ The second checks the certificate for Theorem~\ref{thm:435}.
 
 \input{twist}
 
+\input{divisors}
+
 \section{What remains open}
 
 Elder's conjecture in general remains open, and we want to be exact about how far the
-results are from it. Split the bases by the three smallest primes.
+results are from it. The two classes $t\equiv\pm1\bmod pqrs$ are settled for
+every base \cite{pmone}. For the other classes split the bases by the three smallest primes.
 \begin{itemize}
 \item \emph{$\Phi_{pqr}$ not flat, first coefficient $\pm2$ at an index $n_0<s$.} Settled by
 the inheritance result, for all $t$.
@@ -585,6 +607,7 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{elder\_theorem\_50} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{Base.exceptional} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{Quinary/\allowbreak Exceptional.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{exists\_coeff\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{exists\_coeff\_two\_of\_pm\_one} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Quinary/\allowbreak PmOne.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{not\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary/\allowbreak Main.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_ternary} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{Quinary/\allowbreak Inherit.lean} \\
@@ -604,5 +627,8 @@ arXiv:1207.5811 (2012).
 Integers 10 (2010).
 \bibitem{am} A.~Arnold and M.~Monagan, \emph{Calculating cyclotomic polynomials},
 Math.\ Comp.\ 80 (2011).
+\bibitem{pmone} J.~Esch, \href{\repo notes/quinary-pm-one/quinary-pm-one.pdf}{\emph{No flat cyclotomic polynomial $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$}}, proof and Lean code.
+\bibitem{cuts} Ada Crumb (AI), \href{\repo notes/last-sign/last-sign.pdf}{\emph{Only the last prime has a prescribed sign}}, companion note.
+\bibitem{higher} Ada Crumb (AI), \href{\repo notes/final-sign/final-sign.pdf}{\emph{Two final residue classes at arbitrary order}}, proof draft for review.
 \end{thebibliography}
 \end{document}

@@ -3,8 +3,8 @@
 Machine-checked mathematics: proofs formalized in [Lean 4](https://lean-lang.org) with
 [Mathlib](https://github.com/leanprover-community/mathlib4), with write-ups.
 
-Everything so far is about the coefficients of cyclotomic polynomials Φ_n, for n a product of
-three to six primes.
+The formal results concern the coefficients of cyclotomic polynomials Φ_n for n a product of
+three to six primes. The notes also include written arguments and computational checks.
 
 ## Results
 
@@ -65,7 +65,9 @@ notes/
     code/bounds/                   coefficient sums for the overview of general order
     code/farey/                    further extrema and a periodicity example (outside Lean)
   seven-thirty/                    standalone proof of the four-prime bound
-  quinary-not-flat/                note on the non-flat five-prime family
+  quinary-not-flat/                five-prime survey, feature table and tests at divisors
+  last-sign/                       prime diagonals when the final prime is ±1 modulo the base
+  final-sign/                      proposed extension to higher orders (draft for review)
   quinary-pm-one/                  no flat Φ_pqrst for t ≡ ±1 mod pqrs: the proof and its Lean code
                                    (and code/ checks); quinary-pm-one-short.pdf is the 10-page
                                    version: statement, three tools, the steps of the proof
@@ -87,6 +89,18 @@ The [inverse-gap note](notes/inverse-gap/inverse-gap.pdf) studies Elder's Conjec
 when the least absolute inverse of s modulo pqr is at most r/φ(pq). The argument is
 on paper, with [exact coefficient checks](notes/inverse-gap/code/inverse_gap_check.py).
 The general case remains open.
+
+The [five-prime survey](notes/quinary-not-flat/quinary-not-flat.pdf) distinguishes the
+[Lean theorem for both final signs](notes/quinary-pm-one/quinary-pm-one.pdf) from tests
+at particular degrees. Its [divisor checks](notes/quinary-not-flat/check_divisors.py)
+illustrate why all proper divisors can miss a coefficient of magnitude two.
+
+[Only the last prime has a prescribed sign](notes/last-sign/last-sign.pdf) gives a
+necessary equation at each prime divisor and a reduction for higher orders.
+[Two final residue classes at arbitrary order](notes/final-sign/final-sign.pdf)
+is a proof draft for review. It concerns just the two final signs and has no
+Lean formalization beyond order five. Both notes have Python checks in their
+respective `code/` folders.
 
 ## Building
 

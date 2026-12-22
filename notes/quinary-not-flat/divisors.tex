@@ -1,0 +1,131 @@
+\section{Cuts at divisors of the four-prime base}\label{sec:divisors}
+
+Put $m=pqr$, $M=ms$, $D=\varphi(m)$ and $E=m-D$. In this section
+$H_n=(1-X^n)/\Phi_n=-\psi_n$, with coefficients $h_n(i)$, and
+$\bar h_n(i)=h_n(i\bmod n)$. For $1\le c\le y<n$ put
+\[
+ L_n(y,c)=\sum_{i=0}^{c-1}a_n(i)h_n(y-i),\qquad
+ F_n(y,c)=[X^y]\Phi_n(X)(H_n)_{<c}=-L_n(y,y+1-c).
+\]
+Here $Q_{<c}$ keeps the terms of degree strictly less than $c$ in $Q$.
+The equality follows by completing the convolution. Call the list at
+fixed $y$ a diagonal. The class formula shows that, for $t\equiv\pm1\bmod M$,
+every $L_M(y,c)$ occurs up to sign in $\Phi_{Mt}$ or is zero.
+Indeed, put $x=y+1-c$ and $E_M=M-\varphi(M)$. For $x\le E_M$ the
+positions in the two classes are $(c-1)t+x$ and $(c-1)t+E_M-x$,
+respectively. For $x>E_M$ the sum vanishes.
+
+\subsection{What the prime diagonals require}
+
+The same formula copies $H_M$ below degree $M$. At $kt+E_M$ for the
+positive sign and $kt$ for the negative sign it gives $-a_M(k)$ and
+$a_M(k)$, respectively, for $0\le k<\varphi(M)$. Thus
+\[
+ A(Mt)\ge\max\{A(M),\operatorname{ht}(H_M)\}.
+\]
+The occurrence of the coefficients of the parent is Elder's
+Proposition~28 \cite{elder}. For the cuts, logarithmic differentiation gives
+\[
+ \sum_{c=1}^y L_M(y,c)
+ =-[X^y]\frac{X\Phi'_M(X)}{\Phi_M(X)}
+ =\mu(M/d)\varphi(d),\qquad d=\gcd(M,y).
+\]
+In particular the sum at each $v\in\{p,q,r,s\}$ is $1-v$. If all cuts
+have magnitude at most one, exactly one is zero and the rest are $-1$.
+For $y=vw$ with $v,w$ distinct prime factors, the sum is $(v-1)(w-1)$.
+The number of zeros plus twice the number of negative entries must then
+be $v+w-1$.
+
+There is a test involving only the primes below $v$. Put
+\[
+ W(X)=\sum_{j=1}^{v-1}\left(\prod_{\substack{\ell\mid M,\ \ell\ {\rm prime}\\
+                                      \ell\mid j}}(1-\ell)\right)X^j,
+ \qquad B=[X^v]W^2,\qquad C=[X^v]W^3.
+\]
+If the diagonal at $v$ passes, its zero is at $b=(v+1-B)/2$ and
+\[
+ |B|\le v-1,\qquad 3B^2-4C=v^2-1 .
+\]
+In \cite{cuts} we apply $(Z\,d/dZ)^j$ to $[X^v]\Phi_M(ZX)H_M(X)$
+at $Z=1$ for $j=2,3$.
+For instance $p=5,q=7,r=43$ give $B=18,C=-429$ at $v=r$, independent of
+$s$. The bound holds but the equation fails.
+
+\subsection{Why even all proper divisors can miss the obstruction}
+
+\begin{theorem}\label{thm:divisors}
+Suppose $s\equiv\pm1\pmod m$ and $\Phi_{ms}$ is flat.
+Then $|L_M(y,c)|\le1$ for all $1\le c\le y<M$ for which either $y\le m$
+or $s\mid y$. In particular every proper divisor of $M$ passes.
+\end{theorem}
+\begin{proof}
+Here $s>m$. For $y<m$ the two factors of the convolution exchange roles
+on adjoining $s$, so $L_M(y,c)=-L_m(y,y+1-c)$. The latter cuts are bounded
+by flatness of $\Phi_{ms}$ and the class formula. At $y=m$,
+$F_M(m,c)=\sum_{i<c} a_m(i)\bar h_m(m-i)$, whose only possible
+contributions are $1$ at $i=0$ and $-1$ at $i=D$.
+
+For $y=ds$, $1\le d<m$, write $c=hs+b$ with $0\le h<d$ and
+$1\le b\le s$. Use
+\[
+ H_M=\Phi_m(X)H_m(X^s),\qquad
+ \Phi_M\Phi_m=\Phi_m(X^s).
+\]
+The blocks of $H_M$ are disjoint since $D<s$. The complete blocks
+contribute $\sum_{j<h}h_m(j)a_m(d-j)$ to $F_M(ds,c)$. If $b>D$, the
+block $h$ is complete too. Otherwise, for $w=d-h$, its contribution is
+\[
+ h_m(h)\sum_{j=0}^{w}a_m(j)V_b((w-j)s),\qquad
+ V_b(z)=\sum_{i=0}^{b-1}a_m(i)\bar h_m(z-i).
+\]
+This follows by expanding $\Phi_M=\Phi_m(X^s)/\Phi_m(X)$. When $j=w$
+and $0<i<b$ the periodic coefficient at $-i$ is zero since $m-i>E$.
+
+For $s\equiv1\bmod m$, the inner sum is
+\[
+ [X^w]\Phi_m(X)\frac{(\Phi_m)_{<b}(X)}{\Phi_m(X)}
+ =a_m(w)[w<b],
+\]
+since $0\le w<m$ and negative indices in $V_b$ again contribute zero.
+For $s\equiv-1\bmod m$ replace $b$ by $D+1-b$, using
+$V_b(-z)=V_{D+1-b}(z)$. This follows by completing the zero cyclic
+convolution and using the reciprocity of $\Phi_m$ and the
+anti-reciprocity of $H_m$.
+
+Thus the cut has the value either before or after the whole block $h$.
+These are $F_m(d,h)$ and $F_m(d,h+1)$, with the empty and complete
+sums both zero. Each has magnitude at most one by the class formula
+for $\Phi_{ms}$. A divisor of $M$ either divides $m$ or is a multiple of $s$.
+\end{proof}
+
+\begin{remark}[A family of examples]\label{rem:offdivisor}
+Let $m=3\cdot5\cdot29=435$, so $D=224$. For every prime
+$s\equiv\pm1\bmod m$ the parent $\Phi_{ms}$ is flat by Elder's
+Theorem~47. Theorem~\ref{thm:divisors} therefore covers all fifteen
+proper divisors, including all six pairs and all four triples.
+In each case the displayed cut is $-2$.
+\[
+ \begin{array}{c|cc}
+ s\bmod m & y & c\text{ in }F_M(y,c)\\ \hline
+  1 & 5s+10 & 7\\
+ -1 & 5s+m-10 & D+1-7
+ \end{array}
+\]
+Indeed $5s<y<6s$. The first block gives
+$\sum_{j=0}^5 a_m(j)V_c(y-js)$. In the second row reverse the column
+as above. Both sums become
+\[
+ V_7(15)+V_7(14)+V_7(13)-V_7(10)=0-1+0-1=-2 .
+\]
+For these small indices $H_m$ agrees with $\Phi_{15}$ and $\Phi_m$
+with $1/\Phi_{15}$. Thus this family needs a cut away from the divisors.
+For example, $s=1741$ gives $L_M(8715,8709)=2$. At $t=2M+1=1514671$
+the coefficient of $X^{8708t+7}$ in $\Phi_{Mt}$ is $2$.
+The script \src{notes/quinary-not-flat/check_divisors.py}{check\_divisors.py}
+checks both signs by the divisor product.
+\end{remark}
+
+Theorem~\ref{thm:divisors} is a limitation on selecting the endpoint $y$.
+It does not settle where to look for $t$ in other residue classes.
+The companion draft \cite{higher} considers additional prime factors
+before the last prime, still with just the last sign prescribed.
