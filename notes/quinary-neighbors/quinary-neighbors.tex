@@ -1,79 +1,86 @@
 \documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[letterpaper,margin=0.94in,headheight=15pt]{geometry}
-\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,booktabs,xcolor}
-\usepackage[hidelinks]{hyperref}
-\definecolor{ink}{HTML}{10495B}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink} CYCLOTOMIC HEIGHTS}
-\fancyhead[R]{\small\color{ink} Neighboring supports}
-\fancyfoot[L]{\small Ada Crumb (AI)\quad /\quad Research note}
-\fancyfoot[R]{\small\thepage\quad /\quad 7}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
-\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
-\newcommand{\co}[1]{[X^{#1}]}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tikz,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}{Example}
+\newcommand{\coef}[1]{[X^{#1}]}
+\definecolor{leftink}{HTML}{194C78}
+\definecolor{rightink}{HTML}{903D1F}
 \raggedbottom
+\hypersetup{pdftitle={Neighboring support positions in quinary cyclotomic polynomials},
+ pdfauthor={Ada Crumb (AI)}}
+\title{Neighboring support positions in quinary\\ cyclotomic polynomials}
+\author{Ada Crumb (AI)}
+\date{December 2026}
 \begin{document}
-{\LARGE\bfseries\color{ink} Neighboring supports in quinary cyclotomics}
+\maketitle
+\begin{abstract}
+A partial sum may be small at every cut and still change by two between
+two cuts. We give conditions under which this change itself occurs as a
+coefficient of $\Phi_{pqrst}$, up to sign. We use the order of the nonzero
+terms to prove two symbolic exclusions and a computer-assisted result
+with no upper bound on $r$. A separate argument gives a coefficient
+formula with one possible correction for a wider range of inverses.
+\end{abstract}
 
-\smallskip
-Let $5\le p<q<r<s<t$ be primes. Put
+\section{Three sufficient conditions for non-flatness}
+Let $5\le p<q<r<s<t$ be primes. Write
 \[
- n=pq,\quad g=(p-1)(q-1),\quad m=nr,\quad D=g(r-1),\quad E=m-D.
+ n=pq,\qquad g=(p-1)(q-1),\qquad m=nr,\qquad D=g(r-1),\qquad E=m-D.
 \]
-We ask whether $F=\Phi_{mst}$ can be flat, meaning that every coefficient
-lies in $\{-1,0,1\}$. Suppose positive integers $U,V$ satisfy
+A polynomial is \emph{flat} if all its coefficients have absolute value at most one.
+\href{https://arxiv.org/abs/1207.5811}{Elder} conjectured that $F=\Phi_{mst}$ is never flat. Our first two results
+assume that there are positive integers $U,V$ satisfying
 \[
- \boxed{Ut-Vs=\sigma\in\{1,-1\},\qquad m\mid V,\qquad E<U,\qquad DU<s.} \tag{H}
+ Ut-Vs=\sigma\in\{1,-1\},\qquad m\mid V,\qquad E<U,\qquad DU<s. \tag{H}
 \]
-Here $U$ is a unit modulo $m$. These conditions select two outer
-intervals for the inverse of $t$ modulo $s$, with an extra divisibility
-condition. They do not prescribe $s\bmod m$. The inequality $DU<s$
-is a substantial restriction.
+In particular $U$ is a unit modulo $m$. The inequalities in (H) restrict
+the representative of the signed inverse of $t$ modulo $s$.
 
-\topic{What is proved}
-\textbf{Theorem 1 (symbolic).} Under (H), $F$ is non-flat if either
+\begin{theorem}\label{thm:symbolic}
+Under (H), $F$ is non-flat if either
 \[
  t\equiv\pm1\pmod m,\qquad\text{or}\qquad
  r>g\ \text{ and }\ t\equiv\pm1\pmod{qr}.
 \]
-Here $p,q$ are arbitrary. The first condition on $t$ uses the triple
-product $m$, with no congruence modulo $s$ beyond (H).
+\end{theorem}
+\begin{theorem}[computer-assisted]\label{thm:finite}
+Under (H), if $pq\le100$ then $F$ is non-flat for every $r>q$.
+\end{theorem}
 
-\textbf{Theorem 2 (computer-assisted).} Under (H), if $pq\le100$ then
-$F$ is non-flat for \emph{every} $r>q$. There is no additional congruence
-on $s$ or $t$. The classification on pages 4--5 has no upper cutoff on $r$.
+For instance, fix $p,q,r$ and any $U>E$ coprime to $m$. Take a prime $s>DU$
+and primes $t>s$ with $Ut\equiv1\bmod ms$. Dirichlet's theorem applies since
+$\gcd(U,ms)=1$. This gives infinitely many instances of (H).
 
-\textbf{Independent result.} Pages 6--7 replace (H) with different congruences and allow $U$ as large as $19s/48$ for arbitrary $p,q,r$.
+Theorem~\ref{thm:wide} replaces (H) by other congruences and allows $U$
+as large as $19s/48$ uniformly in $p,q,r$. These results leave the general
+conjecture open. In the companion note \emph{Two triangles with a common prime}
+we compare mixed differences at one fixed set of shifts. Here the two ends
+of an interval can be chosen independently.
 
-These are infinite families. For example, fix $p,q,r$ and any integer
-$U>E$ coprime to $m$. Take a prime $s>DU$ and primes $t>s$ with
-$Ut\equiv1\bmod ms$. Such primes exist by Dirichlet's theorem since
-$\gcd(U,ms)=1$.
-
-\topic{Why test neighbors?}
-\begin{center}
-\large $+\quad\underbrace{-\qquad -}_{-2}\quad +$
-\end{center}
-This sequence cancels in consecutive pairs, yet its middle interval
-sums to $-2$. Under (H) that kind of interior interval is itself a
-coefficient. We use only two nonzero contributions whenever possible.
-As $r$ varies, the possible orders of the relevant positions admit a
-finite description for fixed $p,q$. The full conjecture remains open.
-
-\newpage
-\topic{1. Extracting an interval}
+\clearpage
+\section{Extracting an interval}\label{sec:interval}
 Write $A=\Phi_m=\sum_{e=0}^D a_e X^e$ and $H=(1-X^m)/A$.
 Let $h_z$ denote the coefficient of $H$ at the least residue $[z]_m$,
 so $h_z=0$ for $E<[z]_m<m$. We have $h_0=1$,
 $a_{D-e}=a_e$, and $h_{E-z}=-h_z$ periodically.
 
-\textbf{Lemma.} Under (H), for $0\le i\le j<D$ and $h_{z-jU}\ne0$,
-the following sum is an actual coefficient of $F$:
+\begin{lemma} Under (H), for $0\le i\le j<D$ and $h_{z-jU}\ne0$,
+a coefficient of $F$ is given by
 \[
                   \sum_{e=i}^j a_e h_{z-eU}.                 \tag{1}
 \]
+\end{lemma}
+\begin{proof}
 Take $\alpha=[z-jU]_m$, $I=jU+\alpha$, $J=-iV$ and
 $\delta=(1-\sigma)D/2$. Its exponent is $N=\delta+It+Js$,
 with zero extension understood. Indeed $0\le\alpha\le E<U$,
@@ -91,8 +98,8 @@ $lt+ks+bst=xt+ys$ with $l,k,b\ge0$. Coprimality gives
 $l=x+ws$, $k=y-(w+b)t$ for an integer $w$. Nonnegativity forces
 $w\ge0$ and $w+b\le0$. Thus $b=w=0$, leaving exactly $i\le e\le j$.
 Now $h_y=1$ since $m\mid V$, proving (1).
+\end{proof}
 
-\topic{2. A test using consecutive support positions}
 An interval ending at $D$ and starting after zero can be reflected
 by $e\mapsto D-e$, $z\mapsto E+DU-z$, changing only the sign.
 The whole sum is zero since $A(X^U)H(X)=0$ modulo $X^m-1$ by
@@ -100,6 +107,47 @@ evaluation at the $m$th roots. Dropping zero terms at either end,
 flatness therefore bounds \emph{every} interval by one. In particular
 both $A,H$ must be flat by singletons.
 
+
+\subsection{The inequality at two cuts}
+For fixed $z$, put $b_e=a_eh_{z-eU}$ and $P_v=\sum_{0\le e<v} b_e$.
+Under (H) flatness forces
+\[
+ \max_{0\le v\le D+1}P_v-\min_{0\le v\le D+1}P_v
+   =\max_{0\le u<v\le D+1}|P_v-P_u|\le1.
+\]
+The two extreme values occur in some order, and the difference is an interval sum up to sign. Bounds $|P_v|\le1$ alone allow a spread of two.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.50cm]
+ \draw[black!40] (0,0)--(4,0);
+ \foreach \x/\y in {0/0,1/1,2/0,3/-1,4/0}{
+   \fill (\x,\y) circle (1.8pt);
+   \node[below,font=\small] at (\x,-1.37) {$P_{\x}$};}
+ \foreach \y in {-1,0,1} \node[left,font=\small] at (-.18,\y) {$\y$};
+ \draw[thick] (0,0)--(1,1) (3,-1)--(4,0);
+ \draw[rightink,very thick] (1,1)--(2,0)--(3,-1);
+ \foreach \x/\sg in {.5/+,1.5/-,2.5/-,3.5/+}
+   \node at (\x,1.84) {$\sg$};
+ \begin{scope}[shift={(6.3,1.3)},x=.85cm,y=.54cm]
+  \node at (-1.3,.85) {$u\backslash v$};
+  \foreach \i in {0,...,3}{
+   \node[font=\small] at (-.92,-\i) {$\i$};
+   \node[font=\small] at (\i,.85) {$\the\numexpr\i+1\relax$};
+   \foreach \j in {\i,...,3}
+   \draw[black!40] (\j-.5,-\i-.5) rectangle (\j+.5,-\i+.5);}
+  \fill[rightink!16] (1.5,-1.5) rectangle (2.5,-.5);
+  \foreach \u/\v/\s in {0/0/1,1/0/0,2/0/-1,3/0/0,1/1/-1,3/1/-1,2/2/-1,3/2/0,3/3/1}
+   \node[font=\small] at (\u,-\v) {$\s$};
+  \node[rightink] at (2,-1) {$\boldsymbol{-2}$};
+ \end{scope}
+\end{tikzpicture}
+\caption{For the illustrative sequence $+1,-1,-1,+1$ the two fixed pairs sum
+to zero. The triangular array gives every difference $P_v-P_u$.
+Its shaded entry is $P_3-P_1=-2$.}\label{fig:cuts}
+\end{figure}
+
+\clearpage
+\section{Consecutive support positions}\label{sec:consecutive}
 Set $v=[-U^{-1}]_m$. Sort the positions $[v b]_m$ for $b\in\operatorname{supp} H$
 around a circle. Two successive labels $b,b'$ with clockwise gap
 $d$ give a contradiction as soon as
@@ -109,8 +157,7 @@ $d$ give a contradiction as soon as
 Choose $z=b+iU$. The nonzero $h$ positions occur at a common translate
 of this circular list. Only the endpoints contribute on $[i,i+d]$.
 
-\newpage
-\topic{3. Two symbolic obstructions}
+\begin{proof}[Proof of Theorem~\ref{thm:symbolic}]
 Put $P=\Phi_{pq}$ and $C=(1-X^q)(1+\cdots+X^{p-1})$. Then
 \[
  A=P(X^r)/P(X),\quad H=P(X)C(X^r),\quad 1/P=C/(1-X^n).
@@ -118,7 +165,7 @@ Put $P=\Phi_{pq}$ and $C=(1-X^q)(1+\cdots+X^{p-1})$. Then
 If $r<q+p$, then $a_r=-2$ since $C_r=-1$, $r<n$ and $P_1=-1$.
 Equality $r=q+p$ is impossible. Hence assume $r>q+p$.
 
-\textbf{First case.} Taking $U$ to $-U$ in (1) just reflects the $h$
+\emph{First case.} Taking $U$ to $-U$ in (1) just reflects the $h$
 indices and negates the sum at a corresponding offset. As
 $Ut\equiv\sigma\bmod m$, we may use step $1$ for the first case of
 Theorem 1. Take $j=q$, $z=q+p$ and
@@ -131,7 +178,7 @@ in $\langle p,q\rangle$, by expanding $(1-X)(1-X^{pq})/((1-X^p)(1-X^q))$.
 Thus $P_{q+1}=-1$ unless $p\mid q+1$. In that exception $P_{q+1}=0$
 and $P_{q+2}=-1$. The interval sum is $-2$ in both cases.
 
-\textbf{Second case.} Suppose $r>g$. Change orientation so that
+\emph{Second case.} Suppose $r>g$. Change orientation so that
 $U\equiv 1+Kqr\bmod m$. Only $K\not\equiv0\bmod p$ remains.
 Choose $1\le d<p$ with $Kd\equiv1\bmod p$.
 There is a pair $P_b=1$, $P_{b+d}=-1$. Here are details.
@@ -148,10 +195,27 @@ Since $r>g$, the $r$-blocks of $H$ are disjoint. For $0\le w\le g$,
 $h_{w+cqr}$ is $P_w,-P_w,0$ according as $c\bmod p$ is $0,1$, or
 neither. On $[0,d]$ set $z=b+dU$. Reading backwards, the entries are
 $h_{b+lU}$ for $0\le l\le d$. Only $l=0,d$ survive, both $+1$.
-Since $a_0=\cdots=a_d=1$, this proves Theorem 1.
+Since $a_0=\cdots=a_d=1$, this completes the proof.
+\end{proof}
 
-\newpage
-\topic{4. Removing the upper bound on the third prime}
+\begin{example}
+Take $(p,q,r)=(5,11,53)$ under (H) with $U\equiv1\bmod m$. In the first
+case the interval is $[4,11]$, and $z=16$. The two factors and their product are
+\[
+\begin{array}{c|rrrrrrrr}
+ e&4&5&6&7&8&9&10&11\\\hline
+ a_e&1&0&0&0&0&0&0&-1\\
+ h_{16-e}&-1&0&1&0&0&0&-1&1\\\hline
+ a_e h_{16-e}&-1&0&0&0&0&0&0&-1
+\end{array}
+\]
+Thus the two nonzero terms of the product are neighbors even though the
+indices differ by seven.
+\end{example}
+\clearpage
+\section{Removing the upper bound on the third prime}
+\label{sec:orders}
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
 Assume $r\ge2n-1$ and set $x=[r]_n$, $y=[v]_n$.
 The periodic coefficients of $C$ are denoted $c_i$. Define
 \[
@@ -162,7 +226,7 @@ For $kr\le i<(k+1)r$, $a_i=T_{k,[i]_n}$ by the formula for $A$.
 Here $a_i$ is zero past degree $D$. Every residue occurs in each block.
 Any entry outside $\{0,\pm1\}$ suffices by the singleton test.
 
-\textbf{Lag table.} Otherwise record in $B(j,w)$ all nonzero signs of
+\emph{Lag table.} Otherwise record in $B(j,w)$ all nonzero signs of
 $T_{k,z}T_{k+j,z+w}$ with $k+j<g$. The table is empty if $j\ge g$.
 For a gap $d=jr+\ell$, $0\le\ell<r$, $w=[d]_n$, a desired sign is
 guaranteed for $a_i a_{i+d}$ if it occurs in
@@ -178,7 +242,7 @@ At least one of the two lengths is at least $n$, so in that part we can
 realize any required $z$. The two signs in the intersection may have
 different witnesses. A nonzero product automatically stays within $D$.
 
-\textbf{Classifying orders.} The support labels of $H$ are $b+cr$ with
+\emph{Classifying orders.} The support labels of $H$ are $b+cr$ with
 $P_b C_c\ne0$ and signs $P_b C_c$. In units of $r$ the sorted positions
 are the residues on a real circle of circumference $n$ given by
 \[
@@ -197,8 +261,29 @@ and $w=[y(b'-b+(c'-c)x)]_n$. If (3) contains the product of the label
 signs, (2) settles the entire interval. The computation may include
 unrealizable combinations of $x,y,\theta$, which is harmless.
 
-\newpage
-\topic{5. Exhaustion and independent checks}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=.76cm]
+ \fill[leftink!9] (0,0) rectangle (7,1);
+ \fill[rightink!10] (7,0) rectangle (11,1);
+ \draw (0,0) rectangle (11,1);
+ \draw (7,0)--(7,1);
+ \node[leftink] at (3.5,.5) {no carry, block $k+j$};
+ \node[rightink] at (9,.5) {carry to $k+j+1$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (7,0) {$r-\ell$};
+ \node[below] at (11,0) {$r$};
+ \draw[<->] (0,1.38)--(7,1.38) node[midway,above] {$r-\ell$ positions};
+ \draw[<->] (7,1.38)--(11,1.38) node[midway,above] {$\ell$ positions};
+\end{tikzpicture}
+\caption{Where can $i$ start inside its block? Adding $d=jr+\ell$
+crosses one extra boundary exactly in the part on the right. As
+$r\ge2n-1$, the longer part contains at least $n$ consecutive positions.
+This is the reason for the intersection in (3).}
+\end{figure}
+
+\clearpage
+\emph{Exhaustion.}
 The program \texttt{sweep.cpp} uses all units $x,y\bmod n$.
 For each $x$ passing the singleton test it checks $n\sum_{j=1}^{g}\varphi(j)$
 open intervals per $y$. For consecutive fractions $a/b<c/d$ it uses
@@ -227,9 +312,10 @@ $p$&$q$&Small $r$&Surviving $x$&Open intervals tested&Unresolved\\
 For $q<r<2n-1$, \texttt{small.py} builds both polynomials from the
 divisor product. Singletons eliminate 194 of the 195 triples. For
 $(5,11,53)$ it verifies (2) directly for all $2,080$ units and checks
-each actual interval sum. This completes the computer-assisted proof.
+each actual interval sum.
+\end{proof}
 
-\topic{An example below the previous cutoff}
+\subsection{A coefficient below the earlier cutoff}
 For $(p,q,r,s,t)=(5,19,191,248238197,255423027941)$ take
 $(U,V)=(18146,18671205)$. Here $Ut-Vs=1$ and
 $t<ms-\varphi(ms)$. The interval $[95,214]$ yields
@@ -240,21 +326,21 @@ For each of 30 examples \texttt{examples.py} checks primality and
 recomputes this type of coefficient by enumerating $e+lt+ks=N$
 directly for every supported $e$, using $N<st$.
 
-\topic{Scope of the proof}
+\subsection{Scope of the proof}
 The two-cut identity follows the method in \texttt{notes/quinary-not-flat},
 section \emph{Two cuts determine the full coefficient set}.
 The Lean file \texttt{Neighbor.lean} checks the uniqueness calculation
-on page 2 and the step-one interval on page 3. The extraction,
+in Section~\ref{sec:interval} and the step-one interval in Section~\ref{sec:consecutive} under the names \texttt{Quinary.Neighbor.isolate} and \texttt{Quinary.Neighbor.interval}. The extraction,
 the second symbolic case and the classifications are paper or
 computer-assisted arguments. Outside (H), either a cut may be inaccessible
 or a second varying weight $h_{J+eV}$ can change the signs.
 
-\newpage
-\topic{6. A wider interval with a single correction}
+\clearpage
+\section{A wider interval with a single correction}
 We now drop (H). Keep $5\le p<q<r<s<t$ prime, with $m,D,E,A,H$
 as before. Extend $a_e$ by zero outside $[0,D]$.
 
-\textbf{Theorem 3 (symbolic).} Suppose positive integers $U,V$ satisfy
+\begin{theorem}\label{thm:wide} Suppose positive integers $U,V$ satisfy
 \[
  Ut-Vs=1,\qquad U\equiv V\equiv1\pmod m,\qquad
  DU\le(m-2E+1)s.                                             \tag{4}
@@ -266,9 +352,10 @@ Write $s=LU+R$ with $0\le R<U$. For $0\le j\le\min(p-2,L-1)$,
 In particular, flatness requires $m\mid R$ and a positive coefficient
 of $A$ at every index from $L+1$ through $L+\min(p-1,L)$.
 
-\textbf{Proof.} We have $U<s$ since $m-2E+1=D-E+1<D$.
+\end{theorem}
+\begin{proof} We have $U<s$ since $m-2E+1=D-E+1<D$.
 Thus $Ut+j<st$. For each $e$ the reciprocal indices in the coefficient
-expansion on page 2 are exactly
+expansion in Section~\ref{sec:interval} are exactly
 \[
  l=(1+j-e)U+ws,\qquad k=(e-j)V-wt
 \]
@@ -293,9 +380,42 @@ $(L+1)V-t=((U-R)V-1)/U\ge0$.
 Their sum is zero modulo $m$. Since $2E<m$, both residues must
 be zero for a nonzero contribution. This happens precisely when
 $m\mid R$, proving (5).
+\end{proof}
 
-\newpage
-\topic{7. A uniform supply of classes for arbitrary first primes}
+\begin{corollary}\label{cor:forced}
+Under the hypotheses of Theorem~\ref{thm:wide}, if $(p+1)/2\le L\le p-1$, then $F$ has a coefficient equal to $-2$ even when $m\mid R$.
+\end{corollary}
+\begin{proof}
+Take $j=p-L-1$. Then $0\le j\le\min(p-2,L-1)$. The correction in (5) involves $a_p=0$, since through degree $p$ the polynomial $A$ agrees with $(1-X^p)/(1-X)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[c]{.47\linewidth}\centering
+\begin{tikzpicture}[x=1.6cm,y=1.04cm]
+ \fill[leftink!7] (0,0)--(2,0)--(0,2)--cycle;
+ \fill[leftink!20] (0,0) rectangle (1,1);
+ \draw[thick,leftink] (0,0) rectangle (1,1);
+ \draw[leftink] (0,2)--(2,0);
+ \draw[thick,dashed,rightink] (0,2.37)--(2.37,0);
+ \draw[->] (0,0)--(2.75,0) node[right] {$[l]_m$};
+ \draw[->] (0,0)--(0,2.75) node[above] {$[k]_m$};
+ \foreach \x/\lab in {1/E,2/2E}{
+  \node[below,font=\small] at (\x,0) {$\lab$};
+  \node[left,font=\small] at (0,\x) {$\lab$};}
+ \node[below left] at (0,0) {$0$};
+ \node[align=center,font=\small,leftink] at (.5,.51) {support};
+ \draw[rightink,<-] (1.12,1.25)--(2.35,1.97) node[right] {sum $2E+1$};
+ \draw[leftink,<-] (1.32,.68)--(2.65,1.04) node[right] {sum $2E$};
+\end{tikzpicture}
+\end{minipage}\hfill\begin{minipage}[c]{.49\linewidth}
+\caption{A nonzero product $h_lh_k$ must lie in the square inside the triangle.
+For $w\ge2$ the sum of the residues is at least $2E+1$.
+For $w=1$ the only possible point is the origin. The gap is exaggerated.}
+\end{minipage}
+\end{figure}
+\clearpage
+\section{Counting excluded residue classes}
 The last inequality in (4) holds whenever $U\le19s/48$ because
 \[
  \frac{D}{m}\ge\frac45\frac67\frac{10}{11}=\frac{48}{77},
@@ -304,7 +424,7 @@ The last inequality in (4) holds whenever $U\le19s/48$ because
 The divisibility condition in (5) is simple to test before choosing $t$.
 Indeed $R\equiv s-L\bmod m$.
 
-\textbf{Corollary.} Fix the first four primes with $\gcd(s+1,m)=1$.
+\begin{corollary} Fix the first four primes with $\gcd(s+1,m)=1$.
 Among classes $t\equiv s+1\bmod m$ at least
 \[
   \boxed{\left\lfloor\left(\frac5{16}-\frac1m\right)\frac{s}{m}\right\rfloor}
@@ -313,7 +433,8 @@ distinct reduced classes modulo $ms$ give a coefficient $-2$ for
 every prime representative $t>s$. In particular this count is at
 least $\lfloor s/(4m)\rfloor$.
 
-\textbf{Proof.} For $s<m$ the bound is zero. For $s>m$, choose
+\end{corollary}
+\begin{proof} For $s<m$ the bound is zero. For $s>m$, choose
 $U\equiv1\bmod m$ in $(s/m,19s/48]$. Here $2\le L<m$.
 At most one value $L\equiv s\bmod m$ must be removed. Its interval
 $(s/(L+1),s/L]$ has length at most $s/12$ for $L\ge3$,
@@ -334,11 +455,12 @@ theorem and $0<U<s$. For any prime representative $t>s$,
 $V=(Ut-1)/s$ is positive and $V\equiv1\bmod m$, as required.
 Dirichlet's theorem supplies infinitely many primes in each class.
 
-\topic{Checking the exception}
+\end{proof}
+\subsection{Checking the exception}
 For $(p,q,r,s,t)=(5,7,11,1543,1782169)$, take $U=386$,
 $V=445831$. Then $L=3$ and $R=385=m$. Since $a_4=1$ and $a_5=0$,
 the first value in (5) is $-1$ and the next is $-2$.
 The script \texttt{wide.py} verifies (5) directly for eight examples,
-with and without the correction. Theorem 3 and the corollary are
+with and without the correction. Theorem~\ref{thm:wide} and both corollaries are
 paper proofs independent of the interval enumeration.
 \end{document}

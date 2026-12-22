@@ -1,6 +1,10 @@
-# Neighboring supports in quinary cyclotomics
+# Neighboring support positions in quinary cyclotomic polynomials
 
 [Seven-page note](quinary-neighbors.pdf) · [TeX](quinary-neighbors.tex) · [Two Lean lemmas](../../lean/Math/NumberTheory/Cyclotomic/Quinary/Neighbor.lean) · [Verification code](code/)
+
+[Companion paper on the triangle inequality for mixed differences](../quinary-triangles/quinary-triangles.pdf)
+
+The diagram on page 2 shows how a coefficient of magnitude two can escape a test of fixed pairs. Page 4 shows which block contains the second endpoint. The support diagram on page 6 explains why only one correction can survive.
 
 Let $5\le p<q<r<s<t$ be primes. Put $m=pqr$, $D=\varphi(m)$ and $E=m-D$.
 
