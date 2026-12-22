@@ -1,15 +1,8 @@
-\section{Five primes: no flat polynomial for $t\equiv\pm1\pmod{pqrs}$}\label{sec:pmone}
+\section{Five primes: the last three families, and the proof of Theorem~\ref{thm:pmone}}\label{sec:pmone}
 
 Section~\ref{sec:tall} left the families (A$_1$), (B) and (C) of classes of $s$ modulo $pqr$.
-This section removes all three, for every $p\ge3$. With the earlier sections it gives the
-whole family.
-
-\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Quinary.exists\_coeff\_two\_of\_pm\_one}, \texttt{Column.not\_flat\_five}]\label{thm:pmone}
-Let $3\le p<q<r<s$ be primes and $t$ a prime with $t\equiv\pm1\pmod{pqrs}$. Then
-$\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
-\end{theorem}
-
-There is no condition on $q$, $r$ or $s$. The notation is that of
+This section removes all three, for every $p\ge3$. With the earlier sections this proves
+Theorem~\ref{thm:pmone}. The notation is that of
 Sections~\ref{sec:chain} and~\ref{sec:tall}: $m=pqr$, $n=pq$, $g=(p-1)(q-1)$,
 $r\equiv\varepsilon\pmod n$ with $\varepsilon=\pm1$, $d(e)=e$ for $\varepsilon=1$ and
 $d(e)=g+1-e$ for $\varepsilon=-1$, and $Q_c(Y)$ is the entry in row $c$ and column
@@ -88,7 +81,8 @@ $d(\theta)\le d(1)+q-p+1$, so $c>r-d(1)$: these entries are $0$.
 
 In (A$_1$) either $(p-1)N\le r+1$, or $jN=r\pm1$ with $2\le j\le p-2$, or $N=r-1$. The first
 two give $2N\le r+1$, and the last is $v=1$, the class $s\equiv\pm1\pmod{pqr}$, which is closed by
-\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}. So
+Theorem~\ref{thm:sone}
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}). So
 family~(A) is gone, and with it the case $\varepsilon=1$:
 
 \begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Top.lean}{Column.of\_flat\_five\_top}, \texttt{covered\_top}]\label{cor:covered-top}
@@ -173,8 +167,8 @@ in the row $2$ for $p\ge5$ are in the unpublished notes of a model of OpenAI cit
 Section~\ref{sec:strip}, which assume $p\ge5$. The half turn, the range $2N\le r+1$ of
 Theorem~\ref{thm:top}, which contains the class $v=(r+\varepsilon)/2$ for $p=3$, the three
 rows for $p=3$ in Theorem~\ref{thm:bc} and the Lean proofs are ours. Elder \cite{Elder}
-proved Theorem~\ref{thm:pmone} for the extension of Kaplan's flat family, that is for
-$q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. We did not find the
+proved Theorem~\ref{thm:pmone} for $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$ (his
+Theorem~50); this contains the extension of the flat family of order four. We did not find the
 statement for all $q$, $r$, $s$ in the literature (Elder~\cite{Elder}, Kaplan~\cite{Kaplan},
 the survey~\cite{Sanna}).
 
@@ -193,7 +187,7 @@ $\psi_{pqrs}$ itself: all $82$ are $2$ or $-2$.
 \begin{remark}[what is left]\label{rem:left-pmone}
 Elder's Conjecture~8 says that no $\Phi_{pqrst}$ is flat. Theorem~\ref{thm:pmone} proves it
 for $t\equiv\pm1\pmod{pqrs}$. For the other classes of $t$ modulo $pqrs$ there is no argument
-here: every step above starts from the transfer of Section~\ref{sec:transfer}, which turns a
-coefficient of $\Phi_{pqrst}$ into a short sum of the base $pqrs$ and needs
-$t\equiv\pm1\pmod{pqrs}$.
+here: every step above starts from \eqref{eq:short}, which turns a coefficient of
+$\Phi_{pqrst}$ into a short sum of the base $pqrs$ and needs $t\equiv\pm1\pmod{pqrs}$.
+Section~\ref{sec:open} says what is known there.
 \end{remark}
