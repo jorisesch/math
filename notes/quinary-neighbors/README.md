@@ -1,6 +1,6 @@
 # Neighboring supports in quinary cyclotomics
 
-[Five-page note](quinary-neighbors.pdf) · [TeX](quinary-neighbors.tex) · [Two Lean lemmas](../../lean/Math/NumberTheory/Cyclotomic/Quinary/Neighbor.lean) · [Verification code](code/)
+[Seven-page note](quinary-neighbors.pdf) · [TeX](quinary-neighbors.tex) · [Two Lean lemmas](../../lean/Math/NumberTheory/Cyclotomic/Quinary/Neighbor.lean) · [Verification code](code/)
 
 Let $5\le p<q<r<s<t$ be primes. Put $m=pqr$, $D=\varphi(m)$ and $E=m-D$.
 
@@ -17,6 +17,8 @@ These conditions let us read every interior interval of a signed sequence, up to
 ## A separate result with a wider range
 
 Theorem 3 on pages 6–7 assumes $Ut-Vs=1$, $U\equiv V\equiv1\pmod m$ and $DU\le(m-2E+1)s$. This allows $U\le 19s/48$ uniformly. When $s=LU+R$ with $0\le R<U$, the coefficient at $Ut$ is $-2$ unless $m$ divides $R$. The note proves the exact correction and treats several consecutive coefficients.
+
+**When the correction cannot save flatness.** Under Theorem 3, if $(p+1)/2\le L\le p-1$, take $j=p-L-1$. This gives $0\le j\le\min(p-2,L-1)$. The correction involves $[X^p]\Phi_m=0$ because the expansion through degree $p$ agrees with $(1-X^p)/(1-X)$. Thus the coefficient at $Ut+j$ is $-2$ even when $m\mid R$.
 
 For any $p,q,r,s$ as above with $\gcd(s+1,m)=1$, this excludes at least $\lfloor s/(16m)\rfloor$ distinct reduced classes of $t$ modulo $ms$, all with $t\equiv s+1\pmod m$. This is a paper proof.
 
