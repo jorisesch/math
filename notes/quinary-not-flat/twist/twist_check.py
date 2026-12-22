@@ -17,6 +17,19 @@ with exact integers.
   3. 3 * 5 * 1021 * 8161 * 379343: no relation s*beta - t*gamma = lam, 0 < |lam| <= D, has
      both beta and gamma in the difference set of the support of h, so the polynomial is
      flat below degree st; its coefficient at the degree 7734484687 is -2.
+  4. the base pq: for g = phi(pq) < r, h = Phi_pq(x) * C(x^r) with C = (1 - x^pq)/Phi_pq, and
+     for a twist tau that is generic modulo r (no 1 <= e <= g with e*tau within g of a
+     multiple of r) every sum T_tau(y, K, beta) = sum_{j <= K} h(j) a_m(y - j) h(beta - j*tau)
+     has all its nonzero terms at one e:
+        T = P(e) P(c) sum_alpha C(alpha) C(a0 - alpha*tau) a_m(y - e - alpha*r),
+     beta - e*tau = r*a0 + c modulo m, 0 <= c <= g (indices of C modulo pq);
+  5. the family: r + D < s, m <= l, t = s*l + 1 or s*l - 1 prime, l generic modulo r and
+     l = +-(q + c) modulo pq with |c| < p: the coefficient at the degree of the theorem is
+     2 or -2, with the predicted sign;
+  6. the finite problem in the base pq: for each class rho of r modulo pq whose table
+     a[k][nu] = a_m(k*r + nu) has height 1, the twists t0 modulo pq for which every sum
+        sum_{alpha <= A} C(alpha) C(a0 - alpha*t0) a[k - alpha][nu]
+     is -1, 0 or 1 (windows at any position included).
 Usage: twist_check.py
 """
 import itertools
@@ -88,6 +101,76 @@ def coefficient(m, D, am, inv, s, t, N):
     return sum(v * w(N - n) for n, v in enumerate(am) if v)
 
 
+def two_prime(p, q):
+    """n = pq, g = phi(n), P = Phi_pq and C = (1 - x^n)/Phi_pq (one period)."""
+    n, g = p * q, (p - 1) * (q - 1)
+    P = series([p, q], g + 1)
+    C = [0] * n
+    for a in range(p):
+        C[a] = 1
+    for a in range(q, q + p):
+        C[a] = -1
+    return n, g, P, C
+
+
+def fast_base(p, q, r):
+    """The same as base(p, q, r) for phi(pq) < r, from h = Phi_pq(x) * C(x^r)."""
+    n, g, P, C = two_prime(p, q)
+    assert g < r
+    m, D = n * r, g * (r - 1)
+    inv = [0] * m
+    for al in range(n):
+        if C[al]:
+            for e in range(g + 1):
+                inv[al * r + e] = C[al] * P[e]
+    return m, D, series([p, q, r], D + 1), inv
+
+
+def generic(l, r, g):
+    return all(min((e * l) % r, (-e * l) % r) > g for e in range(1, g + 1))
+
+
+def low_twists(p, q, rho):
+    """Height of the table a[k][nu], and the twists whose sums all stay in {-1, 0, 1}."""
+    n, g, P, C = two_prime(p, q)
+    rows = []
+    for k in range(g + 1):
+        row = [sum(P[i] * C[(nu + (k - i) * rho) % n] for i in range(k + 1) if P[i])
+               for nu in range(n)]
+        rows.append([(nu, v) for nu, v in enumerate(row) if v])
+    height = max(abs(v) for row in rows for _, v in row)
+    if height > 1:
+        return height, None
+    quiet = []
+    for t0 in range(1, n):
+        found = False
+        for k in range(n + g + 1):
+            acc = {}
+            for al in range(max(0, k - g), k + 1):
+                ca = C[al % n]
+                if ca == 0:
+                    continue
+                for a0 in range(n):
+                    w = ca * C[(a0 - al * t0) % n]
+                    if w == 0:
+                        continue
+                    for nu, v in rows[k - al]:
+                        x = acc.get((a0, nu), 0) + w * v
+                        acc[(a0, nu)] = x
+                        if abs(x) >= 2:
+                            found = True
+                            break
+                    if found:
+                        break
+                if found:
+                    break
+            if found:
+                break
+        if not found:
+            quiet.append(t0)
+    return height, quiet
+
+
 def main():
     bad = 0
 
@@ -155,6 +238,92 @@ def main():
           f" t mod pqrs = {t % (m * s)} (not 1 or {m * s - 1});"
           f" coefficient at 7734484687 (st = {s * t}): {high}")
     bad += meet != 0 or high != -2
+
+    # 4. generic twists: all nonzero terms of a sum sit at one e
+    for tup in [(3, 5, 11), (3, 5, 29), (3, 7, 17)]:
+        bad += base(*tup) != fast_base(*tup)
+    rng = random.Random(2)
+    cases = nonzero = bad4 = 0
+    for (p, q, r) in [(3, 5, 151), (3, 7, 307), (5, 7, 1181)]:
+        n, g, P, C = two_prime(p, q)
+        m, D, am, inv = fast_base(p, q, r)
+        a = lambda j: am[j] if 0 <= j <= D else 0
+        supp = [i for i in range(m) if inv[i]]
+        for _ in range(400):
+            tau = rng.randrange(1, m)
+            while not generic(tau, r, g):
+                tau = rng.randrange(1, m)
+            y = rng.randrange(D + 1)
+            K = rng.randrange(y + 1)
+            beta = (rng.choice(supp) + rng.choice(supp) * tau) % m
+            direct = sum(inv[j] * am[y - j] * inv[(beta - j * tau) % m]
+                         for j in range(K + 1) if inv[j] and am[y - j])
+            want = used = 0
+            for e in range(g + 1):
+                c = (beta - e * tau) % r
+                if P[e] == 0 or c > g or P[c] == 0:
+                    continue
+                a0 = ((beta - e * tau - c) % m) // r
+                part = sum(C[al] * C[(a0 - al * tau) % n] * a(y - e - al * r)
+                           for al in range(n) if C[al] and al * r + e <= K)
+                used += part != 0
+                want += P[e] * P[c] * part
+            cases += 1
+            nonzero += direct != 0
+            bad4 += direct != want or used > 1
+    print(f"4. generic twists, bases 3*5*151, 3*7*307, 5*7*1181: {cases} sums"
+          f" ({nonzero} nonzero), mismatches: {bad4}")
+    bad += bad4
+
+    # 5. the family l = +-(q + c) modulo pq, l generic modulo r
+    cases = bad5 = 0
+    for (p, q, r) in [(3, 5, 151), (3, 7, 307), (5, 7, 1181)]:
+        n, g, P, C = two_prime(p, q)
+        m, D, am, inv = fast_base(p, q, r)
+        s = r + D + 1
+        while not is_prime(s):
+            s += 1
+        n0 = next(x for x in range(p) if C[(r + x) % n] == 0)
+        assert am[n0] == 1 and am[r + n0] == -1
+        family = {(sg * (q + c)) % n for sg in (1, -1) for c in range(1 - p, p)}
+        for sign in (1, -1):
+            found, l = 0, m - 1
+            while found < 12:
+                l += 1
+                t = s * l + sign
+                if l % n not in family or not generic(l, r, g) or not is_prime(t):
+                    continue
+                found += 1
+                a0 = next(x for x in range(n) if C[x] and C[(x - l) % n] == -C[x])
+                beta0 = next(b for b in range(r * l, (r + 1) * l) if b % m == (r * a0) % m)
+                N = s * beta0 + (r + n0 if sign == 1 else n0)
+                assert N < t * (s - D)
+                want = sign * (C[(a0 - l) % n] - C[a0])
+                cases += 1
+                bad5 += abs(want) != 2 or coefficient(m, D, am, inv, s, t, N) != want
+    print(f"5. the family: {cases} primes t = s*l +- 1 with l at least pqr,"
+          f" coefficient 2 or -2 at the degree of the theorem, mismatches: {bad5}")
+    bad += bad5
+
+    # 6. the finite problem in the base pq
+    expected = {(3, 11): [3, 15, 18, 30], (3, 13): [3, 9, 18, 21, 30, 36]}
+    lines = []
+    for (p, q) in [(3, 5), (3, 7), (5, 7), (3, 11), (5, 11), (3, 13), (5, 13), (7, 11)]:
+        n = p * q
+        flat = 0
+        for rho in range(1, n):
+            if rho % p == 0 or rho % q == 0:
+                continue
+            height, quiet = low_twists(p, q, rho)
+            if height > 1:
+                continue
+            flat += 1
+            want = expected.get((p, q), []) if rho in (1, n - 1) else []
+            bad += quiet != want
+        lines.append(f"{p}*{q}: {flat} classes of r")
+    print("6. base pq, classes of r with a table of height 1: " + ", ".join(lines)
+          + "; twists with no sum of size 2: only for 3*11 (3, 15, 18, 30) and"
+          " 3*13 (3, 9, 18, 21, 30, 36), at r = +-1 modulo pq")
 
     print("all checks passed" if bad == 0 else f"FAILED: {bad}")
     return 1 if bad else 0
