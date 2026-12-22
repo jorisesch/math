@@ -36,14 +36,13 @@ class $s\equiv\pm1\pmod{pqr}$ lies in~(A) for $\varepsilon=1$ and in~(C) for
 $\varepsilon=-1$; it is closed, for all $p\ge3$, by
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}.
 Section~\ref{sec:tall} removes family~(A) for $h\ge1$, and for $h=0$ below a top slice.
-Nothing is proved for the other classes of the three families.
+Section~\ref{sec:pmone} removes the rest of the three families.
 
 \medskip\noindent\emph{Credit.} For $p\ge5$ the unpublished notes of a model of OpenAI cited
 in Section~\ref{sec:strip} give a table of sums of two shifted entries with value $\pm2$ for
 the classes outside~(A), and further sums for the three families. The form as a chain, the
-exact rows in which it holds, the case $p=3$ and the Lean proof are ours. Of the three
-families only a part of (A) is in Lean (Section~\ref{sec:tall}); see
-Remark~\ref{rem:left-last}.
+exact rows in which it holds, the case $p=3$ and the Lean proof are ours. The three
+families are the subject of Sections~\ref{sec:tall} and~\ref{sec:pmone}.
 
 \begin{proposition}[sums of two shifted entries; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Pair.lean}{Column.short\_pair}, \texttt{pair\_of\_flat}]\label{prop:pair-rows}
 Let $m\ge2$ and let $s$ be a prime not dividing $m$. Let $y_0<\min(s,m)$,
@@ -154,16 +153,9 @@ and $21$ of the $28$ of (C).
 \end{remark}
 
 \begin{remark}[what is left]\label{rem:left-last}
-In the family $t\equiv\pm1\pmod{pqrs}$ the three families (A), (B), (C) of
-Theorem~\ref{thm:last} are left, without the class $s\equiv\pm1\pmod{pqr}$. The pair at $pr$
-cannot remove them: in the check above all classes of (A) and (B) and most of (C) pass it.
-For $p\ge5$ the notes of a model of OpenAI give sums of two or more shifted entries for the
-three families, on paper. We recomputed those sums for four triples with $p\in\{5,7\}$ and
-found the stated value $\pm2$ in every class. For $p=3$ their sums fail in (B), in (C) and in
-two classes of (A), $w=r+1$ and $w=(r+\varepsilon)/2$. Numerically, for six triples with
-$p=3$, sums of the same kind with at most two shifts reach $\pm2$ in all of these classes
-except $w=(r+\varepsilon)/2$, for which we know no witness. Section~\ref{sec:tall} proves the
-case $h\ge1$ of (A) in Lean, for all $p\ge3$, which includes $w=r+1$ for $p=3$, and the case
-$h=0$ below a top slice. The rest is not in Lean. For $t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no
-argument at all.
+After this section the three families (A), (B), (C) of Theorem~\ref{thm:last} are left in
+the family $t\equiv\pm1\pmod{pqrs}$, without the class $s\equiv\pm1\pmod{pqr}$. The pair at
+$pr$ cannot remove them: in the check above all classes of (A) and (B) and most of (C) pass
+it. Sections~\ref{sec:tall} and~\ref{sec:pmone} remove them with other rows and with sums of
+more than two entries, for every $p\ge3$, in Lean.
 \end{remark}

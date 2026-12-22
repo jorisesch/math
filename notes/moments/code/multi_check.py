@@ -21,8 +21,8 @@ Checked here, with exact integers:
   5. the theorem (Lean: no_cross): for r = +-1 mod pq, g < r, 0 < v < r, N = r - v a multiple
      of pq and 2 <= k < p with (k - 1)N < r - 1 and r + 1 < kN: in the row c = kN + 1 - d(1)
      the columns (p - i)r + iN, 0 <= i <= k, have the entries 1, 0, ..., 0, 1;
-  6. not proved (remark "what is left"): for every v > 1 with pq | r - v, some row has
-     sum_{j<p} Q_c(jv) - sum_{q<=j<q+p} Q_c(jv) = -2.
+  6. an observation (the theorem for this family is checked in pmone_check.py): for every
+     v > 1 with pq | r - v, some row has sum_{j<p} Q_c(jv) - sum_{q<=j<q+p} Q_c(jv) = -2.
 Usage: multi_check.py
 """
 import random
@@ -178,7 +178,7 @@ def check_left():
                     T[c] += a[j] * col[c]
             assert min(T[1:]) == -2 and max(T[1:]) <= 1, (p, q, r, v, min(T), max(T))
             classes += 1
-    print("6. not proved: %d classes v > 1 with pq | r - v of %d triples; each has a row in "
+    print("6. observation: %d classes v > 1 with pq | r - v of %d triples; each has a row in "
           "which the 2p columns sum to -2" % (classes, len(LEFT)))
 
 

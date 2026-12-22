@@ -2,7 +2,8 @@
 
 Section~\ref{sec:chain} left three families of classes of $s$ modulo $pqr$. This section
 adds sums of more than two shifted entries of a row, for every base, and with them removes
-family~(A) for $h\ge1$, and for $h=0$ all of it but a top slice and a few single classes. The notation is that of Section~\ref{sec:chain}: $n=pq$,
+family~(A) for $h\ge1$, and for $h=0$ all of it but a top slice and a few single classes;
+Section~\ref{sec:pmone} removes the rest. The notation is that of Section~\ref{sec:chain}: $n=pq$,
 $g=(p-1)(q-1)$, $r\equiv\varepsilon\pmod n$ with $\varepsilon=\pm1$, and $d(e)=e$ for
 $\varepsilon=1$, $d(e)=g+1-e$ for $\varepsilon=-1$.
 
@@ -194,16 +195,7 @@ entries $1,0,\dots,0,1$ in the row $kN+1-d(1)$.
 \end{remark}
 
 \begin{remark}[what is left]\label{rem:left-tall}
-In the family $t\equiv\pm1\pmod{pqrs}$ the families (A$_1$) of
-Corollary~\ref{cor:covered-cross} and (B), (C) of Corollary~\ref{cor:covered-tall} are left,
-without the class $s\equiv\pm1\pmod{pqr}$. For $p\ge5$ the notes of a model of OpenAI give
-sums of several shifted entries for them, on paper. We recomputed those sums for four triples
-with $p\in\{5,7\}$ and found the stated value $\pm2$ in every class. For $p=3$ their sums fail
-in (B), in (C) and in the class $v=(r+\varepsilon)/2$ of (A$_1$). Numerically, for six triples
-with $p=3$, sums of the same kind with at most two shifts reach $\pm2$ in (B) and (C). For
-(A$_1$), \texttt{code/multi\_check.py} finds, in all $56$ classes $v>1$ of (A$_0$) for $16$ triples with
-$p\in\{3,5,7\}$, $v=(r+\varepsilon)/2$ included, a row in which the $2p$ columns $jv$,
-$0\le j<p$ and $q\le j<q+p$, with their weights $a_{pqr}(j)=\pm1$, sum to $-2$. So sums of
-$q+p-1$ shifts may close (A$_1$) for all $p\ge3$; that is not proved. None of this is in Lean. For $t\not\equiv\pm1\pmod{pqrs}$, which is most of
-Elder's conjecture, there is no argument at all.
+After this section the families (A$_1$) of Corollary~\ref{cor:covered-cross} and (B), (C) of
+Corollary~\ref{cor:covered-tall} are left in the family $t\equiv\pm1\pmod{pqrs}$.
+Section~\ref{sec:pmone} removes all three, for every $p\ge3$, in Lean.
 \end{remark}
