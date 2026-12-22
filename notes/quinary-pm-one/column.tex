@@ -2,7 +2,7 @@
 
 The argument of Section~\ref{sec:strip} does not need $s<(p+1)r$. This section runs it for
 every $s$ between $pr$ and $qr$, again with no condition on $q$ or $r$. Inside the family
-$t\equiv\pm1\pmod{pqrs}$ this leaves $s>qr$ with $r\equiv\pm1\pmod{pq}$ and
+$t\equiv\pm1\pmod{pqrs}$ this leaves $qr<s$ with $r\equiv\pm1\pmod{pq}$ and
 $q\equiv-1\pmod p$. Section~\ref{sec:groups} goes on to $(p-1)qr$;
 Figure~\ref{fig:coverage} there shows the split.
 
@@ -15,7 +15,7 @@ $t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute valu
 Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
 has a coefficient of absolute value at least $2$, or
 \[
-  s>qr,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
+  qr<s,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
 \]
 \end{corollary}
 
@@ -31,12 +31,12 @@ $pqr$. Then $R_z(c)<0$ for some $0<c\le z$.
 \end{theorem}
 
 Theorem~\ref{thm:wide} is the case $z=s$: for a flat $\Phi_{pqrst}$ with
-$t\equiv\pm1\pmod{pqrs}$ we have $r>(p-1)q>g$ by Theorem~\ref{thm:transfer} and $R_s\ge0$ by
+$t\equiv\pm1\pmod{pqrs}$ we have $g<(p-1)q<r$ by Theorem~\ref{thm:transfer} and $0\le R_s$ by
 Proposition~\ref{prop:short-at}. Only the standard Lean axioms are used. The theorem and its
 proof are ours; the credit paragraph of Section~\ref{sec:strip} applies here too.
 
 \begin{proposition}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Column.lean}{Column.apqr\_all}, \texttt{R\_eq'}]\label{prop:R-all}
-For every $i\ge0$, $a_{pqr}(i)=\sum_{l\le i/r}b_l\,c_{i-lr}$. Let $g<r$ and $pr\le z<qr$ with
+For every $0\le i$, $a_{pqr}(i)=\sum_{l\le i/r}b_l\,c_{i-lr}$. Let $g<r$ and $pr\le z<qr$ with
 $r\nmid z$. For $x=z-c_0r$ with $0\le c_0<p$ and $1\le d\le g$,
 \[
   R_z(x+1-d)=-\sum_{l\le x/r}b_l\,W_{x-lr}(d).
@@ -50,7 +50,7 @@ $1-x^r+x^{pr}$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:column}]
-Assume $R_z\ge0$. Put $h=\lfloor z/r\rfloor$, so $p\le h<q$, and $\Lambda_k=\Lambda(z-kr)$ for
+Assume $0\le R_z$. Put $h=\lfloor z/r\rfloor$, so $p\le h<q$, and $\Lambda_k=\Lambda(z-kr)$ for
 $0\le k\le h$. Summing Proposition~\ref{prop:R-all} over $1\le d\le g$ with~\eqref{eq:lam}
 gives, for every $c<p$,
 \[
@@ -72,13 +72,13 @@ $h<q$, at most one $z-kr$ with $k\le h$ is divisible by $q$.
 
 \emph{Case 1: some $z-kr$ with $k\equiv A$ is divisible by $q$.} Let $u$ and $w$ be the number
 of $k\le h$ in the classes $A$ and $A-1$, less one each. Then $\sigma(A)\le-g+u(p-1)$ and
-$\sigma(A-1)\ge-(w+1)$, with $pu\le q-2$ and $pw\le q-1$. So
+$-(w+1)\le\sigma(A-1)$, with $pu\le q-2$ and $pw\le q-1$. So
 $\sigma(A)-\sigma(A-1)\le-g+u(p-1)+w+1<0$, against $(*)$.
 
-\emph{Case 2: no such $k$.} Then every term of $\sigma(A)$ is $p-1$, so $\sigma(A)\ge p-1$, and
-by $(*)$ every $\sigma(c)$ with $0\le c<p$ is at least $p-2\ge1$. A class $c\ne A$ with
-$\sigma(c)>0$ contains a $k$ with $q\mid z-kr$. There are two classes other than $A$, because
-$p\ge3$, and only one such $k$.
+\emph{Case 2: no such $k$.} Then every term of $\sigma(A)$ is $p-1$, so $p-1\le\sigma(A)$, and
+by $(*)$ every $\sigma(c)$ with $0\le c<p$ is at least $1\le p-2$. A class $c\ne A$ with
+$0<\sigma(c)$ contains a $k$ with $q\mid z-kr$. There are two classes other than $A$, because
+$3\le p$, and only one such $k$.
 \end{proof}
 
 \begin{remark}[checks]
@@ -92,6 +92,6 @@ of $r$ each and every prime $s$ between $pr$ and $qr$.
 \end{remark}
 
 \begin{remark}[what is left]
-The chain $(*)$ uses only the first $p$ centers and $h<q$. For $s>qr$ the second group of
+The chain $(*)$ uses only the first $p$ centers and $h<q$. For $qr<s$ the second group of
 centers $qr,\dots,(q+p-1)r$ enters; that is Section~\ref{sec:groups}.
 \end{remark}

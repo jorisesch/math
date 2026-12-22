@@ -1,8 +1,8 @@
 \section{From four primes to five: a duality of short sums}\label{sec:transfer}
 
-Recall from Section~\ref{sec:setup}, for a base $m\ge2$,
+Recall from Section~\ref{sec:setup}, for a base $2\le m$,
 \[
-  S_m(k,c)=\sum_{n<c}\psi_m(n)\,a_m(k+c-n)\qquad(k\ge0,\ c\ge1),
+  S_m(k,c)=\sum_{n<c}\psi_m(n)\,a_m(k+c-n)\qquad(0\le k,\ 1\le c),
 \]
 the \emph{short sum} that ends at degree $k+c$. In the classes of $\pm1$ short sums are
 coefficients: for a prime $t\equiv1\pmod m$ and $0<c<t$, $c\le m$, we have
@@ -15,7 +15,7 @@ it is a coefficient of $\Phi_{pqrst}$ for $t\equiv\pm1\pmod{pqrs}$, whatever the
 modulo $pqr$.
 
 \begin{proposition}[duality; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Transfer.lean}{Quinary.Transfer.short\_dual}]\label{prop:dual}
-Let $m\ge2$, let $s$ be a prime not dividing $m$, and let $c\ge1$, $k\ge0$ with
+Let $2\le m$, let $s$ be a prime not dividing $m$, and let $1\le c$, $0\le k$ with
 $k+c<\min(s,m)$. Then
 \[
   S_{ms}(k,c)=-S_m(c-1,\,k+1).
@@ -43,7 +43,7 @@ Let $3\le p<q<r<s$ be primes, let $t$ be a prime with $t\equiv\pm1\pmod{pqrs}$, 
 $R=r\bmod pq$. In each of the following cases $\Phi_{pqrst}$ has a coefficient of absolute
 value at least $2$:
 \begin{enumerate}
-\item[(a)] $s>pr$ and $r\not\equiv\pm1\pmod{pq}$;
+\item[(a)] $pr<s$ and $r\not\equiv\pm1\pmod{pq}$;
 \item[(b)] $q<R<pq-q$, for every $s$.
 \end{enumerate}
 \end{theorem}
@@ -60,7 +60,7 @@ to sign, a coefficient of $\Phi_{pqrst}$.
 
 \begin{corollary}[Lean: \texttt{Transfer.r\_of\_flat}, \texttt{r\_near\_of\_flat}, \texttt{r\_gt\_of\_flat}]\label{cor:transfer}
 Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime with $\Phi_{pqrst}$ flat.
-Then $r\bmod pq$ is below $q$ or above $pq-q$; in particular $r>(p-1)q$. If moreover $s>pr$,
+Then $r\bmod pq$ is below $q$ or above $pq-q$; in particular $(p-1)q<r$. If moreover $pr<s$,
 then $r\equiv\pm1\pmod{pq}$.
 \end{corollary}
 
@@ -75,12 +75,12 @@ power series.
 \begin{remark}[what this does and does not give]
 The family $t\equiv\pm1\pmod{pqrs}$ is a thin one: it holds two of the $\varphi(pqrs)$ classes of
 $t$. Inside it, Theorem~\ref{thm:transfer} removes every restriction on the class of $s$ once
-$s>pr$, and reduces the question to $r\equiv\pm1\pmod{pq}$. It does not reach $s<pr$ with $R$
+$pr<s$, and reduces the question to $r\equiv\pm1\pmod{pq}$. It does not reach $s<pr$ with $R$
 near $0$, nor the case $r\equiv\pm1\pmod{pq}$, where the short sums of the base $pqr$ are all
 flat when $q\equiv-1\pmod p$ (Kaplan's flat family \cite{Kaplan}) and a witness must end above
 $s$. The use of prefix products of
 the four-prime base inside the five-prime polynomial is due to a model of OpenAI, whose
-unpublished notes argue on paper that for $p\ge5$ no $\Phi_{pqrst}$ with
+unpublished notes argue on paper that for $5\le p$ no $\Phi_{pqrst}$ with
 $t\equiv\pm1\pmod{pqrs}$ is flat; that argument is longer, uses Elder's Theorem~47 in one of
 its two halves, and is not in Lean. Theorem~\ref{thm:transfer} is the part of it that follows
 from Section~\ref{sec:eldersix} by duality alone.

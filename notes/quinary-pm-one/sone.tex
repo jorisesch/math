@@ -35,12 +35,12 @@ $q=A+\rho$, $p\mid A$, the contributions at $A$, $A+1$, $q$ are $1$, $-1$, $1$, 
 coincident indices when $\rho=1$. The sum is $-2$
 (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Witness.lean}{witness\_small\_one},
 \texttt{witness\_small\_neg}).
-\item $\rho=p-1$ and $p\ge5$: $K=1$, $c=2$, and $\kappa=q-2$ or $q-1$. The sum uses $b_q=1$,
+\item $\rho=p-1$ and $5\le p$: $K=1$, $c=2$, and $\kappa=q-2$ or $q-1$. The sum uses $b_q=1$,
 $b_{q\pm1}=0$ and equals $-2$ (\texttt{witness\_big\_one}, \texttt{witness\_big\_neg}).
 \item $p=3$ and $q\equiv2\pmod3$: $K=q$. Since $\Phi_3\Phi_{3q}=1+x^q+x^{2q}$, we have
-$b_x+b_{x-1}+b_{x-2}=[x=q]+[x=2q]$ for $x\ge2$. For $\varepsilon=1$ take $\kappa=q-2$,
-$c=q+2$, which needs $r>3q$; for $\varepsilon=-1$ take $\kappa=q-1$, $c=3q+1$, which needs
-$r>4q$. The sum is $2$ in both cases
+$b_x+b_{x-1}+b_{x-2}=[x=q]+[x=2q]$ for $2\le x$. For $\varepsilon=1$ take $\kappa=q-2$,
+$c=q+2$, which needs $3q<r$; for $\varepsilon=-1$ take $\kappa=q-1$, $c=3q+1$, which needs
+$4q<r$. The sum is $2$ in both cases
 (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Special.lean}{witness\_special\_one},
 \texttt{witness\_special\_neg}).
 \end{itemize}
@@ -63,8 +63,8 @@ $3q<r<4q$ & 2 & $-1$ & $s+r+1$ & $3q+1$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Each of them is evaluated from $b_x=e(x)+[x\ge q]\,e(x-q)$ for $x<2q-1$ and $b_x=0$ above,
-with $e(x)=[x\equiv0]-[x\equiv1]\pmod3$, from $-\psi_m(i)=b_i+[i\ge r]\,b_{i-r}$ for $i<2r$,
+Each of them is evaluated from $b_x=e(x)+[q\le x]\,e(x-q)$ for $x<2q-1$ and $b_x=0$ above,
+with $e(x)=[x\equiv0]-[x\equiv1]\pmod3$, from $-\psi_m(i)=b_i+[r\le i]\,b_{i-r}$ for $i<2r$,
 and from $a_M(s+\gamma)=-\psi_m(\gamma)-\psi_m(\gamma+1)$ for $\varepsilon=1$ and
 $-\psi_m(\gamma-1)-\psi_m(\gamma)$ for $\varepsilon=-1$. It is a finite check of residues
 modulo $3$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{witness\_A} to

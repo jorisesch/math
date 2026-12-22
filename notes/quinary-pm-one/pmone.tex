@@ -1,7 +1,7 @@
 \section{Five primes: the last three families, and the proof of Theorem~\ref{thm:pmone}}\label{sec:pmone}
 
 Section~\ref{sec:tall} left the families (A$_1$), (B) and (C) of classes of $s$ modulo $pqr$.
-This section removes all three, for every $p\ge3$. With the earlier sections this proves
+This section removes all three, for every $3\le p$. With the earlier sections this proves
 Theorem~\ref{thm:pmone}. The notation is that of
 Sections~\ref{sec:chain} and~\ref{sec:tall}: $m=pqr$, $n=pq$, $g=(p-1)(q-1)$,
 $r\equiv\varepsilon\pmod n$ with $\varepsilon=\pm1$, $d(e)=e$ for $\varepsilon=1$ and
@@ -11,7 +11,7 @@ $Y\bmod m$ of the cyclic array of the base $m$.
 \subsection*{The half turn of the array}
 
 \begin{proposition}[half turn; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Mirror.lean}{Column.Qc\_mirror}, \texttt{Qc\_full}]\label{prop:mirror}
-Let $m\ge2$. For every $Y$ and $0\le c\le\varphi(m)+1$,
+Let $2\le m$. For every $Y$ and $0\le c\le\varphi(m)+1$,
 \[
   Q_{\varphi(m)+1}(Y)=0,\qquad Q_c(-Y)=Q_{\varphi(m)+1-c}(Y).
 \]
@@ -57,7 +57,7 @@ least $2$.
 \end{theorem}
 
 \begin{proof}
-We may assume $r>(p-1)q$ (Corollary~\ref{cor:transfer}). Take $k=q$ in \eqref{eq:row}. The
+We may assume $(p-1)q<r$ (Corollary~\ref{cor:transfer}). Take $k=q$ in \eqref{eq:row}. The
 weights are $a_{pqr}(j)=1$ for $j<p$, $0$ for $p\le j<q$ and $-1$ for $j=q$. Put
 $\theta=q-p+2$, $x=\theta r-qN$ and $c=x+1-d(\theta)$.
 
@@ -73,8 +73,8 @@ are not zero, $\theta-1=q+1-p$ is a multiple of $p$ and $\theta-p$ is not.
 
 \emph{The columns of $jv$, $0<j<p$.} By Proposition~\ref{prop:col-small} the column of
 $jv=jr-jN$ has one nonzero entry, in the row $(jv\bmod r)+1-d(1)\le r-d(1)$. From
-$2N\le r+1$, $q\ge2p-1$ and $r>(p-1)q$ we get $x\ge r+q-p+1$, and
-$d(\theta)\le d(1)+q-p+1$, so $c>r-d(1)$: these entries are $0$.
+$2N\le r+1$, $2p-1\le q$ and $(p-1)q<r$ we get $r+q-p+1\le x$, and
+$d(\theta)\le d(1)+q-p+1$, so $r-d(1)<c$: these entries are $0$.
 
 \emph{The column of $0$} holds $-1$. So the sum in \eqref{eq:row} is $-1-1=-2$.
 \end{proof}
@@ -107,7 +107,7 @@ Let $g<r$, $\alpha<p$ and $2\le x<\min(r,pq)$, $x\le g+1$. Then $Q_2(x+\alpha r)
 For $q\equiv-1\pmod p$:
 \[
   W_{q+1}(q)=1,\qquad W_{q+v}(q+v-1)=1\ \ (1<v<q,\ v\equiv1\ (p)),\qquad
-  W_q(q-1)=1\ \ (p\ge5).
+  W_q(q-1)=1\ \ (5\le p).
 \]
 \end{proposition}
 
@@ -117,7 +117,7 @@ $\psi_{pq}(\alpha)=-1$ and only $l=0$ occurs. By the closed form of $W$,
 $W_{q+1}(q)=-U(q-1)+U(q+1-p)+U(1)=0+1+0$;
 $W_{q+v}(q+v-1)=-U(q+v-2)+U(q+v-p)+U(v)-U(v-p)=0+1+0-0$, where $q+v-2\equiv-2\pmod p$ is not
 in the semigroup because that needs $2q\le q+v-2$; and
-$W_q(q-1)=-U(q-2)+U(q-p)+U(0)=0+0+1$, where $U(q-2)=0$ needs $p\nmid q-2$, that is $p\ge5$.
+$W_q(q-1)=-U(q-2)+U(q-p)+U(0)=0+0+1$, where $U(q-2)=0$ needs $p\nmid q-2$, that is $5\le p$.
 \end{proof}
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Quinary.Column.no\_B5}, \texttt{no\_C5}, \texttt{no\_B3}, \texttt{no\_C3}]\label{thm:bc}
@@ -127,9 +127,9 @@ $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
 \end{theorem}
 
 \begin{proof}
-We may assume $s>pr$ (Theorem~\ref{thm:smallthree}).
+We may assume $pr<s$ (Theorem~\ref{thm:smallthree}).
 
-\emph{$p\ge5$.} By Proposition~\ref{prop:row-two}, in the row $2$ the columns $q$, $q+1$,
+\emph{$5\le p$.} By Proposition~\ref{prop:row-two}, in the row $2$ the columns $q$, $q+1$,
 $q+v$ and $jr+q$ ($j<p$) all hold $-1$. For~(B), $z=jr-1$ and the pair is $q+1$,
 $q+1+z=jr+q$. For~(C), $z=v$ and the pair is $q$, $q+v$. Both sums are $-2$.
 
@@ -163,8 +163,8 @@ classes near a multiple of $pqr$ but three families); Theorems~\ref{thm:tall},
 on the three standard axioms only.
 
 \medskip\noindent\emph{Credit.} The row of Theorem~\ref{thm:top} for $(p-1)N<r$ and the pairs
-in the row $2$ for $p\ge5$ are in the unpublished notes of a model of OpenAI cited in
-Section~\ref{sec:strip}, which assume $p\ge5$. The half turn, the range $2N\le r+1$ of
+in the row $2$ for $5\le p$ are in the unpublished notes of a model of OpenAI cited in
+Section~\ref{sec:strip}, which assume $5\le p$. The half turn, the range $2N\le r+1$ of
 Theorem~\ref{thm:top}, which contains the class $v=(r+\varepsilon)/2$ for $p=3$, the three
 rows for $p=3$ in Theorem~\ref{thm:bc} and the Lean proofs are ours. Elder \cite{Elder}
 proved Theorem~\ref{thm:pmone} for $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$ (his
@@ -180,7 +180,7 @@ computed from the coefficients of $\Phi_{pqrs}$ and $\psi_{pqrs}$, for both sign
 $2(r-v)\le r+1$ of $19$ triples with $p\in\{3,5,7,11\}$ and finds the entries
 $-1,0,\dots,0,1$. For Theorem~\ref{thm:bc} it finds the stated entries in all $30$ classes of
 (B) and $24$ of (C) of these triples. Last, for the smaller triples and the least primes
-$s>pqr$ in each class and each sign, it computes the short sum of $\Phi_{pqrs}$ and
+$pqr<s$ in each class and each sign, it computes the short sum of $\Phi_{pqrs}$ and
 $\psi_{pqrs}$ itself: all $82$ are $2$ or $-2$.
 \end{remark}
 
