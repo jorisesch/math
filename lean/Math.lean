@@ -41,4 +41,8 @@ import Math.NumberTheory.Cyclotomic.Quinary.Mirror
 import Math.NumberTheory.Cyclotomic.Quinary.Top
 import Math.NumberTheory.Cyclotomic.Quinary.PmOne
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
+import Math.NumberTheory.Cyclotomic.Quinary.VariableJump
+import Math.NumberTheory.Cyclotomic.Quinary.JumpFamily
+import Math.NumberTheory.Cyclotomic.Quinary.JumpClasses
+import Math.NumberTheory.Cyclotomic.Quinary.JumpPairs
 import Math.NumberTheory.Cyclotomic.Moments.Linear

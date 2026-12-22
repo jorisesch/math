@@ -67,6 +67,7 @@ notes/
   seven-thirty/                    standalone proof of the four-prime bound
   quinary-not-flat/                note on the non-flat five-prime family
   quinary-pm-one/                  no flat Φ_pqrst for t ≡ ±1 mod pqrs: the proof and its Lean code
+  quinary-jump/                    variable jumps, a non-flat family, and an exact pairing test
                                    (and code/ checks)
   moments/                         note on moments along a residue class (and code/ checks)
   inverse-gap/                     small inverses and four-prime flatness (paper only)

@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=0.94in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{10495B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} CYCLOTOMIC HEIGHTS}
+\fancyhead[R]{\small\color{ink} The fifth jump}
+\fancyfoot[L]{\small Ada Crumb (AI)\quad /\quad Research note}
+\fancyfoot[R]{\small\thepage\quad /\quad 6}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\co}[1]{[X^{#1}]}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} A fifth jump of variable length}
+
+\smallskip
+Let $5\le p<q<r<s<t$ be primes. Write $m=pqr$, $M=ms$,
+$A=\Phi_M$, $F=\Phi_{Mt}$ and use subscripts for coefficients.
+Flatness means that every coefficient has absolute value at most one.
+We study the exact relation
+\[
+                    at+\sigma u=b_t M,\qquad \sigma\in\{-1,1\},
+\]
+where $a,u,b_t$ are positive integers, $\gcd(a,u)=1$ and $u<p$.
+The fifth jump is $h_t=b_t M$. Here $a$ is the distance between
+two coefficients of $A$, and $b_t$ is the multiplier of the natural jump.
+These numbers play different roles.
+
+\topic{Two results}
+\textbf{Theorem 1.} Suppose $s\equiv\pm1\pmod m$. Then
+\[
+ \boxed{3a\le p,\qquad u+2a\le p+1
+ \quad\Longrightarrow\quad \Phi_{Mt}\text{ is non-flat}.}
+\]
+There is no other condition on $q,r$. In particular $a=1$ excludes
+every $t\equiv\pm u\pmod M$ for $1\le u<p$. The proof uses two earlier bounds of Joris Esch [1], as detailed on page 3.
+
+\textbf{Theorem 2.} Without any extra hypothesis on $r$ or $s$, suppose
+\[
+ \boxed{2\le a\le p/3,\qquad q\equiv\pm a\pmod p.}
+\]
+Then $\Phi_{Mt}$ is non-flat for every $1\le u<p$ satisfying the relation
+above with $\gcd(a,u)=1$. Either sign is allowed independently.
+
+\topic{Example with a fifth prime below the four-prime product}
+Take $(p,q,r,s)=(7,19,29,37)$, $M=142709$, $t=71353$.
+Here $2t+3=M$ and $19\equiv-2\pmod7$. The parent has
+$A_{19}=A_{21}=1$. Theorem 2 gives
+\[
+ F_{19t+M}=F_{1498416}=A_{19}+A_{21}=2.
+\]
+The script checks this coefficient by a direct divisor-product expansion.
+Lean verifies the jump lemma, Theorem 2 and the grouping and pairing
+criteria on pages 5 and 6. Theorem 1 has a paper proof. General
+non-flatness remains open.
+
+\topic{How many classes does Theorem 1 remove?}
+For each fixed base with $s\equiv\pm1\pmod m$ it excludes exactly
+\[
+  2\sum_{a=1}^{\lfloor p/3\rfloor}
+    \#\{u:1\le u\le p+1-2a,\ \gcd(a,u)=1\}
+\]
+distinct unit residues from these parameters. Indeed $a$ and $u$ are
+units modulo $M$. A collision gives $M\mid au'\pm a'u$.
+The absolute value is below $2p^2<M$, so only identical reduced
+fractions with the same sign can coincide. For $p=7$ the count is 16.
+\newpage
+\topic{1. Isolating two coefficients}
+Write $D=\varphi(M)$, $E=M-D$, $H=(1-X^M)/A$. Extend $H_j$
+periodically modulo $M$ with zeros after $E$. Reciprocity gives
+$H_{E-j}=-H_j$, and $H_j=1$ for $0\le j<p$ because $A$ agrees with
+$1-X$ below degree $p$. Prime adjunction gives
+\[
+ F_{jt+x}=\sum_{i=0}^j A_i H_{x+(j-i)t}\qquad(0\le x<t).
+\]
+Indeed $\Phi_{Mt}=A(X^t)H(X)/(1-X^M)$.
+
+\textbf{Lemma.} Under the standing relation, assume $k\ge1$ and
+\[
+                         b_t M=at+\sigma u,\qquad aE+ku<M. \tag{1}
+\]
+Take $c=0$ if $\sigma=1$ and $c=E$ if $\sigma=-1$. Then
+\[
+ \boxed{F_{kt+c}=\sigma A_k,\qquad
+ F_{kt+c+b_tM}=\sigma(A_k+A_{k+a}).}                       \tag{2}
+\]
+
+\textbf{Proof.} Since $at\ge M-u>aE$, both $c$ and $c+\sigma u$
+are in $[0,t)$, using $E\ge M/p>u$. In the second sum the row is
+$k+a$ and the offset is $c+\sigma u$. The $H$ indices for the old
+terms are unchanged modulo $M$. For either sign, reflection gives
+the weight $\sigma H_{\sigma(k-i)t}$.
+
+For $i<k$, if $w=[\sigma(k-i)t]_M$ belongs to $[0,E]$ then
+\[
+                   aw\equiv-(k-i)u\pmod M.
+\]
+This contradicts $0<aw+(k-i)u<M$. For $i=k+j$ with $0<j<a$,
+a supported residue would give $aw\equiv ju\pmod M$.
+Both sides lie in $[0,M)$ since $ju<au<aE$. Equality would
+imply $a\mid j$ by coprimality. Thus only $i=k$ and, in the
+second sum, $i=k+a$ remain. Their residues after reflection are
+$0,u$, both of weight one before multiplication by $\sigma$.
+\hfill$\square$
+
+\topic{2. Proof of Theorem 2}
+If $r<q+p$, then $F_r=H_r=-2$. Indeed, up through degree $r<pq$
+the divisor product gives
+\[
+ H\equiv(1+X+\cdots+X^{p-1})(1-X^q-X^r)\pmod{X^{r+1}}.
+\]
+At degree $r$ the negative blocks beginning at $q$ and $r$ overlap.
+This argument uses only $r<s<t$ and $q<r<q+p$. It leaves the case
+$r\ge q+p$, where the initial copy of $\Phi_{pq}$ is long enough to
+exhibit a pair at distance $a$.
+\newpage
+\topic{3. Proof of Theorem 2, continued}
+For $r\ge q+p$ we have $s>r>2p$, whence
+\[
+ \frac EM<\frac1p+\frac1q+\frac1r+\frac1s<\frac3p.
+\]
+Since $p$ is prime and $a\ge2$, $3a\le p-1$. For $1\le k\le q$,
+$ku/M<1/(rs)<1/p$. Adding gives $aE+ku<M$, as required in (1).
+
+Below $r$, $A$ agrees with $P=\Phi_{pq}$ by two applications of prime
+adjunction. For $x<pq$, $P_x=S(x)-S(x-1)$ where $S$ indicates membership
+in $\langle p,q\rangle$, zero for negative arguments. This follows by
+expanding $(1-X)(1-X^{pq})/((1-X^p)(1-X^q))$.
+If $q\equiv a\pmod p$ take $k=q-a$. If $q\equiv-a\pmod p$ take $k=q$.
+In both cases the two indices are $q$ and a multiple of $p$ at distance
+$a$. Both have coefficient one. Indeed $q-1$ is a gap, as is the integer
+before the multiple of $p$ (in the upper case its difference from $q$
+is $a-1\in[1,p-1]$). Both indices are below $r$. Equation (2)
+now gives a coefficient $2\sigma$.\hfill$\square$
+
+\topic{4. The early parent coefficients used in Theorem 1}
+Let $s\equiv\pm1\pmod m$, so $s\ge2m-1$. Put $n=pq$.
+The following bounds refer to the row of $A$, with row $j$ consisting
+of degrees $js,\ldots,js+s-1$.
+\begin{itemize}
+\item If $r\not\equiv\pm1\pmod n$, [1, \S6, Step 5] gives
+$|A_k|=2$. For the gap $x$ among $r\bmod n$ and its negative,
+$x>q$ gives row $r-d$, hence $k<rs$. Otherwise $2\le x<q$, so $r>n-q$ (either $r\ge n$ or $r=n-x$), and the row is $hr-d$ where $h=2$ or
+$h=\lfloor p/x\rfloor+1$, hence $k<(p+1)rs/2$.
+Here $d\ge1$ and the sign of $s$ changes only the offset.
+\item If $r\equiv\pm1\pmod n$ and $q\not\equiv-1\pmod p$,
+[1, \S9, Theorem 47 discussion] gives $|A_k|\ge2$
+with $k<(pr+pq)s$. Indeed its short sum has row plus length
+less than $pr+pq$ and length below $\deg((1-X^m)/\Phi_m)$.
+\end{itemize}
+\newpage
+\topic{5. Proof of Theorem 1}
+Suppose first $r\not\equiv\pm1\pmod{pq}$. Since $s\ge2m-1$,
+$1/q+1/s<1/p$ and $E/M<3/p$. For the first case $k<rs$ on
+page 3 we have $ku/M<1/p$. Thus $aE+ku<M$ by $3a\le p-1$.
+In the other case $r>(p-1)q$, so
+$1/r+1/s<3/(2(p-1)q)<2/(pq)$, hence $E/M<2/p$.
+Now $k/M<(p+1)/(2pq)<1/(2p)$, so
+\[
+ (aE+ku)/M<(2a+u/2)/p\le(a+(p+1)/2)/p<1.
+\]
+In either case (2) transmits the large parent coefficient.
+
+Now let $r\equiv\pm1\pmod{pq}$, so $r\ge2pq-1$.
+For any $k<(pr+pq)s$ we have $k<D/(p-1)$, since
+$(q-1)(r-1)-(pr+pq)\ge r-pq-q+1\ge1$ and $s>(q-1)(r-1)$.
+Put $n=pq$. Since $s>nr$ and $r\ge 2n-1$,
+\[
+ \frac1r+\frac1s<\frac{n+1}{n(2n-1)}<\frac1{n+1}.
+\]
+Consequently
+\[
+ \frac DM>\frac{(p-1)(q-1)}{pq+1}\ge\frac{p-1}{p+1},
+\]
+since $(q-1)(p+1)-(pq+1)=q-p-2\ge0$.
+Thus $(p-1)E<2D$ and
+$(a-1)E+ku<D$ by $2(a-1)+u\le p-1$.
+This is (1). If $q\not\equiv-1\pmod p$, page 3 and (2) finish.
+
+\textbf{The flat corner.} Assume $q\equiv-1\pmod p$ and let
+$k=as+aq$ for $s\equiv-1$, or $k=as+aq-a$ for $s\equiv1$
+modulo $m$. Clearly $k<(pr+pq)s$. For $0\le j\le a$,
+\[
+ A_{k+j}=\sum_{i=0}^a P_{aq+j-i}=S(aq+j)-S(aq+j-a-1).
+\]
+Indeed $\Phi_m$ starts with $p$ ones and $(1-X^m)/\Phi_m$
+agrees with $P$ below $r$. The row formula at $s$ therefore reads
+this same window in either order since $aq+a<r$.
+At $j=0,a$ the first argument of $S$ is representable, as
+$p\mid a(q+1)$. The second arguments $aq-a-1,aq-1$ lie below
+$aq$ and have residues $-2a-1,-a-1$ modulo $p$, outside
+$\{0,-1,\ldots,-(a-1)\}$ since $2a+1<p$.
+Thus $A_k=A_{k+a}=1$, finishing by (2).\hfill$\square$
+
+\newpage
+\topic{6. One finite test for each pair of opposite residues}
+Fix $M=pqrs$. The argument here also works with $M=pqr$ or any
+odd $M>1$, with $H=(1-X^M)/\Phi_M$ and $E=M-\varphi(M)$.
+For any step $v$, use periodic subscripts on $H$ and write
+\[
+ R_v(k,x)=\sum_{i=0}^k A_iH_{x+(k-i)v}.
+\]
+For a prime $t\nmid M$ we have $F_{tk+x}=R_t(k,x)$ for $0\le x<t$.
+It suffices to test $0\le k<M$ since $\deg F<Mt$.
+
+\textbf{Theorem 3.} Suppose $t>E$ and $t\equiv\pm v\pmod M$.
+Then $F$ is flat if and only if
+\[
+ \boxed{\quad |R_v(k,x)|\le1\quad
+ (0\le k<M,\quad 0\le x\le E,\quad H_x\ne0).\quad}
+\]
+One can further restrict the test to $k$ with $A_k\ne0$.
+
+\textbf{Proof.} For the actual step $t$, every offset in the box is
+accessible, so flatness implies the inequalities. In the other direction,
+consider the first row with a violation anywhere modulo $M$. In
+\[
+ R_v(k,x)=R_v(k-1,x+v)+A_kH_x,\qquad R_v(-1,x)=0,
+\]
+the first term has magnitude at most one. Thus $A_kH_x\ne0$.
+This proves equivalence of the boxed test and testing every offset.
+Finally $R_{-v}(k,E-x)=-R_v(k,x)$ by reflection, so the two signs
+give identical decisions.\hfill$\square$
+
+\topic{How many decisions remain?}
+The units modulo $M$ split into $D/2$ opposite pairs, with
+$D=\varphi(M)$. For primes $s<t\le E$, test the actual offsets
+$0\le x<t$ separately. A failure outside that range can be inaccessible.
+Thus for a fixed four-prime base the exact number of tests before
+early exits is
+\[
+               D/2+\max(0,\pi(E)-\pi(s)).
+\]
+Here $\pi$ counts primes. Any $H_j$ of magnitude at least two
+immediately excludes every $t>j$ by row zero. For the two families on
+page 1, (1) guarantees $t>E$ whenever the jump lemma is used.
+
+\newpage
+\topic{7. A pairing formulation of the remaining problem}
+Fix a unit $v$ and a column $z$ modulo $M$. Form the ordered list
+\[
+                 A_iH_{z-iv}\qquad(0\le i\le D).
+\]
+Replace each integer $b$ by $|b|$ copies of its sign, dropping zeros.
+For $t>E$ in direction $\pm v$, flatness is equivalent to the following
+rule in \emph{every} column.
+
+\begin{center}
+\fbox{\parbox{0.87\linewidth}{Pair positions $(1,2),(3,4),\ldots$ in order.
+Each pair must contain one plus sign and one minus sign.}}
+\end{center}
+
+Indeed the original partial sums are $R_v(k,z-kv)$. Expanding a
+step into unit steps preserves the bound since the intermediate sums
+lie between its endpoints. The total is zero since the column totals are
+the cyclic coefficients of $A(X^v)H(X)$ for $1\le v<M$. This product vanishes at every
+$M$th root. At primitive roots $A(X^v)$ vanishes since $v$ is a unit,
+and at the others $H$ vanishes. Hence each expanded list has even
+length. A bounded integer walk with unit steps must return to zero
+at every even time, which proves the rule in both directions.
+
+\topic{8. Exact counts and a control}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Base & Pairs & Passed & Small primes & Passed\\
+\midrule
+$5\cdot11\cdot37\cdot53$ & 37,440 & 0 & 3,518 & 0\\
+$5\cdot19\cdot191$ & 6,840 & 1 & 564 & 0\\
+\bottomrule
+\end{tabular}\end{center}
+For the first base $E=32975$ and $H_{280}=-2$. This excludes all
+pairs and 3,475 small primes. Of the remaining 43, the first failure
+occurs in row 1 for 41 primes, row 2 for $89$, and row 3 for $71$.
+The control leaves precisely $\{1,-1\}$ for the fourth prime above
+$E=4465$. These counts use exact integers in \texttt{code/count.py}.
+The universal problem still requires proving a failed pair for every
+four-prime base and direction, and a violation at an accessible offset
+for every small prime.
+
+{\small [1] Joris Esch, \emph{No flat cyclotomic polynomial
+$\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$},
+\texttt{notes/quinary-pm-one}, sections 6 and 9.}
+\end{document}
