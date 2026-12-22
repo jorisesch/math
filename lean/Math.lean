@@ -37,5 +37,6 @@ import Math.NumberTheory.Cyclotomic.Quinary.Tall
 import Math.NumberTheory.Cyclotomic.Quinary.Cross
 import Math.NumberTheory.Cyclotomic.Quinary.Mirror
 import Math.NumberTheory.Cyclotomic.Quinary.Top
+import Math.NumberTheory.Cyclotomic.Quinary.PmOne
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
 import Math.NumberTheory.Cyclotomic.Moments.Linear
