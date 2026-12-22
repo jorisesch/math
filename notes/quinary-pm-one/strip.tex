@@ -14,20 +14,20 @@ $t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute valu
 Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
 has a coefficient of absolute value at least $2$, or
 \[
-  s>(p+1)r,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
+  (p+1)r<s,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
 \]
 \end{corollary}
 
 The corollary joins the theorem with Corollary~\ref{cor:smallthree}: there $s<pr+pq$ and
-$r\equiv\pm1\pmod{pq}$ give $r>pq$, so $s<(p+1)r$. Only the standard Lean axioms are used.
+$r\equiv\pm1\pmod{pq}$ give $pq<r$, so $s<(p+1)r$. Only the standard Lean axioms are used.
 
 \medskip\noindent\emph{Credit.} Unpublished notes of a model of OpenAI argue on paper a
-stronger statement for $p\ge5$ (no flat case when the distance from $s$ to the nearest
+stronger statement for $5\le p$ (no flat case when the distance from $s$ to the nearest
 multiple of $pqr$ is at least $(p-1)r$). The duality at degree $s$ below, the short proof of
 the range $pr<s<(p+1)r$ and the Lean proof are ours.
 
 \begin{proposition}[duality at degree $s$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Strip.lean}{Strip.short\_at}]\label{prop:short-at}
-Let $m\ge2$ and let $s<m$ be a prime not dividing $m$. For $0<c\le s$,
+Let $2\le m$ and let $s<m$ be a prime not dividing $m$. For $0<c\le s$,
 \[
   \sum_{n<c}\psi_{ms}(n)\,a_{ms}(s-n)=\sum_{n<c}a_m(n)\,\psi_m(s-n)\;-\;a_m(1).
 \]
@@ -59,14 +59,14 @@ Below $qr$, $-\psi_{pqr}=\Phi_{pq}(x)\sum_{\alpha<p}x^{\alpha r}$ (\texttt{psi\_
 $R(c)$ is minus a sum over the centers $\alpha r$ of a prefix of $\Phi_{pqr}$ against
 $\Phi_{pq}$, read at the remaining degree $s-\alpha r$. Take $c=x+1-d$. For $\alpha<c_0$ the
 remaining degree is above the prefix by more than $g$, and the term vanishes. For
-$\alpha>c_0$ the prefix reaches the remaining degree, the term is a coefficient of
+$c_0<\alpha$ the prefix reaches the remaining degree, the term is a coefficient of
 $\Phi_{pqr}\Phi_{pq}=\Phi_{pq}(x^r)$ at $s-\alpha r$, and this is $0$ because $r\nmid s$. For
 $\alpha=c_0$ we get a tail, and below $(p+1)r$ the coefficients of $\Phi_{pqr}$ are those of
 $(1-x^r+x^{pr})/\Phi_{pq}$ (\texttt{apqr\_mid}, \texttt{tail\_mid}).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:strip}]
-Assume $\Phi_{pqrst}$ is flat. Then $r>(p-1)q>g$ by Theorem~\ref{thm:transfer}, and $R\ge0$.
+Assume $\Phi_{pqrst}$ is flat. Then $g<(p-1)q<r$ by Theorem~\ref{thm:transfer}, and $0\le R$.
 Sum Proposition~\ref{prop:R} over $1\le d\le g$ with~\eqref{eq:lam}: for every $c_0<p$ and
 $x=s-c_0r$,
 \[
@@ -90,7 +90,7 @@ $R(c)$ is negative.
 \end{remark}
 
 \begin{remark}[what is left]
-After this section the cell $s>(p+1)r$ with $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$
+After this section the cell $(p+1)r<s$ with $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$
 is left in the family $t\equiv\pm1\pmod{pqrs}$. Section~\ref{sec:column} removes the part
 $s<qr$ of it.
 \end{remark}

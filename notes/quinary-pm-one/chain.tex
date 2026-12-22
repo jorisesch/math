@@ -33,19 +33,19 @@ Before this section fewer than $2(p-1)r$ classes of $s$ modulo $pqr$ were left. 
 has at most $2(p-1)r/pq$ classes, family~(B) at most $2(p-1)$ and family~(C) at most
 $2(q/p+1)$. So for large $r$ a share of about $1/pq$ of the classes in the cell is left. The
 class $s\equiv\pm1\pmod{pqr}$ lies in~(A) for $\varepsilon=1$ and in~(C) for
-$\varepsilon=-1$; it is closed, for all $p\ge3$, by Theorem~\ref{thm:sone}
+$\varepsilon=-1$; it is closed, for all $3\le p$, by Theorem~\ref{thm:sone}
 (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}).
-Section~\ref{sec:tall} removes family~(A) for $h\ge1$, and for $h=0$ below a top slice.
+Section~\ref{sec:tall} removes family~(A) for $1\le h$, and for $h=0$ below a top slice.
 Section~\ref{sec:pmone} removes the rest of the three families.
 
-\medskip\noindent\emph{Credit.} For $p\ge5$ the unpublished notes of a model of OpenAI cited
+\medskip\noindent\emph{Credit.} For $5\le p$ the unpublished notes of a model of OpenAI cited
 in Section~\ref{sec:strip} give a table of sums of two shifted entries with value $\pm2$ for
 the classes outside~(A), and further sums for the three families. The form as a chain, the
 exact rows in which it holds, the case $p=3$ and the Lean proof are ours. The three
 families are the subject of Sections~\ref{sec:tall} and~\ref{sec:pmone}.
 
 \begin{proposition}[sums of two shifted entries; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Pair.lean}{Column.short\_pair}, \texttt{pair\_of\_flat}]\label{prop:pair-rows}
-Let $m\ge2$ and let $s$ be a prime not dividing $m$. Let $y_0<\min(s,m)$,
+Let $2\le m$ and let $s$ be a prime not dividing $m$. Let $y_0<\min(s,m)$,
 $x_1=(s+y_0)\bmod m$ and $0<c\le\min(y_0,x_1)+1$, $c\le s$. Then
 \[
   \sum_{n<c}\psi_{ms}(n)\,a_{ms}(s+y_0-n)=R_{x_1}(c)+a_m(1)\,R_{y_0}(c),
@@ -78,17 +78,17 @@ $c\le pr-p$ when $r\equiv1\pmod{pq}$.
 \begin{proof}
 As in the proof of Proposition~\ref{prop:R-centers}, $\psi_{pqr}=\Phi_{pq}(x)\psi_{pq}(x^r)$
 gives $R_{pr}(c)=-\sum_{\alpha<p}K((p-\alpha)r,c)$ (\texttt{R\_centers\_all}).
-A center $jr$ with $j>k$ has $K=0$, because the prefix ends more than $g$ below it. A center
+A center $jr$ with $k<j$ has $K=0$, because the prefix ends more than $g$ below it. A center
 $jr$ with $j<k$ is reached by the prefix, and $K$ is the coefficient of $\Phi_{pq}(x^r)$ at
 $jr$, which is $b_j$: $-1$ for $j=1$ and $0$ for $2\le j<p$. That gives $1-K(kr,c)$. For
-$c>kr-g$ and $d=kr+1-c$, $K(kr,c)=W_{kr}(d)-W_{(k-1)r}(d)$, and the residues of $kr$ and
+$kr-g<c$ and $d=kr+1-c$, $K(kr,c)=W_{kr}(d)-W_{(k-1)r}(d)$, and the residues of $kr$ and
 $(k-1)r$ modulo $pq$ are $\pm k$ and $\pm(k-1)$. Below $p$ all tails agree:
 $W_z(d)=-[d=1]$ for $0<z<p$. For $k=p$ and $r\equiv1$ the values are $W_p(d)=0$ and
-$W_{p-1}(d)=0$ for $d>p$.
+$W_{p-1}(d)=0$ for $p<d$.
 \end{proof}
 
 \begin{proposition}[the chain; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Pair.lean}{Column.delta\_nonneg}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Chain.lean}{chain}]\label{prop:chain}
-Let $\Phi_{pqrst}$ be flat, $t\equiv\pm1\pmod{pqrs}$, $s>pr$, $r\equiv\pm1\pmod{pq}$ and
+Let $\Phi_{pqrst}$ be flat, $t\equiv\pm1\pmod{pqrs}$, $pr<s$, $r\equiv\pm1\pmod{pq}$ and
 $s\equiv\pm(hr+v)\pmod{pqr}$ as above. Let $2\le j\le p-h$ and $1\le d\le g$, with $d+v\le r$
 if $j=2$, and with $K(pr,\,pr-v+1-d)=0$ if $j=p$ and $d+v\le r$. Then
 \[
@@ -97,7 +97,7 @@ if $j=2$, and with $K(pr,\,pr-v+1-d)=0$ if $j=p$ and $d+v\le r$. Then
 \end{proposition}
 
 \begin{proof}
-Let $c=jr-v+1-d$. The conditions say that $c>r$ and that $R_{pr}(c)=1$
+Let $c=jr-v+1-d$. The conditions say that $r<c$ and that $R_{pr}(c)=1$
 (Proposition~\ref{prop:spike}). The column of $pr-w$ at the center $(p-h-j)r$ is
 $R_{pr-w}(c)=-\bigl(W_{jr-v}(d)-W_{(j-1)r-v}(d)\bigr)$ by Proposition~\ref{prop:R-centers}:
 below $p$ only $b_0=1$ and $b_1=-1$ are nonzero.
@@ -106,7 +106,7 @@ Proposition~\ref{prop:pair-rows} gives $|1+R_{pr-w}(c)|\le1$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:last}]
 Assume $\Phi_{pqrst}$ is flat. Corollary~\ref{cor:covered-near} gives the cell, and
-$r>(p-1)q>g$. The columns of $w$ and of $pqr-w$ are nonnegative
+$g<(p-1)q<r$. The columns of $w$ and of $pqr-w$ are nonnegative
 (Propositions~\ref{prop:short-at-mod} and~\ref{prop:reflect}). So every $v+ir$, $0\le i\le h$,
 is prime to $pq$ (Proposition~\ref{prop:units}), and at the center $hr$ the column of $w$
 reads $W_v(d)\le0$ for all $d$.
@@ -125,18 +125,18 @@ $jr-v$ are consecutive: $jr-v\equiv\varepsilon\,(j-\omega)$, where $\omega\equiv
 and $|\omega|<q$ by Step~1. Let $\tau=j_0-\omega$; it is a multiple of $p$ with $-q<\tau<q+p$.
 Rows are read as $d=e$ for $\varepsilon=1$ and $d=g+1-e$ for $\varepsilon=-1$.
 \begin{itemize}
-\item $\tau>0$. Then $\tau<q$ or $\tau=q+1$, because $q\equiv-1\pmod p$. Take $j=j_0+1$ and
+\item $0<\tau$. Then $\tau<q$ or $\tau=q+1$, because $q\equiv-1\pmod p$. Take $j=j_0+1$ and
 $e=\tau$. For $\tau<q$ the entries are $W_\tau(\tau)=1$ and $W_{\tau+1}(\tau)=0$; for
 $\tau=q+1$ they are $W_{q+1}(q+1)=0$ and $W_{q+2}(q+1)=-1$. Either way the chain fails.
 \item $\tau<0$. Take $j=j_0+1$ and $e=g+1-|\tau|$: the entries are $W_{|\tau|}(|\tau|)=1$ and
 $W_{|\tau|-1}(|\tau|)=0$ after reflection.
-\item $\tau=0$, so $pq\mid j_0r-v$. If $j_0=1$ this is family~(A). If $j_0\ge2$ take $j=j_0$:
+\item $\tau=0$, so $pq\mid j_0r-v$. If $j_0=1$ this is family~(A). If $2\le j_0$ take $j=j_0$:
 the entries are $W_{pq-1}(e)=0$ for $e\ne g$ and $W_0(e)=-1$.
 \end{itemize}
 In each case Proposition~\ref{prop:chain} is contradicted, if its conditions on the row hold.
 They hold except in two situations (\texttt{classes\_pos}, \texttt{classes\_neg}). For
-$\tau=0$, $j_0=2$ and $\varepsilon=-1$ the rows $e\ne g$ are $d\ge2$, and $d+v\le r$ fails
-for all of them only when $v=r-1$: family~(B). For $\tau>0$, $j_0=p-1$, $h=0$ and
+$\tau=0$, $j_0=2$ and $\varepsilon=-1$ the rows $e\ne g$ are $2\le d$, and $d+v\le r$ fails
+for all of them only when $v=r-1$: family~(B). For $0<\tau$, $j_0=p-1$, $h=0$ and
 $\varepsilon=-1$ the row lies where $K(pr,\cdot)\ne0$ exactly when $v<q$; then
 $\tau=p-1+v$, so $v\equiv1\pmod p$: family~(C).
 \end{proof}
@@ -157,5 +157,5 @@ After this section the three families (A), (B), (C) of Theorem~\ref{thm:last} ar
 the family $t\equiv\pm1\pmod{pqrs}$, without the class $s\equiv\pm1\pmod{pqr}$. The pair at
 $pr$ cannot remove them: in the check above all classes of (A) and (B) and most of (C) pass
 it. Sections~\ref{sec:tall} and~\ref{sec:pmone} remove them with other rows and with sums of
-more than two entries, for every $p\ge3$, in Lean.
+more than two entries, for every $3\le p$, in Lean.
 \end{remark}

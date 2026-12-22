@@ -73,7 +73,7 @@ $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
 So Elder's conjecture holds in the two classes $t\equiv\pm1$ of the $\varphi(pqrs)$ classes of
 $t$ modulo $pqrs$, for every base $pqrs$. The primes $p$, $q$, $r$, $s$ are free: there is no
 congruence condition on them and no size condition beyond their order. The hypothesis
-$t\equiv\pm1\pmod{pqrs}$ gives $t\ge pqrs-1>s$, so $t$ is the largest prime.
+$t\equiv\pm1\pmod{pqrs}$ gives $s<pqrs-1\le t$, so $t$ is the largest prime.
 
 \paragraph{What was known.} Elder's Theorem~50 \cite{Elder} is
 Theorem~\ref{thm:pmone} under the two extra conditions $r\equiv\pm1\pmod{pq}$ and
@@ -91,9 +91,9 @@ what is known about the other classes.
 \paragraph{Credit.} Several steps use ideas from unpublished notes of a model of OpenAI: the
 two coefficients of each row at four primes (Section~\ref{sec:eldersix}), the use of prefix
 products of the four-prime base inside the five-prime polynomial
-(Sections~\ref{sec:transfer} and~\ref{sec:smallfour}), and, for $p\ge5$, the rows used in
+(Sections~\ref{sec:transfer} and~\ref{sec:smallfour}), and, for $5\le p$, the rows used in
 parts of Sections~\ref{sec:reflect} to~\ref{sec:pmone}. Those notes argue on paper and assume
-$p\ge5$. Each section says what it takes from them. The case $p=3$, several of the general
+$5\le p$. Each section says what it takes from them. The case $p=3$, several of the general
 lemmas and all of the Lean code are ours.
 
 \paragraph{How to read this note.} Section~\ref{sec:setup} fixes the notation and the one
@@ -105,7 +105,7 @@ Section~\ref{sec:checks} lists the numerical checks, which are not part of the p
 
 \section{Setup: coefficients in the classes of $\pm1$ are short sums}\label{sec:setup}
 
-For $m\ge2$ put $\psi_m=(x^m-1)/\Phi_m=\prod_{d\mid m,\,d<m}\Phi_d$, a polynomial of degree
+For $2\le m$ put $\psi_m=(x^m-1)/\Phi_m=\prod_{d\mid m,\,d<m}\Phi_d$, a polynomial of degree
 $m-\varphi(m)<m$ with constant term $-1$. We write $\psi_m(i)$ for its coefficient at $x^i$,
 and $\psi_m(i)=0$, $a_m(i)=0$ for $i<0$. For a prime $t\nmid m$ we have
 $\Phi_{mt}(x)=\Phi_m(x^t)/\Phi_m(x)$ and $1/\Phi_m=-\psi_m/(1-x^m)$. Comparing coefficients
@@ -114,10 +114,10 @@ at $x^{tk+c}$ gives the \emph{class formula}
 \begin{equation}\label{eq:class}
   a_{mt}(tk+c)=-\sum_{j=0}^{k}a_m(j)\,\psi_m\bigl((t(k-j)+c)\bmod m\bigr)\qquad(0\le c<t).
 \end{equation}
-The right side depends on $t$ only through $t\bmod m$. For a base $m\ge2$ define the
+The right side depends on $t$ only through $t\bmod m$. For a base $2\le m$ define the
 \emph{short sum} that ends at degree $k+c$,
 \[
-  S_m(k,c)=\sum_{n<c}\psi_m(n)\,a_m(k+c-n)\qquad(k\ge0,\ c\ge1).
+  S_m(k,c)=\sum_{n<c}\psi_m(n)\,a_m(k+c-n)\qquad(0\le k,\ 1\le c).
 \]
 If $t\equiv1\pmod m$, the residues in \eqref{eq:class} are consecutive, and since
 $\Phi_m\psi_m=x^m-1$ the sum over a full period vanishes. What is left is a short sum. For
@@ -175,7 +175,7 @@ $\Phi_{pqrst}$ forces a monotonicity inequality at degree $pr$
 (Proposition~\ref{prop:mono}), and the centers $\alpha r+\beta s$ cannot satisfy it
 (Sections~\ref{sec:smallfour} and~\ref{sec:smallthree}).
 
-\paragraph{Idea 3: shifted entries of one array.} After these steps $s>pr$,
+\paragraph{Idea 3: shifted entries of one array.} After these steps $pr<s$,
 $r\equiv\pm1\pmod{pq}$ and, up to a short range of $s$, $q\equiv-1\pmod p$. In this case every
 short sum $S_{pqr}(k,c)$ with $c\le pqr$ lies in $\{-1,0,1\}$: by \eqref{eq:short} it is a
 coefficient of $\Phi_{pqrs'}$ for a prime $s'\equiv1\pmod{pqr}$, which is flat by Elder's
@@ -219,12 +219,12 @@ split as a picture.
 \midrule
 1 & $s\equiv\pm1\pmod{pqr}$ & explicit short sums near $q$ and near $s+r$
   & \ref{sec:sone} & \ref{thm:sone}\\
-2 & $r\not\equiv\pm1\pmod{pq}$ and $s>pr$; also $q<r\bmod pq<pq-q$, every $s$
+2 & $r\not\equiv\pm1\pmod{pq}$ and $pr<s$; also $q<r\bmod pq<pq-q$, every $s$
   & four primes: two coefficients of each row; then duality
   & \ref{sec:eldersix}, \ref{sec:transfer} & \ref{thm:eldersix}, \ref{thm:transfer}\\
 3 & $s<pr$ & the base is explicit through degree $pr$; a monotonicity inequality
   & \ref{sec:smallfour}, \ref{sec:smallthree} & \ref{thm:smallfour}, \ref{thm:smallthree}\\
-4 & $r\equiv\pm1\pmod{pq}$, $q\not\equiv-1\pmod p$, $s\ge pr+pq$
+4 & $r\equiv\pm1\pmod{pq}$, $q\not\equiv-1\pmod p$, $pr+pq\le s$
   & a short sum of the base $pqr$ that ends just above $pr$; duality
   & \ref{sec:fortyseven} & \ref{cor:fortyseven-five}\\
 5 & $pr<s<qr$ & the column of $s$ at the first $p$ centers
@@ -242,13 +242,13 @@ split as a picture.
   & \ref{sec:tall} & \ref{thm:tall}, \ref{thm:cross}\\
 10 & the rest of (A) & half turn; $q+1$ shifted entries & \ref{sec:pmone}
   & \ref{thm:top}\\
-11 & families (B) and (C) & two entries in row $2$ for $p\ge5$; three other rows for $p=3$
+11 & families (B) and (C) & two entries in row $2$ for $5\le p$; three other rows for $p=3$
   & \ref{sec:pmone} & \ref{thm:bc}\\
 \bottomrule
 \end{tabular}
-\caption{The cases of Theorem~\ref{thm:pmone}. After line 4 a flat $\Phi_{pqrst}$ has $s>pr$,
+\caption{The cases of Theorem~\ref{thm:pmone}. After line 4 a flat $\Phi_{pqrst}$ has $pr<s$,
 $r\equiv\pm1\pmod{pq}$, and $q\equiv-1\pmod p$ or $s<pr+pq$. After line 7 it has
-$r\equiv\pm1\pmod{pq}$, $q\equiv-1\pmod p$ and $|s-k\,pqr|<(p-1)r$ for some $k\ge1$. The
+$r\equiv\pm1\pmod{pq}$, $q\equiv-1\pmod p$ and $|s-k\,pqr|<(p-1)r$ for some $1\le k$. The
 families are: (A) $s\equiv\pm(hr+v)$ with $v\equiv r\pmod{pq}$; (B) $r\equiv-1\pmod{pq}$ and
 $s\equiv\pm(jr-1)$; (C) $r\equiv-1\pmod{pq}$ and $s\equiv\pm v$ with $v<q$,
 $v\equiv1\pmod p$; all modulo $pqr$.}\label{tab:cases}
@@ -315,7 +315,7 @@ files & lines & content & Sec.\\
 \texttt{Transfer} & 208 & duality of short sums & \ref{sec:transfer}\\
 \texttt{Ancestors}, \texttt{SmallFour}, \texttt{SmallFourTails}, \texttt{SmallFourFirst},
   \texttt{SmallFourMono}, \texttt{SmallFourPairs}, \texttt{SmallFourFinal} & 2707 &
-  $s<pr$ for $p\ge5$; the tails $W_z(d)$ and $\Lambda$ & \ref{sec:smallfour}\\
+  $s<pr$ for $5\le p$; the tails $W_z(d)$ and $\Lambda$ & \ref{sec:smallfour}\\
 \texttt{SmallFourThree} & 261 & $s<pr$ for $p=3$ & \ref{sec:smallthree}\\
 \texttt{FortySeven} & 517 & $q\equiv-1\pmod p$ is necessary & \ref{sec:fortyseven}\\
 \texttt{Strip}, \texttt{Column} & 992 & $pr<s<qr$; the entries $K(x,c)$ and the columns
@@ -345,12 +345,12 @@ before it and narrows the conclusion:
 \toprule
 Lean lemma & a flat $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ has\\
 \midrule
-\texttt{Transfer.r\_gt\_of\_flat} & $r>(p-1)q$, so $g<r$\\
-\texttt{FortySeven.of\_flat\_five} & $s>pr$, $r\equiv\pm1\pmod{pq}$, and $q\equiv-1\pmod p$ or
+\texttt{Transfer.r\_gt\_of\_flat} & $(p-1)q<r$, so $g<r$\\
+\texttt{FortySeven.of\_flat\_five} & $pr<s$, $r\equiv\pm1\pmod{pq}$, and $q\equiv-1\pmod p$ or
   $s<pr+pq$\\
-\texttt{Strip.of\_flat\_five'} & $s>(p+1)r$, $r\equiv\pm1$, $q\equiv-1$\\
-\texttt{Column.of\_flat\_five} & $s>qr$, and the same\\
-\texttt{Column.of\_flat\_five\_mid} & $s>(p-1)qr$, and the same\\
+\texttt{Strip.of\_flat\_five'} & $(p+1)r<s$, $r\equiv\pm1$, $q\equiv-1$\\
+\texttt{Column.of\_flat\_five} & $qr<s$, and the same\\
+\texttt{Column.of\_flat\_five\_mid} & $(p-1)qr<s$, and the same\\
 \texttt{Column.of\_flat\_five\_near} & $s$ within $(p-1)r$ of a multiple of $pqr$, and the
   same\\
 \texttt{Column.of\_flat\_five\_last} & $s$ in family (A), (B) or (C)\\
@@ -448,11 +448,11 @@ the bases listed in \cite{QNF}.
 \section{What is open}\label{sec:open}
 
 Elder's Conjecture~8 for $t\not\equiv\pm1\pmod{pqrs}$. With $M=pqrs$ and $u=t\bmod M$, the
-class formula \eqref{eq:class} says that $\Phi_{Mt}$ is flat for $t>M$ exactly when all the
+class formula \eqref{eq:class} says that $\Phi_{Mt}$ is flat for $M<t$ exactly when all the
 sums $\sum_{j\le k}a_M(j)\,\psi_M((Y-ju)\bmod M)$ lie in $\{-1,0,1\}$. For $u=\pm1$ these are
 the short sums of this note. For other $u$ the entries are spread over the whole period and
 no step above applies. What is known for other classes: the classes $t\equiv\pm2\pmod{pqrs}$
-for $q\not\equiv1\pmod p$ and $r>2q+p$
+for $q\not\equiv1\pmod p$ and $2q+p<r$
 (\src{\Q/FiveClassTwo.lean}{FiveClassTwo.lean}), and bounds that tie the height of
 $\Phi_{pqrst}$ to the heights of its parents $\Phi_{pqrs}$ and $\Phi_{pqrt}$ \cite{QNF}. None
 of these is a general argument.

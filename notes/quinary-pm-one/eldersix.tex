@@ -34,8 +34,8 @@ $\Phi_{pq}=\sum_j b_jx^j$. Let
 \[
   V(N)=\sum_{j<N}b_j,\qquad C(x)=\frac{1-x^n}{\Phi_{pq}(x)}=(1+x+\dots+x^{p-1})(1-x^q),
 \]
-and let $\kappa(z,j)$ be the coefficient of $C$ at $z-j$, with $\kappa(z,j)=0$ for $j>z$. For
-$0\le z<n$ and $d\ge0$ define
+and let $\kappa(z,j)$ be the coefficient of $C$ at $z-j$, with $\kappa(z,j)=0$ for $z<j$. For
+$0\le z<n$ and $0\le d$ define
 \[
   W_z(d)=-\sum_{j<d}b_j\,\kappa(z,j).
 \]
@@ -52,12 +52,12 @@ $sk+\deg\psi_m-c$. We evaluate the sum in two cases.
   \sum_{i<d}\psi_m(i)\,a_m(r-i)&=1+W_R(d)
      &&(1\le d\le\min(r,g+1)),\label{eq:six-first}\\
   \sum_{i<(p-h)r+d}\psi_m(i)\,a_m(pr-i)&=-1+W_{hR\bmod n}(d)-W_{(h-1)R\bmod n}(d)
-     &&(r>g,\ 2\le h<p,\ d\le g).\label{eq:six-second}
+     &&(g<r,\ 2\le h<p,\ d\le g).\label{eq:six-second}
 \end{align}
 These are \texttt{ElderSix.sum\_first} and \texttt{ElderSix.sum\_second}. The first is the row
 $k=r-d$ at position $r$, the second is the row $k=hr-d$ at position $pr$. For the proof,
 $a_m(i)$ is the coefficient of $C$ at $i\bmod n$ for $i<r$ and $a_m(r)$ is one less; this gives
-\eqref{eq:six-first} since $\psi_m(i)=-b_i$ for $i<r$. For \eqref{eq:six-second}, $r>g$ gives
+\eqref{eq:six-first} since $\psi_m(i)=-b_i$ for $i<r$. For \eqref{eq:six-second}, $g<r$ gives
 $\psi_m(lr+j)=-b_j$ for $l<p$, $j<r$, because $\psi_m=\Phi_{pq}(x)\psi_{pq}(x^r)$. The sum splits
 into the blocks $i=lr+j$. A full block $l<p-h$ contributes
 $-[x^{(p-l)r}]\,\Phi_{pq}\Phi_{pqr}=-b_{p-l}$, because $\Phi_{pq}\Phi_{pqr}=\Phi_{pq}(x^r)$; these
@@ -73,11 +73,11 @@ $b_0=1$, $b_1=-1$ and $b_2=\dots=b_{p-1}=0$.
 $-b_d\kappa(z,d)$ on the left, and on the right $V(\min(a,d+1))-V(\min(a,d))=b_d\,[d<a]$.
 
 \paragraph{Step 3: the prefix sums.} From $\Phi_{pq}\Phi_p=\Phi_p(x^q)$ and the same with $p$ and
-$q$ exchanged, for all $M\ge0$
+$q$ exchanged, for all $0\le M$
 \begin{equation}\label{eq:six-step}
   V(M+1)-V(M+1-p)=[\,q\mid M,\ M<pq\,],\qquad V(M+1)-V(M+1-q)=[\,p\mid M,\ M<pq\,].
 \end{equation}
-So $V\ge0$, $V(1+pa)=V(1+q+pa)=1$ for $a<q$, and an integer below $q$ that is not a multiple
+So $0\le V$, $V(1+pa)=V(1+q+pa)=1$ for $a<q$, and an integer below $q$ that is not a multiple
 of $p$ is a gap. Since $\Phi_{pq}$ is palindromic and $\Phi_{pq}(1)=1$,
 \begin{equation}\label{eq:six-symm}
   V(N)+V(g+1-N)=1\qquad(0\le N\le g+1).
@@ -98,7 +98,7 @@ second consequence into \eqref{eq:six-closed} gives
 \begin{enumerate}
 \item[(i)] $W_z(1+p\lfloor z/p\rfloor)=-1$;
 \item[(ii)] if $z<q$, then $W_z(d)=0$ for every other $d$;
-\item[(iii)] if $z>q$, then $W_z(1+p\lfloor(z-q)/p\rfloor)=1$ and
+\item[(iii)] if $q<z$, then $W_z(1+p\lfloor(z-q)/p\rfloor)=1$ and
 $W_z(1+q+p\lfloor(z-q)/p\rfloor)=-1$.
 \end{enumerate}
 In (iii), $p\nmid z-q$ because $V(1+q+pa)=1$. These are \texttt{W\_gap\_neg},
@@ -107,13 +107,13 @@ In (iii), $p\nmid z-q$ because $V(1+q+pa)=1$. These are \texttt{W\_gap\_neg},
 \paragraph{Step 5: proof of Theorem~\ref{thm:eldersix}.} The residue $R$ is prime to $pq$. Let
 $x$ be the gap among $R$ and $n-R$. By hypothesis $x\ne1$.
 
-\emph{Case $x>q$.} By (iii) there is $d_0$ with $W_x(d_0)=1$. If $x=R$ take $d=d_0$, otherwise
+\emph{Case $q<x$.} By (iii) there is $d_0$ with $W_x(d_0)=1$. If $x=R$ take $d=d_0$, otherwise
 $d=g+1-d_0$ and \eqref{eq:six-reflect}. In both cases $W_R(d)=1$ and $d\le R\le r$, so
 \eqref{eq:six-first} is $2$.
 
-\emph{Case $2\le x<q$.} Then $r>g$. Let $h=2$ if $x>p$ and $h=\lfloor p/x\rfloor+1$ if $x<p$.
+\emph{Case $2\le x<q$.} Then $g<r$. Let $h=2$ if $p<x$ and $h=\lfloor p/x\rfloor+1$ if $x<p$.
 Then $2\le h<p$, the number $w=(h-1)x$ is a gap below $q$, the number $y=hx<n$ is prime to $pq$,
-and $\lfloor y/p\rfloor>\lfloor w/p\rfloor$. We claim there is $d\in[1,g]$ with $W_y(d)=-1$ and
+and $\lfloor w/p\rfloor<\lfloor y/p\rfloor$. We claim there is $d\in[1,g]$ with $W_y(d)=-1$ and
 $d\ne1+p\lfloor w/p\rfloor$ (\texttt{neg\_coord}). If $y$ is a gap below $q$, take
 $d=1+p\lfloor y/p\rfloor$ from (i). If $y$ is a gap above $q$, take the second value in (iii);
 it is not $1$ modulo $p$. If $n-y$ is a gap, take $d=g-p\lfloor(n-y)/p\rfloor$ from (i) and

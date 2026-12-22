@@ -1,6 +1,6 @@
 \section{Five primes: the smallest prime $3$}\label{sec:smallthree}
 
-Theorem~\ref{thm:smallfour} needs $p\ge5$ in two of its steps. For $p=3$ a shorter argument
+Theorem~\ref{thm:smallfour} needs $5\le p$ in two of its steps. For $p=3$ a shorter argument
 works. It uses the prefix coefficients $U_i(y)$, the centers, the tails $W_z(d)$ and
 Proposition~\ref{prop:mono} of Section~\ref{sec:smallfour}, and neither the nearby pairs nor
 the three translates.
@@ -12,19 +12,19 @@ $t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute valu
 
 \begin{corollary}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{FortySeven.of\_flat\_five}]\label{cor:smallthree}
 Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. If $\Phi_{pqrst}$ is flat,
-then $s>pr$, $r\equiv\pm1\pmod{pq}$, and either $q\equiv-1\pmod p$ or $s<pr+pq$.
+then $pr<s$, $r\equiv\pm1\pmod{pq}$, and either $q\equiv-1\pmod p$ or $s<pr+pq$.
 \end{corollary}
 
-For $p\ge5$ the theorem is Theorem~\ref{thm:smallfour}; the case $p=3$ is new here
+For $5\le p$ the theorem is Theorem~\ref{thm:smallfour}; the case $p=3$ is new here
 (\texttt{three\_contra}). The corollary joins it with Theorem~\ref{thm:transfer}(a) and
-Corollary~\ref{cor:fortyseven-five}, which hold for $p\ge3$. Only the standard Lean axioms are
+Corollary~\ref{cor:fortyseven-five}, which hold for $3\le p$. Only the standard Lean axioms are
 used. As in Section~\ref{sec:smallfour} we assume $|U_i(y)|\le1$ for all $i<y\le pr$ and derive
 a contradiction.
 
 \begin{proposition}[degree $2r$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourThree.lean}{Lam\_two\_r\_le}]\label{prop:two-r}
-Let $p\ge3$, assume flat prefixes and $s<2r$, and put $x=2r-s$. Then
+Let $3\le p$, assume flat prefixes and $s<2r$, and put $x=2r-s$. Then
 \begin{enumerate}
-\item[(a)] $U_{r-d}(r)=1+W_r(d)$ for $1\le d\le r$, so $W_r(d)\le0$ for all $d\ge1$
+\item[(a)] $U_{r-d}(r)=1+W_r(d)$ for $1\le d\le r$, so $W_r(d)\le0$ for all $1\le d$
   (\texttt{U\_at\_r}, \texttt{Wt\_r\_nonpos});
 \item[(b)] $U_{x-d}(2r)=1+W_x(d)+W_r(s-r+d)$ for $1\le d\le x$ (\texttt{U\_at\_two\_r});
 \item[(c)] $\lambda(x)\le1$. So $x$ is prime to $pq$ or divisible by $pq$.
@@ -33,7 +33,7 @@ Let $p\ge3$, assume flat prefixes and $s<2r$, and put $x=2r-s$. Then
 
 \begin{proof}
 (a) In~\eqref{eq:centers} with $y=r$ the centers are $0$ and $r$, with remaining degrees $r$
-and $0$. The first gives $T_r(d)=W_r(d)$ and the second gives $1$. For $d>r$ the sum $W_r(d)$
+and $0$. The first gives $T_r(d)=W_r(d)$ and the second gives $1$. For $r<d$ the sum $W_r(d)$
 is empty.
 
 (b) The centers up to $2r$ are $0$, $r$, $s$ and $2r$, with remaining degrees $2r$, $r$, $x$
@@ -41,23 +41,23 @@ and $0$. Take $i=x-d$. Since $x<r$ and $g<r$, the remaining degree $2r$ is above
 gives nothing. The remaining degree $r$ gives $T_r(r-i)=W_r(s-r+d)$. The remaining degree
 $x<r$ gives $T_x(d)=W_x(d)$, and the last one gives $1$.
 
-(c) By (b) and flatness, $W_x(d)+W_r(s-r+d)\le0$ for $1\le d\le x$; for $d>x$ both terms are
+(c) By (b) and flatness, $W_x(d)+W_r(s-r+d)\le0$ for $1\le d\le x$; for $x<d$ both terms are
 empty sums. Sum over $1\le d\le g$. The first terms add up to $\lambda(x)$ by~\eqref{eq:lam}.
-The second terms are the values $W_r(d')$ at $g$ consecutive integers $d'>s-r$. By (a) all
-values of $W_r$ are at most $0$, they vanish for $d'>g$, and all of them together add up to
+The second terms are the values $W_r(d')$ at $g$ consecutive integers $s-r<d'$. By (a) all
+values of $W_r$ are at most $0$, they vanish for $g<d'$, and all of them together add up to
 $\lambda(r)=-1$. So the second terms add up to at least $-1$ (\texttt{shifted\_tail\_ge}), and
 $\lambda(x)-1\le0$. The values of $\lambda$ are $-1$, $p-1$, $q-1$ and $-g$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:smallthree} for $p=3$]
-By~\eqref{eq:A}, which holds for $p\ge3$, the integer $A$ is $2$: so $s<2r$ and $3\mid x$ for
+By~\eqref{eq:A}, which holds for $3\le p$, the integer $A$ is $2$: so $s<2r$ and $3\mid x$ for
 $x=2r-s$. Proposition~\ref{prop:two-r}(c) gives $3q\mid x$. Now apply
 Proposition~\ref{prop:mono} at the center $\gamma_0=0$, with remaining degree $3r$: every other
-center is at least $r>g$ away. It says
+center is at least $g<r$ away. It says
 \[
   0\le\Lambda(3r)-\Lambda(2r)-\Lambda(3r-s)+\Lambda(2r-s)=2+1+1-2(q-1)=6-2q ,
 \]
-because $3r-s=x+r$ is prime to $3q$ and $\Lambda(x)=-g$. This is false for $q\ge5$.
+because $3r-s=x+r$ is prime to $3q$ and $\Lambda(x)=-g$. This is false for $5\le q$.
 \end{proof}
 
 \begin{remark}[checks]
@@ -72,9 +72,9 @@ $5{,}689$ quadruples with $p=3$, $q<24$, $r<150$ and $s<3r$.
 \end{remark}
 
 \begin{remark}[what is left in the family $t\equiv\pm1\pmod{pqrs}$]
-By Corollary~\ref{cor:smallthree}, for every $p\ge3$ two cases are left: $s>pr$ with
+By Corollary~\ref{cor:smallthree}, for every $3\le p$ two cases are left: $pr<s$ with
 $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$, and the short range $pr<s<pr+pq$ with
 $r\equiv\pm1\pmod{pq}$. Sections~\ref{sec:strip} to~\ref{sec:pmone} close both, for every
-$p\ge3$, in Lean (Theorem~\ref{thm:pmone}). Outside this family, that is
+$3\le p$, in Lean (Theorem~\ref{thm:pmone}). Outside this family, that is
 for $t\not\equiv\pm1\pmod{pqrs}$, nothing here applies.
 \end{remark}

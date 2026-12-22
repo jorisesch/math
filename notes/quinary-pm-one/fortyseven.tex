@@ -10,7 +10,7 @@ $\Phi_{pq}=\sum_jb_jx^j$, $V(N)=\sum_{j<N}b_j$, and the test sums $W_z(d)$.
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{Quinary.FortySeven.exists\_short}]\label{thm:fortyseven}
 Let $3\le p<q<r$ be primes with $r\equiv\pm1\pmod{pq}$ and $q\not\equiv-1\pmod p$. Then there
-are $k\ge0$ and $c\ge1$ with $k+c<pr+pq$ and $|S_m(k,c)|\ge2$.
+are $0\le k$ and $1\le c$ with $k+c<pr+pq$ and $2\le|S_m(k,c)|$.
 \end{theorem}
 
 \begin{corollary}[four primes; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{FortySeven.of\_flat}]\label{cor:fortyseven-four}
@@ -22,9 +22,9 @@ $q\equiv-1\pmod p$.
 
 \begin{corollary}[five primes; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{FortySeven.of\_flat\_five}]\label{cor:fortyseven-five}
 Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. If
-$r\equiv\pm1\pmod{pq}$, $q\not\equiv-1\pmod p$ and $s\ge pr+pq$, then $\Phi_{pqrst}$ has a
+$r\equiv\pm1\pmod{pq}$, $q\not\equiv-1\pmod p$ and $pr+pq\le s$, then $\Phi_{pqrst}$ has a
 coefficient of absolute value at least $2$; there is no condition on the class of $s$ modulo
-$pqr$ (\texttt{exists\_coeff\_two\_of\_ge}). Hence a flat $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ has $s>pr$ (by Theorem~\ref{thm:smallfour} for $p\ge5$ and Theorem~\ref{thm:smallthree} for $p=3$),
+$pqr$ (\texttt{exists\_coeff\_two\_of\_ge}). Hence a flat $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ has $pr<s$ (by Theorem~\ref{thm:smallfour} for $5\le p$ and Theorem~\ref{thm:smallthree} for $p=3$),
 $r\equiv\pm1\pmod{pq}$, and either $q\equiv-1\pmod p$ or $s<pr+pq$.
 \end{corollary}
 
@@ -71,10 +71,10 @@ $\delta+p-1$, $\delta$, so the short sum that ends at $pr+\delta$ with prefix le
 $E(\delta,c)$ (\texttt{sum\_pos}). For $r\equiv-1\pmod n$ take the pair
 $(n-\delta,\;g+1-c)$ instead: the residues are $n-(\delta+p)$, $n-(\delta+p-1)$, $n-\delta$,
 and the reflection \eqref{eq:six-reflect}, $W_{n-z}(g+1-d)=W_z(d)$, gives the same value
-$E(\delta,c)$ (\texttt{sum\_neg}; it needs $c\ge2$ and $\delta<c+p$). So for both signs it is
+$E(\delta,c)$ (\texttt{sum\_neg}; it needs $2\le c$ and $\delta<c+p$). So for both signs it is
 enough to find $\delta$ and $c$ with
 \begin{equation}\label{eq:fs-need}
-  2\le c\le\delta\le g,\qquad \delta<c+p,\qquad |E(\delta,c)|\ge2 .
+  2\le c\le\delta\le g,\qquad \delta<c+p,\qquad 2\le|E(\delta,c)| .
 \end{equation}
 The short sum then ends at $pr+\delta$ or at $pr+n-\delta$, below $pr+pq$.
 
@@ -90,12 +90,12 @@ number read as $0$)
 \end{equation}
 (\texttt{E\_closed}). Recall that $V(N+1)$ is the indicator of the semigroup
 $\langle p,q\rangle$ at $N$, for $N<n$. Its elements below $n$ are the integers $jq+pa$ with
-$0\le j<p$, $a\ge0$, and its gaps are the positive integers $jq-pa$ with $1\le j<p$,
-$a\ge1$ (\texttt{V\_rep}, \texttt{V\_gap}, \texttt{exists\_rep}). We also use the step
+$0\le j<p$, $0\le a$, and its gaps are the positive integers $jq-pa$ with $1\le j<p$,
+$1\le a$ (\texttt{V\_rep}, \texttt{V\_gap}, \texttt{exists\_rep}). We also use the step
 \eqref{eq:six-step}: $V(M+1)-V(M+1-q)=1$ if $p\mid M$ and $M<n$, and $0$ otherwise.
 
 \begin{proposition}[first family; Lean: \texttt{FortySeven.E\_first}]\label{lem:fs-first}
-Let $v\ge0$, $w\ge1$ and $\kappa\ge0$ with
+Let $0\le v$, $1\le w$ and $0\le\kappa$ with
 \[
   (v+1)q=p+\kappa+pw,\qquad v+1<p,\qquad \kappa\le p-2,\qquad \kappa<q-p,
 \]
@@ -114,13 +114,13 @@ The total is $-1+0+(0-1)+0=-2$.
 \end{proof}
 
 \begin{proposition}[second family; Lean: \texttt{FortySeven.E\_second}]\label{lem:fs-second}
-Let $p=\nu d+1$ and $q=p+d$ with $\nu\ge2$ and $d\ge2$. Then $E(\delta,c)=2$ for
+Let $p=\nu d+1$ and $q=p+d$ with $2\le\nu$ and $2\le d$. Then $E(\delta,c)=2$ for
 $\delta=(\nu+1)p=\nu q+1$ and $c=\nu p+2$.
 \end{proposition}
 
 \begin{proof}
-Here $\delta-c=p-2\ge q-p$, so both minima in \eqref{eq:fs-closed} are $c$ and cancel. We have
-$V(c)=0$ because $\nu p+1=(p-\nu)q-p(q-2\nu-1)$ is a gap ($q>2\nu+1$), and
+Here $\delta-c=p-2$ and $q-p\le p-2$, so both minima in \eqref{eq:fs-closed} are $c$ and cancel. We have
+$V(c)=0$ because $\nu p+1=(p-\nu)q-p(q-2\nu-1)$ is a gap ($2\nu+1<q$), and
 $V(\delta+1-p)=V(\nu p+1)=1$. Further $V(\delta-q)=V((\nu-1)q+1)=1$, and
 $V(\delta+1-q-p)=0$ because $(\nu-1)q+1-p=(p-1)q-p(q-\nu)$ is a gap. The total is
 $0+1+0+1-0=2$.
@@ -130,18 +130,18 @@ $0+1+0+1-0=2$.
 We find $(\delta,c)$ with \eqref{eq:fs-need}. Put $d=q-p$; it is even, and $d\ne p-1$ because
 $q\not\equiv-1\pmod p$.
 
-\emph{If $q>2p$:} Proposition~\ref{lem:fs-first} with $v=0$, $\kappa=q\bmod p$ and
+\emph{If $2p<q$:} Proposition~\ref{lem:fs-first} with $v=0$, $\kappa=q\bmod p$ and
 $w=\lfloor q/p\rfloor-1$. The condition on $i=0$ is trivial, and $\kappa\le p-2$ is the
 hypothesis on $q$. Here $\delta=q-p+1$.
 
-\emph{If $q<2p$ and $d\mid p-1$:} Proposition~\ref{lem:fs-second} with $\nu=(p-1)/d\ge2$.
+\emph{If $q<2p$ and $d\mid p-1$:} Proposition~\ref{lem:fs-second} with $\nu=(p-1)/d$, where $2\le\nu$.
 
 \emph{If $q<2p$ and $d\nmid p-1$:} let $h=\lfloor p/d\rfloor$. Then $hd\le p-2$, because
 $d\nmid p$ and $d\nmid p-1$, and $d\le p-2$. Proposition~\ref{lem:fs-first} applies with $v=h$,
 $w=h+1$ and $\kappa=(h+1)d-p$: indeed $0\le\kappa<d$, $\kappa\le p-2$, and for $i\le h$ we
 have $iq+1\equiv id+1\pmod p$ with $1\le id+1\le p-1$.
 
-In each case $c\ge2$, $\delta<c+p$ and $\delta\le g$ (\texttt{exists\_E}).
+In each case $2\le c$, $\delta<c+p$ and $\delta\le g$ (\texttt{exists\_E}).
 \end{proof}
 
 \begin{remark}[what $E$ is]
@@ -158,16 +158,16 @@ The script \texttt{code/forty\_seven\_check.py} computes $E(\delta,c)$ from the 
 the $46$ pairs $p<q<40$ with $q\not\equiv-1\pmod p$, compares it with the short sums of the
 base $pqr$ computed from the two power series, for two primes $r\equiv1$ and two primes
 $r\equiv-1\pmod{pq}$ each ($184$ cases), and finds the predicted coefficient $\pm2$ directly in
-$10$ polynomials $\Phi_{pqrs}$ and in $3$ polynomials $\Phi_{pqrst}$ with $s\ge pr+pq$ in a
+$10$ polynomials $\Phi_{pqrs}$ and in $3$ polynomials $\Phi_{pqrst}$ with $pr+pq\le s$ in a
 class other than $\pm1$. For the $6$ pairs $p<q<24$ with $q\equiv-1\pmod p$ it finds no pair
-$1\le c\le\delta\le g$ with $|E(\delta,c)|\ge2$, as Theorem~47 requires.
+$1\le c\le\delta\le g$ with $2\le|E(\delta,c)|$, as Theorem~47 requires.
 \end{remark}
 
 \begin{remark}[what is left in the family $t\equiv\pm1\pmod{pqrs}$]
-Corollary~\ref{cor:fortyseven-five} leaves $s>pr$ with $r\equiv\pm1\pmod{pq}$
+Corollary~\ref{cor:fortyseven-five} leaves $pr<s$ with $r\equiv\pm1\pmod{pq}$
 and $q\equiv-1\pmod p$, and the short range $pr<s<pr+pq$ with $r\equiv\pm1\pmod{pq}$. In the
 first of these the short sums of the base $pqr$ are flat, by the other half of Theorem~47, so
 a witness has to use the prime $s$ itself; Sections~\ref{sec:strip} to~\ref{sec:pmone} do
-this, for every $p\ge3$, in Lean. The case $p=3$ of Theorem~\ref{thm:smallfour} is
+this, for every $3\le p$, in Lean. The case $p=3$ of Theorem~\ref{thm:smallfour} is
 Section~\ref{sec:smallthree}.
 \end{remark}

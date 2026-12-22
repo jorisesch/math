@@ -1,7 +1,7 @@
 \section{Five primes: the fourth prime below $pr$}\label{sec:smallfour}
 
 Section~\ref{sec:transfer} left open, inside the family $t\equiv\pm1\pmod{pqrs}$, the case
-$s<pr$ with $r\bmod pq$ near $0$. This section closes it for $p\ge5$; Section~\ref{sec:smallthree} treats $p=3$.
+$s<pr$ with $r\bmod pq$ near $0$. This section closes it for $5\le p$; Section~\ref{sec:smallthree} treats $p=3$.
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourFinal.lean}{Quinary.SmallFour.exists\_coeff\_two\_of\_lt}]\label{thm:smallfour}
 Let $5\le p<q<r<s$ be primes with $s<pr$, and let $t$ be a prime with
@@ -10,7 +10,7 @@ $t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute valu
 
 \begin{corollary}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourFinal.lean}{exists\_coeff\_two\_of\_lt\_or}]\label{cor:smallfour}
 Let $5\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. If $\Phi_{pqrst}$ is flat,
-then $s>pr$ and $r\equiv\pm1\pmod{pq}$.
+then $pr<s$ and $r\equiv\pm1\pmod{pq}$.
 \end{corollary}
 
 The corollary joins Theorem~\ref{thm:smallfour} and Theorem~\ref{thm:transfer}(a). Both use
@@ -41,21 +41,21 @@ $P(x^r)\sum_{\alpha<p}x^{\alpha r}=\Phi_p(x^{qr})$ one gets, through degree $pr$
   J\equiv\frac{(1-x^r)(1-x^s)}{P(x)}\ \ (\text{below }pr)
 \]
 (\texttt{coeff\_low}, \texttt{psiM\_low}). Call the integers $\alpha r+\beta s$ with
-$0\le\alpha,\beta<p$ the \emph{centers}; they are distinct. For $d\ge1$ let
+$0\le\alpha,\beta<p$ the \emph{centers}; they are distinct. For $1\le d$ let
 \[
-  W_z(d)=\sum_{d\le j\le z}b_j\,c_{z-j}\quad(z\ge1),\qquad W_z(d)=0\quad(z\le0),
+  W_z(d)=\sum_{d\le j\le z}b_j\,c_{z-j}\quad(1\le z),\qquad W_z(d)=0\quad(z\le0),
 \]
 and $T_x(d)=W_x(d)-W_{x-r}(d)-W_{x-s}(d)+W_{x-r-s}(d)$. Then
 \begin{equation}\label{eq:centers}
   U_i(y)=\sum_{\text{centers }\gamma\le y}G_i(y-\gamma),\qquad
-  G_i(x)=\begin{cases}[x^x](1-x^r)(1-x^s)&x\le i,\\ T_x(x-i)&x>i\end{cases}
+  G_i(x)=\begin{cases}[x^x](1-x^r)(1-x^s)&x\le i,\\ T_x(x-i)&i<x\end{cases}
 \end{equation}
-(\texttt{short\_eq}), and $G_i(x)=0$ for $x>i+g$. A center contributes only when its
+(\texttt{short\_eq}), and $G_i(x)=0$ for $i+g<x$. A center contributes only when its
 \emph{remaining degree} $x=y-\gamma$ is one of $0,r,s,r+s$, or lies in $(i,\,i+g]$.
 
 \subsection*{Tails of the binary polynomial}
 
-The logarithmic derivative of $P=(1-x)(1-x^{pq})/((1-x^p)(1-x^q))$ gives, for $z\ge1$,
+The logarithmic derivative of $P=(1-x)(1-x^{pq})/((1-x^p)(1-x^q))$ gives, for $1\le z$,
 \begin{equation}\label{eq:lam}
   \sum_{d=1}^{g}W_z(d)=\lambda(z),\qquad \lambda(z)=-(1-p[p\mid z])(1-q[q\mid z])
 \end{equation}
@@ -67,21 +67,21 @@ $p\nmid z$.
 
 \subsection*{First consequences}
 
-By Corollary~\ref{cor:transfer} and duality, $r>H$ (\texttt{r\_gt}). At degree $y=s$ only the
-centers $s$ and $cr$ contribute: for $x=s-cr>0$ and $1\le d\le\min(g,x)$,
+By Corollary~\ref{cor:transfer} and duality, $H<r$ (\texttt{r\_gt}). At degree $y=s$ only the
+centers $s$ and $cr$ contribute: for $x=s-cr$ with $0<x$ and $1\le d\le\min(g,x)$,
 $U_{x-d}(s)=1+W_x(d)-W_{x-r}(d)$ (\texttt{U\_at\_s}). So $W_x(d)\le W_{x-r}(d)$, and by induction
 $W_{s-cr}(d)\le0$ for all $c$ and $d$. By~\eqref{eq:lam} then $\lambda(s-cr)\le0$, which rules
 out $p\mid s-cr$ (the case $pq\mid s-cr$ needs one more step, comparing with $s-cr+r$). Hence
 (\texttt{p\_ndvd}, \texttt{exists\_A})
 \begin{equation}\label{eq:A}
-  \text{the integer }A\in[1,p-1]\text{ with }Ar\equiv s\pmod p\text{ satisfies }Ar>s,\ A\ge2.
+  \text{the integer }A\in[1,p-1]\text{ with }Ar\equiv s\pmod p\text{ satisfies }s<Ar,\ 2\le A.
 \end{equation}
 For $(p-1)r<s<pr$ this is already impossible.
 
 \subsection*{No nearby pair in the lower half}
 
 \begin{proposition}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourPairs.lean}{no\_close\_pair}]\label{prop:pair}
-For $1\le j\le(p-1)/2$ and $k\ge1$ we have $|jr-ks|>H$.
+For $1\le j\le(p-1)/2$ and $1\le k$ we have $H<|jr-ks|$.
 \end{proposition}
 
 \begin{proof}
@@ -96,68 +96,68 @@ $d=|\ell r-ks|$. By minimality every other center is farther than $H$ from $u$
 (\texttt{pair\_sep}). For $1\le j\le d$, formula~\eqref{eq:centers} at $y=u+d$, $i=d-j$ has two
 terms and gives $1+W_d(j)$; so $W_d\le0$ and by the binary observation $d<q$, $p\nmid d$. Let
 $d\equiv\kappa q\pmod p$, $1\le\kappa\le p-1$. If $2\kappa<p$ take $y=\kappa q$ and
-$e\equiv(\kappa+1)q$; if $2\kappa>p+1$ take $y=(p-\kappa)q+d$ and $e\equiv(p-\kappa+1)q$, with
+$e\equiv(\kappa+1)q$; if $p+1<2\kappa$ take $y=(p-\kappa)q+d$ and $e\equiv(p-\kappa+1)q$, with
 $1\le e\le p-1$. In both cases $L(y)=L(y-d)=1$ and $L(y-e)=L(y-d-e)=0$, so $U_{e-1}(u+y)=2$.
 Hence $2\kappa=p+1$, that is $2d\equiv q\pmod p$ (\texttt{Pair.two\_d}).
 
 Now $2\ell\le p-1$, so $2\ell r$, $\ell r+ks$ and $2ks$ are centers, at $w$, $w+d$, $w+2d$ with
 $w=2u$. Take $y=\max(q,2d)$ and $e\equiv2q\pmod p$. Then $L(y)=L(y-2d)=1$,
 $L(y-e)=L(y-2d-e)=0$, and $L(y-d)=L(y-d-e)=0$ because $y-d<q$ and $y-d\equiv d$,
-$y-d-e\equiv-3d\pmod p$ are not divisible by $p$; here $p\ge5$ is used. No other center
+$y-d-e\equiv-3d\pmod p$ are not divisible by $p$; here $5\le p$ is used. No other center
 contributes (\texttt{triple\_sep}), so $U_{e-1}(w+y)=2$, a contradiction
 (\texttt{triple\_contra}).
 \end{proof}
 
 \subsection*{An inequality at degree $pr$}
 
-Put $\Lambda(z)=\lambda(z)$ for $z\ge1$ and $\Lambda(z)=0$ for $z\le0$.
+Put $\Lambda(z)=\lambda(z)$ for $1\le z$ and $\Lambda(z)=0$ for $z\le0$.
 
 \begin{proposition}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourMono.lean}{mono}, \texttt{U\_at\_pr}]\label{prop:mono}
-Let $\gamma_0$ be a center with remaining degree $x=pr-\gamma_0\ge r+g$, and suppose every
-other center $\gamma\le pr$ has $|\gamma-\gamma_0|>g$. Then for $1\le d\le g$,
+Let $\gamma_0$ be a center with remaining degree $x=pr-\gamma_0$, $r+g\le x$, and suppose every
+other center $\gamma\le pr$ has $g<|\gamma-\gamma_0|$. Then for $1\le d\le g$,
 $U_{x-d}(pr)=T_x(d)-1$, and
 \[
-  \Lambda(x)-\Lambda(x-r)-\Lambda(x-s)+\Lambda(x-r-s)=\sum_{d=1}^{g}\bigl(1+U_{x-d}(pr)\bigr)\ \ge0.
+  0\le\sum_{d=1}^{g}\bigl(1+U_{x-d}(pr)\bigr)=\Lambda(x)-\Lambda(x-r)-\Lambda(x-s)+\Lambda(x-r-s).
 \]
 \end{proposition}
 
 \begin{proof}
-In~\eqref{eq:centers} with $y=pr$, $i=x-d\ge r$: centers after $\gamma_0$ have remaining degree
+In~\eqref{eq:centers} with $y=pr$ and $i=x-d$, where $r\le i$: centers after $\gamma_0$ have remaining degree
 at most $i$, and contribute only at remaining degree $0$, $r$, $s$ or $r+s$. Since $r$ and $s$
 are coprime and exceed $p$, only the center $(p-1)r$ does, with $-1$. Centers before $\gamma_0$
 have remaining degree above $i+g$. The center $\gamma_0$ gives $T_x(d)$. Sum over $d$
 with~\eqref{eq:lam}.
 \end{proof}
 
-Let $\ell\in[1,p-1]$ be least with $|\ell r-B_0s|\le H$ for some $B_0\ge1$, and take $B_0$
-least; if there is no such pair put $\ell=B_0=p$. By Proposition~\ref{prop:pair}, $\ell>p/2$.
-From~\eqref{eq:A}, $B_0A\ge\ell$. Minimality gives $|jr-ks|>H$ for $1\le j\le p-1$, $k\ge1$
+Let $\ell\in[1,p-1]$ be least with $|\ell r-B_0s|\le H$ for some $1\le B_0$, and take $B_0$
+least; if there is no such pair put $\ell=B_0=p$. By Proposition~\ref{prop:pair}, $p/2<\ell$.
+From~\eqref{eq:A}, $\ell\le B_0A$. Minimality gives $H<|jr-ks|$ for $1\le j\le p-1$, $1\le k$
 whenever $j<\ell$ or $k<B_0$ (\texttt{exists\_pair\_data}). Consequently
 (\texttt{mono\_at}) Proposition~\ref{prop:mono} applies at the center $\alpha_0r+\beta_0s$ when
 \begin{equation}\label{eq:where}
-  \alpha_0<\ell,\qquad \beta_0<B_0\ \text{ or }\ (\beta_0\le B_0\text{ and }\alpha_0\ge p-\ell),
-  \qquad pr-\alpha_0r-\beta_0s>r .
+  \alpha_0<\ell,\qquad \beta_0<B_0\ \text{ or }\ (\beta_0\le B_0\text{ and }p-\ell\le\alpha_0),
+  \qquad r<pr-\alpha_0r-\beta_0s .
 \end{equation}
 
 \subsection*{The final step}
 
-Put $E=p-\ell<p/2$, $b=\lfloor E/A\rfloor+1$, $a=bA$ and $Y=ar-bs=b(Ar-s)>0$. Then $b\le B_0$,
+Put $E=p-\ell<p/2$, $b=\lfloor E/A\rfloor+1$, $a=bA$ and $Y=ar-bs=b(Ar-s)$, so $0<Y$. Then $b\le B_0$,
 $E<a\le p-1$ and $p\mid Y$. By~\eqref{eq:where} the inequality of
 Proposition~\ref{prop:mono} holds at the remaining degrees $Y+s+r$ and $Y+s$ (centers
 $(p-a-1)r+(b-1)s$ and $(p-a)r+(b-1)s$). Write $F(x)=\Lambda(x)-\Lambda(x-s)$, so the inequality
-reads $F(x)\ge F(x-r)$.
+reads $F(x-r)\le F(x)$.
 
 \emph{If $q\mid Y$:} $F(Y+s)=g-1$ and $F(Y+s+r)\le q$, a contradiction.
 
-\emph{If $q\nmid Y$ and $q\mid Y+s$:} $F(Y+s)=q-p>0$. Here $A\ne p-1$, since otherwise $b=1$ and
+\emph{If $q\nmid Y$ and $q\mid Y+s$:} $0<F(Y+s)=q-p$. Here $A\ne p-1$, since otherwise $b=1$ and
 $Y+s=(p-1)r$ is prime to $q$. So $Y+s+r$ is prime to $pq$ and $F(Y+s+r)\le0$, a contradiction.
 
 \emph{Otherwise} $F(Y+s)=-p$. As $p\nmid Y+s-r$ (because $A\ne1$), the inequality at $Y+s$
-forces $Y>r$, $q\mid Y-r$ and $F(Y+s-r)=-q$. If $a\ge E+2$, the inequality also holds at
+forces $r<Y$, $q\mid Y-r$ and $F(Y+s-r)=-q$. If $E+2\le a$, the inequality also holds at
 $Y+s-r$ and forces $pq\mid Y+s-2r$; then $A=2$, $Y+s-2r=(b-1)(2r-s)$, and $q\mid 2r-s$ gives
 $q\mid Y$, which is excluded. If $a=E+1$, then $a\le\ell$ and the inequality holds at $Y$
 itself (the second alternative in~\eqref{eq:where}); since $A\le a<p-1$, the integer $Y-r-s$ is
-prime to $pq$ when positive, so $F(Y-r)\ge q-1$, while $F(Y)\le p$. Then $q\le p+1$, which is
+prime to $pq$ when positive, so $q-1\le F(Y-r)$, while $F(Y)\le p$. Then $q\le p+1$, which is
 impossible for odd primes $p<q$. This proves Theorem~\ref{thm:smallfour}
 (\texttt{final\_contra}).
 
@@ -170,9 +170,9 @@ $q<4p$, $r<90$, $s<pr$.
 \end{remark}
 
 \begin{remark}[what is left in this family]
-For $t\equiv\pm1\pmod{pqrs}$ and $p\ge5$, Corollary~\ref{cor:smallfour} leaves $s>pr$ with
+For $t\equiv\pm1\pmod{pqrs}$ and $5\le p$, Corollary~\ref{cor:smallfour} leaves $pr<s$ with
 $r\equiv\pm1\pmod{pq}$. Section~\ref{sec:fortyseven} settles the part of it with
-$q\not\equiv-1\pmod p$ and $s\ge pr+pq$. When $q\equiv-1\pmod p$ the short sums of the base
+$q\not\equiv-1\pmod p$ and $pr+pq\le s$. When $q\equiv-1\pmod p$ the short sums of the base
 $pqr$ are flat, so a witness must use the prime $s$; Sections~\ref{sec:strip}
 to~\ref{sec:pmone} do this in Lean. For
 $p=3$ two steps above fail as written: the three translates (which need $3d\not\equiv0$) and

@@ -2,24 +2,24 @@
 
 Section~\ref{sec:chain} left three families of classes of $s$ modulo $pqr$. This section
 adds sums of more than two shifted entries of a row, for every base, and with them removes
-family~(A) for $h\ge1$, and for $h=0$ all of it but a top slice and a few single classes;
+family~(A) for $1\le h$, and for $h=0$ all of it but a top slice and a few single classes;
 Section~\ref{sec:pmone} removes the rest. The notation is that of Section~\ref{sec:chain}: $n=pq$,
 $g=(p-1)(q-1)$, $r\equiv\varepsilon\pmod n$ with $\varepsilon=\pm1$, and $d(e)=e$ for
 $\varepsilon=1$, $d(e)=g+1-e$ for $\varepsilon=-1$.
 
-For $m\ge2$ and $0<c\le\varphi(m)$ let
+For $2\le m$ and $0<c\le\varphi(m)$ let
 \[
   Q_c(Y)=\sum_{n<c}a_m(n)\,\psi_m\bigl((Y-n)\bmod m\bigr),
 \]
 the entry in row $c$ and column $Y\bmod m$ of the cyclic array of the base $m$. It depends on
 $Y$ modulo $m$ only. For $0<y<m$ it is the column of Section~\ref{sec:chain} cut at its end:
-$Q_c(y)=R_y(c)$ for $c\le y+1$ and $Q_c(y)=0$ for $c>y$, because $R_y(y+1)=0$ and $\psi_m$
+$Q_c(y)=R_y(c)$ for $c\le y+1$ and $Q_c(y)=0$ for $y<c$, because $R_y(y+1)=0$ and $\psi_m$
 has degree $m-\varphi(m)$. In the same way $Q_c(0)=-1$ for every row.
 (Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Multi.lean}{Column.Qc\_eq},
 \texttt{Qc\_over}, \texttt{Qc\_zero}, \texttt{Qc\_mod}.)
 
 \begin{proposition}[sums of several shifted entries; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Multi.lean}{Column.short\_multi}, \texttt{multi\_of\_flat}]\label{prop:multi}
-Let $m\ge2$ and let $s$ be a prime not dividing $m$. Let $k\ge1$, $y_0<s$ and
+Let $2\le m$ and let $s$ be a prime not dividing $m$. Let $1\le k$, $y_0<s$ and
 $0<c\le\min(s,\varphi(m))$. Then
 \[
   \sum_{n<c}\psi_{ms}(n)\,a_{ms}(ks+y_0-n)=\sum_{j=0}^{k}a_m(j)\,Q_c\bigl((k-j)s+y_0\bigr).
@@ -31,9 +31,9 @@ right side has absolute value at most $1$.
 \begin{proof}
 For $n<c\le s$, $\psi_{ms}(n)=-a_m(n)$. If $n\le y_0$, the class formula at $ks+(y_0-n)$
 gives $a_{ms}(ks+y_0-n)=-\sum_{j\le k}a_m(j)\,\psi_m\bigl(((k-j)s+y_0-n)\bmod m\bigr)$. If
-$n>y_0$, write $ks+y_0-n=(k-1)s+(s+y_0-n)$ and use the class formula with $k-1$: it gives the
+$y_0<n$, write $ks+y_0-n=(k-1)s+(s+y_0-n)$ and use the class formula with $k-1$: it gives the
 same sum over $j\le k-1$. The term $j=k$ may be added, because it is
-$\psi_m(m+y_0-n)$ and $m+y_0-n>m-\varphi(m)$. Summing over $n<c$ gives the claim. The left
+$\psi_m(m+y_0-n)$ and $m-\varphi(m)<m+y_0-n$. Summing over $n<c$ gives the claim. The left
 side is a short sum of the base $ms$ that ends at $ks+y_0<(k+1)s$, which is at most the
 degree of $\psi_{ms}$ for $k<pr$; so Section~\ref{sec:transfer} applies.
 \end{proof}
@@ -46,7 +46,7 @@ $s\equiv-z$ take $y_0=kz$, which needs $kz<s$. In both cases a flat $\Phi_{pqrst
 \end{equation}
 
 \begin{proposition}[columns with one nonzero entry; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Tall.lean}{Column.col\_small}, \texttt{col\_mid}]\label{prop:col-small}
-Let $r\equiv\pm1\pmod{pq}$ and $y=t_0r-N$ with $0<t_0<p$, $pq\mid N$, $y>0$ and $r\nmid y$.
+Let $r\equiv\pm1\pmod{pq}$ and $y=t_0r-N$ with $0<t_0<p$, $pq\mid N$, $0<y$ and $r\nmid y$.
 Let $u=y\bmod r$. Then for $0<c\le\varphi(pqr)$
 \[
   Q_c(y)=\begin{cases}1,&c=u+1-d(1),\\ 0,&\text{otherwise.}\end{cases}
@@ -57,13 +57,13 @@ Let $u=y\bmod r$. Then for $0<c\le\varphi(pqr)$
 Let $y=fr+u$, so $f<t_0$. For $c\le y$, Proposition~\ref{prop:R-centers} gives
 $R_y(c)=\sum_{\alpha\le f}\psi_{pq}(\alpha)K(y-\alpha r,c)$, and $\psi_{pq}(\alpha)=-1$
 because $\alpha<p$. Let $x=y-\alpha r=(t_0-\alpha)r-N$. If $c\le x-g$ then $K(x,c)=0$. If
-$c>x$ then $K(x,c)$ is the coefficient of $\Phi_{pq}(x^r)$ at $x$, which is $0$ because
+$x<c$ then $K(x,c)$ is the coefficient of $\Phi_{pq}(x^r)$ at $x$, which is $0$ because
 $r\nmid x$. Otherwise let $d=x+1-c$. For $\alpha<f$, $K(x,c)=W_x(d)-W_{x-r}(d)$, and the
 residues of $x$ and $x-r$ modulo $pq$ are $\varepsilon(t_0-\alpha)$ and
 $\varepsilon(t_0-\alpha-1)$, both in $\varepsilon\cdot[1,p-1]$. Below $p$ all tails agree,
 $W_z(d)=-[d=1]$ for $0<z<p$, and the reflection of the tails gives
 $W_{\varepsilon z}(d(e))=W_z(e)$. So $K(x,c)=0$. For $\alpha=f$, $x=u<r$ and
-$K(u,c)=W_u(d)=-[d=d(1)]$. So $R_y(c)=[c=u+1-d(1)]$ for $c\le y$, and $Q_c(y)=0$ for $c>y$.
+$K(u,c)=W_u(d)=-[d=d(1)]$. So $R_y(c)=[c=u+1-d(1)]$ for $c\le y$, and $Q_c(y)=0$ for $y<c$.
 \end{proof}
 
 \begin{proposition}[a column with $-1$ in $p$ rows; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Tall.lean}{Column.col\_top}, \texttt{W\_p\_small}]\label{prop:col-top}
@@ -81,7 +81,7 @@ $W_{p-1}(e)=-[e=1]$. The difference is $1$.
 \end{proof}
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Tall.lean}{Quinary.Column.no\_tall}, \texttt{tall\_row}]\label{thm:tall}
-Let $3\le p<q<r<s$ be primes with $r\equiv\pm1\pmod{pq}$ and $s>pr$, and
+Let $3\le p<q<r<s$ be primes with $r\equiv\pm1\pmod{pq}$ and $pr<s$, and
 $t\equiv\pm1\pmod{pqrs}$ a prime. Let $s\equiv\pm(hr+v)\pmod{pqr}$ with $1\le h\le p-2$,
 $0<v<r$ and $v\equiv r\pmod{pq}$. Then $\Phi_{pqrst}$ has a coefficient of absolute value at
 least $2$.
@@ -133,7 +133,7 @@ The residue of $x-r$ modulo $pq$ is $-\varepsilon$, so $W_{x-r}(d(1))=W_{pq-1}(1
 \end{proof}
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Cross.lean}{Quinary.Column.no\_cross}, \texttt{cross\_row}]\label{thm:cross}
-Let $3\le p<q<r<s$ be primes with $r\equiv\pm1\pmod{pq}$ and $s>pr$, and
+Let $3\le p<q<r<s$ be primes with $r\equiv\pm1\pmod{pq}$ and $pr<s$, and
 $t\equiv\pm1\pmod{pqrs}$ a prime. Let $s\equiv\pm v\pmod{pqr}$ with $0<v<r$ and $N=r-v$ a
 multiple of $pq$. If
 \[
@@ -144,7 +144,7 @@ then $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
 
 \begin{proof}
 Suppose $\Phi_{pqrst}$ is flat, so $g<r$. Both $(k-1)N$ and $kN$ are multiples of $pq$ and
-$r\equiv\pm1$, so $(k-1)N\le r+1-pq$ and $kN\ge r-1+pq$. Let $y_i=(p-i)r+iN$ for
+$r\equiv\pm1$, so $(k-1)N\le r+1-pq$ and $r-1+pq\le kN$. Let $y_i=(p-i)r+iN$ for
 $0\le i\le k$. For $s\equiv v$ take $y_0'=y_k$ in Proposition~\ref{prop:multi}, and for
 $s\equiv-v$ take $y_0'=pr$; in both cases the $k+1$ columns are $y_0,\dots,y_k$, and the
 weights are $1$ because $k<p$. So a flat $\Phi_{pqrst}$ gives
@@ -154,8 +154,8 @@ Take the row $c=kN+1-d(1)$. Then $r<c\le kN<2r$, so $Q_c(pr)=1$
 (Proposition~\ref{prop:spike} with $k=2$). The column $y_k$ has the center $kN$ at
 $\alpha_0=p-k$, and $Q_c(y_k)=1$ by Proposition~\ref{prop:col-cross}. For $0<i<k$ the centers
 of the column $y_i$ are $jr+iN$, $0\le j\le p-i$. The center $iN<r$ lies below the row and is
-not a multiple of $r$, so it gives $0$. The centers with $j\ge1$ are at least
-$r+N\ge kN+g\ge c+g$, so they give $0$ too. The sum is $2$.
+not a multiple of $r$, so it gives $0$. The centers with $1\le j$ are at least
+$c+g\le kN+g\le r+N$, so they give $0$ too. The sum is $2$.
 \end{proof}
 
 \begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Cross.lean}{Column.of\_flat\_five\_cross}, \texttt{covered\_cross}, \texttt{cross\_arith}]\label{cor:covered-cross}
@@ -167,20 +167,20 @@ $(p-1)N\le r+1$ or $jN=r\pm1$ for some $1\le j\le p-2$.
 \end{corollary}
 
 \begin{proof}
-Let $k\ge1$ be least with $kN>r+1$, if there is one with $k\le p-1$; then $k\ge2$. By
-Theorem~\ref{thm:cross}, $(k-1)N\ge r-1$, and $(k-1)N\le r+1$, so $(k-1)N=r\pm1$ with
+Let $1\le k$ be least with $r+1<kN$, if there is one with $k\le p-1$; then $2\le k$. By
+Theorem~\ref{thm:cross}, $r-1\le(k-1)N$, and $(k-1)N\le r+1$, so $(k-1)N=r\pm1$ with
 $k-1\le p-2$. If there is none, $(p-1)N\le r+1$.
 \end{proof}
 
-So (A$_1$) is a top slice, $v\ge r-(r+1)/(p-1)$, and at most $p-2$ single classes
+So (A$_1$) is a top slice, $r-(r+1)/(p-1)\le v$, and at most $p-2$ single classes
 $v=r-(r-\varepsilon)/j$. For $j=1$ this is $v=\varepsilon$, the class
-$s\equiv\pm1\pmod{pqr}$, which is closed. For $p=3$ the top slice is $v\ge(r-1)/2$, and its
+$s\equiv\pm1\pmod{pqr}$, which is closed. For $p=3$ the top slice is $(r-1)/2\le v$, and its
 lowest class is $v=(r+\varepsilon)/2$.
 
 \medskip\noindent\emph{Credit.} Sums of several shifted entries of a cyclic row, the count of
 the rows for Theorem~\ref{thm:tall} and the row of Theorem~\ref{thm:cross} are in the
 unpublished notes of a model of OpenAI cited in Section~\ref{sec:strip}, which assume
-$p\ge5$. The arguments do not use $p\ge5$. The statement for every base $m$, the proofs for
+$5\le p$. The arguments do not use $5\le p$. The statement for every base $m$, the proofs for
 $p=3$ and the Lean proofs are ours.
 
 \begin{remark}[checks]
@@ -188,7 +188,7 @@ The script \texttt{code/multi\_check.py} compares Proposition~\ref{prop:multi} w
 coefficients of $\Phi_{pqrs}$ and $\psi_{pqrs}$ for $k\le4$ ($8{,}000$ sums),
 Proposition~\ref{prop:col-small} with the columns computed directly for $12$ triples with
 $p\in\{3,5,7\}$ ($657{,}514$ entries) and Proposition~\ref{prop:col-top} likewise ($3{,}750$
-entries). For Theorem~\ref{thm:tall} it takes all $80$ classes $z=hr+v$ with $h\ge1$ and
+entries). For Theorem~\ref{thm:tall} it takes all $80$ classes $z=hr+v$ with $1\le h$ and
 $v\equiv r\pmod{pq}$ of these triples and finds in each a row $c_e$ with sum $-2$. For
 Theorem~\ref{thm:cross} it takes all $41$ pairs $(v,k)$ of $22$ triples and finds the
 entries $1,0,\dots,0,1$ in the row $kN+1-d(1)$.
@@ -197,5 +197,5 @@ entries $1,0,\dots,0,1$ in the row $kN+1-d(1)$.
 \begin{remark}[what is left]\label{rem:left-tall}
 After this section the families (A$_1$) of Corollary~\ref{cor:covered-cross} and (B), (C) of
 Corollary~\ref{cor:covered-tall} are left in the family $t\equiv\pm1\pmod{pqrs}$.
-Section~\ref{sec:pmone} removes all three, for every $p\ge3$, in Lean.
+Section~\ref{sec:pmone} removes all three, for every $3\le p$, in Lean.
 \end{remark}
