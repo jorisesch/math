@@ -35,13 +35,15 @@ $2(q/p+1)$. So for large $r$ a share of about $1/pq$ of the classes in the cell 
 class $s\equiv\pm1\pmod{pqr}$ lies in~(A) for $\varepsilon=1$ and in~(C) for
 $\varepsilon=-1$; it is closed, for all $p\ge3$, by
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}.
-Nothing is proved here for the other classes of the three families.
+Section~\ref{sec:tall} removes family~(A) for $h\ge1$. Nothing is proved for the other
+classes of the three families.
 
 \medskip\noindent\emph{Credit.} For $p\ge5$ the unpublished notes of a model of OpenAI cited
 in Section~\ref{sec:strip} give a table of sums of two shifted entries with value $\pm2$ for
 the classes outside~(A), and further sums for the three families. The form as a chain, the
-exact rows in which it holds, the case $p=3$ and the Lean proof are ours. The three families
-are not in Lean; see Remark~\ref{rem:left-last}.
+exact rows in which it holds, the case $p=3$ and the Lean proof are ours. Of the three
+families only (A) with $h\ge1$ is in Lean (Section~\ref{sec:tall}); see
+Remark~\ref{rem:left-last}.
 
 \begin{proposition}[sums of two shifted entries; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Pair.lean}{Column.short\_pair}, \texttt{pair\_of\_flat}]\label{prop:pair-rows}
 Let $m\ge2$ and let $s$ be a prime not dividing $m$. Let $y_0<\min(s,m)$,
@@ -160,7 +162,8 @@ three families, on paper. We recomputed those sums for four triples with $p\in\{
 found the stated value $\pm2$ in every class. For $p=3$ their sums fail in (B), in (C) and in
 two classes of (A), $w=r+1$ and $w=(r+\varepsilon)/2$. Numerically, for six triples with
 $p=3$, sums of the same kind with at most two shifts reach $\pm2$ in all of these classes
-except $w=(r+\varepsilon)/2$, for which we know no witness. None of this is in Lean. For
-$t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no argument at
-all.
+except $w=(r+\varepsilon)/2$, for which we know no witness. Section~\ref{sec:tall} proves the
+case $h\ge1$ of (A) in Lean, for all $p\ge3$; this includes $w=r+1$ for $p=3$. The rest is not
+in Lean. For $t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no
+argument at all.
 \end{remark}

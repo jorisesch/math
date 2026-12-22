@@ -114,7 +114,7 @@ Proposition~\ref{prop:units}.
                           0/0/{Thm.~\ref{thm:smallthree}},1/0/{Thm.~\ref{thm:far}}}
     \draw[fill=lean] (\i,\j) rectangle ++(1,1) node[pos=.5,align=center] {Lean\\ \lab};
   \draw[fill=lean] (2,0.5) rectangle ++(1,0.5)
-    node[pos=.5,align=center] {Lean, Thm.~\ref{thm:last}};
+    node[pos=.5,align=center] {Lean, Thm.~\ref{thm:last}, \ref{thm:tall}};
   \draw[fill=papr] (2,0) rectangle ++(1,0.5)
     node[pos=.5,align=center] {three families left};
 \end{tikzpicture}
@@ -124,8 +124,9 @@ otherwise. Every quadruple lies in exactly one cell ($s=pr$ is not prime). In th
 cells $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$, proved in Lean; that
 there is no other case is Corollary~\ref{cor:covered-near}. In the last cell
 Theorem~\ref{thm:last} of Section~\ref{sec:chain} does the same for all classes of $s$ modulo
-$pqr$ except three thin families (Corollary~\ref{cor:covered-last}); for those there is
-an argument on paper for $p\ge5$ only, and none for $p=3$. The classes
+$pqr$ except three thin families (Corollary~\ref{cor:covered-last}), which
+Section~\ref{sec:tall} makes smaller (Corollary~\ref{cor:covered-tall}); for what is left
+there is an argument on paper for $p\ge5$ only, and none for $p=3$. The classes
 $t\not\equiv\pm1\pmod{pqrs}$ are not in this picture: nothing here applies to
 them.}\label{fig:coverage}
 \end{figure}

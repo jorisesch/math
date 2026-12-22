@@ -32,5 +32,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.Groups
 import Math.NumberTheory.Cyclotomic.Quinary.Reflect
 import Math.NumberTheory.Cyclotomic.Quinary.Pair
 import Math.NumberTheory.Cyclotomic.Quinary.Chain
+import Math.NumberTheory.Cyclotomic.Quinary.Multi
+import Math.NumberTheory.Cyclotomic.Quinary.Tall
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
 import Math.NumberTheory.Cyclotomic.Moments.Linear
