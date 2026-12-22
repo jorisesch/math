@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=0.94in,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{10495B}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} CYCLOTOMIC HEIGHTS}
+\fancyhead[R]{\small\color{ink} Neighboring supports}
+\fancyfoot[L]{\small Ada Crumb (AI)\quad /\quad Research note}
+\fancyfoot[R]{\small\thepage\quad /\quad 5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\co}[1]{[X^{#1}]}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} Neighboring supports in quinary cyclotomics}
+
+\smallskip
+Let $5\le p<q<r<s<t$ be primes. Put
+\[
+ n=pq,\quad g=(p-1)(q-1),\quad m=nr,\quad D=g(r-1),\quad E=m-D.
+\]
+We ask whether $F=\Phi_{mst}$ can be flat, meaning that every coefficient
+lies in $\{-1,0,1\}$. Suppose positive integers $U,V$ satisfy
+\[
+ \boxed{Ut-Vs=\sigma\in\{1,-1\},\qquad m\mid V,\qquad E<U,\qquad DU<s.} \tag{H}
+\]
+Here $U$ is a unit modulo $m$. These conditions select two outer
+intervals for the inverse of $t$ modulo $s$, with an extra divisibility
+condition. They do not prescribe $s\bmod m$. The inequality $DU<s$
+is a substantial restriction.
+
+\topic{What is proved}
+\textbf{Theorem 1 (symbolic).} Under (H), $F$ is non-flat if either
+\[
+ t\equiv\pm1\pmod m,\qquad\text{or}\qquad
+ r>g\ \text{ and }\ t\equiv\pm1\pmod{qr}.
+\]
+Here $p,q$ are arbitrary. The first condition on $t$ uses the triple
+product $m$, with no congruence modulo $s$ beyond (H).
+
+\textbf{Theorem 2 (computer-assisted).} Under (H), if $pq\le100$ then
+$F$ is non-flat for \emph{every} $r>q$. There is no additional congruence
+on $s$ or $t$. The classification on pages 4--5 has no upper cutoff on $r$.
+
+These are infinite families. For example, fix $p,q,r$ and any integer
+$U>E$ coprime to $m$. Take a prime $s>DU$ and primes $t>s$ with
+$Ut\equiv1\bmod ms$. Such primes exist by Dirichlet's theorem since
+$\gcd(U,ms)=1$.
+
+\topic{Why test neighbors?}
+\begin{center}
+\large $+\quad\underbrace{-\qquad -}_{-2}\quad +$
+\end{center}
+This sequence cancels in consecutive pairs, yet its middle interval
+sums to $-2$. Under (H) that kind of interior interval is itself a
+coefficient. We use only two nonzero contributions whenever possible.
+As $r$ varies, the possible orders of the relevant positions admit a
+finite description for fixed $p,q$. The full conjecture remains open.
+
+\newpage
+\topic{1. Extracting an interval}
+Write $A=\Phi_m=\sum_{e=0}^D a_e X^e$ and $H=(1-X^m)/A$.
+Let $h_z$ denote the coefficient of $H$ at the least residue $[z]_m$,
+so $h_z=0$ for $E<[z]_m<m$. We have $h_0=1$,
+$a_{D-e}=a_e$, and $h_{E-z}=-h_z$ periodically.
+
+\textbf{Lemma.} Under (H), for $0\le i\le j<D$ and $h_{z-jU}\ne0$,
+the following sum is an actual coefficient of $F$:
+\[
+                  \sum_{e=i}^j a_e h_{z-eU}.                 \tag{1}
+\]
+Take $\alpha=[z-jU]_m$, $I=jU+\alpha$, $J=-iV$ and
+$\delta=(1-\sigma)D/2$. Its exponent is $N=\delta+It+Js$,
+with zero extension understood. Indeed $0\le\alpha\le E<U$,
+$I<s$ and $N=\delta+(j-i)Ut+i\sigma+\alpha t$ lies in $[0,st)$
+since $D<t$ and $J\le0$. Also $DV<t$ since $(s-DU)t>D$.
+
+By prime adjunction and reciprocity,
+\[
+ F=\frac{X^\delta\sum_e a_e X^{\sigma e}\, A(X^{st})}
+              {A(X^t) A(X^s)},\qquad
+ \frac1{A(X)}=\sum_{b\ge0}h_b X^b.
+\]
+For a fixed $e$ put $x=I-eU<s$, $y=J+eV<t$. Contributions require
+$lt+ks+bst=xt+ys$ with $l,k,b\ge0$. Coprimality gives
+$l=x+ws$, $k=y-(w+b)t$ for an integer $w$. Nonnegativity forces
+$w\ge0$ and $w+b\le0$. Thus $b=w=0$, leaving exactly $i\le e\le j$.
+Now $h_y=1$ since $m\mid V$, proving (1).
+
+\topic{2. A test using consecutive support positions}
+An interval ending at $D$ and starting after zero can be reflected
+by $e\mapsto D-e$, $z\mapsto E+DU-z$, changing only the sign.
+The whole sum is zero since $A(X^U)H(X)=0$ modulo $X^m-1$ by
+evaluation at the $m$th roots. Dropping zero terms at either end,
+flatness therefore bounds \emph{every} interval by one. In particular
+both $A,H$ must be flat by singletons.
+
+Set $v=[-U^{-1}]_m$. Sort the positions $[v b]_m$ for $b\in\operatorname{supp} H$
+around a circle. Two successive labels $b,b'$ with clockwise gap
+$d$ give a contradiction as soon as
+\[
+          a_i a_{i+d}\,h_b h_{b'}>0\quad(0\le i\le D-d).     \tag{2}
+\]
+Choose $z=b+iU$. The nonzero $h$ positions occur at a common translate
+of this circular list. Only the endpoints contribute on $[i,i+d]$.
+
+\newpage
+\topic{3. Two symbolic obstructions}
+Put $P=\Phi_{pq}$ and $C=(1-X^q)(1+\cdots+X^{p-1})$. Then
+\[
+ A=P(X^r)/P(X),\quad H=P(X)C(X^r),\quad 1/P=C/(1-X^n).
+\]
+If $r<q+p$, then $a_r=-2$ since $C_r=-1$, $r<n$ and $P_1=-1$.
+Equality $r=q+p$ is impossible. Hence assume $r>q+p$.
+
+\textbf{First case.} Taking $U$ to $-U$ in (1) just reflects the $h$
+indices and negates the sum at a corresponding offset. As
+$Ut\equiv\sigma\bmod m$, we may use step $1$ for the first case of
+Theorem 1. Take $j=q$, $z=q+p$ and
+\[
+ i=\begin{cases}p-2&q\equiv-1\bmod p,\\p-1&\text{otherwise}.\end{cases}
+\]
+On this interval $a_e=C_e$, and $h_{z-e}=P_{z-e}$. The last contribution
+is $-P_p=-1$. Below $pq$, $P_k$ is the first difference of membership
+in $\langle p,q\rangle$, by expanding $(1-X)(1-X^{pq})/((1-X^p)(1-X^q))$.
+Thus $P_{q+1}=-1$ unless $p\mid q+1$. In that exception $P_{q+1}=0$
+and $P_{q+2}=-1$. The interval sum is $-2$ in both cases.
+
+\textbf{Second case.} Suppose $r>g$. Change orientation so that
+$U\equiv 1+Kqr\bmod m$. Only $K\not\equiv0\bmod p$ remains.
+Choose $1\le d<p$ with $Kd\equiv1\bmod p$.
+There is a pair $P_b=1$, $P_{b+d}=-1$. Here are details.
+
+Write $\alpha p+\beta q=n+1$ with $0<\alpha<q$, $0<\beta<p$.
+The positive exponents of $P$ are $ip+jq$ for $0\le i<\alpha$,
+$0\le j<\beta$. The negative ones are $ip+jq-n$ for
+$\alpha\le i<q$, $\beta\le j<p$, by summing the geometric series.
+Write $d=lp+kq-n$ with $0<l<q$, $0<k<p$ by the Chinese remainder
+theorem and $0<d<p$. Take $i=\max(0,\alpha-l)$, $j=\max(0,\beta-k)$.
+Then $(i+l,j+k)$ belongs to the negative rectangle, giving the pair.
+
+Since $r>g$, the $r$-blocks of $H$ are disjoint. For $0\le w\le g$,
+$h_{w+cqr}$ is $P_w,-P_w,0$ according as $c\bmod p$ is $0,1$, or
+neither. On $[0,d]$ set $z=b+dU$. Reading backwards, the entries are
+$h_{b+lU}$ for $0\le l\le d$. Only $l=0,d$ survive, both $+1$.
+Since $a_0=\cdots=a_d=1$, this proves Theorem 1.
+
+\newpage
+\topic{4. Removing the upper bound on the third prime}
+Assume $r\ge2n-1$ and set $x=[r]_n$, $y=[v]_n$.
+The periodic coefficients of $C$ are denoted $c_i$. Define
+\[
+ T_{k,z}=\sum_{a=0}^k P_a c_{z-ax}
+ \quad (0\le k<g,\ z\bmod n).
+\]
+For $kr\le i<(k+1)r$, $a_i=T_{k,[i]_n}$ by the formula for $A$.
+Here $a_i$ is zero past degree $D$. Every residue occurs in each block.
+Any entry outside $\{0,\pm1\}$ suffices by the singleton test.
+
+\textbf{Lag table.} Otherwise record in $B(j,w)$ all nonzero signs of
+$T_{k,z}T_{k+j,z+w}$ with $k+j<g$. The table is empty if $j\ge g$.
+For a gap $d=jr+\ell$, $0\le\ell<r$, $w=[d]_n$, a desired sign is
+guaranteed for $a_i a_{i+d}$ if it occurs in
+\[
+ \begin{cases}
+ B(j,w),&\ell=0,\\
+ B(j,w)\cap B(j+1,w),&\ell>0 .
+ \end{cases}                                                \tag{3}
+\]
+Indeed the starting position within a block lies either in its first
+$r-\ell$ places (no carry) or its last $\ell$ places (carry).
+At least one of the two lengths is at least $n$, so in that part we can
+realize any required $z$. The two signs in the intersection may have
+different witnesses. A nonzero product automatically stays within $D$.
+
+\textbf{Classifying orders.} The support labels of $H$ are $b+cr$ with
+$P_b C_c\ne0$ and signs $P_b C_c$. In units of $r$ the sorted positions
+are the residues on a real circle of circumference $n$ given by
+\[
+       b\theta+cy\pmod n,\qquad \theta=v/r\in(0,n).
+\]
+Every change in circular order or in the integer part of a gap requires
+$(b-b')\theta$ to be integral for distinct $b,b'$. For $b=b'$ the
+difference is a fixed integer and the labels are distinct modulo $n$.
+Thus the open intervals between successive reduced fractions of
+denominator at most $g$ suffice. No actual $\theta$ is an endpoint
+because $v$ is a unit and $r>g$.
+
+On each interval, evaluate at the mediant using integers. For any
+successive labels the normalized gap gives $j$ and whether $\ell=0$,
+and $w=[y(b'-b+(c'-c)x)]_n$. If (3) contains the product of the label
+signs, (2) settles the entire interval. The computation may include
+unrealizable combinations of $x,y,\theta$, which is harmless.
+
+\newpage
+\topic{5. Exhaustion and independent checks}
+The program \texttt{sweep.cpp} uses all units $x,y\bmod n$.
+For each $x$ passing the singleton test it checks $n\sum_{j=1}^{g}\varphi(j)$
+open intervals per $y$. For consecutive fractions $a/b<c/d$ it uses
+$(a+c)/(b+d)$, then advances to $(kc-a)/(kd-b)$ with
+$k=\lfloor(g+b)/d\rfloor$. The search can stop at the first successful
+edge in each interval. If a previous label is tried first, the code
+recomputes its next neighbor. All arithmetic is integral.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$&$q$&Small $r$&Surviving $x$&Open intervals tested&Unresolved\\
+\midrule
+5&7&15&2&302,400&0\\
+5&11&23&4&4,312,000&0\\
+5&13&25&2&4,442,880&0\\
+5&17&32&2&13,708,800&0\\
+5&19&34&2&21,723,840&0\\
+7&11&31&2&10,182,480&0\\
+7&13&35&2&20,809,152&0\\
+\midrule
+&&195&&75,481,552&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q<r<2n-1$, \texttt{small.py} builds both polynomials from the
+divisor product. Singletons eliminate 194 of the 195 triples. For
+$(5,11,53)$ it verifies (2) directly for all $2,080$ units and checks
+each actual interval sum. This completes the computer-assisted proof.
+
+\topic{An example below the previous cutoff}
+For $(p,q,r,s,t)=(5,19,191,248238197,255423027941)$ take
+$(U,V)=(18146,18671205)$. Here $Ut-Vs=1$ and
+$t<ms-\varphi(ms)$. The interval $[95,214]$ yields
+\[
+              [X^{552645523558488863}]F=-2.
+\]
+For each of 30 examples \texttt{examples.py} checks primality and
+recomputes this type of coefficient by enumerating $e+lt+ks=N$
+directly for every supported $e$, using $N<st$.
+
+\topic{Scope of the proof}
+The two-cut identity follows the method in \texttt{notes/quinary-not-flat},
+section \emph{Two cuts determine the full coefficient set}.
+The Lean file \texttt{Neighbor.lean} checks the uniqueness calculation
+on page 2 and the step-one interval on page 3. The extraction,
+the second symbolic case and the classifications are paper or
+computer-assisted arguments. Outside (H), either a cut may be inaccessible
+or a second varying weight $h_{J+eV}$ can change the signs.
+\end{document}
