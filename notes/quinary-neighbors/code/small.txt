@@ -1,0 +1,7 @@
+p=5 q=7 small_r=15 singleton=15 directions=0 unresolved=0
+p=5 q=11 small_r=23 singleton=22 directions=2080 unresolved=0
+p=5 q=13 small_r=25 singleton=25 directions=0 unresolved=0
+p=5 q=17 small_r=32 singleton=32 directions=0 unresolved=0
+p=5 q=19 small_r=34 singleton=34 directions=0 unresolved=0
+p=7 q=11 small_r=31 singleton=31 directions=0 unresolved=0
+p=7 q=13 small_r=35 singleton=35 directions=0 unresolved=0
