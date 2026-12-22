@@ -45,8 +45,10 @@ author's direction.
 Elder conjectured that every cyclotomic polynomial $\Phi_{pqrst}$ with five distinct odd prime
 factors has a coefficient of absolute value at least $2$, that is, none is flat. We prove this for all primes
 $3\le p<q<r<s$ and every prime $t\equiv\pm1\pmod{pqrs}$. Elder's Theorem~50 is the case
-$r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$; both conditions are removed. The proof is
-formalized in Lean~4 with Mathlib and uses only the standard axioms. This short version gives
+$r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$; both conditions are removed. When
+$\Phi_{pqrs}$ is not flat the statement is immediate, so the new case is a flat $\Phi_{pqrs}$
+outside Elder's family. None is known, and the proof does not need to know whether one
+exists. The proof is formalized in Lean~4 with Mathlib and uses only the standard axioms. This short version gives
 the statement, the three tools with their proofs, and the complete case analysis with the
 coefficient that is used in each case. The computations behind each case are in the long
 version \cite{Full} and in the Lean code.
@@ -74,6 +76,20 @@ largest prime. Elder's Theorem~50 \cite{Elder} is the case $r\equiv\pm1\pmod{pq}
 $s\equiv\pm1\pmod{pqr}$; we did not find the unrestricted statement in
 \cite{Elder,Kaplan,Sanna}. The theorem settles two of the $\varphi(pqrs)$ classes of $t$
 modulo $pqrs$. The other classes are open.
+
+\begin{remark}[what is new relative to Elder's theorem]\label{rem:elder}
+For a prime $t\equiv\pm1\pmod{pqrs}$ every coefficient of $\Phi_{pqrs}$ occurs, up to sign,
+as a coefficient of $\Phi_{pqrst}$. This is the first step of Elder's proof of his
+Theorem~50 (by his Proposition~28, which holds for every base), and it is the case $c=1$ of
+Lemma~\ref{lem:lift} below. So Theorem~\ref{thm:main} is immediate when $\Phi_{pqrs}$ is not
+flat, and Elder's theorem settles the flat polynomials of his Theorem~47. What
+Theorem~\ref{thm:main} adds is a flat $\Phi_{pqrs}$ outside that family. No such polynomial is
+known, and Elder's Conjecture~6 says that there is none; if that conjecture is true, the
+theorem covers the same primes as Elder's Theorem~50 with this observation. The point of
+Theorem~\ref{thm:main} is that it does not depend on the conjecture. Its proof does not decide
+which $\Phi_{pqrs}$ are flat. It uses sums with more than one term, which are coefficients of
+$\Phi_{pqrst}$ and need not be coefficients of $\Phi_{pqrs}$.
+\end{remark}
 
 On the way we obtain a statement about four primes.
 
