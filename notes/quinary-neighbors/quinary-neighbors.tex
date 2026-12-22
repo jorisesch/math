@@ -305,32 +305,34 @@ The divisibility condition in (5) is simple to test before choosing $t$.
 Indeed $R\equiv s-L\bmod m$.
 
 \textbf{Corollary.} Fix the first four primes with $\gcd(s+1,m)=1$.
-Among classes $t\equiv s+1\bmod m$ there are at least
-$\lfloor s/(16m)\rfloor$ distinct reduced classes modulo $ms$ for
-which every prime representative $t>s$ gives a coefficient $-2$.
-The count is positive for $s>16m$ and can be zero for smaller $s$.
+Among classes $t\equiv s+1\bmod m$ at least
+\[
+  \boxed{\left\lfloor\left(\frac5{16}-\frac1m\right)\frac{s}{m}\right\rfloor}
+\]
+distinct reduced classes modulo $ms$ give a coefficient $-2$ for
+every prime representative $t>s$. In particular this count is at
+least $\lfloor s/(4m)\rfloor$.
 
-\textbf{Proof.} Choose $U\equiv1\bmod m$ from the indicated interval.
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Condition on $s$ & Range of $U$ & $L$\\
-\midrule
-$s\not\equiv2\bmod m$ & $s/3<U\le19s/48$ & 2\\
-$s\equiv2\bmod m$ & $s/4<U\le s/3$ & 3\\
-\bottomrule
-\end{tabular}
-\end{center}
-Each interval has length at least $s/16$ and forces $m\nmid R$.
-For each $U$ take $t$ in the unique class specified by
+\textbf{Proof.} For $s<m$ the bound is zero. For $s>m$, choose
+$U\equiv1\bmod m$ in $(s/m,19s/48]$. Here $2\le L<m$.
+At most one value $L\equiv s\bmod m$ must be removed. Its interval
+$(s/(L+1),s/L]$ has length at most $s/12$ for $L\ge3$,
+and for $L=2$ the intersection has length at most $s/16$.
+What remains consists of at most two intervals, open on the left
+and closed on the right, of total length at least $(5/16-1/m)s$.
+Each interval of length $B$ supplies at least $\lfloor B/m\rfloor$
+choices, so rounding can lose at most one from the displayed bound.
+
+Add $U=1$, outside the intervals. Here $L=s$ and $a_{s+1}=0$
+since $s>D$, so (5) still gives $-2$ at $j=0$.
+For each choice of $U$ impose
 \[
                t\equiv s+1\pmod m,\qquad Ut\equiv1\pmod s.
 \]
 These classes are reduced and distinct by the Chinese remainder
 theorem and $0<U<s$. For any prime representative $t>s$,
-$V=(Ut-1)/s$ is positive and $V\equiv1\bmod m$. Equation (5)
-at $j=0$ gives the claim. Dirichlet's theorem supplies infinitely many
-primes in each class.
+$V=(Ut-1)/s$ is positive and $V\equiv1\bmod m$, as required.
+Dirichlet's theorem supplies infinitely many primes in each class.
 
 \topic{Checking the exception}
 For $(p,q,r,s,t)=(5,7,11,1543,1782169)$, take $U=386$,
