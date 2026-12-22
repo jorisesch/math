@@ -43,7 +43,7 @@ Since $\Phi_{pq}=(1-x)(1-x^n)/((1-x^p)(1-x^q))$, the number $V(N+1)$ is, for $N<
 of the semigroup $\langle p,q\rangle$ at $N$. We call $z$ a \emph{gap} if $V(z+1)=0$.
 
 \paragraph{Step 1: two coefficients of each row.} For $s\equiv1\pmod m$ and $0<c\le m$ the
-class formula \eqref{eq:class} becomes
+formula \eqref{eq:short} reads
 $a_{ms}(sk+c)=\sum_{i<c}\psi_m(i)\,a_m(k+c-i)$
 (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Basic.lean}{Quinary.coeff\_mod\_one}); for
 $s\equiv-1$ the same sum, with the opposite sign, is the coefficient at
@@ -135,7 +135,6 @@ first flat family of order four; Elder \cite{Elder} states them as his Conjectur
 \cite{Sanna} (2021) lists no result on their necessity at order four, and a search in December
 2026 found none, so Theorem~\ref{thm:eldersix} appears to be new. At order three the class of
 $-2$ was settled by Zhang \cite{Zhang}: for $q\not\equiv1\pmod p$ and $r\equiv-2\pmod{pq}$ there
-is an explicit coefficient $-2$ of $\Phi_{pqr}$. Theorem~\ref{thm:two} gives the exact number of
-such coefficients in the class of $2$ when $q\equiv-1\pmod p$, and Theorem~\ref{thm:classtwo} is
-the statement one order higher.
+is an explicit coefficient $-2$ of $\Phi_{pqr}$. The note \cite{Mom} gives the exact number of such coefficients in the class of $2$ when
+$q\equiv-1\pmod p$, and the statement one order higher.
 \end{remark}

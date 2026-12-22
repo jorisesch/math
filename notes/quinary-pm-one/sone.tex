@@ -1,0 +1,75 @@
+\section{The class $s\equiv\pm1\pmod{pqr}$}\label{sec:sone}
+
+This is the first case that was proved, and the only one in which the witness is written
+down with both $s$ and $t$ in the classes of $\pm1$. The later sections use it once: it is the
+one class of $s$ modulo $pqr$ that the shifted sums of Sections~\ref{sec:chain}
+to~\ref{sec:pmone} do not reach.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}]\label{thm:sone}
+Let $3\le p<q<r<s$ be primes with $s\equiv\pm1\pmod{pqr}$, and let $t$ be a prime with
+$t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient equal to $2$ or $-2$.
+\end{theorem}
+
+There is no condition on $q$ or $r$. For $r\equiv\pm1\pmod{pq}$ this is Elder's
+Theorem~50 \cite{Elder}.
+
+\begin{proof}
+Put $m=pqr$ and $M=pqrs$. By \eqref{eq:short} it is enough to find $k$ and $0<c\le s$ with
+$S_M(k,c)=\pm2$ (\texttt{Quinary.Base.lift}). The class formula \eqref{eq:class} one level
+down, with base $m$ and the prime $s\equiv\varepsilon\pmod m$, $\varepsilon=\pm1$, gives the
+coefficients $a_M(sK+\gamma)$ for small $K$ and $\gamma$ as sums of products
+$a_m(J)\,\psi_m(\cdot)$ with $J\le K$. For small indices everything is explicit:
+\[
+  \psi_M(n)=-a_m(n)\ (n<s),\qquad a_m(J)=-\psi_{pq}(J\bmod pq)\ (J<r),\qquad
+  \psi_m(i)=-b_i\ (i<r),
+\]
+and $\psi_{pq}(J)=[q\le J<q+p]-[J<p]$ for $J<pq$
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Low.lean}{Low.lean}). So a short sum
+$S_M(sK+\kappa,c)$ with small $K$, $\kappa$, $c$ is a finite combination of coefficients of
+$\Phi_{pq}$. Let $\rho=q\bmod p$. The witnesses are:
+\begin{itemize}
+\item $\rho\le p-2$: $K=\rho$, $c=\rho+1$, and $\kappa=q-2\rho-1$ for $\varepsilon=1$,
+$\kappa=q-\rho-1$ for $\varepsilon=-1$. Here $c\le p$, so $\psi_M(n)=-1$ for all $n<c$, and
+the sum runs over the coefficients of $\Phi_{pq}$ on the window $[q-2\rho,q]$. With
+$q=A+\rho$, $p\mid A$, the contributions at $A$, $A+1$, $q$ are $1$, $-1$, $1$, and they add at
+coincident indices when $\rho=1$. The sum is $-2$
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Witness.lean}{witness\_small\_one},
+\texttt{witness\_small\_neg}).
+\item $\rho=p-1$ and $p\ge5$: $K=1$, $c=2$, and $\kappa=q-2$ or $q-1$. The sum uses $b_q=1$,
+$b_{q\pm1}=0$ and equals $-2$ (\texttt{witness\_big\_one}, \texttt{witness\_big\_neg}).
+\item $p=3$ and $q\equiv2\pmod3$: $K=q$. Since $\Phi_3\Phi_{3q}=1+x^q+x^{2q}$, we have
+$b_x+b_{x-1}+b_{x-2}=[x=q]+[x=2q]$ for $x\ge2$. For $\varepsilon=1$ take $\kappa=q-2$,
+$c=q+2$, which needs $r>3q$; for $\varepsilon=-1$ take $\kappa=q-1$, $c=3q+1$, which needs
+$r>4q$. The sum is $2$ in both cases
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Special.lean}{witness\_special\_one},
+\texttt{witness\_special\_neg}).
+\end{itemize}
+This leaves $p=3$, $q\equiv2\pmod3$ and $q<r<4q$ (only $q<r<3q$ for $\varepsilon=1$). There
+$r\equiv1$ or $2\pmod3$, and one of eight short sums that end near $r$ or near $s+r$ equals
+$-2$:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+range & $r\bmod3$ & $\varepsilon$ & the sum ends at & $c$\\
+\midrule
+$q<r<2q$ & 2 & $\pm1$ & $r$ & $1$\\
+$q<r<2q$ & 1 & $\pm1$ & $r$ & $q+2$\\
+$2q<r<3q$ & 1 & $-1$ & $s+r$ & $q+2$\\
+$2q<r<3q$ & 1 & $+1$ & $s+r-1$ & $q+2$\\
+$2q<r<3q$ & 2 & $-1$ & $s+r+1$ & $q+1$\\
+$2q<r<3q$ & 2 & $+1$ & $s+r$ & $q+1$\\
+$3q<r<4q$ & 1 & $-1$ & $s+r$ & $3q+2$\\
+$3q<r<4q$ & 2 & $-1$ & $s+r+1$ & $3q+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of them is evaluated from $b_x=e(x)+[x\ge q]\,e(x-q)$ for $x<2q-1$ and $b_x=0$ above,
+with $e(x)=[x\equiv0]-[x\equiv1]\pmod3$, from $-\psi_m(i)=b_i+[i\ge r]\,b_{i-r}$ for $i<2r$,
+and from $a_M(s+\gamma)=-\psi_m(\gamma)-\psi_m(\gamma+1)$ for $\varepsilon=1$ and
+$-\psi_m(\gamma-1)-\psi_m(\gamma)$ for $\varepsilon=-1$. It is a finite check of residues
+modulo $3$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Exceptional.lean}{witness\_A} to
+\texttt{witness\_F\_neg}, assembled in \texttt{Quinary.Base.exceptional}).
+\end{proof}
+
+The note \cite{QNF} writes out the evaluation of the eight sums and lists the bases on which
+every witness of this section was compared with the coefficient computed directly.
