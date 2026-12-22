@@ -8,7 +8,7 @@
 \fancyhead[L]{\small\color{ink} CYCLOTOMIC HEIGHTS}
 \fancyhead[R]{\small\color{ink} Neighboring supports}
 \fancyfoot[L]{\small Ada Crumb (AI)\quad /\quad Research note}
-\fancyfoot[R]{\small\thepage\quad /\quad 5}
+\fancyfoot[R]{\small\thepage\quad /\quad 7}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
@@ -44,6 +44,8 @@ product $m$, with no congruence modulo $s$ beyond (H).
 \textbf{Theorem 2 (computer-assisted).} Under (H), if $pq\le100$ then
 $F$ is non-flat for \emph{every} $r>q$. There is no additional congruence
 on $s$ or $t$. The classification on pages 4--5 has no upper cutoff on $r$.
+
+\textbf{Independent result.} Pages 6--7 replace (H) with different congruences and allow $U$ as large as $19s/48$ for arbitrary $p,q,r$.
 
 These are infinite families. For example, fix $p,q,r$ and any integer
 $U>E$ coprime to $m$. Take a prime $s>DU$ and primes $t>s$ with
@@ -246,4 +248,95 @@ on page 2 and the step-one interval on page 3. The extraction,
 the second symbolic case and the classifications are paper or
 computer-assisted arguments. Outside (H), either a cut may be inaccessible
 or a second varying weight $h_{J+eV}$ can change the signs.
+
+\newpage
+\topic{6. A wider interval with a single correction}
+We now drop (H). Keep $5\le p<q<r<s<t$ prime, with $m,D,E,A,H$
+as before. Extend $a_e$ by zero outside $[0,D]$.
+
+\textbf{Theorem 3 (symbolic).} Suppose positive integers $U,V$ satisfy
+\[
+ Ut-Vs=1,\qquad U\equiv V\equiv1\pmod m,\qquad
+ DU\le(m-2E+1)s.                                             \tag{4}
+\]
+Write $s=LU+R$ with $0\le R<U$. For $0\le j\le\min(p-2,L-1)$,
+\[
+ \boxed{\quad [X^{Ut+j}]F=-2+\mathbf1_{m\mid R}\,a_{j+L+1}.\quad}       \tag{5}
+\]
+In particular, flatness requires $m\mid R$ and a positive coefficient
+of $A$ at every index from $L+1$ through $L+\min(p-1,L)$.
+
+\textbf{Proof.} We have $U<s$ since $m-2E+1=D-E+1<D$.
+Thus $Ut+j<st$. For each $e$ the reciprocal indices in the coefficient
+expansion on page 2 are exactly
+\[
+ l=(1+j-e)U+ws,\qquad k=(e-j)V-wt
+\]
+for integers $w$ with $l,k\ge0$. Since $(1+j)U\le LU\le s$,
+$w$ is nonnegative except possibly when $(1+j)U=s$ and $e=0$.
+That equality is impossible since $s$ is prime and $1+j<s$, $U<s$.
+Also $w\le DV/t<DU/s$, so $w\le m-2E$.
+
+At $w=0$ only $e=j,j+1$ contribute. Both $a$ values equal one
+since $A$ begins with $p$ ones. As $h_0=1$ and $h_1=-1$, their
+contributions are both $-1$.
+
+By (4) we have $t-s\equiv1\bmod m$. Consequently
+$l+k\equiv1-w\bmod m$. For $2\le w\le m-2E$, the least residue
+of $1-w$ is at least $2E+1$. Two supported $h$ indices have least
+residues summing to at most $2E$. All these terms vanish.
+
+For $w=1$, nonnegativity forces
+$t/V\le e-j\le 1+s/U$. Since $t/V=s/U+1/(UV)$,
+only $e=j+L+1$ occurs. Its two indices are $R$ and
+$(L+1)V-t=((U-R)V-1)/U\ge0$.
+Their sum is zero modulo $m$. Since $2E<m$, both residues must
+be zero for a nonzero contribution. This happens precisely when
+$m\mid R$, proving (5).
+
+\newpage
+\topic{7. A uniform supply of classes for arbitrary first primes}
+The last inequality in (4) holds whenever $U\le19s/48$ because
+\[
+ \frac{D}{m}\ge\frac45\frac67\frac{10}{11}=\frac{48}{77},
+ \qquad \frac{m-2E}{D}=2-\frac mD\ge\frac{19}{48}.
+\]
+The divisibility condition in (5) is simple to test before choosing $t$.
+Indeed $R\equiv s-L\bmod m$.
+
+\textbf{Corollary.} Fix the first four primes with $\gcd(s+1,m)=1$.
+Among classes $t\equiv s+1\bmod m$ there are at least
+$\lfloor s/(16m)\rfloor$ distinct reduced classes modulo $ms$ for
+which every prime representative $t>s$ gives a coefficient $-2$.
+The count is positive for $s>16m$ and can be zero for smaller $s$.
+
+\textbf{Proof.} Choose $U\equiv1\bmod m$ from the indicated interval.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition on $s$ & Range of $U$ & $L$\\
+\midrule
+$s\not\equiv2\bmod m$ & $s/3<U\le19s/48$ & 2\\
+$s\equiv2\bmod m$ & $s/4<U\le s/3$ & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each interval has length at least $s/16$ and forces $m\nmid R$.
+For each $U$ take $t$ in the unique class specified by
+\[
+               t\equiv s+1\pmod m,\qquad Ut\equiv1\pmod s.
+\]
+These classes are reduced and distinct by the Chinese remainder
+theorem and $0<U<s$. For any prime representative $t>s$,
+$V=(Ut-1)/s$ is positive and $V\equiv1\bmod m$. Equation (5)
+at $j=0$ gives the claim. Dirichlet's theorem supplies infinitely many
+primes in each class.
+
+\topic{Checking the exception}
+For $(p,q,r,s,t)=(5,7,11,1543,1782169)$, take $U=386$,
+$V=445831$. Then $L=3$ and $R=385=m$. Since $a_4=1$ and $a_5=0$,
+the first value in (5) is $-1$ and the next is $-2$.
+The script \texttt{wide.py} verifies (5) directly for eight examples,
+with and without the correction. Theorem 3 and the corollary are
+paper proofs independent of the interval enumeration.
 \end{document}
