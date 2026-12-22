@@ -1,0 +1,111 @@
+\section{Residue classes of the last prime}\label{sec:residues}
+
+This section collects results organised by the residue of $t$ modulo $m=pqrs$, in place
+of the inverse residues used above. Theorem~\ref{thm:main} is the class $t\equiv\pm1$. Here
+$\psi_M=(X^M-1)/\Phi_M$ as in the proof of Theorem~\ref{thm:main}, and all statements in this
+section are formalized in \Lean\ with the standard axioms (the files are listed in the
+index).
+
+\subsection{Sampling}
+
+\begin{theorem}[sampling]\label{res:sample}
+Let $M\ge2$, let $t$ be a prime not dividing $M$, and put $u=t\bmod M$. Let
+$G=\Phi_M(X^u)/\Phi_M(X)$. Then for $0\le c<u$ and $uk+c<M$,
+\[ a_{Mt}(tk+c)=[X^{uk+c}]\,G. \]
+If $u=\ell$ is a prime not dividing $M$, then $G=\Phi_{M\ell}$.
+\end{theorem}
+
+\begin{proof}
+In the class formula the index $(t(k-j)+c)\bmod M$ equals $u(k-j)+c$ (no wrap, since
+$uk+c<M$). Hence $a_{Mt}(tk+c)=-\sum_j a_M(j)\psi_M(u(k-j)+c)$. Because
+$G=-\Phi_M(X^u)\psi_M(X)/(1-X^M)$, this is also $[X^{uk+c}]G$ for $uk+c<M$.
+\end{proof}
+
+So below degree $M$, the class $t\equiv u$ is governed by one fixed polynomial. For $\ell=2$
+or $3$, palindromy shows that every coefficient of $\Phi_{M\ell}$ is sampled, so a non-flat
+$\Phi_{M\ell}$ gives a non-flat $\Phi_{Mt}$. In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Sampling.lean}{Sampling.coeff\_sample},
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Sampling.lean}{Sampling.not\_flat\_of\_class}.
+
+\subsection{Reflection}
+
+\begin{theorem}[Kaplan reflection]\label{res:reflect}
+Let $M\ge2$ and let $t,t'>M$ be primes with $t+t'\equiv0\pmod M$. If
+$c+c'\equiv\deg\psi_M\pmod M$, then $a_{Mt'}(t'k+c')=-a_{Mt}(tk+c)$. In particular
+$\Phi_{Mt}$ and $\Phi_{Mt'}$ have the same height.
+\end{theorem}
+
+This is the reflection half of Kaplan's periodicity. It follows from the class formula and the
+anti-palindromy of $\psi_M$. With Dirichlet's theorem it moves any statement about the class
+$u$ to the class $-u$. In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/KaplanReflect.lean}{KaplanReflect.coeff\_reflect},
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/KaplanReflect.lean}{KaplanReflect.not\_flat\_of\_class\_pm}.
+
+\subsection{Every prime class reduces to a ternary polynomial}
+
+\begin{lemma}[low part]\label{res:low}
+Let $N>1$ and let $r<s$ be primes with $r\nmid N$ and $s\nmid Nr$. Then
+$\Phi_{Nrs}\equiv\Phi_N\pmod{X^r}$.
+\end{lemma}
+
+\begin{proof}
+$\Phi_{Nr}\Phi_N=\Phi_N(X^r)\equiv1\pmod{X^r}$ and
+$\Phi_{Nrs}\Phi_{Nr}=\Phi_{Nr}(X^s)\equiv1\pmod{X^s}$. So $\Phi_{Nrs}$ and $\Phi_N$ are both
+inverse to $\Phi_{Nr}$ modulo $X^r$.
+\end{proof}
+
+\begin{theorem}\label{res:ternary}
+Let $p<q<r<s$ be primes and let $\ell<pqrs$ be a prime not dividing $pqrs$. Suppose the
+ternary polynomial $\Phi_{pq\ell}$ has a coefficient of absolute value at least $2$ in some
+degree $n<r$. Then $\Phi_{pqrst}$ is not flat for every prime $t>pqrs$ with
+$t\equiv\pm\ell\pmod{pqrs}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{res:low} with $N=pq\ell$, $\Phi_{pqrs\ell}$ agrees with $\Phi_{pq\ell}$ below
+degree $r$. Theorem~\ref{res:sample} handles the class $+\ell$, and
+Theorem~\ref{res:reflect} together with a prime $t_0\equiv\ell$ handles $-\ell$.
+\end{proof}
+
+In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PrimeClass.lean}{PrimeClass.coeff\_low},
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/PrimeClass.lean}{PrimeClass.not\_flat\_of\_ternary}.
+
+\paragraph{Scope (data).} We tested Theorem~\ref{res:ternary} on the $351$ triples $(p,q,r)$
+with flat $\Phi_{pqr}$ in our tables, for all primes $\ell<r$. It covers about $39\%$ of the
+pairs $(p,q,r;\ell)$. It never covers $\ell=2$, since $\Phi_{2pq}(X)=\Phi_{pq}(-X)$ is flat.
+It never covers $\ell>r$: below $\ell$ one has $\Phi_{pq\ell}\equiv1/\Phi_{pq}$, whose
+coefficients are those of $-\psi_{pq}$, all in $\{-1,0,1\}$. The misses are mostly
+$\ell\equiv\pm1,\pm2\pmod{pq}$.
+
+\subsection{The classes \texorpdfstring{$t\equiv\pm2$}{t = ±2}}
+
+\begin{theorem}\label{res:two}
+Let $3\le p<q<r<s<t$ be primes with $q\not\equiv1\pmod p$, $2q+p<r$ and
+$t\equiv\pm2\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient equal to $\pm2$.
+\end{theorem}
+
+Below $r$, the class formula for $t\equiv\pm2$ becomes a step-two convolution of $\Phi_{pq}$
+with $\psi_{pq}$. Write $q=2pa+\rho$ with $\rho=q\bmod 2p$. There are five explicit witnesses,
+depending on the position of $\rho$ relative to $p$ and $2p-1$. We checked them on
+$600$ random bases before formalizing. In \Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FiveClassTwo.lean}{FiveClassTwo.exists\_coeff\_two}.
+
+There is no condition on $s$. Combining Theorems~\ref{res:sample} and~\ref{res:reflect}
+with $\ell=2$, the classes $\pm2$ are also settled whenever $\Phi_{pqrs}$ is not flat. So
+the remaining cases have a flat $\Phi_{pqrs}$ with $q\equiv1\pmod p$, or a flat
+$\Phi_{pqrs}$ with $r<2q+p$.
+A search found no flat $\Phi_{pqrs}$ with $q\equiv1\pmod p$ and $pqrs\le8\cdot10^6$. The
+flat ones we found all have $q\equiv-1\pmod p$, as Elder's classification conjecture
+predicts.
+
+\subsection{Large residues}
+
+For residues $u$ with $s<u<m-s$, every argument confined to low degrees fails.
+Below degree $s$ the sampled polynomial is
+\[ G\equiv\frac{\Phi_{pqr}(X)}{\Phi_{pqr}(X^u)}\equiv\Phi_{pqr}(X)\pmod{X^s}, \]
+which is flat when $\Phi_{pqr}$ is. A witness must therefore come from the class formula
+at depth $k\ge1$ with wrapping indices. When $s>\varphi(pqr)$, which holds for every flat
+$\Phi_{pqrs}$ we know, $\psi_{pqrs}$ splits as
+\[ \psi_{pqrs}(si+\rho)=\psi_{pqr}(i)\,a_{pqr}(\rho)\qquad(0\le\rho<s), \]
+because $\psi_{pqrs}=\Phi_{pqr}(X)\psi_{pqr}(X^s)$. For the base $3\cdot5\cdot29\cdot1741$
+we sampled residues up to $3000$ and near $3\cdot10^5$. The first coefficient $\pm2$
+appeared at depths $k\le r$, with spikes at small $k$ and at $k=r=29$, and a few at
+$k=qr$. This is consistent with Theorem~\ref{thm:435}, which settles that base completely.
+We have no uniform proof.

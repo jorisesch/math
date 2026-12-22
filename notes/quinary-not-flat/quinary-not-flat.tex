@@ -84,6 +84,10 @@ Cancellation & For $p\ge5$, two inverse residues per sign pair at all angles (Th
 Sixteen pairs & $m=21r$, $r\equiv1\bmod21$, $s>12r(9r+12)$, $s,t\equiv\pm1,\pm2\bmod m$ (Section~\ref{sec:lifts}) & computer\\
 Counting interference & $O_{p,q}(1/r)$ exceptional fraction for fixed $5\le p<q$ and $s,t\equiv\pm1\bmod m$ (Corollary~\ref{int:signs}) & paper\\
 Two fixed quadruples & Both signs for $s=101513959$ and all last primes for $s=108869$, with bases as in Theorems~\ref{int:large} and~\ref{int:fixed} & computer\\
+Sampling & for $t\equiv u\ (M)$, $a_{Mt}(tk+c)=[X^{uk+c}]\,\Phi_M(X^u)/\Phi_M(X)$ below $M$ (Thm.~\ref{res:sample}) & Lean\\
+Reflection & $t+t'\equiv0\ (M)$: same coefficients up to sign (Thm.~\ref{res:reflect}) & Lean\\
+Prime classes & $t\equiv\pm\ell\ (pqrs)$ not flat if $\Phi_{pq\ell}$ has $|a|\ge2$ below $r$ (Thm.~\ref{res:ternary}) & Lean\\
+Classes $\pm2$ & $t\equiv\pm2\ (pqrs)$, $q\not\equiv1\ (p)$, $2q+p<r$: a coefficient $\pm2$ (Thm.~\ref{res:two}) & Lean\\
 Elder's conjecture & no flat $\Phi_{pqrst}$ & open\\
 \end{longtable}}
 
@@ -506,6 +510,7 @@ against their logs and runs supplementary tests of the symbolic arguments.
 The second checks the certificate for Theorem~\ref{thm:435}.
 
 \input{interference}
+\input{residues}
 
 \section{What remains open}
 
@@ -591,6 +596,13 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{not\_flat\_of\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{quinary\_parents} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Sampling.lean}{Sampling.coeff\_sample} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Sampling.lean}{Quinary/\allowbreak Sampling.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Sampling.lean}{Sampling.not\_flat\_of\_class} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Sampling.lean}{Quinary/\allowbreak Sampling.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/KaplanReflect.lean}{KaplanReflect.coeff\_reflect} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/KaplanReflect.lean}{Quinary/\allowbreak KaplanReflect.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/KaplanReflect.lean}{KaplanReflect.not\_flat\_of\_class\_pm} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/KaplanReflect.lean}{Quinary/\allowbreak KaplanReflect.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/PrimeClass.lean}{PrimeClass.coeff\_low} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PrimeClass.lean}{Quinary/\allowbreak PrimeClass.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/PrimeClass.lean}{PrimeClass.not\_flat\_of\_ternary} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PrimeClass.lean}{Quinary/\allowbreak PrimeClass.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/FiveClassTwo.lean}{FiveClassTwo.exists\_coeff\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FiveClassTwo.lean}{Quinary/\allowbreak FiveClassTwo.lean} \\
 \bottomrule
 \end{longtable}}
 
