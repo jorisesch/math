@@ -113,14 +113,16 @@ Proposition~\ref{prop:units}.
                           0/1/{Thm.~\ref{thm:smallthree}},1/1/{Thm.~\ref{thm:far}},2/1/{Cor.~\ref{cor:fortyseven-five}},
                           0/0/{Thm.~\ref{thm:smallthree}},1/0/{Thm.~\ref{thm:far}}}
     \draw[fill=lean] (\i,\j) rectangle ++(1,1) node[pos=.5,align=center] {Lean\\ \lab};
-  \draw[fill=papr] (2,0) rectangle ++(1,1)
-    node[pos=.5,align=center] {$p\ge5$: paper only\\ $p=3$: open};
+  \draw[fill=lean] (2,0) rectangle ++(1,1)
+    node[pos=.5,align=center] {Lean\\ Thm.~\ref{thm:last}, \ref{thm:tall}, \ref{thm:cross},\\ \ref{thm:top}, \ref{thm:bc}};
 \end{tikzpicture}
 \caption{The family $t\equiv\pm1\pmod{pqrs}$, all primes $3\le p<q<r<s$. Here $s$ is
 \emph{near} $pqr\,\mathbb Z$ if $|s-k\,pqr|<(p-1)r$ for some $k\ge1$, and \emph{far}
-otherwise. Every quadruple lies in exactly one cell ($s=pr$ is not prime). In the eight green
+otherwise. Every quadruple lies in exactly one cell ($s=pr$ is not prime). In the green
 cells $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$, proved in Lean; that
-there is no other case is Corollary~\ref{cor:covered-near}. The classes
+there is no other case is Corollary~\ref{cor:covered-near}. The last cell takes
+Sections~\ref{sec:chain} to~\ref{sec:pmone}. So every cell is green: no $\Phi_{pqrst}$ with
+$t\equiv\pm1\pmod{pqrs}$ is flat (Theorem~\ref{thm:pmone}). The classes
 $t\not\equiv\pm1\pmod{pqrs}$ are not in this picture: nothing here applies to
 them.}\label{fig:coverage}
 \end{figure}
@@ -135,13 +137,11 @@ entry, and all of these have $z<(p-1)r$ with every $z-kr$ prime to $pq$.
 \end{remark}
 
 \begin{remark}[what is left]
-In the family $t\equiv\pm1\pmod{pqrs}$ one cell is left: $s$ near a multiple of $pqr$, with
+After this section one cell is left in the family $t\equiv\pm1\pmod{pqrs}$: $s$ near a multiple of $pqr$, with
 $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$. There all short sums of the base $pqr$ are
 flat (the other half of Elder's Theorem~47), so a witness has to use $s$. A single column is
 not enough for it: the column of $z=1$ is nonnegative, so this test sees nothing for
 $s\equiv\pm1\pmod{pqr}$, and by the count above some other columns pass it too. Sums of two
-or more translates of a row are needed. For $p\ge5$ the notes of a model of OpenAI argue this
-on paper; it is not in Lean, and for $p=3$ we know of no argument. For
-$t\not\equiv\pm1\pmod{pqrs}$, which is most of Elder's conjecture, there is no argument at
-all.
+or more shifted entries of a row are needed. Sections~\ref{sec:chain}
+to~\ref{sec:pmone} do this.
 \end{remark}
