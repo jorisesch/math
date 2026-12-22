@@ -2,7 +2,7 @@
 
 Section~\ref{sec:chain} left three families of classes of $s$ modulo $pqr$. This section
 adds sums of more than two shifted entries of a row, for every base, and with them removes
-family~(A) for $h\ge1$. The notation is that of Section~\ref{sec:chain}: $n=pq$,
+family~(A) for $h\ge1$, and for $h=0$ all of it but a top slice and a few single classes. The notation is that of Section~\ref{sec:chain}: $n=pq$,
 $g=(p-1)(q-1)$, $r\equiv\varepsilon\pmod n$ with $\varepsilon=\pm1$, and $d(e)=e$ for
 $\varepsilon=1$, $d(e)=g+1-e$ for $\varepsilon=-1$.
 
@@ -115,28 +115,95 @@ There is no other case.
 Family~(A) of Theorem~\ref{thm:last} had at most $2(p-1)r/pq$ classes; (A$_0$) has at most
 $2r/pq$.
 
-\medskip\noindent\emph{Credit.} Sums of several shifted entries of a cyclic row, and the
-count of the rows for these classes, are in the unpublished notes of a model of OpenAI cited
-in Section~\ref{sec:strip}, which assume $p\ge5$. The argument does not use $p\ge5$. The
-statement for every base $m$, the proof for $p=3$ and the Lean proof are ours.
+\subsection*{Family (A$_0$) below the top slice}
+
+In (A$_0$) write $N=r-v$, a multiple of $pq$ with $0<N<r$. Now the columns are those of
+$pr-iv=(p-i)r+iN$, $0\le i\le k$: the column of $pr$ and its neighbours at distance $v$.
+
+\begin{proposition}[a center that is a multiple of $pq$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Cross.lean}{Column.col\_cross}]\label{prop:col-cross}
+Let $r\equiv\pm1\pmod{pq}$ and $g<r$. Let $pq\mid x$ with $r<x<2r$, let $\alpha_0<p$, and
+$y=x+\alpha_0r$ with $r\nmid y$. Then $R_y\bigl(x+1-d(1)\bigr)=1$.
+\end{proposition}
+
+\begin{proof}
+At the center $\alpha_0r$, Proposition~\ref{prop:R-centers} gives
+$R_y(x+1-d)=-\bigl(W_x(d)-W_{x-r}(d)\bigr)$. Since $pq\mid x$, $W_x(d)=-1$ for $1\le d\le g$.
+The residue of $x-r$ modulo $pq$ is $-\varepsilon$, so $W_{x-r}(d(1))=W_{pq-1}(1)=W_1(g)=0$.
+\end{proof}
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Cross.lean}{Quinary.Column.no\_cross}, \texttt{cross\_row}]\label{thm:cross}
+Let $3\le p<q<r<s$ be primes with $r\equiv\pm1\pmod{pq}$ and $s>pr$, and
+$t\equiv\pm1\pmod{pqrs}$ a prime. Let $s\equiv\pm v\pmod{pqr}$ with $0<v<r$ and $N=r-v$ a
+multiple of $pq$. If
+\[
+  (k-1)N<r-1\qquad\text{and}\qquad r+1<kN\qquad\text{for some }2\le k\le p-1,
+\]
+then $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\Phi_{pqrst}$ is flat, so $g<r$. Both $(k-1)N$ and $kN$ are multiples of $pq$ and
+$r\equiv\pm1$, so $(k-1)N\le r+1-pq$ and $kN\ge r-1+pq$. Let $y_i=(p-i)r+iN$ for
+$0\le i\le k$. For $s\equiv v$ take $y_0'=y_k$ in Proposition~\ref{prop:multi}, and for
+$s\equiv-v$ take $y_0'=pr$; in both cases the $k+1$ columns are $y_0,\dots,y_k$, and the
+weights are $1$ because $k<p$. So a flat $\Phi_{pqrst}$ gives
+$\bigl|\sum_{i\le k}Q_c(y_i)\bigr|\le1$ for $0<c\le pr$.
+
+Take the row $c=kN+1-d(1)$. Then $r<c\le kN<2r$, so $Q_c(pr)=1$
+(Proposition~\ref{prop:spike} with $k=2$). The column $y_k$ has the center $kN$ at
+$\alpha_0=p-k$, and $Q_c(y_k)=1$ by Proposition~\ref{prop:col-cross}. For $0<i<k$ the centers
+of the column $y_i$ are $jr+iN$, $0\le j\le p-i$. The center $iN<r$ lies below the row and is
+not a multiple of $r$, so it gives $0$. The centers with $j\ge1$ are at least
+$r+N\ge kN+g\ge c+g$, so they give $0$ too. The sum is $2$.
+\end{proof}
+
+\begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Cross.lean}{Column.of\_flat\_five\_cross}, \texttt{covered\_cross}, \texttt{cross\_arith}]\label{cor:covered-cross}
+In Corollary~\ref{cor:covered-tall}, family (A$_0$) can be replaced by
+\begin{enumerate}
+\item[(A$_1$)] $s\equiv\pm v\pmod{pqr}$ with $0<v<r$, $N=r-v$ a multiple of $pq$, and
+$(p-1)N\le r+1$ or $jN=r\pm1$ for some $1\le j\le p-2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Let $k\ge1$ be least with $kN>r+1$, if there is one with $k\le p-1$; then $k\ge2$. By
+Theorem~\ref{thm:cross}, $(k-1)N\ge r-1$, and $(k-1)N\le r+1$, so $(k-1)N=r\pm1$ with
+$k-1\le p-2$. If there is none, $(p-1)N\le r+1$.
+\end{proof}
+
+So (A$_1$) is a top slice, $v\ge r-(r+1)/(p-1)$, and at most $p-2$ single classes
+$v=r-(r-\varepsilon)/j$. For $j=1$ this is $v=\varepsilon$, the class
+$s\equiv\pm1\pmod{pqr}$, which is closed. For $p=3$ the top slice is $v\ge(r-1)/2$, and its
+lowest class is $v=(r+\varepsilon)/2$.
+
+\medskip\noindent\emph{Credit.} Sums of several shifted entries of a cyclic row, the count of
+the rows for Theorem~\ref{thm:tall} and the row of Theorem~\ref{thm:cross} are in the
+unpublished notes of a model of OpenAI cited in Section~\ref{sec:strip}, which assume
+$p\ge5$. The arguments do not use $p\ge5$. The statement for every base $m$, the proofs for
+$p=3$ and the Lean proofs are ours.
 
 \begin{remark}[checks]
 The script \texttt{code/multi\_check.py} compares Proposition~\ref{prop:multi} with the
 coefficients of $\Phi_{pqrs}$ and $\psi_{pqrs}$ for $k\le4$ ($8{,}000$ sums),
 Proposition~\ref{prop:col-small} with the columns computed directly for $12$ triples with
 $p\in\{3,5,7\}$ ($657{,}514$ entries) and Proposition~\ref{prop:col-top} likewise ($3{,}750$
-entries). For the theorem it takes all $80$ classes $z=hr+v$ with $h\ge1$ and
-$v\equiv r\pmod{pq}$ of these triples and finds in each a row $c_e$ with sum $-2$.
+entries). For Theorem~\ref{thm:tall} it takes all $80$ classes $z=hr+v$ with $h\ge1$ and
+$v\equiv r\pmod{pq}$ of these triples and finds in each a row $c_e$ with sum $-2$. For
+Theorem~\ref{thm:cross} it takes all $41$ pairs $(v,k)$ of $22$ triples and finds the
+entries $1,0,\dots,0,1$ in the row $kN+1-d(1)$.
 \end{remark}
 
 \begin{remark}[what is left]\label{rem:left-tall}
-In the family $t\equiv\pm1\pmod{pqrs}$ the families (A$_0$), (B) and (C) of
-Corollary~\ref{cor:covered-tall} are left, without the class $s\equiv\pm1\pmod{pqr}$. For
-$p\ge5$ the notes of a model of OpenAI give sums of several shifted entries for them, on
-paper. We recomputed those sums for four triples with $p\in\{5,7\}$ and found the stated value
-$\pm2$ in every class. For $p=3$ their sums fail in (B), in (C) and in the class
-$v=(r+\varepsilon)/2$ of (A$_0$). Numerically, for six triples with $p=3$, sums of the same
-kind with at most two shifts reach $\pm2$ in (B) and (C), and for $v=(r+\varepsilon)/2$ we
-know no witness. None of this is in Lean. For $t\not\equiv\pm1\pmod{pqrs}$, which is most of
+In the family $t\equiv\pm1\pmod{pqrs}$ the families (A$_1$) of
+Corollary~\ref{cor:covered-cross} and (B), (C) of Corollary~\ref{cor:covered-tall} are left,
+without the class $s\equiv\pm1\pmod{pqr}$. For $p\ge5$ the notes of a model of OpenAI give
+sums of several shifted entries for them, on paper. We recomputed those sums for four triples
+with $p\in\{5,7\}$ and found the stated value $\pm2$ in every class. For $p=3$ their sums fail
+in (B), in (C) and in the class $v=(r+\varepsilon)/2$ of (A$_1$). Numerically, for six triples
+with $p=3$, sums of the same kind with at most two shifts reach $\pm2$ in (B) and (C). For
+(A$_1$), \texttt{code/multi\_check.py} finds, in all $56$ classes $v>1$ of (A$_0$) for $16$ triples with
+$p\in\{3,5,7\}$, $v=(r+\varepsilon)/2$ included, a row in which the $2p$ columns $jv$,
+$0\le j<p$ and $q\le j<q+p$, with their weights $a_{pqr}(j)=\pm1$, sum to $-2$. So sums of
+$q+p-1$ shifts may close (A$_1$) for all $p\ge3$; that is not proved. None of this is in Lean. For $t\not\equiv\pm1\pmod{pqrs}$, which is most of
 Elder's conjecture, there is no argument at all.
 \end{remark}

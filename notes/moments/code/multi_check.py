@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks for the section "Five primes: sums of several shifted entries of a row"
-(Lean: Quinary/Multi.lean and Quinary/Tall.lean).
+(Lean: Quinary/Multi.lean, Quinary/Tall.lean and Quinary/Cross.lean).
 
 Notation: m = pqr, n = pq, g = (p-1)(q-1), a_m the coefficients of Phi_m,
 psi_m = (x^m - 1)/Phi_m, and the cyclic array
@@ -17,7 +17,12 @@ Checked here, with exact integers:
      Q_c(x + c0 r) = -1 for c = x + 1 - d(e), 1 <= e <= p;
   4. the theorem (Lean: no_tall): for r = +-1 mod pq, g < r, z = hr + v with 1 <= h <= p - 2,
      0 < v < r, pq | r - v, and k = ceil(p / (h + 1)): some row c = pr - k(r - v) + 1 - d(e),
-     1 <= e <= p, has Q_c(0) + Q_c(z) + ... + Q_c(kz) = -2.
+     1 <= e <= p, has Q_c(0) + Q_c(z) + ... + Q_c(kz) = -2;
+  5. the theorem (Lean: no_cross): for r = +-1 mod pq, g < r, 0 < v < r, N = r - v a multiple
+     of pq and 2 <= k < p with (k - 1)N < r - 1 and r + 1 < kN: in the row c = kN + 1 - d(1)
+     the columns (p - i)r + iN, 0 <= i <= k, have the entries 1, 0, ..., 0, 1;
+  6. not proved (remark "what is left"): for every v > 1 with pq | r - v, some row has
+     sum_{j<p} Q_c(jv) - sum_{q<=j<q+p} Q_c(jv) = -2.
 Usage: multi_check.py
 """
 import random
@@ -129,7 +134,57 @@ def check_theorem():
           "sum -2" % classes)
 
 
+CROSS = BASES + [(3, 5, 89), (3, 5, 151), (3, 11, 197), (3, 11, 199), (5, 19, 569),
+                 (5, 19, 571), (5, 19, 761), (5, 19, 1139), (7, 13, 727), (7, 13, 1093)]
+
+
+def check_cross():
+    pairs = 0
+    for (p, q, r) in CROSS:
+        n, g = p * q, (p - 1) * (q - 1)
+        assert r % n in (1, n - 1) and g < r
+        m, a, psi = base(p, q, r)
+        d = dfun(p, q, r)
+        for N in range(n, r, n):
+            for k in range(2, p):
+                if (k - 1) * N < r - 1 and r + 1 < k * N:
+                    c = k * N + 1 - d(1)
+                    vals = [cyc_column(m, a, psi, (p - i) * r + i * N, c)[c]
+                            for i in range(k + 1)]
+                    assert vals == [1] + [0] * (k - 1) + [1], (p, q, r, N, k, vals)
+                    pairs += 1
+    print("5. theorem: %d pairs (v, k) of %d triples; the row has the entries 1, 0, ..., 0, 1"
+          % (pairs, len(CROSS)))
+
+
+LEFT = [(3, 5, 29), (3, 5, 31), (3, 5, 59), (3, 5, 61), (3, 5, 89), (3, 5, 151), (3, 11, 67),
+        (3, 11, 131), (3, 11, 197), (3, 11, 199), (5, 19, 191), (5, 19, 379), (5, 19, 569),
+        (5, 19, 571), (7, 13, 181), (7, 13, 547)]
+
+
+def check_left():
+    classes = 0
+    for (p, q, r) in LEFT:
+        n = p * q
+        m, a, psi = base(p, q, r)
+        D = (p - 1) * (q - 1) * (r - 1)
+        for N in range(n, r - 1, n):
+            v = r - N
+            T = [0] * (D + 1)
+            for j in list(range(p)) + list(range(q, q + p)):
+                assert a[j] == (1 if j < p else -1)
+                col = cyc_column(m, a, psi, j * v, D)
+                for c in range(1, D + 1):
+                    T[c] += a[j] * col[c]
+            assert min(T[1:]) == -2 and max(T[1:]) <= 1, (p, q, r, v, min(T), max(T))
+            classes += 1
+    print("6. not proved: %d classes v > 1 with pq | r - v of %d triples; each has a row in "
+          "which the 2p columns sum to -2" % (classes, len(LEFT)))
+
+
 if __name__ == "__main__":
     check_multi()
     check_columns()
     check_theorem()
+    check_cross()
+    check_left()
