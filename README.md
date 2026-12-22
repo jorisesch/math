@@ -67,7 +67,8 @@ notes/
   seven-thirty/                    standalone proof of the four-prime bound
   quinary-not-flat/                note on the non-flat five-prime family
   quinary-pm-one/                  no flat Φ_pqrst for t ≡ ±1 mod pqrs: the proof and its Lean code
-                                   (and code/ checks)
+                                   (and code/ checks); quinary-pm-one-short.pdf is the 10-page
+                                   version: statement, three tools, the steps of the proof
   quinary-edges/                   the ten mixed differences of the coefficients of Φ_pqrst: seven
                                    closed forms and a reduction of the other three (and code/ check)
   moments/                         note on moments along a residue class (and code/ checks)
