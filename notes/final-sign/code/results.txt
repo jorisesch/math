@@ -1,0 +1,7 @@
+Direct final-sign coefficient identities, both signs: OK
+Rectangles and doubled-center cases: 8302 257
+Column formulas and endpoint checks: (3, 5, 29, 1741) OK
+Column formulas and endpoint checks: (3, 5, 31, 929) OK
+Column formulas and endpoint checks: (3, 11, 67, 4421) OK
+Column formulas and endpoint checks: (5, 19, 191, 13829) OK
+Two prime tests pass. Modified cuts (6) agree. L(51946,4) = -2.
