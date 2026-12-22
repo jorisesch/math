@@ -1,9 +1,8 @@
 \section{The class $s\equiv\pm1\pmod{pqr}$}\label{sec:sone}
 
-This is the first case that was proved, and the only one in which the witness is written
-down with both $s$ and $t$ in the classes of $\pm1$. The later sections use it once: it is the
-one class of $s$ modulo $pqr$ that the shifted sums of Sections~\ref{sec:chain}
-to~\ref{sec:pmone} do not reach.
+The example on page~\pageref{ex:adjacent} belongs to this family. Here we give
+a witness for each choice of the first three primes and either sign of $s$.
+Section~\ref{sec:pmone} invokes this result when family (A) reduces to $v=1$.
 
 \begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}]\label{thm:sone}
 Let $3\le p<q<r<s$ be primes with $s\equiv\pm1\pmod{pqr}$, and let $t$ be a prime with

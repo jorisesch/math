@@ -26,25 +26,33 @@ $-a_m(n')\,\psi_m((Y-n')\bmod m)$, with $n'<\varphi(m)+1-c$.
 \end{proof}
 
 \begin{corollary}[rows of a flat polynomial; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Mirror.lean}{Column.row\_of\_flat}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Column.pair\_row}]\label{cor:row}
-Let $\Phi_{pqrst}$ be flat with $t\equiv\pm1\pmod{pqrs}$, and $s\equiv\pm z\pmod{pqr}$ with
-$0<z<s$ and $\varphi(pqr)<s$. Then for $1\le k<pr$ with $(k+1)z<pqr$ and every row
-$0<c\le\varphi(pqr)$,
+Suppose $\Phi_{pqrst}$ is flat, $t\equiv\pm1\pmod{pqrs}$ and
+$s\equiv\pm z\pmod{pqr}$ with $0<z<s$. For $0\le y$ with
+$y+z<\min(pqr,s)$ and $0<c\le\min(s,\varphi(pqr))$ we have
+\[
+  |Q_c(y)+Q_c(y+z)|\le1 .
+\]
+If in addition $\varphi(pqr)<s$, then for $1\le k<pr$ with $(k+1)z<pqr$
+and every row $0<c\le\varphi(pqr)$ we have
 \begin{equation}\label{eq:row}
   \Bigl|\sum_{j=0}^{k}a_{pqr}(j)\,Q_c(jz)\Bigr|\le1 .
 \end{equation}
-Also $|Q_c(y)+Q_c(y+z)|\le1$ for every $y$ with $y+z<\min(pqr,s)$ and every row
-$0<c\le\min(s,\varphi(pqr))$.
+
 \end{corollary}
 
 \begin{proof}
-For $s\equiv-z$ take $y_0=kz$ in Proposition~\ref{prop:multi}: the columns are
-$(k-j)s+kz\equiv jz$. For $s\equiv z$ take $y_0=pqr-kz$ and the row $\varphi(pqr)+1-c$: the
-columns are $-jz$, and Proposition~\ref{prop:mirror} turns them into the columns $jz$ of the
-row $c$. The pair is the case $k=1$ with $y_0=y$ for $s\equiv z$ and $y_0=y+z$ for
-$s\equiv-z$.
+For the pair, take $k=1$ in Proposition~\ref{prop:multi}, with $y_0=y$
+for $s\equiv z$ and $y_0=y+z$ for $s\equiv-z$. The two weights are both $1$.
+
+For \eqref{eq:row}, if $s\equiv-z$ take $y_0=kz$. Here $s\ge pqr-z>kz$.
+The columns are $(k-j)s+kz\equiv jz$. If $s\equiv z$, then $s>z$ gives
+$s\ge pqr+z$. Take $y_0=pqr-kz$ and the row $\varphi(pqr)+1-c$,
+which is available since $\varphi(pqr)<s$. The columns are $-jz$,
+and Proposition~\ref{prop:mirror} turns them into the columns $jz$ of row $c$.
+
 \end{proof}
 
-So both signs of $s$ give the same statement, for any weights. In \eqref{eq:multi-row} this
+Thus both signs of $s$ give the same bound with the weights $a_{pqr}(j)$. In \eqref{eq:multi-row} this
 was used only for $k<p$, where all weights are $1$.
 
 \subsection*{Family (A$_1$): $q$ shifts}
@@ -154,13 +162,16 @@ Suppose $\Phi_{pqrst}$ is flat. By Corollary~\ref{cor:covered-top}, $s$ lies in 
 with $r\equiv-1\pmod{pq}$ and $q\equiv-1\pmod p$, against Theorem~\ref{thm:bc}.
 \end{proof}
 
-The proof of Theorem~\ref{thm:pmone} uses, in this order: the transfer of
-Section~\ref{sec:transfer} ($r\not\equiv\pm1\pmod{pq}$); Theorem~\ref{thm:smallthree}
-($s<pr$); the necessity of $q\equiv-1\pmod p$ (Corollary~\ref{cor:fortyseven-five});
-Theorem~\ref{thm:far} ($s$ far from the multiples of $pqr$); Theorem~\ref{thm:last} (all
-classes near a multiple of $pqr$ but three families); Theorems~\ref{thm:tall},
-\ref{thm:cross} and~\ref{thm:top} (family~(A)); and Theorem~\ref{thm:bc}. In Lean it depends
-on the three standard axioms only.
+To retrace the proof, follow Table~\ref{tab:cases} on page~\pageref{tab:cases}.
+The transfer and the small-$s$ argument first give $pr<s$ and
+$r\equiv\pm1\pmod{pq}$. Corollary~\ref{cor:fortyseven-five} forces
+$q\equiv-1\pmod p$ when $s\ge pr+pq$. Section~\ref{sec:strip} closes the
+shorter range. The column arguments and reflection then place $s$ near
+a positive multiple of $pqr$ (Corollary~\ref{cor:covered-near}).
+Theorem~\ref{thm:last} leaves three families. Theorems~\ref{thm:tall},
+\ref{thm:cross}, \ref{thm:top} and \ref{thm:sone} exclude (A), and
+Theorem~\ref{thm:bc} excludes (B) and (C). The Lean proof uses only the
+three standard axioms.
 
 \medskip\noindent\emph{Credit.} The row of Theorem~\ref{thm:top} for $(p-1)N<r$ and the pairs
 in the row $2$ for $5\le p$ are in the unpublished notes of a model of OpenAI cited in
