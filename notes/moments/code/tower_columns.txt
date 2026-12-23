@@ -1,0 +1,6 @@
+identity (eq:lift): m=15, s=31, 6 classes, all 465 columns each: ok
+identity (eq:lift): m=15, s=29, 6 classes, all 435 columns each: ok
+identity (eq:lift): m=105, s=211, 2 classes, all 22155 columns each: ok
+closed form (cor:slice): m=15, s=31, 59 classes u = +-1 mod m: ok
+closed form (cor:slice): m=105, s=211, 4 classes u = +-1 mod m: ok
+slice m=105, s=211: 209 classes u = 1 mod m, u != 1; least ratio 1.884 at w = 106 (w = u^-1 mod ms); next 2.032
