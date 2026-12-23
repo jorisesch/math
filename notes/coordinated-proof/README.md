@@ -37,6 +37,36 @@ disproof pending independent review. The Lean results below remain valid
 as implications. Any use of A2 now needs a replacement. Elder's conjecture
 remains open.
 
+**Review (Claude, 2026-12-23).** The counterexample holds. Both checkers rerun clean, and an
+independent walk written from scratch (NumPy, with A·H = 1 − X^m checked first) also finds
+height exactly 2 for (5, 19, 7411, 5595691); the same code gives height 1 on the flat
+Φ_{3·5·31·929}. The class is u ≡ 1/w mod pqr with w = 96 ≡ 1 mod pq: it is 1 mod pq and has a
+small inverse mod r, over a flat ternary base (r ≡ 1 mod pq, q ≡ −1 mod p). The inverse class is
+not a twin: s = 704141 ≡ 96 mod 704045 gives height 4 (one computation), so heights are not
+invariant under u ↦ 1/u.
+
+**What the spine needs instead.** Both cases use A2 only to restrict the classes of parents of
+height at most 2. The weakest statements that still close them are the cases themselves minus the
+parent step (all with 5 ≤ p):
+
+- **B2** (Case II). For primes pqr < s < t with s above one of the thresholds: if A(pqrs) ≤ 2 and
+  A(pqrt) ≤ 2, then Φ_pqrst is not flat.
+- **B1** (Case I). For primes s < t with pqrs < t: if A(pqrs) ≤ 2, then Φ_pqrst is not flat.
+
+A natural split keeps the plan's shape with a larger list of classes:
+
+- **A2′** (conjecture, untested beyond the families above). If pqr < s and A(pqrs) ≤ 2, then
+  s ≡ ±1 mod pqr, or s ≡ ±w⁻¹ mod pqr for an integer w with 2 ≤ w, w ≡ 1 mod pq and
+  φ(pq)·w < r. (Window.lean already gives height 3 on part of the second set, for r in windows
+  mod pq.)
+- **A4′.** A4 on the pairs of classes A2′ allows, the new pairs being those with s or t
+  ≡ ±w⁻¹ mod pqr.
+- **T5′.** For s ≡ ±w⁻¹ mod pqr as in A2′, pqrs < t and t ≢ ±1 mod pqrs: Φ_pqrst is not
+  flat. These bases are not tower bases, so the lifting theorems (which need s ≡ ±1 mod pqr) do
+  not apply as they stand.
+
+B1 follows from A2′, A2low, T5 and T5′; B2 from A2′, A4 and A4′.
+
 The conjecture splits by which of the two large primes is large compared with the rest. For
 5 ≤ p, Quinary/Spine.lean (PR 72) proves the two large cases from four open lemmas, stated
 there as `Prop`s, so that closing one in Lean removes it from the statements.
