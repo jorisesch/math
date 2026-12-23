@@ -21,20 +21,9 @@ Three statements with primes as letters that would each close a piece of the spi
 take one: say so at Café Galois or in a pull request here, and put the proof under the section
 named. Each is stated exactly; "known" lists what is already proved or checked.
 
-**Ask 1. Rectangle lemma for Φ_pq** (§4A.5; gives the height-two half of A2′(a)). For primes
-5 ≤ p < q, with b_i the coefficients of Φ_pq, n = pq, ψ̃ the coefficients of ψ_pq read mod n and
-P_L(c) = Σ_{e≤L} b_e ψ̃(c − e), put R_{J,L}(c) = Σ_{i≤J} b_i P_L(c − i). Show: if
-q ≡ −1 mod p, then |R_{J,L}(c)| ≤ 1 for all 0 ≤ J, L ≤ φ(pq) and all c mod n. (The converse is
-used by the witnesses of §4A.4.) Only J, L in [0, φ(pq)] are needed; L near φ(pq) brings wrap
-corrections. The case ρ = −1 follows by P_I(c) = P_{g−1−I}(−c).
-Known: evidence, exact over all J, L, c for eleven pairs. Paper: R equals −b̂(c) +
-b̂(c − (K+1)q) plus ε times interval sums of b̂ over a cyclic interval of offsets (§4A.5). Closed
-form (paper, checked as a polynomial identity): with q = (a+1)p − 1,
-Φ_pq = (Σ_{j≤p−2} X^{jq})(Σ_{i≤a} X^{ip}) − X·Σ_{k≤(a+1)(p−1)−2} X^{kp}; in CRT coordinates
-x = jq + ip, Φ_pq is a rectangle minus one segment and ψ_pq two lines, so R is a signed count of
-lattice points on two lines of slope −(a+1). Further (evidence), R is a signed sum of eight values
-of one {−1, 0, 1} function G(z) = [z > J](B(J) − B(z)), B the prefix sums of b. Missing: the case
-analysis that the pieces never add beyond 1.
+**Ask 1. Rectangle lemma for Φ_pq** (§4A.5): **done** (Lean, `Window.rect_le_one`). For primes
+p < q with q ≡ −1 mod p, |R_{J,L}(c)| ≤ 1 for all J, L and c; the proof is in §4A.5. With
+formula (1) of a2-counterexample.md (paper) this gives the height-two half of A2′(a).
 
 **Ask 2. A sharp bound for the correction term of the lift off the ±1 slice**
 (notes/moments/towerslice.tex, Proposition `prop:anys`, Lemma `lem:Dbound`; needed for T5′ and
@@ -1255,7 +1244,7 @@ finite statement for $(p,q)=(5,7),(5,11)$ finds such a choice for every unit $\r
 $K\in\{1,p\}$ for most $\rho$ (the mirror window $r\equiv q+\delta$ uses $K=p$) and $K\le q$
 always; $\rho\equiv\pm1$ needs the deepest rows.
 
-### 4A.5. The upper bound in A2′(a): a rectangle lemma for $\Phi_{pq}$ (open, with a reduction)
+### 4A.5. The upper bound in A2′(a): a rectangle lemma for $\Phi_{pq}$ (Lean for the "if" half)
 
 For $r\equiv\pm1\pmod{pq}$, formula (1) of [a2-counterexample.md](a2-counterexample.md) writes
 every coefficient of the family $u\equiv1/w$ ($w\equiv1 \bmod pq$, $2\le w$, $\varphi(pq)w<r$) as
@@ -1270,12 +1259,13 @@ $$
 
 So $|V|\le1+\max|R_{J,L}(c)|$, and the height-2 half of A2′(a) follows from:
 
-**Rectangle lemma (conjecture).** For primes $5\le p<q$: $|R_{J,L}(c)|\le1$ for all $J,L,c$ if
-and only if $q\equiv-1\pmod p$.
+**Rectangle lemma.** For primes $p<q$: $|R_{J,L}(c)|\le1$ for all $J,L,c$ if $q\equiv-1\pmod p$
+(**Lean**, `Window.rect_le_one` in `Quinary/Rectangle.lean`, any prime $p$, all $J,L\ge0$). The
+converse for $5\le p$ is a conjecture.
 
 Evidence: exact over all $J,L,c$ for $(5,19),(7,13),(5,29),(7,41),(11,43),(13,103)$ (maximum 1)
 and $(5,7),(5,11),(5,13),(7,29),(11,23)$ (maximum 2). The "only if" half is what the witnesses of
-§4A.4 use; the "if" half is open.
+§4A.4 use.
 
 **Reduction (paper).** Let $K=\max\{k:kq\le L\}$ and, for $k\le K$, let $\tau_k$ be the least
 element of $S=p\mathbb N+q\mathbb N$ above $L$ in the class of $kq$ modulo $p$. Since
@@ -1296,10 +1286,45 @@ R_{J,L}(c)=-\hat b(c)+\hat b\bigl(c-(K+1)q\bigr)+\varepsilon\sum_{o\in O}\Bigl(\
 \qquad \hat b(x)=b_{x\bmod n}\,[x\bmod n\le J].
 $$
 
-Each sum over $O$ is one or two interval sums of $\hat b$, i.e. differences of
-$B(\min(\cdot,J))$, so every piece lies in $\{-1,0,1\}$; what is missing is the case analysis
-(on the semigroup $p\mathbb N+q\mathbb N$ with $q=(a+1)p-1$) showing the pieces never add up
-beyond 1.
+**Proof of the "if" half (Lean, `Quinary/Rectangle.lean`).** Write $B(y)=[y\in S]$ ($0$ for
+$y<0$), $g=\varphi(pq)$ and $q+1=Ap$.
+
+1. *Reduction to $J+L<g$.* $R_{J,L}=0$ when $J\ge g$ or $L\ge g$, since $P_g=0$
+   (`Rect_full`). The palindrome of $\Phi_{pq}$ and $\tilde\psi(z)=-\tilde\psi(q+p-1-z)$, used
+   through $P_I(c)=P_{g-1-I}(-c)$ twice, give
+   $R_{J,L}(c)=-R_{g-1-J,\,g-1-L}(-c-(q+p-1))$ (`Rect_symm`). If $J+L\ge g$ the new pair has
+   $J'+L'\le g-2$.
+2. *$P_L$ in closed form*, for any $p<q$ (`prefix_T`): $P_L(y)=-[y=0]+[y=m]+E(y-q)-E(y)$ for
+   $0\le y<n$, with $m=(\lfloor L/q\rfloor+1)q$ and $E(a)=[L<a\le L+p]\,(B(L)-B(a-p))$.
+   This is the display above with the bracket written as $(1-X)^{-1}$ times a polynomial
+   supported on $(L,L+p]$.
+3. *$E$ is one signed interval when $q\equiv-1$.* $B(y)=[Ar\le k]$ whenever $y+r=pk$, $r<p$
+   (`Bv_explicit`). Write $L=jq+\kappa p+\lambda$ with $\kappa p+\lambda<q$, $\lambda<p$. Then
+   $j\le p-2$, and reading $B$ on $(L-p,L]$ (`Bz_window`) gives
+   $E(a)=[s_2\le a<s_1]-[s_1\le a<s_2]$ with $s_1=L+p-\lambda$ and
+   $s_2=L+1+((j-\lambda)\bmod p)$ (`Ez_eq`).
+4. *Eight values* (`rect_expand`). For $J+L<g$ nothing wraps mod $n$, and
+   $\sum_{i\le J,\,u<i\le v}b_i=F(v)-F(u)$ with $F(y)=B(\min(y,J))$ ($0$ for $y<0$). So
+   $$R=-F(c)+F(c-s_2-q)+F(c-1)-F(c-s_2)+F(c-s_1)-F(c-m-1)+F(c-m)-F(c-s_1-q).$$
+   Here $F(y)=B(y)$ for $y\le J$ and $F(y)=B(J)$ above.
+5. *The eight values of $B$.* The proof uses five facts about them.
+   - (i) $B(y-d)\le B(y)$ for $d\in S$. This gives four relations within a residue class mod
+     $p$, with differences $s_2-1=pN$, $s_2+q=p(N+A)$, $m+1-s_1=(A-\kappa-1)p$ and
+     $s_1+q-m=(\kappa+1)p$. It gives four more along $-q$ and $-m$ steps.
+   - (ii) For $c>L$, the expansion with $J=n-1$, where $R=0$, gives a linear identity among
+     the eight values. For $c\le L$ only $F(c)$ and $F(c-1)$ are nonzero.
+   - (iii) $B(y)-B(y-q)=1$ forces $p\mid y$, and $0<|s_2-s_1|<p$. So the two $q$-steps at
+     $c-s_2$ and $c-s_1$ do not both rise.
+   - (iv) If $c-s_2\le J<c-s_1$, then $c-1-J\in S$, because it is $pN-i$ with
+     $Ai\le Aj\le N$. So $B(J)\le B(c-1)$.
+   - (v) $s_1-jq=(\kappa+1)p$ is $q+1$ or at most $q+1-p$.
+
+   A linear statement about eight $0/1$ values, the cut at $J$ and these facts (`rect_core`,
+   checked by `omega`) bounds the sum by 1. Each fact is needed: a z3 run with any one of them
+   dropped finds a countermodel (evidence).
+
+The theorem holds for all $J,L\ge0$ and every prime $p<q$ with $q\equiv-1\pmod p$. The ranges
+$-1\le J,L$ of the display (empty sums) are trivial.
 
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
@@ -1381,6 +1406,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Flat ternary residues, Theorems 4A.4g, 4A.4h, 4A.4i, 4A.4j | **Lean** `Window.three_le_height_r_one_q_one` (4A.4j): 5 ≤ p, r ≡ 1 mod pq, q ≡ 1 mod p ⇒ a coefficient ±3 (−3 at s((2q+1)r + (q−1)w + p−1) + (q+p−1)r + (p−3)q + 2 for sw ≡ 1); with 4A.4g, every r ≡ 1 mod pq except q ≡ −1 mod p (the A2 counterexample's case). **Lean** `Window.three_le_height_r_one` (4A.4g): setting of 4A.4c, r ≡ 1 mod pq, q ≢ ±1 mod p ⇒ a coefficient ±3 of Φ_pqrs (index s(qr + (q−p+1)w + p−1) + (q+p−1)r + q + p − τ for sw ≡ 1). **Lean** `Window.three_le_height_r_neg_one` (4A.4h): r ≡ −1 mod pq, τ = q mod p with 2 ≤ τ, 2τ < p. **Lean** `Window.three_le_height_r_neg_one'` (4A.4i): r ≡ −1 mod pq, jq ≡ 1 mod p with 2 ≤ j, 2j < p. Tools, all **Lean**: `coeff_general_e` (Lemma 4A.4b, every e₀), `prefix_B` (Σ_{e≤t} a_pq(e) = B(t)), `prefix_P` (Lemma 4A.4a), `prefix_symm` (P_I(c) = P_{g−1−I}(−c)), `Bv_zero_of_eq` (B(t) = 0 below the least kq in the class of t). The proofs go through B values, not the generating-function products of the paper. Primes free, standard axioms | W1 (paper), W3 (Lean) | §4A.4, Quinary/Prefix.lean |
 | Tower slice, Theorem thm:idemcols (moments §14) | **Lean** `Slice.not_flat_idem`: 3 ≤ p < q < r primes, (p−1)(q−1) < r, s ≡ ±1 mod pqr prime, t > pqrs prime with t ≡ ±1 mod pqr, d = w mod s for the inverse w ≡ 1 mod pqr of ±t mod pqrs, with d² ≡ d mod pqr, φ(pqr)·d < s, 2r + p < d ⇒ Φ_pqrst not flat. Also **Lean** `Slice.col_window` (eq. window0, any m ≥ 2, idempotent d, gd < s), `Slice.S_eq` (a finite form of the columns for u ≡ 1 mod m, equivalent to Theorem thm:progression; the progression form itself is not formalized), `Slice.sum_idem` (the direction of thm:idempotent used), Lemma (a)–(c), `hZ_witness`/`cZ_pqr` (lem:signwitness). Corollary cor:slice (C_j(M, −u) = −C_{j+uφ(M)}(M, u)) is `Slice.col_neg`. Primes free, standard axioms; p = 3 allowed |
 | Column identity over any fourth prime, prop:anys (moments §14, PR 85) | **Lean** `Lift.lift_identity_any`: any prime s ∤ m, uw ≡ 1 mod ms ⇒ C_j(ms,u) = s·Σ_i b_i C_{(wj−i)/(ws)}(m,u) − w·D(wj), D(a) = Σ_α κ(α⁻¹)α^a (the note's D_j after α ↦ α⁻¹). **Lean** `Lift.lift_any`: φ(m)w < s, Kφ(m) < |C_k(m,u)|, w·max|D| < s + Kφ(m) ⇒ Kφ(ms) < max|C_j(ms,u)| (the note's version with g(w+1) < 2s is not formalized). **Lean** `Lift.Dk_of_w_one`: w ≡ 1 mod m ⇒ D = c_m. Open: a bound on max|D| with letters | W2 (paper), W3 (Lean) | moments §14, Quinary/LiftAny.lean |
+| Rectangle lemma for Φ_pq, §4A.5 (four-prime thread's PR 86) | **Lean** `Window.rect_le_one`: primes p < q, q ≡ −1 mod p ⇒ \|R_{J,L}(c)\| ≤ 1 for all J, L, c (R_{J,L}(c) = Σ_{i≤J}Σ_{e≤L} b_i b_e ψ̃(c−i−e)). With formula (1) of a2-counterexample.md (paper) this is the height-two half of A2′(a). Open: the converse (5 ≤ p, q ≢ −1 ⇒ some \|R\| ≥ 2) | W1 (statement, reduction), W3 (proof, Lean) | §4A.5, Quinary/Rectangle.lean |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
 | Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs. Evidence: lone coefficients exist on 105, 165, 195, 231 once s is above 2m to 5m (both directions, every t), against the box bound near 2DE; letters bound s₀(m) open | W3 | Spine.lean `flat_case_three'`, §4B |
