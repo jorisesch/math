@@ -216,6 +216,37 @@ t\equiv\pm1$ these include the residue $0$, which is idempotent. Theorem~\ref{th
 other idempotent residues at a small angle, with $p=3$ allowed, for $pqrs<t$. The residue $1$ with
 $w=d$ is the isolated regime $g(w-1)<s$ of Section~\ref{sec:towercolumns}.
 
+\begin{proposition}[aligned pairs]\label{prop:pairs}
+Suppose $gd+m\le s$ and $m\le d$, and let $\varepsilon=1$. For $0\le j\le g$ and a residue $c_0$ put
+$\mu_j=c_0-(d_0-1)j$, $w_j=a_jh_{(c_0-jd_0)\bmod m}$ and
+\[
+  N_j(c_0)=W(c_0,\mu_j)+R_j(c_0,\mu_j)+\tfrac12w_jg .
+\]
+If $g/2<|N_j(c_0)|$ for some $j,c_0$ with $w_j\ne0$, then $\varphi(M)<\max_J|C(J)|$. This holds in
+particular when the mean of $N_j(c_0)^2$ over the pairs with $w_j\ne0$ exceeds $g^2/4$.
+\end{proposition}
+
+\begin{proof}
+The windows $j$ and $j-1$ contain every residue $c_0$, since they have length $d$ and $m\le d$. Here
+window $-1$ means window $g$ at $c_0+1$: by \eqref{eq:Wstep}, $-W(c_0,\mu)-R_{-1}(c_0,\mu)=-W(c_0+1,\mu)$,
+and window $g$ has length $s-gd$, at least $m$. By Corollary~\ref{cor:windows} the two values at
+$\mu=\mu_j$ are $V_j$ and $V_{j-1}=V_j-w_jg$, because the term $e=j$ of $R_{j-1}$ has $c_m(0)=g$.
+Their midpoint is $-N_j(c_0)-\tfrac dsc_m(\mu_j)$. So the larger of $|V_j|$ and $|V_{j-1}|$ is at
+least $|N_j(c_0)|-dg/s+|w_j|g/2$. Now $N_j(c_0)$ and $g/2$ are integers ($g$ is even), so
+$g/2<|N_j(c_0)|$ gives $g/2+1\le|N_j(c_0)|$. With $dg<s$ the larger value is above $g$, and
+$gs<|C(J)|$ at that column.
+\end{proof}
+
+The same holds for $\varepsilon=-1$, with $W(c_0,\cdot)$ replaced by $-W(c_0+1,\cdot)$ and window $-1$ by
+window $g$ at $c_0-1$. For $\varepsilon=1$ the computed weighted sum
+$\sum w_jN_j(c_0)$ over all pairs is zero for every $d_0$ (bases $105$ and $165$): the midpoints
+are balanced, and only their spread can decide. On $m=105,165,195,231$, the mean of $N^2$ divided
+by $g^2/4$ is at least $1.49$, $1.21$, $1.20$, $1.25$ at the residues that are not idempotent. At
+some idempotent residues it is below $1$, where Theorem~\ref{thm:idemcols} is used instead.
+A closed form of that mean square, with primes as letters, would settle the small angle. This is
+evidence, not a proof; the values depend on $d_0$ itself and not only on which primes it is
+idempotent at.
+
 \begin{remark}[data]\label{rem:tableW}
 For the residues that are not idempotent, the bare table must satisfy $g+1\le\max|W|$ for
 Corollary~\ref{cor:windows} to give a strict column at a small angle. On $m=105,165,195,231$ the least
@@ -226,6 +257,6 @@ windows $j=0$ and $j=g$ on columns computed as traces. This is evidence, not a p
 \end{remark}
 
 What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
-residues that are not idempotent; the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
+residues that are not idempotent, or the mean-square form of Proposition~\ref{prop:pairs}; the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
 walk of the same kind over the Farey cells of $d/s$; and the idempotent residues when
 $r<(p-1)(q-1)$, where a witness $y$ with $h_y\,c_m(y)<0$ is needed beyond the first block.

@@ -18,6 +18,8 @@ Gamma_nu(y) = sum_{z < y} (h_z c_m(nu - z) - P(nu)/m) for 0 <= y < m.
    with the window formula in the windows j = 0, 1 and g (both signs eps).
 4. Theorem thm:idemcols on 3*5*11 and s = 15511: at the seven idempotent residues
    used, the column at J = y (mod s and mod m) is g s + d, by the direct convolution.
+5. The aligned pairs (prop:pairs) for eps = 1 on m = 105, 165: the weighted sums of N
+   vanish, and the mean square exceeds g^2/4 at every residue that is not idempotent.
 Needs numpy; a few seconds.
 """
 import math, random, sys, os
@@ -153,4 +155,32 @@ for d in [45, 55, 66, 100, 111, 121, 166]:
     CJ = tot // (s - 1) * s - w * cm(J)
     assert CJ == g * s + d, (d, CJ)
     print(f"   d={d}: C(J) = g s + d = {CJ} > phi(M) = {g*(s-1)}")
+
+print("5. aligned pairs (prop:pairs), eps = 1: mean of N^2 / (g^2/4) at the residues that are not idempotent")
+for m in [105, 165]:
+    a, g, h, cm, P, Gam = base(m)
+    Gf = np.array([[float(x) for x in row] for row in Gam]); hv = np.array(h, float)
+    cmv = np.array([cm(x) for x in range(m)], float)
+    c0 = np.arange(m); C0 = c0[:, None]; MU = c0[None, :]
+    ps = primes_of(m); least = (1e9, None)
+    for d0 in range(m):
+        W = np.zeros((m, m))
+        for e in range(g + 1):
+            if a[e]:
+                W += a[e] * Gf[(MU - e) % m, (C0 - e * d0) % m]
+        T = [a[e] * hv[(C0 - e * d0) % m] * cmv[(MU - C0 + (d0 - 1) * e) % m] for e in range(g + 1)]
+        R = np.zeros((m, m)); Rj = {}
+        for j in range(g, -1, -1):
+            Rj[j] = R.copy(); R = R + T[j]
+        sq = n = bal = 0
+        for j in range(g + 1):
+            mu = (c0 - (d0 - 1) * j) % m; wj = a[j] * hv[(c0 - j * d0) % m]
+            N = W[c0, mu] + Rj[j][c0, mu] + wj * g / 2
+            sel = wj != 0
+            sq += np.sum(N[sel] ** 2); n += np.sum(sel); bal += np.sum(wj * N)
+        assert abs(bal) < 1e-6
+        if not all(d0 % p in (0, 1) for p in ps):
+            least = min(least, (sq / n / (g * g / 4), d0))
+    assert least[0] > 1
+    print(f"   m={m}: weighted sums of N vanish for every d0; least ratio {least[0]:.3f} at d0={least[1]}")
 print("all checks passed")

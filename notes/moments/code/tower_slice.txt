@@ -40,4 +40,7 @@
    d=111: C(J) = g s + d = 1240991 > phi(M) = 1240800
    d=121: C(J) = g s + d = 1241001 > phi(M) = 1240800
    d=166: C(J) = g s + d = 1241046 > phi(M) = 1240800
+5. aligned pairs (prop:pairs), eps = 1: mean of N^2 / (g^2/4) at the residues that are not idempotent
+   m=105: weighted sums of N vanish for every d0; least ratio 1.495 at d0=90
+   m=165: weighted sums of N vanish for every d0; least ratio 1.214 at d0=164
 all checks passed
