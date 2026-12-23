@@ -420,7 +420,25 @@ both survive. The latter has indices $s-U-c_x,V-c_y$. Since $A$ starts with
 $1+X+X^2$ for three odd primes, $a_0=a_2=1$ and each contributes $\delta$.
 
 **Evidence.** Standalone Galileo and the café checked one coefficient for each
-sign pair in line 578. Independent review and a Lean proof are still needed.
+sign pair in line 578. A Lean proof is still needed.
+
+**Second reading (paper, 2026-12-23).** A second reader went through the proof
+with the primes as letters, and every step holds. Three points are worth writing
+out. (i) The range of $z$: the first index gives $(e-1)U+c_x\le zs$ and the
+second $zt\le t+(e-1)V-c_y$. So $z=0$ when $e=0$, and $1\le z\le e-1$ when
+$1\le e$. In particular $e=1$ has no term at all, which is the statement about
+the mixed pairs. (ii) For $y=1$ the bound $c_y\le t-V$ needs $t-V\ne1$. Indeed
+$t-V=1$ would give $t(s-U)=s-\delta$, impossible as $s<t$. (iii) The residues of
+the two indices modulo $m$ are $x-c_x-x(e-z)$ and $y-c_y-yz$, so the two lists
+apply with $k=e-z$ and $k=z$, both in $[0,D]$.
+
+**Relation to the column theorem.** The classes of Theorem 50 (Section 15) of the moments
+note ([colfamily.tex](../moments/colfamily.tex): $s=Lm+x$,
+$t(1+xBm)\equiv\pm1\pmod{ms}$, $0<B<L$) have $U=x+Bm$, so $1<U<s$ and
+$U\equiv x\pmod m$. The direct coefficient therefore gives non-flatness for
+every $0<B<L$ and also for $t<ms$. The column theorem needed
+$B/L$ below a fixed fraction and $ms<t$; what it still adds is the exact value
+of one column sum.
 
 ### 4.3. An interval of inverse residues (A4, R3, W2)
 
@@ -503,6 +521,18 @@ modulo $X^{p+1}$ and $AH=1-X^m$.
 
 Both triples are admissible by $k-1\le K$ and the definition of $\beta$.
 Each contributes $xy$. This proves the claim subject to review.
+
+**Second reading (paper, 2026-12-23).** A second reader checked the passage from
+the primes to the finite sum, with the primes as letters; it holds. The points
+checked: the parametrization of the indices; $N<(K+2)st$, from $2E<m$ and
+$2m-1\le\min(s,t)$; the range $-1\le z$ for $e=0$, $0\le z$ for $1\le e$,
+and $z\le K-c+\lfloor(J+eV)/t\rfloor$, where the floor is $0$ for $e=0$ and
+$\beta$ for $e=1$; the residues $P,Q$ and the sign $xy$, using
+$h_{E-i}=-h_i$ for the periodic coefficients at every residue; $0\le P<m$; and
+the two surviving triples with their weights $a_0a_0$ and $a_1a_{p-3}$. The
+hypothesis gives $k+3\le p$, which is what the edge values $h_i$, $i<p$, and
+$k-1\le K$ use. The swap of $s$ and $t$ sends $\lambda$ to $2-\lambda$ as
+stated, and the argument does not use an ordering of $s,t$.
 
 ### 4.4. SignStrip review and next calculation (W2)
 
