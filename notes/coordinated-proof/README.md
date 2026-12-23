@@ -96,6 +96,21 @@ $\lambda=xU\bmod m$. In the matching-sign case $1<w<s$ implies $U=w$ and
 $\lambda=1$. Section 4.2 removes the earlier size bound for **non-flatness**
 there. The exact column value in §4.1 still has its own hypotheses.
 
+**How to apply the sign strip** (paper draft, a model of OpenAI).
+When both signs are known, take the representative $z$ of $\lambda-1$
+with $2|z|<m$. The test is symmetric because interchanging $s,t$ negates $z$.
+
+* For $|z|\le1$ use the central cases at the start of §4.3.
+* For $2\le |z|\le p-2$ put $k=|z|-1$. Try §4.3 first, then the
+  two-position bound in §4.5 and the gap argument in §4.6.
+* Failure of these sufficient tests gives no evidence of flatness.
+
+[Review thread](https://github.com/jorisesch/math/pull/73#issuecomment-7995371418).
+For the high case check both signs in the block expansion. At $q\le a$,
+both surviving blocks have positive prefactor. The two local products
+are $F_{g-1}F_p=F_gF_1=-1$, so the witness is $-2xy$.
+At $a\le p-1$ only the first block has negative prefactor, giving $2xy$.
+
 ## 4. The lifting theorem (R4)
 
 **Theorem** (paper; proof by a model of OpenAI, identity and proof checked by a Claude thread
