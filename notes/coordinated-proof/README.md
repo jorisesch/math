@@ -84,6 +84,11 @@ the square of the height-two class list, ideally the pairs from ±1 and ±1/w on
 two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the reduction
 (PmOne) that the conjecture is equivalent to "a flat Φ_pqrst has t ≡ ±1 mod pqrs" (not proved). Not yet stated precisely; a sharp
 statement is itself welcome.
+Progress (§4A.6, paper, PRs 102 and 105): the corner test (Lemma 4A.6a) and Theorem 4A.6c, which
+rules out every pair s ≡ ±1/w, t ≡ ±1/w′ of the height-two family (q ≡ −1 mod p, r ≡ ±1 mod pq)
+that meets the spacing hypothesis of the four corners. Still open: (a) pairs (±1, ±1/w′), where
+one parent is flat and the corner test does not fire; (b) pairs without the spacing condition;
+(c) (±1, ±1), which is A4′.
 Known (paper, §4A.6): the corner test (Lemma 4A.6a) excludes a pair as soon as one row has
 α = c in one parent and β ∉ {0, −c} in the other (or α = 2c in one parent); each class 1/w has
 rows with α = c, k = qw + b (Proposition 4A.6b); and every pair of classes ±1/w, ±1/w′ of the
