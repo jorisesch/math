@@ -69,7 +69,7 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 | R0 | the spine | Lean reduction with the lemmas as hypotheses | Lean (PR 72, merged) |
 | R1 | A2 | large ratio height of u mod r forces column energy above 4φ(m)² | **refuted** (paper, a model of OpenAI): for fixed 5 ≤ p < q there are infinitely many r and inverse classes u, w mod pqr with ratio height going to infinity and energy o(φ(pqr)²), namely w small against r, where E(u) = O(rw) |
 | R2 | A2 | explicit witnesses of size 3 for the classes energy cannot see | redesigned: first the classes u ≡ 1/w mod pqr with w ≡ 1 mod pq, where no column can certify height 3 |
-| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.6 for SignStrip and the use of up to three positions after a wrap. |
+| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.7 for SignStrip and the new bound from splitting the slope interval. |
 | R4 | T5 | lifting of column sums from base n to base ns | **promoted**, see §4 |
 | R5 | Case III, A2low | lone monomials below the thresholds | Lean (PR 72); thresholds on t alone (Spine.lean, `parent_of_big_t`); the box bound n!·∏deg f_k is at least D, so going lower needs a lone monomial that is not a box vertex |
 | R6 | A2 via P2→1 | a parent coefficient ±2 next to a flat child | started: one block of the child gives no contradiction (the forced pattern extends by an n-periodic correction), so a proof must use two blocks or the whole walk |
@@ -87,7 +87,7 @@ choose the test according to the information available about $t$.
 | --- | --- | --- |
 | $ms<t$ and $D<L_m(t)$ | R4, §§4–4.1 | Lift the lower column. The first overlap is a draft for review. |
 | $ms<t$ and $t\equiv y=\pm1\pmod m$ | The last argument in §4.1 | An exact column in a restricted range, even though $L_m(t)=D$. |
-| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.6 | A coefficient directly, including when $t<ms$. For larger $r$ see the two-position bound in §4.5 and the support gap in §4.6. |
+| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.7 | A coefficient directly, including when $t<ms$. For larger $r$ use the halved cutoff in §4.7. |
 
 **Keep the two inverses separate.** The column calculation uses $w=t^{-1}\bmod ms$.
 For the direct coefficient, first take $w_s=t^{-1}\bmod s$ in $[1,s)$.
@@ -102,14 +102,16 @@ with $2|z|<m$. The test is symmetric because interchanging $s,t$ negates $z$.
 
 * For $|z|\le1$ use the central cases at the start of §4.3.
 * For $2\le |z|\le p-2$ put $k=|z|-1$. Try §4.3 first, then the
-  two-position bound in §4.5 and the gap argument in §4.6.
+  cutoff $2(k+2)(p-1)q<r$ in §4.7. The two-position shortcut in §4.5
+  can still be used under its extra inequality.
 * Failure of these sufficient tests gives no evidence of flatness.
 
 [Review thread](https://github.com/jorisesch/math/pull/73#issuecomment-7995371418).
-For the high case check both signs in the block expansion. At $q\le a$,
+For the high case of §4.6 check both signs in the block expansion. At $q\le a$,
 both surviving blocks have positive prefactor. The two local products
 are $F_{g-1}F_p=F_gF_1=-1$, so the witness is $-2xy$.
 At $a\le p-1$ only the first block has negative prefactor, giving $2xy$.
+In §4.7 the second displacement can reach $q$, so use both block signs.
 
 ## 4. The lifting theorem (R4)
 
@@ -383,7 +385,7 @@ In the first range $0\le\Delta<m$, only $j=1$ is possible. This restricts
 the extra terms to $(k+1)T\le\Delta$ and $(k+2)c\le\Delta$. The next step
 is to use the signs of $a_e a_c h_u h_{T-u}$ over that range to rule out
 the three values of $W$, or to find where this particular coefficient fails.
-Sections 4.5 and 4.6 use this second approach, changing the degree
+Sections 4.5–4.7 use this second approach, changing the degree
 when a wrap is possible.
 
 ### 4.5. Moving the coefficient when cancellation is possible (A4, R3, W2)
@@ -706,11 +708,149 @@ The axiom checks give only `propext`, `Classical.choice` and `Quot.sound`.
 The coefficient expansion, binary block support, signs and assembly into
 a theorem from primes remain paper steps.
 
-**What remains.** The two-position bound of §4.5 is better when its
-extra inequality holds. To reach that bound throughout the interval,
-the low case here needs a replacement for $\theta<1/2$. The disjoint
-block argument itself requires $g<r$. Neither this calculation nor §4.5
-settles the other inverse residues or A4.
+**Next step.** Section 4.7 reaches the two-position cutoff throughout
+the interval by treating $1/2\le\theta$ separately. The disjoint
+block argument itself requires $g<r$.
+
+### 4.7. Halving the cutoff by splitting at the midpoint (A4, R3, W2)
+
+**Paper draft for review**, a model of OpenAI. **Lean** constructs and
+evaluates the finite sum under the coefficient hypotheses stated below.
+
+**Claim.** Let $5\le p<q<r<s<t$ be primes, $m=pqr$,
+$s\equiv x,\ t\equiv y\pmod m$ with $x,y\in\{1,-1\}$. Take $0<U<s$
+with $Ut\equiv xy\pmod s$ and put $\lambda=xU\bmod m$. For $1\le k\le p-3$,
+
+$$
+2(k+2)(p-1)q<r,\qquad
+\lambda\equiv-k\ \text{or}\ 2+k\pmod m
+\quad\Longrightarrow\quad
+\text{some coefficient of }\Phi_{mst}\text{ has absolute value }2.
+$$
+
+The extra inequality on $p,q,k$ in the first row of §4.5 is gone.
+Together with the three central cases this gives non-flatness for
+$3-p\le\lambda\le p-1$ modulo $m$ whenever $2(p-1)^2q<r$.
+There is no ordering assumption on $s,t$ in the proof, so take
+$\lambda=-k$ by swapping as in §4.3.
+
+**Which positions are available.** Keep $n,g,G,h,f,\alpha=k+\theta$
+and $\epsilon=(k+2)G/r$ from §4.5. Now $\epsilon<1/2$.
+Use the displacements $(a,b')$ of §4.6. For clarity write $B_0=[0,p-1]\cup[q,n]$.
+We use the positions in §4.6 and, only when $1/2\le\theta$, also
+
+$$
+a=q+k,\qquad b'\in B_0,\qquad 0\le b'\le2k+1.
+$$
+
+These satisfy $b'\le a\le n$. The bounds on $I,J$ and the boundary
+correction are unchanged, since $b'r+k+3\le E$. In the unwrapped case
+$L=M=0$, we have $(k+1)h\le b'$. In a new position $h=1$ would force
+$f=k+1$ because $|f-\alpha|<1/2$. Then $i=n-a+f=p$ is a missing block.
+So again $h=0$. With $\sigma(i)=1$ for $i<p$ and $-1$ for $q\le i$,
+the two edge terms together give
+
+$$
+-2xy\,\sigma(n-a)\sigma(b').
+$$
+
+Here the second block can also change sign. It remains to avoid the
+low and high obstructions defined in §4.6.
+
+**Reduction to one high point.** Start at $(0,0)$. Given a low point
+$(h,g+i)$ there, put $\ell=n-h$. We have $\ell\le k+1$ and $i\le k$.
+Try $(i+1,i)$ as before. The following observation deals with any high
+point at level $g-1$ with offset $0\le w\le k+1$.
+
+* Use $(q+k-1,k+1)$. For a low point, (1) of §4.6 forces
+  $z_1\le2$. At $z_1=1$ the increase is too large. At $z_1=2$ the
+  lower bound $2k$ and upper bound $\ell-2+k+1-i$ force $i=0$,
+  but $2(k+1)<q+k-1$. A new high point would have larger offset
+  and no larger abscissa. As in §4.6 it cannot drop by a period.
+  More generally, when $0\le v'-v\le q-2$, a high point at $g-v'$
+  cannot have strictly larger offset than one at $g-v$ if both
+  offsets are in $[0,q+k]$. A period drop costs at least $pq-(q+k)$,
+  while the ordinate can drop by at most $(k+1)(q-2)$.
+
+Thus only a second low point needs attention. By (1) it has
+$\ell=k+1$, $z_1=1$ and increment $k$. In particular the point at
+$h+1$ is unique. For $i=0$ use $(k+1,k)$. An increment of at least
+$k+1$ is impossible at $h+1$, and (1) excludes larger steps. Any high
+obstruction here is handled by the preceding observation.
+
+For $1\le i$ try $(i+1,i-1)$. Formula (1) excludes all low obstructions.
+A high one is at $g-1$ as above or is exactly
+
+$$
+(g-2,Lpq+i+1). \tag{2}
+$$
+
+**Below the midpoint.** If $\theta<1/2$, we still have
+$2(g+i-kh)\le h$, by integrality and $\epsilon<1/2$.
+The area estimate $pq+2n\le(2k+1)(k+2)+1$ in §4.6 therefore holds.
+Add (2) to the initial point. For the sum $(X,Y)$ we have
+
+$$
+X=pq-k-3,\qquad Y=(L+1)pq+2i+1-n,\qquad |Y-\alpha X|<1.
+$$
+
+For $L\le k-2$ we have $Y+1\le kX$ as before. For $k-1\le L$ the
+area estimate gives $(2k+1)X+2\le2Y$, using $1\le i$.
+Either inequality contradicts the error bound.
+
+**At or above the midpoint.** Suppose $1/2\le\theta$ and (2) is present.
+Set $C=i+k+1$. Since $\ell=k+1$, the initial bound in §4.5 gives
+
+$$
+i+(p-k-2)(q-k-2)\le k+1.
+$$
+
+Hence $i\le k-2$ and $q\le2k+1$ by oddness. At level $g-1$ any high
+point of offset $i<w\le q+k$ has $w=C$ or $C+1$. Indeed its ordinate
+differs from that of (2) by $k$ or $k+1$ by the common slope estimate,
+and a change of period is impossible since $q+2k+2<pq$.
+
+There is a similar constraint on low points at all the remaining
+positions. We have $i+k<a$ and $b'\le2k+1$. In (1) the already occupied
+level $h+1$ is impossible and $3\le z_1$ would give $3k\le3k-2$.
+At $h+2$ the increment must be exactly $2k+1$. The upper bound follows
+by comparison with the point at $h+1$. The lower bound follows from
+$2k+1\le2\alpha$ and the strict error of less than one on differences.
+Thus a new low point requires **both** $a\le i+2k+1$ and $C+1\le b'$.
+
+| Case | Position $(a,b')$ | Reason it works |
+| --- | --- | --- |
+| $C\in B_0$ | $(C,i)$ | A low point needs $C+1\le i$. Only offset $C$ at $g-1$ can interfere. |
+| That offset occurs | $(q+k,C)$ | A low point needs $C+1\le C$. The high point at $g-1$ now excludes every larger offset. |
+| $p\le C<q$ | $(q+k,q)$ | We have $i+2k+1<q+k$. At $g-1$ both possible offsets are at most $q$. |
+
+In the first and third rows the high points at $g-v$ with $2\le v$
+are excluded by comparison with (2). Their offsets would exceed $i+1$,
+and $v-2\le q-2$. This proves the claim subject to review.
+
+**Lean and handoff.** In `Quinary.SignStripBlocks` the two new files
+separate the choice of positions from the coefficient calculation.
+
+* [SignStripHalf.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripHalf.lean)
+  proves `chooseHalf` and `halfPair`. The condition $q\ne2k+2$ follows
+  from oddness. The split uses the integer comparison of $2S$ with $(2k+1)R$
+  in the notation of §4.5.
+* [SignStripSum.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripSum.lean)
+  proves `parameters`, `finiteTerms`, `rawBlockSum` and `sumWitness`.
+  This includes the boundary correction, the finite set of all admissible
+  triples, orientation at the original indices, and the sign of each block.
+  The axiom checks give only `propext`, `Classical.choice` and `Quot.sound`.
+
+The input to `sumWitness` includes the size and Bézout data, congruences
+for the $-k$ orientation, the initial ones of $A$, periodicity and
+reversal of $H$, and `BinarySupport`. That last hypothesis states the
+block decomposition, two edge gaps and four local values.
+**Still to formalize** are the deduction of these inputs from primes
+and the cyclotomic identities, the identification of the sum with the
+coefficient at $N_{a,d}$, and the swap for $2+k$.
+For lowering $r$ further, the present obstruction is the use of
+$2\epsilon<1$ to order points and control their increments. This occurs
+before the blocks themselves start to overlap.
 
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
@@ -804,8 +944,8 @@ Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le 
 | A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
-| A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
-| SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
+| A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
+| SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
 | T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
