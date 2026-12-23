@@ -776,6 +776,17 @@ $n=2\ell+1+u_1+u_2\le3\ell+2$. This gives the upper bound. The lower
 bound follows from $i\le\ell$ and $(\ell+2)(\ell+4)\le pq$.
 This eliminates the last possibility and proves the second row.
 
+**Second reading (paper, 2026-12-23).** A second reader went through this
+section with the primes as letters; both rows hold. Checked: the residues
+$P,Q$ at the positions $(a,d)$ and the bounds on $I,J,\beta$; the range
+$-2<z-\theta e<p-2$; the block form of $H$, with sign $+$ for $i\le p-1$ and
+$-$ for $q\le i$; $0\le h\le g-1$ and $L+M\in\{0,-1\}$; the strip
+$|f-\alpha h|<\epsilon$ from $g+(k+1)G+p-2<(k+2)G$; the two main triples at
+$L=h=0$; and each step of the two-position and three-position arguments,
+including $Z=(k+2)n-pq$, the two identities
+$g+k-k(n-k)=(p-k-1)(q-k-1)$ and $i=\ell-(p-\ell-1)(q-\ell-1)$, and the
+final bounds $-pq<n-\ell(\ell+1)-2i-1<0$.
+
 **Lean and open work.** In [SignStripBlocks.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripBlocks.lean)
 the namespace is `Quinary.SignStripBlocks`. The integer scales `R,S,B` are
 $rs,(ks+U)r,s(k+2)G$ respectively. This local `B` is the error bound
@@ -895,6 +906,15 @@ If $L\le k-2$, then $Y+1\le kX$ by $i+w_1\le n$ and
 $k(k+3)+1\le pq$. If $k-1\le L$, the bound on $pq+2n$ gives
 $(2k+1)X+1\le2Y$. Both contradict $k<\alpha<k+1/2$ and the error
 bound. This proves the claim subject to review.
+
+**Second reading, partial (paper, 2026-12-23).** The paper steps this section
+shares with §4.5 were read again at the wider set of positions and hold: the
+bounds on $I,J,\beta$ for $a\le n$ and $b'\le k+1$; the quotient sum in
+$\{0,-1\}$; $(k+1)h\le b'$ for $L=0$, and $i=p$ at the exceptional position,
+which is not a block; the main block $i=n-a$, which has sign $-$ for
+$a\le p-1$ and $+$ for $q\le a$, so the coefficient is $2xy$ or $-2xy$. The
+case analysis of low and high obstructions was not read a second time here;
+Lean checks it (`chooseGap`, `gapPair`).
 
 **Lean.** [SignStripGap.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripGap.lean)
 imports the file of §4.5. In `Quinary.SignStripBlocks`, `chooseGap`
@@ -1024,6 +1044,13 @@ Thus a new low point requires **both** $a\le i+2k+1$ and $C+1\le b'$.
 In the first and third rows the high points at $g-v$ with $2\le v$
 are excluded by comparison with (2). Their offsets would exceed $i+1$,
 and $v-2\le q-2$. This proves the claim subject to review.
+
+**Second reading, partial (paper, 2026-12-23).** Read again and found to hold:
+the paragraph on the available positions, that is the bounds at
+$a=q+k$, $b'\le2k+1$; $h\le1$ from $(k+1)h\le b'$; $f=k+1$ and the missing
+block $i=p$ when $1/2\le\theta$; and the value
+$-2xy\,\sigma(n-a)\sigma(b')$ of the two edge terms. The reduction to one
+high point and the two cases at the midpoint were not read a second time.
 
 **Lean and handoff.** In `Quinary.SignStripBlocks` the two new files
 separate the choice of positions from the coefficient calculation.
