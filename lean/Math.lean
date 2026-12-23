@@ -63,6 +63,8 @@ import Math.NumberTheory.Cyclotomic.Quinary.CornerShift
 import Math.NumberTheory.Cyclotomic.Quinary.PairsShift
 import Math.NumberTheory.Cyclotomic.Quinary.FlatShift
 import Math.NumberTheory.Cyclotomic.Quinary.NearMultiple
+import Math.NumberTheory.Cyclotomic.Quinary.CornerRel
+import Math.NumberTheory.Cyclotomic.Quinary.FlatRel
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
