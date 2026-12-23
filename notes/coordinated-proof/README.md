@@ -2093,6 +2093,15 @@ is formula (1) at column $p$ with $J=T$, $I=0$, $L=p$. `Base.beta_shift_pos` and
 Left after 4A.6h: the step $d=1$; two classes of the same sign with $t<ms$; and a flat parent next
 to a height-two parent when some $|dt-cs|\le D$ has $d\le p$.
 
+*The corner test cannot reach the pairs $(\pm1,\pm1)$ (A4).* Both parents are flat there
+($s\equiv\pm1$ keeps the height of $\Phi_{pqr}$, which is $1$ in the family), so the values satisfy
+$\alpha,\beta\in\{0,\pm1\}$. Then $|\alpha-\beta|\le2$ always, and $|\alpha+\beta+a_m(k)|\ge3$ needs
+$\alpha=\beta=a_m(k)\ne0$. Kaplan's reflection gives the class $-1$ the same values at column $E-i$, so with
+or without spacing a witness is a row $k$ and a column $i$ where the class $1$ has
+$\psi(i)[X^{sk+i}]\Phi_{ms}=a_m(k)\ne0$. No such pair $(k,i)$ exists over $3\cdot5\cdot151$, $3\cdot5\cdot149$
+or $3\cdot11\cdot727$, checking all columns $0\le i\le E$ (evidence). So A4 needs a direct coefficient, which
+is the route R3 of §§4.2–4.7, and not the corner inequality.
+
 **What is left for Ask F.** Inside the family, Theorem 4A.6c settles every pair with the spacing
 hypothesis. Theorem 4A.6d settles a flat parent next to a height-two parent (except $\varepsilon=-1$ with $(p,q)=(3,5)$), and Theorem 4A.6h does so without spacing for $2DE<s$ unless a relation has step $d\le p$ (all $(p,q)$). Left: (b) pairs without
 the spacing hypothesis, which need the relation version there (sec:overlap); (c) the pairs
