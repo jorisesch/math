@@ -40,7 +40,11 @@ there as `Prop`s, so that closing one in Lean removes it from the statements.
   condition on s. **A2** (or **A2low** when s < pqr) makes pqrs a tower base,
   s ≡ ±1 mod pqr. **T5** handles every class of t except ±1 mod pqrs, which is PmOne.
 - **Case III** (`flat_case_three`): what is left is s at most each threshold and t < pqrs.
-  No spine yet.
+  A threshold below t alone already gives A(pqrs) ≤ 2 for any s (`parent_of_big_t`), so under
+  the lemmas Case III is (`flat_case_three'`): both s and t at most every threshold, or
+  s ≡ ±1 and t ≢ ±1 mod pqr with s at most the thresholds and t < pqrs (then s = k·pqr ± 1
+  with k at most a function of p, q). No spine for the first part yet: every threshold the
+  lone-vertex method gives is at least D = deg Φ_m.
 - **p = 3** is outside the spine: A2 fails there (height-two classes other than ±1 exist), so
   it needs an explicit list X(m) of classes and the corner identities (A3) on X(m) × X(m).
 
@@ -67,7 +71,7 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 | R2 | A2 | explicit witnesses of size 3 for the classes energy cannot see | redesigned: first the classes u ≡ 1/w mod pqr with w ≡ 1 mod pq, where no column can certify height 3 |
 | R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.6 for SignStrip and the use of up to three positions after a wrap. |
 | R4 | T5 | lifting of column sums from base n to base ns | **promoted**, see §4 |
-| R5 | Case III, A2low | lone monomials below the thresholds | first part in Lean (PR 72); next: lower thresholds |
+| R5 | Case III, A2low | lone monomials below the thresholds | Lean (PR 72); thresholds on t alone (Spine.lean, `parent_of_big_t`); the box bound n!·∏deg f_k is at least D, so going lower needs a lone monomial that is not a box vertex |
 | R6 | A2 via P2→1 | a parent coefficient ±2 next to a flat child | started: one block of the child gives no contradiction (the forced pattern extends by an n-periodic correction), so a proof must use two blocks or the whole walk |
 
 **Dead, do not restart:** R1 as stated; mean square or energy alone; sup norm and values on the
@@ -783,7 +787,7 @@ Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le 
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
 | A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
-| A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3) | W1, W3 | §4A.3 |
+| A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
 | SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
@@ -791,7 +795,7 @@ Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le 
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
-| Case III | no spine | W3 | |
+| Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs | W3 | Spine.lean `flat_case_three'` |
 
 Workstreams: W1 four primes (A2, A2low, P2→1, C6), W2 five primes from the ±1 slice outward
 (A4, T5), W3 the spine and parents in Lean (R0, R5, Case III).
