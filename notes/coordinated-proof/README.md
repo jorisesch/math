@@ -991,6 +991,30 @@ $q+t-p<q$ lies in $p\mathbb N+q\mathbb N$ only if $p\mid q+t$. So $V=3$. The row
 $k=r+(q-1)w+t\le\varphi(m)$, so $V$ is a coefficient of $\Phi_{ms}$ (walk formula, $m<s$). For
 $sw\equiv-1$ use Kaplan's reflection ($A(ms)$ depends on $s$ modulo $m$ only up to sign). ∎
 
+**Theorem 4A.4d (paper, the mirror window).** Same assumptions as Theorem 4A.4c, and in addition
+$p^2<q$. If $r\equiv q+\delta\pmod{pq}$ with $\delta\ne0$, $-(p-2)\le\delta\le p-1$, except
+$\delta=-(p-2)$ when $q\equiv-1$ and $\delta=p-1$ when $q\equiv1\pmod p$, then $3\le A(pqrs)$.
+
+*Proof.* Take $K=p$, $e_0=1$ in Lemma 4A.4b. As $p<q$, $b_0=1$, $b_1=-1$, $b_i=0$ for
+$2\le i\le p-1$ and $b_p=1$, so with $P_0=\tilde\psi$
+
+$$
+V=-\tilde\psi(c)+\tilde\psi(c-\rho)-\tilde\psi(c_3)+P_{1+D}(c_3),\qquad c_3=c-p\rho .
+$$
+
+Pick $1\le t'\le p-1$ with $p\nmid q+t'$ and $0\le a=t'-\delta\le p-1$ (possible except in the
+two excluded cases), and $c=q+t'$, so $c-\rho\equiv a$, $\tilde\psi(c)=1$, $\tilde\psi(c-\rho)=-1$,
+and $c_3\equiv q+t'-p\delta$. Since $p^2<q$ and $q(p-1)>p^2$, $p\le c_3<n$ and $c_3\notin[q,q+p)$,
+so $\tilde\psi(c_3)=0$. It remains to find $1\le I\le g$ with $P_I(c_3)=-1$; then $D=I-1$ gives
+$V=-3$ (and $c_0$ is fixed by $c$, $0\le c_0<n<w$).
+If $\delta=h>0$: $p\le c_3<q$; take $I=p\lfloor c_3/p\rfloor$, so $c_3-p<I<c_3$. By Lemma 4A.4a,
+$S_I(c_3)=B(I)-B(c_3-p)=1$, since $c_3-p<q$ is in $p\mathbb N+q\mathbb N$ only if $p\mid q+t'$;
+and $(c_3-q)\bmod n=n+c_3-q\ge I+p$, so $S_I$ there is 0. Hence $P_I(c_3)=-1$.
+If $\delta=-h<0$: $c_3=q+t'+ph$; take $I=q+ph\le g$ (as $p^2<q$, $p\ge5$). Then $c_3-p<I<c_3$,
+$S_I(c_3)=1-B(q+t'+p(h-1))=1$ (that number is $\equiv q+t'\not\equiv0,q\pmod p$ and below
+$2q$), and $S_I(c_3-q)=B(t'+ph)-B(t'+p(h-1))=[q\mid t'+ph]=0$ as $t'+ph<p^2<q$. So again
+$P_I(c_3)=-1$. ∎
+
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
@@ -1019,7 +1043,7 @@ always; $\rho\equiv\pm1$ needs the deepest rows.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c); the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
