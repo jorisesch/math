@@ -1992,13 +1992,13 @@ theorems. Ada's run lemma for $d=1$ is not formalized.
 **Proposition 4A.6g (near multiples: $t\equiv\pm e\pmod s$, all primes free).** Let $m\ge2$ be squarefree,
 $D=\varphi(m)$, $a=\Phi_m$, and let $g_i=[Y^i]\,1/\Phi_m(Y)$ (so $g_i=h_{i\bmod m}$ with
 $h=(1-X^m)/\Phi_m$, and $g_0=1$, $g_1=-a_1$). Let $s,t$ be primes not dividing $m$, with $D<s<t$
-and $t=ls+\varepsilon e$, $\varepsilon=\pm1$, $0<e<s$. Then for $0\le x<s$,
+and $t=ls+\varepsilon e$, $\varepsilon=\pm1$, $0<e<s$. Then for $0\le x<s$ with $x-\varepsilon e<s$,
 $$[X^{ls+x}]\Phi_{mst}=g_l\,a_x+g_1\,a_{x-\varepsilon e}\qquad(a_y=0\text{ outside }[0,D]).$$
 
 *Proof.* $\Phi_{mst}(X)=\Phi_{ms}(X^t)/\Phi_{ms}(X)=\Phi_m(X^{st})\Phi_m(X)/(\Phi_m(X^s)\Phi_m(X^t))$,
 and $\Phi_m(X^{st})\equiv1$ below $X^{st}$. So below $st$ the coefficient at $N$ is
 $\sum a_b\,g_i\,g_j$ over $b+is+jt=N$, $0\le b\le D$. At $N=ls+x<st$: $j\ge2$ is too large; $j=1$
-forces $i=0$, $b=x-\varepsilon e$; $j=0$ forces $i=l$, $b=x$ (as $i\le l-1$ would need $b\ge s>D$). ∎
+forces $b=x-\varepsilon e-is$, so $i=0$ (and $i\ge1$ would need $x-\varepsilon e\ge s$); $j=0$ forces $i=l$, $b=x$ (as $i\le l-1$ would need $b\ge s>D$). ∎ If $\varepsilon=-1$ and $x+e\ge s$, a third term $g_1^2a_{x+e-s}$ appears (correction by the Lean thread, which formalized the ±2 consequences at $x=0$ as `Window.not_flat_near`, PR 124).
 
 For $m=pqr$: $a_1=1$, $g_1=-1$, and $a_y=\chi(y)$ for $y<r$, which is $1$ on $[0,p)$ and $-1$ on $[q,q+p)$.
 - If $g_l=-1$ and $1\le e\le p-1$: at $x=e$ ($\varepsilon=1$) or $x=0$ ($\varepsilon=-1$) the coefficient is $-2$.
