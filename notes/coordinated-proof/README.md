@@ -106,9 +106,9 @@ u ≢ ±1 mod ns, some column exceeds φ(ns). It must exclude u ≡ ±2 and ±1/
 $g=\varphi(pq)$ as in the introduction, so $D=(r-1)g$. Write $L_N(u)=\max_j|C_j(N,u)|$.
 For $s\equiv\pm1\pmod m$, $w=u^{-1}\bmod ms$ in $[1,ms)$ and integer $1\le K$, the claim is
 
-$
+$$
 rgw<3s,\qquad KD<L_m(u)\quad\Longrightarrow\quad KD(s-1)<L_{ms}(u).
-$
+$$
 
 This reaches part of $2s\le G=D(w-1)<3s$, where no term is isolated by degree.
 The hypothesis on $L_m$ excludes $u\equiv\pm1\pmod m$. The next subsection treats
@@ -124,9 +124,9 @@ $X_0=C_k(m,u)$, $Y=C_{k-u}(m,u)$, $Z=C_{k+u}(m,u)$. Pad $b_i$ by zeros.
 For $G-2s<i<s$, take $wj$ congruent to $i+wsk$ and $i+s+wsk$ in turn modulo $ms$.
 Except at the adjacent residues $\tau-wsk,\tau-wsk-s$ modulo $m$, this gives
 
-$
+$$
 |b_i X_0+b_{i+s}Y|<|X_0|,\qquad |b_{i+s}X_0+b_i Z|<|X_0|.
-$
+$$
 
 The first forces $|b_i|\le |b_{i+s}|$ and the second the reverse. Since one of
 $|X_0+Y|,|X_0-Y|$ is at least $|X_0|$, one fixed sign $\epsilon$ gives
@@ -171,9 +171,9 @@ $t$. In particular this argument applies also when $s<t<ms$.
 **Proof to check.** Write $Ut-Vs=\delta$, $c_1=m$, $c_{-1}=D$,
 $I=U-c_x$, $J=t-V-c_y$, $B=D(1-\delta)/2$. Then
 
-$
+$$
 [X^{B+It+Js}]\Phi_{mst}=2\delta .
-$
+$$
 
 Indeed $0<V<t$, $V\equiv s-U\equiv0\pmod m$ and $t-V\equiv y\pmod m$.
 Thus $c_x\le\min(U,s-U)$ and $c_y\le\min(V,t-V)$. The degree is
@@ -207,14 +207,15 @@ and §4.2 with PmOne gives $\lambda=1$. The following extends both ends at once.
 
 **Claim.** For every integer $k$ with
 
-$
+$$
 1\le k,\qquad (k+2)(E+p-2)<m,
-$
+$$
 
 both $\lambda\equiv-k$ and $\lambda\equiv 2+k\pmod m$ give a coefficient
 $2xy$ of $\Phi_{mst}$. No condition on $U/s$ is needed. This includes $s<t<ms$.
 Indeed, swapping $s,t$ replaces $(U,V)$ by $(t-V,s-U)$ and $\lambda$ by
-$2-\lambda$, since $V\equiv(\lambda-1)y\pmod m$. The argument below needs no ordering of $s,t$. The bound $2m-1\le\min(s,t)$ follows by parity,
+$2-\lambda$, since $V\equiv(\lambda-1)y\pmod m$. The argument below needs no ordering
+of $s,t$. The bound $2m-1\le\min(s,t)$ follows by parity,
 so we may take $\lambda=-k$.
 
 **Size of the interval.** Put $R=\max(0,\lfloor(m-1)/(E+p-2)\rfloor-2)$.
@@ -227,19 +228,19 @@ number of excluded residues grows with $p$ for arbitrary $q,r$.
 **Construction.** We have $U\equiv-kx$ and $V\equiv-(k+1)y\pmod m$.
 Let $\beta=1$ if $y=1$ and $t-V=k+2$, and zero otherwise. Take
 
-$
+$$
 K=p-3-\beta,\qquad b=k+2+\beta,\qquad
 I=U+E[x=1],\qquad J=\begin{cases}b&y=1,\\ E-b&y=-1.\end{cases}
-$
+$$
 
 Here brackets denote indicators. Then $0\le J\le E$ and $[t\le J+V]=\beta$,
 since $t-V\equiv(k+2)y\pmod m$ and $k+3\le p$. At degree
 $N=B+It+Js+Kst$, take $B+\delta e$ from $A(X)$ and $cst$ from $A(X^{st})$.
 By reciprocity their weight is $a_e a_c$. All reciprocal indices are
 
-$
+$$
 I-eU+zs,\qquad J+eV+(K-c-z)t,
-$
+$$
 
 with $0\le e,c\le D$ and integral $z$ making both indices nonnegative.
 This parametrization is exact by $Ut-Vs=\delta$ and coprimality. As
@@ -247,18 +248,18 @@ $I<s+E$, $J\le E$ and $D+E=m$, we have $N<(K+2)st$, so $c\le K+1$. Also $-1\le z
 if $1\le e$. By periodicity and $h_{E-i}=-h_i$ the product of the two
 reciprocal coefficients is $xy\,h_P h_Q$ where
 
-$
+$$
 P=E-k+ke+z,\qquad Q=p+k-1-(k+1)e-c-z.
-$
+$$
 
 **Why only two terms survive.** For a nonzero product the least residues
 of $P,Q$ lie in $[0,E]$. Yet $P+Q=E+p-1-e-c$ and $2E<P+Q+m$, since
 $c\le p-2$. A negative sum would therefore have residue greater than $2E$,
 which is impossible. Hence $e+c\le E+p-1$, and
 
-$
+$$
 0\le P\le E-k+(k+1)(E+p-1)+p-3=(k+2)(E+p-2)<m.
-$
+$$
 
 Thus $P\le E$. This rules out $2\le e$ and forces $z=0$ when $e=1$.
 At the two edges use $a_i=1$ for $0\le i<p$, $h_0=h_p=1$, $h_1=-1$ and
