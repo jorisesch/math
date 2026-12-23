@@ -84,16 +84,13 @@ the square of the height-two class list, ideally the pairs from ±1 and ±1/w on
 two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the reduction
 (PmOne) that the conjecture is equivalent to "a flat Φ_pqrst has t ≡ ±1 mod pqrs" (not proved). Not yet stated precisely; a sharp
 statement is itself welcome.
-Progress (§4A.6, paper, PRs 102 and 105): the corner test (Lemma 4A.6a) and Theorem 4A.6c, which
-rules out every pair s ≡ ±1/w, t ≡ ±1/w′ of the height-two family (q ≡ −1 mod p, r ≡ ±1 mod pq)
-that meets the spacing hypothesis of the four corners. Still open: (a) pairs (±1, ±1/w′), where
-one parent is flat and the corner test does not fire; (b) pairs without the spacing condition;
-(c) (±1, ±1), which is A4′.
-Known (paper, §4A.6): the corner test (Lemma 4A.6a) excludes a pair as soon as one row has
-α = c in one parent and β ∉ {0, −c} in the other (or α = 2c in one parent); each class 1/w has
-rows with α = c, k = qw + b (Proposition 4A.6b); and every pair of classes ±1/w, ±1/w′ of the
-height-two family is excluded under the spacing hypothesis (Theorem 4A.6c, row r − pq or
-r − pq + q + 1). Open: pairs with a flat parent (±1, ±1/w′), pairs without spacing, and (±1, ±1).
+Progress (§4A.6, paper): the corner test (Lemma 4A.6a) excludes a pair
+as soon as one row has α = c in one parent and β ∉ {0, −c} in the other, or α = 2c in one parent.
+For the height-two family (q ≡ −1 mod p, r ≡ ±1 mod pq), under the spacing hypothesis of the four
+corners: every pair s ≡ ±1/w, t ≡ ±1/w′ is excluded (Theorem 4A.6c, one row just below r), and
+every pair (±1, ±1/w′) too (Theorem 4A.6d, a 2 in the class 1/w′ next to a 1 in the class 1, in
+a row just above r; (p, q) = (3, 5) with r ≡ −1 aside). Still open: (b) pairs without the
+spacing condition; (c) (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -1740,11 +1737,53 @@ $5\cdot19\cdot7411$ ($\varepsilon=1$) row $r-95$, column $5$ has $\alpha=c=1$ in
 In fact for $1\le d\le\min(w,w')$ the whole row $r-d$ is the same in all classes $1/w$ (the
 computation above never uses $w$ beyond $d\le w$).
 
+**Theorem 4A.6d (a flat parent next to a height-two parent).** Same setting as Theorem 4A.6c
+($q\equiv-1\pmod p$, $r\equiv\varepsilon\pmod{pq}$, $w\ge2$, $w\equiv1\pmod{pq}$, $gw<r$), and for
+$\varepsilon=-1$ also $q\ne p+2$. Let $m<s<t$ be primes with the spacing hypothesis, one of them
+$\equiv\pm1$ and the other $\equiv\pm w^{-1}\pmod m$ (any signs). Then $\Phi_{mst}$ is not flat.
+
+*Proof.* Rows $k=r+\kappa$ with $0\le\kappa<r$; write $\kappa=Kw+b$ with $0\le b<w$ and
+$x=\kappa\bmod n\equiv K+b$. Then $a_m(k)=\chi(k)-\chi(k-r)=\chi(\varepsilon+x)-\chi(x)$.
+
+*The class $1/w$ at column $z=tr+e$ with $(e+K+1)w\le r$.* Here $wz+k=(t+1)r+we+\kappa$ with
+$we+\kappa<r$, so $T=t+1$, $B=we+\kappa\equiv e+x$, $J=\lfloor(r+(g-e)w)/r\rfloor=1$,
+$I=e+K$, $L=e-1\le I$, and formula (1) with $S_{1,L}(B)=F_L(B+\varepsilon)-F_L(B)$ gives
+$$V=\bigl(\chi(T)-\chi(T-1)\bigr)F_{e+K}(B)-\chi(T-1)\bigl(F_{e-1}(B+\varepsilon)-F_{e-1}(B)\bigr).$$
+Take $t=p-1$, so $\chi(t)=1$, $\chi(T)=\chi(p)=0$, and $\beta=\psi(z)V=-b_eV$.
+
+*The class $1$ at column $e\le g$.* For $u=1$ the class formula reads
+$[X^{sk+i}]\Phi_{ms}=-\sum_{j\le k}a_m(k-j)\tilde\psi(j+i)$ with $\tilde\psi$ the $m$-periodic
+extension of $\psi$, and $\Phi_m\cdot\sum_j\tilde\psi(j)X^j=-1$; so for $k+i>0$ the coefficient is
+$\sum_{j<i}\psi(j)a_m(k+i-j)$. At $i=e\le g$ (so $\psi(j)=-b_j$ for $j<e$, and $k+e-j<2r$)
+this gives $\alpha=\psi(e)\cdot(\ldots)=b_e\bigl(F_{e-1}(x+e+\varepsilon)-F_{e-1}(x+e)\bigr)$.
+
+*$\varepsilon=1$.* Take $K=p-1$, $b=q+p-1$, so $x=q+2p-2$ and $k=r+(p-1)w+q+p-1$; take
+$e=g-p$. Then $c=\chi(q+2p-1)-\chi(q+2p-2)=0$, and $e+K=g-1$, $B\equiv g+q+p-2$. Using
+$F_{g-1}(v)=-\chi(v-g)$ (as $F_g=0$, $b_g=1$), the symmetry $F_I(v)=F_{g-1-I}(-v)$ with
+$-g\equiv p+q-1$, and $F_p(v)=\chi(v)-\chi(v-1)+\chi(v-p)$ ($b_e=0$ for $2\le e<p$, $b_p=1$):
+$F_{g-1}(B)=-\chi(q+p-2)=1$, $F_{g-p-1}(B+1)=F_p(0)=1$, $F_{g-p-1}(B)=F_p(1)=0$. So
+$V=-1-(1-0)=-2$ and, with $b_{g-p}=b_p=1$, $\beta=2$. In the class $1$ at the same column
+$e=g-p$: $\alpha=F_p(0)-F_p(1)=1$. So $|\alpha+\beta+c|=3$.
+
+*$\varepsilon=-1$.* Take $K=p$, $b=2$, so $x=p+2$ and $k=r+pw+2$; take $e=g-q-2$. Then
+$c=\chi(p+1)-\chi(p+2)=0$ (as $p+2<q$), $e+K=g-(q-p+2)$, $B\equiv g-q+p$, and by the symmetry
+$F_{e+K}(B)=F_{q-p+1}(2q-1)$, $F_{e-1}(B)=F_{q+2}(2q-1)$, $F_{e-1}(B-1)=F_{q+2}(2q)$. By
+Lemma 4A.4a (with $q\equiv-1\pmod p$ and $p+3\le q$): $F_{q-p+1}(2q-1)=-(B(q-p+1)-B(q-p-1))=-1$,
+$F_{q+2}(2q-1)=0$ and $F_{q+2}(2q)=-1$. So $V=-(-1)-(-1)+0=2$; here
+$b_{g-q-2}=b_{q+2}=B(q+2)-B(q+1)=-1$, so $\beta=2$. In the class $1$ at column $e=g-q-2$:
+$\alpha=-\bigl(F_{q+2}(2q)-F_{q+2}(2q-1)\bigr)=1$. So $|\alpha+\beta+c|=3$.
+
+In both cases the column of the class $1/w$ satisfies $(e+K+1)w\le gw<r$ and $b<w$, and both
+columns are at most $E$. The signs $-1$ and $-1/w$ follow from Kaplan's reflection as in
+Theorem 4A.6c (column $E-i$, same row, same $\alpha$). ∎
+
+Checked against the direct coefficients (evidence): over $5\cdot19\cdot7411$ ($\varepsilon=1$), row
+$r+407$ has $\beta=2$ at column $4r+67$ in the class $1/96$ and $\alpha=1$ at column $67$ in the
+class $1$, with $c=0$; over $5\cdot19\cdot14249$ ($\varepsilon=-1$), row $r+482$ has $\beta=2$ at
+$4r+51$ in the class $1/96$ and $\alpha=1$ at $51$ in the class $1$.
+
 **What is left for Ask F.** Inside the family, Theorem 4A.6c settles every pair with the spacing
-hypothesis. Left: (a) pairs with a flat parent, $s\equiv\pm1$ and $t\equiv\pm1/w'$: in the rows
-checked the classes $\pm1$ only have $\alpha\in\{0,-c\}$, which the test allows next to $\alpha=c$,
-and the class $1/96$ over $5\cdot19\cdot7411$ has no row with $\alpha=2c$, so this test alone
-does not reach them (evidence; compare thm:overlap in notes/quinary-not-flat); (b) pairs without
+hypothesis. Theorem 4A.6d settles a flat parent next to a height-two parent (except $\varepsilon=-1$ with $(p,q)=(3,5)$). Left: (b) pairs without
 the spacing hypothesis, which need the relation version there (sec:overlap); (c) the pairs
 $(\pm1,\pm1)$, which are A4′. The rows $qw+b$ of Proposition 4A.6b are not shared by two
 classes (for $\lfloor k/w'\rfloor<q$ the second class only has $\beta\in\{0,-c\}$, evidence on 7 pairs
