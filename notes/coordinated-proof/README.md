@@ -1015,6 +1015,33 @@ $S_I(c_3)=1-B(q+t'+p(h-1))=1$ (that number is $\equiv q+t'\not\equiv0,q\pmod p$ 
 $2q$), and $S_I(c_3-q)=B(t'+ph)-B(t'+p(h-1))=[q\mid t'+ph]=0$ as $t'+ph<p^2<q$. So again
 $P_I(c_3)=-1$. ∎
 
+**Proposition 4A.4e (paper, the four-prime coefficient through the ternary one).** In
+Lemma 4A.4b let $\kappa\equiv D+c_0+e_0\pmod n$, taken in $[e_0,r)$. Then
+
+$$
+V_k(ku+y)=\sum_{e\le e_0-1}b_e\,a_m(Kr+\kappa-e)\;+\;b_K\,P_{e_0+D}(\kappa).
+$$
+
+*Proof.* For $0\le\kappa'<r$, $a_m(Kr+\kappa')=-\sum_{i\le K}b_i\tilde\psi(\kappa'+(K-i)\rho)$
+(proof of Lemma 4A.4b). With $c=\kappa+K\rho$ the double sum in Lemma 4A.4b is
+$\sum_{e\le e_0-1}b_e\sum_{i\le K}b_i\tilde\psi(\kappa-e+(K-i)\rho)=-\sum_{e\le e_0-1}b_e\,a_m(Kr+\kappa-e)$. ∎
+
+**Corollary 4A.4f (paper).** Under the assumptions of Theorem 4A.4c on $w$, $r$, $s$ (no condition
+on $r \bmod pq$): $A(pqr)\le A(pqrs)$.
+
+*Proof.* If $A(pqr)=1$ there is nothing to prove. Otherwise let $|a_m(l)|=A(pqr)\ge2$ and write
+$l=Kr+\kappa'$ with $0\le\kappa'<r$. Row $K=0$ has $a_m(l)=-\tilde\psi(l)\in\{-1,0,1\}$, and so has
+row $g-1$ by the palindrome $a_m(l)=a_m(\varphi(m)-l)$; hence $1\le K\le g-2$. Take $e_0=1$,
+$D=g-1$ (so $P_{e_0+D}=P_g=0$), $\kappa\in[1,r)$ with $\kappa\equiv\kappa'$, and $c_0<n<w$ with
+$c_0\equiv\kappa-g\pmod n$. Proposition 4A.4e gives $V=a_m(Kr+\kappa)=a_m(l)$, because within the
+band $[Kr,Kr+r)$ the coefficient depends on $\kappa \bmod n$ only. ∎
+
+So for these classes **$3\le A(pqr)$ already gives $3\le A(pqrs)$** for every residue of $r$
+modulo $pq$, and what is left of R2 for this family is the ternary bases of height 1 or 2. There
+the extra terms must do the work: with $e_0>1$ the first sum is a signed sum of differences
+$a_m(N-jp)-a_m(N-jp-1)$, each in $\{-1,0,1\}$ (neighbouring ternary coefficients differ by at most
+one, Gallot and Moree), plus the correction $b_KP_{e_0+D}(\kappa)\in\{-1,0,1\}$.
+
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
@@ -1043,7 +1070,7 @@ always; $\rho\equiv\pm1$ needs the deepest rows.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
