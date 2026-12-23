@@ -33,7 +33,7 @@ function of $t$ on each residue class $t\bmod M$. The slope is the $f$-energy of
 $f(a)=a^4-a^2$ shows that the flatness defect $D=\sum a^4-\sum a^2$ can only grow along a
 residue class. For $f(a)=a^2$ we also give an exact formula with $\varphi(M)$ terms, built from
 the coefficients of $\Phi_M^2$ and $\Phi_M^{-2}$. We derive a four-point formula for the fourth moment increment and a flatness test using parity. We certify non-flatness for every prime $t>929$ over the flat parent $431985$ and for several families with varying fourth prime. At three primes the second moment formula gives
-the sum of squares of the coefficients of $\Phi_{pqr}$. For three primes we also write the walk on a $q\times p$ grid whose points switch at most four times, for every residue class, and use it to count the coefficients $\pm2$ of $\Phi_{pqr}$ for $r\equiv2\pmod{pq}$, $q\equiv-1\pmod p$. For two further primes $s\equiv1\pmod M$, $t\equiv1\pmod{Ms}$ we show that the coefficients of $\Phi_{Mst}$ are products of a coefficient of $\psi_M$ and a coefficient of $\Phi_M$ truncated twice, and that the number of coefficients with each value is an exact multiple of $(s-1)(t-1)$. Finally we prove in Lean that $\Phi_{pqrs}$ is not flat for $s\equiv2\pmod{pqr}$, with an explicit coefficient $\pm2$ and all four primes free. We also prove in Lean two exact several-parent formulas: $\Phi_{Mrst}\Phi_M(x^{rs})\Phi_M(x^{rt})\Phi_M(x^{st})=\Phi_{Mr}\Phi_{Ms}\Phi_{Mt}\Phi_M^2\Phi_M(x^{rst})$ for all primes, and, for a prime $t\equiv1$ modulo the rest, every coefficient of $\Phi_{Nt}$ as a short sum over the parent $\Phi_N$ and the product of all other ancestors. The proof that no $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ is flat, which began as sections of this note, is now in a note of its own \cite{PM}.
+the sum of squares of the coefficients of $\Phi_{pqr}$. For three primes we also write the walk on a $q\times p$ grid whose points switch at most four times, for every residue class, and use it to count the coefficients $\pm2$ of $\Phi_{pqr}$ for $r\equiv2\pmod{pq}$, $q\equiv-1\pmod p$. For two further primes $s\equiv1\pmod M$, $t\equiv1\pmod{Ms}$ we show that the coefficients of $\Phi_{Mst}$ are products of a coefficient of $\psi_M$ and a coefficient of $\Phi_M$ truncated twice, and that the number of coefficients with each value is an exact multiple of $(s-1)(t-1)$. Finally we prove in Lean that $\Phi_{pqrs}$ is not flat for $s\equiv2\pmod{pqr}$, with an explicit coefficient $\pm2$ and all four primes free. We also prove in Lean two exact several-parent formulas: $\Phi_{Mrst}\Phi_M(x^{rs})\Phi_M(x^{rt})\Phi_M(x^{st})=\Phi_{Mr}\Phi_{Ms}\Phi_{Mt}\Phi_M^2\Phi_M(x^{rst})$ for all primes, and, for a prime $t\equiv1$ modulo the rest, every coefficient of $\Phi_{Nt}$ as a short sum over the parent $\Phi_N$ and the product of all other ancestors. We also write the slope of the sum of squares as a sum over the primitive $M$-th roots of unity of two explicit positive sine products, in which the residue class of $t$ enters only through one cyclotomic unit; in every case computed the classes of $1$ and $-1$ have the least sum of squares. The proof that no $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ is flat, which began as sections of this note, is now in a note of its own \cite{PM}.
 \end{abstract}
 
 \section{Setup}
@@ -162,6 +162,7 @@ $M=pqr$, $t=s$ is the same identity, read one prime at a time.
 \input{tower}
 \input{classtwo}
 \input{ancestors}
+\input{spectral}
 
 \section{What is open}
 
@@ -179,7 +180,8 @@ with only $\varphi(M)$ terms comparable to Proposition~\ref{prop:Q}?
 Theorem~\ref{thm:affine} does not by itself decide Elder's question. What it gives is the growth
 rate of $D$ in each class. A general lower bound for $W_D(M,u)$, or for $W_2(M,u)-W_{|\cdot|}(M,u)$
 (note $a^4-a^2\ge6(a^2-|a|)$), away from $u\equiv\pm1$ would prove non-flatness without a
-witness.
+witness. Section~\ref{sec:spectral} gives $W_2(M,u)$ in a form meant for such a bound, and the
+observation that $W_2(M,\pm1)$ is the least value; that observation is not proved.
 \end{itemize}
 
 \section{Checks}\label{sec:checks}
@@ -190,6 +192,10 @@ $t<200$) and $M=105$ (primes $t<230$), with no failures:
 \item the base-term form of Theorem~\ref{thm:affine} for $f=a^2,a^4,a^4-a^2,|a|,a^6$;
 \item both formulas of Proposition~\ref{prop:Q}.
 \end{itemize}
+\texttt{code/spectral\_check.py} (NumPy, about four seconds) checks Proposition~\ref{prop:spectral} and
+Corollary~\ref{cor:unit} against the walk for every unit $u$ and
+$M=15$, $21$, $35$, $105$, $165$, $231$, $385$, $435$, $465$, $1155$, $1365$ (relative error below
+$10^{-12}$), and the observation $W_2(M,1)<W_2(M,u)$ for $u\ne\pm1$ on the same bases.
 Theorem~\ref{thm:affine} and its corollary use only the standard Lean axioms
 (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Some values ($W_2,W_4,W_D$
 are even in $u$):
