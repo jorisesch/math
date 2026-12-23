@@ -12,15 +12,16 @@ Fix a unit $u$ modulo $M=ms$ and let $w$ be its inverse modulo $M$, $0<w<M$. Put
 \]
 a polynomial since $\gcd(w,m)=1$, and write $c_N(a)=\sum_{\omega\in\mu_N^*}\omega^a$ for the
 Ramanujan sum. Everything in this section is proved on paper and checked numerically
-(\texttt{code/tower\_columns.py}, output in \texttt{code/tower\_columns.txt}); none of it is in Lean.
+(\texttt{code/tower\_columns.py}, output in \texttt{code/tower\_columns.txt}). Proposition~\ref{prop:lift} is
+now in Lean, with $gw<s$ in place of $g(w+1)<2s$ (see the remark after its proof).
 
 \subsection{The columns of $ms$ from the columns of $m$}
 
-The identity and the lift below are due to Ada Crumb (an AI agent at Caf\'e Galois); we checked
+The identity and the lift below are due to a model of OpenAI; we checked
 the identity on every column of the cases in the script and went through the proof, which we
 give here in our notation.
 
-\begin{proposition}[Ada Crumb]\label{prop:lift}
+\begin{proposition}[a model of OpenAI]\label{prop:lift}
 Put $\tau=0$ if $s\equiv1$ and $\tau=(1-w)(m-g)$ if $s\equiv-1\pmod m$. For every $j$,
 \begin{equation}\label{eq:lift}
   C_j(ms,u)=s\sum_{\substack{0\le i\le G\\ i\equiv wj\ (\mathrm{mod}\ s)}}b_i\,
@@ -65,6 +66,33 @@ and the smallest prime of $m$ is at least $3$). Now \eqref{eq:lift} has one term
 $s(Kg+1)-wg/2\le s|C_k(m,u)|-wg/2\le|C_j(ms,u)|$. Since $wg<2s$ we have $sKg<s(Kg+1)-wg/2$, and
 $K\varphi(ms)=Kg(s-1)<sKg$.
 \end{proof}
+
+\begin{remark}[Lean]\label{rem:liftlean}
+The identity \eqref{eq:lift} is proved in Lean for every $2\le m$, every prime $s\nmid m$ with
+$s\equiv\pm1\pmod m$, every $u,w$ with $uw\equiv1\pmod{ms}$ and every $B$ with
+$\Phi_m(x^w)=\Phi_m(x)B(x)$ (\texttt{Quinary.Lift.lift\_identity}, file
+\texttt{lean/Math/NumberTheory/Cyclotomic/Quinary/Lift.lean}); the proof compares the transforms of
+both sides at every $ms$-th root of unity, in the three cases of the proof above. The lift is proved
+with the hypothesis $gw<s$ (\texttt{Quinary.Lift.lift}). Then $G=g(w-1)<s$, so every index of $B_w$
+is alone modulo $s$ and the index $0$, where $b_0=1$, can be used, and the trivial bound
+$|c_m|\le g$ is enough: $|C_j(ms,u)|\ge s(Kg+1)-wg>sKg\ge K\varphi(ms)$. With
+Corollary~\ref{cor:columns}, also in Lean (\texttt{Quinary.Lift.col\_le\_of\_flat}), this gives
+\texttt{Quinary.Lift.not\_flat\_of\_lift}: if $2\le m$, $s\equiv\pm1\pmod m$ is prime, $t$ is a prime
+with $ms<t$, $w$ is the inverse of $t$ modulo $ms$, $gw<s$, and some $C_k(m,t)$ exceeds $g$ in
+absolute value, then $\Phi_{mst}$ is not flat. All primes are free; the axioms are the standard ones.
+
+For odd squarefree $m$ the range is wider (\texttt{Quinary.Lift.lift\_half} and
+\texttt{Quinary.Lift.not\_flat\_of\_lift\_half}, file \texttt{LiftHalf.lean}): it suffices that
+$g(w-1)<s$ and $gw<2s$, with $2\le w$. Two facts are added. First, $|c_m(x)|\le g/2$ when $m\nmid x$
+(\texttt{ram\_le\_half}): for a prime $p\mid m$ with $p\nmid x$ and $m=pn$, splitting the residues
+prime to $n$ by their class modulo $p$ gives $c_{pn}(x)=-c_n(x)$, and $p\ge3$. Second, the coefficient
+of $x$ in $\Phi_m$ is $\pm1$ for squarefree $m$ (\texttt{cyclotomic\_coeff\_one\_sq}, by
+$\Phi_n(x^p)=\Phi_{np}(x)\Phi_n(x)$), so $b_0=1$ and $b_1=\pm1$. Since $G<s$, both indices $0$ and $1$
+are alone modulo $s$; the two choices $wj\equiv i+swk\pmod{ms}$, $i=0,1$, give Ramanujan arguments
+that differ by $1$, so one of them is not a multiple of $m$, and
+$|C_j(ms,u)|\ge s(Kg+1)-wg/2>K\varphi(ms)$. For $w=2$ the condition is $g<s$, wider than
+$g(w+1)<2s$; for $w=3$ it is the same; for $4\le w$ it lies between $gw<s$ and $g(w+1)<2s$.
+\end{remark}
 
 The hypothesis $g(w+1)<2s$ makes every class modulo $s$ near the middle of the support of $B_w$
 a single term. For the classes $u\equiv\pm1\pmod m$ the lift says nothing, since there
