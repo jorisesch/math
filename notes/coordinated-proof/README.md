@@ -86,8 +86,9 @@ two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the r
 statement is itself welcome.
 Known (paper, §4A.6): the corner test (Lemma 4A.6a) excludes a pair as soon as one row has
 α = c in one parent and β ∉ {0, −c} in the other (or α = 2c in one parent); each class 1/w has
-rows with α = c, k = qw + b (Proposition 4A.6b). Open: a row common to two classes 1/w, 1/w′
-(it needs J ≥ 1 in formula (1)).
+rows with α = c, k = qw + b (Proposition 4A.6b); and every pair of classes ±1/w, ±1/w′ of the
+height-two family is excluded under the spacing hypothesis (Theorem 4A.6c, row r − pq or
+r − pq + q + 1). Open: pairs with a flat parent (±1, ±1/w′), pairs without spacing, and (±1, ±1).
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -1685,19 +1686,54 @@ $1\le b<q$ gives $S_q(b)=0$. Below $q$ only multiples of $p$ lie in $p\mathbf N+
 $p\mid q+b-p$ only for $b=p-\tau$; so $V=1$. For $k<r$, $a_m(k)=\chi(k)=\chi(q+b)=-1$ since
 $q\le q+b<q+p$. Finally $\psi(0)=-1$. ∎
 
-**What is left for Ask F (evidence).** Proposition 4A.6b gives each height-two class $1/w$ rows of
-its own; a pair of classes $1/w$, $1/w'$ with $w<w'$ needs one row that works for both, and the
-rows $qw+b$ do not work for $w'$. In the regime $J=0$ of the second class (both $k$ and the
-column part of $w'z+k$ below $r$) the test never fires at the rows $qw+b$: when
-$\lfloor k/w'\rfloor<q$, every column has $\beta\in\{0,-c\}$ (checked for
-$(p,q)=(5,7),(5,11),(5,19),(5,29),(7,11),(7,13),(11,23)$ and every $b$). So a common row has
-$J\ge1$ in at least one class, and that two-dimensional step is the open part. Evidence that
-common rows exist: over $5\cdot19\cdot14249$ the classes $1/96$ and $1/191$ (both in the family)
-have about 2.8k and 5.6k rows with $\alpha=c$, about 1.9k of them common (the first at row
-12448); over $m=385$ every pair of classes has a common row with $\alpha=\beta=c$. Over the
-flat base $5\cdot19\cdot191$ the classes $\pm1$ have no row with $\alpha=c$, so pairs with a flat
-parent need another tool (compare thm:overlap in notes/quinary-not-flat). Pairs without the
-spacing hypothesis need the relation version there (sec:overlap).
+**Theorem 4A.6c (pairs inside the height-two family).** Let $3\le p<q<r$ be primes with
+$q\equiv-1\pmod p$ and $r\equiv\varepsilon\pmod{pq}$, $\varepsilon=\pm1$; $m=pqr$. Let $w,w'\ge2$
+with $w\equiv w'\equiv1\pmod{pq}$ and $gw<r$, $gw'<r$, and let $m<s<t$ be primes with
+$s\equiv\pm w^{-1}$ and $t\equiv\pm w'^{-1}\pmod m$ (any signs, $w=w'$ allowed) and the spacing
+hypothesis $\mathrm{Spacing}(D,E,s,t)$ of `four_corners`. Then $\Phi_{mst}$ is not flat.
+
+*Proof.* Put $n=pq$ and take the row $k=r-d$ with $d=n$ if $\varepsilon=1$ and $d=n-q-1$ if
+$\varepsilon=-1$, and the column $i=p$ if $\varepsilon=1$, $i=q$ if $\varepsilon=-1$. We show that
+in every class $\pm1/w$ of the family there is a column $i^*\in\{i,E-i\}$ with $\alpha=c$ in
+row $k$; then Lemma 4A.6a with $\alpha=\beta=c\ne0$ gives $|\alpha+\beta+c|=3$.
+
+*The row value.* $k<r$ and $k\equiv\varepsilon-d\pmod n$, so $c=a_m(k)=\chi(\varepsilon-d)$, which is
+$\chi(1)=1$ for $\varepsilon=1$ and $\chi(q)=-1$ for $\varepsilon=-1$.
+
+*The class $1/w$ at column $z=i$ (here $t=0$, $e=i$).* As $wr\equiv r\pmod m$, $wz+k=wi+r-d$,
+and $d\le n<w\le wi<r+d$, so $T=1$ and $B=wi-d\equiv i-d\pmod n$. Then
+$J=\lfloor(r+(g-i)w)/r\rfloor=1$ (as $gw<r$), $I=\lfloor(wi-d)/w\rfloor=i-1$ (as $1\le d\le w$) and
+$L=\lfloor(wi-1)/w\rfloor=i-1$, so $L\le I$, and with $b_0=1$, $b_1=-1$ formula (1) reads
+$$V=\chi(1)F_{i-1}(i-d)-\chi(0)F_{i-1}(i-d+\varepsilon)=F_{i-1}(i-d)-F_{i-1}(i-d+\varepsilon).$$
+For $\varepsilon=1$, $i=p$, $d=n$: $b_e=0$ for $2\le e\le p-1$, so $F_{p-1}(v)=\chi(v)-\chi(v-1)$
+and $V=(\chi(p)-\chi(p-1))-(\chi(p+1)-\chi(p))=-1$ (as $p+1<q$). With $\psi(p)=-b_p=-1$
+($b_p=B(p)-B(p-1)=1$) this gives $\alpha=\psi(p)V=1=c$.
+For $\varepsilon=-1$, $i=q$, $d=n-q-1$: $V=F_{q-1}(2q+1)-F_{q-1}(2q)$. By Lemma 4A.4a with
+$L=q-1$, both arguments are at least $L+p$, so $F_{q-1}(v)=-S_{q-1}(v-q)$, and
+$S_{q-1}(q+1)=B(q-1)-B(q+1-p)$, $S_{q-1}(q)=B(q-1)-B(q-p)$. Since $q\equiv-1\pmod p$,
+$q+1-p$ is a multiple of $p$ and $q-p<q$ is not, so $V=B(q+1-p)-B(q-p)=1$. Here
+$b_q=B(q)-B(q-1)=1$ ($q-1\equiv-2\not\equiv0$), so $\psi(q)=-1$ and $\alpha=-1=c$.
+
+*The class $-1/w$.* By Kaplan's reflection (`KaplanReflect.coeff_reflect`), for $s'\equiv-s$,
+$[X^{s'k+E-i}]\Phi_{ms'}=-[X^{sk+i}]\Phi_{ms}$, and $\psi(E-i)=-\psi(i)$ (`psi_coeff_mod_symm`).
+So row $k$ of the class $-1/w$ has $\alpha=c$ at column $E-i\le E$. ∎
+
+Checked against the direct coefficients (evidence): over $5\cdot19\cdot14249$ ($\varepsilon=-1$),
+row $k=r-75$ has the same values $\alpha$ at the same columns in the classes $1/96$ and $1/191$,
+with $\alpha=c=-1$ at column $19$, and the classes $-1/96$, $-1/191$ have $\alpha=c$ too; over
+$5\cdot19\cdot7411$ ($\varepsilon=1$) row $r-95$, column $5$ has $\alpha=c=1$ in the class $1/96$.
+In fact for $1\le d\le\min(w,w')$ the whole row $r-d$ is the same in all classes $1/w$ (the
+computation above never uses $w$ beyond $d\le w$).
+
+**What is left for Ask F.** Inside the family, Theorem 4A.6c settles every pair with the spacing
+hypothesis. Left: (a) pairs with a flat parent, $s\equiv\pm1$ and $t\equiv\pm1/w'$: in the rows
+checked the classes $\pm1$ only have $\alpha\in\{0,-c\}$, which the test allows next to $\alpha=c$,
+and the class $1/96$ over $5\cdot19\cdot7411$ has no row with $\alpha=2c$, so this test alone
+does not reach them (evidence; compare thm:overlap in notes/quinary-not-flat); (b) pairs without
+the spacing hypothesis, which need the relation version there (sec:overlap); (c) the pairs
+$(\pm1,\pm1)$, which are A4′. The rows $qw+b$ of Proposition 4A.6b are not shared by two
+classes (for $\lfloor k/w'\rfloor<q$ the second class only has $\beta\in\{0,-c\}$, evidence on 7 pairs
+$(p,q)$); the shared rows are those just below $r$.
 
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
