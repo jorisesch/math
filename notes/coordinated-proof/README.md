@@ -1064,8 +1064,8 @@ no others (each other candidate would need $\tau\in\{1,p-1\}$ or $a=0$). So the 
 contributes $+2$. For the last term, $c-q=q+E$ and $I_2=e_0+D=2q-\tau+1$; by Lemma 4A.4a,
 $S_{I_2}(E)=0$ ($q\nmid E$, since $q<E<2q$) and
 $S_{I_2}(q+E)=B(2q-\tau+1)-B(2q-\tau)=0-1$: $2q-\tau\equiv q\pmod p$ is at least $q$, while
-$2q-\tau+1$ is $\equiv(\tau+1)q/\tau$, whose least element of $S$ is $jq$ with $j\ge3$ when
-$\tau\ne1,p-1$. So $P_{I_2}(q+E)=1$ and $V=3$, at row $k=qr+(q-p+1)w+p-1$. ∎
+$2q-\tau+1$ lies in the class of $jq$ with $j\tau\equiv\tau+1\pmod p$, and $j\ge3$ when
+$\tau\ne1,p-1$, so it is below the least element $jq$ of $S$ in its class. So $P_{I_2}(q+E)=1$ and $V=3$, at row $k=qr+(q-p+1)w+p-1$. ∎
 
 This is the residue where the ternary base is flat, so Corollary 4A.4f gives nothing there.
 
