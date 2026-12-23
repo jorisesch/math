@@ -1,0 +1,127 @@
+% Parents without spacing (cafe lines 507-508) and the spine of the conjecture.
+\section{Parents without spacing}\label{sec:parentslone}
+
+Theorem~\ref{thm:parents} needs $s>2DE$, and $E=r(p+q-1)+\varphi(pq)$ grows with $r$. This
+section replaces $2DE$ by thresholds that do not depend on $r$. The statement and the
+Minkowski argument are due to a model of OpenAI, posted at Caf\'e Galois; we checked the
+argument, wrote out the step from a short lattice vector to a lone monomial (the induction on
+faces below) and formalized everything. Write $\psi_N=(X^N-1)/\Phi_N$, $m=pqr$, $D=\varphi(m)$,
+$E=m-D$ and $g=\varphi(pq)$.
+
+\begin{lemma}[lone vertex]\label{lem:lone}
+Let $v$ be a prime, $w_1,\dots,w_n$ integers not divisible by $v$, and $B_1,\dots,B_n\ge1$
+integers with $n!\,B_1\cdots B_n<v$. Then some vertex $x^0$ of the box
+$P=\prod_k[0,B_k]$ (so $x^0_k\in\{0,B_k\}$) is alone in its class: every integer point $x$
+of $P$ with $\sum_kw_kx_k\equiv\sum_kw_kx^0_k\pmod v$ is $x^0$.
+\end{lemma}
+\begin{proof}
+Let $L=\{y\in\mathbb{Z}^n:\sum_kw_ky_k\equiv0\pmod v\}$ and $S=\{y\in L:|y_k|\le B_k\}$.
+Take $n$ vectors of $S$ as the columns of a matrix $Y$. Modulo $v$ the row vector $w$ is a
+nonzero vector with $wY\equiv0$, so $v$ divides $\det Y$. By the Leibniz formula
+$|\det Y|\le\sum_\sigma\prod_k|Y_{\sigma(k)k}|\le n!\prod_kB_k<v$. Hence $\det Y=0$, and $S$
+spans a proper subspace of $\mathbb{Q}^n$: there is $c\ne0$ with $c\cdot y=0$ for all
+$y\in S$. Put $x^0_k=B_k$ where $c_k>0$ and $x^0_k=0$ where $c_k<0$. If $x\in P$ is in the
+class of $x^0$, then $y=x-x^0\in S$, and every term $c_ky_k$ of $c\cdot y=0$ is at most $0$,
+so every term is $0$ and $x_k=x^0_k$ wherever $c_k\ne0$. On the face where $c_k=0$ the same
+argument applies with fewer coordinates, because $|I|!\prod_{k\in I}B_k\le n!\prod_kB_k$ for
+every set $I$ of coordinates (here $B_k\ge1$ is used). Induction on the number of free
+coordinates finishes the proof.
+\end{proof}
+
+\begin{theorem}[parents without spacing]\label{thm:parentslone}
+Let $N\ge1$ and let $\psi_N=\prod_{k=1}^nf_k(X^{d_k})$, where each $f_k\in\mathbb{Z}[X]$ has
+degree at least $1$ and constant and leading coefficients $\pm1$. Let $v$ be a prime that
+divides neither $N$ nor any $d_k$, with $n!\prod_k\deg f_k<v$. Then there are $e\ge0$ and
+$\varepsilon=\pm1$ with
+\[ \varepsilon\,a_N(i)=a_{Nv}(e+vi-N)-a_{Nv}(e+vi)\quad\text{for all }i \]
+(the first term only when $N\le e+vi$), so $A(N)\le2A(Nv)$.
+\end{theorem}
+\begin{proof}
+Expanding the product, the coefficient of $X^h$ in $\psi_N$ is the sum of
+$\prod_kf_k(x_k)$ over the points $x$ of $P=\prod_k[0,\deg f_k]$ with $\sum_kd_kx_k=h$.
+Lemma~\ref{lem:lone} with $w_k=d_k$ gives a vertex $x^0$ alone in its class modulo $v$. Let
+$e=\sum_kd_kx^0_k$. Then $\psi_N(e)=\prod_kf_k(x^0_k)=\pm1$, and $\psi_N(h)=0$ for every
+other $h\equiv e\pmod v$. In $\Phi_{Nv}(X)(X^N-1)=\Phi_N(X^v)\psi_N(X)$ the coefficient of
+$X^{e+vi}$ on the right is $a_N(i)\psi_N(e)$, since every other term $a_N(j)\psi_N(e+vi-vj)$
+has $e+vi-vj\equiv e$ and $e+vi-vj\ne e$.
+\end{proof}
+
+\begin{corollary}\label{cor:parentslone}
+Let $p<q<r<u$ be primes and $v\ne u$ a prime with $r<v$, and suppose $\Phi_{pqruv}$ is flat.
+Then $A(pqru)\le2$ as soon as one of the following holds:
+\[ \text{(a) }2DE<v,\qquad \text{(b) }6Dg(p+q-1)<v,\qquad \text{(c) }24Dg(p-1)<v. \]
+In particular, for primes $p<q<r<s<t$ with a flat $\Phi_{pqrst}$ and one of (a), (b), (c)
+for $v=s$, both $A(pqrs)\le2$ and $A(pqrt)\le2$.
+\end{corollary}
+\begin{proof}
+Use $\psi_{mu}=\Phi_m(X)\,\psi_m(X^u)$ (two factors of degrees $D$, $E$),
+$\psi_{mu}=\Phi_m(X)\,\Phi_{pq}(X^u)\,\psi_{pq}(X^{ur})$ (degrees $D$, $g$,
+$pq-g=p+q-1$) and
+$\psi_{mu}=\Phi_m(X)\,\Phi_{pq}(X^u)\,\Phi_p(X^{ur})\,(X^{urq}-1)$ (degrees $D$, $g$, $p-1$,
+$1$) in Theorem~\ref{thm:parentslone}. The exponents $1$, $u$, $ur$, $urq$ are not divisible
+by $v$. For the parents of $\Phi_{pqrst}$ take $(u,v)=(s,t)$ and $(u,v)=(t,s)$; since $s<t$
+the threshold on $s$ covers both.
+\end{proof}
+
+Part (a) is Theorem~\ref{thm:parents} without its use of $D<u$. Since
+$E=r(p+q-1)+g$, (b) is weaker than (a) exactly when $3g(p+q-1)\le r(p+q-1)+g$, for example
+when $3g\le r$; then the threshold no longer grows with $r$. The file
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lone.lean}{Lone.lean} proves
+Lemma~\ref{lem:lone} (\texttt{Lone.exists\_lone}, with the hyperplane step
+\texttt{Lone.exists\_normal}), and
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{ParentLone.lean} proves
+Theorem~\ref{thm:parentslone} (\texttt{lone\_of\_prod}, \texttt{coeff\_parent\_lone},
+\texttt{parent\_height\_prod}) and Corollary~\ref{cor:parentslone}
+(\texttt{parent\_height\_lone\_two}, \texttt{\_three}, \texttt{\_four},
+\texttt{quinary\_parents\_lone}), all with the standard axioms only.
+
+\section{The spine: what the conjecture reduces to}\label{sec:spine}
+
+The parent conditions turn the conjecture, in the two cases where a large prime is large
+compared with the others, into four statements about four or five primes. We state them as
+hypotheses and prove the reduction in \Lean\
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Spine.lean}). All primes are
+letters; $5\le p<q<r<s<t$ throughout, $m=pqr$, and $T(m)<s$ means that one of (a), (b), (c)
+of Corollary~\ref{cor:parentslone} holds for $v=s$.
+
+\begin{description}
+\item[A2] If $pqr<s$ and $A(pqrs)\le2$, then $s\equiv\pm1\pmod{pqr}$.
+\item[A2low] If $s<pqr$, then $3\le A(pqrs)$.
+\item[A4] If $s\equiv\pm1$ and $t\equiv\pm1\pmod{pqr}$ and $t\not\equiv\pm1\pmod{pqrs}$,
+  then $\Phi_{pqrst}$ is not flat.
+\item[T5] If $s\equiv\pm1\pmod{pqr}$, $pqrs<t$ and $t\not\equiv\pm1\pmod{pqrs}$, then
+  $\Phi_{pqrst}$ is not flat.
+\end{description}
+The class $t\equiv\pm1\pmod{pqrs}$ is left out of A4 and T5 because it is proved for every
+base \cite{pmone}. The case $s<pqr$ is kept apart as A2low: it is a statement about height
+three, not about residues.
+
+\begin{theorem}[spine]\label{thm:spine}
+Let $5\le p<q<r<s<t$ be primes.
+\begin{enumerate}
+\item (Case II) If $T(m)<s$, then A2 and A4 imply that $\Phi_{pqrst}$ is not flat.
+\item (Case I) If $pqrs<t$, then A2, A2low and T5 imply that $\Phi_{pqrst}$ is not flat.
+  Already A2 and A2low give, for $pqrs-\varphi(pqrs)<t$, that a flat $\Phi_{pqrst}$ has
+  $s\equiv\pm1\pmod{pqr}$.
+\item (Case III) Under all four hypotheses a flat $\Phi_{pqrst}$ has $s\le T(m)$ in the sense
+  that none of (a), (b), (c) holds, and $t<pqrs$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) By Corollary~\ref{cor:parentslone}, $A(pqrs)\le2$ and $A(pqrt)\le2$. Each of the three
+thresholds is at least $2D$, and $pqr<2D$ for $5\le p$ (write $p=a+4$ and so on; then
+$(a+4)(b+4)(c+4)<2(a+3)(b+3)(c+3)$ for $a,b,c\ge1$), so $pqr<s<t$. A2 gives
+$s,t\equiv\pm1\pmod{pqr}$; if $t\equiv\pm1\pmod{pqrs}$, \cite{pmone} applies, and otherwise
+A4. (2) Theorem~\ref{thm:parent} with $n=pqrs$ and $v=t$ gives $A(pqrs)\le2$. If $s<pqr$
+this contradicts A2low; $s=pqr$ is impossible; if $pqr<s$, A2 gives $s\equiv\pm1$. Then
+\cite{pmone} or T5. (3) is (1) and (2) together, with $t\ne pqrs$.
+\end{proof}
+
+In \Lean\ the hypotheses are the propositions \texttt{Spine.A2}, \texttt{Spine.A2low},
+\texttt{Spine.A4}, \texttt{Spine.T5}, and the three parts are \texttt{Spine.case\_two},
+\texttt{Spine.case\_one} (with \texttt{Spine.tower\_of\_flat}) and
+\texttt{Spine.flat\_case\_three}, with the standard axioms only. Proving one of the
+hypotheses removes it from these statements. What is not covered by the spine is Case III,
+$s\le T(m)$ and $t<pqrs$, and the bases with $p=3$, where A2 is false as stated (for
+$m=3\cdot5\cdot29$ the classes of height at most two are $\pm1,\pm104,\pm121,\pm194,\pm209$,
+see the remark after Theorem~\ref{thm:parents}).

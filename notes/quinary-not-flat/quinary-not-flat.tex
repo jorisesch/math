@@ -20,7 +20,7 @@
 
 \title{Coefficients of cyclotomic polynomials of order five:\\ what is proved, checked and open}
 \author{Joris Esch}
-\date{December 20, 2026 (revised December 22)}
+\date{December 20, 2026 (revised December 23)}
 
 \begin{document}
 \maketitle
@@ -78,6 +78,8 @@ Cuts at prime divisors & For $t\equiv\pm1\bmod pqrs$, flatness would give one ze
 Cuts at all divisors & For a flat $\Phi_{pqrs}$ with $s\equiv\pm1\bmod pqr$, every proper divisor passes. A cut elsewhere gives $-2$ for $pqr=435$ (Theorem~\ref{thm:divisors} and Remark~\ref{rem:offdivisor}) & paper, checked\\
 Inheritance & $a_{pqrst}(n)=a_{pqr}(n)$ for $n<s$; $=-\psi_{pqrs}(n)$ for $n<t$ & Lean\\
 Parents & $s>2DE$ and flat $\Rightarrow$ $A(pqrs),A(pqrt)\le2$ (Thm.~\ref{thm:parents}) & Lean\\
+Parents without spacing & the same for $6\varphi(m)\varphi(pq)(p+q-1)<s$ or $24\varphi(m)\varphi(pq)(p-1)<s$, by a lone monomial (Cor.~\ref{cor:parentslone}) & Lean\\
+Spine & for $5\le p$: Case II from A2 and A4, Case I from A2, A2low and T5, the rest is Case III (Thm.~\ref{thm:spine}) & Lean, with the lemmas as hypotheses\\
 Moments along a class & $\sum f(a)$ is affine in $t$ along $t\bmod pqrs$ (companion note on moments) & Lean\\
 Two-prime formula & exact $a_{mst}(n)$ from a table depending on $s,t\bmod m$ (Thm.~\ref{thm:twoprime}) & paper, checked\\
 Close primes & $s>D$, $t-s<p$ (e.g.\ twins): coefficient $-2$ at $n=t$ (Thm.~\ref{thm:close}) & \Lean\\
@@ -335,6 +337,8 @@ for $m=7\cdot11\cdot13$ none. So for $m=1001$ and $s>2DE$ no $\Phi_{1001\,st}$ i
 Theorem~\ref{thm:parents} and that finite computation. What the theorem does not touch is a
 flat parent, and the flat four-prime polynomials we know have $s$ near $2m$, far below $2DE$.
 \end{remark}
+
+\input{parentslone}
 
 \section{Two differences at once}\label{sec:overlap}
 
@@ -617,6 +621,19 @@ Declaration & File\\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{not\_flat\_of\_parent} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
 \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{quinary\_parents} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Quinary/\allowbreak Parent.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lone.lean}{Lone.exists\_normal} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lone.lean}{Quinary/\allowbreak Lone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lone.lean}{Lone.exists\_lone} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lone.lean}{Quinary/\allowbreak Lone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{lone\_of\_prod} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{coeff\_parent\_lone} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{parent\_height\_prod} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{parent\_height\_lone\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{parent\_height\_lone\_three} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{parent\_height\_lone\_four} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{quinary\_parents\_lone} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ParentLone.lean}{Quinary/\allowbreak ParentLone.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Spine.case\_two} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Quinary/\allowbreak Spine.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Spine.case\_one} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Quinary/\allowbreak Spine.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Spine.tower\_of\_flat} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Quinary/\allowbreak Spine.lean} \\
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Spine.flat\_case\_three} & \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Quinary/\allowbreak Spine.lean} \\
 \bottomrule
 \end{longtable}}
 
