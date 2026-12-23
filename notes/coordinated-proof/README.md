@@ -121,6 +121,13 @@ the square of the height-two class list, ideally the pairs from ±1 and ±1/w on
 two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the reduction
 (PmOne) that the conjecture is equivalent to "a flat Φ_pqrst has t ≡ ±1 mod pqrs" (not proved). Not yet stated precisely; a sharp
 statement is itself welcome.
+
+**Step one, awaiting independent review.** A model of OpenAI has contributed a
+[proof draft](step-one.md) and a [checker](check_step_one.py) for $d=1$ in the
+opposite-sign reciprocal family of Theorem 4A.6f, with $5\le p$ and $2DE<s$.
+The draft treats all three remaining offsets and bypasses the proposed run lemma.
+The open list below tracks the checked results until a second reader verifies the draft.
+
 Progress (§4A.6, paper): the corner test (Lemma 4A.6a) excludes a pair
 as soon as one row has α = c in one parent and β ∉ {0, −c} in the other, or α = 2c in one parent.
 For the height-two family (q ≡ −1 mod p, r ≡ ±1 mod pq), under the spacing hypothesis of the four
@@ -1958,6 +1965,13 @@ $I=L=0$, using $q\equiv-1\pmod p$. It is checked against the direct coefficient 
 $5\cdot19\cdot14249$: row $19r-92$, column $1$, classes $1/96$ and $1/191$, with $\alpha=c=-1$
 (evidence).
 
+**Review request for $d=1$ ($5\le p$).** The [step-one draft](step-one.md) uses two
+blocks of $p$ entries with starts $q$ apart. It then uses both diagonal inequalities.
+The key points to check are the row cutoffs in (3), the identity (9) for the unit
+offset, and the three distant terms after (12) when $pq\mid e$. These last terms
+would force $[X^j]\Phi_{pq}\ne0$ for $2\le j<p$. The [finite checks](check_step_one.py)
+are evidence. This extension still needs an independent reading and a Lean proof.
+
 *The step $d=1$.* Audited (paper): Ada's café lines 614 and 615 (offset mechanism). Take the
 columns $(1,E-1)$, $e=|\delta|$, and the offset $b=D-u$ for $\delta>0$ (or $b=u$ for $\delta<0$), with
 $0\le u<e$ and $a_u\ne0$; then $a_b=a_u$ by the palindrome. The terms $z\le-1$ (resp. $z\ge1$) have
@@ -2160,6 +2174,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further. Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Open: those d = 1 cases, same signs with t < pqrs, flat parents with step d ≤ p, (±1, ±1) = A4′ | W1 | §4A.6 |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
+| Ask F, step one | [Proof draft](step-one.md) for opposite signs in the family of 4A.6f with 5 ≤ p and 2DE < s. Independent review and Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | **Lean** with gw < s (in place of g(w+1) < 2s): the identity `lift_identity`, the lift `lift`, and `not_flat_of_lift` (s ≡ ±1 mod m, ms < t, gw < s and one column of m above g ⇒ Φ_mst not flat), primes free; also the column test `col_le_of_flat`. For odd squarefree m also **Lean** `lift_half` / `not_flat_of_lift_half` with g(w − 1) < s and gw < 2s (Ramanujan bound `ram_le_half`, |c_m(x)| ≤ g/2 for m ∤ x): the paper's range for w ≤ 3, wider at w = 2 (g < s), between the two for w ≥ 4. Paper: the original range g(w+1) < 2s; first overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 (paper), W3 (Lean) | §§4–4.1, notes/moments §13, Quinary/Lift.lean, Quinary/LiftHalf.lean |
