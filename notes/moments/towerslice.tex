@@ -261,23 +261,32 @@ At $\mu=c_0$ this is $g\,h_{c_0}-\tfrac dsc_m(c_0)$. It beats $g$ in absolute va
 $c_m(c_0)$ have opposite signs.
 
 \begin{lemma}\label{lem:signwitness}
-Let $m=pqr$ with primes $p<q<r$ and $(p-1)(q-1)<r$. There is $k\in\{1,2\}$ with $q\nmid kr+p$,
-and $y=kr+p$ has $h_y=1$ and $c_m(y)=-1$.
+Let $m=pqr$ with primes $p<q<r$.
+(a) If $(p-1)(q-1)<r$, there is $k\in\{1,2\}$ with $q\nmid kr+p$, and $y=kr+p$ has $h_y=1$ and
+$c_m(y)=-1$.
+(b) If $q\not\equiv1\pmod p$ and $p+q<r$, then $y=p+q$ has $h_y=1$ and $c_m(y)=-1$.
 \end{lemma}
 
 \begin{proof}
-At most one $k$ modulo $q$ has $q\mid kr+p$, and $1,2$ are distinct modulo $q$. Since
-$\Phi_{pqr}(x)=\Phi_{pq}(x^r)/\Phi_{pq}(x)$, we have $H=\Phi_{pq}(x)\,H_{pq}(x^r)$ with
+Since $\Phi_{pqr}(x)=\Phi_{pq}(x^r)/\Phi_{pq}(x)$, we have $H=\Phi_{pq}(x)\,H_{pq}(x^r)$ with
 $H_{pq}=(1-x^p)(1-x^q)/(1-x)$, whose coefficients $\eta_i$ are $1$ for $0\le i<p$. So
-$h_y=\sum_i\eta_i\,a_{pq}(y-ir)$. Since $\deg\Phi_{pq}=(p-1)(q-1)<r$, only $i=k$ contributes, and
-$k<p$. That gives $h_y=a_{pq}(p)=1$: by $\Phi_{pq}=(1-x)\sum_{n\in\langle p,q\rangle}x^n$ below its
-degree, $p$ lies in the semigroup $\langle p,q\rangle$ and $p-1$ does not. Finally
-$c_m(y)=c_p(y)c_q(y)c_r(y)=(-1)(-1)(-1)$, because $p\nmid kr$ ($k<p$), $q\nmid y$ and $0<p<r$.
+$h_y=\sum_i\eta_i\,a_{pq}(y-ir)$. Below its degree $g_2=(p-1)(q-1)$,
+$\Phi_{pq}=(1-x)\sum_{n\in\langle p,q\rangle}x^n$, so $a_{pq}(n)=[n\in\langle p,q\rangle]-[n-1\in\langle p,q\rangle]$
+for $0\le n\le g_2$ (at $n=g_2$ this uses that $g_2-1$ is the Frobenius number).
+
+(a) At most one $k$ modulo $q$ has $q\mid kr+p$, and $1,2$ are distinct modulo $q$. Since $g_2<r$,
+only $i=k$ contributes, and $k<p$, so $h_y=a_{pq}(p)=1$. Finally
+$c_m(y)=c_p(y)c_q(y)c_r(y)=(-1)(-1)(-1)$, because $p\nmid kr$, $q\nmid y$ and $0<p<r$.
+
+(b) Here $y<r$, so only $i=0$ contributes and $h_y=a_{pq}(p+q)$; also $p+q\le g_2$ since
+$g_2-p-q=(p-2)(q-2)-3\ge0$. Now $p+q-1\in\langle p,q\rangle$ only as a multiple of $p$ (a representation
+using $q$ would leave $p-1$), that is, only if $q\equiv1\pmod p$. So $h_y=1$. And $p,q,r$ do not
+divide $p+q$, so $c_m(y)=-1$.
 \end{proof}
 
 \begin{theorem}\label{thm:idemcols}
-Let $p<q<r$ be odd primes with $(p-1)(q-1)<r$, $m=pqr$, $g=\varphi(m)$, and let $s$ be any prime
-with $s\nmid m$. Let $u\equiv\pm1\pmod m$ be a unit modulo $ms$, and let $d=u^{-1}\bmod s$. Suppose
+Let $p<q<r$ be odd primes with $(p-1)(q-1)<r$, or with $q\not\equiv1\pmod p$ and $p+q<r$; let
+$m=pqr$, $g=\varphi(m)$, and let $s$ be any prime with $s\nmid m$. Let $u\equiv\pm1\pmod m$ be a unit modulo $ms$, and let $d=u^{-1}\bmod s$. Suppose
 $d\bmod m$ is $0$ or $1$ modulo each of $p,q,r$, $gd<s$, and $y<d$ for the $y$ of
 Lemma~\ref{lem:signwitness} (for instance $2r+p<d$). Then $\varphi(ms)<\max_j|C_j(ms,u)|$, so
 $\Phi_{pqrst}$ is not flat for every prime $ms<t$ with $t\equiv u\pmod{ms}$.
@@ -289,6 +298,9 @@ $c=y<d$ lies in the window $j=0$, and \eqref{eq:window0} gives
 $C(J)=gs\,h_y-d\,c_m(y)=gs+d$. This exceeds $g(s-1)=\varphi(ms)$. The last claim is
 Corollary~\ref{cor:columns}.
 \end{proof}
+
+Part (b) of Lemma~\ref{lem:signwitness} covers the bases where the height-two parents away from
+the classes of $\pm1$ have been found ($q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, so $p+q<r$).
 
 In the angle $t^{-1}\bmod s$ of \cite{QNF}, the cancellation theorem there covers, for $p\ge5$, two
 residues of the angle modulo $m$ for each pair of signs, at every angle. For the classes $s\equiv
@@ -338,4 +350,5 @@ windows $j=0$ and $j=g$ on columns computed as traces. This is evidence, not a p
 What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
 residues that are not idempotent, or the mean-square form of Proposition~\ref{prop:pairs}; the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
 walk of the same kind over the Farey cells of $d/s$; and the idempotent residues when
-$r<(p-1)(q-1)$, where a witness $y$ with $h_y\,c_m(y)<0$ is needed beyond the first block.
+$q\equiv1\pmod p$ with $r<(p-1)(q-1)$, where a witness $y$ with $h_y\,c_m(y)<0$ is needed beyond the
+first block.
