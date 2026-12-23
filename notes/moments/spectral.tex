@@ -1,0 +1,105 @@
+\section{A spectral form of the slope of the sum of squares}\label{sec:spectral}
+
+Proposition~\ref{prop:Q} writes the slope $W_2(M,u)$ with the coefficients of $\Phi_M^2$. Here we
+write it with values at roots of unity. Both factors are then explicit products of sines and
+both are positive, and the residue class enters only through a permutation of the primitive
+roots. Everything in this section holds for every $2\le M$ and every unit $u$ modulo $M$; it is
+proved on paper and checked numerically (Section~\ref{sec:checks}), not in Lean.
+
+Let $\mu_M^*$ be the set of primitive $M$-th roots of unity and $\mu_M^0$ the set of the other
+$M$-th roots of unity, which are the roots of $\psi_M$. For $\omega\in\mu_M^*$ put
+\[
+  P(\omega)=|\psi_M(\omega)|^2,\qquad
+  K(\omega)=\frac1M\sum_{k<\varphi}|A_k(\omega)|^2,\qquad A_k(x)=\sum_{j\le k}a_M(j)x^j .
+\]
+
+\begin{proposition}[Spectral form]\label{prop:spectral}
+Let $u$ be a unit modulo $M$ and $uw\equiv1\pmod M$. Then
+\begin{equation}\label{eq:spectral}
+  W_2(M,u)=\sum_{\omega\in\mu_M^*}K(\omega)\,P(\omega^w),
+\end{equation}
+and both factors are explicit:
+\begin{align}
+  P(\zeta^j)&=\prod_{d\mid M,\ d<M}\Bigl(2\bigl|\sin\tfrac{\pi jd}{M}\bigr|\Bigr)^{-2\mu(M/d)}
+  \qquad(\zeta=e^{2\pi i/M},\ \gcd(j,M)=1),\label{eq:P}\\
+  K(\omega)&=\frac1{P(\omega)}+\frac1{M^2}\sum_{\omega'\in\mu_M^0}
+  \frac{|\Phi_M(\omega')|^2}{|\omega-\omega'|^2}.\label{eq:K}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For an $M$-th root of unity $\omega$ put $\widehat V_k(\omega)=\sum_{x\in\mathbb Z/M}V_k(x)\omega^x$.
+Since $g$ is one period of $-\psi_M/(1-x^M)$, we have $\sum_xg(x)\omega^x=-\psi_M(\omega)$, and the
+definition of the walk gives $\widehat V_k(\omega)=-A_k(\omega^u)\psi_M(\omega)$. By Parseval on
+$\mathbb Z/M$,
+\[
+  \sum_{x}V_k(x)^2=\frac1M\sum_{\omega^M=1}|A_k(\omega^u)|^2\,|\psi_M(\omega)|^2 .
+\]
+The factor $\psi_M(\omega)$ vanishes unless $\omega$ is primitive, and $\omega\mapsto\omega^u$
+permutes $\mu_M^*$. Replacing $\omega$ by $\omega^w$ and summing over $k<\varphi$ gives
+\eqref{eq:spectral}.
+
+For \eqref{eq:P}, differentiate $\Phi_M\psi_M=x^M-1$ at $\omega\in\mu_M^*$ to get
+$|\psi_M(\omega)|=M/|\Phi_M'(\omega)|$. From $\Phi_M=\prod_{d\mid M}(x^d-1)^{\mu(M/d)}$, in which
+only the factor $d=M$ vanishes at $\omega$, we get
+$|\Phi_M'(\omega)|=M\prod_{d\mid M,\,d<M}|\omega^d-1|^{\mu(M/d)}$, and
+$|\zeta^{jd}-1|=2|\sin(\pi jd/M)|$.
+
+For \eqref{eq:K}, fix $\omega\in\mu_M^*$ and put $B(Y)=\Phi_M(\omega Y)/(1-Y)$. As a power series
+$B(Y)=\sum_kA_k(\omega)Y^k$, and $A_k(\omega)=\Phi_M(\omega)=0$ for $\varphi\le k$, so $B$ is a
+polynomial of degree less than $\varphi<M$. For such a polynomial the sum of the squared moduli
+of the coefficients is the mean of $|B|^2$ over the $M$-th roots of unity $\eta$. At $\eta=1$ the
+value is $-\omega\Phi_M'(\omega)$. At $\eta\ne1$ it is $\Phi_M(\omega\eta)/(1-\eta)$, which vanishes
+unless $\omega'=\omega\eta$ lies in $\mu_M^0$, and $|1-\eta|=|\omega-\omega'|$. Hence
+\[
+  \sum_{k<\varphi}|A_k(\omega)|^2=\frac1M\Bigl(|\Phi_M'(\omega)|^2
+  +\sum_{\omega'\in\mu_M^0}\frac{|\Phi_M(\omega')|^2}{|\omega-\omega'|^2}\Bigr),
+\]
+and $|\Phi_M'(\omega)|^2=M^2/P(\omega)$.
+\end{proof}
+
+The values $|\Phi_M(\omega')|$ at the other roots are sine products as well, with the vanishing
+factors replaced by their derivatives. Equivalently $|\Phi_M(\omega')|=M/|\psi_M'(\omega')|$, so
+the second term of \eqref{eq:K} is $\sum_{\omega'}|\psi_M'(\omega')|^{-2}|\omega-\omega'|^{-2}$.
+
+\begin{corollary}[The class enters through one unit]\label{cor:unit}
+Put $\tau(\omega)=K(\omega)P(\omega)$ and $\varepsilon_w=\psi_M(\zeta^w)/\psi_M(\zeta)$. Then
+$\varepsilon_w$ is a unit of $\mathbb Z[\zeta]$, with conjugates
+$\varepsilon_w(\omega)=\psi_M(\omega^w)/\psi_M(\omega)$, and
+\[
+  W_2(M,u)=\sum_{\omega\in\mu_M^*}\tau(\omega)\,|\varepsilon_w(\omega)|^2,\qquad
+  1\le\tau(\omega),\qquad \sum_{\omega\in\mu_M^*}\tau(\omega)=W_2(M,1).
+\]
+In particular $\varphi(M)\le\sum_\omega|\varepsilon_w(\omega)|^2\le W_2(M,u)$. If $\Phi_{Mt}$ is flat
+for a prime $M<t$ with $t\equiv u\pmod M$, then
+$\sum_\omega\tau(\omega)|\varepsilon_w(\omega)|^2\le M\varphi(M)$.
+\end{corollary}
+
+\begin{proof}
+The displayed formula is \eqref{eq:spectral} with $K=\tau/P$, and $1\le\tau$ is \eqref{eq:K}. For
+$u=1$ every $\varepsilon_w(\omega)$ is $1$, which gives the sum of $\tau$. The number
+$\psi_M(\zeta)=\prod_{d\mid M,\,d<M}\Phi_d(\zeta)$ is a product of the numbers $1-\zeta^e$ and their
+inverses, with $e$ a proper divisor of $M$, and $(1-\zeta^{we})/(1-\zeta^e)$ is a unit because $w$
+is prime to $M$. The product of the $|\varepsilon_w(\omega)|^2$ over $\omega$ is $1$, since numerator
+and denominator run over the same set, so their sum is at least $\varphi(M)$ by the inequality of
+the arithmetic and geometric means. If $\Phi_{Mt}$ is flat, every walk entry lies in
+$\{-1,0,1\}$ by \eqref{eq:class}, so each of the $\varphi(M)$ walk vectors contributes at most $M$.
+\end{proof}
+
+\begin{remark}[The classes of $1$ and $-1$ have the least sum of squares in every case computed]
+For $u=\pm1$ the unit $\varepsilon_w$ is a root of unity and $W_2(M,\pm1)=\sum\tau=H_2(M)$. For every
+other unit $u$ and for $M=15$, $21$, $35$, $105$, $165$, $231$, $385$, $435$, $465$, $1155$,
+$1365$ we find $W_2(M,1)<W_2(M,u)$; the least value of $W_2(M,u)/W_2(M,1)$ over $u\ne\pm1$ lies
+between $1.43$ ($M=1155$) and $5.09$ ($M=465$). We have no proof. If $\tau$ were constant,
+the inequality would follow from Corollary~\ref{cor:unit}: the sum $\sum_\omega|\varepsilon_w(\omega)|^2$
+is at least $\varphi(M)$, with equality only when every conjugate has modulus $1$. But $\tau$ is far
+from constant (for $M=1155$ it ranges from $3.1$ to $95{,}713$), and $K$ and $P$ are strongly but
+not exactly oppositely ordered, so the rearrangement inequality does not apply either. In general
+$x\le e^x-1$ gives
+\[
+  \sum_{\omega\in\mu_M^*}\tau(\omega)\,\log|\varepsilon_w(\omega)|^2\ \le\ W_2(M,u)-W_2(M,1),
+\]
+and the left side vanishes for constant $\tau$. A lower bound for $W_2$ does not bound the
+height: it proves that $\Phi_{Mt}$ is not flat only where it exceeds $M\varphi(M)$, or where one walk
+vector has sum of squares above $M$.
+\end{remark}
