@@ -25,7 +25,10 @@ P(nu) = sum_z h_z c_m(nu - z), and the table (it depends on sigma)
 6. Lemma lem:Dbound (b), (c) on 3*5*151 with sigma = +-1/16: the bounds on |psi_m|, and
    |kappa| = |f(a)/f(a^sigma)|; the sizes max|D_j|/g are printed.
 7. Lemma lem:signwitness (b) on 32 bases, and Theorem thm:idemcols on 5*7*13 (r < (p-1)(q-1)).
-Needs numpy; a few seconds.
+8. Lemma lem:signwitness, all cases, against the coefficients of 1/Phi_pqr computed directly:
+   p among the first 12 primes, q < 400, the six primes r after q and r = p+q-1, and every
+   r < min((p-1)(q-1), 1500) when q = 1 mod p; and Theorem thm:idemcols on 3*7*11 (q = 1 mod p, r < (p-1)(q-1)).
+Needs numpy; about 25 seconds.
 """
 import math, random, sys, os
 from fractions import Fraction as Fr
@@ -272,4 +275,79 @@ for i in range(J % s, g * (w - 1) + 1, s):
 CJ = s * tot - w * cm(J)
 assert CJ == g * s + d
 print(f"   5*7*13 (r < (p-1)(q-1)), s={s}, d={d}: C(J) = g s + d = {CJ} > phi(M)")
+print("8. Lemma lem:signwitness on every base: a witness y < 3r with h_y = 1, c_m(y) = -1")
+def isprime(x):
+    return x > 1 and all(x % k for k in range(2, int(x**0.5) + 1))
+def witness(p, q, r):
+    if q % p == 1:
+        rho = r % p
+        if rho * q <= r:
+            ks = [1, 2]
+        elif r + p <= (rho - 1) * q:
+            ks = [1]
+        else:
+            ks = [(rho * q + p - r) // p]
+        return next(r + k * p for k in ks if (r + k * p) % q)
+    if r != p + q - 1:
+        return p + q
+    if p == 3:
+        return p * q + 2
+    if (p, q, r) == (5, 7, 11):
+        return 32
+    if q % p == 2:
+        return 2 * r + p
+    if q == 2 * p - 1:
+        return r + q
+    return r + p
+def inv_phi_head(p, q, r, L):
+    """First L coefficients of 1/Phi_pqr, from Phi_pqr = prod_{d | pqr} (1 - x^d)^mu(pqr/d)."""
+    c = [1] + [0] * (L - 1)
+    for d, e in [(1, -1), (p, 1), (q, 1), (r, 1), (p * q, -1), (p * r, -1), (q * r, -1), (p * q * r, 1)]:
+        if d >= L:
+            continue
+        if -e == 1:                      # multiply by (1 - x^d)
+            for n in range(L - 1, d - 1, -1):
+                c[n] -= c[n - d]
+        else:                            # divide by (1 - x^d)
+            for n in range(d, L):
+                c[n] += c[n - d]
+    return c
+hh = [-x for x in psi_poly(105, phi_poly(105))]
+assert inv_phi_head(3, 5, 7, 21) == hh[:21]
+P = [x for x in range(3, 2000) if isprime(x)]
+bases = set()
+for p in P[:12]:
+    for q in P:
+        if q <= p or q > 400:
+            continue
+        for r in [x for x in P if x > q][:6] + ([p + q - 1] if isprime(p + q - 1) else []):
+            bases.add((p, q, r))
+        if q % p == 1:
+            for r in P:
+                if q < r < (p - 1) * (q - 1) and r < 1500:
+                    bases.add((p, q, r))
+cnt = 0
+for (p, q, r) in sorted(bases):
+    h8 = inv_phi_head(p, q, r, 3 * r)
+    y = witness(p, q, r)
+    cy = 1
+    for x in (p, q, r):
+        cy *= (x - 1) if y % x == 0 else -1
+    assert y < 3 * r and h8[y] == 1 and cy == -1, (p, q, r, y)
+    cnt += 1
+print(f"   {cnt} bases, every one with h_y = 1 and c_m(y) = -1 at the y of the lemma")
+m = 3 * 7 * 11
+B = base(m); a, g, h, cm, P8, Gam = B
+y = witness(3, 7, 11); assert h[y] == 1 and cm(y) == -1
+d = 154                                  # 154 = 1 mod 3, 0 mod 7, 0 mod 11: idempotent, 3r <= d
+s = next(x for x in range(g * d + m, 10**6) if isprime(x))
+M = m * s
+w = next(x for x in range(1, M, m) if x % s == d)
+J = next(x for x in range(y, M, s) if x % m == y)
+tot = 0
+for i in range(J % s, g * (w - 1) + 1, s):
+    tot += sum(a[e] * h[(i - e) % m] for e in range(g + 1) if w * e <= i) * cm(J - i)
+CJ = s * tot - w * cm(J)
+assert CJ == g * s + d
+print(f"   3*7*11 (q = 1 mod p, r < (p-1)(q-1)), y={y}, s={s}, d={d}: C(J) = g s + d = {CJ} > phi(M)")
 print("all checks passed")

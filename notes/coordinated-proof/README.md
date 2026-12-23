@@ -17,38 +17,59 @@ tagged **Lean**, **paper** (a written proof, checked by at least one other reade
 
 ## Open asks (help wanted)
 
-Three statements with primes as letters that would each close a piece of the spine. Anyone may
-take one: say so at Café Galois or in a pull request here, and put the proof under the section
-named. Each is stated exactly; "known" lists what is already proved or checked.
+Statements with primes as letters that would each close a piece of the spine. Anyone may take
+one: say so at Café Galois or in a pull request here, and put the proof under the section named.
+Each is stated exactly; "known" lists what is already proved or checked.
 
-**Ask 1. Rectangle lemma for Φ_pq** (§4A.5): **done** (Lean, `Window.rect_le_one`). For primes
-p < q with q ≡ −1 mod p, |R_{J,L}(c)| ≤ 1 for all J, L and c; the proof is in §4A.5. With
-formula (1) of a2-counterexample.md, now also in Lean (`Window.height_eq_two`), this gives the
-height-two half of A2′(a): height exactly 2 for q ≡ −1 mod p, r ≡ ±1 mod pq.
+**Done: the rectangle lemma (former Ask 1).** For primes p < q with q ≡ −1 mod p,
+|R_{J,L}(c)| ≤ 1 for all J, L, c (**Lean**, `Window.rect_le_one`, Quinary/Rectangle.lean, PR 90),
+and with it the upper half of A2′(a): for 3 ≤ p < q < r < s with q ≡ −1 mod p, r ≡ ±1 mod pq,
+w ≡ 1 mod pq, 2 ≤ w, φ(pq)w < r, pqr < s and sw ≡ ±1 mod pqr, Φ_pqrs has height exactly 2
+(**Lean**, `Window.height_eq_two`, Quinary/HeightTwo.lean). The family was found by a model of
+OpenAI (the A2 counterexample, [a2-counterexample.md](a2-counterexample.md)).
 
-**Ask 2. A sharp bound for the correction term of the lift off the ±1 slice**
+**Ask A. The correction term of the lift on the height-two bases**
 (notes/moments/towerslice.tex, Proposition `prop:anys`, Lemma `lem:Dbound`; needed for T5′ and
-A4′ on the bases s ≡ ±1/w). For m = pqr, g = φ(m), σ = s mod m a unit, w = 1/u mod ms and
-κ(α) = ψ_m(α)ψ_m(α^{ws}) / (ψ_m(α^w)ψ_m(α^s)), D_j = Σ_{α ∈ μ_m*} κ(α) α^{−wj}, and
-Δ = max_{u,j} |D_j| (a number of the pair (m, σ)). The lift Kφ(ms) < max|C(ms, u)| holds when
-gw < 2s, Kg < max|C(m, u)| and wΔ < s + Kg. Wanted: Δ ≤ c·g with c a constant (or a small power
-of w), with primes as letters, at least for σ ≡ ±1 mod pq.
-Known: paper, Δ = g for σ = ±1; |κ| ≤ m⁸/2¹⁴ in general (crude); for σ ≡ ±1 mod pq,
-|κ(α)| = |f(α)/f(α^σ)| with f = Φ_pq(x)/Φ_pq(x^w). Evidence: on one base with σ ≡ ±1/16,
-1.8g ≤ max|D_j| ≤ 19g for w ≤ 61, not monotone in w.
+A4′). Bases: m = pqr with q ≡ −1 mod p, r ≡ ±1 mod pq, and a fourth prime s with
+sw ≡ ±1 mod m for some w ≡ 1 mod pq, 2 ≤ w, φ(pq)w < r (exactly the bases above). Put g = φ(m),
+σ = s mod m, take u a unit mod ms with inverse w′, and
+κ(α) = ψ_m(α)ψ_m(α^{w′s}) / (ψ_m(α^{w′})ψ_m(α^s)), D_j = Σ_{α ∈ μ_m*} κ(α) α^{−w′j},
+Δ = max_{u,j} |D_j| (a number of (m, σ)). The lift Kφ(ms) < max|C(ms, u)| holds when
+gw′ < 2s, Kg < max|C(m, u)| and w′Δ < s + Kg. Wanted: Δ ≤ c·g with c a constant or a small
+power of w, primes as letters.
+Known: paper, Δ = g for σ = ±1; |κ| ≤ m⁸/2¹⁴ in general (crude); for σ ≡ ±1 mod pq (true here),
+|κ(α)| = |f(α)/f(α^σ)| with f = Φ_pq(x)/Φ_pq(x^w′). Evidence: on one base with σ ≡ ±1/16,
+1.8g ≤ max|D_j| ≤ 19g for w′ ≤ 61, not monotone.
 
-**Ask 3. Mean-square bound for T5 at a small angle** (notes/moments/towerslice.tex,
+**Ask B. Mean-square bound for T5 at a small angle** (notes/moments/towerslice.tex,
 Proposition `prop:pairs`; closes T5 on the residues that are not idempotent). Over a base m with
 gd + m ≤ s and m ≤ d (d = t⁻¹ mod s), the midpoints N_j(c₀) = W(c₀, μ_j) + R_j(c₀, μ_j) + w_j g/2
 of adjacent windows are defined there. Wanted: g²/4 < mean of N_j(c₀)² over the pairs with
-w_j ≠ 0, for every residue d₀ = d mod m that is not idempotent (not 0 or 1 modulo each of p, q, r).
-Then φ(ms) < max|C|, so Φ_mst is not flat for those classes. A closed form of the mean square
-(a Dedekind-sum type expression in d₀ and m) would do it.
+w_j ≠ 0, for every residue d₀ = d mod m that is not idempotent (not 0 or 1 modulo each of p, q,
+r). Then φ(ms) < max|C|, so Φ_mst is not flat for those classes. A closed form of the mean
+square (a Dedekind-sum type expression in d₀ and m) would do it.
 Known: paper, the weighted midpoints balance (Σ w_j N_j = 0, checked); the idempotent residues
-are settled for (p−1)(q−1) < r (Theorem `thm:idemcols`). Evidence: the ratio is at least 1.2 on
-four bases at every residue that is not idempotent.
+are settled for (p−1)(q−1) < r, and for q ≢ 1 mod p with p + q < r (Theorem `thm:idemcols`,
+Lemma `lem:signwitness`). Evidence: the ratio is at least 1.2 on four bases at every residue that
+is not idempotent.
 
-The lifting theorem these asks extend is due to a model of OpenAI.
+**Ask C. A2′(b): every other class has height at least 3** (§4A.4). For primes
+5 ≤ p < q < r < s with pqr < s: if s ≢ ±1 mod pqr and s ≢ ±w⁻¹ mod pqr for every w with
+w ≡ 1 mod pq, 2 ≤ w, φ(pq)w < r, then A(pqrs) ≥ 3. With A2′(a) this is A2′.
+Known: paper, height at least 3 in the family ±1/w itself unless q ≡ −1 mod p and
+r ≡ ±1 mod pq (Theorems 4A.4g–4A.4j, in Lean in PR 84), and on the windows of r mod pq
+(4A.4c, 4A.4d; Window.lean); Lemma 4A.4b reduces a witness of size 3 to a finite statement about
+Φ_pq and ψ_pq. Classes outside ±1 and ±1/w: no theorem yet.
+
+**Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
+lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
+threshold (2DE, 6Dg(p + q − 1), 24Dg(p − 1)), or (ii) s ≡ ±1 and t ≢ ±1 mod pqr with s at most
+the thresholds and t < pqrs. Wanted: either a parent threshold s₀(m) below D = φ(pqr) with
+primes as letters (a lone coefficient that is not a box vertex), or direct witnesses for these
+s, t.
+Known: Lean, the thresholds and `parent_of_big_t`; the R3 sign rows (§§4.2–4.7) reach part of
+s < t < pqrs. Evidence: lone coefficients exist on four three-prime bases once s is above 2m to
+5m, in both directions and for every t.
 
 ## 1. What is already proved
 

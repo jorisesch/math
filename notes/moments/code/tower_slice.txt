@@ -75,4 +75,7 @@
 7. Lemma lem:signwitness (b): q != 1 mod p, p+q < r gives h_{p+q} = 1, c_m(p+q) = -1
    32 bases, all with h_(p+q) = 1 and p+q prime to pqr
    5*7*13 (r < (p-1)(q-1)), s=26669, d=91: C(J) = g s + d = 7680763 > phi(M)
+8. Lemma lem:signwitness on every base: a witness y < 3r with h_y = 1, c_m(y) = -1
+   13360 bases, every one with h_y = 1 and c_m(y) = -1 at the y of the lemma
+   3*7*11 (q = 1 mod p, r < (p-1)(q-1)), y=17, s=18713, d=154: C(J) = g s + d = 2245714 > phi(M)
 all checks passed
