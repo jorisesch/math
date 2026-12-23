@@ -1095,6 +1095,34 @@ $(ap+1)+E$, with signs $(-)(-)$: the other exponents of $G$ would need $\alpha=q
 or a negative $\alpha$, none of which is $jp$, $jp+1$ or $q$. So $V=3$, at row
 $k=qr+(q-1)w+2\tau-1$. ∎
 
+**Theorem 4A.4i (paper, $r\equiv-1$, second range).** Same assumptions as Theorem 4A.4c on
+$w$, $r$, $s$, with $r\equiv-1\pmod{pq}$, $q\equiv\tau\pmod p$, $\tau\ne1$, and
+$j=\tau^{-1}\bmod p$ in $[2,(p-1)/2]$ (so $jq$ is the least element of $S$ that is
+$\equiv1\pmod p$). Then $3\le A(pqrs)$.
+
+*Proof.* Take $K=q$, $e_0=g-1-jq$, $D=q-1$, $c_0=1$; by the symmetry of Theorem 4A.4h,
+$V=-\sum_{i\le q}b_iP_{jq+1}(c^*-i)+b_qP_{(j-1)q+1}(c^*-q)$ with $c^*=(j+1)q+p$. The classes
+modulo $p$ that meet $S\cap[0,jq+1]$ are those of $kq$, $0\le k\le j$, and $jq+1\notin S$
+(its class is that of $2jq$, and $2j<p$), so
+
+$$
+\sum_{e\le jq+1}b_eX^e\,\psi_n=-(1-X^q)U,\qquad U=\sum_{k\le j}X^{kq}-\sum_{k\le j}X^{jq+1+\delta_k},
+$$
+
+where $jq+1+\delta_k$, $1\le\delta_k\le p-1$, is the least integer above $jq+1$ in the class of
+$kq$; $\delta_j=p-1$ and $\delta_0=p-2$. Also
+$W=(1-X^q)\sum_{i\le q}b_iX^i=\sum_{l\le a}(X^{lp}-X^{lp+1})+X^{q+1}-\sum_{1\le l\le a}(X^{q+lp}-X^{q+lp+1})-X^{2q}$,
+all exponents at most $2q$, and nothing wraps modulo $n$. In $[X^{c^*}]WU$ only two pairs
+occur: $X^{jq}\cdot(-X^{q+p})$ and $(-X^{jq+1+\delta_0})\cdot X^{q+1}$ (the other $X^{kq}$ need an
+exponent above $2q$; the other $\delta_k$ need an exponent of $W$ in $[q,q+p-2]$ other than
+$q+1$). So the double sum is $-[X^{c^*}]WU=2$. For the last term, with $I=(j-1)q+1$:
+$S_I(jq+p)=0$ since $jq\ge I$, and $S_I((j-1)q+p)=B((j-1)q+1)-B((j-1)q)=0-1$, because
+$(j-1)q+1$ lies in the class of $(2j-1)q$. So $P_I(jq+p)=-1$ and $V=-3$, at row
+$k=qr+(q-1)w+1$. ∎
+
+Together, Theorems 4A.4h and 4A.4i settle $r\equiv-1\pmod{pq}$ unless $q\equiv\pm1\pmod p$ or both
+$q \bmod p$ and its inverse lie in $((p-1)/2,\,p-1)$.
+
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
@@ -1123,7 +1151,7 @@ always; $\rho\equiv\pm1$ needs the deepest rows.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq with 2 ≤ q mod p ≤ (p−1)/2 (Thm 4A.4h) proved too; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
