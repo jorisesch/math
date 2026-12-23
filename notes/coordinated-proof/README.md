@@ -38,6 +38,10 @@ OpenAI (the A2 counterexample, [a2-counterexample.md](a2-counterexample.md)).
   so are cases (Q), (R), (±2) of Theorem 4A.4m (`Window.three_le_height_m`, SmallResidues.lean) and
   case (N) with its block condition, for 5 ≤ p (`Window.three_le_height_n`, ResiduesN.lean).
 
+- Put together (**Lean**, `Window.height_le_two_iff_r`, FamilyHeight.lean): for 5 ≤ p,
+  q ≡ −1 mod p and p² < q, under the block condition of case (N), A(pqrs) ≤ 2 exactly when
+  r ≡ ±1 mod pq. This is A2′(a) on these bases, in one statement.
+
 What remains inside the family (open): r ≡ −ρ mod pq with ρ ≡ q mod p and ρ ≤ q/(p−1); and
 r ≡ ±ρ mod pq with 2 ≤ ρ < p and ρ ≤ q mod p.
 
