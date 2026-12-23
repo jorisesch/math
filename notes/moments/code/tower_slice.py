@@ -24,6 +24,7 @@ P(nu) = sum_z h_z c_m(nu - z), and the table (it depends on sigma)
    vanish, and the mean square exceeds g^2/4 at every residue that is not idempotent.
 6. Lemma lem:Dbound (b), (c) on 3*5*151 with sigma = +-1/16: the bounds on |psi_m|, and
    |kappa| = |f(a)/f(a^sigma)|; the sizes max|D_j|/g are printed.
+7. Lemma lem:signwitness (b) on 32 bases, and Theorem thm:idemcols on 5*7*13 (r < (p-1)(q-1)).
 Needs numpy; a few seconds.
 """
 import math, random, sys, os
@@ -245,4 +246,30 @@ for sigma in [pow(16, -1, m), (-pow(16, -1, m)) % m]:
         full = np.zeros(m, complex); full[K] = kap
         print(f"   sigma={sigma} w={w}: |kappa| = |f/f(sigma)| on all {g} roots; "
               f"max|D_j|/g = {np.max(np.abs(np.fft.fft(full)))/g:.2f}")
+
+print("7. Lemma lem:signwitness (b): q != 1 mod p, p+q < r gives h_{p+q} = 1, c_m(p+q) = -1")
+cnt = 0
+for (p, q) in [(3, 5), (3, 11), (5, 7), (5, 13), (7, 11), (5, 19), (7, 13), (3, 17)]:
+    assert q % p != 1
+    for r in [x for x in range(p + q + 1, (p - 1) * (q - 1) + 40)
+              if all(x % k for k in range(2, int(x**0.5) + 1)) and x > q][:4]:
+        m = p * q * r; h = [-x for x in psi_poly(m, phi_poly(m))]
+        y = p + q
+        assert h[y] == 1 and all(y % x for x in (p, q, r)), (p, q, r)
+        cnt += 1
+print(f"   {cnt} bases, all with h_(p+q) = 1 and p+q prime to pqr")
+m, s = 5 * 7 * 13, None
+B = base(m); a, g, h, cm, P, Gam = B
+y = 12; assert h[y] == 1 and cm(y) == -1
+d = 91                                   # 91 = 1 mod 5, 0 mod 7, 0 mod 13: idempotent
+s = next(x for x in range(g * d + m, 10**6) if all(x % k for k in range(2, int(x**0.5) + 1)))
+M = m * s
+w = next(x for x in range(1, M, m) if x % s == d)
+J = next(x for x in range(y, M, s) if x % m == y)
+tot = 0
+for i in range(J % s, g * (w - 1) + 1, s):
+    tot += sum(a[e] * h[(i - e) % m] for e in range(g + 1) if w * e <= i) * cm(J - i)
+CJ = s * tot - w * cm(J)
+assert CJ == g * s + d
+print(f"   5*7*13 (r < (p-1)(q-1)), s={s}, d={d}: C(J) = g s + d = {CJ} > phi(M)")
 print("all checks passed")

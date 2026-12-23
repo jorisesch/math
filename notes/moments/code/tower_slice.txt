@@ -72,4 +72,7 @@
    sigma=1274 w=7: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 3.65
    sigma=1274 w=17: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 19.38
    sigma=1274 w=61: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 5.79
+7. Lemma lem:signwitness (b): q != 1 mod p, p+q < r gives h_{p+q} = 1, c_m(p+q) = -1
+   32 bases, all with h_(p+q) = 1 and p+q prime to pqr
+   5*7*13 (r < (p-1)(q-1)), s=26669, d=91: C(J) = g s + d = 7680763 > phi(M)
 all checks passed
