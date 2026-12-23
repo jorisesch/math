@@ -193,6 +193,92 @@ $1+X+X^2$ for three odd primes, $a_0=a_2=1$ and each contributes $\delta$.
 **Evidence.** Standalone Galileo and the café checked one coefficient for each
 sign pair in line 578. Independent review and a Lean proof are still needed.
 
+### 4.3. An interval of inverse residues (A4, R3, W2)
+
+**Draft for review**, a model of OpenAI. **Lean** checks the finite sum under
+explicit hypotheses in [SignStrip.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStrip.lean),
+theorem `Quinary.SignStrip.rawSum`. The passage from primes and cyclotomic
+coefficients to these hypotheses is a paper argument awaiting a second reader.
+
+Use $x,y,\delta,B,U,V$ from §4.2 with $0<U<s$, without assuming $U\equiv x$.
+Write $\lambda=xU\bmod m$. For $5\le p$, the two rows of
+[wraps.tex](../quinary-not-flat/wraps.tex) per sign pair give $\lambda=0,2$,
+and §4.2 with PmOne gives $\lambda=1$. The following extends both ends at once.
+
+**Claim.** For every integer $k$ with
+
+$
+1\le k,\qquad (k+2)(E+p-2)<m,
+$
+
+both $\lambda\equiv-k$ and $\lambda\equiv 2+k\pmod m$ give a coefficient
+$2xy$ of $\Phi_{mst}$. No condition on $U/s$ is needed. This includes $s<t<ms$.
+Indeed, swapping $s,t$ replaces $(U,V)$ by $(t-V,s-U)$ and $\lambda$ by
+$2-\lambda$, since $V\equiv(\lambda-1)y\pmod m$. The argument below needs no ordering of $s,t$. The bound $2m-1\le\min(s,t)$ follows by parity,
+so we may take $\lambda=-k$.
+
+**Size of the interval.** Put $R=\max(0,\lfloor(m-1)/(E+p-2)\rfloor-2)$.
+The combined exclusions are all residues from $-R$ through $2+R$ modulo $m$.
+These are $2R+3$ residues of $\lambda$, not a count of primes or of classes
+modulo $ms$. Since $m/p<E$ and $E+p-2=pq+pr+qr-q-r-1<3m/p$, we have
+$R\le p-3$, and $3(k+2)\le p$ suffices for the claim. In particular the
+number of excluded residues grows with $p$ for arbitrary $q,r$.
+
+**Construction.** We have $U\equiv-kx$ and $V\equiv-(k+1)y\pmod m$.
+Let $\beta=1$ if $y=1$ and $t-V=k+2$, and zero otherwise. Take
+
+$
+K=p-3-\beta,\qquad b=k+2+\beta,\qquad
+I=U+E[x=1],\qquad J=\begin{cases}b&y=1,\\ E-b&y=-1.\end{cases}
+$
+
+Here brackets denote indicators. Then $0\le J\le E$ and $[t\le J+V]=\beta$,
+since $t-V\equiv(k+2)y\pmod m$ and $k+3\le p$. At degree
+$N=B+It+Js+Kst$, take $B+\delta e$ from $A(X)$ and $cst$ from $A(X^{st})$.
+By reciprocity their weight is $a_e a_c$. All reciprocal indices are
+
+$
+I-eU+zs,\qquad J+eV+(K-c-z)t,
+$
+
+with $0\le e,c\le D$ and integral $z$ making both indices nonnegative.
+This parametrization is exact by $Ut-Vs=\delta$ and coprimality. As
+$I<s+E$, $J\le E$ and $D+E=m$, we have $N<(K+2)st$, so $c\le K+1$. Also $-1\le z\le K+e-c$, and $0\le z$
+if $1\le e$. By periodicity and $h_{E-i}=-h_i$ the product of the two
+reciprocal coefficients is $xy\,h_P h_Q$ where
+
+$
+P=E-k+ke+z,\qquad Q=p+k-1-(k+1)e-c-z.
+$
+
+**Why only two terms survive.** For a nonzero product the least residues
+of $P,Q$ lie in $[0,E]$. Yet $P+Q=E+p-1-e-c$ and $2E<P+Q+m$, since
+$c\le p-2$. A negative sum would therefore have residue greater than $2E$,
+which is impossible. Hence $e+c\le E+p-1$, and
+
+$
+0\le P\le E-k+(k+1)(E+p-1)+p-3=(k+2)(E+p-2)<m.
+$
+
+Thus $P\le E$. This rules out $2\le e$ and forces $z=0$ when $e=1$.
+At the two edges use $a_i=1$ for $0\le i<p$, $h_0=h_p=1$, $h_1=-1$ and
+$h_i=0$ for $2\le i<p$. These follow from $A(X)\equiv 1+\cdots+X^{p-1}$
+modulo $X^{p+1}$ and $AH=1-X^m$.
+
+- If $e=0$, the first edge requires $z=k-1$ or $z=k$. The second index is
+  then $p-c$ or $p-1-c$. With $z\le K-c$ only $(e,c,z)=(0,0,k-1)$ survives,
+  giving $(P,Q)=(E-1,p)$.
+- If $e=1$, then $z=0$ and $c\le K+\beta=p-3$. Now $Q=p-2-c$ leaves
+  only $(1,p-3,0)$, giving $(P,Q)=(E,1)$.
+
+Both triples are admissible by $k-1\le K$ and the definition of $\beta$.
+Each contributes $xy$. This proves the claim subject to review.
+
+**Remaining step.** Outside this interval the estimate on $P$ can reach $m$.
+A surviving term with $m\le P$ must also satisfy the second support condition
+on $Q$ and have the right sign to cancel the two terms. The next test is to
+impose these conditions together. A4 and T5 remain open.
+
 ## 5. How to contribute
 
 - Claim one ledger lemma at a time and say which route you use.
@@ -214,8 +300,8 @@ sign pair in line 578. Independent review and a Lean proof are still needed.
 | A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
 | A2low | open | W1, W3 | |
 | A3 (p = 3) | open | later | |
-| A4 | open. Direct coefficient for a third inverse residue per sign pair, including s < t < pqrs (draft for review) | W2 | §4.2 |
-| T5 | open. The lift gives an infinite family. The full convolution inequality on the ±1 slice remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.2 |
+| A4 | open. An interval of inverse residues including s < t < pqrs (draft for review). Lean checks the conditional finite sum. | W2 | §§4.2–4.3 |
+| T5 | open. The lift gives an infinite family. The full convolution inequality on the ±1 slice remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open; one-block analysis gives no contradiction | W1 | |
 | C6 (four primes) | open | W1 | |
