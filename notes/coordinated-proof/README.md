@@ -1042,6 +1042,33 @@ the extra terms must do the work: with $e_0>1$ the first sum is a signed sum of 
 $a_m(N-jp)-a_m(N-jp-1)$, each in $\{-1,0,1\}$ (neighbouring ternary coefficients differ by at most
 one, Gallot and Moree), plus the correction $b_KP_{e_0+D}(\kappa)\in\{-1,0,1\}$.
 
+**Theorem 4A.4g (paper, $r\equiv1 \pmod{pq}$, flat ternary base).** Same assumptions as
+Theorem 4A.4c on $w$, $r$, $s$, with $r\equiv1\pmod{pq}$ and $q\not\equiv\pm1\pmod p$. Then
+$3\le A(pqrs)$.
+
+*Proof.* Write $q=ap+\tau$ with $2\le\tau\le p-2$, put $E=(a+1)p=q+p-\tau$, and take in
+Lemma 4A.4b $K=q$, $e_0=E$, $D=q-p+1$, $c_0=p-1$, so that $c=2q+E$ (here $\rho=1$). The
+semigroup $S=p\mathbb N+q\mathbb N$ meets $[0,E-1]$ and $[0,q]$ in the same set
+$S_0=\{0,p,\dots,ap,q\}$, and $E-1\notin S$, $q-1\notin S$ (because $\tau\ne p-1,1$). From
+$\sum_{e\le I}b_eX^e=(1-X)\sum_{t\in S,\,t\le I}X^t+B(I)X^{I+1}$ and $(1-X)\psi_n=-(1-X^p)(1-X^q)$:
+
+$$
+\sum_{e\le E-1}b_eX^e\,\psi_n(X)=-(1-X^p)(1-X^q)S_0(X)=-G(X),\quad
+G=1-X^E-X^{q+p}-X^{2q}+X^{q+E}+X^{2q+p},
+$$
+
+and $\sum_{i\le q}b_iX^i=\sum_{j\le a}(X^{jp}-X^{jp+1})+X^q$, with $b_q=1$. All exponents below
+are less than $n$, so the double sum of Lemma 4A.4b is $-[X^c]\bigl(\sum_{i\le q}b_iX^i\bigr)G$.
+The pairs of exponents adding to $c=2q+E$ are $q+(q+E)$ and $ap+(2q+p)$, both with sign $+$, and
+no others (each other candidate would need $\tau\in\{1,p-1\}$ or $a=0$). So the double sum
+contributes $+2$. For the last term, $c-q=q+E$ and $I_2=e_0+D=2q-\tau+1$; by Lemma 4A.4a,
+$S_{I_2}(E)=0$ ($q\nmid E$, since $q<E<2q$) and
+$S_{I_2}(q+E)=B(2q-\tau+1)-B(2q-\tau)=0-1$: $2q-\tau\equiv q\pmod p$ is at least $q$, while
+$2q-\tau+1$ is $\equiv(\tau+1)q/\tau$, whose least element of $S$ is $jq$ with $j\ge3$ when
+$\tau\ne1,p-1$. So $P_{I_2}(q+E)=1$ and $V=3$, at row $k=qr+(q-p+1)w+p-1$. ∎
+
+This is the residue where the ternary base is flat, so Corollary 4A.4f gives nothing there.
+
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
@@ -1070,7 +1097,7 @@ always; $\rho\equiv\pm1$ needs the deepest rows.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p proved too (Thm 4A.4g); open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
