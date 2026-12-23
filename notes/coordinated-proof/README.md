@@ -1131,6 +1131,43 @@ $k=qr+(q-1)w+1$. ∎
 Together, Theorems 4A.4h and 4A.4i settle $r\equiv-1\pmod{pq}$ unless $q\equiv\pm1\pmod p$ or both
 $q \bmod p$ and its inverse lie in $((p-1)/2,\,p-1)$.
 
+**Theorem 4A.4j (paper, $r\equiv1$, $q\equiv1 \pmod p$).** Same assumptions as Theorem 4A.4c on
+$w$, $r$, $s$, with $r\equiv1\pmod{pq}$ and $q\equiv1\pmod p$. Then $3\le A(pqrs)$.
+
+*Proof.* Write $q=ap+1$ ($a\ge2$). Take $K=2q+1$, $e_0=(p-3)q+2$, $D=q-1$, $c_0=p-1$ in
+Lemma 4A.4b, so $c=p+1$, $e_0-1=(p-3)q+1$ and $e_0+D=(p-2)q+1\le g$. With the symmetry
+$P_I(c)=P_{g-1-I}(-c)$ of Theorem 4A.4h, and $g-1-(e_0-1)=2q-p-1=:L$, $g-1-(e_0+D)=q-p-1$,
+
+$$
+V=-\sum_{i\le 2q+1}b_i\,P_L(i-p-1)+b_{2q+1}P_{q-p-1}(2q-p).
+$$
+
+Below $2q+2$ the semigroup $S$ consists of the multiples of $p$, the numbers $q+jp$, and $2q$; so
+$b_{p+1}=-1$, $b_{2q+1}=-1$ ($2q+1\equiv3$ needs $3q$), and $S\cap[0,L]$ is
+$\{0,p,\dots,(2a-1)p\}\cup\{q,\dots,q+(a-1)p\}$ with $L=q+(a-1)p\in S$. Hence
+
+$$
+Y=\sum_{e\le L}b_eX^e\,\psi_n=-(1-X^q)\bigl(1-X^{2q-2}+X^q-X^{2q-1}\bigr)+X^{2q-p}\psi_n
+=-1-\sum_{e=2q-p}^{2q-3}X^e+X^{2q}+\sum_{e=3q-p}^{3q-3}X^e,
+$$
+
+of degree below $n-p-1$, so negative arguments contribute nothing. In
+$\sum_i b_iY_{i-p-1}$ only $i=p+1$ (with $Y_0=-1$) and $i=2q+1$ (with $Y_{2q-p}=-1$) occur,
+each giving $+1$; so the double sum is $-2$. Finally, with $I=q-p-1=(a-1)p\in S$, Lemma 4A.4a
+gives $S_I(q-p)=B(I)-B(q-2p)=1-0$ and $S_I(2q-p)=0$, so $P_I(2q-p)=1$ and
+$V=-2-1=-3$, at row $k=(2q+1)r+(q-1)w+p-1$. ∎
+
+**What the counterexample on main shows.** The exact example $(5,19,7411,5595691)$ in
+[a2-counterexample.md](a2-counterexample.md) has $q\equiv-1\pmod p$, $r\equiv1\pmod{pq}$:
+precisely the case Theorems 4A.4g and 4A.4j leave out, and its family certificate gives
+$A(pqrs)=2$ for $q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$ on $(5,19)$ and $(7,13)$. Running the
+same exact family bound over every unit $\rho=r\bmod pq$ (evidence): bound 2 only at
+$\rho=\pm1$ for $(5,19)$ and $(7,13)$, and at no $\rho$ for $(5,7)$ and $(5,11)$. This suggests
+**A2′(a)**: in the family $u\equiv\pm1/w$, $w\equiv1\pmod{pq}$, $2\le w$, $\varphi(pq)w<r$, the
+height is 2 exactly when $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$. Proved so far (paper):
+the height is at least 3 for $r\equiv1$ when $q\not\equiv-1$ (Theorems 4A.4g, 4A.4j), for
+$r\equiv-1$ outside one range of $q\bmod p$ (4A.4h, 4A.4i), and on the windows (4A.4c, 4A.4d).
+
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
