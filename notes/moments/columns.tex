@@ -105,6 +105,70 @@ $\psi_M=\prod_{d\mid M,\,d<M}(x^d-1)^{-\mu(M/d)}$. For example
 $C_j(M,2)=\tfrac12\operatorname{Tr}\bigl(\Phi_M(-\zeta)\,\zeta^{-j}\bigr)$ for odd $M$.
 \end{remark}
 
+\begin{proposition}[Real form: the phases are parities of a sieve count]\label{prop:colreal}
+Let $3\le M$ and let $u$ be a positive integer prime to $M$. For an integer $0<a<M$ prime to $M$ let
+$N(a,ua]$ be the number of integers $y$ with $a<y\le ua$ and $\gcd(y,M)=1$. Then
+\begin{equation}\label{eq:colphase}
+  \eta_u(\zeta^a)=(-1)^{N(a,ua]}\,\bigl|\eta_u(\zeta^a)\bigr|\,\zeta^{a(u-1)\varphi/2},
+  \qquad
+  \bigl|\eta_u(\zeta^a)\bigr|=\prod_{n\mid M,\ 1<n}\Bigl|\frac{\sin(\pi ua/n)}{\sin(\pi a/n)}\Bigr|^{\mu(n)} .
+\end{equation}
+Consequently, with $j_0=(u-1)\varphi/2$ and the sums over the integers $0<a<M$ prime to $M$,
+\begin{equation}\label{eq:colreal}
+  C_{j_0+n}=\sum_{a}(-1)^{N(a,ua]}\,\bigl|\eta_u(\zeta^a)\bigr|\,\cos\frac{2\pi an}{M},
+  \qquad
+  C_{j_0}=\sum_{a}(-1)^{N(a,ua]}\,\bigl|\eta_u(\zeta^a)\bigr| .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+From $\psi_M=\prod_{d\mid M,\,d<M}(x^d-1)^{-\mu(M/d)}$ and $n=M/d$ we get
+$\eta_u(\zeta^a)=\prod_{n\mid M,\,1<n}\bigl((e^{iu\theta_n}-1)/(e^{i\theta_n}-1)\bigr)^{\mu(n)}$ with
+$\theta_n=2\pi a/n$, and
+$(e^{iu\theta}-1)/(e^{i\theta}-1)=e^{i(u-1)\theta/2}\sin(u\theta/2)/\sin(\theta/2)$. This gives the
+product for the modulus. The phases multiply to
+$\exp\bigl(i\pi(u-1)a\sum_{n\mid M,\,1<n}\mu(n)/n\bigr)=\exp\bigl(i\pi(u-1)a(\varphi/M-1)\bigr)
+=(-1)^{(u-1)a}\zeta^{a(u-1)\varphi/2}$; the exponent $(u-1)\varphi/2$ is an integer because $\varphi$
+is even. It remains to find the sign of the product of the sines. No $x/n$ below is an integer,
+and the sign of $\sin(\pi x/n)$ is $(-1)^{\lfloor x/n\rfloor}$ for $0<x$. Only squarefree $n$
+occur, and
+\[
+  \sum_{n\mid M,\ 1<n,\ \mu(n)\ne0}\Bigl\lfloor\frac xn\Bigr\rfloor
+  =\sum_{1\le y\le x}\bigl(2^{\omega(\gcd(y,M))}-1\bigr)\equiv\#\{1\le y\le x:\ 1<\gcd(y,M)\}\pmod2,
+\]
+where $\omega$ counts prime factors. So the sign of $\prod_n\sin(\pi x/n)^{\mu(n)}$ is
+$(-1)^{x-F(x)}$ with $F(x)$ the number of $1\le y\le x$ prime to $M$. Taking $x=ua$ and $x=a$,
+the sign of the product of the sine ratios is $(-1)^{(u+1)a}(-1)^{F(ua)-F(a)}$, and
+$(-1)^{(u-1)a}(-1)^{(u+1)a}=1$. This is \eqref{eq:colphase}. Now \eqref{eq:coltrace} gives
+$C_j=\sum_a(-1)^{N(a,ua]}|\eta_u(\zeta^a)|\,\zeta^{a(j_0-j)}$, and $C_j$ is real.
+\end{proof}
+
+For $u=1$ every sign is $+1$ and every modulus is $1$. Writing
+$N(a,ua]=(u-1)a\varphi/M+\Delta_u(a)$, where
+$\Delta_u(a)=\sum_{d\mid M}\mu(d)\bigl(\{a/d\}-\{ua/d\}\bigr)$ is the error of the sieve count, the
+same formula reads $C_j=\sum_a|\eta_u(\zeta^a)|\cos\bigl(\pi\Delta_u(a)+2\pi aj/M\bigr)$: the class
+enters through the moduli $|\eta_u(\zeta^a)|$ and through the sieve errors $\Delta_u(a)$, and both
+depend on $a$ only through its residues modulo the primes of $M$.
+
+\begin{corollary}[Equal signs force a large column]\label{cor:colsign}
+Let $u$ be a positive integer prime to $M$ such that $N(a,ua]$ has the same parity for all
+$0<a<M$ prime to $M$. Then $\varphi\le|C_{j_0}(M,u)|=\sum_\omega|\eta_u(\omega)|$, with equality only
+if $\eta_u$ is a root of unity. So if moreover $\eta_u$ is not a root of unity, then $\Phi_{Mt}$ is
+not flat for every prime $t$ with $M<t$ and $t\equiv u\pmod M$.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:colreal}, $|C_{j_0}|=\sum_\omega|\eta_u(\omega)|$. The product of the moduli is $1$, so
+the sum is at least $\varphi$, with equality only if every conjugate of the algebraic integer
+$\eta_u$ has modulus $1$; by Kronecker's theorem $\eta_u$ is then a root of unity. Otherwise
+Corollary~\ref{cor:columns} applies.
+\end{proof}
+
+In general $C_{j_0}$ is the difference of the two parts of $\sum_\omega|\eta_u(\omega)|$ with even and
+odd $N(a,ua]$, and $\varphi<\sum_\omega|\eta_u(\omega)|$ whenever $\eta_u$ is not a root of unity. So
+what a proof of non-flatness by column sums has to exclude is a near-cancellation between these
+two parts, in the centre column and in every shifted one.
+
 \begin{remark}[How far the test reaches in computation]\label{rem:colreach}
 We have no proof that some $|C_j|$ exceeds $\varphi$ for any class. The computations
 (\texttt{code/column\_check.py}) show the following; classes are counted up to sign.
@@ -119,6 +183,9 @@ $1.064$ and $1.043$.
 for $3\cdot5\cdot29\cdot1741$, and $1.076$ and $1.022$ for $3\cdot5\cdot59\cdot3539$. For
 $3\cdot11\cdot67\cdot4421$ they are $0.953$ and $1.018$: there the test does not decide the
 class of $2$.
+\item \emph{The centre column alone.} $\varphi<|C_{j_0}|$ holds for $420$ of the $478$ units
+$u\ne\pm1$ of $M=1155$ and for $444$ of the $574$ of $M=1365$; for three primes the share is
+smaller ($14$ of $46$ for $M=105$, $86$ of $222$ for $M=435$).
 \item \emph{Three primes.} The test fails for a few classes: $u=2,7$ for $M=15$; $u=2,5,10$ for
 $M=21$; $u=2,12,17$ for $M=35$; $u=52$ for $M=105$; $u=82$ for $M=165$; $u=192$ for $M=385$;
 $u=2,31$ for $M=435$; $u=2,29$ for $M=465$; and for no class of $M=231$.

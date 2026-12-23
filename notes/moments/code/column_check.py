@@ -8,7 +8,10 @@ Part 1 (exact integers, every unit u of each small base M):
   5. for u = 1 and u = -1 the largest |C_j| is exactly phi (Ramanujan sums);
   6. u * eta = product over e | u, e > 1 of Phi_{Me}(zeta), checked for u = 2;
   7. for some primes t > M the column sums are sums of phi coefficients of Phi_{Mt}, one from
-     each row, read from the true coefficients.
+     each row, read from the true coefficients;
+  8. the real form: eta(zeta^a) = (-1)^N |eta(zeta^a)| zeta^(a (u-1) phi / 2), N the number of
+     integers in (a, ua] prime to M, for the representatives u and u + M of the class, the sine
+     product for |eta|, and the centre column C_{j0} = sum_a (-1)^N |eta(zeta^a)|.
 Part 2 (observation, not a theorem): for which classes some |C_j| exceeds phi.
   Every class other than 1 and -1 for the four-prime bases listed; with --long also a sample of
   the classes of the flat base 3*5*31*929 and the classes 2 and 1/2 of other tower bases.
@@ -72,7 +75,9 @@ def exact(M, primes=()):
     g = np.zeros(M, dtype=np.int64); g[:len(psi)] = -psi
     a, unit, val = psi_values(M)
     idx = np.arange(M)
-    missed = []
+    coprime = np.cumsum([gcd(y, M) == 1 for y in range(M)])
+    count = lambda x: (x // M) * phi + int(coprime[x % M])     # integers in [1, x] prime to M
+    missed = []; centre_wins = 0
     for u in [j for j in range(1, M) if gcd(j, M) == 1]:
         V = np.zeros(M, dtype=np.int64); C = np.zeros(M, dtype=np.int64)
         L = np.zeros(M, dtype=np.int64)
@@ -96,6 +101,21 @@ def exact(M, primes=()):
         if u == 2:                                           # 6
             z = np.exp(2j * pi * a[unit] / M)
             assert np.allclose(2 * eta[unit], np.polyval(Phi[::-1].astype(float), -z), atol=1e-7)
+        A = a[unit]; mod = np.abs(eta[unit])                 # 8
+        sines = np.ones(len(A))
+        for n in range(2, M + 1):
+            if M % n == 0 and mobius(n):
+                sines *= np.abs(np.sin(pi * u * A / n) / np.sin(pi * A / n)) ** mobius(n)
+        assert np.allclose(sines, mod, rtol=1e-7)
+        for rep in (u, u + M):
+            N = np.array([count(rep * int(x)) - count(int(x)) for x in A])
+            sign = 1 - 2 * (N % 2)
+            z = np.exp(2j * pi * ((A * ((rep - 1) * phi // 2)) % M) / M)
+            assert np.allclose(eta[unit], sign * mod * z, atol=1e-7 * max(1.0, mod.max()))
+            j0 = ((rep - 1) * phi // 2) % M
+            centre = float((sign * mod).sum())
+            assert abs(centre - C[j0]) < 1e-6 * max(1.0, abs(centre))
+        if u not in (1, M - 1) and abs(C[j0]) > phi: centre_wins += 1
         for t in primes:                                     # 7
             if t % M != u: continue
             c = phi_coefficients(M * t, phi * (t - 1))
@@ -106,7 +126,8 @@ def exact(M, primes=()):
                     if m < len(c): s += int(c[m])
                 assert s == C[j], (M, t, j)
     print(f"M = {M:5d}  phi = {phi:4d}  identities hold for every unit"
-          f"  classes up to sign with every |C_j| <= phi, other than 1: {missed}")
+          f"  classes up to sign with every |C_j| <= phi, other than 1: {missed}"
+          f"  centre column above phi for {centre_wins} of {phi - 2} units")
 
 
 def reach(M, classes=None, label=""):
@@ -129,7 +150,7 @@ if __name__ == "__main__":
     exact(21, primes=(23, 29, 31))
     exact(35, primes=(37, 41))
     exact(105, primes=(107, 109, 113))
-    for M in (165, 231, 385, 435, 465, 1155):
+    for M in (165, 231, 385, 435, 465, 1155, 1365):
         exact(M)
     print("-- observation: every class other than 1, -1")
     for M in (1155, 1365, 1785, 2145, 3003, 3045, 5005, 5115):
