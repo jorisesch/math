@@ -63,11 +63,12 @@ are settled on every base pqr, for every fourth prime s, when gd < s and 3r ≤ 
 `thm:idemcols`, Lemma `lem:signwitness`, PR 91). Evidence: the ratio is at least 1.2 on four
 bases at every residue that is not idempotent.
 
-**B1 through columns: the exact form (W2, evidence).** Case I without A2′(b) asks: for
-pqrs < t, a column of the base M = pqrs in the class u = t mod M exceeds φ(M), unless
-t ≡ ±1 mod M (PmOne). As stated this is **false**: on 3·11·67·4421 the class u = 2 has
-max_j |C_j(M, 2)| / φ(M) = 0.953 (notes/moments, Remark `rem:colreach`). The form the data
-supports is
+**B1 through columns: what the column test reaches (W2, evidence).** One route for Case I
+without A2′(b): for pqrs < t, show that a column of the base M = pqrs in the class u = t mod M
+exceeds φ(M), unless t ≡ ±1 mod M (PmOne). The column test alone does not prove B1: on
+3·11·67·4421 (p = 3, outside B1's 5 ≤ p) the class u = 2 has max_j |C_j(M, 2)| / φ(M) = 0.953
+(notes/moments, Remark `rem:colreach`). That shows the test misses the class, not that any
+Φ_pqrst is flat. The column statement the data supports is
 - **B1-col.** For primes p < q < r < s, M = pqrs, and every unit u mod M other than ±1, ±2,
   ±1/2: φ(M) < max_j |C_j(M, u)|, hence Φ_Mt is not flat for every prime t > M with t ≡ u.
 
@@ -78,7 +79,9 @@ other tools: "last prime ±2" (paper, q ≢ 1 mod p) covers part of ±2; nothing
 What the column identity reaches: it lifts a class only when u or 1/u has a short representative
 mod M (gw < 2s), which is Ask A; Ask B covers u ≡ ±1 mod pqr at a small angle. The long classes
 (u and 1/u both long mod M) need a third argument, for instance the real form of the diagonal
-sums (Café Galois chalkboard, sub-question (g)).
+sums (Café Galois chalkboard, sub-question (g)). So the Case I route through columns needs, besides
+B1-col: witnesses for ±2 (known for q ≢ 1 mod p), witnesses for ±1/2 (none known), and the
+argument for the long classes.
 
 **Ask C. A2′(b): every other class has height at least 3** (§4A.4). For primes
 5 ≤ p < q < r < s with pqr < s: if s ≢ ±1 mod pqr and s ≢ ±w⁻¹ mod pqr for every w with
