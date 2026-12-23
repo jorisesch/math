@@ -35,7 +35,8 @@ OpenAI (the A2 counterexample, [a2-counterexample.md](a2-counterexample.md)).
 - every other ρ except the residues listed below: 3 ≤ A(pqrs) (paper, Theorem 4A.4k, PR 93, and
   Theorem 4A.4l for ρ ≡ q mod p, PR 96). Theorems 4A.4k and 4A.4l are **Lean** for 5 ≤ p
   (`Window.three_le_height_end`, EndResidues.lean; `Window.three_le_height_l`, ResiduesQ.lean), and
-  so are cases (Q), (R), (±2) of Theorem 4A.4m (`Window.three_le_height_m`, SmallResidues.lean).
+  so are cases (Q), (R), (±2) of Theorem 4A.4m (`Window.three_le_height_m`, SmallResidues.lean) and
+  case (N) with its block condition, for 5 ≤ p (`Window.three_le_height_n`, ResiduesN.lean).
 
 What remains inside the family (open): r ≡ −ρ mod pq with ρ ≡ q mod p and ρ ≤ q/(p−1); and
 r ≡ ±ρ mod pq with 2 ≤ ρ < p and ρ ≤ q mod p.
@@ -1484,7 +1485,7 @@ $(5,211)$ (evidence). For $r\equiv-\rho$ with $(p-1)\rho\le q$ the same construc
 $J=mp+1$, $m$ least with $q<(mp-1)\rho$, $B=mp\rho$, works in most cases, but some middle term
 can fall in $(L,L+p)$ (for example $(5,211)$, $\rho=6$); that case is open.
 
-**Theorem 4A.4m (paper, small residues; Lean for (Q), (R), (±2)).** Same assumptions as Theorem 4A.4k. Then
+**Theorem 4A.4m (paper, small residues; Lean for (Q), (R), (±2), and (N) for 5 ≤ p).** Same assumptions as Theorem 4A.4k. Then
 $3\le A(pqrs)$ in each of these cases:
 
 - (Q) $r\equiv\rho$, $2\le\rho<p$, $\rho\not\equiv-q,-2q\pmod p$, $p(\rho+1)<q$;
@@ -1541,7 +1542,9 @@ $(p-1)\rho\in(L,L+p)$ is excluded by the block condition. So $S=-2$, $F_I(c)=-1$
 witnesses above. Formula (1) at $T=p+1$ is `Base.exists_coeff_Vp_lt` ($J=p+1$, branch $I<L$) and
 `Base.exists_coeff_Vp_le` ($J=p$, branch $L\le I$); (±2) uses `Base.exists_coeff_Vm` at $m=1$. In
 (R) the row $I$ is the element of the class of $(p-1)q$ in $[B-p,B)$, and the bound $I<g$ comes from
-$(\rho-2)q\ge(p-1)\rho+p-1$, which holds as $q\ge(\rho+1)p-1$. Case (N) is not in Lean.
+$(\rho-2)q\ge(p-1)\rho+p-1$, which holds as $q\ge(\rho+1)p-1$. Case (N), with the block condition
+and $5\le p$, is `Window.three_le_height_n` ([ResiduesN.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/ResiduesN.lean)):
+`Vm_n` is the witness $V_m=3$ above, at the least $m$, and `Tz_zero_of` kills the middle terms.
 
 The witnesses were checked against formula (1) on the pairs used above (evidence). In (N) the
 block condition fails, for example, when $(m-1)p\rho=q+1$, such as $(5,89)$ with $\rho=9$; that
