@@ -783,6 +783,57 @@ with $j'-j<p$, so these rows give a coefficient 3 only for $s$ whose multiples $
 $1\le h<p$, come that close to $r\mathbb Z$. The general $s<m$ needs the deeper rows as in §4A.2.
 Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le A(pqrs)$.
 
+## 4B. Case III: lone coefficients far below the box bound (W3)
+
+Nothing in this section closes a lemma; it records where the lone-monomial method of
+`ParentLone.lean` loses most of its strength, and what a proof would have to show.
+
+**What Lean already has.** `coeff_parent_lone` needs only a *lone coefficient*: if $v$ is a
+prime with $v \nmid N$ and $e$ is the only index in its class modulo $v$ where $\psi_N$ is
+nonzero, then $\psi_N(e)\,a_N(i) = c(e+vi-N) - c(e+vi)$ for every $i$, where $c$ are the
+coefficients of $\Phi_{Nv}$; so a flat $\Phi_{Nv}$ gives $A(N)\le 2$ (Lean). The box corner of
+`exists_lone` is only one way to find such an $e$, and it needs $n!\prod\deg f_k < v$, which
+is never below $D=\varphi(m)$ (paper, remark in parentslone.tex).
+
+**The two questions in Case III.** Take $N=ms$, $v=t$ (forward) and $N=mt$, $v=s$
+(reverse). Since $\psi_{mu}=\Phi_m(X)\,\psi_m(X^u)$ and $D<u$ for $m<u$, the nonzero
+coefficients of $\psi_{mu}$ are the products $a_m(i)\psi_m(j)$ at the distinct places
+$i+ju$, with $(i,j)$ in $S=\operatorname{supp}\Phi_m\times\operatorname{supp}\psi_m$. So the
+reverse question asks whether $i+j\tau \bmod s$, $\tau = t \bmod s$, takes some value only
+once on $S$ (it depends on $t$ only through $\tau$), and the forward question asks the same
+for $i+js \bmod t$. A yes to both gives $A(ms)\le2$ and $A(mt)\le2$ for a flat
+$\Phi_{mst}$, hence $s,t\equiv\pm1 \pmod m$ by A2, and A4 then excludes the pair.
+
+**Evidence (2026-12-23).** For each base, the largest prime $s$ for which some case has no
+lone coefficient (reverse: every residue $\tau$; forward: every prime $t$ with
+$s<t\le\deg\psi_{ms}$):
+
+| $m$ | $D$ | $E$ | $2DE$ | reverse, last failing $s$ | forward, last failing $s$ |
+| --- | --- | --- | --- | --- | --- |
+| 105 | 48 | 57 | 5472 | 239 (2.3m) | 223 (2.1m) |
+| 165 | 80 | 85 | 13600 | 743 (4.5m) | 617 (3.7m), every second $s$ |
+| 195 | 96 | 99 | 19008 | 661 (3.4m), every second $s$ | |
+| 231 | 120 | 111 | 26640 | 509 (2.2m), every second $s$ | 397 (1.7m), every third $s$ |
+
+($s$ searched up to $8m$ for the reverse question and $5m$ to $6m$ for the forward one.) With
+twelve random $t$ (reverse) and random $t$ (forward) the last failures are near $4.9m$ on
+$385$ and $5.8m$ on $455$. So on these bases the lone coefficient exists once $s$ is a few
+times $m$, while the proved bound is near $2DE$, of order $m^2$.
+
+**An explicit criterion.** Most of these lone coefficients sit at an end $i_0\in\{0,D\}$ of
+$\Phi_m$, where $a_m=1$. Using only $\operatorname{supp}\Phi_m\subseteq[0,D]$, the place
+$(i_0,j_0)$ is lone if no $j\ne j_0$ in $\operatorname{supp}\psi_m$ has
+$(j_0-j)s \bmod t$ in $[0,D]$ (for $i_0=0$), or in $\{0\}\cup[t-D,t)$ (for $i_0=D$). This
+uses only $\operatorname{supp}\psi_m$, which is explicit in letters
+($\psi_m=\Phi_{pq}(X)\,(1+X^r+\dots+X^{(p-1)r})\,(X^{qr}-1)$ and Lam–Leung for $\Phi_{pq}$).
+Evidence: it finds a lone coefficient for 98–100% of $t$ (all $t$ on $105$ with $s=1009$);
+its failures sit at $t<2.7s$ (for $s>2m$) and at larger $t$ for $s$ near $m$ (up to $14s$ on $385$), so
+neither "$3s<t$" nor any other bound on $t/s$ alone suffices.
+
+**What a proof needs.** A letters bound $s_0(m)$, of order $m$, such that for primes
+$s_0(m)<s<t$ both questions have a lone coefficient. With A2 and A4 that removes Case III
+above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's range.
+
 ## 5. How to contribute
 
 - Claim one ledger lemma at a time and say which route you use.
@@ -803,14 +854,14 @@ Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le 
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
 | A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
-| A3 (p = 3) | open | later | |
+| A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
 | SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
 | T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
-| Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs | W3 | Spine.lean `flat_case_three'` |
+| Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs. Evidence: lone coefficients exist on 105, 165, 195, 231 once s is above 2m to 5m (both directions, every t), against the box bound near 2DE; letters bound s₀(m) open | W3 | Spine.lean `flat_case_three'`, §4B |
 
 Workstreams: W1 four primes (A2, A2low, P2→1, C6), W2 five primes from the ±1 slice outward
 (A4, T5), W3 the spine and parents in Lean (R0, R5, Case III).
