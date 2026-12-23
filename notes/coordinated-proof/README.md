@@ -88,8 +88,10 @@ C_j(ns, u) = s·Σ_{i ≡ wj mod s} b_i·C_{(wj − i)(ws)⁻¹}(n, u) − w·c_
 B_w alone mod s. Since |C_j(N, u)| ≤ φ(N)·A(Nt) for a prime N < t in class u, the case n = pqr,
 K = 1 proves Φ_pqrst non-flat for every such t: an infinite family inside T5.
 
-**On the ±1 slice** (paper, checked for both signs): for u ≡ ±1 mod n and w = u⁻¹ mod ns,
-C(J) = Σ_i b_i·c_ns(J − i), so the column depends only on B_w and Ramanujan sums.
+**On the ±1 slice** (paper, [PR 74](https://github.com/jorisesch/math/pull/74)).
+For $u\equiv1\pmod n$ put $J=wj$. Then $C_j(ns,u)=\sum_i b_i c_{ns}(J-i)$.
+For $u\equiv-1\pmod n$ first use $C_j(ns,-u)=-C_{j+u\varphi(ns)}(ns,u)$
+and take the inverse of the reflected class in the convolution.
 
 **Open question:** does the column at level ns exceed φ(ns) when several terms of B_w overlap
 mod s, that is past g(w + 1) < 2s? Evidence so far says yes and more: on n = 105, s = 211 and
@@ -97,6 +99,99 @@ n = 231, s = 461 every class except ±1 has a column above φ(ns), including the
 u ≡ ±1 mod n where the lower column is blind; with n a product of two primes some classes stay
 blind (for example w = n + 1). The lemma T5 needs, in letters: for n = pqr, s ≡ ±1 mod n and
 u ≢ ±1 mod ns, some column exceeds φ(ns). It must exclude u ≡ ±2 and ±1/2, where the column can stay below φ(ns) (evidence). The column test only reaches pqrs < t.
+
+### 4.1. The first overlaps (R4, W2)
+
+**Draft for review**, a model of OpenAI. Take $n=m=pqr$, $5\le p$, and now use
+$g=\varphi(pq)$ as in the introduction, so $D=(r-1)g$. Write $L_N(u)=\max_j|C_j(N,u)|$.
+For $s\equiv\pm1\pmod m$, $w=u^{-1}\bmod ms$ in $[1,ms)$ and integer $1\le K$, the claim is
+
+$
+rgw<3s,\qquad KD<L_m(u)\quad\Longrightarrow\quad KD(s-1)<L_{ms}(u).
+$
+
+This reaches part of $2s\le G=D(w-1)<3s$, where no term is isolated by degree.
+The hypothesis on $L_m$ excludes $u\equiv\pm1\pmod m$. The next subsection treats
+some of those classes by exhibiting a coefficient.
+
+**Argument to check.** Suppose the conclusion fails. Off $wj\equiv\tau\pmod m$,
+the sum multiplying $s$ in §4 has magnitude at most $KD$ by integrality,
+$4|c_m(wj-\tau)|\le D$ and $wD<3s$. For $w=1$ the premise fails, and for $w=2,3$
+the isolated indices $0,1$ suffice since $G\le2D<s$ and $b_0=1,b_1=-1$.
+
+For $4\le w$, choose $k$ attaining the lower maximum and put
+$X_0=C_k(m,u)$, $Y=C_{k-u}(m,u)$, $Z=C_{k+u}(m,u)$. Pad $b_i$ by zeros.
+For $G-2s<i<s$, take $wj$ congruent to $i+wsk$ and $i+s+wsk$ in turn modulo $ms$.
+Except at the adjacent residues $\tau-wsk,\tau-wsk-s$ modulo $m$, this gives
+
+$
+|b_i X_0+b_{i+s}Y|<|X_0|,\qquad |b_{i+s}X_0+b_i Z|<|X_0|.
+$
+
+The first forces $|b_i|\le |b_{i+s}|$ and the second the reverse. Since one of
+$|X_0+Y|,|X_0-Y|$ is at least $|X_0|$, one fixed sign $\epsilon$ gives
+$f_i=b_i+\epsilon b_{i+s}=0$ throughout the interval except at the two residues.
+
+Set $a=\min(r,w)$, $b=\max(r,w)$, $P=\Phi_{pq}$, $F=P(X^a)/P(X)$ and $h=(a-1)g$.
+Then $B_w F=F(X^b)$, $G=(b-1)h$ and $h+1<m$. Truncate $f$ to the indicated
+interval. On $J=[G-2s+1+h,s-1]$ the product $Ff$ agrees with
+$(1+\epsilon X^{-s})F(X^b)$, supported on two distinct residues modulo $b$.
+
+There are at least $bg+2q$ places in $J$. Indeed $3s-rgw$ is positive and
+congruent to $\pm3$ modulo $2r$. Equality to $3$ would give $s\equiv1\pmod m$
+and hence $q\mid rgw$, impossible. Thus $2q+1\le2r-3\le3s-rgw$.
+After trimming $q$ places at both ends, the interval contains zero or lies in
+$[0,bh]$. It meets the support of $F(X^b)$ since gaps in $F$ are at most $g$.
+A longer gap would split $PF=P(X^a)$ into disjoint ordered products, making a
+proper nonzero prefix of $P$ vanish at a primitive $pq$-th root raised to $a$.
+
+At this hit a single pair $X^c(\alpha+\beta X)F$ contributes, since pairs are
+spaced by $m$. Its first or last $q+1$ positions lie in $J$ since $h+2\le |J|$.
+Reverse by reciprocity if necessary. If $\alpha+\beta\ne0$, offsets $1,2,3$
+are nonzero since $F$ begins with four ones. Otherwise offsets $0,p,\min(a,q)$
+are nonzero by $(1-X)F=(1-X^p)(1-X^q)P(X^a)/(1-X^{pq})$ and $\gcd(a,pq)=1$.
+These are three distinct residues since $q<b$, a contradiction.
+
+### 4.2. A direct coefficient across the whole interval (A4, R3, W2)
+
+**Draft for review**, a model of OpenAI, Café Galois line 578. Allow $3\le p$.
+Write $s\equiv x$, $t\equiv y\pmod m$ with $x,y\in\{1,-1\}$, and $\delta=xy$.
+Here $w_s$ is the least positive inverse of $t$ modulo $s$. Set $U=w_s$
+for $\delta=1$ and $U=s-w_s$ otherwise. Assume $1<U$ and $U\equiv x\pmod m$.
+
+| Signs | Earlier residues of $w_s$ modulo $m$ in [wraps.tex](../quinary-not-flat/wraps.tex), $5\le p$ | Direct coefficient, $3\le p$ |
+| --- | --- | --- |
+| $x=y$ | $0,2x$ | $x$ |
+| $x=-y$ | $x,-x$ | $0$ |
+
+The excluded endpoint $U=1$ under the congruence gives $t\equiv\delta\pmod{ms}$
+and is covered by PmOne. There is no further bound on $U/s$ or on the spacing of
+$t$. In particular this argument applies also when $s<t<ms$.
+
+**Proof to check.** Write $Ut-Vs=\delta$, $c_1=m$, $c_{-1}=D$,
+$I=U-c_x$, $J=t-V-c_y$, $B=D(1-\delta)/2$. Then
+
+$
+[X^{B+It+Js}]\Phi_{mst}=2\delta .
+$
+
+Indeed $0<V<t$, $V\equiv s-U\equiv0\pmod m$ and $t-V\equiv y\pmod m$.
+Thus $c_x\le\min(U,s-U)$ and $c_y\le\min(V,t-V)$. The degree is
+$st+B+\delta-c_xt-c_ys<st$. Put $A=\Phi_m$ and use the periodic coefficients
+$h_i$ of $H=(1-X^m)/A$ padded to length $m$. In
+$A(X)A(X^{st})/(A(X^s)A(X^t))$, taking $B+\delta e$ from $A$ has weight
+$a_e$ by reciprocity and leaves indices $I-eU+zs,J+eV-zt$ in the reciprocal
+series. Nonnegativity forces $0\le z\le e\le D$.
+
+For $\xi=\pm1$, the list $h_{\xi-c_\xi-\xi k}$ for $0\le k\le D$ is
+$(-\xi,\xi,0,\ldots,0)$ by $h_0=1,h_1=-1$, the zero gap and
+$h_{E-i}=-h_i$. Apply this with $(\xi,k)=(x,e-z),(y,z)$.
+The pairs $(e-z,z)=(1,0),(0,1)$ have a negative index. The pairs $(0,0),(1,1)$
+both survive. The latter has indices $s-U-c_x,V-c_y$. Since $A$ starts with
+$1+X+X^2$ for three odd primes, $a_0=a_2=1$ and each contributes $\delta$.
+
+**Evidence.** Standalone Galileo and the café checked one coefficient for each
+sign pair in line 578. Independent review and a Lean proof are still needed.
 
 ## 5. How to contribute
 
@@ -119,9 +214,9 @@ u ≢ ±1 mod ns, some column exceeds φ(ns). It must exclude u ≡ ±2 and ±1/
 | A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
 | A2low | open | W1, W3 | |
 | A3 (p = 3) | open | later | |
-| A4 | open; column route reduced to one convolution inequality on the ±1 classes (evidence, no proof); s < t < pqrs still needs R3 | W2 | |
-| T5 | open; lifting theorem gives an infinite family; column route reduced to one convolution inequality on the ±1 classes (evidence, no proof); the column lemma must exclude u ≡ ±2, ±1/2 | W2 | §4 |
-| Lifting theorem | paper, checked; overlap case open | W2 | §4; notes/moments §13 (PR 74, open) |
+| A4 | open. Direct coefficient for a third inverse residue per sign pair, including s < t < pqrs (draft for review) | W2 | §4.2 |
+| T5 | open. The lift gives an infinite family. The full convolution inequality on the ±1 slice remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.2 |
+| Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open; one-block analysis gives no contradiction | W1 | |
 | C6 (four primes) | open | W1 | |
 | Case III | no spine | W3 | |
