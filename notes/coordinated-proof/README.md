@@ -65,7 +65,7 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 | R0 | the spine | Lean reduction with the lemmas as hypotheses | Lean (PR 72, merged) |
 | R1 | A2 | large ratio height of u mod r forces column energy above 4φ(m)² | **refuted** (paper, a model of OpenAI): for fixed 5 ≤ p < q there are infinitely many r and inverse classes u, w mod pqr with ratio height going to infinity and energy o(φ(pqr)²), namely w small against r, where E(u) = O(rw) |
 | R2 | A2 | explicit witnesses of size 3 for the classes energy cannot see | redesigned: first the classes u ≡ 1/w mod pqr with w ≡ 1 mod pq, where no column can certify height 3 |
-| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | high priority; needed for s < t < pqrs, which columns cannot reach |
+| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.4 for SignStrip and the first wrap. |
 | R4 | T5 | lifting of column sums from base n to base ns | **promoted**, see §4 |
 | R5 | Case III, A2low | lone monomials below the thresholds | first part in Lean (PR 72); next: lower thresholds |
 | R6 | A2 via P2→1 | a parent coefficient ±2 next to a flat child | started: one block of the child gives no contradiction (the forced pattern extends by an n-periodic correction), so a proof must use two blocks or the whole walk |
@@ -73,6 +73,24 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 **Dead, do not restart:** R1 as stated; mean square or energy alone; sup norm and values on the
 unit circle; Kronecker-type caps on conjugates; weight mod 2; one-frequency tests; residue
 families one at a time; computations on fixed bases presented as progress.
+
+### W2 handoff for A4 and T5
+
+**A4 and T5 remain open.** For $m=pqr$ and $s\equiv x\pmod m$ with $x=\pm1$,
+choose the test according to the information available about $t$.
+
+| Available information | What to try | What it gives |
+| --- | --- | --- |
+| $ms<t$ and $D<L_m(t)$ | R4, §§4–4.1 | Lift the lower column. The first overlap is a draft for review. |
+| $ms<t$ and $t\equiv y=\pm1\pmod m$ | The last argument in §4.1 | An exact column in a restricted range, even though $L_m(t)=D$. |
+| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.3 | A coefficient directly, including when $t<ms$. See §4.4 for the Lean handoff. |
+
+**Keep the two inverses separate.** The column calculation uses $w=t^{-1}\bmod ms$.
+For the direct coefficient, first take $w_s=t^{-1}\bmod s$ in $[1,s)$.
+Use $U=w_s$ for equal signs and $U=s-w_s$ for opposite signs. Test
+$\lambda=xU\bmod m$. In the matching-sign case $1<w<s$ implies $U=w$ and
+$\lambda=1$. Section 4.2 removes the earlier size bound for **non-flatness**
+there. The exact column value in §4.1 still has its own hypotheses.
 
 ## 4. The lifting theorem (R4)
 
@@ -111,8 +129,8 @@ rgw<3s,\qquad KD<L_m(u)\quad\Longrightarrow\quad KD(s-1)<L_{ms}(u).
 $$
 
 This reaches part of $2s\le G=D(w-1)<3s$, where no term is isolated by degree.
-The hypothesis on $L_m$ excludes $u\equiv\pm1\pmod m$. The next subsection treats
-some of those classes by exhibiting a coefficient.
+The hypothesis on $L_m$ excludes $u\equiv\pm1\pmod m$. The last argument of
+this subsection treats some of those classes directly.
 
 **Argument to check.** Suppose the conclusion fails. Off $wj\equiv\tau\pmod m$,
 the sum multiplying $s$ in §4 has magnitude at most $KD$ by integrality,
@@ -151,6 +169,32 @@ Reverse by reciprocity if necessary. If $\alpha+\beta\ne0$, offsets $1,2,3$
 are nonzero since $F$ begins with four ones. Otherwise offsets $0,p,\min(a,q)$
 are nonzero by $(1-X)F=(1-X^p)(1-X^q)P(X^a)/(1-X^{pq})$ and $\gcd(a,pq)=1$.
 These are three distinct residues since $q<b$, a contradiction.
+
+**When the lower column is exactly at the threshold** (R4, draft for review,
+a model of OpenAI). Keep $5\le p$. Write $s\equiv x$, $u\equiv y\pmod m$
+with $x,y\in\{1,-1\}$, and put $d=p+q$. Then $L_m(u)=D$, but
+
+$$
+1<w,\quad(q+5)w\le s,\quad (x=y\ \text{or}\ G<ds)
+\quad\Longrightarrow\quad C_J(ms,u)=sD+w\quad\text{for some }J.
+$$
+
+Here is a way to reconstruct $J$. Let $A=\Phi_m$, $A_l$ its prefix through degree
+$l$, and $H=(1-X^m)/A$. Choose $j\in\{1,2,3\}$ with $p\nmid q+j$ and $q+j\ne r$,
+and put $k=p-j-1$. Each exclusion costs at most one choice. Below $pq$,
+$H/(1-X)$ counts representations by $p,q,r$. There is one at $d$ and none
+at $q+j$. Since $A_k=1+\cdots+X^k$, this gives $[X^d]HA_k=1$.
+
+Put $e=E(1-y)/2$ and $i=kw+e+y(d-k)$. Since $m-1\le w$ and
+$E=g+r(p+q-1)$, we have $kw\le i<(k+1)w<s$. For $0\le v\le G$ set
+$l=\lfloor v/w\rfloor$. Expanding $B_w=A(X^w)H/(1-X^m)$ and using
+$H(X^{-1})=-X^{-E}H(X)$ gives $b_v=y[X^{[y(v-e)]_m}]HA_l$, where brackets
+in the exponent denote the least residue. Thus $b_i=y$. At $v=i+as\le G$
+with $1\le a$, the requested degree is $d+xya$. It is positive by the sign
+or degree condition and at most $d+a\le k+a(q+5)\le l$. Here $HA_l$ agrees
+with $1-X^m$, so every later term vanishes. Take $wJ\equiv i+wse\pmod{ms}$.
+Then $C_e(m,u)=yD$ and $wJ-\tau\equiv yd\pmod m$. Since $\gcd(d,m)=1$,
+the correction in §4 is $-w c_m(yd)=w$. This gives the stated column.
 
 ### 4.2. A direct coefficient across the whole interval (A4, R3, W2)
 
@@ -275,10 +319,52 @@ modulo $X^{p+1}$ and $AH=1-X^m$.
 Both triples are admissible by $k-1\le K$ and the definition of $\beta$.
 Each contributes $xy$. This proves the claim subject to review.
 
-**Remaining step.** Outside this interval the estimate on $P$ can reach $m$.
-A surviving term with $m\le P$ must also satisfy the second support condition
-on $Q$ and have the right sign to cancel the two terms. The next test is to
-impose these conditions together. A4 and T5 remain open.
+### 4.4. SignStrip review and next calculation (W2)
+
+**Lean.** In [SignStrip.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStrip.lean),
+the namespace is `Quinary.SignStrip`. The symbols `A` and `H` in the file are
+integer coefficient functions. The latter is periodic. The proof can be read in three steps.
+
+| Lemmas | What Lean verifies |
+| --- | --- |
+| `bounds`, `hits` | Every admissible triple satisfies the index bounds. Both proposed triples are admissible, including the case $\beta=1$. |
+| `noNegativeSum`, `isolate`, `coefficient` | The support restrictions leave only $(0,0,k-1)$ and $(1,p-3,0)$. Each contributes $xy$ after orientation. |
+| `signStrip`, `oriented`, `rawSum` | The sum at the original reciprocal indices equals $2xy$ under the stated hypotheses. |
+
+To check from `lean/` run `lake env lean Math/NumberTheory/Cyclotomic/Quinary/SignStrip.lean`.
+The axiom check for `Quinary.SignStrip.rawSum` gives only `propext`, `Classical.choice`
+and `Quot.sound`.
+
+**Remaining formalization.** Instantiate `Choices` from the primes and the two
+cases for $\beta$. Derive `Edge`, `front`, periodicity and reversal from
+$\Phi_m$ and $H$. Construct the finite set `S` of exactly the `Admissible`
+triples and prove that the coefficient at $N$ is the sum in `rawSum`.
+Finally transport the result to $\lambda=2+k$ by swapping $s,t$. This would
+formalize the interval in §4.3. The full `A4` hypothesis in
+[Spine.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean) would still remain.
+
+**First wrap to investigate** (draft calculation, a model of OpenAI).
+Keep $1\le k\le p-3$ and the construction for $\lambda=-k$, but allow
+$\Delta=(k+2)(E+p-2)-m$ to be nonnegative. The terms with $P<m$ still
+give the same two contributions. Let $W$ be the sum of $a_e a_c h_P h_Q$
+over admissible triples with $m\le P$. The coefficient is $xy(2+W)$,
+so **flatness requires $W\in\{-3,-2,-1\}$** at this degree.
+
+For each extra nonzero term write $P=jm+u$ with $1\le j$ and $0\le u\le E$.
+Set $T=P+Q=E+p-1-e-c$ and $d=K+e-c-z$. Both are nonnegative by the
+bounds preceding the estimate on $P$. Since $T<m$ and $2E<m$ for $5\le p$,
+the two least residues add to $T$, so $0\le T-u\le E$.
+Substituting $z=K+e-c-d$ and $e=E+p-1-c-T$ in $P=jm+u$ gives
+
+$$
+\Delta=(j-1)m+u+(k+1)T+(k+2)c+\beta+d.
+$$
+
+In the first range $0\le\Delta<m$, only $j=1$ is possible. This restricts
+the extra terms to $(k+1)T\le\Delta$ and $(k+2)c\le\Delta$. The next step
+is to use the signs of $a_e a_c h_u h_{T-u}$ over that range to rule out
+the three values of $W$, or to find where this particular coefficient fails.
+A failure at one degree would leave other coefficients to check.
 
 ## 5. How to contribute
 
@@ -301,8 +387,9 @@ impose these conditions together. A4 and T5 remain open.
 | A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
 | A2low | open | W1, W3 | |
 | A3 (p = 3) | open | later | |
-| A4 | open. An interval of inverse residues including s < t < pqrs (draft for review). Lean checks the conditional finite sum. | W2 | §§4.2–4.3 |
-| T5 | open. The lift gives an infinite family. The full convolution inequality on the ±1 slice remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
+| A4 | open. Interval of inverse residues in draft, including s < t < pqrs. Cancellation in the first wrap remains unresolved. | W2 | §§4.2–4.4 |
+| SignStrip | Lean checks the conditional finite sum. Deriving it from the cyclotomic coefficient remains open. | W2 | [§4.4](#44-signstrip-review-and-next-calculation-w2) |
+| T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open; one-block analysis gives no contradiction | W1 | |
 | C6 (four primes) | open | W1 | |
