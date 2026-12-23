@@ -83,6 +83,10 @@ the square of the height-two class list, ideally the pairs from ±1 and ±1/w on
 two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the reduction
 (PmOne) that the conjecture is equivalent to "a flat Φ_pqrst has t ≡ ±1 mod pqrs" (not proved). Not yet stated precisely; a sharp
 statement is itself welcome.
+Known (paper, §4A.6): the corner test (Lemma 4A.6a) excludes a pair as soon as one row has
+α = c in one parent and β ∉ {0, −c} in the other (or α = 2c in one parent); each class 1/w has
+rows with α = c, k = qw + b (Proposition 4A.6b). Open: a row common to two classes 1/w, 1/w′
+(it needs J ≥ 1 in formula (1)).
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -1625,6 +1629,61 @@ $J\le g$, $1\le I\le g$, $L\le g$ ($L<I$ or $1\le J$) and any residues $B$, $T$ 
 coefficient of $\Phi_{pqrs}$ (take $B=(I-1)w+\beta$, $k=Jr+B-Lw$ and $N=sk+y$ with
 $wN\equiv Tr+B$). So the "only if" half of A2′(a) is a finite statement about $\Phi_{pq}$ and
 $\psi_{pq}$: a choice with $|F\cdot F-\chi\cdot S|\ge3$ is at once a Lean proof of height at least 3.
+
+### 4A.6. Ask F: a corner test for a pair of classes (paper)
+
+Notation as in §4A.4: $m=pqr$, $g=\varphi(pq)$, $D=\varphi(m)$, $E=m-D$, $b_e=[X^e]\Phi_{pq}$,
+$\chi=\tilde\psi$, $B(z)=[z\in p\mathbf N+q\mathbf N]$, $\tau=q\bmod p$. Write
+$\psi(i)=[X^i](X^m-1)/\Phi_m$ (the `psi` of Lean), so $\psi(i)\in\{0,\pm1\}$ for $i\le E$, and
+$a_m(k)=[X^k]\Phi_m$.
+
+**Lemma 4A.6a (corner test).** Let $s<t$ be primes not dividing $m$ with $D<s$ and the spacing
+hypothesis of `four_corners` (Quinary/Corner.lean). Take a row $k$ and columns $i,j\le E$ with
+$\psi(i),\psi(j)\ne0$, put $c=a_m(k)$ and
+$$\alpha=\psi(i)\,[X^{sk+i}]\Phi_{ms},\qquad \beta=\psi(j)\,[X^{tk+j}]\Phi_{mt}.$$
+If $\Phi_{mst}$ is flat then $|\alpha-\beta|\le2$ and $|\alpha+\beta+c|\le2$.
+
+*Proof.* With $x=\psi(i)$, $y=\psi(j)$ and $f$ the coefficients of $\Phi_{mst}$ at $N=kst+it+js$,
+`four_corners` gives $f(N)-f(N-ms)=U=-xy\alpha$, $f(N)-f(N-mt)=V=-xy\beta$ and
+$f(N-mt)-f(N-ms-mt)=U-W$ with $W=cxy$ (as $x^2=y^2=1$). So $f(N-ms)=f(N)-U$,
+$f(N-mt)=f(N)-V$ and $f(N-ms-mt)=f(N)-U-V+W$. Flat gives $|U-V|\le2$ (second minus third) and
+$|U+V-W|\le2$ (first minus fourth), and $|xy|=1$. ∎
+
+Consequences, each for every $t$ with the spacing hypothesis: (i) $\alpha=2c\ne0$ in one parent
+alone already contradicts flatness (no $\beta$ meets both bounds); (ii) so does a $\pm2$ in both
+parents in the same row (equal signs: $|\alpha+\beta+c|\ge3$; opposite signs: $|\alpha-\beta|=4$);
+(iii) if $\alpha=c\ne0$, flatness forces $\beta\in\{0,-c\}$ at every column $j$ of row $k$.
+So a row where one parent has $\alpha=c$ and the other has some $\beta\notin\{0,-c\}$ (for example
+$\alpha=\beta=c$, which gives $U+V-W=-3cxy$) excludes the pair $(s\bmod m,\,t\bmod m)$.
+
+**Proposition 4A.6b (a row with $\alpha=c$ in the class $1/w$).** Let $3\le p<q<r$ be primes,
+$w\equiv1\pmod{pq}$, $2\le w$, $gw<r$, and $s\equiv w^{-1}\pmod m$ a prime with $m<s$. For
+$1\le b\le p-1$ with $b\ne p-\tau$ and $k=qw+b$:
+$$[X^{sk}]\Phi_{ms}=1=-a_m(k),$$
+so $\alpha=c=-1$ in row $k$, column $i=0$.
+
+*Proof.* Formula (1) at column $z=0$: $wz+k=k<r$, so $T=0$ and $B=k$; then
+$J=\lfloor(k-B+gw)/r\rfloor=0$, $I=\lfloor B/w\rfloor=q$ (as $b<w$) and
+$L=\max(-1,\lfloor(B-k-1)/w\rfloor)=-1\le I$. So $V=F_0(0)F_q(k)-\chi(0)S_{0,-1}(k)=F_q(q+b)$,
+since $F_0(0)=b_0\chi(0)=1$, $F_{-1}=0$ and $k\equiv q+b\pmod{pq}$ ($w\equiv1$). By Lemma 4A.4a,
+$F_q(q+b)=S_q(q+b)-S_q(b)$. Here $q<q+b<q+p$ gives $S_q(q+b)=B(q)-B(q+b-p)=1-B(q+b-p)$, and
+$1\le b<q$ gives $S_q(b)=0$. Below $q$ only multiples of $p$ lie in $p\mathbf N+q\mathbf N$, and
+$p\mid q+b-p$ only for $b=p-\tau$; so $V=1$. For $k<r$, $a_m(k)=\chi(k)=\chi(q+b)=-1$ since
+$q\le q+b<q+p$. Finally $\psi(0)=-1$. ∎
+
+**What is left for Ask F (evidence).** Proposition 4A.6b gives each height-two class $1/w$ rows of
+its own; a pair of classes $1/w$, $1/w'$ with $w<w'$ needs one row that works for both, and the
+rows $qw+b$ do not work for $w'$. In the regime $J=0$ of the second class (both $k$ and the
+column part of $w'z+k$ below $r$) the test never fires at the rows $qw+b$: when
+$\lfloor k/w'\rfloor<q$, every column has $\beta\in\{0,-c\}$ (checked for
+$(p,q)=(5,7),(5,11),(5,19),(5,29),(7,11),(7,13),(11,23)$ and every $b$). So a common row has
+$J\ge1$ in at least one class, and that two-dimensional step is the open part. Evidence that
+common rows exist: over $5\cdot19\cdot14249$ the classes $1/96$ and $1/191$ (both in the family)
+have about 2.8k and 5.6k rows with $\alpha=c$, about 1.9k of them common (the first at row
+12448); over $m=385$ every pair of classes has a common row with $\alpha=\beta=c$. Over the
+flat base $5\cdot19\cdot191$ the classes $\pm1$ have no row with $\alpha=c$, so pairs with a flat
+parent need another tool (compare thm:overlap in notes/quinary-not-flat). Pairs without the
+spacing hypothesis need the relation version there (sec:overlap).
 
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
