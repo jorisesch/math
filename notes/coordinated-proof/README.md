@@ -923,6 +923,216 @@ with $j'-j<p$, so these rows give a coefficient 3 only for $s$ whose multiples $
 $1\le h<p$, come that close to $r\mathbb Z$. The general $s<m$ needs the deeper rows as in §4A.2.
 Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le A(pqrs)$.
 
+### 4A.4. R2: a coefficient 3 above row $r$ for the classes $u\equiv1/w$ (paper)
+
+Keep the assumptions of §4A.2: $5\le p<q$, $2\le w$, $w\equiv1\pmod n$, $gw<r$,
+$u=w^{-1}\bmod m$, and put $\rho=r\bmod n$. These are the classes for which the column sums
+cannot certify height 3 (page 3 of the note behind R1). Write
+$\tilde\psi(z)=[X^{z\bmod n}]\psi_n$, so $\tilde\psi=1$ on $[q,q+p)$, $-1$ on $[0,p)$, $0$
+elsewhere modulo $n$, and define the prefix sums
+
+$$
+P_I(c)=\sum_{e\le I}b_e\,\tilde\psi(c-e)\qquad(0\le I\le g),
+$$
+
+so $P_g\equiv0$ because $\Phi_n\psi_n=X^n-1$.
+
+**Lemma 4A.4a (prefix sums, paper).** Let $B(t)=[t\in p\mathbb N+q\mathbb N]$ for $0\le t<n$ and
+$B(t)=0$ for $t<0$. For $a\in[0,n)$ put $S_I(a)=B(\min(a,I))-B(\min(a-p,I))$. Then
+$P_I(c)=S_I((c-q)\bmod n)-S_I(c\bmod n)$.
+
+*Proof.* $\Phi_n/(1-X)=(1-X^n)/((1-X^p)(1-X^q))$, so $\sum_{e\le t}b_e=B(t)$ for $t<n$. Since
+$\tilde\psi$ is the indicator of $q+[0,p)$ minus that of $[0,p)$,
+$P_I(c)=S_I(c-q)-S_I(c)$ with $S_I(a)=\sum b_e$ over $e\le I$, $e\in[a-p+1,a]$ (the indices that
+wrap below 0 land above $n-p\ge g$, where $b_e=0$). That sum is $B(\min(a,I))-B(\min(a-p,I))$. ∎
+
+**Lemma 4A.4b (reduction, paper).** Let $1\le K\le g-2$, $1\le e_0$, $0\le D$, $e_0+D\le g$,
+$0\le c_0<w$, and put $k=Kr+Dw+c_0$, $y=(q+p-1)r+e_0$, $c\equiv Kr+D+c_0+e_0\pmod n$. Then
+
+$$
+V_k(ku+y)=-\sum_{i\le K}b_i\,P_{e_0-1}(c-i\rho)\;+\;b_K\,P_{e_0+D}(c-K\rho).
+$$
+
+*Proof.* $V_k(ku+y)=\sum_{0\le j\le k}a_m(k-j)\gamma(ju+y)$. Since
+$\psi_m=\Phi_n(X)\psi_n(X^r)$ and $g<r$, $\gamma(ir+e)=-b_e\psi_n(i)$ for $0\le e\le g$ and 0 for
+$g<e<r$. A nonzero term needs $ju+y\equiv ir+e$, that is $j\equiv w(\lambda r+\delta)\pmod m$
+with $\lambda=i-(q+p-1)$ and $\delta=e-e_0\in[-e_0,g-e_0]$; as $w\equiv1\pmod n$,
+$j\equiv\lambda r+w\delta$. From $|w\delta|<r$ and $0\le j\le k<(K+1)r<m-r$ we get
+$0\le\lambda\le K+1$ (and $\delta\ge0$ when $\lambda=0$). For $1\le\lambda\le K+1\le n-p-q$ the
+index $q+p-1+\lambda$ lies in the gap of $\psi_n$, so only $j=dw$, $0\le d\le g-e_0$, survive,
+each with $\gamma=-b_{e_0+d}$ (as $\psi_n(q+p-1)=1$). Next
+$\Phi_m=\Phi_n(X^r)/\Phi_n(X)=-\Phi_n(X^r)\psi_n(X)/(1-X^n)$ gives
+$a_m(l)=-\sum_{ir\le l}b_i\tilde\psi(l-ir)$. For $d\le D$, $k-dw=Kr+(D-d)w+c_0$ with the last
+two terms in $[0,r)$, so the sum runs over $i\le K$ with $l-ir\equiv(K-i)\rho+D-d+c_0$; for
+$d>D$, $k-dw=(K-1)r+(r-(d-D)w+c_0)$ with the bracket in $[0,r)$, the sum runs over $i\le K-1$
+with the same residues. Collecting, with $e=e_0+d$,
+$V=\sum_{i\le K-1}b_i\sum_{e\ge e_0}b_e\tilde\psi(c-i\rho-e)+b_K\sum_{e_0\le e\le e_0+D}b_e\tilde\psi(c-K\rho-e)$,
+and $\sum_{e\ge e_0}=P_g-P_{e_0-1}=-P_{e_0-1}$. ∎
+
+**Theorem 4A.4c (paper).** Let $5\le p<q$, $2\le w$, $w\equiv1\pmod{pq}$, $\varphi(pq)\,w<r$, and
+let $s$ be a prime with $pqr<s$ and $sw\equiv\pm1\pmod{pqr}$. If
+
+$$
+r\equiv a-q-t\pmod{pq}\quad\text{for some } 0\le a\le p-1,\ 1\le t\le p-1,\ p\nmid q+t,
+$$
+
+then $3\le A(pqrs)$.
+
+*Proof.* For $sw\equiv1$ take $K=1$, $e_0=1$, $D=q-1$, $c_0=t$ in Lemma 4A.4b ($D\le g-1$ and
+$t<p<w$). Then $c\equiv a$, $c-\rho\equiv q+t$, and
+
+$$
+V=-P_0(a)+P_0(q+t)-P_q(q+t)=-\tilde\psi(a)+\tilde\psi(q+t)-P_q(q+t).
+$$
+
+Here $\tilde\psi(a)=-1$, $\tilde\psi(q+t)=1$, and by Lemma 4A.4a
+$P_q(q+t)=S_q(t)-S_q(q+t)=0-\bigl(B(q)-B(q+t-p)\bigr)=-1$, because $B(q)=1$ and
+$q+t-p<q$ lies in $p\mathbb N+q\mathbb N$ only if $p\mid q+t$. So $V=3$. The row is
+$k=r+(q-1)w+t\le\varphi(m)$, so $V$ is a coefficient of $\Phi_{ms}$ (walk formula, $m<s$). For
+$sw\equiv-1$ use Kaplan's reflection ($A(ms)$ depends on $s$ modulo $m$ only up to sign). ∎
+
+**Theorem 4A.4d (paper, the mirror window).** Same assumptions as Theorem 4A.4c, and in addition
+$p^2<q$. If $r\equiv q+\delta\pmod{pq}$ with $\delta\ne0$, $-(p-2)\le\delta\le p-1$, except
+$\delta=-(p-2)$ when $q\equiv-1$ and $\delta=p-1$ when $q\equiv1\pmod p$, then $3\le A(pqrs)$.
+
+*Proof.* Take $K=p$, $e_0=1$ in Lemma 4A.4b. As $p<q$, $b_0=1$, $b_1=-1$, $b_i=0$ for
+$2\le i\le p-1$ and $b_p=1$, so with $P_0=\tilde\psi$
+
+$$
+V=-\tilde\psi(c)+\tilde\psi(c-\rho)-\tilde\psi(c_3)+P_{1+D}(c_3),\qquad c_3=c-p\rho .
+$$
+
+Pick $1\le t'\le p-1$ with $p\nmid q+t'$ and $0\le a=t'-\delta\le p-1$ (possible except in the
+two excluded cases), and $c=q+t'$, so $c-\rho\equiv a$, $\tilde\psi(c)=1$, $\tilde\psi(c-\rho)=-1$,
+and $c_3\equiv q+t'-p\delta$. Since $p^2<q$ and $q(p-1)>p^2$, $p\le c_3<n$ and $c_3\notin[q,q+p)$,
+so $\tilde\psi(c_3)=0$. It remains to find $1\le I\le g$ with $P_I(c_3)=-1$; then $D=I-1$ gives
+$V=-3$ (and $c_0$ is fixed by $c$, $0\le c_0<n<w$).
+If $\delta=h>0$: $p\le c_3<q$; take $I=p\lfloor c_3/p\rfloor$, so $c_3-p<I<c_3$. By Lemma 4A.4a,
+$S_I(c_3)=B(I)-B(c_3-p)=1$, since $c_3-p<q$ is in $p\mathbb N+q\mathbb N$ only if $p\mid q+t'$;
+and $(c_3-q)\bmod n=n+c_3-q\ge I+p$, so $S_I$ there is 0. Hence $P_I(c_3)=-1$.
+If $\delta=-h<0$: $c_3=q+t'+ph$; take $I=q+ph\le g$ (as $p^2<q$, $p\ge5$). Then $c_3-p<I<c_3$,
+$S_I(c_3)=1-B(q+t'+p(h-1))=1$ (that number is $\equiv q+t'\not\equiv0,q\pmod p$ and below
+$2q$), and $S_I(c_3-q)=B(t'+ph)-B(t'+p(h-1))=[q\mid t'+ph]=0$ as $t'+ph<p^2<q$. So again
+$P_I(c_3)=-1$. ∎
+
+**Proposition 4A.4e (paper, the four-prime coefficient through the ternary one).** In
+Lemma 4A.4b let $\kappa\equiv D+c_0+e_0\pmod n$, taken in $[e_0,r)$. Then
+
+$$
+V_k(ku+y)=\sum_{e\le e_0-1}b_e\,a_m(Kr+\kappa-e)\;+\;b_K\,P_{e_0+D}(\kappa).
+$$
+
+*Proof.* For $0\le\kappa'<r$, $a_m(Kr+\kappa')=-\sum_{i\le K}b_i\tilde\psi(\kappa'+(K-i)\rho)$
+(proof of Lemma 4A.4b). With $c=\kappa+K\rho$ the double sum in Lemma 4A.4b is
+$\sum_{e\le e_0-1}b_e\sum_{i\le K}b_i\tilde\psi(\kappa-e+(K-i)\rho)=-\sum_{e\le e_0-1}b_e\,a_m(Kr+\kappa-e)$. ∎
+
+**Corollary 4A.4f (paper).** Under the assumptions of Theorem 4A.4c on $w$, $r$, $s$ (no condition
+on $r \bmod pq$): $A(pqr)\le A(pqrs)$.
+
+*Proof.* If $A(pqr)=1$ there is nothing to prove. Otherwise let $|a_m(l)|=A(pqr)\ge2$ and write
+$l=Kr+\kappa'$ with $0\le\kappa'<r$. Row $K=0$ has $a_m(l)=-\tilde\psi(l)\in\{-1,0,1\}$, and so has
+row $g-1$ by the palindrome $a_m(l)=a_m(\varphi(m)-l)$; hence $1\le K\le g-2$. Take $e_0=1$,
+$D=g-1$ (so $P_{e_0+D}=P_g=0$), $\kappa\in[1,r)$ with $\kappa\equiv\kappa'$, and $c_0<n<w$ with
+$c_0\equiv\kappa-g\pmod n$. Proposition 4A.4e gives $V=a_m(Kr+\kappa)=a_m(l)$, because within the
+band $[Kr,Kr+r)$ the coefficient depends on $\kappa \bmod n$ only. ∎
+
+So for these classes **$3\le A(pqr)$ already gives $3\le A(pqrs)$** for every residue of $r$
+modulo $pq$, and what is left of R2 for this family is the ternary bases of height 1 or 2. There
+the extra terms must do the work: with $e_0>1$ the first sum is a signed sum of differences
+$a_m(N-jp)-a_m(N-jp-1)$, each in $\{-1,0,1\}$ (neighbouring ternary coefficients differ by at most
+one, Gallot and Moree), plus the correction $b_KP_{e_0+D}(\kappa)\in\{-1,0,1\}$.
+
+**Theorem 4A.4g (paper, $r\equiv1 \pmod{pq}$, flat ternary base).** Same assumptions as
+Theorem 4A.4c on $w$, $r$, $s$, with $r\equiv1\pmod{pq}$ and $q\not\equiv\pm1\pmod p$. Then
+$3\le A(pqrs)$.
+
+*Proof.* Write $q=ap+\tau$ with $2\le\tau\le p-2$, put $E=(a+1)p=q+p-\tau$, and take in
+Lemma 4A.4b $K=q$, $e_0=E$, $D=q-p+1$, $c_0=p-1$, so that $c=2q+E$ (here $\rho=1$). The
+semigroup $S=p\mathbb N+q\mathbb N$ meets $[0,E-1]$ and $[0,q]$ in the same set
+$S_0=\{0,p,\dots,ap,q\}$, and $E-1\notin S$, $q-1\notin S$ (because $\tau\ne p-1,1$). From
+$\sum_{e\le I}b_eX^e=(1-X)\sum_{t\in S,\,t\le I}X^t+B(I)X^{I+1}$ and $(1-X)\psi_n=-(1-X^p)(1-X^q)$:
+
+$$
+\sum_{e\le E-1}b_eX^e\,\psi_n(X)=-(1-X^p)(1-X^q)S_0(X)=-G(X),\quad
+G=1-X^E-X^{q+p}-X^{2q}+X^{q+E}+X^{2q+p},
+$$
+
+and $\sum_{i\le q}b_iX^i=\sum_{j\le a}(X^{jp}-X^{jp+1})+X^q$, with $b_q=1$. All exponents below
+are less than $n$, so the double sum of Lemma 4A.4b is $-[X^c]\bigl(\sum_{i\le q}b_iX^i\bigr)G$.
+The pairs of exponents adding to $c=2q+E$ are $q+(q+E)$ and $ap+(2q+p)$, both with sign $+$, and
+no others (each other candidate would need $\tau\in\{1,p-1\}$ or $a=0$). So the double sum
+contributes $+2$. For the last term, $c-q=q+E$ and $I_2=e_0+D=2q-\tau+1$; by Lemma 4A.4a,
+$S_{I_2}(E)=0$ ($q\nmid E$, since $q<E<2q$) and
+$S_{I_2}(q+E)=B(2q-\tau+1)-B(2q-\tau)=0-1$: $2q-\tau\equiv q\pmod p$ is at least $q$, while
+$2q-\tau+1$ lies in the class of $jq$ with $j\tau\equiv\tau+1\pmod p$, and $j\ge3$ when
+$\tau\ne1,p-1$, so it is below the least element $jq$ of $S$ in its class. So $P_{I_2}(q+E)=1$ and $V=3$, at row $k=qr+(q-p+1)w+p-1$. ∎
+
+This is the residue where the ternary base is flat, so Corollary 4A.4f gives nothing there.
+
+**Theorem 4A.4h (paper, $r\equiv-1 \pmod{pq}$, the other flat base).** Same assumptions as
+Theorem 4A.4c on $w$, $r$, $s$, with $r\equiv-1\pmod{pq}$ and $q\equiv\tau\pmod p$,
+$2\le\tau\le(p-1)/2$. Then $3\le A(pqrs)$.
+
+*Proof.* The palindrome $b_e=b_{g-e}$ and $\tilde\psi(z)=-\tilde\psi(q+p-1-z)$ give, since
+$\sum_e b_e\tilde\psi(c-e)=0$, the symmetry $P_I(c)=P_{g-1-I}(-c)$. Take $K=q$,
+$e_0=g-q$, $D=q-1$, $c_0=2\tau-1$ in Lemma 4A.4b; then $c\equiv-c^*$ with $c^*=2q+h$,
+$h=p+1-2\tau\in[2,p-3]$, and by the symmetry ($\rho=-1$)
+
+$$
+V=-\sum_{i\le q}b_iP_q(c^*-i)+b_qP_0(c^*-q).
+$$
+
+As in Theorem 4A.4g, $\sum_{e\le q}b_eX^e=\sum_{j\le a}(X^{jp}-X^{jp+1})+X^q$ and
+$\sum_{e\le q}b_eX^e\,\psi_n=-G+X^{q+1}\psi_n$, with all exponents below $n$, so
+
+$$
+V=[X^{c^*}]\Bigl(\sum_{e\le q}b_eX^e\Bigr)G+[X^{q+h-1}]G-[X^{h-2}]\psi_n+\tilde\psi(q+h).
+$$
+
+The last two terms are $+1$ each ($0\le h-2<h<p$). $[X^{q+h-1}]G=0$, since $q+h-1=q+p-2\tau$ is
+none of $0,E,q+p,2q,q+E,2q+p$. In the first term the only pair of exponents adding to $2q+h$ is
+$(ap+1)+E$, with signs $(-)(-)$: the other exponents of $G$ would need $\alpha=q+1-2\tau$, $h$,
+or a negative $\alpha$, none of which is $jp$, $jp+1$ or $q$. So $V=3$, at row
+$k=qr+(q-1)w+2\tau-1$. ∎
+
+**Theorem 4A.4i (paper, $r\equiv-1$, second range).** Same assumptions as Theorem 4A.4c on
+$w$, $r$, $s$, with $r\equiv-1\pmod{pq}$, $q\equiv\tau\pmod p$, $\tau\ne1$, and
+$j=\tau^{-1}\bmod p$ in $[2,(p-1)/2]$ (so $jq$ is the least element of $S$ that is
+$\equiv1\pmod p$). Then $3\le A(pqrs)$.
+
+*Proof.* Take $K=q$, $e_0=g-1-jq$, $D=q-1$, $c_0=1$; by the symmetry of Theorem 4A.4h,
+$V=-\sum_{i\le q}b_iP_{jq+1}(c^*-i)+b_qP_{(j-1)q+1}(c^*-q)$ with $c^*=(j+1)q+p$. The classes
+modulo $p$ that meet $S\cap[0,jq+1]$ are those of $kq$, $0\le k\le j$, and $jq+1\notin S$
+(its class is that of $2jq$, and $2j<p$), so
+
+$$
+\sum_{e\le jq+1}b_eX^e\,\psi_n=-(1-X^q)U,\qquad U=\sum_{k\le j}X^{kq}-\sum_{k\le j}X^{jq+1+\delta_k},
+$$
+
+where $jq+1+\delta_k$, $1\le\delta_k\le p-1$, is the least integer above $jq+1$ in the class of
+$kq$; $\delta_j=p-1$ and $\delta_0=p-2$. Also
+$W=(1-X^q)\sum_{i\le q}b_iX^i=\sum_{l\le a}(X^{lp}-X^{lp+1})+X^{q+1}-\sum_{1\le l\le a}(X^{q+lp}-X^{q+lp+1})-X^{2q}$,
+all exponents at most $2q$, and nothing wraps modulo $n$. In $[X^{c^*}]WU$ only two pairs
+occur: $X^{jq}\cdot(-X^{q+p})$ and $(-X^{jq+1+\delta_0})\cdot X^{q+1}$ (the other $X^{kq}$ need an
+exponent above $2q$; the other $\delta_k$ need an exponent of $W$ in $[q,q+p-2]$ other than
+$q+1$). So the double sum is $-[X^{c^*}]WU=2$. For the last term, with $I=(j-1)q+1$:
+$S_I(jq+p)=0$ since $jq\ge I$, and $S_I((j-1)q+p)=B((j-1)q+1)-B((j-1)q)=0-1$, because
+$(j-1)q+1$ lies in the class of $(2j-1)q$. So $P_I(jq+p)=-1$ and $V=-3$, at row
+$k=qr+(q-1)w+1$. ∎
+
+Together, Theorems 4A.4h and 4A.4i settle $r\equiv-1\pmod{pq}$ unless $q\equiv\pm1\pmod p$ or both
+$q \bmod p$ and its inverse lie in $((p-1)/2,\,p-1)$.
+
+So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
+in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
+$\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
+three-term witness. **Open:** the other residues of $r$ modulo $pq$. Lemma 4A.4b reduces each to
+a finite statement about $\Phi_{pq}$ and $\psi_{pq}$ with no $r$ or $w$ in it: find $K\le g-2$,
+$1\le e_0\le e_0+D\le g$ and $c$ with $3\le|V|$. Evidence: an exhaustive search over the
+finite statement for $(p,q)=(5,7),(5,11)$ finds such a choice for every unit $\rho$, with
+$K\in\{1,p\}$ for most $\rho$ (the mirror window $r\equiv q+\delta$ uses $K=p$) and $K\le q$
+always; $\rho\equiv\pm1$ needs the deepest rows.
+
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
 Nothing in this section closes a lemma; it records where the lone-monomial method of
@@ -992,7 +1202,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
