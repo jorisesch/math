@@ -1042,6 +1042,13 @@ In the first and third rows the high points at $g-v$ with $2\le v$
 are excluded by comparison with (2). Their offsets would exceed $i+1$,
 and $v-2\le q-2$. This proves the claim subject to review.
 
+**Second reading, partial (paper, 2026-12-23).** Read again and found to hold:
+the paragraph on the available positions, that is the bounds at
+$a=q+k$, $b'\le2k+1$; $h\le1$ from $(k+1)h\le b'$; $f=k+1$ and the missing
+block $i=p$ when $1/2\le\theta$; and the value
+$-2xy\,\sigma(n-a)\sigma(b')$ of the two edge terms. The reduction to one
+high point and the two cases at the midpoint were not read a second time.
+
 **Lean and handoff.** In `Quinary.SignStripBlocks` the two new files
 separate the choice of positions from the coefficient calculation.
 
