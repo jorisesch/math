@@ -63,4 +63,13 @@
 5. aligned pairs (prop:pairs), sigma = 1: mean of N^2 / (g^2/4) at the residues that are not idempotent
    m=105: weighted sums of N vanish for every d0; least ratio 1.495 at d0=90
    m=165: weighted sums of N vanish for every d0; least ratio 1.214 at d0=164
+6. Lemma lem:Dbound (b), (c) on 3*5*151 with sigma = 1/16 mod m
+   sigma=991 w=2: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 1.76
+   sigma=991 w=7: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 3.65
+   sigma=991 w=17: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 19.38
+   sigma=991 w=61: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 5.79
+   sigma=1274 w=2: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 1.76
+   sigma=1274 w=7: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 3.65
+   sigma=1274 w=17: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 19.38
+   sigma=1274 w=61: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 5.79
 all checks passed

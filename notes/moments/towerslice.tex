@@ -43,7 +43,35 @@ larger than $Kg(s-1)=K\varphi(ms)$.
 So for a base $ms$ with $\sigma\ne\pm1$ the lift holds with the extra hypothesis
 $w\max_j|D_j|<s+Kg$. By the cocycle rule, $\kappa=\eta_w/(\eta_w\circ[\sigma])$, with
 $\eta_w(\alpha)=\psi_m(\alpha)/\psi_m(\alpha^w)$ and $[\sigma]$ the map $\alpha\mapsto\alpha^\sigma$.
-A bound for $\max|D_j|$ with primes as letters on the bases where flat parents occur is open.
+Two facts about $D_j$ hold with primes as letters.
+
+\begin{lemma}\label{lem:Dbound}
+(a) $D_j$ depends on $u$ only through $u\bmod m$ and on $s$ only through $\sigma$, so
+$\Delta=\max_{u,j}|D_j|$ is a number of the pair $(m,\sigma)$, and the lift of
+Proposition~\ref{prop:anys} holds whenever $gw<2s$, $Kg<\max_k|C_k(m,u)|$ and $w\Delta<s+Kg$.
+(b) For $m=pqr$, $|\kappa(\alpha)|\le m^8/2^{14}$, so $\Delta\le g\,m^8/2^{14}$.
+(c) If $\sigma\equiv\pm1\pmod{pq}$ (as for $s\equiv\pm1/v$ with $v\equiv1\pmod{pq}$), then
+$|\kappa(\alpha)|=|f(\alpha)/f(\alpha^\sigma)|$ with $f(x)=\Phi_{pq}(x)/\Phi_{pq}(x^w)$, and $\kappa/(f/f\circ[\sigma])$ is a root of unity.
+\end{lemma}
+
+\begin{proof}
+(a) $\kappa$ involves $\alpha^w,\alpha^s,\alpha^{ws}$ for $\alpha\in\mu_m^*$ only. (b) From
+$\Phi_d=\prod_{e\mid d}(x^e-1)^{\mu(d/e)}$ and $\sum_{e\mid d\mid m}\mu(d/e)=[e=m]$,
+$\psi_m(\alpha)=\prod_{e\mid m,\,e<m}(\alpha^e-1)^{-\mu(m/e)}=\frac{(\alpha-1)(\alpha^{pq}-1)(\alpha^{pr}-1)(\alpha^{qr}-1)}
+{(\alpha^p-1)(\alpha^q-1)(\alpha^r-1)}$. Here $\alpha^e$ is a primitive $(m/e)$-th root, so
+$4e/m\le|\alpha^e-1|\le2$. This gives $32/m^2\le|\psi_m(\alpha)|\le m^2/4$, and the four factors of
+$\kappa$ give the bound. (c) $\psi_m(x)=\Phi_{pq}(x)\,\psi_{pq}(x^r)$, since
+$(1-x^m)/\Phi_m=\Phi_{pq}(x)\,(1-x^{pqr})/\Phi_{pq}(x^r)$. With $\beta=\alpha^r\in\mu_{pq}^*$ and
+$\sigma\equiv\pm1\pmod{pq}$, the $\psi_{pq}$-part of $\kappa$ is
+$\psi_{pq}(\beta)\psi_{pq}(\beta^{\pm w})/(\psi_{pq}(\beta^w)\psi_{pq}(\beta^{\pm1}))$, which is $1$ or, by
+$\psi_{pq}(1/x)=-x^{1-p-q}\psi_{pq}(x)$, a root of unity. The $\Phi_{pq}$-part is $f(\alpha)/f(\alpha^\sigma)$.
+\end{proof}
+
+So the lift survives on every base $ms$, for $w$ up to a constant of $(m,\sigma)$ times $s$; for
+$\sigma=\pm1$ the constant is $\Delta=g$. The bound (b) is crude. On $3\cdot5\cdot151$ with
+$\sigma\equiv\pm1/16$ (the shape of the A2 counterexample) the computed $\max_j|D_j|/g$ for $w\le61$ lies
+between $1.8$ and $19$ (not monotone in $w$): the lift off the slice costs a factor of that size in the range
+of $w$. A sharp bound for $\Delta$ with primes as letters is open.
 
 For the rest of the section the unit $u$ lies in
 the class of $1$ modulo $m$; by Proposition~\ref{prop:anys} the class of $-1$ has the same column

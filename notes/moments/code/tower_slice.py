@@ -22,6 +22,8 @@ P(nu) = sum_z h_z c_m(nu - z), and the table (it depends on sigma)
    at J = y (mod s and mod m) is g s + d, by the direct convolution.
 5. The aligned pairs (prop:pairs) for sigma = 1 on m = 105, 165: the weighted sums of N
    vanish, and the mean square exceeds g^2/4 at every residue that is not idempotent.
+6. Lemma lem:Dbound (b), (c) on 3*5*151 with sigma = +-1/16: the bounds on |psi_m|, and
+   |kappa| = |f(a)/f(a^sigma)|; the sizes max|D_j|/g are printed.
 Needs numpy; a few seconds.
 """
 import math, random, sys, os
@@ -223,4 +225,24 @@ for m in [105, 165]:
             least = min(least, (sq / n / (g * g / 4), d0))
     assert least[0] > 1
     print(f"   m={m}: weighted sums of N vanish for every d0; least ratio {least[0]:.3f} at d0={least[1]}")
+
+print("6. Lemma lem:Dbound (b), (c) on 3*5*151 with sigma = 1/16 mod m")
+p, q, r = 3, 5, 151; m = p * q * r
+a = phi_poly(m); psi = psi_poly(m, a)
+cc = np.zeros(m, complex); cc[:len(psi)] = psi
+psv = np.fft.fft(cc).conj()                       # psi_m(zeta^k), zeta = exp(2 pi i/m)
+K = np.array([k for k in range(m) if math.gcd(k, m) == 1]); g = len(K)
+mag = np.abs(psv[K])
+assert 32 / m**2 <= mag.min() and mag.max() <= m**2 / 4
+z = np.exp(2j * np.pi / m)
+Ppq = lambda x: (x**(p * q) - 1) * (x - 1) / ((x**p - 1) * (x**q - 1))
+for sigma in [pow(16, -1, m), (-pow(16, -1, m)) % m]:
+    for w in [2, 7, 17, 61]:
+        kap = psv[K] * psv[(K * w * sigma) % m] / (psv[(K * w) % m] * psv[(K * sigma) % m])
+        f = lambda kk: Ppq(z ** (kk % m)) / Ppq(z ** ((kk * w) % m))
+        ratio = np.abs(kap / (f(K) / f(K * sigma)))
+        assert np.max(np.abs(ratio - 1)) < 1e-8 and np.max(np.abs(kap)) <= m**8 / 2**14
+        full = np.zeros(m, complex); full[K] = kap
+        print(f"   sigma={sigma} w={w}: |kappa| = |f/f(sigma)| on all {g} roots; "
+              f"max|D_j|/g = {np.max(np.abs(np.fft.fft(full)))/g:.2f}")
 print("all checks passed")
