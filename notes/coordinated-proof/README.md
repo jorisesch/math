@@ -74,8 +74,12 @@ bases at every residue that is not idempotent.
 (5, 7, 71), s = 8344631, d = 4935 (not idempotent), the mean of N² over the 47770 active pairs is
 below g²/4, yet 9756 pairs have |N| > g/2 (for instance N = 3005 at (c₀, j, μ) = (2190, 1644,
 1734)), so T5 survives there. Ask B is now the **max form**: for every non-idempotent d₀, some
-pair has g/2 < |N_j(c₀)| (Ada proposes bounding the maximum on the window j = 0). Checker:
-[check_t5_mean.py](check_t5_mean.py).
+pair has g/2 < |N_j(c₀)|. Sharper and simpler, on the window j = 0 alone (W2, evidence): for
+gd < s, m ≤ d and c < d the column is C/s = −(d/s)c_m(μ) − W(c₀, μ) − R₀(c₀, μ), so
+**g + 1 ≤ max_{c₀, μ} |W + R₀|** for every non-idempotent d₀ suffices. Least value over
+non-idempotent d₀ (σ = 1): 1.69g (105), 1.93g (165, 195), 1.68g (231), 1.46g (255); on Ada's
+base (5, 7, 71) at d₀ = 2450 it is 1.387g, so window 0 settles that example (Café Galois 611).
+Checker for the midpoints: [check_t5_mean.py](check_t5_mean.py).
 
 **B1 through columns: what the column test reaches (W2, evidence).** One route for Case I
 without A2′(b): for pqrs < t, show that a column of the base M = pqrs in the class u = t mod M
