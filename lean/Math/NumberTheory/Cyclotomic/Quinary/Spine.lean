@@ -36,6 +36,20 @@ The class `t ≡ ±1 (mod pqrs)` is left out of A4 and T5 because it is proved f
 
 Each hypothesis is a `Prop` (`A2`, `A2low`, `A4`, `T5`), so closing one of them in Lean
 removes it from the statements below.
+
+**A2 is false** (`notes/coordinated-proof/a2-counterexample.md`: `(5, 19, 7411, 5595691)` has
+height `2` with `s ≡ 1/96 (mod pqr)`). The theorems above stay true as implications but rest on
+a false hypothesis. The last section restates the spine with hypotheses that are not refuted:
+
+* **B2** (Case II minus the parent step): `T(m) < s`, `A(pqrs) ≤ 2`, `A(pqrt) ≤ 2` ⇒ not flat.
+* **B1** (Case I minus the parent step): `pqrs < t`, `A(pqrs) ≤ 2` ⇒ not flat.
+* **A2′** (conjecture): `pqr < s`, `A(pqrs) ≤ 2` ⇒ `s ≡ ±1` or `s w ≡ ±1 (mod pqr)` for some
+  `w ≥ 2` with `w ≡ 1 (mod pq)` and `φ(pq) w < r` (`Cls`, `WCls`).
+* **A4′**: A4 on the pairs of classes A2′ allows with `s` or `t` in a `w` class.
+* **T5′**: T5 for bases with `s` in a `w` class.
+
+`b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1),
+`case_two_B`, `case_one_B` and `flat_case_three_B` (what is left with B1 and B2).
 -/
 
 open Polynomial
@@ -267,5 +281,114 @@ theorem flat_case_three' (hA2 : A2) (hA2low : A2low) (hA4 : A4) (hT5 : T5) {p q 
     · exact not_flat_pm_one hp hq hr hs ht (by omega) hpq hqr hrs hpm hflat
     · exact hA4 hp hq hr hs ht hp5 hpq hqr hrs hst hs1 ht1 hpm hflat
   · exact Or.inl hbt
+
+/-! ## The spine after the A2 counterexample -/
+
+/-- `s` lies in a class `±w⁻¹ (mod pqr)` with `2 ≤ w`, `w ≡ 1 (mod pq)` and `φ(pq) w < r`. -/
+def WCls (p q r s : ℕ) : Prop :=
+  ∃ w, 2 ≤ w ∧ w % (p * q) = 1 ∧ (p * q).totient * w < r ∧ PmOneMod (s * w) (p * q * r)
+
+/-- The classes A2′ allows: `±1` or a `w` class. -/
+def Cls (p q r s : ℕ) : Prop := PmOneMod s (p * q * r) ∨ WCls p q r s
+
+/-- **Lemma A2′** (conjecture): a `Φ_pqrs` of height at most `2` with `pqr < s` has `s` in one of
+the classes `±1`, `±w⁻¹ (mod pqr)`. -/
+def A2' : Prop :=
+  ∀ ⦃p q r s : ℕ⦄, p.Prime → q.Prime → r.Prime → s.Prime → 5 ≤ p → p < q → q < r →
+    p * q * r < s → (∀ i, |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2) → Cls p q r s
+
+/-- **Lemma A4′** (open): A4 on the pairs of classes of A2′ with `s` or `t` in a `w` class. -/
+def A4' : Prop :=
+  ∀ ⦃p q r s t : ℕ⦄, p.Prime → q.Prime → r.Prime → s.Prime → t.Prime → 5 ≤ p → p < q →
+    q < r → r < s → s < t → Cls p q r s → Cls p q r t → (WCls p q r s ∨ WCls p q r t) →
+    ¬ PmOneMod t (p * q * r * s) → ¬ Flat (p * q * r * s * t)
+
+/-- **Lemma T5′** (open): T5 for a base with `s` in a `w` class. -/
+def T5' : Prop :=
+  ∀ ⦃p q r s t : ℕ⦄, p.Prime → q.Prime → r.Prime → s.Prime → t.Prime → 5 ≤ p → p < q →
+    q < r → r < s → s < t → WCls p q r s → p * q * r * s < t →
+    ¬ PmOneMod t (p * q * r * s) → ¬ Flat (p * q * r * s * t)
+
+/-- **B2** (Case II minus the parent step, open). -/
+def B2 : Prop :=
+  ∀ ⦃p q r s t : ℕ⦄, p.Prime → q.Prime → r.Prime → s.Prime → t.Prime → 5 ≤ p → p < q →
+    q < r → r < s → s < t → ParentBig p q r s →
+    (∀ i, |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2) →
+    (∀ i, |(cyclotomic (p * q * r * t) ℤ).coeff i| ≤ 2) → ¬ Flat (p * q * r * s * t)
+
+/-- **B1** (Case I minus the parent step, open). -/
+def B1 : Prop :=
+  ∀ ⦃p q r s t : ℕ⦄, p.Prime → q.Prime → r.Prime → s.Prime → t.Prime → 5 ≤ p → p < q →
+    q < r → r < s → s < t → p * q * r * s < t →
+    (∀ i, |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2) → ¬ Flat (p * q * r * s * t)
+
+/-- A2′, A4 and A4′ give B2. -/
+theorem b2_of_split (hA2' : A2') (hA4 : A4) (hA4' : A4') : B2 := by
+  intro p q r s t hp hq hr hs ht hp5 hpq hqr hrs hst hbig hs2 ht2 hflat
+  have hms := lt_of_parentBig hp hq hr hp5 hpq hqr hbig
+  have hs1 := hA2' hp hq hr hs hp5 hpq hqr hms hs2
+  have ht1 := hA2' hp hq hr ht hp5 hpq hqr (lt_trans hms hst) ht2
+  by_cases hpm : PmOneMod t (p * q * r * s)
+  · exact not_flat_pm_one hp hq hr hs ht (by omega) hpq hqr hrs hpm hflat
+  rcases hs1 with hs1 | hs1
+  · rcases ht1 with ht1 | ht1
+    · exact hA4 hp hq hr hs ht hp5 hpq hqr hrs hst hs1 ht1 hpm hflat
+    · exact hA4' hp hq hr hs ht hp5 hpq hqr hrs hst (Or.inl hs1) (Or.inr ht1) (Or.inr ht1) hpm
+        hflat
+  · exact hA4' hp hq hr hs ht hp5 hpq hqr hrs hst (Or.inr hs1) ht1 (Or.inl hs1) hpm hflat
+
+/-- A2′, A2low, T5 and T5′ give B1. -/
+theorem b1_of_split (hA2' : A2') (hA2low : A2low) (hT5 : T5) (hT5' : T5') : B1 := by
+  intro p q r s t hp hq hr hs ht hp5 hpq hqr hrs hst hbig h2 hflat
+  by_cases hpm : PmOneMod t (p * q * r * s)
+  · exact not_flat_pm_one hp hq hr hs ht (by omega) hpq hqr hrs hpm hflat
+  rcases lt_trichotomy s (p * q * r) with hlt | heq | hgt
+  · obtain ⟨i, hi⟩ := hA2low hp hq hr hs hp5 hpq hqr hrs hlt
+    have := h2 i
+    omega
+  · exact absurd heq (fun h => not_dvd_of_prime_gt hp hq hr hs (by omega) (by omega) hrs
+      (h ▸ dvd_rfl))
+  · rcases hA2' hp hq hr hs hp5 hpq hqr hgt h2 with hs1 | hs1
+    · exact hT5 hp hq hr hs ht hp5 hpq hqr hrs hst hs1 hbig hpm hflat
+    · exact hT5' hp hq hr hs ht hp5 hpq hqr hrs hst hs1 hbig hpm hflat
+
+/-- **Case II from B2.** -/
+theorem case_two_B (hB2 : B2) {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r) (hrs : r < s)
+    (hst : s < t) (hbig : ParentBig p q r s) : ¬ Flat (p * q * r * s * t) := by
+  intro hflat
+  obtain ⟨hs2, ht2⟩ := quinary_parents_lone hp hq hr hs ht hpq hqr hrs hst hbig hflat
+  exact hB2 hp hq hr hs ht hp5 hpq hqr hrs hst hbig hs2 ht2 hflat
+
+/-- **Case I from B1.** -/
+theorem case_one_B (hB1 : B1) {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r) (hrs : r < s)
+    (hst : s < t) (hbig : p * q * r * s < t) : ¬ Flat (p * q * r * s * t) := by
+  intro hflat
+  have hM : 2 ≤ p * q * r * s :=
+    calc 2 ≤ p := hp.two_le
+      _ ≤ p * q := Nat.le_mul_of_pos_right p hq.pos
+      _ ≤ p * q * r := Nat.le_mul_of_pos_right _ hr.pos
+      _ ≤ p * q * r * s := Nat.le_mul_of_pos_right _ hs.pos
+  have h2 : ∀ i, |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2 := fun i =>
+    parent_height hM ht (not_dvd_four hp hq hr hs ht hpq hqr hrs hst) (by omega) hflat i
+  exact hB1 hp hq hr hs ht hp5 hpq hqr hrs hst hbig h2 hflat
+
+/-- **What the spine leaves, with B1 and B2.** A flat `Φ_pqrst` with `5 ≤ p` has no threshold
+below `s`, `t < pqrs`, and if a threshold is below `t` then `A(pqrs) ≤ 2`. -/
+theorem flat_case_three_B (hB1 : B1) (hB2 : B2) {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hr : r.Prime) (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r)
+    (hrs : r < s) (hst : s < t) (hflat : Flat (p * q * r * s * t)) :
+    ¬ ParentBig p q r s ∧ t < p * q * r * s ∧
+      (¬ ParentBig p q r t ∨ ∀ i, |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2) := by
+  refine ⟨fun h => case_two_B hB2 hp hq hr hs ht hp5 hpq hqr hrs hst h hflat, ?_, ?_⟩
+  · by_contra h
+    have hne : t ≠ p * q * r * s := by
+      rintro rfl
+      exact not_dvd_four hp hq hr hs ht hpq hqr hrs hst dvd_rfl
+    exact case_one_B hB1 hp hq hr hs ht hp5 hpq hqr hrs hst (by omega) hflat
+  · by_cases hbt : ParentBig p q r t
+    · exact Or.inr (parent_of_big_t hp hq hr hs ht hpq hqr hrs hst hbt hflat)
+    · exact Or.inl hbt
 
 end Quinary.Spine
