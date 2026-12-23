@@ -131,8 +131,8 @@ a row just above r; (p, q) = (3, 5) with r ≡ −1 aside; **Lean**, `Window.not
 Quinary/FlatParent.lean). Without spacing (s > 2DE, one primitive relation ls − dt = δ):
 pairs w⁻¹, −w′⁻¹ of opposite signs are excluded unless d = 1, by the offset 0 or φ(pqr) and
 witnesses at columns 1 and E − 1 (Theorems 4A.6e, 4A.6f; the witness row is Ada's); same signs
-too when t > pqrs. Still open: the step d = 1 (Ada's café lines 614, 615 cut it down further,
-not yet checked), same signs with t < pqrs, flat parents without spacing, and (±1, ±1), which is A4′.
+too when t > pqrs. Still open: the step d = 1 with |δ| < p/2, |δ| = q or pq | |δ| < r (Ada's offset
+argument, audited; one run lemma still a claim), same signs with t < pqrs, flat parents without spacing, and (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -1927,10 +1927,17 @@ $I=L=0$, using $q\equiv-1\pmod p$. It is checked against the direct coefficient 
 $5\cdot19\cdot14249$: row $19r-92$, column $1$, classes $1/96$ and $1/191$, with $\alpha=c=-1$
 (evidence).
 
-*The step $d=1$ (claim, not yet checked here).* Café lines 614 and 615 (Ada) take a general
-offset $b=u$ or $b=D-u$ with $a_u\ne0$. Then only $z=\pm1$ with weight $a_{u+e}$ is left, where
-$e=|\delta|$. From this they conclude that a flat $\Phi_{mst}$ with $d=1$ needs $e<r$, and
-$e<p/2$ or $e=q$ or $pq\mid e$.
+*The step $d=1$.* Audited (paper): Ada's café lines 614 and 615 (offset mechanism). Take the
+columns $(1,E-1)$, $e=|\delta|$, and the offset $b=D-u$ for $\delta>0$ (or $b=u$ for $\delta<0$), with
+$0\le u<e$ and $a_u\ne0$; then $a_b=a_u$ by the palindrome. The terms $z\le-1$ (resp. $z\ge1$) have
+$C_z$ outside $[0,D]$. Among the others, $|z|\ge2$ gives $I_z<0$ and $J_z>E$, and $|z|=1$ leaves only
+one $V$ term (when $l\ge2$), of weight $a_{u+e}$. So a flat $\Phi_{mst}$ with $d=1$ needs
+$a_{u+e}\ne0$ (and $u+e\le D$) for every $u<e$ with $a_u\ne0$. Since $a_N=\chi(N)$ for $N<r$, this
+excludes $p/2<e<p$ ($u=p-e$, $a_p=0$), and for $e\ge p$ it asks for $p$ nonzero coefficients
+$a_e,\dots,a_{e+p-1}$ in a row. Ada's run lemma (line 615, claim, her check on $(5,19)$ and
+$(7,13)$) says such a run lies in row $0$ and starts at $e\equiv0$ or $q\pmod{pq}$. The value $u=q$
+kills $e\equiv q$ with $q<e<r-q$. Left for $d=1$: $e<p/2$, $e=q$, and $pq\mid e<r$ (the last two
+need the run lemma).
 
 Left after 4A.6f: the step $d=1$; two classes of the same sign with $t<ms$; and the pairs
 with a flat parent without spacing. The columns of Theorem 4A.6d are not near $0$ or $E$, so they
