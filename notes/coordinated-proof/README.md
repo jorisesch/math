@@ -923,6 +923,84 @@ with $j'-j<p$, so these rows give a coefficient 3 only for $s$ whose multiples $
 $1\le h<p$, come that close to $r\mathbb Z$. The general $s<m$ needs the deeper rows as in §4A.2.
 Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le A(pqrs)$.
 
+### 4A.4. R2: a coefficient 3 above row $r$ for the classes $u\equiv1/w$ (paper)
+
+Keep the assumptions of §4A.2: $5\le p<q$, $2\le w$, $w\equiv1\pmod n$, $gw<r$,
+$u=w^{-1}\bmod m$, and put $\rho=r\bmod n$. These are the classes for which the column sums
+cannot certify height 3 (page 3 of the note behind R1). Write
+$\tilde\psi(z)=[X^{z\bmod n}]\psi_n$, so $\tilde\psi=1$ on $[q,q+p)$, $-1$ on $[0,p)$, $0$
+elsewhere modulo $n$, and define the prefix sums
+
+$$
+P_I(c)=\sum_{e\le I}b_e\,\tilde\psi(c-e)\qquad(0\le I\le g),
+$$
+
+so $P_g\equiv0$ because $\Phi_n\psi_n=X^n-1$.
+
+**Lemma 4A.4a (prefix sums, paper).** Let $B(t)=[t\in p\mathbb N+q\mathbb N]$ for $0\le t<n$ and
+$B(t)=0$ for $t<0$. For $a\in[0,n)$ put $S_I(a)=B(\min(a,I))-B(\min(a-p,I))$. Then
+$P_I(c)=S_I((c-q)\bmod n)-S_I(c\bmod n)$.
+
+*Proof.* $\Phi_n/(1-X)=(1-X^n)/((1-X^p)(1-X^q))$, so $\sum_{e\le t}b_e=B(t)$ for $t<n$. Since
+$\tilde\psi$ is the indicator of $q+[0,p)$ minus that of $[0,p)$,
+$P_I(c)=S_I(c-q)-S_I(c)$ with $S_I(a)=\sum b_e$ over $e\le I$, $e\in[a-p+1,a]$ (the indices that
+wrap below 0 land above $n-p\ge g$, where $b_e=0$). That sum is $B(\min(a,I))-B(\min(a-p,I))$. ∎
+
+**Lemma 4A.4b (reduction, paper).** Let $1\le K\le g-2$, $1\le e_0$, $0\le D$, $e_0+D\le g$,
+$0\le c_0<w$, and put $k=Kr+Dw+c_0$, $y=(q+p-1)r+e_0$, $c\equiv Kr+D+c_0+e_0\pmod n$. Then
+
+$$
+V_k(ku+y)=-\sum_{i\le K}b_i\,P_{e_0-1}(c-i\rho)\;+\;b_K\,P_{e_0+D}(c-K\rho).
+$$
+
+*Proof.* $V_k(ku+y)=\sum_{0\le j\le k}a_m(k-j)\gamma(ju+y)$. Since
+$\psi_m=\Phi_n(X)\psi_n(X^r)$ and $g<r$, $\gamma(ir+e)=-b_e\psi_n(i)$ for $0\le e\le g$ and 0 for
+$g<e<r$. A nonzero term needs $ju+y\equiv ir+e$, that is $j\equiv w(\lambda r+\delta)\pmod m$
+with $\lambda=i-(q+p-1)$ and $\delta=e-e_0\in[-e_0,g-e_0]$; as $w\equiv1\pmod n$,
+$j\equiv\lambda r+w\delta$. From $|w\delta|<r$ and $0\le j\le k<(K+1)r<m-r$ we get
+$0\le\lambda\le K+1$ (and $\delta\ge0$ when $\lambda=0$). For $1\le\lambda\le K+1\le n-p-q$ the
+index $q+p-1+\lambda$ lies in the gap of $\psi_n$, so only $j=dw$, $0\le d\le g-e_0$, survive,
+each with $\gamma=-b_{e_0+d}$ (as $\psi_n(q+p-1)=1$). Next
+$\Phi_m=\Phi_n(X^r)/\Phi_n(X)=-\Phi_n(X^r)\psi_n(X)/(1-X^n)$ gives
+$a_m(l)=-\sum_{ir\le l}b_i\tilde\psi(l-ir)$. For $d\le D$, $k-dw=Kr+(D-d)w+c_0$ with the last
+two terms in $[0,r)$, so the sum runs over $i\le K$ with $l-ir\equiv(K-i)\rho+D-d+c_0$; for
+$d>D$, $k-dw=(K-1)r+(r-(d-D)w+c_0)$ with the bracket in $[0,r)$, the sum runs over $i\le K-1$
+with the same residues. Collecting, with $e=e_0+d$,
+$V=\sum_{i\le K-1}b_i\sum_{e\ge e_0}b_e\tilde\psi(c-i\rho-e)+b_K\sum_{e_0\le e\le e_0+D}b_e\tilde\psi(c-K\rho-e)$,
+and $\sum_{e\ge e_0}=P_g-P_{e_0-1}=-P_{e_0-1}$. ∎
+
+**Theorem 4A.4c (paper).** Let $5\le p<q$, $2\le w$, $w\equiv1\pmod{pq}$, $\varphi(pq)\,w<r$, and
+let $s$ be a prime with $pqr<s$ and $sw\equiv\pm1\pmod{pqr}$. If
+
+$$
+r\equiv a-q-t\pmod{pq}\quad\text{for some } 0\le a\le p-1,\ 1\le t\le p-1,\ p\nmid q+t,
+$$
+
+then $3\le A(pqrs)$.
+
+*Proof.* For $sw\equiv1$ take $K=1$, $e_0=1$, $D=q-1$, $c_0=t$ in Lemma 4A.4b ($D\le g-1$ and
+$t<p<w$). Then $c\equiv a$, $c-\rho\equiv q+t$, and
+
+$$
+V=-P_0(a)+P_0(q+t)-P_q(q+t)=-\tilde\psi(a)+\tilde\psi(q+t)-P_q(q+t).
+$$
+
+Here $\tilde\psi(a)=-1$, $\tilde\psi(q+t)=1$, and by Lemma 4A.4a
+$P_q(q+t)=S_q(t)-S_q(q+t)=0-\bigl(B(q)-B(q+t-p)\bigr)=-1$, because $B(q)=1$ and
+$q+t-p<q$ lies in $p\mathbb N+q\mathbb N$ only if $p\mid q+t$. So $V=3$. The row is
+$k=r+(q-1)w+t\le\varphi(m)$, so $V$ is a coefficient of $\Phi_{ms}$ (walk formula, $m<s$). For
+$sw\equiv-1$ use Kaplan's reflection ($A(ms)$ depends on $s$ modulo $m$ only up to sign). ∎
+
+So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
+in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
+$\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
+three-term witness. **Open:** the other residues of $r$ modulo $pq$. Lemma 4A.4b reduces each to
+a finite statement about $\Phi_{pq}$ and $\psi_{pq}$ with no $r$ or $w$ in it: find $K\le g-2$,
+$1\le e_0\le e_0+D\le g$ and $c$ with $3\le|V|$. Evidence: an exhaustive search over the
+finite statement for $(p,q)=(5,7),(5,11)$ finds such a choice for every unit $\rho$, with
+$K\in\{1,p\}$ for most $\rho$ (the mirror window $r\equiv q+\delta$ uses $K=p$) and $K\le q$
+always; $\rho\equiv\pm1$ needs the deepest rows.
+
 ## 5. How to contribute
 
 - Claim one ledger lemma at a time and say which route you use.
@@ -941,7 +1019,7 @@ Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le 
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c); the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
