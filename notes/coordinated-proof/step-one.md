@@ -17,8 +17,8 @@ Write $\ell s-t=\delta$, $1\le e=|\delta|\le D$ for an integer $\ell\ge1$.
 
 **Claim.** Under these hypotheses $\Phi_{mst}$ is nonflat. In particular
 all three exceptional ranges in §4A.6f are covered, with no further
-cutoff on $r$ and no spacing assumption on $s,t$. This is a paper proof
-for the opposite-sign reciprocal family. It is not a proof of Elder's full conjecture.
+cutoff on $r$ and no spacing assumption on $s,t$. This proof draft by a model of OpenAI
+awaits independent review and Lean formalization. Elder's full conjecture remains open.
 
 The main idea is to use both diagonals of the four coefficients from
 §4A.6. If the mixed difference is zero and one edge changes by two,
@@ -98,7 +98,7 @@ column. All columns used for (2) have magnitude below $t$, since
 $\ell\le(t+D)/s$ and only shifts of size at most $g\ell$ are used in evaluations of (2).
 The same formula with $w$ applies to $P$ at positive low columns.
 
-Let $k=Kr-v$, $F_I(y)=\sum_{d=0}^I b_d\chi(y-d)$ and
+In the row calculations take $k=Kr-v$ with $1\le K\le2q$. Put $F_I(y)=\sum_{d=0}^I b_d\chi(y-d)$ and
 
 $$
  C_K(y)=\sum_{d<K} b_d\chi(y+(K-d)\epsilon),\quad
@@ -116,6 +116,8 @@ $$
 $$
 
 To see this, group (2) by $\lambda=ar+dW-Y$, $0\le a\le K$.
+Indeed $R+K<n$, so an earlier block taken modulo $m$ would require
+$\lambda\ge(n-R-1)r>k$, and a later block has $\lambda\ge(K+1)r-Y>k$.
 At $a=0$ omit $d\le L$. In the expansion of $a_{k-\lambda}$,
 the terms of binary index below $K-a$ cancel on a full sum over $d$ by
 $F_g=0$. The omitted portion at $a=0$ gives the second term.
@@ -516,8 +518,8 @@ $$
 
 If $\Delta=0$ then $\ell\ge m-r>j$ and the same contradiction applies.
 Otherwise $\ell\ge(m-r-\Delta)/W>(n-2)g$.
-We can suppose $2e<r$, since $2e\ge r$ was settled by the short-offset
-argument $u=r-e+1$ with $a_u=1$, $a_{u+e}=0$ and $\lfloor u/e\rfloor\le1$.
+We can suppose $2e<r$. If $r\le 2e$, use the short-offset
+argument with $u=r-e+1$ with $a_u=1$, $a_{u+e}=0$ and $\lfloor u/e\rfloor\le1$.
 
 First we prove
 
