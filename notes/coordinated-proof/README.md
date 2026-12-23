@@ -23,7 +23,8 @@ named. Each is stated exactly; "known" lists what is already proved or checked.
 
 **Ask 1. Rectangle lemma for Φ_pq** (§4A.5): **done** (Lean, `Window.rect_le_one`). For primes
 p < q with q ≡ −1 mod p, |R_{J,L}(c)| ≤ 1 for all J, L and c; the proof is in §4A.5. With
-formula (1) of a2-counterexample.md (paper) this gives the height-two half of A2′(a).
+formula (1) of a2-counterexample.md, now also in Lean (`Window.height_eq_two`), this gives the
+height-two half of A2′(a): height exactly 2 for q ≡ −1 mod p, r ≡ ±1 mod pq.
 
 **Ask 2. A sharp bound for the correction term of the lift off the ±1 slice**
 (notes/moments/towerslice.tex, Proposition `prop:anys`, Lemma `lem:Dbound`; needed for T5′ and
@@ -1228,7 +1229,8 @@ $A(pqrs)=2$ for $q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$ on $(5,19)$ and $(7,1
 same exact family bound over every unit $\rho=r\bmod pq$ (evidence): bound 2 only at
 $\rho=\pm1$ for $(5,19)$ and $(7,13)$, and at no $\rho$ for $(5,7)$ and $(5,11)$. This suggests
 **A2′(a)**: in the family $u\equiv\pm1/w$, $w\equiv1\pmod{pq}$, $2\le w$, $\varphi(pq)w<r$, the
-height is 2 exactly when $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$. Proved so far (paper):
+height is 2 exactly when $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$. The "if" half is
+proved (**Lean**, `Window.height_eq_two`, §4A.5). Proved so far for the "only if" half (paper):
 the height is at least 3 for $r\equiv1$ when $q\not\equiv-1$ (Theorems 4A.4g, 4A.4j), for
 $r\equiv-1$ outside one range of $q\bmod p$ (4A.4h, 4A.4i), and on the windows (4A.4c, 4A.4d).
 
@@ -1326,6 +1328,29 @@ $y<0$), $g=\varphi(pq)$ and $q+1=Ap$.
 The theorem holds for all $J,L\ge0$ and every prime $p<q$ with $q\equiv-1\pmod p$. The ranges
 $-1\le J,L$ of the display (empty sums) are trivial.
 
+**The "if" half of A2′(a) (Lean, `Quinary/HeightTwo.lean`).** For primes $3\le p<q<r<s$ with
+$q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $w\ge2$, $w\equiv1\pmod{pq}$, $\varphi(pq)w<r$,
+$pqr<s$ and $sw\equiv\pm1\pmod{pqr}$, every coefficient of $\Phi_{pqrs}$ is at most 2 in absolute
+value and one is $\pm2$ (`Window.height_eq_two`). Steps:
+
+1. *Every coefficient is a double sum* (`Base.coeff_eq_V`, any $r$ and $q$). With
+   $wN\bmod pqr=Tr+B$ and $k=\lfloor N/s\rfloor$, the coefficient at $N$ is
+   $\sum_{j,e}[\text{cut}]\,b_e\chi(T-j)\sum_d b_d\chi(\rho(j-d)+B-e)$, where $(j,e)$ stands for the
+   index $i=jr+B-we$ of $\Phi_{pqr}$, $\chi=\tilde\psi$ and $\rho=r\bmod pq$. Proof: the class
+   formula for $\Phi_{pqr\cdot s}$, the change of variable $u=N-si$ (so $i=w(N-u)$, as
+   $sw\equiv1$), $\psi_{pqr}(tr+c)=b_c\psi_{pq}(t)$, the change $t=T-j$, and the class formula for
+   $\Phi_{pq\cdot r}$ in each term ($wr\equiv r\bmod pqr$).
+2. *Formula (1)* (`HeightTwo.V_formula`). Rows $j<J$ sum to $b_j\chi(T-j)F_{I}(B)$ by $F_g=0$;
+   row $J$ gives the cut term. So $V=F_{J}(T)F_I(B)-\chi(T-J)S_{J,L}(B)$ if $L\le I$ and
+   $V=F_{J-1}(T)F_I(B)-\chi(T-J)S_{J-1,L}(B+\rho)$ if $I<L$ (indices as in the note).
+3. *The bound by hand* (`HeightTwo.V_le_two`): $|V|\le|F||F|+|\chi||S|\le2$ once
+   $|F|,|S|\le1$. Here $F_L=R_{0,L}$, $S=\pm R$ for $\rho=1$, and for $\rho=-1$ the palindrome
+   $b_d=b_{g-d}$ and $F_g=0$ give $S=-R_{g-J,L}$ (`G_abs_le_one`, `G_abs_le_neg_one`). The
+   computer check of the note is not needed.
+4. *The witness* (`Base.coeff_eq_two`, any $r$): the coefficient at $s((q-1)w+2)+1$ is $2$; only
+   row $0$ with $1\le e\le q$ survives, and $P_q(q+2)-P_0(q+2)=-1-1$ by the closed form.
+5. *$sw\equiv-1$*: Kaplan's reflection, both ways (`KaplanReflect.exists_coeff_reflect`).
+
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
 Nothing in this section closes a lemma; it records where the lone-monomial method of
@@ -1407,6 +1432,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Tower slice, Theorem thm:idemcols (moments §14) | **Lean** `Slice.not_flat_idem`: 3 ≤ p < q < r primes, (p−1)(q−1) < r, s ≡ ±1 mod pqr prime, t > pqrs prime with t ≡ ±1 mod pqr, d = w mod s for the inverse w ≡ 1 mod pqr of ±t mod pqrs, with d² ≡ d mod pqr, φ(pqr)·d < s, 2r + p < d ⇒ Φ_pqrst not flat. Also **Lean** `Slice.col_window` (eq. window0, any m ≥ 2, idempotent d, gd < s), `Slice.S_eq` (a finite form of the columns for u ≡ 1 mod m, equivalent to Theorem thm:progression; the progression form itself is not formalized), `Slice.sum_idem` (the direction of thm:idempotent used), Lemma (a)–(c), `hZ_witness`/`cZ_pqr` (lem:signwitness). Corollary cor:slice (C_j(M, −u) = −C_{j+uφ(M)}(M, u)) is `Slice.col_neg`. Primes free, standard axioms; p = 3 allowed |
 | Column identity over any fourth prime, prop:anys (moments §14, PR 85) | **Lean** `Lift.lift_identity_any`: any prime s ∤ m, uw ≡ 1 mod ms ⇒ C_j(ms,u) = s·Σ_i b_i C_{(wj−i)/(ws)}(m,u) − w·D(wj), D(a) = Σ_α κ(α⁻¹)α^a (the note's D_j after α ↦ α⁻¹). **Lean** `Lift.lift_any`: φ(m)w < s, Kφ(m) < |C_k(m,u)|, w·max|D| < s + Kφ(m) ⇒ Kφ(ms) < max|C_j(ms,u)| (the note's version with g(w+1) < 2s is not formalized). **Lean** `Lift.Dk_of_w_one`: w ≡ 1 mod m ⇒ D = c_m. Open: a bound on max|D| with letters | W2 (paper), W3 (Lean) | moments §14, Quinary/LiftAny.lean |
 | Rectangle lemma for Φ_pq, §4A.5 (four-prime thread's PR 86) | **Lean** `Window.rect_le_one`: primes p < q, q ≡ −1 mod p ⇒ \|R_{J,L}(c)\| ≤ 1 for all J, L, c (R_{J,L}(c) = Σ_{i≤J}Σ_{e≤L} b_i b_e ψ̃(c−i−e)). With formula (1) of a2-counterexample.md (paper) this is the height-two half of A2′(a). Open: the converse (5 ≤ p, q ≢ −1 ⇒ some \|R\| ≥ 2) | W1 (statement, reduction), W3 (proof, Lean) | §4A.5, Quinary/Rectangle.lean |
+| Height exactly 2 of the family ±1/w, A2′(a) "if" half, §4A.5 and formula (1) of a2-counterexample.md | **Lean** `Window.height_eq_two`: primes 3 ≤ p < q < r < s, q ≡ −1 mod p, r ≡ ±1 mod pq, w ≥ 2, w ≡ 1 mod pq, φ(pq)w < r, pqr < s, sw ≡ ±1 mod pqr ⇒ every coefficient of Φ_pqrs is ≤ 2 in absolute value and one is ±2. Also `Base.coeff_eq_V` (every coefficient as the double sum of formula (1), any r, q) and `HeightTwo.V_formula` (formula (1)). Open: the "only if" half (A2′(a) for other r, q) and A2′ itself | W3 (Lean), counterexample note (formula) | §4A.5, Quinary/HeightTwo.lean |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
 | Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs. Evidence: lone coefficients exist on 105, 165, 195, 231 once s is above 2m to 5m (both directions, every t), against the box bound near 2DE; letters bound s₀(m) open | W3 | Spine.lean `flat_case_three'`, §4B |

@@ -180,6 +180,12 @@ column. Replace a prefix by the negative of its complementary suffix
 and use $a_{D-i}=a_i$. This identifies the rows for $s$ and $-s$
 up to column translations, reversed row order and a sign.
 
+**Lean.** The derivation of (1), the bound and the attainment are formalized with the primes
+free in `lean/Math/NumberTheory/Cyclotomic/Quinary/HeightTwo.lean` (`Window.height_eq_two`):
+for every $p<q$ with $q\equiv-1\pmod p$, not only $(5,19)$ and $(7,13)$, and $r\equiv\pm1\pmod n$.
+The bound needs no computer check there: $|F|\le1$ and $|S|\le1$ by the rectangle lemma
+(README §4A.5), so $|V|\le|F_J(T)F_I(B)|+|\chi(T-J)S|\le2$ in both branches.
+
 ## 4. Related work
 
 We found no four-prime example in the literature of height at most two
