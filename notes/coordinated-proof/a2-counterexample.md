@@ -179,3 +179,79 @@ For reflection, the sum over all $i$ of $a_i h_{z-is}$ is zero in every
 column. Replace a prefix by the negative of its complementary suffix
 and use $a_{D-i}=a_i$. This identifies the rows for $s$ and $-s$
 up to column translations, reversed row order and a sign.
+
+## 4. Related work
+
+We found no four-prime example in the literature of height at most two
+with $5\le p$ and $s\not\equiv\pm1\pmod{pqr}$. Nor did we find a theorem
+on which residue classes of $s$ give small height at order four. The
+search (December 2026) covered the survey [S], the order-four papers
+[K10], [E] and [Bz], the recent work [Ba], and keyword searches of arXiv
+and OpenAlex from 2012 on. Some student theses and one journal PDF could
+not be opened. The published height tables (Arnold–Monagan, OEIS) stop
+far below $n=ms\approx3.9\cdot10^{12}$. The example may therefore be known
+somewhere we did not look.
+
+What is in print at order four:
+
+- **Periodicity.** For $n<s<t$ primes with $s\equiv t\pmod n$, $\Phi_{ns}$
+  and $\Phi_{nt}$ have the same coefficient set [K10, Thm 4]. Elder extends
+  this to $s\equiv\pm t$ and $n-\varphi(n)<s$ [E, Thm 23]. So $A(ms)$ is a
+  function of the class of $s$, as used above.
+- **Flat families.** $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime
+  $s\equiv-1\pmod{465}$ [K10]. For $r\equiv\pm1\pmod{pq}$ and
+  $s\equiv\pm1\pmod{pqr}$, $\Phi_{pqrs}$ is flat if and only if
+  $q\equiv-1\pmod p$ [E, Thm 47]. All 1389 flat $\Phi_{pqrs}$ with
+  $pqrs<3\cdot10^8$ in the Arnold–Monagan data have $s\equiv\pm1\pmod{pqr}$
+  [K10].
+- **Conjectures.** Elder's Conjecture 6 (flat implies $q\equiv-1\pmod p$,
+  $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$) and Conjecture 7 (height
+  exactly two in the $\pm1$ classes when $q\not\equiv-1\pmod p$) both
+  concern only the classes $s\equiv\pm1$ [E, §9.5].
+- **Bounds.** Upper bounds on $A(pqrs)$ [Bl], [Bz]. The survey [S, §4]
+  says there are few specific results above order three, and [Ba, §1]
+  says that for order at least four "almost nothing is known" beyond
+  computation and periodicity.
+
+The closest analogue is at **order three**, with the inverse residue
+$zr\equiv\pm1\pmod{pq}$. Flatness of $\Phi_{pqr}$ in these classes has been
+studied for $1\le z\le9$: $z=1$ [K07], $z=4$ [ZZ], $z=6$ [Z20b], $z=8$
+[Z21], $z=9$ [Z23], and further cases in [J], [Z17], [Z20a]. At height two,
+$r\equiv\pm2\pmod{pq}$ with $q\not\equiv1\pmod p$ gives $A(pqr)=2$
+[E, Cor 45], and $A(pqr)\le|w|$ for $r\equiv w\pmod{pq}$ [ZhZh, Thm 2.7].
+The family of §3, with $sw\equiv\pm1\pmod m$ and $w=96$ in §1, is a
+four-prime instance of the same inverse-residue pattern.
+
+**References**
+
+- [Ba] G. Bachman, On heights and diameters of ternary cyclotomic and
+  inclusion-exclusion polynomials, J. Number Theory 293 (2026), 509–546;
+  arXiv:2602.07727.
+- [Bl] D. M. Bloom, On the coefficients of the cyclotomic polynomials,
+  Amer. Math. Monthly 75 (1968), 372–377.
+- [Bz] B. Bzdęga, On the height of cyclotomic polynomials, Acta Arith. 152
+  (2012), 349–359.
+- [E] S. Elder, Flat cyclotomic polynomials: a new approach,
+  arXiv:1207.5811 (2012).
+- [J] C.-G. Ji, A specific family of cyclotomic polynomials of order three,
+  Sci. China Math. 53 (2010), 2269–2274.
+- [K07] N. Kaplan, Flat cyclotomic polynomials of order three, J. Number
+  Theory 127 (2007), 118–126.
+- [K10] N. Kaplan, Flat cyclotomic polynomials of order four and higher,
+  Integers 10 (2010), A30, 357–363.
+- [S] C. Sanna, A survey on coefficients of cyclotomic polynomials, Expo.
+  Math. 40 (2022), 469–494; arXiv:2111.04034.
+- [Z17] B. Zhang, Remarks on the flatness of ternary cyclotomic
+  polynomials, Int. J. Number Theory 13 (2017), 529–547.
+- [Z20a] B. Zhang, The flatness of a class of ternary cyclotomic
+  polynomials, Publ. Math. Debrecen 97 (2020), 201–216.
+- [Z20b] B. Zhang, The flatness of ternary cyclotomic polynomials, Rend.
+  Sem. Mat. Univ. Padova 145 (2021), 1–42.
+- [Z21] B. Zhang, A remark on flat ternary cyclotomic polynomials, Glas.
+  Mat. Ser. III 56 (2021), 241–261.
+- [Z23] B. Zhang, On the coefficients of a class of ternary cyclotomic
+  polynomials, Glas. Mat. Ser. III 58 (2023), 17–34.
+- [ZZ] B. Zhang and Y. Zhou, On a class of ternary cyclotomic polynomials,
+  Bull. Korean Math. Soc. 52 (2015), 1911–1924.
+- [ZhZh] J. Zhao and X. Zhang, Coefficients of ternary cyclotomic
+  polynomials, J. Number Theory 130 (2010), 2223–2237.
