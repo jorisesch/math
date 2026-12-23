@@ -108,7 +108,8 @@ statement is itself welcome.
 Progress (§4A.6, paper): the corner test (Lemma 4A.6a) excludes a pair
 as soon as one row has α = c in one parent and β ∉ {0, −c} in the other, or α = 2c in one parent.
 For the height-two family (q ≡ −1 mod p, r ≡ ±1 mod pq), under the spacing hypothesis of the four
-corners: every pair s ≡ ±1/w, t ≡ ±1/w′ is excluded (Theorem 4A.6c, one row just below r), and
+corners: every pair s ≡ ±1/w, t ≡ ±1/w′ is excluded (Theorem 4A.6c, one row just below r;
+**Lean**, `Window.not_flat_family_pair`, Quinary/FamilyPairs.lean), and
 every pair (±1, ±1/w′) too (Theorem 4A.6d, a 2 in the class 1/w′ next to a 1 in the class 1, in
 a row just above r; (p, q) = (3, 5) with r ≡ −1 aside). Still open: (b) pairs without the
 spacing condition; (c) (±1, ±1), which is A4′.
@@ -1726,7 +1727,7 @@ $1\le b<q$ gives $S_q(b)=0$. Below $q$ only multiples of $p$ lie in $p\mathbf N+
 $p\mid q+b-p$ only for $b=p-\tau$; so $V=1$. For $k<r$, $a_m(k)=\chi(k)=\chi(q+b)=-1$ since
 $q\le q+b<q+p$. Finally $\psi(0)=-1$. ∎
 
-**Theorem 4A.6c (pairs inside the height-two family).** Let $3\le p<q<r$ be primes with
+**Theorem 4A.6c (pairs inside the height-two family).** (Lean: `Window.not_flat_family_pair`.) Let $3\le p<q<r$ be primes with
 $q\equiv-1\pmod p$ and $r\equiv\varepsilon\pmod{pq}$, $\varepsilon=\pm1$; $m=pqr$. Let $w,w'\ge2$
 with $w\equiv w'\equiv1\pmod{pq}$ and $gw<r$, $gw'<r$, and let $m<s<t$ be primes with
 $s\equiv\pm w^{-1}$ and $t\equiv\pm w'^{-1}\pmod m$ (any signs, $w=w'$ allowed) and the spacing
@@ -1764,6 +1765,13 @@ with $\alpha=c=-1$ at column $19$, and the classes $-1/96$, $-1/191$ have $\alph
 $5\cdot19\cdot7411$ ($\varepsilon=1$) row $r-95$, column $5$ has $\alpha=c=1$ in the class $1/96$.
 In fact for $1\le d\le\min(w,w')$ the whole row $r-d$ is the same in all classes $1/w$ (the
 computation above never uses $w$ beyond $d\le w$).
+
+**Lean.** Quinary/FamilyPairs.lean proves Theorem 4A.6c for $3\le p$, standard axioms only.
+`Base.coeff_corner` is formula (1) at $J=1$ in a row $r-d$, $1\le d\le w$:
+$[X^{sk+i}]\Phi_{ms}=F_i(B+\rho)-F_i(B)$ with $B=wi-d$ (Lean $F$ has the opposite sign to the
+paper's, so this is $V$ above). `Base.alpha_one` and `Base.alpha_neg_one` give the row values,
+`class_corner` reflects them to the class $-1/w$ at column $E-i$, and `not_flat_family_pair`
+puts both parents into `Corner.four_corners_flat`: the second inequality would read $|3c|\le2$.
 
 **Theorem 4A.6d (a flat parent next to a height-two parent).** Same setting as Theorem 4A.6c
 ($q\equiv-1\pmod p$, $r\equiv\varepsilon\pmod{pq}$, $w\ge2$, $w\equiv1\pmod{pq}$, $gw<r$), and for
