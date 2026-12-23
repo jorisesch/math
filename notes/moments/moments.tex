@@ -165,6 +165,7 @@ $M=pqr$, $t=s$ is the same identity, read one prime at a time.
 \input{ancestors}
 \input{spectral}
 \input{columns}
+\input{towercolumns}
 
 \section{What is open}
 
@@ -187,7 +188,10 @@ observation that $W_2(M,\pm1)$ is the least value; that observation is not prove
 \item \emph{Column sums.} Prove that for $M=pqrs$ and every unit $u$ outside the classes of
 $\pm1$, $\pm2$ and $\pm1/2$ some column sum has $\varphi(M)<|C_j(M,u)|$ (Section~\ref{sec:columns}).
 By Corollary~\ref{cor:columns} this would show that $\Phi_{pqrst}$ is not flat for every
-$pqrs<t$ in those classes. It holds in every case computed (Remark~\ref{rem:colreach}).
+$pqrs<t$ in those classes. It holds in every case computed (Remark~\ref{rem:colreach}). On a tower base
+($s\equiv\pm1\pmod{pqr}$) the classes $u\equiv\pm1\pmod{pqr}$ reduce to the convolution of
+Corollary~\ref{cor:slice}, and Proposition~\ref{prop:lift} lifts a large column of $pqr$ when
+$u^{-1}\bmod pqrs$ is small (Section~\ref{sec:towercolumns}).
 \end{itemize}
 
 \section{Checks}\label{sec:checks}
@@ -237,6 +241,8 @@ Carlitz's constant and cyclotomic Vandermonde matrices, preprint, Zenodo record 
 \bibitem{PM} J.~Esch, No flat cyclotomic polynomial $\Phi_{pqrst}$ with
 $t\equiv\pm1\pmod{pqrs}$: the proof and its Lean code, note, December 2026,
 \src{notes/quinary-pm-one/quinary-pm-one.pdf}{notes/quinary-pm-one}.
+\bibitem{QNF} J.~Esch, Coefficients of cyclotomic polynomials of order five: what is proved,
+checked and open, \src{notes/quinary-not-flat/quinary-not-flat.pdf}{notes/quinary-not-flat} (2026).
 \bibitem{Wash} L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, 1997.
 \end{thebibliography}
 
