@@ -588,3 +588,99 @@ fixed residue modulo $n$, splitting at every ternary row boundary.
 It also checks (9), (11) and the low-column comparisons for (12).
 These finite checks support the computations. The general argument
 is the proof above and remains subject to review.
+
+## A further reduction for one flat and one height-two parent
+
+**Draft for independent review.** This deduction uses the column values of
+[Theorem 4A.6h](README.md) and the elementary two-block support argument above.
+It is independent of the localization calculations (3)–(12).
+
+Retain $5\le p$, the hypotheses on $q,r$, and $2DE<s<t$. This time exactly
+one of $w,W$ is $1$. The other is at least $2$, is $1\bmod pq$, and
+satisfies $g\max(w,W)<r$. Keep the opposite signs
+$sw\equiv\sigma,\ tW\equiv-\sigma\bmod m$. Suppose a primitive relation
+has the form
+
+$$
+ \ell s-dt=\delta,\qquad 1\le d\le p,\qquad
+ \gcd(\ell,d)=1,\qquad 1\le e=|\delta|\le D .
+$$
+
+Here $d$ is the step, unrelated to the temporary residue label in (5)–(7).
+By Theorem 4A.6h, flatness already forces a relation of this kind.
+Divide out a common divisor if needed. We have $d\le\ell$ since $s<t$
+and $D<s$.
+
+**Claim.** Flatness requires
+$$
+ d\mid(p-1)\quad\text{or}\quad d=p .
+$$
+In addition, when $2\le d$, $p<\ell$ and $p\le e$, it requires
+$q\mid(\ell+d)$.
+
+For example, when $p=11$ the remaining candidates are $1,2,5,10,11$.
+The condition is necessary and says nothing about existence in these steps.
+
+**Proof.** Use the normalized columns $i=j=p$ and the row of 4A.6h.
+With $v=\max(w,W)$, this row is $pr-pv+1$ for $r\equiv1\bmod n$
+and $qr-pv+p-1$ for $r\equiv-1\bmod n$. Its values are
+$c=0$, $h_p=1$ and $\{P_p,Q_p\}=\{-1,-2\}$.
+The row values alone are used here, so there is no spacing hypothesis.
+For $0\le u<e$ the main contribution to $U+V-T$ is $-3a_u$.
+
+The shifted columns in (1) are now $p+zd,p+z\ell$, with the same
+coefficient weight $a_{u-ze}$. Indeed if the shifts of the actual
+indices are $a,b$, the corner calculation gives $|at+bs|\le D$
+and $|a|\le E$. Consequently
+$$
+ |(a\ell+bd)s|\le dD+Ee\le 2DE<s .
+$$
+Primitivity makes $(a,b)=\sigma z(d,-\ell)$. As $u<e$, only $z=-h$
+with $h\ge1$ can correct the main term. Such a correction requires
+
+$$
+ hd\in\{p-1,p\}\quad\text{or}\quad h\ell\in\{p-1,p\}. \tag{13}
+$$
+
+Indeed both factors $h_{p-hd}$ and $h_{p-h\ell}$ otherwise vanish,
+by the initial gap in $\Phi_{pq}$ and the zero extension on negative indices.
+
+We record a consequence if just **one** positive integer $h$ meets (13).
+Put $L=he$. Flatness implies
+$$
+ a_u\ne0\ \Longrightarrow\ a_{L+u}\ne0\qquad(0\le u<e), \tag{14}
+$$
+since losing that correction violates (1). In particular $L\le D$.
+In fact $L<r$. To see this, suppose $r\le L$.
+As $h\le p$, we have $e\ge r/p>n+C$, where $C=p+q-1$.
+The last inequality follows from $r>g(n+1)$ and $g>2p$.
+If $(g-2)r\le L$, then $e\ge(g-2)r/p>3r+n$ since $g>4p+2$.
+Choose $u$ in the first $n$ places of row $3$ with $a_u\ne0$, as in
+the two-block argument above. Then $L+u>D$.
+Otherwise take the offsets $[0,p-1]\cup[q,q+p-1]$, adding $n$ to both
+blocks if $L,\ldots,L+C$ cross a row boundary. All are below $e$.
+Their translates by $L$ lie in one row numbered $1$ through $g-2$,
+which cannot accommodate both runs. This proves $L<r$.
+
+Now suppose $d$ divides neither $p-1$ nor $p$. Then $d\ge2$ and
+the first alternative of (13) never holds. The other alternative has
+at most one solution because $\ell\ge2$ cannot divide consecutive integers.
+It must have a solution by $u=0$. For this $h$, we have $2\le hd\le p-2$.
+Since $\delta\equiv\sigma(\ell+d)\bmod n$,
+
+$$
+ L\equiv\pm h(\ell+d)\pmod n,\qquad
+ p<h(\ell+d)\le 2p-2<q .
+$$
+
+Both residues lie outside the support of $\chi$. As $L<r$, this contradicts
+$a_L\ne0$ from (14). The first claim follows because $p$ is prime.
+
+Finally suppose $2\le d$, $p<\ell$ and $p\le e$. Only the first
+alternative of (13) can hold, at exactly one $h$. We have $L<r$ as before.
+If $r\le L+p-1$, then $e\ge(r-p+1)/p>n+C$ and adding $n$ to both
+blocks in (14) puts the translates in row $1$, again impossible.
+Thus $L+p-1<r$. Taking $u=0,\ldots,p-1$ in (14) forces a complete band
+of $\chi$, so $L\equiv0$ or $q\bmod n$. In particular $q\mid he$.
+Since $h\le p<q$, this gives $q\mid e$ and hence $q\mid(\ell+d)$.
+This proves the second claim.
