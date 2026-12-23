@@ -29,6 +29,11 @@ coefficient directly.
   `Φ_pqr` is matched in absolute value by one of `Φ_pqrs`, so `A(pqr) ≤ A(pqrs)`. Rows `0` and
   `g - 1` of `Φ_pqr` hold only `0, ±1` (the second by the palindrome); in the other rows a
   coefficient depends only on its offset modulo `pq`, which `coeff_band` reaches.
+* `coeff_general` (Lemma 4A.4b with `e₀ = 1`): for `k = K r + D w + c₀` the coefficient is
+  `-Σ_{j ≤ K} a_pq(j) ψ_pq(γ_j) + a_pq(K) P_{D+1}(γ_K)`, `γ_j = r (K - j) + D + c₀ + 1`.
+* `three_le_height_mirror` (Theorem 4A.4d): for `p² < q` and `r ≡ q + h`, `1 ≤ h ≤ p - 1`, or
+  `r ≡ q - h`, `1 ≤ h ≤ p - 2` (with the two exceptions), a coefficient `±3`: `K = p`, and the
+  prefix sums `prefix_below`, `prefix_across` give `P_I(c₃) = -1`.
 -/
 
 open Polynomial Finset
@@ -190,6 +195,124 @@ lemma first_sum {p q t : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (ht1 :
   · rw [if_pos h, if_pos (hq1'.2 h)]; simp
   · rw [if_neg h, if_neg (fun h' => h (hq1'.1 h'))]; simp
 
+
+/-- The prefix sum `P_I(c)` below `q`: for `p ≤ c < q`, `p ∤ c` and `I = p ⌊c / p⌋`,
+`Σ_{e ≤ I} a_pq(e) ψ_pq(c - e) = -1`. -/
+lemma prefix_below {p q c : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (hcq : c < q)
+    (hpc : p ≤ c) (hpd : ¬ p ∣ c) :
+    ∑ e ∈ range (p * (c / p) + 1), (cyclotomic (p * q) ℤ).coeff e * (psi (p * q)).coeff (c - e)
+      = -1 := by
+  have hp2 := hp.two_le
+  have hne : p ≠ q := by omega
+  set I := p * (c / p) with hI
+  have hIc : I ≤ c := Nat.mul_div_le c p
+  have hcI : c < I + p := by
+    have := Nat.lt_mul_div_succ c hp.pos
+    rw [hI]; linarith [Nat.mul_succ p (c / p)]
+  have hIp : I % p = 0 := by rw [hI, Nat.mul_mod_right]
+  rw [← sum_range_add_sum_Ico _ (by omega : c - p + 1 ≤ I + 1)]
+  have h1 : ∑ e ∈ range (c - p + 1), (cyclotomic (p * q) ℤ).coeff e * (psi (p * q)).coeff (c - e)
+      = 0 := by
+    refine sum_eq_zero fun e he => ?_
+    have := mem_range.1 he
+    rw [psi_pq_coeff hp hq hne, if_neg (by omega), if_neg (by omega)]
+    ring
+  have h2 : ∑ e ∈ Ico (c - p + 1) (I + 1),
+      (cyclotomic (p * q) ℤ).coeff e * (psi (p * q)).coeff (c - e)
+      = - ∑ d ∈ Ico (c - p) I, e p (d + 1) := by
+    rw [← sum_Ico_add' (f := fun e => (cyclotomic (p * q) ℤ).coeff e * (psi (p * q)).coeff (c - e)),
+      ← neg_one_mul, mul_sum]
+    refine sum_congr rfl fun d hd => ?_
+    rw [mem_Ico] at hd
+    rw [psi_pq_coeff hp hq hne, if_neg (by omega), if_pos (by omega),
+      apq_lt_q hp hq hne (by omega)]
+    ring
+  rw [h1, h2, zero_add, sum_e_succ hp2 (by omega), if_pos hIp]
+  have hcp : ¬ (c - p) % p = 0 := by
+    intro h
+    apply hpd
+    have := Nat.dvd_of_mod_eq_zero h
+    have h2 : c = (c - p) + p := by omega
+    rw [h2]; exact Nat.dvd_add this (dvd_refl p)
+  rw [if_neg hcp]
+  ring
+
+/-- The prefix sum `P_I(c)` across `q`: for `1 ≤ t < p`, `p ∤ q + t`, `1 ≤ h` and
+`t + p h < q`, `Σ_{e ≤ q + p h} a_pq(e) ψ_pq(q + t + p h - e) = -1`. -/
+lemma prefix_across {p q t h : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (ht1 : 1 ≤ t)
+    (htp : t < p) (hpt : ¬ p ∣ q + t) (hh : 1 ≤ h) (hth : t + p * h < q) :
+    ∑ e ∈ range (q + p * h + 1),
+      (cyclotomic (p * q) ℤ).coeff e * (psi (p * q)).coeff (q + t + p * h - e) = -1 := by
+  have hp2 := hp.two_le
+  have hne : p ≠ q := by omega
+  have hph : p ≤ p * h := Nat.le_mul_of_pos_right p hh
+  set F := fun e => (cyclotomic (p * q) ℤ).coeff e * (psi (p * q)).coeff (q + t + p * h - e)
+    with hF
+  set A1 := t + p * h - p with hA1
+  set B1 := t + p * h with hB1
+  set A2 := q + t + p * h - p with hA2
+  rw [← sum_range_add_sum_Ico _ (by omega : A1 + 1 ≤ q + p * h + 1),
+    ← sum_Ico_consecutive _ (by omega : A1 + 1 ≤ B1 + 1) (by omega : B1 + 1 ≤ q + p * h + 1),
+    ← sum_Ico_consecutive _ (by omega : B1 + 1 ≤ A2 + 1) (by omega : A2 + 1 ≤ q + p * h + 1)]
+  have h1 : ∑ e ∈ range (A1 + 1), F e = 0 := by
+    refine sum_eq_zero fun e he => ?_
+    have := mem_range.1 he
+    simp only [hF]
+    rw [psi_pq_coeff hp hq hne, if_neg (by omega), if_neg (by omega)]
+    ring
+  have h2 : ∑ e ∈ Ico (A1 + 1) (B1 + 1), F e = ∑ d ∈ Ico A1 B1, e p (d + 1) := by
+    rw [← sum_Ico_add' (f := F)]
+    refine sum_congr rfl fun d hd => ?_
+    rw [mem_Ico] at hd
+    simp only [hF]
+    rw [psi_pq_coeff hp hq hne, if_pos (by omega), if_neg (by omega),
+      apq_lt_q hp hq hne (by omega)]
+    ring
+  have h3 : ∑ e ∈ Ico (B1 + 1) (A2 + 1), F e = 0 := by
+    refine sum_eq_zero fun e he => ?_
+    rw [mem_Ico] at he
+    simp only [hF]
+    rw [psi_pq_coeff hp hq hne, if_neg (by omega), if_neg (by omega)]
+    ring
+  have h4 : ∑ e ∈ Ico (A2 + 1) (q + p * h + 1), F e
+      = - (∑ d ∈ Ico A2 (q + p * h), e p (d + 1) + ∑ d ∈ Ico A1 (p * h), e p (d + 1)) := by
+    rw [← sum_Ico_add' (f := F)]
+    have hshift : ∑ d ∈ Ico A1 (p * h), e p (d + 1) = ∑ d ∈ Ico A2 (q + p * h), e p (d + 1 - q) := by
+      have := sum_Ico_add' (f := fun d => e p (d + 1 - q)) A1 (p * h) q
+      rw [show A1 + q = A2 by omega, show p * h + q = q + p * h by ring] at this
+      rw [← this]
+      refine sum_congr rfl fun d _ => ?_
+      congr 1; omega
+    rw [hshift, ← sum_add_distrib, ← neg_one_mul, mul_sum]
+    refine sum_congr rfl fun d hd => ?_
+    rw [mem_Ico] at hd
+    simp only [hF]
+    rw [psi_pq_coeff hp hq hne, if_neg (by omega), if_pos (by omega),
+      apq_lt_two_q hp hq hne (by omega) (by omega), show d + 1 - q = d + 1 - q from rfl]
+    ring
+  rw [h1, h2, h3, h4, sum_e_succ hp2 (by omega), sum_e_succ hp2 (by omega),
+    sum_e_succ hp2 (by omega)]
+  have hmod1 : ¬ B1 % p = 0 := by
+    rw [hB1, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt htp]; omega
+  have hmod2 : ¬ A1 % p = 0 := by
+    intro hd; apply hmod1
+    have := Nat.dvd_of_mod_eq_zero hd
+    exact Nat.mod_eq_zero_of_dvd (by rw [show B1 = A1 + p by omega]; exact Nat.dvd_add this (dvd_refl p))
+  have hmod3 : ¬ (q + p * h) % p = 0 := by
+    rw [Nat.add_mul_mod_self_left]
+    intro hd
+    exact hne ((Nat.prime_dvd_prime_iff_eq hp hq).1 (Nat.dvd_of_mod_eq_zero hd))
+  have hmod4 : ¬ A2 % p = 0 := by
+    intro hd
+    apply hpt
+    have := Nat.dvd_of_mod_eq_zero hd
+    have e1 : q + t = A2 + p - p * h := by omega
+    have e2 : A2 + p = q + t + p * h := by omega
+    have : p ∣ A2 + p := Nat.dvd_add this (dvd_refl p)
+    rw [e2] at this
+    exact (Nat.dvd_add_right (dvd_mul_right p h)).1 (by rwa [add_comm (q + t)] at this)
+  rw [if_neg hmod1, if_neg hmod2, if_neg hmod3, if_neg hmod4, if_pos (Nat.mul_mod_right p h)]
+  ring
 
 /-! ### The ternary polynomial in its first two rows -/
 
@@ -669,6 +792,314 @@ theorem coeff_band {K c0 : ℕ} (hc0 : c0 < w) (hK : K + q + p + 1 ≤ p * q) :
   refine sum_congr rfl fun d _ => ?_
   ring
 
+/-- **Lemma 4A.4b with `e₀ = 1`.** For `1 ≤ K`, `D + 1 ≤ g`, `c₀ < w` and `K + q + p + 1 ≤ pq`,
+with `γ_j = r (K - j) + D + c₀ + 1` read modulo `pq`, the coefficient of `Φ_pqrs` at `s k + y`,
+`k = K r + D w + c₀`, is `-Σ_{j ≤ K} a_pq(j) ψ_pq(γ_j) + a_pq(K) P_{D+1}(γ_K)`, where
+`P_I(c) = Σ_{e ≤ I} a_pq(e) ψ_pq(c - e)`. -/
+theorem coeff_general {K D c0 : ℕ} (hK1 : 1 ≤ K) (hD : D + 1 ≤ (p * q).totient) (hc0 : c0 < w)
+    (hK : K + q + p + 1 ≤ p * q) :
+    (cyclotomic (p * q * r * s) ℤ).coeff (s * (K * r + D * w + c0) + ((q + p - 1) * r + 1))
+      = - ∑ j ∈ range (K + 1), (cyclotomic (p * q) ℤ).coeff j
+            * Ψ (p * q) ((r * (K - j) + D + c0 + 1 : ℕ) : ZMod (p * q))
+        + (cyclotomic (p * q) ℤ).coeff K * ∑ e ∈ range (D + 2), (cyclotomic (p * q) ℤ).coeff e
+            * Ψ (p * q) (((D + c0 + 1 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q))) := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr; have hs := H.hs
+  have hpq := H.hpq; have hqr := H.hqr; have hgw := H.hgw; have hw := H.hw
+  have hnw := H.n_lt_w
+  have hp2 := hp.two_le
+  have hn2 : 2 ≤ p * q := two_le_mul2 hp hq
+  set n := p * q with hn
+  set g := n.totient with hg
+  set k := K * r + D * w + c0 with hk
+  have hgr : g < r := by
+    have : g ≤ g * w := Nat.le_mul_of_pos_right g (by omega)
+    omega
+  have hDw : D * w + w ≤ g * w := by
+    rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right w (by omega)
+  have hwr : w < r := by
+    have : w ≤ g * w := Nat.le_mul_of_pos_left w (by omega)
+    omega
+  have hkB : k + (q + p - 1) * r + w < n * r := by
+    have : K * r + (q + p - 1) * r + 2 * r ≤ n * r := by
+      rw [← add_mul, ← add_mul]; exact Nat.mul_le_mul_right r (by omega)
+    omega
+  have hrm : (q + p - 1) * r + 1 < n * r := by
+    have : (q + p - 1) * r + r ≤ n * r := by
+      rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right r (by omega)
+    have := hr.pos
+    omega
+  have hys : (q + p - 1) * r + 1 < s := lt_trans hrm H.hms
+  have hsdiv : ¬ s ∣ n * r := fun h => absurd (Nat.le_of_dvd (Nat.mul_pos (by omega) hr.pos) h)
+    (not_le.2 H.hms)
+  have hrdiv := r_ndvd hp hq hpq hqr hr
+  have hgw' : w * g < r := by rw [mul_comm]; exact hgw
+  have hKr : r ≤ K * r := Nat.le_mul_of_pos_left r hK1
+  rw [class_formula (two_le_mul3 hp hq hr) hs hsdiv k _ hys, ← sum_range_reflect]
+  have hC : ∑ j ∈ range (k + 1), (cyclotomic (n * r) ℤ).coeff (k + 1 - 1 - j)
+        * (psi (n * r)).coeff ((s * (k - (k + 1 - 1 - j)) + ((q + p - 1) * r + 1)) % (n * r))
+      = ∑ d ∈ range g, (cyclotomic (n * r) ℤ).coeff (k - w * d)
+          * (cyclotomic n ℤ).coeff (d + 1) := by
+    have h1 : ∀ l ∈ range (k + 1), (cyclotomic (n * r) ℤ).coeff (k + 1 - 1 - l)
+        * (psi (n * r)).coeff ((s * (k - (k + 1 - 1 - l)) + ((q + p - 1) * r + 1)) % (n * r))
+        = if w ∣ l ∧ l / w + 1 ≤ g then
+            (cyclotomic (n * r) ℤ).coeff (k - l) * (cyclotomic n ℤ).coeff (l / w + 1) else 0 := by
+      intro l hl
+      have hlk : l ≤ k := Nat.lt_succ_iff.1 (mem_range.1 hl)
+      rw [show k + 1 - 1 - l = k - l by omega, show k - (k - l) = l by omega,
+        H.psi_term l (by rw [← hn]; omega)]
+      split_ifs <;> ring
+    rw [sum_congr rfl h1, ← sum_filter]
+    have hinj : Set.InjOn (fun d => w * d) (range g : Set ℕ) := fun x _ y _ h =>
+      Nat.eq_of_mul_eq_mul_left (by omega) h
+    have hset : (range (k + 1)).filter (fun l => w ∣ l ∧ l / w + 1 ≤ g)
+        = (range g).image (fun d => w * d) := by
+      ext l
+      simp only [mem_filter, mem_range, mem_image]
+      constructor
+      · rintro ⟨-, ⟨d, rfl⟩, hd⟩
+        rw [Nat.mul_div_cancel_left d (by omega)] at hd
+        exact ⟨d, by omega, rfl⟩
+      · rintro ⟨d, hd, rfl⟩
+        have : w * d < w * g := Nat.mul_lt_mul_of_pos_left hd (by omega)
+        refine ⟨by omega, ⟨d, rfl⟩, ?_⟩
+        rw [Nat.mul_div_cancel_left d (by omega)]
+        omega
+    rw [hset, sum_image hinj]
+    refine sum_congr rfl fun d _ => ?_
+    rw [Nat.mul_div_cancel_left d (by omega)]
+  rw [hC]
+  have hw1 : (w : ZMod n) = 1 := by rw [← ZMod.natCast_mod, H.hwn, Nat.cast_one]
+  set γ : ℕ → ZMod n := fun j => ((r * (K - j) + D + c0 + 1 : ℕ) : ZMod n) with hγ
+  have hband : ∀ K' x, x < r → (cyclotomic (n * r) ℤ).coeff (r * K' + x)
+      = - ∑ j ∈ range (K' + 1), (cyclotomic n ℤ).coeff j * Ψ n ((r * (K' - j) + x : ℕ) : ZMod n) := by
+    intro K' x hx
+    rw [class_formula hn2 hr hrdiv K' x hx]
+    congr 1
+    refine sum_congr rfl fun j _ => ?_
+    rw [Ψ, ZMod.val_natCast]
+  -- rows `d ≤ D`: band `K`
+  have hlow : ∀ d, d ≤ D → (cyclotomic (n * r) ℤ).coeff (k - w * d)
+      = - ∑ j ∈ range (K + 1), (cyclotomic n ℤ).coeff j * Ψ n (γ j - ((d + 1 : ℕ) : ZMod n)) := by
+    intro d hd
+    have hdw : (D - d) * w + d * w = D * w := by rw [← add_mul]; congr 1; omega
+    have hx : (D - d) * w + c0 < r := by
+      have : (D - d) * w ≤ D * w := Nat.mul_le_mul_right w (by omega)
+      omega
+    have hkx : k - w * d = r * K + ((D - d) * w + c0) := by
+      rw [mul_comm w d, mul_comm r K]; omega
+    rw [hkx, hband _ _ hx]
+    congr 1
+    refine sum_congr rfl fun j _ => ?_
+    congr 2
+    rw [hγ]
+    simp only
+    rw [eq_sub_iff_add_eq]
+    push_cast
+    rw [Nat.cast_sub hd, hw1]
+    push_cast
+    ring
+  -- rows `D < d < g`: band `K - 1`
+  have hhigh : ∀ d, D < d → d < g → (cyclotomic (n * r) ℤ).coeff (k - w * d)
+      = - ∑ j ∈ range K, (cyclotomic n ℤ).coeff j * Ψ n (γ j - ((d + 1 : ℕ) : ZMod n)) := by
+    intro d hd1 hd2
+    have hdD : (d - D) * w + D * w = d * w := by rw [← add_mul]; congr 1; omega
+    have hdg : (d - D) * w ≤ g * w := Nat.mul_le_mul_right w (by omega)
+    have hdc : c0 < (d - D) * w := by
+      have : w ≤ (d - D) * w := Nat.le_mul_of_pos_left w (by omega)
+      omega
+    have hx : r - (d - D) * w + c0 < r := by omega
+    have hK' : K - 1 + 1 = K := by omega
+    have hkx : k - w * d = r * (K - 1) + (r - (d - D) * w + c0) := by
+      have : r * (K - 1) + r = K * r := by
+        rw [mul_comm K r, ← Nat.mul_succ, Nat.succ_eq_add_one, hK']
+      rw [mul_comm w d]; omega
+    rw [hkx, hband _ _ hx, hK']
+    congr 1
+    refine sum_congr rfl fun j hj => ?_
+    have hjK : j < K := mem_range.1 hj
+    congr 2
+    rw [hγ]
+    simp only
+    rw [eq_sub_iff_add_eq]
+    have e1 : r * (K - j) = r * (K - 1 - j) + r := by
+      rw [← Nat.mul_succ]; congr 1; omega
+    rw [e1]
+    push_cast
+    rw [Nat.cast_sub (by omega : (d - D) * w ≤ r), Nat.cast_mul, Nat.cast_sub (by omega : D ≤ d),
+      hw1]
+    ring
+  -- assemble
+  have hcyc : ∀ c : ZMod n, ∑ d ∈ range g, (cyclotomic n ℤ).coeff (d + 1)
+      * Ψ n (c - ((d + 1 : ℕ) : ZMod n)) = - Ψ n c := by
+    intro c
+    have h := cyclic hn2 c
+    rw [sum_range_succ', cyclotomic_coeff_zero ℤ hn2, one_mul, Nat.cast_zero, sub_zero] at h
+    linarith
+  have hsplit : ∀ d ∈ range g, (cyclotomic (n * r) ℤ).coeff (k - w * d) * (cyclotomic n ℤ).coeff (d + 1)
+      = - ∑ j ∈ range (K + 1), (cyclotomic n ℤ).coeff j * ((cyclotomic n ℤ).coeff (d + 1)
+          * Ψ n (γ j - ((d + 1 : ℕ) : ZMod n)))
+        + (if D < d then (cyclotomic n ℤ).coeff K * ((cyclotomic n ℤ).coeff (d + 1)
+          * Ψ n (γ K - ((d + 1 : ℕ) : ZMod n))) else 0) := by
+    intro d hd
+    have hdg := mem_range.1 hd
+    split_ifs with h
+    · rw [hhigh d h hdg, sum_range_succ, neg_mul, sum_mul]
+      rw [show ∑ j ∈ range K, (cyclotomic n ℤ).coeff j * Ψ n (γ j - ((d + 1 : ℕ) : ZMod n))
+          * (cyclotomic n ℤ).coeff (d + 1) = ∑ j ∈ range K, (cyclotomic n ℤ).coeff j
+          * ((cyclotomic n ℤ).coeff (d + 1) * Ψ n (γ j - ((d + 1 : ℕ) : ZMod n)))
+          from sum_congr rfl fun j _ => by ring]
+      ring
+    · rw [hlow d (by omega), neg_mul, sum_mul, add_zero]
+      congr 1
+      refine sum_congr rfl fun j _ => ?_
+      ring
+  rw [sum_congr rfl hsplit, sum_add_distrib, sum_neg_distrib, sum_comm]
+  simp_rw [← mul_sum]
+  rw [sum_congr rfl fun j _ => by rw [hcyc (γ j)]]
+  rw [← sum_filter, ← mul_sum]
+  have hfilt : (range g).filter (fun d => D < d) = Ico (D + 1) g := by
+    ext d; simp only [mem_filter, mem_range, mem_Ico]; omega
+  rw [hfilt]
+  have htail : ∑ d ∈ Ico (D + 1) g, (cyclotomic n ℤ).coeff (d + 1) * Ψ n (γ K - ((d + 1 : ℕ) : ZMod n))
+      = - ∑ e ∈ range (D + 2), (cyclotomic n ℤ).coeff e * Ψ n (γ K - (e : ZMod n)) := by
+    have h := cyclic hn2 (γ K)
+    rw [← sum_range_add_sum_Ico _ (by omega : D + 2 ≤ g + 1)] at h
+    have h2 : ∑ e ∈ Ico (D + 2) (g + 1), (cyclotomic n ℤ).coeff e * Ψ n (γ K - (e : ZMod n))
+        = ∑ d ∈ Ico (D + 1) g, (cyclotomic n ℤ).coeff (d + 1) * Ψ n (γ K - ((d + 1 : ℕ) : ZMod n)) := by
+      rw [show D + 2 = D + 1 + 1 by ring, ← sum_Ico_add']
+    linarith
+  rw [htail]
+  have hγK : γ K = ((D + c0 + 1 : ℕ) : ZMod n) := by
+    rw [hγ]; simp only [Nat.sub_self, mul_zero, zero_add]
+  rw [hγK]
+  simp only [sum_neg_distrib, mul_neg, neg_neg]
+  ring
+
+/-- **Theorem 4A.4d, `s w ≡ 1`.** Let `p² < q`, `1 ≤ t < p`, `p ∤ q + t`, `1 ≤ h`, and either
+`r ≡ q + h (mod pq)` with `h ≤ t`, or `r ≡ q - h (mod pq)` with `t + h < p`. Then `Φ_pqrs` has
+the coefficient `-3`. -/
+theorem coeff_mirror (hpq2 : p * p < q) {t h : ℕ} (ht1 : 1 ≤ t) (htp : t < p)
+    (hpt : ¬ p ∣ q + t) (hh : 1 ≤ h)
+    (hcase : (r % (p * q) = q + h ∧ h ≤ t) ∨ (r % (p * q) + h = q ∧ t + h < p)) :
+    ∃ N, (cyclotomic (p * q * r * s) ℤ).coeff N = -3 := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr
+  have hpq := H.hpq; have hnw := H.n_lt_w
+  have hp3 := H.hp3
+  have hp2 := hp.two_le
+  have hne : p ≠ q := by omega
+  have hn2 : 2 ≤ p * q := two_le_mul2 hp hq
+  have htot := H.totient_eq
+  have hgpq : (p - 1) * (q - 1) + p + q = p * q + 1 := by
+    zify [hp.one_lt.le, hq.one_lt.le]; ring
+  set n := p * q with hn
+  set g := n.totient with hg
+  have hhp : h < p := by rcases hcase with ⟨_, h2⟩ | ⟨_, h2⟩ <;> omega
+  have hph : p * h + p ≤ p * p := by rw [← Nat.mul_succ]; exact Nat.mul_le_mul_left p hhp
+  have hph1 : p ≤ p * h := Nat.le_mul_of_pos_right p hh
+  -- `p² < q` gives room
+  have hpp : 3 * p ≤ p * p := Nat.mul_le_mul_right p hp3
+  have hq2 : q ≤ (p - 2) * q := Nat.le_mul_of_pos_left q (by omega)
+  have hq3 : (p - 2) * q + q + q = n := by
+    rw [hn, ← Nat.succ_mul, ← Nat.succ_mul]; congr 1; omega
+  have hqg : q + p * p ≤ g + 2 * p := by omega
+  -- the point `c₃` and the length `I`
+  obtain ⟨c3, I, a1, hc3, hI1, hIg, hIc, hc3p, hc3q, ha1, hP, hcast3, hcast1⟩ :
+      ∃ c3 I a1 : ℕ, c3 < n ∧ 1 ≤ I ∧ I ≤ g ∧ I ≤ c3 ∧ p ≤ c3 ∧ ¬ (q ≤ c3 ∧ c3 < q + p) ∧ a1 < p ∧
+      ∑ e ∈ range (I + 1), (cyclotomic n ℤ).coeff e * (psi n).coeff (c3 - e) = -1 ∧
+      ((q + t : ℕ) : ZMod n) - p * (r : ZMod n) = (c3 : ZMod n) ∧
+      ((q + t : ℕ) : ZMod n) - (r : ZMod n) = (a1 : ZMod n) := by
+    rcases hcase with ⟨hr1, hht⟩ | ⟨hr1, hth⟩
+    · have hrc : (r : ZMod n) = ((q + h : ℕ) : ZMod n) := by rw [← ZMod.natCast_mod, hr1]
+      refine ⟨q + t - p * h, p * ((q + t - p * h) / p), t - h, by omega, ?_, ?_,
+        Nat.mul_div_le _ p, by omega, by omega, by omega,
+        prefix_below hp hq hpq (by omega) (by omega) ?_, ?_, ?_⟩
+      · have : 1 ≤ (q + t - p * h) / p := (Nat.le_div_iff_mul_le hp.pos).2 (by omega)
+        nlinarith
+      · have := Nat.mul_div_le (q + t - p * h) p; omega
+      · intro hd
+        apply hpt
+        have e1 : q + t = (q + t - p * h) + p * h := by omega
+        rw [e1]; exact Nat.dvd_add hd (dvd_mul_right p h)
+      · rw [hrc, Nat.cast_sub (by omega)]
+        push_cast
+        have : ((p * q : ℕ) : ZMod n) = 0 := by rw [← hn]; exact ZMod.natCast_self n
+        push_cast at this
+        linear_combination (-1 : ZMod n) * this
+      · rw [hrc, Nat.cast_sub hht]; push_cast; ring
+    · have hrc : (r : ZMod n) + h = q := by
+        rw [← ZMod.natCast_mod]; exact_mod_cast congrArg (fun x : ℕ => (x : ZMod n)) hr1
+      have hph2 : p * h + 2 * p ≤ p * p := by
+        have := Nat.mul_le_mul_left p (show h + 2 ≤ p by omega); nlinarith
+      refine ⟨q + t + p * h, q + p * h, t + h, ?_, by omega, by omega, by omega, by omega,
+        by omega, by omega, ?_, ?_, ?_⟩
+      · have : q + p * h + p ≤ q + p * p := by omega
+        have h2 : q + p * p + p ≤ n := by omega
+        omega
+      · rw [show q + p * h + 1 = q + p * h + 1 from rfl]
+        exact prefix_across hp hq hpq ht1 htp hpt hh (by omega)
+      · have : ((p * q : ℕ) : ZMod n) = 0 := by rw [← hn]; exact ZMod.natCast_self n
+        push_cast at this ⊢
+        linear_combination (-(p : ZMod n)) * hrc - this
+      · push_cast; linear_combination (-1 : ZMod n) * hrc
+  -- the row offset `c₀`
+  set D := I - 1 with hD
+  set c0 := (q + t + n - (r * p + D + 1) % n) % n with hc0
+  have hc0n : c0 < n := Nat.mod_lt _ (by omega)
+  have hγ0 : ((r * p + D + c0 + 1 : ℕ) : ZMod n) = ((q + t : ℕ) : ZMod n) := by
+    have hle : (r * p + D + 1) % n ≤ q + t + n := by
+      have := Nat.mod_lt (r * p + D + 1) (by omega : 0 < n); omega
+    have e1 : ((c0 : ℕ) : ZMod n) = ((q + t : ℕ) : ZMod n) - ((r * p + D + 1 : ℕ) : ZMod n) := by
+      rw [hc0, ZMod.natCast_mod, Nat.cast_sub hle, ZMod.natCast_mod]
+      push_cast; rw [ZMod.natCast_self]; ring
+    have e2 : ((r * p + D + c0 + 1 : ℕ) : ZMod n) = ((r * p + D + 1 : ℕ) : ZMod n) + (c0 : ZMod n) := by
+      push_cast; ring
+    rw [e2, e1]; ring
+  have hgen := H.coeff_general (K := p) (D := D) (c0 := c0) (by omega) (by rw [← hn, ← hg]; omega)
+    (lt_trans hc0n hnw) (by rw [← hn]; omega)
+  refine ⟨_, hgen.trans ?_⟩
+  -- the values of `ψ_pq` at `γ_j`
+  have hΨ : ∀ x, x < n → Ψ n (x : ZMod n) = (psi n).coeff x := fun x hx => by
+    rw [Ψ, ZMod.val_natCast, Nat.mod_eq_of_lt hx]
+  have hγ : ∀ j, j ≤ p → ((r * (p - j) + D + c0 + 1 : ℕ) : ZMod n)
+      = ((q + t : ℕ) : ZMod n) - j * (r : ZMod n) := by
+    intro j hj
+    rw [← hγ0]
+    push_cast
+    rw [Nat.cast_sub hj]
+    ring
+  have hb : ∀ j, j < q → (cyclotomic n ℤ).coeff j = e p j := fun j hj => apq_lt_q hp hq hne hj
+  rw [sum_range_succ, ← sum_range_add_sum_Ico _ (by omega : 2 ≤ p), sum_range_succ,
+    sum_range_one]
+  have hmid : ∑ j ∈ Ico 2 p, (cyclotomic n ℤ).coeff j
+      * Ψ n ((r * (p - j) + D + c0 + 1 : ℕ) : ZMod n) = 0 := by
+    refine sum_eq_zero fun j hj => ?_
+    rw [mem_Ico] at hj
+    rw [hb j (by omega), e, Nat.mod_eq_of_lt hj.2, if_neg (by omega), if_neg (by omega)]
+    ring
+  rw [hmid, hγ 0 (by omega), hγ 1 (by omega), hγ p le_rfl, hb 0 (by omega), hb 1 (by omega),
+    hb p hpq]
+  have e0 : e p 0 = 1 := by simp [e]
+  have e1 : e p 1 = -1 := by simp [e, Nat.mod_eq_of_lt hp.one_lt]
+  have ep : e p p = 1 := by simp [e]
+  rw [e0, e1, ep]
+  simp only [Nat.cast_zero, zero_mul, sub_zero, Nat.cast_one, one_mul]
+  rw [hcast3, hΨ _ (by omega), hΨ _ hc3, psi_pq_coeff hp hq hne, psi_pq_coeff hp hq hne,
+    if_pos (by omega), if_neg (by omega)]
+  -- `γ_1` and the prefix sum
+  have hγp : ((D + c0 + 1 : ℕ) : ZMod n) = (c3 : ZMod n) := by
+    rw [← hcast3, ← hγ p le_rfl]; simp
+  rw [hγp]
+  have hpre : ∑ e ∈ range (D + 2), (cyclotomic n ℤ).coeff e * Ψ n ((c3 : ZMod n) - (e : ZMod n))
+      = -1 := by
+    rw [show D + 2 = I + 1 by omega, ← hP]
+    refine sum_congr rfl fun e he => ?_
+    have he' := mem_range.1 he
+    rw [← Nat.cast_sub (by omega), hΨ _ (by omega)]
+  rw [hpre, hcast1, hΨ _ (by omega), psi_pq_coeff hp hq hne, if_neg (by omega), if_pos ha1,
+    if_neg (by omega)]
+  rw [if_neg (by omega : ¬ c3 < p)]
+  norm_num
+
 /-- **Corollary 4A.4f, `s w ≡ 1`.** Every coefficient of `Φ_pqr` of absolute value at least `2`
 is a coefficient of `Φ_pqrs` (through `coeff_band`), so `A(pqr) ≤ A(pqrs)`. -/
 theorem height_le (l0 : ℕ) :
@@ -830,6 +1261,71 @@ theorem height_le_height (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Pr
     obtain ⟨N, hN⟩ := B'.height_le l
     obtain ⟨N', hN'⟩ := hrefl N
     exact ⟨N', by rw [hN', abs_neg]; exact hN⟩
+
+/-- **Theorem 4A.4d.** Let `3 ≤ p < q < r < s` be primes with `p² < q`, `w ≥ 2` with
+`w ≡ 1 (mod pq)` and `φ(pq) w < r`, and `pqr < s` with `s w ≡ ±1 (mod pqr)`. If
+`r ≡ q + h (mod pq)` with `1 ≤ h ≤ p - 1`, or `r ≡ q - h (mod pq)` with `1 ≤ h ≤ p - 2`, then
+`Φ_pqrs` has a coefficient `±3`, except for `h = p - 1`, `q ≡ 1 (mod p)` in the first case and
+`h = p - 2`, `q ≡ -1 (mod p)` in the second. -/
+theorem three_le_height_mirror (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r) (hms : p * q * r < s) (hw : 2 ≤ w)
+    (hwn : w % (p * q) = 1) (hgw : (p * q).totient * w < r)
+    (hsw : (s * w) % (p * q * r) = 1 ∨ (s * w) % (p * q * r) = p * q * r - 1)
+    (hpq2 : p * p < q) {h : ℕ} (hh : 1 ≤ h)
+    (hcase : (r % (p * q) = q + h ∧ h ≤ p - 1 ∧ ¬ (h = p - 1 ∧ q % p = 1)) ∨
+      (r % (p * q) + h = q ∧ h ≤ p - 2 ∧ ¬ (h = p - 2 ∧ q % p = p - 1))) :
+    ∃ N, 3 ≤ |(cyclotomic (p * q * r * s) ℤ).coeff N| := by
+  have hp2 := hp.two_le
+  -- the free parameter `t`
+  have hdvd : ∀ x, p ∣ q + x → p ∣ q + (x + 1) → False := fun x h1 h2 => by
+    have := (Nat.dvd_add_right h1).1 (by rw [show q + (x + 1) = q + x + 1 by ring] at h2; exact h2)
+    exact hp.one_lt.ne' (Nat.dvd_one.1 this)
+  obtain ⟨t, ht1, htp, hpt, hcase'⟩ : ∃ t, 1 ≤ t ∧ t < p ∧ ¬ p ∣ q + t ∧
+      ((r % (p * q) = q + h ∧ h ≤ t) ∨ (r % (p * q) + h = q ∧ t + h < p)) := by
+    rcases hcase with ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
+    · by_cases hd : p ∣ q + h
+      · have hlt : h < p - 1 := by
+          rcases Nat.lt_or_ge h (p - 1) with h4 | h4
+          · exact h4
+          · exfalso; apply h3; refine ⟨by omega, ?_⟩
+            obtain ⟨c, hc⟩ := hd
+            have : q + (p - 1) = p * c := by rw [show p - 1 = h by omega]; exact hc
+            have e : q = p * (c - 1) + 1 := by
+              have hc1 : 1 ≤ c := by
+                rcases Nat.eq_zero_or_pos c with h5 | h5
+                · rw [h5] at this; omega
+                · exact h5
+              have : p * c = p * (c - 1) + p := by
+                rw [← Nat.mul_succ]; congr 1; omega
+              omega
+            rw [e, Nat.mul_add_mod]; exact Nat.mod_eq_of_lt hp.one_lt
+        exact ⟨h + 1, by omega, by omega, fun h' => hdvd h hd h', Or.inl ⟨h1, by omega⟩⟩
+      · exact ⟨h, hh, by omega, hd, Or.inl ⟨h1, le_rfl⟩⟩
+    · by_cases hd : p ∣ q + 1
+      · have hlt : h < p - 2 := by
+          rcases Nat.lt_or_ge h (p - 2) with h4 | h4
+          · exact h4
+          · exfalso; apply h3; refine ⟨by omega, ?_⟩
+            obtain ⟨c, hc⟩ := hd
+            have hc1 : 1 ≤ c := by
+              rcases Nat.eq_zero_or_pos c with h5 | h5
+              · rw [h5] at hc; omega
+              · exact h5
+            have e : q = p * (c - 1) + (p - 1) := by
+              have : p * c = p * (c - 1) + p := by
+                rw [← Nat.mul_succ]; congr 1; omega
+              omega
+            rw [e, Nat.mul_add_mod]; exact Nat.mod_eq_of_lt (by omega)
+        exact ⟨2, by omega, by omega, fun h' => hdvd 1 hd h', Or.inr ⟨h1, by omega⟩⟩
+      · exact ⟨1, le_rfl, hp.one_lt, hd, Or.inr ⟨h1, by omega⟩⟩
+  rcases hsw with h1 | h1
+  · obtain ⟨N, hN⟩ := (Base.mk hp hq hr hs hp3 hpq hqr hms hw hwn hgw h1).coeff_mirror hpq2 ht1
+      htp hpt hh hcase'
+    exact ⟨N, by rw [hN]; norm_num⟩
+  · obtain ⟨s', B', hrefl⟩ := exists_reflect hp hq hr hs hp3 hpq hqr hms hw hwn hgw h1
+    obtain ⟨N, hN⟩ := B'.coeff_mirror hpq2 ht1 htp hpt hh hcase'
+    obtain ⟨N', hN'⟩ := hrefl N
+    exact ⟨N', by rw [hN', hN]; norm_num⟩
 
 end Main
 
