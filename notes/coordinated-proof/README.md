@@ -21,8 +21,8 @@ tagged **Lean**, **paper** (a written proof, checked by at least one other reade
 | --- | --- | --- |
 | No flat Φ_pqrst when t ≡ ±1 mod pqrs, every base, 3 ≤ p | Lean | `exists_coeff_two_of_pm_one`, Quinary/PmOne.lean; notes/quinary-pm-one |
 | A flat Φ_pqrst has A(pqrs) ≤ 2 and A(pqrt) ≤ 2 when 2DE < s | Lean | `quinary_parents`, Quinary/Parent.lean |
-| The same when 6Dg(p + q − 1) < s or 24Dg(p − 1) < s (lone vertex of a box, Minkowski; idea: a model of OpenAI) | Lean, PR 72 (open) | Quinary/Lone.lean, Quinary/ParentLone.lean |
-| One-sided parent: pqrs − φ(pqrs) < t and Φ_pqrst flat give A(pqrs) ≤ 2, any s | Lean | `parent_height`; `tower_of_flat` in PR 72 |
+| The same when 6Dg(p + q − 1) < s or 24Dg(p − 1) < s (lone vertex of a box, Minkowski; idea: a model of OpenAI) | Lean (PR 72, merged) | Quinary/Lone.lean, Quinary/ParentLone.lean |
+| One-sided parent: pqrs − φ(pqrs) < t and Φ_pqrst flat give A(pqrs) ≤ 2, any s | Lean | `parent_height`; `tower_of_flat`, Quinary/Spine.lean |
 | Families: four corners, corner family, close primes (t < s + p), t ≡ ±2, t ≡ ±ℓ via Φ_pqℓ | Lean | see the README table |
 | Four primes: s ≡ ±1 and r ≢ ±1 mod pq (ElderSix), s ≡ 2 (ClassTwo), Elder Thm 47 necessary half | Lean | see the README table |
 | Column sums C_j of the walk; flat implies \|C_j\| ≤ φ(M); class unit is a root of unity only for u ≡ ±1 | paper | notes/moments §12 |
@@ -62,7 +62,7 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 
 | Route | Target | Idea | Status |
 | --- | --- | --- | --- |
-| R0 | the spine | Lean reduction with the lemmas as hypotheses | Lean, PR 72 (open) |
+| R0 | the spine | Lean reduction with the lemmas as hypotheses | Lean (PR 72, merged) |
 | R1 | A2 | large ratio height of u mod r forces column energy above 4φ(m)² | **refuted** (paper, a model of OpenAI): for fixed 5 ≤ p < q there are infinitely many r and inverse classes u, w mod pqr with ratio height going to infinity and energy o(φ(pqr)²), namely w small against r, where E(u) = O(rw) |
 | R2 | A2 | explicit witnesses of size 3 for the classes energy cannot see | redesigned: first the classes u ≡ 1/w mod pqr with w ≡ 1 mod pq, where no column can certify height 3 |
 | R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | high priority; needed for s < t < pqrs, which columns cannot reach |
@@ -96,7 +96,7 @@ mod s, that is past g(w + 1) < 2s? Evidence so far says yes and more: on n = 105
 n = 231, s = 461 every class except ±1 has a column above φ(ns), including the classes
 u ≡ ±1 mod n where the lower column is blind; with n a product of two primes some classes stay
 blind (for example w = n + 1). The lemma T5 needs, in letters: for n = pqr, s ≡ ±1 mod n and
-u ≢ ±1 mod ns, some column exceeds φ(ns). The column test only reaches pqrs < t.
+u ≢ ±1 mod ns, some column exceeds φ(ns). It must exclude u ≡ ±2 and ±1/2, where the column can stay below φ(ns) (evidence). The column test only reaches pqrs < t.
 
 ## 5. How to contribute
 
@@ -114,14 +114,14 @@ u ≢ ±1 mod ns, some column exceeds φ(ns). The column test only reaches pqrs 
 
 | Lemma | Status | Workstream | Where |
 | --- | --- | --- | --- |
-| R0 spine | Lean, PR 72 open | W3 | Quinary/Spine.lean |
-| Parents without spacing | Lean, PR 72 open | W3 | Quinary/ParentLone.lean |
+| R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
+| Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
 | A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
 | A2low | open | W1, W3 | |
 | A3 (p = 3) | open | later | |
-| A4 | open; column results reach only pqrs < t | W2 | |
-| T5 | open; lifting theorem gives an infinite family | W2 | §4 |
-| Lifting theorem | paper, checked; overlap case open | W2 | §4 |
+| A4 | open; column route reduced to one convolution inequality on the ±1 classes (evidence, no proof); s < t < pqrs still needs R3 | W2 | |
+| T5 | open; lifting theorem gives an infinite family; column route reduced to one convolution inequality on the ±1 classes (evidence, no proof); the column lemma must exclude u ≡ ±2, ±1/2 | W2 | §4 |
+| Lifting theorem | paper, checked; overlap case open | W2 | §4; notes/moments §13 (PR 74, open) |
 | P2→1 | open; one-block analysis gives no contradiction | W1 | |
 | C6 (four primes) | open | W1 | |
 | Case III | no spine | W3 | |
