@@ -1243,6 +1243,82 @@ each giving $+1$; so the double sum is $-2$. Finally, with $I=q-p-1=(a-1)p\in S$
 gives $S_I(q-p)=B(I)-B(q-2p)=1-0$ and $S_I(2q-p)=0$, so $P_I(2q-p)=1$ and
 $V=-2-1=-3$, at row $k=(2q+1)r+(q-1)w+p-1$. ∎
 
+**Theorem 4A.4k (paper, all but the small residues).** Keep the assumptions of Theorem 4A.4c
+on $w$, $r$, $s$ and write $\rho=r\bmod pq$, $\tau=q\bmod p$. Then $3\le A(pqrs)$ when $\rho$ or
+$pq-\rho$ lies in one of
+
+- (X) $q<\rho<g$ (for $pq-\rho$: $q+p\le pq-\rho<g$);
+- (Y) $2\le\rho<q$, $\rho\not\equiv 0,\pm q\pmod p$, and $\tau<\rho$ when $\rho<p$;
+- (Z) $2\le\rho<q$, $\rho\equiv-q\pmod p$.
+
+With the window of Theorem 4A.4c ($pq-\rho\in q+[-(p-2),p-1]$) this leaves exactly the classes
+$\pm\rho$ with $2\le\rho<q$ and either $\rho\equiv q\pmod p$ (that is $\rho=q-kp$) or
+$\rho\le\tau$. For $q\equiv-1\pmod p$ these are $\pm[2,p-1]$ and $\pm(q-kp)$. (The coverage
+claim is checked by script for 14 pairs up to $(19,191)$; evidence. The three families are
+proved below.)
+
+*Proof.* We use formula (1) of [a2-counterexample.md](a2-counterexample.md), with
+$F_I=-P_I$, at $J=2$ and $T=q+p$. Since $b_2=0$ (as $p\ge3$), both branches of (1) read
+
+$$
+V=F_1(T)F_I(B)-\chi(T-2)\bigl(F_L(B+2\rho)-F_L(B+\rho)\bigr),
+$$
+
+and $\chi(q+p-2)=-1$, $F_1(q+p)=\chi(q+p)-\chi(q+p-1)=1$. So if
+$F_L(B+\rho)=-\sigma$, $F_L(B+2\rho)=\sigma$ and $F_I(B)=\sigma$ for a sign $\sigma$, then
+$V=3\sigma$. Every value of (1) with $J\le g$, $1\le I\le g$, $0\le L<g$ is a coefficient of
+$\Phi_{pqrs}$ (**Lean**, `Base.exists_coeff_eq`). Two facts are used throughout.
+
+*Semigroup.* $S=p\mathbb N+q\mathbb N$. For $kq\le x<(k+1)q$, $k<p$: $x\in S$ iff
+$x\equiv iq\pmod p$ with $i\le k$. And by Lemma 4A.4a, $F_L(c)=S_L(c)-S_L(c-q)$ with
+$S_L(a)=[a\in\{0,q,\dots,(p-1)q\}]$ for $0\le a\le L$, $S_L(a)=B(L)-B(a-p)$ for
+$L<a<L+p$, $S_L(a)=0$ for $a\ge L+p$ (as $B(a)-B(a-p)=1$ iff $a=jq$, $j<p$).
+
+*Symmetry.* $b_e=b_{g-e}$ and $\chi(z)=-\chi(p+q-1-z)$ give, with $F_g=0$,
+$F_I(c)=F_{g-1-I}(-c)$. Hence the choice $(\rho;L,I,B)$ and $(-\rho;\,g-1-L,\,g-1-I,\,-B)$ give
+the same $V$; this proves each family for $pq-\rho$ once it is proved for $\rho$ with
+$1\le L$ and $I\le g-2$.
+
+(X) Take $\sigma=-1$, $B=-\rho$, so $B+\rho=0$: $F_L(0)=S_L(0)-S_L(pq-q)=1$ for every
+$L\le g-1$, because $L+p\le pq-q$. We need $L\le g-2$ with $F_L(\rho)=-1$; then
+$I=g-1-L\ge1$ has $F_I(-\rho)=F_L(\rho)=-1$ by the symmetry. Put $a=\rho-q\ge1$.
+If $a-p\notin S$ (this includes $a<p$), take $L=0$ when $a<p$, and otherwise the multiple of $p$ in
+$(a-p,a)$; then $L<a<L+p$, $B(L)=1$, $B(a-p)=0$, so $S_L(a)=1$, while $\rho\ge L+p$ gives
+$S_L(\rho)=0$: $F_L(\rho)=-1$. If $a-p\in S$, then $\rho-p=(a-p)+q\in S$; the $p-1$ numbers in
+$(\rho-p,\rho)$ are not all in $S$ (else $\rho-p,\dots,\rho-1\in S$ forces $\rho-p\ge g$, but
+$\rho<g$), so take $L\notin S$ there. Then $S_L(\rho)=B(L)-B(\rho-p)=-1$, and $S_L(\rho-q)=0$
+because $\rho-q\le L$ and $q\nmid\rho$: $F_L(\rho)=-1$. In both cases $L\le\rho-1\le g-2$, and
+$L\ge1$ when $\rho\ge q+p$.
+
+(Y) Take $\sigma=1$, $B+\rho=(p-1)q$, $L=(p-2)q+t$ with $t\equiv q\pmod p$ in
+$(\rho-p,\rho)$, $t\ge0$ (it exists as $\rho\not\equiv q$, and for $\rho<p$ it is $t=\tau<\rho$);
+$t\le q-p$ since $t<q$, so $L\le g-1$, and $L\notin S$ (class of $(p-1)q$).
+$F_L((p-1)q)=S_L((p-1)q)-S_L((p-2)q)=0-1$ as $(p-1)q\ge L+p$. Next
+$F_L((p-1)q+\rho)=0-S_L((p-2)q+\rho)$ with $(p-2)q+\rho\in(L,L+p)$, so
+$S_L=B(L)-B((p-2)q+\rho-p)=-1$: for $\rho\ge p$ the number $(p-2)q+\rho-p$ is in
+$[(p-2)q,(p-1)q)$ and not in the class of $(p-1)q$ (as $\rho\not\equiv q$); for $\rho<p$ it is in
+$[(p-3)q,(p-2)q)$, class $\rho-2q$, which is neither $-2q$ nor $-q$. So $F_L=1$ there. Last,
+$B=(p-1)q-\rho$ and $F_I(B)=F_{I'}(q+\rho)$ with $I'=g-1-I$. Take $I'$ in
+$(q+\rho-p,q+\rho)\cap S$ with $I'\ge\rho$: a multiple of $p$ there when $\rho\ge p$ (the window
+misses only the class of $q+\rho\not\equiv0$), and $I'=q$ when $\rho<p$. As $q+\rho-p\notin S$
+($\rho\not\equiv0,-q$), $S_{I'}(q+\rho)=1$ and $S_{I'}(\rho)=[\rho\in q\mathbb N]=0$, so
+$F_{I'}(q+\rho)=1$; and $1\le I=g-1-I'$ since $I'<2q\le g-2$.
+
+(Z) Take $\sigma=1$, $B+\rho=2q$, $L=q+j\notin S$ with $j\ge1$, $j\le q-p$, $\rho-p<j<\rho$,
+$p\nmid j$: $j=1$ if $\rho\le p$, else one of $\rho-p+1,\rho-p+2$ (if $\rho=q-1$, then $2q\equiv1$
+and $j=q-p\not\equiv0$ works). Such $q+j\in[q,2q)$ is outside the classes of $0$ and $q$
+($j\not\equiv-q\equiv\rho$ as $j\in(\rho-p,\rho)$), so $L\notin S$. Then
+$F_L(2q)=S_L(2q)-S_L(q)=0-1$ as $2q\ge L+p$, and $F_L(2q+\rho)=0-S_L(q+\rho)
+=-(B(L)-B(q+\rho-p))=1$ since $q+\rho-p$ is a positive multiple of $p$. Finally $c=B=2q-\rho$:
+$c-p\notin S$ (if $c-p\ge q$ its class is $3q\notin\{0,q\}$; if $c-p<q$ it is not a multiple of
+$p$), and $(c-p,c)$ contains an $I\in S$ ($q$ if $c-p<q$, else the multiple of $p$), so
+$S_I(c)=1$, $S_I(c-q)=[q-\rho\in q\mathbb N]=0$ (as $c-q\le I$), and $F_I(c)=1$. ∎
+
+So after Theorem 4A.4k the lower half of A2′(a) is open only for $\pm\rho$ with $2\le\rho<q$ and
+$\rho\equiv q\pmod p$ or $\rho\le q\bmod p$, plus the parts of $\rho=\pm1$ left by 4A.4g–j.
+Evidence (search over formula (1)): these residues have witnesses at $J=p+1$ (sums of $F_L$
+at $B,B+\rho,B+p\rho,B+(p+1)\rho$), no uniform choice found yet.
+
 **What the counterexample on main shows.** The exact example $(5,19,7411,5595691)$ in
 [a2-counterexample.md](a2-counterexample.md) has $q\equiv-1\pmod p$, $r\equiv1\pmod{pq}$:
 precisely the case Theorems 4A.4g and 4A.4j leave out, and its family certificate gives
@@ -1252,7 +1328,8 @@ $\rho=\pm1$ for $(5,19)$ and $(7,13)$, and at no $\rho$ for $(5,7)$ and $(5,11)$
 **A2′(a)**: in the family $u\equiv\pm1/w$, $w\equiv1\pmod{pq}$, $2\le w$, $\varphi(pq)w<r$, the
 height is 2 exactly when $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$. Proved so far (paper):
 the height is at least 3 for $r\equiv1$ when $q\not\equiv-1$ (Theorems 4A.4g, 4A.4j), for
-$r\equiv-1$ outside one range of $q\bmod p$ (4A.4h, 4A.4i), and on the windows (4A.4c, 4A.4d).
+$r\equiv-1$ outside one range of $q\bmod p$ (4A.4h, 4A.4i), on the windows (4A.4c, 4A.4d),
+and for every $\rho$ except $\pm\rho$ with $2\le\rho<q$, $\rho\equiv q\pmod p$ or $\rho\le q\bmod p$ (4A.4k).
 
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
@@ -1381,7 +1458,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged). Restated after the A2 counterexample: **Lean** `b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1), `case_two_B`, `case_one_B`, `flat_case_three_B` (Case III with B1, B2); the A2 theorems are kept as implications | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). The remaining cases include flat ternaries and height-two ternaries near the ends of the residue interval. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
+| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
