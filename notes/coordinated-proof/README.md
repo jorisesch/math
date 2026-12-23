@@ -1227,6 +1227,42 @@ $k=qr+(q-1)w+1$. ∎
 Together, Theorems 4A.4h and 4A.4i settle $r\equiv-1\pmod{pq}$ unless $q\equiv\pm1\pmod p$ or both
 $q \bmod p$ and its inverse lie in $((p-1)/2,\,p-1)$.
 
+**Theorem ($r\equiv-1$, $q\equiv1\pmod p$; Lean, `Window.three_le_height_r_neg_one_q_one`).**
+Same assumptions as Theorem 4A.4c, with $5\le p$, $q\equiv1\pmod p$ and $r\equiv-1\pmod{pq}$. Then
+$\Phi_{pqrs}$ has a coefficient $\pm3$ ($-3$ for $sw\equiv1$).
+
+*Proof.* By `Base.exists_coeff_eq` (§4A.5) it suffices to give one value $-3$ of formula (1).
+Take $J=p$, $L=q+2$, $I=2q+2$, $B=2q+p-1$, $T=p+1$, so $L\le I$ and the value is
+$F_{p+1}(T)F_I(B)-\chi(1)\,G$ with $G=\sum_{d\le p}b_dF_{q+2}(B-(p-d))$. Write $q=pc+1$, $c\ge2$.
+For $d\le p$ only $b_0=1$, $b_1=-1$, $b_p=1$ are nonzero, so
+$G=F_{q+2}(2q-1)-F_{q+2}(2q)+F_{q+2}(2q+p-1)$. The closed form $P_L(y)=-[y=0]+[y=m]+E(y-q)-E(y)$
+(`prefix_T`) gives the four prefix values from $B(1)=0$, $B(p)=1$, $B(q-1)=1$, $B(q+1)=0$,
+$B(2q-1)=1$ and $B(2q+1)=0$ (the last needs $5\le p$): $F_{q+2}(2q-1)=0$, $F_{q+2}(2q)=1$,
+$F_{q+2}(2q+p-1)=-1$, so $G=-2$; $F_{p+1}(p+1)=-1$, $F_{2q+2}(2q+p-1)=1$ and $\chi(1)=-1$. The
+value is $(-1)(1)-(-1)(-2)=-3$. The case $sw\equiv-1$ follows by Kaplan's reflection. Evidence:
+the same choice gives $-3$ on $(5,11),(5,31),(5,41),(7,29),(7,43),(11,23),(11,67),(13,53),(13,79)$.
+
+**Theorem ($r\equiv-1$, $q\bmod p>p/2$; Lean, `Window.three_le_height_r_neg_one_tau`).** Same
+assumptions as Theorem 4A.4c, with $r\equiv-1\pmod{pq}$ and $\tau=q\bmod p$ satisfying
+$p<2\tau\le2p-4$. Then $\Phi_{pqrs}$ has a coefficient $\pm3$ ($3$ for $sw\equiv1$).
+
+*Proof.* Write $q=pc+\tau$ ($c\ge1$; then $5\le p$). Take $J=q$, $L=q+p-\tau+1$, $I=2q+1$,
+$B=2q+\tau$, $T=q+1$ in formula (1) (`Base.exists_coeff_eq`, $L\le I$). By the closed form
+$F_{q+1}(q+1)=-1$ (from $B(q+1-p)=0$, as $p\nmid\tau+1$), $F_{2q+1}(2q+\tau)=-1$ (from
+$B(2q+\tau-p)=0$: $3\tau\not\equiv0$, $2\tau\not\equiv0$), and $\chi(1)=-1$. With $\rho=-1$,
+$G=\sum_{d\le q}b_d\,f(d)$, $f(d)=F_L(q+\tau+d)$. Since $B(q+p-\tau)=1$, the closed form gives
+$f(d)=[d=q-\tau]+[d\ge q+p-2\tau+1]-[d\le2p-2\tau,\ d\ne p-\tau,\ d\ne2p-2\tau]$ (`f_window`;
+here $p<2\tau$ is used). On the first window $d<p$, so only $b_0=1$, $b_1=-1$ count and cancel;
+$b_{q-\tau}=b_{pc}=1$; on the last window only $b_q=1$ is nonzero. So $G=2$ and the value is
+$(-1)(-1)-(-1)\cdot2=3$. Evidence: the same choice gives 3 on 40 pairs with $p\le17$, and exactly
+when $2\tau>p$.
+
+**Corollary (Lean, `Window.three_le_height_r_neg_one_all`, `Window.height_le_two_iff`).** For
+$5\le p$ and $r\equiv-1\pmod{pq}$, the family has height at least 3 unless $q\equiv-1\pmod p$
+($\tau=1$ above, $2\le\tau<p/2$ by 4A.4h, $p/2<\tau\le p-2$ by the theorem). With 4A.4g, 4A.4j
+and `height_eq_two`: **on $r\equiv\pm1\pmod{pq}$, A2′(a) holds**: $A(pqrs)\le2$ if and only if
+$q\equiv-1\pmod p$.
+
 **Theorem 4A.4j (paper, $r\equiv1$, $q\equiv1 \pmod p$).** Same assumptions as Theorem 4A.4c on
 $w$, $r$, $s$, with $r\equiv1\pmod{pq}$ and $q\equiv1\pmod p$. Then $3\le A(pqrs)$.
 
@@ -1445,7 +1481,8 @@ same exact family bound over every unit $\rho=r\bmod pq$ (evidence): bound 2 onl
 $\rho=\pm1$ for $(5,19)$ and $(7,13)$, and at no $\rho$ for $(5,7)$ and $(5,11)$. This suggests
 **A2′(a)**: in the family $u\equiv\pm1/w$, $w\equiv1\pmod{pq}$, $2\le w$, $\varphi(pq)w<r$, the
 height is 2 exactly when $q\equiv-1\pmod p$ and $r\equiv\pm1\pmod{pq}$. The "if" half is
-proved (**Lean**, `Window.height_eq_two`, §4A.5). Proved so far for the "only if" half (paper):
+proved (**Lean**, `Window.height_eq_two`, §4A.5), and on $r\equiv\pm1\pmod{pq}$ both halves are
+(**Lean**, `Window.height_le_two_iff`, $5\le p$, §4A.4). Proved so far for the "only if" half (paper):
 the height is at least 3 for $r\equiv1$ when $q\not\equiv-1$ (Theorems 4A.4g, 4A.4j), for
 $r\equiv-1$ outside one range of $q\bmod p$ (4A.4h, 4A.4i), on the windows (4A.4c, 4A.4d),
 and for every $\rho$ except $\pm\rho$ with $2\le\rho<q$, $\rho\equiv q\pmod p$ or $\rho\le q\bmod p$ (4A.4k),
@@ -1653,7 +1690,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | **Lean** with gw < s (in place of g(w+1) < 2s): the identity `lift_identity`, the lift `lift`, and `not_flat_of_lift` (s ≡ ±1 mod m, ms < t, gw < s and one column of m above g ⇒ Φ_mst not flat), primes free; also the column test `col_le_of_flat`. For odd squarefree m also **Lean** `lift_half` / `not_flat_of_lift_half` with g(w − 1) < s and gw < 2s (Ramanujan bound `ram_le_half`, |c_m(x)| ≤ g/2 for m ∤ x): the paper's range for w ≤ 3, wider at w = 2 (g < s), between the two for w ≥ 4. Paper: the original range g(w+1) < 2s; first overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 (paper), W3 (Lean) | §§4–4.1, notes/moments §13, Quinary/Lift.lean, Quinary/LiftHalf.lean |
 | A2 windows, Theorems 4A.4c, 4A.4d, Corollary 4A.4f | **Lean** `Window.three_le_height`: 3 ≤ p < q < r < s, w ≥ 2, w ≡ 1 mod pq, φ(pq)w < r, pqr < s, sw ≡ ±1 mod pqr, r + q + t ≡ a mod pq with a < p, 1 ≤ t < p, p ∤ q + t ⇒ a coefficient ±3 of Φ_pqrs (explicit index s(r + (q−1)w + t) + (q+p−1)r + 1 for sw ≡ 1; Kaplan reflection and Dirichlet for sw ≡ −1). Also **Lean** `Window.height_le_height` (Cor 4A.4f): same setting, any r mod pq ⇒ A(pqr) ≤ A(pqrs), via `coeff_band` (Prop 4A.4e with e₀ = 1, D = g − 1). Also **Lean** `Window.three_le_height_mirror` (Thm 4A.4d): p² < q, r ≡ q + h (1 ≤ h ≤ p−1) or r ≡ q − h (1 ≤ h ≤ p−2), minus the two exceptions ⇒ a coefficient ±3; via `coeff_general` (Lemma 4A.4b, e₀ = 1). Primes free, standard axioms; p = 3 allowed | W1 (paper), W3 (Lean) | §4A.4, Quinary/Window.lean |
-| Flat ternary residues, Theorems 4A.4g, 4A.4h, 4A.4i, 4A.4j | **Lean** `Window.three_le_height_r_one_q_one` (4A.4j): 5 ≤ p, r ≡ 1 mod pq, q ≡ 1 mod p ⇒ a coefficient ±3 (−3 at s((2q+1)r + (q−1)w + p−1) + (q+p−1)r + (p−3)q + 2 for sw ≡ 1); with 4A.4g, every r ≡ 1 mod pq except q ≡ −1 mod p (the A2 counterexample's case). **Lean** `Window.three_le_height_r_one` (4A.4g): setting of 4A.4c, r ≡ 1 mod pq, q ≢ ±1 mod p ⇒ a coefficient ±3 of Φ_pqrs (index s(qr + (q−p+1)w + p−1) + (q+p−1)r + q + p − τ for sw ≡ 1). **Lean** `Window.three_le_height_r_neg_one` (4A.4h): r ≡ −1 mod pq, τ = q mod p with 2 ≤ τ, 2τ < p. **Lean** `Window.three_le_height_r_neg_one'` (4A.4i): r ≡ −1 mod pq, jq ≡ 1 mod p with 2 ≤ j, 2j < p. Tools, all **Lean**: `coeff_general_e` (Lemma 4A.4b, every e₀), `prefix_B` (Σ_{e≤t} a_pq(e) = B(t)), `prefix_P` (Lemma 4A.4a), `prefix_symm` (P_I(c) = P_{g−1−I}(−c)), `Bv_zero_of_eq` (B(t) = 0 below the least kq in the class of t). The proofs go through B values, not the generating-function products of the paper. Primes free, standard axioms | W1 (paper), W3 (Lean) | §4A.4, Quinary/Prefix.lean |
+| Flat ternary residues, Theorems 4A.4g, 4A.4h, 4A.4i, 4A.4j | **Lean** `Window.three_le_height_r_one_q_one` (4A.4j): 5 ≤ p, r ≡ 1 mod pq, q ≡ 1 mod p ⇒ a coefficient ±3 (−3 at s((2q+1)r + (q−1)w + p−1) + (q+p−1)r + (p−3)q + 2 for sw ≡ 1); with 4A.4g, every r ≡ 1 mod pq except q ≡ −1 mod p (the A2 counterexample's case). **Lean** `Window.three_le_height_r_one` (4A.4g): setting of 4A.4c, r ≡ 1 mod pq, q ≢ ±1 mod p ⇒ a coefficient ±3 of Φ_pqrs (index s(qr + (q−p+1)w + p−1) + (q+p−1)r + q + p − τ for sw ≡ 1). **Lean** `Window.height_le_two_iff` (A2′(a) on r ≡ ±1 mod pq): 5 ≤ p, r ≡ ±1 mod pq ⇒ (A(pqrs) ≤ 2 ⇔ q ≡ −1 mod p); from `three_le_height_r_neg_one_all` (r ≡ −1, q ≢ −1: 4A.4h, the q ≡ 1 case, and `three_le_height_r_neg_one_tau` for p < 2(q mod p) ≤ 2p − 4) with 4A.4g, 4A.4j and `height_eq_two`. **Lean** `Window.three_le_height_r_neg_one_q_one` (§4A.4, after 4A.4i): 5 ≤ p, r ≡ −1 mod pq, q ≡ 1 mod p ⇒ a coefficient ±3 (one value of formula (1) via `Base.exists_coeff_eq`). **Lean** `Window.three_le_height_r_neg_one` (4A.4h): r ≡ −1 mod pq, τ = q mod p with 2 ≤ τ, 2τ < p. **Lean** `Window.three_le_height_r_neg_one'` (4A.4i): r ≡ −1 mod pq, jq ≡ 1 mod p with 2 ≤ j, 2j < p. Tools, all **Lean**: `coeff_general_e` (Lemma 4A.4b, every e₀), `prefix_B` (Σ_{e≤t} a_pq(e) = B(t)), `prefix_P` (Lemma 4A.4a), `prefix_symm` (P_I(c) = P_{g−1−I}(−c)), `Bv_zero_of_eq` (B(t) = 0 below the least kq in the class of t). The proofs go through B values, not the generating-function products of the paper. Primes free, standard axioms | W1 (paper), W3 (Lean) | §4A.4, Quinary/Prefix.lean |
 | Tower slice, Theorem thm:idemcols (moments §14) | **Lean** `Slice.not_flat_idem`: 3 ≤ p < q < r primes, (p−1)(q−1) < r, s ≡ ±1 mod pqr prime, t > pqrs prime with t ≡ ±1 mod pqr, d = w mod s for the inverse w ≡ 1 mod pqr of ±t mod pqrs, with d² ≡ d mod pqr, φ(pqr)·d < s, 2r + p < d ⇒ Φ_pqrst not flat. Also **Lean** `Slice.col_window` (eq. window0, any m ≥ 2, idempotent d, gd < s), `Slice.S_eq` (a finite form of the columns for u ≡ 1 mod m, equivalent to Theorem thm:progression; the progression form itself is not formalized), `Slice.sum_idem` (the direction of thm:idempotent used), Lemma (a)–(c), `hZ_witness`/`cZ_pqr` (lem:signwitness). Corollary cor:slice (C_j(M, −u) = −C_{j+uφ(M)}(M, u)) is `Slice.col_neg`. Primes free, standard axioms; p = 3 allowed |
 | Column identity over any fourth prime, prop:anys (moments §14, PR 85) | **Lean** `Lift.lift_identity_any`: any prime s ∤ m, uw ≡ 1 mod ms ⇒ C_j(ms,u) = s·Σ_i b_i C_{(wj−i)/(ws)}(m,u) − w·D(wj), D(a) = Σ_α κ(α⁻¹)α^a (the note's D_j after α ↦ α⁻¹). **Lean** `Lift.lift_any`: φ(m)w < s, Kφ(m) < |C_k(m,u)|, w·max|D| < s + Kφ(m) ⇒ Kφ(ms) < max|C_j(ms,u)| (the note's version with g(w+1) < 2s is not formalized). **Lean** `Lift.Dk_of_w_one`: w ≡ 1 mod m ⇒ D = c_m. Open: a bound on max|D| with letters | W2 (paper), W3 (Lean) | moments §14, Quinary/LiftAny.lean |
 | Rectangle lemma for Φ_pq, §4A.5 (four-prime thread's PR 86) | **Lean** `Window.rect_le_one`: primes p < q, q ≡ −1 mod p ⇒ \|R_{J,L}(c)\| ≤ 1 for all J, L, c (R_{J,L}(c) = Σ_{i≤J}Σ_{e≤L} b_i b_e ψ̃(c−i−e)). With formula (1) of a2-counterexample.md (paper) this is the height-two half of A2′(a). Open: the converse (5 ≤ p, q ≢ −1 ⇒ some \|R\| ≥ 2) | W1 (statement, reduction), W3 (proof, Lean) | §4A.5, Quinary/Rectangle.lean |
