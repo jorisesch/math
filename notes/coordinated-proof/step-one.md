@@ -594,6 +594,10 @@ is the proof above and remains subject to review.
 **Draft for independent review.** This deduction uses the column values of
 [Theorem 4A.6h](README.md) and the elementary two-block support argument above.
 It is independent of the localization calculations (3)–(12).
+The separate Lean work in [PR #128](https://github.com/jorisesch/math/pull/128)
+covers the absence of any admissible shift in (13). The extra step here
+is to exclude a lone correction coming from the second alternative of (13)
+when the first alternative never holds.
 
 Retain $5\le p$, the hypotheses on $q,r$, and $2DE<s<t$. This time exactly
 one of $w,W$ is $1$. The other is at least $2$, is $1\bmod pq$, and
