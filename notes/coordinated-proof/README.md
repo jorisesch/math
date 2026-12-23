@@ -128,8 +128,10 @@ corners: every pair s ≡ ±1/w, t ≡ ±1/w′ is excluded (Theorem 4A.6c, one 
 **Lean**, `Window.not_flat_family_pair`, Quinary/FamilyPairs.lean), and
 every pair (±1, ±1/w′) too (Theorem 4A.6d, a 2 in the class 1/w′ next to a 1 in the class 1, in
 a row just above r; (p, q) = (3, 5) with r ≡ −1 aside; **Lean**, `Window.not_flat_flat_parent`,
-Quinary/FlatParent.lean). Still open: (b) pairs without the
-spacing condition; (c) (±1, ±1), which is A4′.
+Quinary/FlatParent.lean). Without spacing (s > 2DE, one primitive relation ls − dt = δ):
+pairs w⁻¹, −w′⁻¹ of opposite signs are excluded when d > p (r ≡ 1) or d > q (r ≡ −1), by the
+offset 0 or φ(pqr) (Theorem 4A.6e, paper); same signs too when t > pqrs. Still open: small
+steps d, same signs with t < pqrs, flat parents without spacing, and (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -1843,6 +1845,43 @@ writes the class-$1$ coefficient (`coeff_mod_one`) as $F_e(\kappa+e+\rho)-F_e(\k
 `Base.upper_one`, `Base.upper_neg_one` compute $\beta=2$, $\alpha=1$ and $c=0$ in the rows above.
 The signs $-1$ and $-1/w$ come by reflection, and `corner_test` (Lemma 4A.6a in Lean) gives the
 contradiction $|\alpha+\beta+c|=3\le2$.
+
+**Theorem 4A.6e (opposite signs without spacing).** Setting of Theorem 4A.6c, with
+$i_0=p$ if $r\equiv1$ and $i_0=q$ if $r\equiv-1\pmod{pq}$. Let $2DE<s<t$ be primes, one
+$\equiv w^{-1}$ and the other $\equiv-w'^{-1}\pmod m$. If $s,t$ satisfy the spacing hypothesis,
+or the primitive relation $ls-dt=\delta$ of Lemma lem:direction (notes/quinary-not-flat) has
+$d>i_0$, then $\Phi_{mst}$ is not flat. If $t>ms$, the same holds for two classes of the same
+sign, $w^{-1},w'^{-1}$ or $-w^{-1},-w'^{-1}$.
+
+*Proof.* Use the corner inequality eq:corner of notes/quinary-not-flat at
+$n=kst+it+js+b$ with the row $k$ of Theorem 4A.6c. The class $w^{-1}$ has $\alpha=c$ at column
+$i_0$, and the class $-w'^{-1}$ at column $E-i_0$ (Kaplan's reflection). Without a relation
+only $z=0$ contributes, and Theorem 4A.6c applies (the factor $a_b=\pm1$ multiplies $U$, $V$ and $W$
+alike). With the relation, the term $z$ sits at $I_z=i-zd$, $J_z=j+zl$, $C_z=b-z\delta$, and every
+term has a factor $a_{C_z}$, $a=\Phi_m$, which is $0$ outside $[0,D]$.
+
+*The offset (Joris's endpoint observation).* Take $b\in\{0,D\}$; then $a_b=1$. With $b=0$
+the terms with $z\delta>0$ have $C_z<0$, and with $b=D$ the terms with $z\delta<0$ have $C_z>D$.
+So for either sign of $\delta$ one choice of $b$ removes all $z\ge1$, and the other removes all
+$z\le-1$.
+
+*The columns.* If $s$ is the class with the low column ($i=i_0$, $j=E-i_0$), keep $z\ge1$: then
+$I_z=i_0-zd<0$ (as $d>i_0$) and $J_z=E-i_0+zl>E$ (as $l\ge d>i_0$), so $h_{I_z}=h_{J_z}=0$. Each term
+of $U$ has the factor $h_{J_z}$, each term of $V$ the factor $h_{I_z}$, and each term of $W$ both.
+So only $z=0$ is left. If $s$ has the high column ($i=E-i_0$, $j=i_0$), keep $z\le-1$, which
+gives $I_z>E$ and $J_z<0$ in the same way. In both cases $U$, $V$, $W$ are $a_b$ times their
+values of Theorem 4A.6c, and $|U+V-W|=3$.
+
+*Same signs, $t>ms$.* Kaplan's reflection over the base $ms$ (`KaplanReflect.coeff_reflect` with
+$m$ replaced by $ms$): for primes $t,t'>ms$ with $t+t'\equiv0\pmod{ms}$, the coefficients of
+$\Phi_{mst}$ and $\Phi_{mst'}$ agree up to sign, so the two are flat together. By Dirichlet
+such a prime $t'>t$ exists, and $t'\equiv-t\pmod m$ has the opposite sign. From $dt\equiv-\delta$
+we get $dt'\equiv\delta\pmod s$, so $(s,t')$ has the relation with the same $d$ (and $-\delta$), or
+none if $(s,t)$ has none. ∎
+
+Left after 4A.6e: the steps $d\le i_0$; two classes of the same sign with $t<ms$; and the pairs
+with a flat parent without spacing. The columns of Theorem 4A.6d are not near $0$ or $E$, so they
+need other witnesses.
 
 **What is left for Ask F.** Inside the family, Theorem 4A.6c settles every pair with the spacing
 hypothesis. Theorem 4A.6d settles a flat parent next to a height-two parent (except $\varepsilon=-1$ with $(p,q)=(3,5)$). Left: (b) pairs without
