@@ -70,6 +70,19 @@ Known: paper, height at least 3 in the family ±1/w itself unless q ≡ −1 mod
 r ≡ ±1 mod pq, or ρ is a small residue (Theorems 4A.4g–4A.4k; 4A.4g–4A.4j in Lean, PR 84), and on the windows of r mod pq
 (4A.4c, 4A.4d; Window.lean); Lemma 4A.4b reduces a witness of size 3 to a finite statement about
 Φ_pq and ψ_pq. Classes outside ±1 and ±1/w: no theorem yet.
+Why this is the hard core (W1): for pqr < s the coefficients of Φ_pqrs depend only on
+s mod pqr, so a size threshold on s (2DE, T(m)) adds nothing beyond pqr < s; and the two-sided
+parent step gives A(pqrs) ≤ 2 and A(pqrt) ≤ 2 as two separate conditions on s mod pqr and
+t mod pqr. So Case II through parents needs A2′(b) in full, and A2′(b) contains the open
+Kaplan–Elder statement that a flat Φ_pqrs has s ≡ ±1 mod pqr. Ask F is the way around it.
+
+**Ask F. A pair lemma (to replace A2′(b) in Case II).** Use five-prime information beyond the
+parents. Wanted: a short list P(p, q, r) of pairs (u, u′) of units mod pqr such that a flat
+Φ_pqrst with pqr < s < t, s ≡ u and t ≡ u′ mod pqr forces (u, u′) ∈ P, with P much smaller than
+the square of the height-two class list, ideally the pairs from ±1 and ±1/w only. Tools: the
+two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the equivalence
+that a flat Φ_pqrst has t ≡ ±1 mod pqrs (chalkboard, PmOne). Not yet stated precisely; a sharp
+statement is itself welcome.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
