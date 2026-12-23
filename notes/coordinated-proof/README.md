@@ -143,7 +143,7 @@ corner inequality without spacing `CornerShift.corner_flat_shift`). A flat paren
 a class ∓1/w is excluded without spacing too, unless d ≤ p, by a witness at columns p and E − p
 (Theorem 4A.6h; same signs for t > pqrs; **Lean**, `Window.not_flat_flat_shift`,
 Quinary/FlatShift.lean). Still open: the step d = 1 with |δ| < p/2 and g_l ∈ {0, 1}, |δ| = q and g_l ∈ {0, −1}, or pq | |δ| < r (Prop 4A.6g: g_l = [Y^l]1/Φ_pqr, t = ls − δ) (Ada's offset
-argument, audited; one run lemma still a claim), same signs with t < pqrs, flat parents with a relation of step d ≤ p, and (±1, ±1), which is A4′.
+argument, audited; one run lemma still a claim), same signs with t < pqrs, flat parents with a relation whose x or y is p − 1 or p (Theorem 4A.6i), and (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -2090,6 +2090,38 @@ is formula (1) at column $p$ with $J=T$, $I=0$, $L=p$. `Base.beta_shift_pos` and
 `Base.beta_shift_neg` give $\beta=2$. `not_flat_of_flat_row` puts these into
 `CornerShift.corner_flat_shift`, and `not_flat_of_flat_row_same` handles equal signs for $t>ms$.
 
+**Theorem 4A.6i (a flat parent with relations of small step).** (Lean: `Window.not_flat_flat_rel`; corner inequality `CornerShift.corner_flat_good`.)
+Setting of Theorem 4A.6h, opposite signs. Suppose no relation $xs-yt=e$ with $1\le y\le E$ and
+$|e|\le D$ has $x$ or $y$ equal to $p-1$ or $p$. Then $\Phi_{mst}$ is not flat. By Lemma
+lem:direction the relations are the multiples $z(l,d,\delta)$ of the primitive one with $z|\delta|\le D$. So
+the hypothesis says that no such $z\ge1$ has $zd\in\{p-1,p\}$ or $zl\in\{p-1,p\}$. It holds whenever
+$d>p$ (Theorem 4A.6h). It also holds for every step $d\le p$ outside the following cases: $zd$ or $zl$
+equals $p-1$ or $p$ with $z|\delta|\le D$. For example, it holds for $d=1$ when $D/2<|\delta|$ and
+$l\notin\{p-1,p\}$, and for $p=5$, $d=3$ and $l\ge6$.
+
+*Proof.* Use the witness and the offset of Theorem 4A.6h. For $3\le p$ the base $\Phi_{pq}$ has
+$b_n=0$ for $2\le n\le p-1$, so $\psi_m(n)=-b_n=0$ there, and by symmetry
+$\psi_m(E-n)=-\psi_m(n)=0$ too. Take the low columns $(p,E-p)$. After the offset, a surviving
+relation has $x\le y<0$. Its terms in $V$ carry $\psi_m(p+y)$, and its terms in $U$ and $W$ carry
+$\psi_m(E-p-x)$. With $Y=-y$ and $X=-x$, these factors are $\psi_m(p-Y)$ and $\psi_m(E-p+X)$. Each is
+$0$ unless $Y$ or $X$ is $p-1$ or $p$: an index $p-Y<0$ or $E-p+X>E$ gives no term, and the others hit
+the zeros above. The high columns $(E-p,p)$ work the same way with $0<y\le x$. So every relation term
+vanishes, and the corner identities give the values of Theorem 4A.6h: $|\alpha+\beta|=3$. ∎
+
+The relation terms are not removed by their columns here; they are killed by the zeros of $\psi_m$.
+That is the only change from Theorem 4A.6e, and Lean states it as `CornerShift.GoodZ`. Equal signs
+with $t>ms$ do not follow this way. The reflection $t\mapsto t'\equiv-t\pmod{ms}$ keeps the steps $y$
+but changes the $x$ of the relations, and the hypothesis constrains $x$.
+
+**Lean (Theorem 4A.6i).** Quinary/CornerRel.lean has `corner_flat_good`, the corner inequality
+for an offset whose relation terms meet zeros of $\psi_m$. Quinary/FlatRel.lean has
+`psi_zero_low` and `psi_zero_high`, the offsets `good_low` and `good_high` (from `rel_cases` with
+$i_0=0$), and `not_flat_flat_rel`. Standard axioms only.
+
+Left after 4A.6i for flat parents: the relations with some multiple $zd$ or $zl$ in $\{p-1,p\}$
+($z|\delta|\le D$). Their terms survive with $\psi_m(1)=1$ or $\psi_m(0)=-1$ and bring coefficients of the
+other parent at shifted rows.
+
 Left after 4A.6h: the step $d=1$; two classes of the same sign with $t<ms$; and a flat parent next
 to a height-two parent when some $|dt-cs|\le D$ has $d\le p$.
 
@@ -2120,6 +2152,27 @@ nonzero, then $\psi_N(e)\,a_N(i) = c(e+vi-N) - c(e+vi)$ for every $i$, where $c$
 coefficients of $\Phi_{Nv}$; so a flat $\Phi_{Nv}$ gives $A(N)\le 2$ (Lean). The box corner of
 `exists_lone` is only one way to find such an $e$, and it needs $n!\prod\deg f_k < v$, which
 is never below $D=\varphi(m)$ (paper, remark in parentslone.tex).
+
+**Lean, any lone place (2026-12-23).** `ParentPlace.parent_height_place`: with
+$\psi_{mu}=\Phi_m(X)\psi_m(X^u)$, call $(i_0,j_0)$ a lone place modulo $v$ if
+$a_m(i_0)\psi_m(j_0)\ne0$ and no other pair with $a_m(i)\psi_m(j)\ne0$ has
+$i+uj\equiv i_0+uj_0\pmod v$. Then $e=i_0+uj_0$ is a monomial of $\psi_{mu}$ alone in its class,
+its coefficient $c=a_m(i_0)\psi_m(j_0)$ is a nonzero integer (not necessarily $\pm1$), and
+$c\,a_{mu}(k)$ is a difference of two coefficients of $\Phi_{muv}$. So a flat $\Phi_{muv}$ gives
+$A(mu)\le2$, with no bound on $v$. `ParentPlace.parent_height_end` is the explicit criterion
+below in Lean: $i_0\in\{0,D\}$, $D<v$, and no $j\ne j_0$ in $\operatorname{supp}\psi_m$ and
+$i\le D$ with $i+uj\equiv i_0+uj_0$. Case III is therefore a question about residues only.
+
+**The end corners alone stop at $2DE$.** Take $j_0\in\{0,E\}$ and $i_0\in\{0,D\}$, and let
+$K=\operatorname{supp}\psi_m\setminus\{0\}$ (by $\psi_m(E-n)=-\psi_m(n)$ this is also the set of
+the $E-j$). Corner $(0,E)$ or $(D,0)$ fails exactly when some $k\in K$ has $k\tau\bmod s\le D$,
+and corner $(0,0)$ or $(D,E)$ fails exactly when some $k\in K$ has $-k\tau\bmod s\le D$
+(reverse question, $\tau=t\bmod s$; the forward one is the same with $s\bmod t$). If all four
+fail, with $k_1\tau\equiv a$ and $-k_2\tau\equiv b$, then $k_2a+k_1b\equiv0\pmod s$ and
+$0<k_2a+k_1b\le 2DE$. This is the proof of the $2DE$ threshold. Below it the failing $\tau$
+are the residues with $k_2a+k_1b=cs$, that is, near a fraction with denominator in $K$ from both
+sides. A bound $s_0(m)$ of order $m$ must use places with $0<i_0<D$, or $j_0$ inside
+$\operatorname{supp}\psi_m$ together with the gaps of $\operatorname{supp}\Phi_m$.
 
 **The two questions in Case III.** Take $N=ms$, $v=t$ (forward) and $N=mt$, $v=s$
 (reverse). Since $\psi_{mu}=\Phi_m(X)\,\psi_m(X^u)$ and $D<u$ for $m<u$, the nonzero
@@ -2181,7 +2234,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p; **Lean** for 5 ≤ p, `Window.three_le_height_end`): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses; **Lean** for 5 ≤ p, `Window.three_le_height_l`) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper; **Lean** for (Q), (R), (±2), `Window.three_le_height_m`): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
-| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further. Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Open: those d = 1 cases, same signs with t < pqrs, flat parents with step d ≤ p, (±1, ±1) = A4′ | W1 | §4A.6 |
+| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further. Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Steps d ≤ p too, unless some relation has |x| or |y| ∈ {p − 1, p} (opposite signs; **Lean** `Window.not_flat_flat_rel`; Thm 4A.6i: the relation terms meet zeros of ψ). Open: those d = 1 cases, same signs with t < pqrs, flat parents with a relation hitting p − 1 or p, (±1, ±1) = A4′ | W1 | §4A.6 |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
 | Ask F, one flat parent | [Mixed-parent draft](step-one.md#a-further-reduction-for-one-flat-and-one-height-two-parent) under 4A.6h with 5 ≤ p and opposite signs. The proposed surviving steps divide p − 1 or equal p. Independent review and Lean formalization pending. | W1 | §4A.6h |
 | Ask F, step one | [Proof draft](step-one.md) for opposite signs in the family of 4A.6f with 5 ≤ p and 2DE < s. Independent review and Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
