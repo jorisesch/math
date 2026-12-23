@@ -80,6 +80,18 @@ Corollary~\ref{cor:columns}, also in Lean (\texttt{Quinary.Lift.col\_le\_of\_fla
 \texttt{Quinary.Lift.not\_flat\_of\_lift}: if $2\le m$, $s\equiv\pm1\pmod m$ is prime, $t$ is a prime
 with $ms<t$, $w$ is the inverse of $t$ modulo $ms$, $gw<s$, and some $C_k(m,t)$ exceeds $g$ in
 absolute value, then $\Phi_{mst}$ is not flat. All primes are free; the axioms are the standard ones.
+
+For odd squarefree $m$ the range is wider (\texttt{Quinary.Lift.lift\_half} and
+\texttt{Quinary.Lift.not\_flat\_of\_lift\_half}, file \texttt{LiftHalf.lean}): it suffices that
+$g(w-1)<s$ and $gw<2s$, with $2\le w$. Two facts are added. First, $|c_m(x)|\le g/2$ when $m\nmid x$
+(\texttt{ram\_le\_half}): for a prime $p\mid m$ with $p\nmid x$ and $m=pn$, splitting the residues
+prime to $n$ by their class modulo $p$ gives $c_{pn}(x)=-c_n(x)$, and $p\ge3$. Second, the coefficient
+of $x$ in $\Phi_m$ is $\pm1$ for squarefree $m$ (\texttt{cyclotomic\_coeff\_one\_sq}, by
+$\Phi_n(x^p)=\Phi_{np}(x)\Phi_n(x)$), so $b_0=1$ and $b_1=\pm1$. Since $G<s$, both indices $0$ and $1$
+are alone modulo $s$; the two choices $wj\equiv i+swk\pmod{ms}$, $i=0,1$, give Ramanujan arguments
+that differ by $1$, so one of them is not a multiple of $m$, and
+$|C_j(ms,u)|\ge s(Kg+1)-wg/2>K\varphi(ms)$. For $w=2$ the condition is $g<s$, wider than
+$g(w+1)<2s$; for $w=3$ it is the same; for $4\le w$ it lies between $gw<s$ and $g(w+1)<2s$.
 \end{remark}
 
 The hypothesis $g(w+1)<2s$ makes every class modulo $s$ near the middle of the support of $B_w$
