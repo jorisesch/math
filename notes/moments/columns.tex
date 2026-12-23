@@ -150,24 +150,71 @@ same formula reads $C_j=\sum_a|\eta_u(\zeta^a)|\cos\bigl(\pi\Delta_u(a)+2\pi aj/
 enters through the moduli $|\eta_u(\zeta^a)|$ and through the sieve errors $\Delta_u(a)$, and both
 depend on $a$ only through its residues modulo the primes of $M$.
 
+\begin{lemma}[The unit is a root of unity only in the classes of $1$ and $-1$]\label{lem:colroot}
+Let $M$ be odd and squarefree, and let $u$ be a unit modulo $M$ with $u\not\equiv\pm1\pmod M$. Then
+$\eta_u$ is not a root of unity, and so $\varphi<\sum_{\omega\in\mu_M^*}|\eta_u(\omega)|$.
+\end{lemma}
+
+\begin{proof}
+Put $\zeta_n=e^{2\pi i/n}$ and $\lambda(a)=\log|\psi_M(\zeta^a)|=-\sum_{n\mid M,\,1<n}\mu(n)\log|1-\zeta_n^a|$
+for $a$ prime to $M$. For a Dirichlet character $\chi$ modulo $M$ put
+$\Lambda(\chi)=\sum_a\overline\chi(a)\lambda(a)$. If $\eta_u$ is a root of unity, then
+$\lambda(ua)=\lambda(a)$ for all $a$, hence $\chi(u)\Lambda(\chi)=\Lambda(\chi)$ for every $\chi$.
+We show that the characters with $\Lambda(\chi)\ne0$ generate the group of even characters;
+then $\chi(u)=1$ for every even $\chi$, that is $u\equiv\pm1$.
+
+Let $\chi\ne1$ be even, with conductor $f$, and let $n\mid M$. Write
+$T_n=\sum_a\overline\chi(a)\log|1-\zeta_n^a|$. Summing first over the $a$ with a given residue
+modulo $n$ shows that $T_n=0$ unless $f\mid n$, and that
+$T_n=\varphi(M/n)\,G_n$ with $G_n=\sum_{b\in(\mathbb Z/n)^*}\overline\chi(b)\log|1-\zeta_n^b|$ if
+$f\mid n$. Let $p$ be a prime with $p\mid n$, $p\nmid f$, and $n=pn_0$. By the Chinese remainder
+theorem $\zeta_n^b=\zeta_{n_0}^{b\bar p}\zeta_p^{k}$ with $p\bar p\equiv1\pmod{n_0}$, where $k$ runs
+over all residues modulo $p$ as $b$ runs over a class modulo $n_0$, and $k=0$ exactly when
+$p\mid b$. Since $\prod_{k}(1-x\zeta_p^k)=1-x^p$,
+\[
+  G_n=\sum_{b_0\in(\mathbb Z/n_0)^*}\overline\chi(b_0)\Bigl(\log|1-\zeta_{n_0}^{b_0}|
+  -\log|1-\zeta_{n_0}^{b_0\bar p}|\Bigr)=\bigl(1-\overline\chi(p)\bigr)G_{n_0}.
+\]
+So $G_n=G_f\prod_{p\mid n/f}(1-\overline\chi(p))$, and, with $n=fn_1$,
+\[
+  \Lambda(\chi)=-\sum_{f\mid n\mid M}\mu(n)T_n
+  =-\mu(f)\,\varphi(M/f)\,G_f\sum_{n_1\mid M/f}\mu(n_1)\prod_{p\mid n_1}\frac{1-\overline\chi(p)}{p-1}
+  =-\mu(f)\,\varphi(M/f)\,G_f\prod_{p\mid M/f}\frac{p-2+\overline\chi(p)}{p-1}.
+\]
+Here $G_f\ne0$, because $\chi$ is a primitive even character modulo $f$ and
+$L(1,\chi)=-(\tau(\chi)/f)\,G_f$ with $\tau(\chi)$ the Gauss sum \cite[Theorem~4.9]{Wash}, and
+$L(1,\chi)\ne0$. A factor
+$p-2+\overline\chi(p)$ vanishes only for $p=3$ and $\chi(3)=-1$. So $\Lambda(\chi)\ne0$ unless
+$3\mid M$, $3\nmid f$ and $\chi(3)=-1$; in particular $\Lambda(\chi)\ne0$ for every even
+$\chi\ne1$ whose conductor is divisible by $3$, and for every even $\chi\ne1$ if $3\nmid M$.
+If $3\mid M$ and $3<M$, fix an even character $\chi_0$ with conductor divisible by $3$ (the
+product of the odd character modulo $3$ and an odd character modulo a prime of $M/3$). Every
+even $\chi$ with conductor prime to $3$ is $(\chi\chi_0)\chi_0^{-1}$, a quotient of two even
+characters with conductor divisible by $3$. This proves the claim. The last assertion
+follows as in Corollary~\ref{cor:unit}: the moduli $|\eta_u(\omega)|$ have product $1$, so their
+sum is at least $\varphi$, with equality only if all are $1$, and then $\eta_u$ is a root of
+unity by Kronecker's theorem.
+\end{proof}
+
 \begin{corollary}[Equal signs force a large column]\label{cor:colsign}
-Let $u$ be a positive integer prime to $M$ such that $N(a,ua]$ has the same parity for all
-$0<a<M$ prime to $M$. Then $\varphi\le|C_{j_0}(M,u)|=\sum_\omega|\eta_u(\omega)|$, with equality only
-if $\eta_u$ is a root of unity. So if moreover $\eta_u$ is not a root of unity, then $\Phi_{Mt}$ is
-not flat for every prime $t$ with $M<t$ and $t\equiv u\pmod M$.
+Let $M$ be odd and squarefree, and let $u\not\equiv\pm1\pmod M$ be a positive integer prime to
+$M$ such that $N(a,ua]$ has the same parity for all $0<a<M$ prime to $M$. Then
+$\varphi<|C_{j_0}(M,u)|=\sum_\omega|\eta_u(\omega)|$, and $\Phi_{Mt}$ is not flat for every prime $t$
+with $M<t$ and $t\equiv u\pmod M$.
 \end{corollary}
 
 \begin{proof}
-By \eqref{eq:colreal}, $|C_{j_0}|=\sum_\omega|\eta_u(\omega)|$. The product of the moduli is $1$, so
-the sum is at least $\varphi$, with equality only if every conjugate of the algebraic integer
-$\eta_u$ has modulus $1$; by Kronecker's theorem $\eta_u$ is then a root of unity. Otherwise
-Corollary~\ref{cor:columns} applies.
+By \eqref{eq:colreal}, $|C_{j_0}|=\sum_\omega|\eta_u(\omega)|$, which exceeds $\varphi$ by
+Lemma~\ref{lem:colroot}. Then Corollary~\ref{cor:columns} applies.
 \end{proof}
 
-In general $C_{j_0}$ is the difference of the two parts of $\sum_\omega|\eta_u(\omega)|$ with even and
-odd $N(a,ua]$, and $\varphi<\sum_\omega|\eta_u(\omega)|$ whenever $\eta_u$ is not a root of unity. So
-what a proof of non-flatness by column sums has to exclude is a near-cancellation between these
-two parts, in the centre column and in every shifted one.
+The hypothesis does not occur in the cases computed: for the eleven bases $M\le1365$ of
+Section~\ref{sec:checks} and $M=3003$, no class $u\not\equiv\pm1$ has all parities equal, and one
+parity has at most two thirds of the units. So the corollary only marks the extreme case. In general $C_{j_0}$ is the difference of the two parts of
+$\sum_\omega|\eta_u(\omega)|$ with even and odd $N(a,ua]$, and the whole sum exceeds $\varphi$ by
+Lemma~\ref{lem:colroot}; in the cases computed it is several times $\varphi$ (at least $5.9\,\varphi$
+for $M=1155$ and $M=1365$). So what a proof of non-flatness by column sums has to exclude is a
+near-cancellation between these two parts, in the centre column and in every shifted one.
 
 \begin{remark}[How far the test reaches in computation]\label{rem:colreach}
 We have no proof that some $|C_j|$ exceeds $\varphi$ for any class. The computations

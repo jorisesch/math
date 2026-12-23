@@ -11,7 +11,10 @@ Part 1 (exact integers, every unit u of each small base M):
      each row, read from the true coefficients;
   8. the real form: eta(zeta^a) = (-1)^N |eta(zeta^a)| zeta^(a (u-1) phi / 2), N the number of
      integers in (a, ua] prime to M, for the representatives u and u + M of the class, the sine
-     product for |eta|, and the centre column C_{j0} = sum_a (-1)^N |eta(zeta^a)|.
+     product for |eta|, and the centre column C_{j0} = sum_a (-1)^N |eta(zeta^a)|;
+  9. the sum of the moduli of the conjugates of eta exceeds phi for u other than 1, -1, and
+     (function characters) the character components of log|psi_M| vanish exactly for the even
+     characters with conductor prime to 3 and chi(3) = -1.
 Part 2 (observation, not a theorem): for which classes some |C_j| exceeds phi.
   Every class other than 1 and -1 for the four-prime bases listed; with --long also a sample of
   the classes of the flat base 3*5*31*929 and the classes 2 and 1/2 of other tower bases.
@@ -77,7 +80,7 @@ def exact(M, primes=()):
     idx = np.arange(M)
     coprime = np.cumsum([gcd(y, M) == 1 for y in range(M)])
     count = lambda x: (x // M) * phi + int(coprime[x % M])     # integers in [1, x] prime to M
-    missed = []; centre_wins = 0
+    missed = []; centre_wins = 0; least_l1 = float('inf')
     for u in [j for j in range(1, M) if gcd(j, M) == 1]:
         V = np.zeros(M, dtype=np.int64); C = np.zeros(M, dtype=np.int64)
         L = np.zeros(M, dtype=np.int64)
@@ -102,6 +105,9 @@ def exact(M, primes=()):
             z = np.exp(2j * pi * a[unit] / M)
             assert np.allclose(2 * eta[unit], np.polyval(Phi[::-1].astype(float), -z), atol=1e-7)
         A = a[unit]; mod = np.abs(eta[unit])                 # 8
+        if u not in (1, M - 1):                              # 9
+            assert mod.sum() > phi * (1 + 1e-6)
+            least_l1 = min(least_l1, mod.sum() / phi)
         sines = np.ones(len(A))
         for n in range(2, M + 1):
             if M % n == 0 and mobius(n):
@@ -127,7 +133,39 @@ def exact(M, primes=()):
                 assert s == C[j], (M, t, j)
     print(f"M = {M:5d}  phi = {phi:4d}  identities hold for every unit"
           f"  classes up to sign with every |C_j| <= phi, other than 1: {missed}"
-          f"  centre column above phi for {centre_wins} of {phi - 2} units")
+          f"  centre column above phi for {centre_wins} of {phi - 2} units"
+          f"  least sum of moduli / phi {least_l1:.3f}")
+
+
+def characters(primes):
+    """Lambda(chi) = sum_a conj(chi(a)) log|psi_M(zeta^a)| for every even character chi != 1"""
+    M = int(np.prod(primes))
+    a, unit, val = psi_values(M)
+    A = a[unit]; lam = np.log(np.abs(val[unit]))
+    def root(p):
+        return next(g for g in range(2, p) if len({pow(g, k, p) for k in range(p - 1)}) == p - 1)
+    logs = []
+    for p in primes:
+        g = root(p); d = {pow(g, k, p): k for k in range(p - 1)}
+        logs.append((d, np.array([d[int(x) % p] for x in A])))
+    count = zero = 0
+    ranges = [range(p - 1) for p in primes]
+    for e in np.ndindex(*[len(r) for r in ranges]):
+        if not any(e): continue
+        odd = sum(ep % 2 for ep in e) % 2          # chi(-1) = (-1)^(sum of e_p)
+        if odd: continue
+        count += 1
+        chi = np.exp(2j * pi * sum(ep * dl / (p - 1) for ep, (_, dl), p in zip(e, logs, primes)))
+        vanishes = abs((np.conj(chi) * lam).sum()) < 1e-7
+        predicted = False
+        if 3 in primes and e[primes.index(3)] == 0:
+            chi3 = np.prod([np.exp(2j * pi * ep * d[3 % p] / (p - 1))
+                            for ep, (d, _), p in zip(e, logs, primes) if p != 3])
+            predicted = abs(chi3 + 1) < 1e-9
+        assert vanishes == predicted, (primes, e)
+        zero += vanishes
+    print(f"M = {M:5d}  even characters other than 1: {count:4d}  with vanishing component: {zero:3d}"
+          f"  (exactly those with conductor prime to 3 and chi(3) = -1)")
 
 
 def reach(M, classes=None, label=""):
@@ -152,6 +190,8 @@ if __name__ == "__main__":
     exact(105, primes=(107, 109, 113))
     for M in (165, 231, 385, 435, 465, 1155, 1365):
         exact(M)
+    for primes in ((3, 5), (3, 7), (5, 7), (3, 5, 7), (5, 7, 11), (3, 5, 29), (3, 5, 7, 11), (3, 7, 11, 13)):
+        characters(primes)
     print("-- observation: every class other than 1, -1")
     for M in (1155, 1365, 1785, 2145, 3003, 3045, 5005, 5115):
         r = reach(M)

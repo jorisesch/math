@@ -1,14 +1,22 @@
-M =    15  phi =    8  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 7]  centre column above phi for 0 of 6 units
-M =    21  phi =   12  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 5, 10]  centre column above phi for 0 of 10 units
-M =    35  phi =   24  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 12, 17]  centre column above phi for 2 of 22 units
-M =   105  phi =   48  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [52]  centre column above phi for 14 of 46 units
-M =   165  phi =   80  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [82]  centre column above phi for 22 of 78 units
-M =   231  phi =  120  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 56 of 118 units
-M =   385  phi =  240  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [192]  centre column above phi for 112 of 238 units
-M =   435  phi =  224  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 31]  centre column above phi for 86 of 222 units
-M =   465  phi =  240  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 29]  centre column above phi for 92 of 238 units
-M =  1155  phi =  480  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 420 of 478 units
-M =  1365  phi =  576  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 444 of 574 units
+M =    15  phi =    8  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 7]  centre column above phi for 0 of 6 units  least sum of moduli / phi 1.333
+M =    21  phi =   12  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 5, 10]  centre column above phi for 0 of 10 units  least sum of moduli / phi 1.355
+M =    35  phi =   24  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 12, 17]  centre column above phi for 2 of 22 units  least sum of moduli / phi 1.616
+M =   105  phi =   48  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [52]  centre column above phi for 14 of 46 units  least sum of moduli / phi 2.105
+M =   165  phi =   80  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [82]  centre column above phi for 22 of 78 units  least sum of moduli / phi 2.120
+M =   231  phi =  120  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 56 of 118 units  least sum of moduli / phi 2.526
+M =   385  phi =  240  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [192]  centre column above phi for 112 of 238 units  least sum of moduli / phi 3.087
+M =   435  phi =  224  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 31]  centre column above phi for 86 of 222 units  least sum of moduli / phi 2.538
+M =   465  phi =  240  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 29]  centre column above phi for 92 of 238 units  least sum of moduli / phi 2.537
+M =  1155  phi =  480  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 420 of 478 units  least sum of moduli / phi 6.007
+M =  1365  phi =  576  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 444 of 574 units  least sum of moduli / phi 5.942
+M =    15  even characters other than 1:    3  with vanishing component:   1  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =    21  even characters other than 1:    5  with vanishing component:   0  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =    35  even characters other than 1:   11  with vanishing component:   0  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =   105  even characters other than 1:   23  with vanishing component:   1  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =   385  even characters other than 1:  119  with vanishing component:   0  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =   435  even characters other than 1:  111  with vanishing component:   4  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =  1155  even characters other than 1:  239  with vanishing component:   2  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =  3003  even characters other than 1:  719  with vanishing component:  12  (exactly those with conductor prime to 3 and chi(3) = -1)
 -- observation: every class other than 1, -1
 M =     1155  phi =     480  classes   239  caught   239  least ratios u=2: 2.415, u=577: 2.817, u=211: 2.875
 M =     1365  phi =     576  classes   287  caught   287  least ratios u=682: 1.993, u=421: 2.378, u=314: 2.569
