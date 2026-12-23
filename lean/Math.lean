@@ -42,4 +42,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.Mirror
 import Math.NumberTheory.Cyclotomic.Quinary.Top
 import Math.NumberTheory.Cyclotomic.Quinary.PmOne
 import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
+import Math.NumberTheory.Cyclotomic.Quinary.Lone
+import Math.NumberTheory.Cyclotomic.Quinary.ParentLone
+import Math.NumberTheory.Cyclotomic.Quinary.Spine
 import Math.NumberTheory.Cyclotomic.Moments.Linear
