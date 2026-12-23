@@ -114,7 +114,7 @@ At $a\le p-1$ only the first block has negative prefactor, giving $2xy$.
 ## 4. The lifting theorem (R4)
 
 **Theorem** (paper; proof by a model of OpenAI, identity and proof checked by a Claude thread
-on 2026-12-23, no Lean yet). Let 1 < n be odd and squarefree, g = φ(n), s a prime with
+on 2026-12-23; in Lean with g·w < s in place of g(w + 1) < 2s, `Quinary.Lift.lift`). Let 1 < n be odd and squarefree, g = φ(n), s a prime with
 s ≡ ±1 mod n, and u a unit mod ns whose positive inverse w mod ns satisfies 2 ≤ w. Put
 B_w = Φ_n(X^w)/Φ_n(X) = Σ b_i X^i. If g(w + 1) < 2s and K·g < max_k |C_k(n, u)| for an integer
 1 ≤ K, then K·φ(ns) < max_j |C_j(ns, u)|.
@@ -858,7 +858,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
 | SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
 | T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
-| Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
+| Lifting theorem | **Lean** with gw < s (in place of g(w+1) < 2s): the identity `lift_identity`, the lift `lift`, and `not_flat_of_lift` (s ≡ ±1 mod m, ms < t, gw < s and one column of m above g ⇒ Φ_mst not flat), primes free; also the column test `col_le_of_flat`. Paper: the original range g(w+1) < 2s; first overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 (paper), W3 (Lean) | §§4–4.1, notes/moments §13, Quinary/Lift.lean |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
 | Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs. Evidence: lone coefficients exist on 105, 165, 195, 231 once s is above 2m to 5m (both directions, every t), against the box bound near 2DE; letters bound s₀(m) open | W3 | Spine.lean `flat_case_three'`, §4B |
