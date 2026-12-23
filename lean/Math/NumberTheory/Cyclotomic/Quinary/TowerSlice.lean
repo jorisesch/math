@@ -19,8 +19,9 @@ coefficients of `Φ_m`, `h_z` those of `H = (1 - X^m) / Φ_m = -ψ_m`, `c_m` the
 * `col_window` (equation `window0`): for idempotent `d`, `g d < s` and `c = J mod s < d`,
   `C_j(m s, u) = s h_c c_m(J - c) - d c_m(J)` with `J = w j`.
 * `hZ_witness`, `cZ_pqr` (Lemma `lem:signwitness`): `h_{k r + p} = 1`, `c_{pqr}(k r + p) = -1`.
-* `not_flat_idem` (Theorem `thm:idemcols`, class `t ≡ 1 (mod pqr)`): for `(p-1)(q-1) < r`,
-  idempotent `d`, `φ(pqr) d < s` and `2 r + p < d`, `Φ_{pqrst}` is not flat.
+* `col_neg` (Corollary `cor:slice`): `C_j(M, -u) = - C_{j + u φ(M)}(M, u)`.
+* `not_flat_idem` (Theorem `thm:idemcols`, both classes `t ≡ ±1 (mod pqr)`): for
+  `(p-1)(q-1) < r`, idempotent `d`, `φ(pqr) d < s` and `2 r + p < d`, `Φ_{pqrst}` is not flat.
 
 Primes are letters throughout; `p = 3` is allowed.
 -/
@@ -1028,17 +1029,19 @@ theorem hZ_witness {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (h
     · rw [mul_zero]
   · intro h; exact absurd (HasAntidiagonal.mem_antidiagonal.2 (by ring)) h
 
-/-- **Theorem (idempotent columns).** Let `3 ≤ p < q < r` be primes with `(p - 1)(q - 1) < r`,
-`m = pqr`, `s` a prime with `s ≡ ±1 (mod m)`, and `t` a prime with `m s < t` and `t ≡ 1 (mod m)`.
-Let `w = t⁻¹ mod m s` and `d = w mod s`. If `d² ≡ d (mod m)` (that is, `d` is `0` or `1` modulo
-each of `p, q, r`), `φ(m) d < s` and `2 r + p < d`, then `Φ_{pqrst}` is not flat. -/
-theorem not_flat_idem {p q r s t w : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
-    (ht : t.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r) (hg : (p - 1) * (q - 1) < r)
-    (hτ : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1) (hmst : p * q * r * s < t)
-    (htw : (t * w) % (p * q * r * s) = 1) (hw1 : w % (p * q * r) = 1)
+/-- **The idempotent column.** Under the hypotheses of `not_flat_idem`, with `u w ≡ 1 (mod m s)`,
+some column of `(m s, u)` equals `φ(m) s + d`. -/
+theorem exists_col_idem {p q r s u w : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r) (hg : (p - 1) * (q - 1) < r)
+    (hτ : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1)
+    (htw : (u * w) % (p * q * r * s) = 1) (hw1 : w % (p * q * r) = 1)
     (hd : ((w % s) * (w % s)) % (p * q * r) = (w % s) % (p * q * r))
     (hgd : (p * q * r).totient * (w % s) < s) (hy : 2 * r + p < w % s) :
-    ∃ n, 2 ≤ |(cyclotomic (p * q * r * s * t) ℤ).coeff n| := by
+    haveI : NeZero (p * q * r * s) :=
+      ⟨Nat.mul_ne_zero (Nat.mul_ne_zero (Nat.mul_ne_zero hp.ne_zero hq.ne_zero) hr.ne_zero)
+        hs.ne_zero⟩
+    ∃ j, col (p * q * r * s) (u : ZMod (p * q * r * s)) j
+      = s * (p * q * r).totient + (w % s : ℕ) := by
   set m := p * q * r with hmdef
   have hm0 : m ≠ 0 := Nat.mul_ne_zero (Nat.mul_ne_zero hp.ne_zero hq.ne_zero) hr.ne_zero
   haveI : NeZero m := ⟨hm0⟩
@@ -1090,8 +1093,8 @@ theorem not_flat_idem {p q r s t w : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.
     have : r ∣ p := (Nat.dvd_add_right (dvd_mul_left r k)).1 h
     exact absurd (Nat.le_of_dvd hp.pos this) (by omega)
   -- the column at `j = t y`
-  set j : ZMod (m * s) := ((t * y : ℕ) : ZMod (m * s)) with hjdef
-  have htwN : ((t : ZMod (m * s)) * (w : ZMod (m * s))) = 1 := by
+  set j : ZMod (m * s) := ((u * y : ℕ) : ZMod (m * s)) with hjdef
+  have htwN : ((u : ZMod (m * s)) * (w : ZMod (m * s))) = 1 := by
     rw [← Nat.cast_mul, ← ZMod.natCast_mod, htw, Nat.cast_one]
   have hJ : (w : ZMod (m * s)) * j = (y : ZMod (m * s)) := by
     rw [hjdef, Nat.cast_mul, ← mul_assoc, mul_comm (w : ZMod (m * s)), htwN, one_mul]
@@ -1101,20 +1104,122 @@ theorem not_flat_idem {p q r s t w : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.
   have hcol := col_window hm2 hs hdiv hτ htw hw hw1 hd hgd j hc
   rw [hJval, Nat.mod_eq_of_lt hys, sub_self, cZ_zero, hZ_witness hp hq hr hpq hqr hg hkp,
     cZ_pqr hp hq hr hpq hqr hyp hkq hyr] at hcol
-  have hcolZ : col (m * s) (t : ZMod (m * s)) j = s * m.totient + (w % s : ℕ) := by
-    have : (col (m * s) (t : ZMod (m * s)) j : ℂ) = ((s * m.totient + (w % s : ℕ) : ℤ) : ℂ) := by
+  refine ⟨j, ?_⟩
+  · have : (col (m * s) (u : ZMod (m * s)) j : ℂ) = ((s * m.totient + (w % s : ℕ) : ℤ) : ℂ) := by
       rw [hcol]; simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast]; ring
     exact_mod_cast this
+
+/-! ### The class of `-u` -/
+
+/-- **Kaplan reflection of the columns** (Corollary `cor:slice`, second part):
+`C_j(M, -u) = - C_{j + u φ(M)}(M, u)` for a unit `u`. -/
+theorem col_neg {M : ℕ} (hM : 2 ≤ M) {u : ZMod M} (hu : IsUnit u) (j : ZMod M) :
+    have : NeZero M := ⟨by omega⟩
+    col M (-u) j = - col M u (j + u * (M.totient : ZMod M)) := by
+  intro _
+  have hM0 : 0 < M := by omega
+  set a : ZMod M := u * (M.totient : ZMod M)
+  suffices H : (fun j => (col M (-u) j : ℂ)) = fun j => - (col M u (j + a) : ℂ) by
+    have := congrFun H j
+    exact_mod_cast this
+  refine eq_of_transform _ _ fun ω hω => ?_
+  have hω0 : ω ≠ 0 := by
+    rintro rfl; rw [zero_pow (by omega)] at hω; exact zero_ne_one hω
+  have hshift : ∑ x : ZMod M, - (col M u (x + a) : ℂ) * E M ω x
+      = - (E M ω a)⁻¹ * ∑ x : ZMod M, (col M u x : ℂ) * E M ω x := by
+    rw [mul_sum]
+    refine Fintype.sum_equiv (Equiv.addRight a) _ _ fun x => ?_
+    simp only [Equiv.coe_addRight]
+    have h := E_sub hω (x + a) a
+    rw [add_sub_cancel_right] at h
+    have hEa : E M ω a ≠ 0 := by rw [E]; exact pow_ne_zero _ hω0
+    rw [← h]; field_simp
+  rw [hshift]
+  by_cases hp : IsPrimitiveRoot ω M
+  · have hnu : IsUnit (-u) := hu.neg
+    rw [transform_col hM (-u) hnu hp, transform_col hM u hu hp]
+    set z := ω ^ u.val with hz
+    have hzM : z ^ M = 1 := by rw [hz, ← pow_mul, mul_comm, pow_mul, hω, one_pow]
+    have hneg : ω ^ (-u).val = z⁻¹ := by
+      have h := E_add hω (-u) u
+      rw [neg_add_cancel] at h
+      simp only [E, ZMod.val_zero, pow_zero] at h
+      exact eq_inv_of_mul_eq_one_left h.symm
+    have hEa : E M ω a = z ^ M.totient := by
+      rw [E_mul hω, ZMod.val_natCast, pow_mod_of_pow_eq_one hzM]
+    have hzp : IsPrimitiveRoot z M := hp.pow_of_coprime _ (ZMod.val_coe_unit_coprime hu.unit)
+    have hψz := psiC_eval_ne_zero hM0 hzp
+    have hz0 : z ≠ 0 := hzp.ne_zero (by omega)
+    rw [hneg, psiC_inv hM hzM, hEa]
+    field_simp
+  · rw [transform_col_of_not hM (-u) hω hp, transform_col_of_not hM u hω hp, mul_zero]
+
+/-- **Theorem (idempotent columns), `thm:idemcols`.** Let `3 ≤ p < q < r` be primes with
+`(p - 1)(q - 1) < r`, `m = pqr`, `s` a prime with `s ≡ ±1 (mod m)`, and `t` a prime with `m s < t`
+and `t ≡ ±1 (mod m)`. Let `w ≡ 1 (mod m)` be the inverse of `±t` modulo `m s`, and `d = w mod s`.
+If `d² ≡ d (mod m)` (that is, `d` is `0` or `1` modulo each of `p, q, r`), `φ(m) d < s` and
+`2 r + p < d`, then `Φ_{pqrst}` is not flat. -/
+theorem not_flat_idem {p q r s t w : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (ht : t.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r) (hg : (p - 1) * (q - 1) < r)
+    (hτ : s % (p * q * r) = 1 ∨ s % (p * q * r) = p * q * r - 1) (hmst : p * q * r * s < t)
+    (htw : (t * w) % (p * q * r * s) = 1 ∨ (t * w) % (p * q * r * s) = p * q * r * s - 1)
+    (hw1 : w % (p * q * r) = 1)
+    (hd : ((w % s) * (w % s)) % (p * q * r) = (w % s) % (p * q * r))
+    (hgd : (p * q * r).totient * (w % s) < s) (hy : 2 * r + p < w % s) :
+    ∃ n, 2 ≤ |(cyclotomic (p * q * r * s * t) ℤ).coeff n| := by
+  set m := p * q * r with hmdef
+  set N := m * s with hNdef
+  have hm0 : m ≠ 0 := Nat.mul_ne_zero (Nat.mul_ne_zero hp.ne_zero hq.ne_zero) hr.ne_zero
+  haveI : NeZero N := ⟨Nat.mul_ne_zero hm0 hs.ne_zero⟩
+  have hN2 : 2 ≤ N := by
+    have h1 : 2 ≤ p := hp.two_le
+    have h2 : 1 ≤ q * r * s := Nat.mul_pos (Nat.mul_pos hq.pos hr.pos) hs.pos
+    calc 2 ≤ p := h1
+      _ ≤ p * (q * r * s) := Nat.le_mul_of_pos_right p h2
+      _ = N := by rw [hNdef, hmdef]; ring
+  have hsm : ¬ s ∣ m := by
+    intro h
+    have hrs : r < s := by have := Nat.mod_lt w hs.pos; omega
+    rcases (Nat.Prime.dvd_mul hs).1 h with h | h
+    · rcases (Nat.Prime.dvd_mul hs).1 h with h | h
+      · exact absurd (Nat.le_of_dvd hp.pos h) (by omega)
+      · exact absurd (Nat.le_of_dvd hq.pos h) (by omega)
+    · exact absurd (Nat.le_of_dvd hr.pos h) (by omega)
+  -- a column of `(N, t)` of absolute value `φ(m) s + d`
+  obtain ⟨j, hj⟩ : ∃ j, |col N (t : ZMod N) j| = s * m.totient + (w % s : ℕ) := by
+    rcases htw with h1 | h1
+    · obtain ⟨j, hj⟩ := exists_col_idem hp hq hr hs hp3 hpq hqr hg hτ h1 hw1 hd hgd hy
+      exact ⟨j, by rw [hj, abs_of_nonneg (by positivity)]⟩
+    · set u := (-(t : ZMod N)).val with hu
+      have huw : (u * w) % N = 1 := by
+        have h2 : ((t * w : ℕ) : ZMod N) = -1 := by
+          rw [← ZMod.natCast_mod, h1, Nat.cast_sub (by omega), ZMod.natCast_self, Nat.cast_one,
+            zero_sub]
+        have h3 : ((u * w : ℕ) : ZMod N) = 1 := by
+          rw [Nat.cast_mul, hu, ZMod.natCast_zmod_val, neg_mul, ← Nat.cast_mul, h2, neg_neg]
+        have := (ZMod.natCast_eq_natCast_iff' (u * w) 1 N).1 (by rw [h3, Nat.cast_one])
+        rwa [Nat.mod_eq_of_lt (by omega : 1 < N)] at this
+      obtain ⟨j0, hj0⟩ := exists_col_idem hp hq hr hs hp3 hpq hqr hg hτ huw hw1 hd hgd hy
+      have hut : (u : ZMod N) = -(t : ZMod N) := by rw [hu, ZMod.natCast_zmod_val]
+      have htu : IsUnit (u : ZMod N) := by
+        have : (u : ZMod N) * (w : ZMod N) = 1 := by
+          rw [← Nat.cast_mul, ← ZMod.natCast_mod, huw, Nat.cast_one]
+        exact IsUnit.of_mul_eq_one _ this
+      have hrefl := col_neg hN2 htu (j0 - (u : ZMod N) * (N.totient : ZMod N))
+      simp only [sub_add_cancel, hut, neg_neg] at hrefl
+      rw [← hut] at hrefl
+      refine ⟨j0 - (u : ZMod N) * (N.totient : ZMod N), ?_⟩
+      rw [hrefl, abs_neg, hj0, abs_of_nonneg (by positivity)]
   by_contra hflat
   push_neg at hflat
-  have hN2 : 2 ≤ m * s := le_trans hm2 (Nat.le_mul_of_pos_right m hs.pos)
-  have htdiv : ¬ t ∣ m * s := fun h => absurd (Nat.le_of_dvd (by omega) h) (by omega)
+  have htdiv : ¬ t ∣ N := fun h => absurd (Nat.le_of_dvd (by omega) h) (by omega)
   have hle := col_le_of_flat hN2 ht htdiv hmst (fun n => by have := hflat n; omega) j
-  rw [hcolZ, Nat.totient_mul ((Nat.coprime_comm.1 ((Nat.Prime.coprime_iff_not_dvd hs).2 hdiv))),
+  rw [hj, hNdef, Nat.totient_mul ((Nat.coprime_comm.1 ((Nat.Prime.coprime_iff_not_dvd hs).2 hsm))),
     Nat.totient_prime hs] at hle
-  have hg0 : (0 : ℤ) ≤ m.totient := by positivity
-  rw [abs_of_nonneg (by positivity)] at hle
   push_cast [Nat.cast_sub hs.one_lt.le] at hle
+  have hg0 : (0 : ℤ) ≤ m.totient := by positivity
+  have hd0 : (0 : ℤ) ≤ ((w % s : ℕ) : ℤ) := by positivity
+  have hy' : (0 : ℤ) < ((w % s : ℕ) : ℤ) := by exact_mod_cast (by omega : 0 < w % s)
   nlinarith
 
 end Quinary.Slice
