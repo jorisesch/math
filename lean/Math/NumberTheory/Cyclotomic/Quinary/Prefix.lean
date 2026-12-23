@@ -14,7 +14,10 @@ Notes: `notes/coordinated-proof/README.md`, §4A.4. Write `B(t) = [t ∈ p ℕ +
 * `Base.coeff_r_one` (Theorem 4A.4g, `r ≡ 1 (mod pq)`, `q ≢ ±1 (mod p)`): a coefficient `3`.
 * `Base.coeff_r_neg_one` (Theorem 4A.4h, `r ≡ -1`, `2 ≤ q mod p < p / 2`): a coefficient `3`.
 * `Base.coeff_r_neg_one'` (Theorem 4A.4i, `r ≡ -1`, `q⁻¹ mod p ∈ [2, p / 2)`): a coefficient `-3`.
-* `three_le_height_r_one`, `three_le_height_r_neg_one`, `three_le_height_r_neg_one'`: the same
+* `Base.coeff_r_one_q_one` (Theorem 4A.4j, `r ≡ 1`, `q ≡ 1 (mod p)`, `5 ≤ p`): a coefficient `-3`.
+* `diffB_small`, `diffB_mid`: `B(t) - B(t - p) = [t = 0]` below `q`, `= [t = q]` on `[q, 2q)`.
+* `three_le_height_r_one`, `three_le_height_r_neg_one`, `three_le_height_r_neg_one'`,
+  `three_le_height_r_one_q_one`: the same
   for `s w ≡ ±1 (mod pqr)`, by Kaplan's reflection.
 
 All three use Lemma 4A.4b for general `e₀` (`Base.coeff_general_e` in `Window.lean`).
@@ -855,6 +858,157 @@ theorem Base.coeff_r_neg_one' (H : Base p q r s w) (hr1 : r % (p * q) = p * q - 
     min_eq_right (by omega : j * q - q + 1 ≤ j * q + p - p), hBI']
   norm_num
 
+/-- **Theorem 4A.4j, `s w ≡ 1`.** In the setting of §4A.4 with `5 ≤ p`, if `r ≡ 1 (mod pq)` and
+`q ≡ 1 (mod p)`, the coefficient of `Φ_pqrs` at `s k + y`, `k = (2q + 1) r + (q - 1) w + p - 1`,
+`y = (q + p - 1) r + (p - 3) q + 2`, is `-3`. -/
+theorem Base.coeff_r_one_q_one (H : Base p q r s w) (hp5 : 5 ≤ p) (hr1 : r % (p * q) = 1)
+    (hq1 : q % p = 1) :
+    (cyclotomic (p * q * r * s) ℤ).coeff
+      (s * ((2 * q + 1) * r + (q - 1) * w + (p - 1))
+        + ((q + p - 1) * r + ((p - 3) * q + 2))) = -3 := by
+  have hp := H.hp; have hq := H.hq; have hpq := H.hpq
+  have hnw := H.n_lt_w
+  have hne : p ≠ q := by omega
+  have hp2 := hp.two_le
+  haveI : NeZero (p * q) := ⟨Nat.mul_ne_zero hp.ne_zero hq.ne_zero⟩
+  have hg := totient_pq hp hq hne
+  set g := (p * q).totient with hgdef
+  obtain ⟨a, ha⟩ : ∃ a, a = q / p := ⟨_, rfl⟩
+  have hqd : p * a + 1 = q := by have := Nat.div_add_mod q p; rw [hq1, ← ha] at this; exact this
+  have hpodd : p % 2 = 1 := by
+    rcases hp.eq_two_or_odd' with h | h
+    · omega
+    · exact Nat.odd_iff.1 h
+  have hqodd : q % 2 = 1 := by
+    rcases hq.eq_two_or_odd' with h | h
+    · omega
+    · exact Nat.odd_iff.1 h
+  have ha2 : 2 ≤ a := by
+    rcases Nat.lt_or_ge a 2 with h | h
+    · exfalso
+      have : a = 0 ∨ a = 1 := by omega
+      rcases this with h0 | h1
+      · rw [h0] at hqd; omega
+      · rw [h1] at hqd; omega
+    · exact h
+  have h2pa : 2 * p ≤ p * a := by have := Nat.mul_le_mul_left p ha2; linarith
+  have hq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  have hE : (p - 3) * q + 3 * q = p * q := by rw [← Nat.add_mul, Nat.sub_add_cancel (by omega)]
+  set E0 := (p - 3) * q + 2 with hE0
+  have hgen := H.coeff_general_e (K := 2 * q + 1) (D := q - 1) (c0 := p - 1) (e0 := E0)
+    (by omega) (by omega) (by omega) (by omega) (by omega)
+  refine hgen.trans ?_
+  have hr' : (r : ZMod (p * q)) = 1 := by rw [← ZMod.natCast_mod, hr1, Nat.cast_one]
+  have hn0 : ((p * q : ℕ) : ZMod (p * q)) = 0 := ZMod.natCast_self _
+  push_cast at hn0
+  set cj : ℕ → ℕ := fun j => if p + 1 ≤ j then j - p - 1 else j + p * q - p - 1 with hcj
+  have hneg : ∀ j, j ≤ 2 * q + 1 →
+      -((r * (2 * q + 1 - j) + (q - 1) + (p - 1) + E0 : ℕ) : ZMod (p * q))
+        = ((cj j : ℕ) : ZMod (p * q)) := by
+    intro j hj
+    simp only [hcj, hE0]
+    split_ifs with hpj
+    · push_cast [Nat.cast_sub hj, Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_sub (by omega : 1 ≤ p),
+        Nat.cast_sub (by omega : 3 ≤ p), Nat.cast_sub (by omega : p + 1 ≤ j), Nat.sub_sub]
+      rw [hr']
+      linear_combination (-1 : ZMod (p * q)) * hn0
+    · push_cast [Nat.cast_sub hj, Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_sub (by omega : 1 ≤ p),
+        Nat.cast_sub (by omega : 3 ≤ p), Nat.cast_sub (by omega : p + 1 ≤ j + p * q), Nat.sub_sub]
+      rw [hr']
+      linear_combination (-2 : ZMod (p * q)) * hn0
+  have hnegK : -((q - 1 + (p - 1) + E0 : ℕ) : ZMod (p * q))
+      = ((2 * q - p : ℕ) : ZMod (p * q)) := by
+    rw [hE0]
+    push_cast [Nat.cast_sub (by omega : 1 ≤ q), Nat.cast_sub (by omega : 1 ≤ p),
+      Nat.cast_sub (by omega : 3 ≤ p), Nat.cast_sub (by omega : p ≤ 2 * q)]
+    linear_combination (-1 : ZMod (p * q)) * hn0
+  set L := 2 * q - p - 1 with hL
+  have hP : ∀ j, j ≤ 2 * q + 1 → ∑ e ∈ range E0, (cyclotomic (p * q) ℤ).coeff e * Ψ (p * q)
+        (((r * (2 * q + 1 - j) + (q - 1) + (p - 1) + E0 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q)))
+      = -(if j = p + 1 then 1 else 0) - (if j = 2 * q + 1 then 1 else 0) := by
+    intro j hj
+    rw [show range E0 = range (E0 - 1 + 1) by rw [Nat.sub_add_cancel (by omega : 1 ≤ E0)],
+      prefix_symm hp hq hpq (by omega), show g - (E0 - 1) = L + 1 by omega, hneg j hj,
+      prefix_P hp hq hpq (by omega) (by simp only [hcj]; split_ifs <;> omega)]
+    simp only [hcj]
+    by_cases hpj : p + 1 ≤ j
+    · rw [if_pos hpj]
+      set c := j - p - 1 with hc
+      rcases Nat.lt_or_ge c q with hcq | hcq
+      · rw [if_neg (by omega), Sv, Sv, min_eq_right (by omega : L ≤ c + p * q - q),
+          if_pos (by omega : p ≤ c + p * q - q), min_eq_right (by omega : L ≤ c + p * q - q - p),
+          min_eq_left (by omega : c ≤ L), min_eq_left (by omega : c - p ≤ L),
+          diffB_small hp hcq, if_neg (show j ≠ 2 * q + 1 by omega)]
+        by_cases hc0 : c = 0
+        · rw [if_pos hc0, if_pos (show j = p + 1 by omega)]; ring
+        · rw [if_neg hc0, if_neg (show j ≠ p + 1 by omega)]; ring
+      rcases Nat.lt_or_ge c (2 * q - p) with hcL | hcL
+      · rw [if_pos hcq, Sv, Sv, min_eq_left (by omega : c - q ≤ L),
+          min_eq_left (by omega : c - q - p ≤ L), diffB_small hp (by omega : c - q < q),
+          min_eq_left (by omega : c ≤ L), if_pos (by omega : p ≤ c),
+          min_eq_left (by omega : c - p ≤ L), diffB_mid hp hq hpq hcq (by omega),
+          if_neg (show j ≠ p + 1 by omega), if_neg (show j ≠ 2 * q + 1 by omega)]
+        by_cases hcq' : c = q
+        · rw [if_pos hcq', if_pos (by omega)]; ring
+        · rw [if_neg hcq', if_neg (by omega)]; ring
+      · have hj' : j = 2 * q + 1 := by omega
+        have hc' : c = 2 * q - p := by omega
+        rw [if_pos hcq, hc', show 2 * q - p - q = q - p by omega, Sv, Sv,
+          min_eq_left (by omega : q - p ≤ L), min_eq_left (by omega : q - p - p ≤ L),
+          diffB_small hp (by omega : q - p < q), if_neg (by omega : ¬ q - p = 0),
+          min_eq_right (by omega : L ≤ 2 * q - p), if_pos (by omega : p ≤ 2 * q - p),
+          min_eq_left (by omega : 2 * q - p - p ≤ L),
+          Bv_one (t := L) (j := 1) hp.one_lt (by omega)
+            (Nat.dvd_of_mod_eq_zero (by
+              rw [show L - 1 * q = p * (a - 1) by rw [Nat.mul_sub, mul_one]; omega,
+                Nat.mul_mod_right])),
+          Bv_zero_of_eq hp hq hne (t := 2 * q - p - p) (k0 := 2) (K := 2) (M := 0) (by omega)
+            (by omega) (by omega),
+          if_neg (show j ≠ p + 1 by omega), if_pos hj']
+        ring
+    · rw [if_neg hpj, if_pos (by omega), Sv, Sv,
+        min_eq_right (by omega : L ≤ j + p * q - p - 1 - q),
+        if_pos (by omega : p ≤ j + p * q - p - 1 - q),
+        min_eq_right (by omega : L ≤ j + p * q - p - 1 - q - p),
+        min_eq_right (by omega : L ≤ j + p * q - p - 1), if_pos (by omega : p ≤ j + p * q - p - 1),
+        min_eq_right (by omega : L ≤ j + p * q - p - 1 - p),
+        if_neg (show j ≠ p + 1 by omega), if_neg (show j ≠ 2 * q + 1 by omega)]
+      ring
+  -- `b_{p+1} = b_{2q+1} = -1`
+  have hbp1 : (cyclotomic (p * q) ℤ).coeff (p + 1) = -1 := by
+    rw [apq_lt_q hp hq hne (by omega), e,
+      show (p + 1) % p = 1 by rw [Nat.add_mod, Nat.mod_self, zero_add, Nat.mod_mod,
+        Nat.mod_eq_of_lt hp.one_lt],
+      if_neg (by omega), if_pos rfl]
+    ring
+  have hb2q : (cyclotomic (p * q) ℤ).coeff (2 * q + 1) = -1 := by
+    rw [coeff_pq_B hp hq hne (by omega), if_pos (by omega), Nat.add_sub_cancel,
+      Bv_zero_of_eq hp hq hne (t := 2 * q + 1) (k0 := 3) (K := a) (M := 0) (by omega) (by omega)
+        (by omega),
+      Bv_one (t := 2 * q) (j := 2) (by omega) le_rfl (by simp)]
+    ring
+  have hsum : ∑ j ∈ range (2 * q + 1 + 1), (cyclotomic (p * q) ℤ).coeff j
+      * ∑ e ∈ range E0, (cyclotomic (p * q) ℤ).coeff e * Ψ (p * q)
+        (((r * (2 * q + 1 - j) + (q - 1) + (p - 1) + E0 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q)))
+      = 2 := by
+    rw [sum_congr rfl fun j hj => by rw [hP j (Nat.lt_succ_iff.1 (mem_range.1 hj))]]
+    simp only [mul_sub, mul_neg, mul_ite, mul_one, mul_zero, sum_sub_distrib, sum_neg_distrib]
+    rw [sum_ite_eq', sum_ite_eq', if_pos (mem_range.2 (by omega)),
+      if_pos (mem_range.2 (by omega)), hbp1, hb2q]
+    norm_num
+  rw [hsum]
+  -- the last term
+  rw [prefix_symm hp hq hpq (by omega), show g - (q - 1 + E0) = q - p - 1 + 1 by omega,
+    hnegK, hb2q, prefix_P hp hq hpq (by omega) (by omega), if_pos (by omega), Sv, Sv,
+    show 2 * q - p - q = q - p by omega,
+    min_eq_right (by omega : q - p - 1 ≤ q - p), if_pos (by omega : p ≤ q - p),
+    min_eq_left (by omega : q - p - p ≤ q - p - 1),
+    Bv_one_of_eq hp (t := q - p - 1) (K := 1) (M := a) (by omega),
+    Bv_small (K := 2) (M := a) (d := 1) hp (by omega) (by omega) (by omega) (by omega),
+    min_eq_right (by omega : q - p - 1 ≤ 2 * q - p), if_pos (by omega : p ≤ 2 * q - p),
+    min_eq_right (by omega : q - p - 1 ≤ 2 * q - p - p)]
+  norm_num
+
 /-- **Theorem 4A.4g.** Let `3 ≤ p < q < r < s` be primes, `w ≥ 2` with `w ≡ 1 (mod pq)` and
 `φ(pq) w < r`, and `pqr < s` with `s w ≡ ±1 (mod pqr)`. If `r ≡ 1 (mod pq)` and
 `q ≢ ±1 (mod p)`, then `Φ_pqrs` has a coefficient `±3`. -/
@@ -904,5 +1058,22 @@ theorem three_le_height_r_neg_one' (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) 
     obtain ⟨N', hN'⟩ := hrefl (s' * (q * r + (q - 1) * w + 1)
         + ((q + p - 1) * r + ((p * q).totient - 1 - j * q)))
     exact ⟨N', by rw [hN', B'.coeff_r_neg_one' hr1 hj hj2 hjp]; norm_num⟩
+
+/-- **Theorem 4A.4j.** In the setting of Theorem 4A.4g with `5 ≤ p`, if `r ≡ 1 (mod pq)` and
+`q ≡ 1 (mod p)`, then `Φ_pqrs` has a coefficient `±3`. -/
+theorem three_le_height_r_one_q_one (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r) (hms : p * q * r < s) (hw : 2 ≤ w)
+    (hwn : w % (p * q) = 1) (hgw : (p * q).totient * w < r)
+    (hsw : (s * w) % (p * q * r) = 1 ∨ (s * w) % (p * q * r) = p * q * r - 1)
+    (hr1 : r % (p * q) = 1) (hq1 : q % p = 1) :
+    ∃ N, 3 ≤ |(cyclotomic (p * q * r * s) ℤ).coeff N| := by
+  have hp3 : 3 ≤ p := by omega
+  rcases hsw with h1 | h1
+  · have B := Base.mk hp hq hr hs hp3 hpq hqr hms hw hwn hgw h1
+    exact ⟨_, by rw [B.coeff_r_one_q_one hp5 hr1 hq1]; norm_num⟩
+  · obtain ⟨s', B', hrefl⟩ := exists_reflect hp hq hr hs hp3 hpq hqr hms hw hwn hgw h1
+    obtain ⟨N', hN'⟩ := hrefl (s' * ((2 * q + 1) * r + (q - 1) * w + (p - 1))
+        + ((q + p - 1) * r + ((p - 3) * q + 2)))
+    exact ⟨N', by rw [hN', B'.coeff_r_one_q_one hp5 hr1 hq1]; norm_num⟩
 
 end Quinary.Window
