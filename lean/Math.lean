@@ -56,6 +56,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.EndResidues
 import Math.NumberTheory.Cyclotomic.Quinary.ResiduesQ
 import Math.NumberTheory.Cyclotomic.Quinary.SmallResidues
 import Math.NumberTheory.Cyclotomic.Quinary.FamilyPairs
+import Math.NumberTheory.Cyclotomic.Quinary.FlatParent
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear

@@ -111,7 +111,8 @@ For the height-two family (q ≡ −1 mod p, r ≡ ±1 mod pq), under the spacin
 corners: every pair s ≡ ±1/w, t ≡ ±1/w′ is excluded (Theorem 4A.6c, one row just below r;
 **Lean**, `Window.not_flat_family_pair`, Quinary/FamilyPairs.lean), and
 every pair (±1, ±1/w′) too (Theorem 4A.6d, a 2 in the class 1/w′ next to a 1 in the class 1, in
-a row just above r; (p, q) = (3, 5) with r ≡ −1 aside). Still open: (b) pairs without the
+a row just above r; (p, q) = (3, 5) with r ≡ −1 aside; **Lean**, `Window.not_flat_flat_parent`,
+Quinary/FlatParent.lean). Still open: (b) pairs without the
 spacing condition; (c) (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
@@ -1773,7 +1774,7 @@ paper's, so this is $V$ above). `Base.alpha_one` and `Base.alpha_neg_one` give t
 `class_corner` reflects them to the class $-1/w$ at column $E-i$, and `not_flat_family_pair`
 puts both parents into `Corner.four_corners_flat`: the second inequality would read $|3c|\le2$.
 
-**Theorem 4A.6d (a flat parent next to a height-two parent).** Same setting as Theorem 4A.6c
+**Theorem 4A.6d (a flat parent next to a height-two parent).** (Lean: `Window.not_flat_flat_parent`.) Same setting as Theorem 4A.6c
 ($q\equiv-1\pmod p$, $r\equiv\varepsilon\pmod{pq}$, $w\ge2$, $w\equiv1\pmod{pq}$, $gw<r$), and for
 $\varepsilon=-1$ also $q\ne p+2$. Let $m<s<t$ be primes with the spacing hypothesis, one of them
 $\equiv\pm1$ and the other $\equiv\pm w^{-1}\pmod m$ (any signs). Then $\Phi_{mst}$ is not flat.
@@ -1817,6 +1818,13 @@ Checked against the direct coefficients (evidence): over $5\cdot19\cdot7411$ ($\
 $r+407$ has $\beta=2$ at column $4r+67$ in the class $1/96$ and $\alpha=1$ at column $67$ in the
 class $1$, with $c=0$; over $5\cdot19\cdot14249$ ($\varepsilon=-1$), row $r+482$ has $\beta=2$ at
 $4r+51$ in the class $1/96$ and $\alpha=1$ at $51$ in the class $1$.
+
+**Lean.** Quinary/FlatParent.lean proves Theorem 4A.6d for $3\le p$, standard axioms only.
+`Base.coeff_upper` is formula (1) at $J=1$ in a row $r+\kappa$ just above $r$, `short_sum_F`
+writes the class-$1$ coefficient (`coeff_mod_one`) as $F_e(\kappa+e+\rho)-F_e(\kappa+e)$, and
+`Base.upper_one`, `Base.upper_neg_one` compute $\beta=2$, $\alpha=1$ and $c=0$ in the rows above.
+The signs $-1$ and $-1/w$ come by reflection, and `corner_test` (Lemma 4A.6a in Lean) gives the
+contradiction $|\alpha+\beta+c|=3\le2$.
 
 **What is left for Ask F.** Inside the family, Theorem 4A.6c settles every pair with the spacing
 hypothesis. Theorem 4A.6d settles a flat parent next to a height-two parent (except $\varepsilon=-1$ with $(p,q)=(3,5)$). Left: (b) pairs without
