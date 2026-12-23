@@ -131,7 +131,8 @@ a row just above r; (p, q) = (3, 5) with r ≡ −1 aside; **Lean**, `Window.not
 Quinary/FlatParent.lean). Without spacing (s > 2DE, one primitive relation ls − dt = δ):
 pairs w⁻¹, −w′⁻¹ of opposite signs are excluded unless d = 1, by the offset 0 or φ(pqr) and
 witnesses at columns 1 and E − 1 (Theorems 4A.6e, 4A.6f; the witness row is Ada's); same signs
-too when t > pqrs. Still open: the step d = 1 with |δ| < p/2, |δ| = q or pq | |δ| < r (Ada's offset
+too when t > pqrs (**Lean**, `Window.not_flat_family_col_one`, Quinary/PairsShift.lean, with the
+corner inequality without spacing `CornerShift.corner_flat_shift`). Still open: the step d = 1 with |δ| < p/2, |δ| = q or pq | |δ| < r (Ada's offset
 argument, audited; one run lemma still a claim), same signs with t < pqrs, flat parents without spacing, and (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
@@ -1904,7 +1905,7 @@ writes the class-$1$ coefficient (`coeff_mod_one`) as $F_e(\kappa+e+\rho)-F_e(\k
 The signs $-1$ and $-1/w$ come by reflection, and `corner_test` (Lemma 4A.6a in Lean) gives the
 contradiction $|\alpha+\beta+c|=3\le2$.
 
-**Theorem 4A.6e (opposite signs without spacing).** Setting of Theorem 4A.6c, with
+**Theorem 4A.6e (opposite signs without spacing).** (Lean: `Window.not_flat_family_shift`.) Setting of Theorem 4A.6c, with
 $i_0=p$ if $r\equiv1$ and $i_0=q$ if $r\equiv-1\pmod{pq}$. Let $2DE<s<t$ be primes, one
 $\equiv w^{-1}$ and the other $\equiv-w'^{-1}\pmod m$. If $s,t$ satisfy the spacing hypothesis,
 or the primitive relation $ls-dt=\delta$ of Lemma lem:direction (notes/quinary-not-flat) has
@@ -1937,7 +1938,7 @@ such a prime $t'>t$ exists, and $t'\equiv-t\pmod m$ has the opposite sign. From 
 we get $dt'\equiv\delta\pmod s$, so $(s,t')$ has the relation with the same $d$ (and $-\delta$), or
 none if $(s,t)$ has none. ∎
 
-**Theorem 4A.6f (opposite signs without spacing, every step d ≥ 2).** This sharpens
+**Theorem 4A.6f (opposite signs without spacing, every step d ≥ 2).** (Lean: `Window.not_flat_family_col_one`, `Window.not_flat_family_primitive`.) This sharpens
 Theorem 4A.6e; the witness is by Ada (Café Galois, line 613). Put $n=pq$, $v=n-p+2$, $K=1$ if
 $r\equiv1$, $K=q$ if $r\equiv-1\pmod n$, and take the row $k=Kr-v$. Then $c=a_m(k)=\varepsilon$, and
 every class $w^{-1}$ of the family has $\alpha=c$ at column $1$. So every class $-w^{-1}$ has
@@ -1965,6 +1966,25 @@ $a_e,\dots,a_{e+p-1}$ in a row. Ada's run lemma (line 615, claim, her check on $
 $(7,13)$) says such a run lies in row $0$ and starts at $e\equiv0$ or $q\pmod{pq}$. The value $u=q$
 kills $e\equiv q$ with $q<e<r-q$. Left for $d=1$: $e<p/2$, $e=q$, and $pq\mid e<r$ (the last two
 need the run lemma).
+
+**Lean (Theorems 4A.6e, 4A.6f).** Quinary/CornerShift.lean and Quinary/PairsShift.lean, standard
+axioms only, $3\le p$. `CornerShift.coeff_one_shift` and `coeff_four_shift` are the corner
+identities at $n=kst+it+js+b$ with every term of the products: if all terms but the intended
+one have a zero factor $\psi_m(\cdot)a_m(\cdot)$, then $U=-a_b\psi(j)B_s(ks+i)$ and
+$W=a_ka_b\psi(i)\psi(j)$ (no spacing hypothesis). `rel_cases` is Lemma lem:direction in the form
+used: for $s>2DE$ every relation $xs-yt=e$ with $|y|\le E$, $|e|\le D$ is trivial or has
+$i_0<y\le x$ with one fixed sign of $e$, or $x\le y<-i_0$ with the other sign, where the
+hypothesis `Spacing D i₀ s t` (no $|dt-cs|\le D$ with $1\le d\le i_0$) replaces "the primitive
+relation has $d>i_0$" (`spacing_of_primitive` gives one from the other). `exists_good` picks the
+offset $b\in\{0,D\}$, and `corner_flat_shift` is the corner inequality for columns with
+$i\le i_0$, $E\le j+i_0$ (low) or $j\le i_0$, $E\le i+i_0$ (high). In PairsShift.lean,
+`Base.col_one_pos` and `Base.col_one_neg` are Ada's witness ($r\equiv-1$: `coeff_eq_V` and
+`V_formula` with $J=q$, $I=L=0$; the $G$ term is $-(B(q)-B(q-p))=-1$ and
+$a_m(qr-v)=-(B(q+1-p)-B(q-1))=-1$ by the class formula), `not_flat_of_row` the
+opposite-sign theorem for any such row, `not_flat_of_row_same` the equal signs for $t>ms$
+(`KaplanReflect.not_flat_reflect` over the base $ms$, Dirichlet, `spacing_neg`), and
+`not_flat_family_shift`, `not_flat_family_col_one`, `not_flat_family_primitive` the two
+theorems. Ada's run lemma for $d=1$ is not formalized.
 
 Left after 4A.6f: the step $d=1$; two classes of the same sign with $t<ms$; and the pairs
 with a flat parent without spacing. The columns of Theorem 4A.6d are not near $0$ or $E$, so they
@@ -2049,7 +2069,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p; **Lean** for 5 ≤ p, `Window.three_le_height_end`): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses; **Lean** for 5 ≤ p, `Window.three_le_height_l`) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper; **Lean** for (Q), (R), (±2), `Window.three_le_height_m`): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
-| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (paper, Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim). Open: those d = 1 cases, same signs with t < pqrs, flat parents without spacing, (±1, ±1) = A4′ | W1 | §4A.6 |
+| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim). Open: those d = 1 cases, same signs with t < pqrs, flat parents without spacing, (±1, ±1) = A4′ | W1 | §4A.6 |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
