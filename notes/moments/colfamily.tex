@@ -1,0 +1,219 @@
+\section{A larger angle on a tower base}\label{sec:colfamily}
+
+Sections~\ref{sec:towercolumns} and~\ref{sec:towerslice} treat the classes $u\equiv\pm1\pmod m$ of
+a base $M=ms$ through the angle $d=u^{-1}\bmod s$, and leave open the angles with $s\le\varphi(m)\,d$.
+This section settles a range of such angles when $s\equiv\pm1\pmod m$, $m=pqr$, and the angle is
+$1$ or $0$ modulo $m$ (Theorem~\ref{thm:coltower}): one column sum exceeds $\varphi(M)$, so
+$\Phi_{Mt}$ is not flat for every prime $t$ in the class with $M<t$. All the primes are free. The
+trace over the $s$-th roots of unity is taken directly here (Proposition~\ref{prop:colfam}); it
+leads to the same columns as Corollary~\ref{cor:slice}, written as a sum over the coefficients of
+$\Phi_m$ and $\psi_m$ weighted by least residues modulo $s$.
+
+\paragraph{Source and status.} Theorem~\ref{thm:coltower} and its proof are due to a model of
+OpenAI, in answer to the question at the end of Section~\ref{sec:columns} restricted to
+$u\equiv1\pmod m$. The proof below was rederived line by line for this note. It is on paper: not
+in Lean, and not part of the check scripts.
+
+\subsection*{The real form without parities}
+
+\begin{remark}[Signed moduli; the inverse class]\label{rem:colsigned}
+Let $M$ be odd and squarefree and let $u$ be a positive \emph{odd} integer prime to $M$ (one of $u$,
+$u+M$ is odd). For a unit $0<a<M$ put
+\[
+  \rho_a=\prod_{n\mid M,\ 1<n}\Bigl(\frac{\sin(\pi ua/n)}{\sin(\pi a/n)}\Bigr)^{\mu(n)}\in\mathbb R .
+\]
+Then $\eta_u(\zeta^a)=\rho_a\,\zeta^{a(u-1)\varphi/2}$. Indeed
+$\psi_M=\prod_{n\mid M,\,1<n}(x^{M/n}-1)^{-\mu(n)}$, so with $q_n=e^{2\pi ia/n}$ we have
+$\eta_u(\zeta^a)=\prod_n\bigl((q_n^u-1)/(q_n-1)\bigr)^{\mu(n)}$, each factor is
+$q_n^{(u-1)/2}\sin(\pi ua/n)/\sin(\pi a/n)$, and $\sum_{n\mid M,\,1<n}\mu(n)M/n=\varphi-M$. So the
+sign $(-1)^{N(a,ua]}$ of Proposition~\ref{prop:colreal} is the sign of this product of sine ratios,
+and \eqref{eq:colreal} reads $C_{j_0+n}=\sum_a\rho_a\cos(2\pi an/M)$ with no count of integers.
+
+For the inverse class $w$, $uw\equiv1\pmod M$, the definition gives
+$\eta_w(\zeta^{ua})=1/\eta_u(\zeta^a)$. So the class $w$ has the signed moduli $1/\rho_a$ at the
+places $ua$: with $j_0'=(w-1)\varphi/2$,
+\[
+  C_{j_0+n}(M,u)=\sum_a\rho_a\cos\frac{2\pi an}{M},\qquad
+  C_{j_0'+n}(M,w)=\sum_a\frac1{\rho_a}\cos\frac{2\pi uan}{M}.
+\]
+A class and its inverse share one pattern of signs, and their moduli are reciprocal.
+\end{remark}
+
+\subsection*{The trace over the last prime}
+
+From here on $2\le m$, $s$ is a prime not dividing $m$, $M=ms$ and $D=\varphi(m)$. Write
+\[
+  \Phi_m=\sum_{i\le D}a_iX^i,\qquad H=\frac{1-X^m}{\Phi_m}=-\psi_m=\sum_{l\le m-D}h_lX^l,
+\]
+$c_m(n)$ for the Ramanujan sum, $[v]_s$ for the least non-negative residue of $v$ modulo $s$, and
+fix an integer $\mu$ with $m\mu\equiv1\pmod s$. Sums over $i,l$ run over $0\le i\le D$,
+$0\le l\le m-D$. We use three sums over the primitive $m$-th roots $\theta$, for every integer $d$:
+\begin{equation}\label{eq:famsums}
+  \sum_{i,l}a_ih_l\,c_m(i+l-d)=0,\qquad
+  \sum_{i,l}l\,a_ih_l\,c_m(i+l-d)=0,\qquad
+  \sum_{i,l}i\,a_ih_l\,c_m(i+l-d)=-m\,c_m(d).
+\end{equation}
+They are $\sum_\theta\theta^{-d}f(\theta)$ for $f=\Phi_mH$, $\Phi_m\cdot XH'$ and $X\Phi_m'\cdot H$.
+The first two vanish at every $\theta$, and $H(\theta)=-m\theta^{-1}/\Phi_m'(\theta)$ gives
+$\theta\Phi_m'(\theta)H(\theta)=-m$.
+
+\begin{proposition}[Column sums of a class that is $1$ modulo $m$]\label{prop:colfam}
+Let $u$ be a unit modulo $M$ with $u\equiv1\pmod m$, let $w$ be an integer with
+$uw\equiv1\pmod M$, and put $b=(w-1)/m$. For integers $d$ and $z$ and $j=d+mz$,
+\begin{equation}\label{eq:famtrace}
+  C_j(M,u)=-\sum_{i,l}a_ih_l\;c_m(i+l-d)\;\bigl[\mu(d-i-l)+b(d-i)+zw\bigr]_s .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\psi_M(x)=\psi_m(x^s)\Phi_m(x)$ and $\omega^{us}=\omega^s$ for $\omega\in\mu_M^*$, we have
+$\eta_u(\omega)=\Phi_m(\omega)/\Phi_m(\omega^u)$. Replace $\omega$ by $\omega^w$ in
+\eqref{eq:coltrace}:
+\[
+  C_j=\sum_{\omega\in\mu_M^*}\frac{\Phi_m(\omega^w)}{\Phi_m(\omega)}\,\omega^{-wj}
+     =\sum_{\omega}\frac{\Phi_m(\omega\lambda^b)\,H(\omega)}{1-\lambda}\,\omega^{-j}\lambda^{-bj},
+  \qquad\lambda=\omega^m .
+\]
+Write $\omega=\theta\lambda^{\mu}$ with $\theta$ a primitive $m$-th root of unity; $\theta$ and the
+primitive $s$-th root $\lambda$ run independently. The term $a_ih_l$ carries
+$\theta^{i+l-j}\lambda^{\mu(i+l-j)+b(i-j)}/(1-\lambda)$. The sum over $\theta$ is $c_m(i+l-j)$. For
+the sum over $\lambda$ use $1/(1-\lambda)=-\frac1s\sum_{k<s}k\lambda^k$, which gives
+\begin{equation}\label{eq:famkernel}
+  \sum_{\lambda^s=1,\ \lambda\ne1}\frac{\lambda^{v}}{1-\lambda}=\frac{s-1}2-[-v]_s .
+\end{equation}
+The constant $\frac{s-1}2$ drops out by the first sum of \eqref{eq:famsums}. This is
+\eqref{eq:famtrace} with $j$ in place of $d$ and $z=0$. Finally $c_m$ only sees $j$ modulo $m$, and
+replacing $j$ by $d+mz$ adds $mz(\mu+b)\equiv zw\pmod s$ to the residue, because
+$m(\mu+b)\equiv w\pmod s$.
+\end{proof}
+
+\begin{remark}[The isolated regime again]\label{rem:colsmall}
+For $w=1+bm$ with $b\ne0$ and $m(1+|b|D)<s$ no residue in \eqref{eq:famtrace} wraps except at
+$i+l=d$, and one finds $C_j=-(1+bm)\,c_m(d)-\operatorname{sgn}(b)\,sD\,a_d$ for $0<d\le D$, with
+$j=d$ for $b<0$ and $j=d+u-1$ for $0<b$. This is the regime $\varphi(m)(w-1)<s$ of
+Section~\ref{sec:towercolumns}, where each class modulo $s$ meets the support of $B_w$ once; it
+is not new.
+\end{remark}
+
+\subsection*{The fourth prime is $\pm1$ modulo $pqr$}
+
+When $s=Lm\pm1$ the residues in \eqref{eq:famtrace} are a linear form in $i$ and $l$ with small
+coefficients, and the wraps can be counted well beyond that regime.
+
+\begin{theorem}[$s\equiv\pm1\pmod{pqr}$]\label{thm:coltower}
+Let $p<q<r$ be odd primes, $m=pqr$, $D=\varphi(m)$. Let $2\le L$ and $x\in\{1,-1\}$ with
+$s=Lm+x$ prime, and $M=ms$. Let $0<B<L$, $a=L-B$, and let $d$ be an integer with
+\[
+  q<d<q+p,\qquad p\nmid d,\qquad L\,Q\le a\,d,\qquad Q=\max\bigl(q,\ p\lfloor d/p\rfloor\bigr).
+\]
+Let $u$ be the unit modulo $M$ with $u(1+xBm)\equiv1\pmod M$, and put $j=d-um$ if $x=1$ and $j=d$
+if $x=-1$. Then
+\begin{equation}\label{eq:towercol}
+  x\,C_j(M,u)=m\,a\,c_m(d)-s\,F,\qquad
+  F=\sum_{a i+L l\le a d}a_ih_l\,c_m(i+l-d),
+\end{equation}
+with $F\le-D-1$ if $d<r$, $F\le r-1-2D$ if $d=r$, and $F\le-2D$ if $r<d$. In each case
+$D(s-1)<x\,C_j(M,u)$. Hence for every prime $t$ with $M<t$ and $t\,(1+xBm)\equiv\pm1\pmod M$,
+$\Phi_{Mt}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+Modulo $s$ the class is $u\equiv L/a$: the theorem is about the primes $t\equiv\pm1\pmod{pqr}$ with
+$t\equiv\pm L/(L-B)\pmod s$, both signs equal.
+
+\begin{proof}
+\emph{The formula.} Here $\mu=-xL$ and $b=xB$, since $m\cdot(-xL)=1-xs$. With $W=ai+Ll$,
+\[
+  \mu(d-i-l)+b(d-i)=x\,(W-ad),
+\]
+and $0\le W\le aD+L(m-D)=Lm-BD<s$. Use Proposition~\ref{prop:colfam} with $z=-u$ for $x=1$ (then
+$zw\equiv-1$) and $z=0$ for $x=-1$. For $x=1$ the residue is $[W-ad-1]_s$, which is $W-ad-1$ if
+$ad<W$ and $s+W-ad-1$ if $W\le ad$. For $x=-1$ it is $[ad-W]_s$, which is $ad-W$ if $W\le ad$ and
+$s+ad-W$ if $ad<W$. By \eqref{eq:famsums}, $\sum_{i,l}a_ih_lc_m(i+l-d)\,W=-am\,c_m(d)$ and the
+constants drop out. The wraps contribute $-sF$ for $x=1$ and $-s(0-F)$ for $x=-1$. This is
+\eqref{eq:towercol}.
+
+\emph{The cut.} Put $G(X)=\sum_{ai+Ll\le ad}a_ih_lX^{i+l}$, so that $F=\sum_kG_k\,c_m(k-d)$. The
+condition $ai+Ll\le ad$ is $Bl\le a(d-i-l)$; in particular $i+l\le d$. We claim
+\begin{equation}\label{eq:towercut}
+  G=1+P+a_dX^d-\epsilon X^r,
+\end{equation}
+where $P$ has non-negative coefficients and only terms $X^k$ with $d-p<k<d$, and
+$\epsilon\in\{0,1\}$ with $\epsilon=0$ unless $r<d$.
+
+From $Lq\le LQ\le ad$ we get $Bq\le a(d-q)<ap$, so $B<a$ and $Bn<ap$ for every $n\le q$. Below
+$X^{q+p}$,
+\begin{align*}
+  \Phi_m&\equiv E\,(1-X^q-X^r), & E&=1+X+\dots+X^{p-1},\\
+  H&\equiv\sum_{n\in\mathcal N}(X^n-X^{n+1}), & \mathcal N&=\{0,p,2p,\dots\}\cup\{q,r\},
+\end{align*}
+from $\Phi_m=\Phi_{pq}(X^r)/\Phi_{pq}(X)$ and
+$\Phi_{pq}\equiv(1-X)(\sum_{v}X^{pv}+X^q)$. Split the products by these monomials.
+
+\emph{Head times $X^n-X^{n+1}$.} Take $i<p$ from $E$ and $n\in\mathcal N$. At degree $k$ there is a
+positive term $(i,l)=(k-n,n)$, for $n\le k<n+p$, and a negative term $(k-n-1,n+1)$, for
+$n<k\le n+p$. The positive one lies in the cut if and only if $Bn\le a(d-k)$, the negative one if
+and only if $B(n+1)\le a(d-k)$. So for $n<k<n+p$ the net coefficient is $0$ or $1$, and it is $0$
+when $k\le d-p$: then $n+1\le k<q$, so $B(n+1)<ap\le a(d-k)$. At $k=d$ nothing lies in the cut,
+because $0<n$ there. At $k=n$ the positive term lies in the cut if and only if $Ln\le ad$. This
+holds for $n=q$ and for every multiple $n$ of $p$ up to $d$, by $LQ\le ad$. For a multiple $n$ of
+$p$ with $n+p\le d$ the negative term at $k=n+p$ lies in the cut, because $L(n+p)\le ad$ gives
+$B(n+1)\le B(n+p)\le a(d-n-p)$; it cancels the start of the next block. For $n=q,r$ the end
+$n+p$ is above $d$. Altogether the head contributes $1+X^q+\epsilon'X^r$ plus non-negative terms at
+degrees $d-p<k<d$, where $\epsilon'=1$ if $r<d$ and $Lr\le ad$, and $\epsilon'=0$ otherwise.
+
+\emph{Tails.} Take $i=n+i_0$ from $-X^nE$, $n\in\{q,r\}$, $n\le d$. Then $l\le d-i<p$, so only
+$l=0$ and $l=1$ occur, with $h_0=1$, $h_1=-1$. The term $(i,0)$ always lies in the cut. The term
+$(i,1)$ lies in the cut if and only if $B\le a(d-i-1)$, that is for $i\le d-2$, because $B<a$. So
+the terms at each degree $n<k<d$ cancel, and the tail contributes $-X^n-X^d$ if $n<d$ and $-X^d$
+if $n=d$.
+
+Adding up: $X^q$ cancels, the coefficient of $X^d$ is $-1$ for $d<r$ and $-2$ for $r\le d$, which
+is $a_d$, and for $r<d$ the coefficient of $X^r$ is $\epsilon'-1$ apart from the non-negative
+terms. This is \eqref{eq:towercut} with $\epsilon=1-\epsilon'$.
+
+\emph{The bound.} For $d-p<k<d$ the integer $d-k$ is prime to $m$, so $c_m(k-d)=-1$, and likewise
+$c_m(r-d)=-1$ for $r<d$. With $|P|$ the sum of the coefficients of $P$,
+\[
+  F=c_m(d)-|P|+a_dD+\epsilon .
+\]
+If $d<r$ then $d$ is prime to $m$, $c_m(d)=-1$, $a_d=-1$: $F\le-D-1$, and
+$x\,C_j\ge-ma+s(D+1)$, which exceeds $D(s-1)$ because $ma<Lm\le s+1$. If $d=r$ then
+$c_m(r)=r-1$ and $a_r=-2$: $F\le r-1-2D$ and $x\,C_j\ge ma(r-1)+s(2D-r+1)$, which exceeds
+$D(s-1)$ because $r\le D$. If $r<d$ then $c_m(d)=-1$ and $a_d=-2$: $F\le-2D$ and
+$x\,C_j\ge-ma+2sD$. The last sentence of the theorem follows from Corollary~\ref{cor:columns}, and
+from the second claim of Corollary~\ref{cor:slice} for the sign $-1$.
+\end{proof}
+
+\begin{corollary}[Which $B$]\label{cor:coltower}
+In Theorem~\ref{thm:coltower} write $q=p\kappa+\varrho$ with $0<\varrho<p$. A suitable $d$ exists
+whenever
+\[
+  \frac BL\le\max\Bigl(\frac{p-\varrho-1}{q+p-\varrho-1},\ \frac{\varrho-1}{q+p-1}\Bigr).
+\]
+The right side is positive for all odd primes $p<q$; for $q\equiv-1\pmod p$ it is
+$(p-2)/(q+p-1)$.
+\end{corollary}
+
+\begin{proof}
+For $\varrho\le p-2$ take $d=q+p-\varrho-1$: then $p\nmid d$, $Q=q$, and $LQ\le ad$ is
+$Bd\le L(d-q)$. For $2\le\varrho$ take $d=q+p-1$: then $p\nmid d$, $Q=d-(\varrho-1)$, and
+$LQ\le ad$ is $Bd\le L(\varrho-1)$. One of the two numerators is positive because $3\le p$.
+\end{proof}
+
+\begin{remark}[What this covers]\label{rem:colcover}
+In the notation of Section~\ref{sec:towerslice}, the angle of the class $u$ is
+$d=u^{-1}\bmod s$. For $x=1$ it is $d=1+Bm$, with residue $1$ modulo $m$ and $d/s$ close to $B/L$.
+For $x=-1$ it is $d=(L-B)m$, with residue $0$ and $d/s$ close to $1-B/L$. Both residues are
+idempotent. Theorem~\ref{thm:idemcols} needs $\varphi(m)\,d<s$, that is $B<L/\varphi(m)$ for $x=1$;
+here $B/L$ goes up to the bound $\beta$ of Corollary~\ref{cor:coltower}, which does not depend on
+$r$ or $s$. The residues are not those of the cancellation theorem of \cite{QNF}: for
+$s\equiv t\equiv\pm1$ that theorem has the residues $0$ and $\pm2$ of the angle, and for
+$s\equiv-t$ the residues $\pm1$; here $s\equiv t$ goes with $\pm1$ and $s\equiv-t$ with $0$. Also
+$p=3$ is allowed. Against that, the column test only reaches $M<t$.
+
+The classes are few: $4\lfloor\beta L\rfloor$ of the $\varphi(m)(s-1)$ classes of $t$, all with
+$t\equiv\pm1\pmod{pqr}$; their number grows in proportion to $s$. They include classes over every
+flat base of Elder's family, where $s\equiv\pm1\pmod{pqr}$. Open in the same setting: the range
+$\beta L<B$, where the cut $ai+Ll\le ad$ is no longer a short corner; the other residues of the
+angle; and $s\not\equiv\pm1\pmod m$, where $\mu$ is not a small multiple of a fixed integer.
+\end{remark}
