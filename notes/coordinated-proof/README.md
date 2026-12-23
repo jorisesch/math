@@ -15,6 +15,51 @@ Notation: m = pqr, D = φ(m), E = m − D, g = φ(pq), A(n) = height of Φ_n. Ev
 tagged **Lean**, **paper** (a written proof, checked by at least one other reader) or
 **evidence** (computations; never counted as progress towards the proof).
 
+## Open asks (help wanted)
+
+Three statements with primes as letters that would each close a piece of the spine. Anyone may
+take one: say so at Café Galois or in a pull request here, and put the proof under the section
+named. Each is stated exactly; "known" lists what is already proved or checked.
+
+**Ask 1. Rectangle lemma for Φ_pq** (§4A.5; gives the height-two half of A2′(a)). For primes
+5 ≤ p < q, with b_i the coefficients of Φ_pq, n = pq, ψ̃ the coefficients of ψ_pq read mod n and
+P_L(c) = Σ_{e≤L} b_e ψ̃(c − e), put R_{J,L}(c) = Σ_{i≤J} b_i P_L(c − i). Show: if
+q ≡ −1 mod p, then |R_{J,L}(c)| ≤ 1 for all 0 ≤ J, L ≤ φ(pq) and all c mod n. (The converse is
+used by the witnesses of §4A.4.) Only J, L in [0, φ(pq)] are needed; L near φ(pq) brings wrap
+corrections. The case ρ = −1 follows by P_I(c) = P_{g−1−I}(−c).
+Known: evidence, exact over all J, L, c for eleven pairs. Paper: R equals −b̂(c) +
+b̂(c − (K+1)q) plus ε times interval sums of b̂ over a cyclic interval of offsets (§4A.5). Closed
+form (paper, checked as a polynomial identity): with q = (a+1)p − 1,
+Φ_pq = (Σ_{j≤p−2} X^{jq})(Σ_{i≤a} X^{ip}) − X·Σ_{k≤(a+1)(p−1)−2} X^{kp}; in CRT coordinates
+x = jq + ip, Φ_pq is a rectangle minus one segment and ψ_pq two lines, so R is a signed count of
+lattice points on two lines of slope −(a+1). Further (evidence), R is a signed sum of eight values
+of one {−1, 0, 1} function G(z) = [z > J](B(J) − B(z)), B the prefix sums of b. Missing: the case
+analysis that the pieces never add beyond 1.
+
+**Ask 2. A sharp bound for the correction term of the lift off the ±1 slice**
+(notes/moments/towerslice.tex, Proposition `prop:anys`, Lemma `lem:Dbound`; needed for T5′ and
+A4′ on the bases s ≡ ±1/w). For m = pqr, g = φ(m), σ = s mod m a unit, w = 1/u mod ms and
+κ(α) = ψ_m(α)ψ_m(α^{ws}) / (ψ_m(α^w)ψ_m(α^s)), D_j = Σ_{α ∈ μ_m*} κ(α) α^{−wj}, and
+Δ = max_{u,j} |D_j| (a number of the pair (m, σ)). The lift Kφ(ms) < max|C(ms, u)| holds when
+gw < 2s, Kg < max|C(m, u)| and wΔ < s + Kg. Wanted: Δ ≤ c·g with c a constant (or a small power
+of w), with primes as letters, at least for σ ≡ ±1 mod pq.
+Known: paper, Δ = g for σ = ±1; |κ| ≤ m⁸/2¹⁴ in general (crude); for σ ≡ ±1 mod pq,
+|κ(α)| = |f(α)/f(α^σ)| with f = Φ_pq(x)/Φ_pq(x^w). Evidence: on one base with σ ≡ ±1/16,
+1.8g ≤ max|D_j| ≤ 19g for w ≤ 61, not monotone in w.
+
+**Ask 3. Mean-square bound for T5 at a small angle** (notes/moments/towerslice.tex,
+Proposition `prop:pairs`; closes T5 on the residues that are not idempotent). Over a base m with
+gd + m ≤ s and m ≤ d (d = t⁻¹ mod s), the midpoints N_j(c₀) = W(c₀, μ_j) + R_j(c₀, μ_j) + w_j g/2
+of adjacent windows are defined there. Wanted: g²/4 < mean of N_j(c₀)² over the pairs with
+w_j ≠ 0, for every residue d₀ = d mod m that is not idempotent (not 0 or 1 modulo each of p, q, r).
+Then φ(ms) < max|C|, so Φ_mst is not flat for those classes. A closed form of the mean square
+(a Dedekind-sum type expression in d₀ and m) would do it.
+Known: paper, the weighted midpoints balance (Σ w_j N_j = 0, checked); the idempotent residues
+are settled for (p−1)(q−1) < r (Theorem `thm:idemcols`). Evidence: the ratio is at least 1.2 on
+four bases at every residue that is not idempotent.
+
+The lifting theorem these asks extend is due to a model of OpenAI.
+
 ## 1. What is already proved
 
 | Result | Status | Where |
