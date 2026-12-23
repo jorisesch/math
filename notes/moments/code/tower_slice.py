@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Checks for the section "The classes of +-1 over a tower base" of the moments note.
+"""Checks for the section "The classes of +-1 over any fourth prime" of the moments note.
 
-Notation: m odd squarefree, g = phi(m), a_e the coefficients of Phi_m, h_z (0 <= z < m)
-the periodic coefficients of 1/Phi_m, P(nu) = sum_z h_z c_m(nu - z), and
-Gamma_nu(y) = sum_{z < y} (h_z c_m(nu - z) - P(nu)/m) for 0 <= y < m.
+Notation: m odd squarefree, g = phi(m), s a prime not dividing m, sigma = s mod m, a_e the
+coefficients of Phi_m, h_z (0 <= z < m) the periodic coefficients of 1/Phi_m,
+P(nu) = sum_z h_z c_m(nu - z), and the table (it depends on sigma)
+  Gamma_nu(y) = sum_{k < n} (h_{sigma k} c_m(nu - sigma k) - P(nu)/m),  n = y/sigma mod m.
 
-1. The progression formula (thm:progression): for s = eps mod m, u = 1 mod m, d = u^-1
-   mod s, every J with c = J mod s, mu = J mod m:
-     C(J)/s = - sum_e a_e ( (rho_e/s) P(mu-e)/m + eps*Gamma_{mu-e}(rho_e + (1-eps)/2) ),
-   rho_e = (c - d e) mod s, against the direct convolution sum_i b_i c_ms(J - i)
-   (exact rational arithmetic; six bases, both signs).
-2. The table W(c0, mu; d0) = sum_e a_e Gamma_{mu-e}(c0 - e d0) is integer valued, and it
-   vanishes identically exactly when d0 is 0 or 1 modulo every prime of m (thm:idempotent),
-   for m = 105, 165, 195, 231; the least max|W| over the other residues is printed.
-3. The windows (cor:windows): for m = 15, 21 the columns of M = ms are computed as traces
-   of the unit over the primitive roots (no formula used) and compared, column by column,
-   with the window formula in the windows j = 0, 1 and g (both signs eps).
-4. Theorem thm:idemcols on 3*5*11 and s = 15511: at the seven idempotent residues
-   used, the column at J = y (mod s and mod m) is g s + d, by the direct convolution.
-5. The aligned pairs (prop:pairs) for eps = 1 on m = 105, 165: the weighted sums of N
+0. Proposition prop:anys: the column identity for every prime s, with the last term
+   -w D_j, D_j the column of kappa = psi(a) psi(a^{ws}) / (psi(a^w) psi(a^s)); columns of
+   ms and m computed as traces (no formula), sigma = 2, 8, 10.
+1. The progression formula (thm:progression), for u = 1 mod m, d = u^-1 mod s:
+     C(J)/s = - sum_e a_e ( (rho_e/s) P(mu-e)/m + Gamma_{mu-e}(rho_e) ),  rho_e = (c - d e) mod s,
+   against the direct convolution sum_i b_i c_ms(J - i) (exact; sigma = +-1 and others).
+2. The bare table W(c0, mu; d0) = sum_e a_e Gamma_{mu-e}(c0 - e d0) (sigma = 1) is integer
+   valued and vanishes identically exactly at the idempotent d0 (thm:idempotent), m = 105, 165,
+   195, 231; the least max|W| over the other residues is printed.  For sigma != 1 the table
+   vanishes at the same d0 (checked on m = 105).
+3. The windows (cor:windows): columns of M = ms computed as traces, compared column by column
+   with -d c_m(mu) - s (W + R_j) in the windows j = 0, 1, g, for several sigma.
+4. Theorem thm:idemcols on 3*5*11 with a tower prime and a prime with sigma != +-1: the column
+   at J = y (mod s and mod m) is g s + d, by the direct convolution.
+5. The aligned pairs (prop:pairs) for sigma = 1 on m = 105, 165: the weighted sums of N
    vanish, and the mean square exceeds g^2/4 at every residue that is not idempotent.
 Needs numpy; a few seconds.
 """
@@ -30,7 +32,7 @@ from tower_columns import primes_of, phi_poly, psi_poly, Columns
 
 random.seed(5)
 
-def base(m):
+def base(m, sigma=1):
     a = phi_poly(m); g = len(a) - 1
     h = [-x for x in psi_poly(m, a)]; h += [0] * (m - len(h))
     ps = primes_of(m)
@@ -42,53 +44,92 @@ def base(m):
     P = [sum(h[z] * cm(nu - z) for z in range(m)) for nu in range(m)]
     Gam = []
     for nu in range(m):
-        row, acc = [], Fr(0)
-        for y in range(m):
-            row.append(acc); acc += h[y] * cm(nu - y) - Fr(P[nu], m)
+        row, acc = [Fr(0)] * m, Fr(0)
+        for k in range(m):
+            row[(sigma * k) % m] = acc
+            acc += h[(sigma * k) % m] * cm(nu - sigma * k) - Fr(P[nu], m)
         assert acc == 0
         Gam.append(row)
     return a, g, h, cm, P, Gam
 
 def progression(m, s, d, J, B):
     a, g, h, cm, P, Gam = B
-    eps = 1 if s % m == 1 else -1
     c, mu, tot = J % s, J % m, Fr(0)
     for e in range(g + 1):
         if a[e]:
             rho = (c - d * e) % s; nu = (mu - e) % m
-            tot -= a[e] * (Fr(rho, s) * Fr(P[nu], m)
-                           + eps * Gam[nu][(rho + (1 - eps) // 2) % m])
+            tot -= a[e] * (Fr(rho, s) * Fr(P[nu], m) + Gam[nu][rho % m])
     return tot * s
+
+def B_coeffs(m, w):
+    a = phi_poly(m); num = [0] * ((len(a) - 1) * w + 1)
+    for e, x in enumerate(a):
+        num[e * w] += x
+    q = [0] * (len(num) - len(a) + 1)
+    for i in range(len(q)):
+        c = num[i]; q[i] = c
+        if c:
+            for k, x in enumerate(a):
+                num[i + k] -= c * x
+    assert not any(num)
+    return q
+
+print("0. the column identity for every fourth prime (prop:anys)")
+for (m, s) in [(15, 17), (15, 23), (21, 31)]:
+    M = m * s; CM = Columns(M); Cm = Columns(m)
+    a = phi_poly(m); psi = psi_poly(m, a)
+    z = np.exp(2j * np.pi * np.arange(m) / m)
+    psv = np.array([sum(c * zz ** k for k, c in enumerate(psi)) for zz in z])
+    prim = [k for k in range(m) if math.gcd(k, m) == 1]
+    bad = 0
+    for u in [2, 7, 11, 13]:
+        if math.gcd(u, M) != 1:
+            continue
+        w = pow(u, -1, M); b = B_coeffs(m, w); cmu = Cm(u % m); cMu = CM(u)
+        kap = {k: psv[k] * psv[(k * w * s) % m] / (psv[(k * w) % m] * psv[(k * s) % m]) for k in prim}
+        for j in range(0, M, max(1, M // 40)):
+            J = (w * j) % M
+            first = s * sum(b[i] * cmu[((J - i) * pow(w * s, -1, m)) % m]
+                            for i in range(J % s, len(b), s))
+            D = sum(kap[k] * z[k] ** (-J % m) for k in prim)
+            bad += abs(cMu[j] - (first - w * D)) > 1e-6
+    print(f"   m={m} s={s} sigma={s % m}: mismatches {bad}")
+    assert bad == 0
 
 print("1. progression formula against the direct convolution")
 for (m, s, w) in [(15, 31, 46), (15, 29, 76), (21, 43, 64), (21, 41, 106),
-                  (105, 211, 106), (105, 419, 316)]:
-    B = base(m); a, g, h, cm, P, Gam = B; M = m * s; G = g * (w - 1)
+                  (105, 211, 106), (105, 419, 316), (15, 17, 16), (15, 23, 46),
+                  (21, 31, 22), (15, 37, 16)]:
+    sigma = s % m
+    B = base(m, sigma); a, g, h, cm, P, Gam = B; M = m * s; G = g * (w - 1)
     b = [sum(a[e] * h[(i - e) % m] for e in range(g + 1) if w * e <= i)
          for i in range(G + 1)]
     cM = lambda n: cm(n) * ((s - 1) if n % s == 0 else -1)
     Js = range(M) if M < 700 else random.sample(range(M), 40)
     bad = sum(1 for J in Js
               if sum(b[i] * cM(J - i) for i in range(G + 1)) != progression(m, s, w % s, J, B))
-    print(f"   m={m} s={s} w={w}: {len(Js)} columns, mismatches {bad}")
+    print(f"   m={m} s={s} sigma={sigma} w={w}: {len(Js)} columns, mismatches {bad}")
     assert bad == 0
 
-print("2. the table W: integer values, zero exactly at the idempotent residues")
-for m in [105, 165, 195, 231]:
-    a, g, h, cm, P, Gam = base(m)
+def Wtable(m, d0, B):
+    a, g, h, cm, P, Gam = B
     Gf = np.array([[float(x) for x in row] for row in Gam])
     c0 = np.arange(m)[:, None]; mu = np.arange(m)[None, :]
+    W = np.zeros((m, m))
+    for e in range(g + 1):
+        if a[e]:
+            W += a[e] * Gf[(mu - e) % m, (c0 - e * d0) % m]
+    Wr = np.round(W); assert np.max(np.abs(W - Wr)) < 1e-6
+    return Wr
+
+print("2. the bare table W: integer values, zero exactly at the idempotent residues")
+for m in [105, 165, 195, 231]:
+    B = base(m); g = B[1]
     ps = primes_of(m)
     idem = {d for d in range(m) if all(d % p in (0, 1) for p in ps)}
     zero, least = set(), (10**9, None)
     for d0 in range(m):
-        W = np.zeros((m, m))
-        for e in range(g + 1):
-            if a[e]:
-                W += a[e] * Gf[(mu - e) % m, (c0 - e * d0) % m]
-        Wr = np.round(W)
-        assert np.max(np.abs(W - Wr)) < 1e-6
-        mx = int(np.max(np.abs(Wr)))
+        mx = int(np.max(np.abs(Wtable(m, d0, B))))
         if mx == 0:
             zero.add(d0)
         elif mx < least[0]:
@@ -97,6 +138,11 @@ for m in [105, 165, 195, 231]:
     print(f"   m={m} g={g}: W = 0 exactly for the {len(idem)} idempotents {sorted(idem)}; "
           f"least max|W| otherwise {least[0]} (= {least[0]/g:.3f} g) at d0={least[1]}")
     assert least[0] >= g + 1
+for sigma in [2, 13, 104]:
+    m = 105; B = base(m, sigma); ps = primes_of(m)
+    zero = {d0 for d0 in range(m) if np.max(np.abs(Wtable(m, d0, B))) == 0}
+    assert zero == {d for d in range(m) if all(d % p in (0, 1) for p in ps)}
+    print(f"   m=105 sigma={sigma}: the table is 0 exactly at the 8 idempotents")
 
 print("3. windows at a small angle, on columns computed as traces")
 def tables(m, d0, B):
@@ -107,9 +153,9 @@ def tables(m, d0, B):
         return sum(a[e] * h[(c0 - e * d0) % m] * cm(mu - c0 + (d0 - 1) * e)
                    for e in range(j + 1, g + 1) if a[e])
     return W, R
-for (m, s) in [(15, 331), (21, 421), (15, 449)]:
-    eps = 1 if s % m == 1 else -1
-    B = base(m); a, g, h, cm, P, Gam = B; M = m * s
+for (m, s) in [(15, 331), (21, 421), (15, 449), (15, 337), (21, 433)]:
+    sigma = s % m
+    B = base(m, sigma); a, g, h, cm, P, Gam = B; M = m * s
     cols = Columns(M)
     for d in [2, 3, 6, 7, 10, 11, 13]:
         if g * d + m > s or math.gcd(d, s) != 1:
@@ -125,38 +171,32 @@ for (m, s) in [(15, 331), (21, 421), (15, 449)]:
             j = min(c // d, g)
             if j not in (0, 1, g):
                 continue
-            bare = -W[c0][mu] if eps == 1 else W[(c0 + 1) % m][mu]
-            pred = -d * cm(mu) + s * (bare - R(j, c0, mu))
+            pred = -d * cm(mu) - s * (W[c0][mu] + R(j, c0, mu))
             assert cJ[J] == pred, (m, s, d, J)
             checked += 1
-        sel = (np.arange(M) % s) >= g * d
-        print(f"   m={m} s={s} d={d}: {checked} columns in the windows 0, 1, g agree; "
-              f"max ratio in window g {np.max(np.abs(cJ[sel]))/(g*(s-1)):.3f}, "
-              f"overall {np.max(np.abs(C))/(g*(s-1)):.3f}")
+        print(f"   m={m} s={s} sigma={sigma} d={d}: {checked} columns in the windows 0, 1, g agree; "
+              f"overall max ratio {np.max(np.abs(C))/(g*(s-1)):.3f}")
 
 print("4. the idempotent residues: Theorem thm:idemcols on 3*5*11 (r > (p-1)(q-1))")
-m, s = 165, 15511            # 15511 = 94*165 + 1 is prime
-assert all(s % k for k in range(2, int(s**0.5) + 1))
-B = base(m); a, g, h, cm, P, Gam = B; M = m * s
-p, q, r = 3, 5, 11
-k = 1 if (r + p) % q else 2
-y = k * r + p
-assert h[y] == 1 and cm(y) == -1
-for d in [45, 55, 66, 100, 111, 121, 166]:
-    assert g * d < s and y < d
-    w = next(x for x in range(1, M, m) if x % s == d)      # w = 1 mod m
-    # column at J = y mod s, y mod m, by the direct convolution sum_i b_i c_M(J - i)
-    J = next(x for x in range(y, M, s) if x % m == y)
-    G = g * (w - 1); tot = 0
-    for i in range(J % s, G + 1, s):          # c_M(J-i) = c_m(J-i)(s-1) on i = J mod s
-        bi = sum(a[e] * h[(i - e) % m] for e in range(g + 1) if w * e <= i)
-        tot += bi * cm(J - i) * (s - 1)
-    # C(J) = s * sum_{i = J mod s} b_i c_m(J-i) - w c_m(J); the loop above has the factor s-1
-    CJ = tot // (s - 1) * s - w * cm(J)
-    assert CJ == g * s + d, (d, CJ)
-    print(f"   d={d}: C(J) = g s + d = {CJ} > phi(M) = {g*(s-1)}")
-
-print("5. aligned pairs (prop:pairs), eps = 1: mean of N^2 / (g^2/4) at the residues that are not idempotent")
+m = 165; p, q, r = 3, 5, 11
+for s in [15511, 15527]:               # sigma = 1 and sigma = 17
+    assert all(s % k for k in range(2, int(s**0.5) + 1))
+    B = base(m, s % m); a, g, h, cm, P, Gam = B; M = m * s
+    k = 1 if (r + p) % q else 2
+    y = k * r + p
+    assert h[y] == 1 and cm(y) == -1
+    for d in [45, 55, 66, 100, 111, 121, 166]:
+        assert g * d < s and y < d
+        w = next(x for x in range(1, M, m) if x % s == d)      # w = 1 mod m
+        J = next(x for x in range(y, M, s) if x % m == y)
+        G = g * (w - 1); tot = 0
+        for i in range(J % s, G + 1, s):
+            bi = sum(a[e] * h[(i - e) % m] for e in range(g + 1) if w * e <= i)
+            tot += bi * cm(J - i)
+        CJ = s * tot - w * cm(J)        # C(J) = s sum_{i = J mod s} b_i c_m(J-i) - w c_m(J)
+        assert CJ == g * s + d, (s, d, CJ)
+    print(f"   s={s} (sigma={s % m}): C(J) = g s + d > phi(M) at d = 45, 55, 66, 100, 111, 121, 166")
+print("5. aligned pairs (prop:pairs), sigma = 1: mean of N^2 / (g^2/4) at the residues that are not idempotent")
 for m in [105, 165]:
     a, g, h, cm, P, Gam = base(m)
     Gf = np.array([[float(x) for x in row] for row in Gam]); hv = np.array(h, float)

@@ -1,8 +1,52 @@
-\section{The classes of $\pm1$ over a tower base}\label{sec:towerslice}
+\section{The classes of $\pm1$ over any fourth prime}\label{sec:towerslice}
 
-We keep the notation of Section~\ref{sec:towercolumns}: $m$ odd and squarefree, $g=\varphi(m)$,
-$s$ a prime with $s\equiv\varepsilon\pmod m$, $\varepsilon=\pm1$, $M=ms$. Here the unit $u$ lies in
-the class of $1$ modulo $m$; by Corollary~\ref{cor:slice} the class of $-1$ has the same column
+We keep the notation of Section~\ref{sec:towercolumns}: $m$ odd and squarefree, $g=\varphi(m)$. But
+now $s$ is any prime with $s\nmid m$, and $\sigma=s\bmod m$, a unit; $M=ms$. The tower case is
+$\sigma=\pm1$. The extension matters for the five-prime plan, because flat parents need not sit on a
+tower base.
+
+\begin{proposition}[the identity for every fourth prime]\label{prop:anys}
+Let $u$ be a unit modulo $M$, $w$ its inverse, $0<w<M$, and $B_w=\sum_ib_ix^i$ as in
+Section~\ref{sec:towercolumns}. Put
+\[
+  \kappa(\alpha)=\frac{\psi_m(\alpha)\,\psi_m(\alpha^{ws})}{\psi_m(\alpha^w)\,\psi_m(\alpha^s)},\qquad
+  D_j=\sum_{\alpha\in\mu_m^*}\kappa(\alpha)\,\alpha^{-wj}.
+\]
+Then for every $j$
+\[
+  C_j(ms,u)=s\sum_{\substack{0\le i\le G\\ i\equiv wj\ (\mathrm{mod}\ s)}}b_i\,
+  C_{(wj-i)(ws)^{-1}}(m,u)\;-\;w\,D_j .
+\]
+If $gw<2s$, $Kg<\max_k|C_k(m,u)|$ for an integer $1\le K$, and $w\max_j|D_j|<s+Kg$, then
+$K\varphi(ms)<\max_j|C_j(ms,u)|$. For $\sigma=\pm1$, $D_j=c_m(wj-\tau)$ and this is
+Proposition~\ref{prop:lift}. For $u\equiv1\pmod m$, $\kappa=1$ and $D_j=c_m(wj)$ for every $s$, so
+Corollary~\ref{cor:slice} holds for every prime $s\nmid m$.
+\end{proposition}
+
+\begin{proof}
+The proof of \eqref{eq:lift} does not use $\sigma=\pm1$ until its last step, which evaluates
+$B_w(\alpha)\eta_{m,u}(\alpha^{ws})$ with $B_w(\alpha)=w\,\psi_m(\alpha)/\psi_m(\alpha^w)$. In general
+this is $w\kappa(\alpha)$, which gives the last term. For $u\equiv1$ we have $w\equiv1\pmod m$, so
+$\psi_m(\alpha^w)=\psi_m(\alpha)$ and $\psi_m(\alpha^{ws})=\psi_m(\alpha^s)$. Then $\kappa=1$, and
+$C_k(m,u)=c_m(k)$ depends only on $\gcd(k,m)$, which is $\gcd(wj-i,m)$. The proof of
+Corollary~\ref{cor:slice} then goes through, the reflection included.
+
+For the lift: the support of $B_w$ has no gap longer than $g$ (proof of
+Proposition~\ref{prop:lift}). Since $G=gw-g<2s-g$, either $G<s$ and the index $0$ is alone in its
+class modulo $s$, or the interval $[G-s+1,s-1]$ has at least $g$ integers, so it contains an index
+$i$ of the support, alone in its class. Take $k$ with $Kg<|C_k(m,u)|$ and $j$ with
+$wj\equiv i\pmod s$ and $wj\equiv i+wsk\pmod m$. Then the sum has the single term $b_iC_k(m,u)$,
+with $1\le|b_i|$, so $s(Kg+1)-w\max|D|\le|C_j(ms,u)|$, and the hypothesis makes the left side
+larger than $Kg(s-1)=K\varphi(ms)$.
+\end{proof}
+
+So for a base $ms$ with $\sigma\ne\pm1$ the lift holds with the extra hypothesis
+$w\max_j|D_j|<s+Kg$. By the cocycle rule, $\kappa=\eta_w/(\eta_w\circ[\sigma])$, with
+$\eta_w(\alpha)=\psi_m(\alpha)/\psi_m(\alpha^w)$ and $[\sigma]$ the map $\alpha\mapsto\alpha^\sigma$.
+A bound for $\max|D_j|$ with primes as letters on the bases where flat parents occur is open.
+
+For the rest of the section the unit $u$ lies in
+the class of $1$ modulo $m$; by Proposition~\ref{prop:anys} the class of $-1$ has the same column
 values up to sign. Let $w$ be the inverse of $u$ modulo $M$, $0<w<M$, so $w\equiv1\pmod m$, and let
 \[
   d=w\bmod s,\qquad 0<d<s .
@@ -10,16 +54,24 @@ values up to sign. Let $w$ be the inverse of $u$ modulo $M$, $0<w<M$, so $w\equi
 For every prime $t\equiv u\pmod M$ we have $d=t^{-1}\bmod s$: this is the angle of the wraps
 section of \cite{QNF}. For an integer $J$ write $C(J)=\sum_ib_ic_M(J-i)$; by
 Corollary~\ref{cor:slice} this is the column $C_j(M,u)$ with $J=wj$, so $\max_J|C(J)|$ is the
-largest column. Lemma T5 on these classes is the statement $\varphi(M)<\max_J|C(J)|$.
+largest column. Lemma T5 on these classes is the statement $\varphi(M)<\max_J|C(J)|$, and
+for $\sigma\ne\pm1$ this is its form for the bases $ms$ that are not towers.
 
 Write $a_e$ for the coefficients of $\Phi_m$, and $h_z$, $0\le z<m$, for the coefficients of the
 polynomial $H=(1-x^m)/\Phi_m$ of degree $m-g$, padded with zeros to length $m$; so
 $1/\Phi_m=\sum_{i\ge0}h_{i\bmod m}x^i$. Put
 \[
   P(\nu)=\sum_{z=0}^{m-1}h_z\,c_m(\nu-z),\qquad
-  \Gamma_\nu(y)=\sum_{z=0}^{y-1}\Bigl(h_z\,c_m(\nu-z)-\frac{P(\nu)}m\Bigr)\quad(0\le y<m),
+  \Gamma_\nu(y)=\sum_{k=0}^{n-1}\Bigl(h_{\sigma k}\,c_m(\nu-\sigma k)-\frac{P(\nu)}m\Bigr),
+  \qquad n=\sigma^{-1}y\bmod m,
 \]
-and extend $\Gamma_\nu$ to all integers $y$ with period $m$ (the sum over a full period is zero).
+with indices of $h$ read modulo $m$. So $\Gamma_\nu$ has period $m$ (the sum over a full period is
+zero), and for every $y$
+\begin{equation}\label{eq:Gstep}
+  \Gamma_\nu(y+\sigma)-\Gamma_\nu(y)=h_y\,c_m(\nu-y)-\frac{P(\nu)}m .
+\end{equation}
+The table $\Gamma$ depends on $\sigma$. For $\sigma=1$ it is a plain partial sum, and for $\sigma=-1$
+it is minus that partial sum taken through $y+1$.
 Everything in this section is proved on paper and checked numerically
 (\texttt{code/tower\_slice.py}, output in \texttt{code/tower\_slice.txt}); none of it is in Lean.
 
@@ -46,7 +98,7 @@ Let $J$ be an integer, $c=J\bmod s$, $\mu=J\bmod m$, and $\rho_e=(c-de)\bmod s$ 
 $0\le e\le g$. Then
 \[
   \frac{C(J)}s=-\sum_{e=0}^{g}a_e\Bigl(\frac{\rho_e}{s}\,\frac{P(\mu-e)}m
-   +\varepsilon\,\Gamma_{\mu-e}\bigl(\rho_e+\tfrac{1-\varepsilon}2\bigr)\Bigr).
+   +\Gamma_{\mu-e}(\rho_e)\Bigr).
 \]
 \end{theorem}
 
@@ -60,24 +112,24 @@ $i\ge0$, as $w\equiv1$. For $gw\le i$ all $e$ take part and $b_i=0$ by
 Lemma~\ref{lem:slicesums}(d).
 
 \emph{Splitting off $s$.} $c_M=c_mc_s$ and $c_s(a)=s[s\mid a]-1$. As in the proof of
-Corollary~\ref{cor:slice}, $\sum_ib_ic_m(J-i)=\sum_\alpha\alpha^JB_w(\alpha^{-1})=w\,c_m(J)$,
+Corollary~\ref{cor:slice} (Proposition~\ref{prop:anys}), $\sum_ib_ic_m(J-i)=\sum_\alpha\alpha^JB_w(\alpha^{-1})=w\,c_m(J)$,
 because $B_w(\alpha)=w$ on $\mu_m^*$. Hence
 \[
   C(J)=s\sum_{i\equiv J\ (s)}b_i\,c_m(J-i)-w\,c_m(\mu).
 \]
 
 \emph{The progression.} Write $J=c+s\lambda$ and $i=c+s\ell$ with $\ell\ge0$. Then $J-i\equiv
-\varepsilon(\lambda-\ell)$ and $i\equiv c+\varepsilon\ell\pmod m$; $c_m$ is even. The index $e$
+\sigma(\lambda-\ell)$ and $i\equiv c+\sigma\ell\pmod m$, and $c_m(\sigma a)=c_m(a)$. The index $e$
 takes part in $b_i$ when $\ell_e\le\ell$, where $\ell_e=\lceil(we-c)/s\rceil$, and $0\le\ell_e$ because $0\le c<s$.
-Choose $L$ with $gw\le c+sL$. With $f_e(\ell)=h_{(c+\varepsilon\ell-e)\bmod m}\,c_m(\lambda-\ell)$,
+Choose $L$ with $gw\le c+sL$. With $f_e(\ell)=h_{(c+\sigma\ell-e)\bmod m}\,c_m(\lambda-\ell)$,
 \[
   \frac{C(J)}s=\sum_ea_e\sum_{\ell=\ell_e}^{L-1}f_e(\ell)-\frac ws\,c_m(\mu).
 \]
-Each $f_e$ has period $m$. Substituting $z=c+\varepsilon\ell-e$ gives
+Each $f_e$ has period $m$. Substituting $z=c+\sigma\ell-e$ gives
 $c_m(\lambda-\ell)=c_m(\mu-e-z)$, so the sum of $f_e$ over a period is $P(\mu-e)$. Put
 $S_e(x)=\sum_{\ell<x}f_e(\ell)-xP(\mu-e)/m$, which has period $m$ in $x$. Then
 $\sum_{\ell_e}^{L-1}f_e=(L-\ell_e)P(\mu-e)/m+S_e(L)-S_e(\ell_e)$. The terms in $L$ cancel:
-$\sum_ea_eP(\mu-e)=0$, and $\sum_ea_eS_e(L)=\sum_{\ell<L}c_m(\lambda-\ell)\sum_ea_eh_{c+\varepsilon\ell-e}=0$
+$\sum_ea_eP(\mu-e)=0$, and $\sum_ea_eS_e(L)=\sum_{\ell<L}c_m(\lambda-\ell)\sum_ea_eh_{c+\sigma\ell-e}=0$
 by Lemma~\ref{lem:slicesums}(b) and (d).
 
 Now $s\ell_e=we-c+\rho_e$ with $\rho_e=(c-we)\bmod s=(c-de)\bmod s$. The part
@@ -86,11 +138,11 @@ cancels the last term. What is left is
 $-\sum_ea_e\bigl(\tfrac{\rho_e}sP(\mu-e)/m+S_e(\ell_e)\bigr)$.
 
 \emph{The partial sums.} Reducing $s\ell_e=we-c+\rho_e$ modulo $m$ gives
-$\varepsilon\ell_e\equiv e-c+\rho_e$. For $\varepsilon=1$, $z$ runs from $c-e$ up to $\rho_e-1$,
-so $S_e(\ell_e)=\Gamma_{\mu-e}(\rho_e)-\Gamma_{\mu-e}(c-e)$. For $\varepsilon=-1$, $z$ runs from
-$c-e$ down to $\rho_e+1$, so $S_e(\ell_e)=\Gamma_{\mu-e}(c-e+1)-\Gamma_{\mu-e}(\rho_e+1)$. The terms
-$\sum_ea_e\Gamma_{\mu-e}(c-e+\delta)$ vanish for every fixed $\delta$. Their difference in $c$ is
-$c_m(\mu-c-\delta)\sum_ea_eh_{c+\delta-e}=0$ by (d), so they do not depend on $c$. Their average
+$\sigma\ell_e\equiv e-c+\rho_e$. So $z$ runs in steps $\sigma$ from $c-e$ to the step before
+$\rho_e$, and by \eqref{eq:Gstep} $S_e(\ell_e)=\Gamma_{\mu-e}(\rho_e)-\Gamma_{\mu-e}(c-e)$. The term
+$\sum_ea_e\Gamma_{\mu-e}(c-e)$ vanishes. By \eqref{eq:Gstep} its change from $c$ to $c+\sigma$ is
+$c_m(\mu-c)\sum_ea_eh_{c-e}=0$ by (d), and $\sigma$ generates $\mathbb Z/m$, so it does not depend
+on $c$. Their average
 over $c$ is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which is zero by (b).
 \end{proof}
 
@@ -98,7 +150,7 @@ over $c$ is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which is zero 
 Put $k_e=\lfloor(c-de)/s\rfloor$, $c_0=c\bmod m$, $d_0=d\bmod m$. Then
 \[
   \frac{C(J)}s=-\frac ds\,c_m(\mu)+\sum_ea_e\Bigl(k_e\frac{P(\mu-e)}m
-  -\varepsilon\,\Gamma_{\mu-e}\bigl(c_0-ed_0-\varepsilon k_e+\tfrac{1-\varepsilon}2\bigr)\Bigr).
+  -\Gamma_{\mu-e}\bigl(c_0-ed_0-\sigma k_e\bigr)\Bigr).
 \]
 The exponents $k_e\in\{0,-1,\dots\}$ depend only on $c/s$ and $d/s$, through the order of the
 points $\{-ed/s\}$ in the circle. So for fixed $m$ the ratio $\max_J|C(J)|/\varphi(M)$ is a function
@@ -108,7 +160,7 @@ $d/s$, up to the condition that the residues $c_0$ are reached within the arc of
 \end{corollary}
 
 \begin{proof}
-Substitute $\rho_e=c-de-sk_e$, so $\rho_e\equiv c_0-ed_0-\varepsilon k_e\pmod m$. The part
+Substitute $\rho_e=c-de-sk_e$, so $\rho_e\equiv c_0-ed_0-\sigma k_e\pmod m$. The part
 $-\sum_ea_e(c-de)P(\mu-e)/(sm)$ is $-\tfrac ds\,c_m(\mu)$ by Lemma~\ref{lem:slicesums}(b), (c).
 \end{proof}
 
@@ -123,38 +175,37 @@ Put
   W(c_0,\mu)=\sum_ea_e\Gamma_{\mu-e}(c_0-ed_0),\qquad
   R_j(c_0,\mu)=\sum_{j<e\le g}a_e\,h_{(c_0-ed_0)\bmod m}\,c_m\bigl(\mu-c_0+(d_0-1)e\bigr).
 \]
-Both depend on $d_0$; $W$ takes integer values (the fractional parts add up to
-$d_0c_m(\mu)$ by Lemma~\ref{lem:slicesums}(c)). By the definition of $\Gamma$,
+Both depend on $d_0$; $W$ takes integer values: its fractional part is $-\sum_ea_en_eP(\mu-e)/m$ with
+$n_e\equiv\sigma^{-1}(c_0-ed_0)\pmod m$, and that sum is
+$\equiv\sigma^{-1}d_0\,m\,c_m(\mu)\equiv0\pmod m$ by Lemma~\ref{lem:slicesums}(b), (c). By \eqref{eq:Gstep},
 \begin{equation}\label{eq:Wstep}
-  W(c_0+1,\mu)-W(c_0,\mu)=R_{-1}(c_0,\mu).
+  W(c_0+\sigma,\mu)-W(c_0,\mu)=R_{-1}(c_0,\mu).
 \end{equation}
 
 \begin{corollary}[windows]\label{cor:windows}
 Suppose $gd<s$. For $0\le j\le g$ and $jd\le c<\min((j+1)d,s)$,
 \[
-  \frac{C(J)}s=-\frac ds\,c_m(\mu)-R_j(c_0,\mu)+
-  \begin{cases}-W(c_0,\mu)&\varepsilon=1,\\ \phantom{-}W(c_0+1,\mu)&\varepsilon=-1.\end{cases}
+  \frac{C(J)}s=-\frac ds\,c_m(\mu)-W(c_0,\mu)-R_j(c_0,\mu).
 \]
 \end{corollary}
 
 \begin{proof}
 In this window $k_e=0$ for $e\le j$ and $k_e=-1$ for $j<e\le g$, because $-s<c-gd$. Put these
-exponents into Corollary~\ref{cor:patterns}. Each $e$ with $j<e$ moves the argument of $\Gamma$ by one, and
-$\Gamma_\nu(y+1)-\Gamma_\nu(y)=h_yc_m(\nu-y)-P(\nu)/m$ turns that move into the $e$-th term of
-$R_j$ and cancels $k_eP/m$.
+exponents into Corollary~\ref{cor:patterns}. Each $e$ with $j<e$ moves the argument of $\Gamma$ by
+$\sigma$, and \eqref{eq:Gstep} turns that move into the $e$-th term of $R_j$ and cancels $k_eP/m$.
 \end{proof}
 
-For fixed $\mu$, as $c_0$ runs through a period and $j$ runs from $g$ down to $-1$, the values
+For fixed $\mu$, as $c_0$ runs through a period in steps $\sigma$ and $j$ runs from $g$ down to $-1$, the values
 $W+R_j$ form a closed walk, by \eqref{eq:Wstep}. Its steps are the terms of $R_{-1}$. The term $e$
 is a step of size $|a_eh|\,g$ exactly when $\mu\equiv c_0-(d_0-1)e\pmod m$, and is smaller
-otherwise. Window $g$, that is $gd\le c<s$, is the bare table: $C(J)/s=-\tfrac ds c_m(\mu)\mp W$.
+otherwise. Window $g$, that is $gd\le c<s$, is the bare table: $C(J)/s=-\tfrac ds c_m(\mu)-W$.
 
 \begin{theorem}\label{thm:idempotent}
 $W$ vanishes identically if and only if $d_0$ is $0$ or $1$ modulo every prime factor of $m$.
 \end{theorem}
 
 \begin{proof}
-By \eqref{eq:Wstep}, $W(c_0+1,\mu)-W(c_0,\mu)=\sum_\alpha\alpha^{\mu-c_0}X_\alpha(c_0)$. Here
+By \eqref{eq:Wstep}, $W(c_0+\sigma,\mu)-W(c_0,\mu)=\sum_\alpha\alpha^{\mu-c_0}X_\alpha(c_0)$. Here
 $X_\alpha(c_0)$ is the coefficient of $x^{c_0}$ in $H(x)\,\Phi_m(\alpha^{d_0-1}x^{d_0})$ modulo
 $x^m-1$. The characters $\mu\mapsto\alpha^\mu$, $\alpha\in\mu_m^*$, are linearly independent.
 So the difference vanishes for all $c_0,\mu$ if and only if every $X_\alpha$ vanishes, that is,
@@ -164,7 +215,8 @@ $m$-th root for all primitive $\alpha,\zeta$. Look at the component at one prime
 $d_0\equiv0$, the component is $\alpha_\ell^{-1}$; if $d_0\equiv1$, it is $\zeta_\ell$; both are
 $\ne1$. Otherwise $d_0$ and $d_0-1$ are units modulo $\ell$, and
 $\zeta_\ell=\alpha_\ell^{-(d_0-1)/d_0}$ is primitive and makes the component $1$. So the difference
-vanishes identically exactly at the idempotent residues. There $W$ does not depend on $c_0$, so it
+vanishes identically exactly at the idempotent residues. There $W$ does not change under steps $\sigma$,
+which generate $\mathbb Z/m$, so it does not depend on $c_0$ and
 equals its average over $c_0$, which is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which
 is zero by Lemma~\ref{lem:slicesums}(b). At the other residues the difference is not identically
 zero, so neither is $W$.
@@ -173,7 +225,7 @@ zero, so neither is $W$.
 So at a small angle the bare table is blind exactly on the $2^k$ idempotent residues, $k$ the number
 of prime factors of $m$. There the windows below $gd$ take over. For idempotent $d_0$,
 \eqref{eq:Wstep} gives $R_{-1}=0$, so $R_0(c_0,\mu)=-h_{c_0}c_m(\mu-c_0)$, and in the window
-$0\le c<d$, for both signs $\varepsilon$,
+$0\le c<d$, for every $\sigma$,
 \begin{equation}\label{eq:window0}
   \frac{C(J)}s=h_{c_0}\,c_m(\mu-c_0)-\frac ds\,c_m(\mu).
 \end{equation}
@@ -196,15 +248,15 @@ $c_m(y)=c_p(y)c_q(y)c_r(y)=(-1)(-1)(-1)$, because $p\nmid kr$ ($k<p$), $q\nmid y
 \end{proof}
 
 \begin{theorem}\label{thm:idemcols}
-Let $p<q<r$ be odd primes with $(p-1)(q-1)<r$, $m=pqr$, $g=\varphi(m)$, and let $s$ be a prime with
-$s\equiv\pm1\pmod m$. Let $u\equiv\pm1\pmod m$ be a unit modulo $ms$, and let $d=u^{-1}\bmod s$. Suppose
+Let $p<q<r$ be odd primes with $(p-1)(q-1)<r$, $m=pqr$, $g=\varphi(m)$, and let $s$ be any prime
+with $s\nmid m$. Let $u\equiv\pm1\pmod m$ be a unit modulo $ms$, and let $d=u^{-1}\bmod s$. Suppose
 $d\bmod m$ is $0$ or $1$ modulo each of $p,q,r$, $gd<s$, and $y<d$ for the $y$ of
 Lemma~\ref{lem:signwitness} (for instance $2r+p<d$). Then $\varphi(ms)<\max_j|C_j(ms,u)|$, so
 $\Phi_{pqrst}$ is not flat for every prime $ms<t$ with $t\equiv u\pmod{ms}$.
 \end{theorem}
 
 \begin{proof}
-By Corollary~\ref{cor:slice} take $u\equiv1$. Choose $J$ with $J\bmod s=y$ and $J\bmod m=y$. Then
+By Proposition~\ref{prop:anys} take $u\equiv1$. Choose $J$ with $J\bmod s=y$ and $J\bmod m=y$. Then
 $c=y<d$ lies in the window $j=0$, and \eqref{eq:window0} gives
 $C(J)=gs\,h_y-d\,c_m(y)=gs+d$. This exceeds $g(s-1)=\varphi(ms)$. The last claim is
 Corollary~\ref{cor:columns}.
@@ -217,7 +269,7 @@ other idempotent residues at a small angle, with $p=3$ allowed, for $pqrs<t$. Th
 $w=d$ is the isolated regime $g(w-1)<s$ of Section~\ref{sec:towercolumns}.
 
 \begin{proposition}[aligned pairs]\label{prop:pairs}
-Suppose $gd+m\le s$ and $m\le d$, and let $\varepsilon=1$. For $0\le j\le g$ and a residue $c_0$ put
+Suppose $gd+m\le s$ and $m\le d$. For $0\le j\le g$ and a residue $c_0$ put
 $\mu_j=c_0-(d_0-1)j$, $w_j=a_jh_{(c_0-jd_0)\bmod m}$ and
 \[
   N_j(c_0)=W(c_0,\mu_j)+R_j(c_0,\mu_j)+\tfrac12w_jg .
@@ -228,7 +280,7 @@ particular when the mean of $N_j(c_0)^2$ over the pairs with $w_j\ne0$ exceeds $
 
 \begin{proof}
 The windows $j$ and $j-1$ contain every residue $c_0$, since they have length $d$ and $m\le d$. Here
-window $-1$ means window $g$ at $c_0+1$: by \eqref{eq:Wstep}, $-W(c_0,\mu)-R_{-1}(c_0,\mu)=-W(c_0+1,\mu)$,
+window $-1$ means window $g$ at $c_0+\sigma$: by \eqref{eq:Wstep}, $-W(c_0,\mu)-R_{-1}(c_0,\mu)=-W(c_0+\sigma,\mu)$,
 and window $g$ has length $s-gd$, at least $m$. By Corollary~\ref{cor:windows} the two values at
 $\mu=\mu_j$ are $V_j$ and $V_{j-1}=V_j-w_jg$, because the term $e=j$ of $R_{j-1}$ has $c_m(0)=g$.
 Their midpoint is $-N_j(c_0)-\tfrac dsc_m(\mu_j)$. So the larger of $|V_j|$ and $|V_{j-1}|$ is at
@@ -237,8 +289,7 @@ $g/2<|N_j(c_0)|$ gives $g/2+1\le|N_j(c_0)|$. With $dg<s$ the larger value is abo
 $gs<|C(J)|$ at that column.
 \end{proof}
 
-The same holds for $\varepsilon=-1$, with $W(c_0,\cdot)$ replaced by $-W(c_0+1,\cdot)$ and window $-1$ by
-window $g$ at $c_0-1$. For $\varepsilon=1$ the computed weighted sum
+For $\sigma=1$ the computed weighted sum
 $\sum w_jN_j(c_0)$ over all pairs is zero for every $d_0$ (bases $105$ and $165$): the midpoints
 are balanced, and only their spread can decide. On $m=105,165,195,231$, the mean of $N^2$ divided
 by $g^2/4$ is at least $1.49$, $1.21$, $1.20$, $1.25$ at the residues that are not idempotent. At
@@ -251,8 +302,8 @@ idempotent at.
 For the residues that are not idempotent, the bare table must satisfy $g+1\le\max|W|$ for
 Corollary~\ref{cor:windows} to give a strict column at a small angle. On $m=105,165,195,231$ the least
 $\max|W|$ over those residues is $1.52g$, $1.33g$, $1.43g$, $1.52g$. The script checks
-Theorem~\ref{thm:progression} against the direct convolution on six bases, and
-Theorem~\ref{thm:idempotent} on these four. It also checks Corollary~\ref{cor:windows} in the
+Theorem~\ref{thm:progression} against the direct convolution on ten bases, four of them with
+$\sigma\ne\pm1$, and Theorem~\ref{thm:idempotent} on these four (and for three values of $\sigma$ on $105$). It also checks Corollary~\ref{cor:windows} in the
 windows $j=0$ and $j=g$ on columns computed as traces. This is evidence, not a proof.
 \end{remark}
 
