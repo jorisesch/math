@@ -14,8 +14,8 @@ and the *column sum* is `C_j(M, u) = ∑_{k < φ(M)} V_k(j)`.
   is a coefficient of `Φ_{Mt}`; so a flat `Φ_{Mt}` has `|C_j(M, u)| ≤ φ(M)` (`col_le_of_flat`).
 * `transform_col`: at an `M`-th root of unity `ω` the transform `∑_j C_j ω^j` is
   `M ψ_M(ω) / ψ_M(ω^u)` when `ω` is primitive and `0` otherwise.
-* `lift_identity` (Ada Crumb, Café Galois; proof by a model of OpenAI and a Claude thread on
-  paper): for a prime `s ≡ ±1 (mod m)`, `u w ≡ 1 (mod m s)` and
+* `lift_identity` (a model of OpenAI; proof on paper by a model of OpenAI, checked by a
+  Claude thread): for a prime `s ≡ ±1 (mod m)`, `u w ≡ 1 (mod m s)` and
   `Φ_m(X^w) = Φ_m(X) B(X)`, the column sums of `m s` are
   `C_j(ms, u) = s ∑_i b_i C_{(wj - i)/(ws)}(m, u) - w c_m(wj - τ)` with a Ramanujan sum `c_m`.
 * `lift`: if `g w < s` (`g = φ(m)`) and `K g < |C_k(m, u)|`, then
@@ -567,7 +567,7 @@ lemma prim_of_pow {m s : ℕ} (hs : s.Prime) {ω : ℂ} (h : IsPrimitiveRoot (ω
       rw [← hord, Nat.div_mul_cancel hsd]
     rw [← this]; exact IsPrimitiveRoot.orderOf ω
 
-/-- **The lift identity** (Ada Crumb). For a prime `s ≡ ±1 (mod m)`, `u w ≡ 1 (mod m s)` and
+/-- **The lift identity** (a model of OpenAI). For a prime `s ≡ ±1 (mod m)`, `u w ≡ 1 (mod m s)` and
 `Φ_m(X^w) = Φ_m(X) B(X)`,
 `C_j(ms, u) = s ∑_i b_i C_{(wj - i)/(ws)}(m, u) - w c_m(wj - τ)`,
 with `τ = 0` for `s ≡ 1` and `τ = (w - 1) φ(m)` for `s ≡ -1`. -/
@@ -712,7 +712,7 @@ lemma cyclotomic_dvd_expand {m : ℕ} (w : ℕ) (hcop : Nat.Coprime w m) (hw : 0
 
 /-! ### The lift -/
 
-/-- **The lift** (Ada Crumb; with `g w < s` in place of `g (w + 1) < 2 s`). For a prime
+/-- **The lift** (a model of OpenAI; with `g w < s` in place of `g (w + 1) < 2 s`). For a prime
 `s ≡ ±1 (mod m)`, `u w ≡ 1 (mod m s)` with `g w < s` (`g = φ(m)`): if `K g < |C_k(m, u)|`, then
 `K φ(m s) < |C_j(m s, u)|` for some `j`. -/
 theorem lift {m s u w : ℕ} [NeZero m] [NeZero (m * s)] (hm : 2 ≤ m) (hs : s.Prime)
