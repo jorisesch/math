@@ -1381,6 +1381,62 @@ $(5,211)$ (evidence). For $r\equiv-\rho$ with $(p-1)\rho\le q$ the same construc
 $J=mp+1$, $m$ least with $q<(mp-1)\rho$, $B=mp\rho$, works in most cases, but some middle term
 can fall in $(L,L+p)$ (for example $(5,211)$, $\rho=6$); that case is open.
 
+**Theorem 4A.4m (paper, small residues).** Same assumptions as Theorem 4A.4k. Then
+$3\le A(pqrs)$ in each of these cases:
+
+- (Q) $r\equiv\rho$, $2\le\rho<p$, $\rho\not\equiv-q,-2q\pmod p$, $p(\rho+1)<q$;
+- (R) $q\equiv-1\pmod p$, $r\equiv-\rho$, $3\le\rho\le p-1$, $p\rho<q$;
+- (±2) $q\equiv-1\pmod p$, $r\equiv\pm2$, $2p<q$;
+- (N) $r\equiv-\rho$ with $\rho\equiv q\pmod p$, $p\le\rho$, $(p-1)\rho\le q$: let $m$ be least with
+  $q<(mp-1)\rho$ and $a=(mp-1)\rho-q$; this case is proved when $a$ and $(p-1)\rho$ lie in
+  different blocks $[kp,kp+p)$.
+
+So for $q\equiv-1\pmod p$ and $p(p+1)<q$ the lower half of A2′(a) is proved for every $\rho\ne\pm1$,
+up to the block condition in (N). (Theorems 4A.4k, 4A.4l and (Q), (R), (±2) cover all other
+$\rho$; for $q \equiv -1$ the residues left by 4A.4k are $\rho\equiv-1$ and $\rho<p$.)
+
+*Proof.* Formula (1) and `Base.exists_coeff_eq` as before. For $q\equiv-1$ we use the rule: for
+$y=kq+t$, $0\le t<q$, $k<p$, $y\in S$ iff $(k-t)\bmod p\le k$.
+
+(Q) $J=p+1$, $T=p+1$, branch $I<L$. Then $F_{J-1}(T)=F_p(p+1)=\chi(p+1)-\chi(p)+\chi(1)=1$ and
+$\chi(T-J)=\chi(0)=1$, so $V=F_I(B)-S_{p,L}(B+\rho)$, with
+$S_{p,L}(y)=F_L(y+p\rho)-F_L(y+(p-1)\rho)+F_L(y)$. Put $x=2q-(p-1)\rho$, $B=2q-p\rho$. The window
+$(x-p,x)$ lies in $[q+\rho,\,2q-p]$ (as $p(\rho+1)<q$). It misses only the class of $x$, which is
+$2q+\rho$, so it contains an $L\in S$ (class $0$ or $q$). Since $x-p$ is in the class
+$2q+\rho\notin\{0,q\}$, $x-p\notin S$. Then $F_L(x)=B(L)-B(x-p)-[x-q\in q\mathbb N]=1$,
+$F_L(2q)=0-S_L(q)=-1$, and $F_L(2q+\rho)=-[q+\rho\in q\mathbb N]=0$, so
+$S_{p,L}(B+\rho)=0+1+1=2$. With $I=p\lfloor(q-p\rho)/p\rfloor\ge p$:
+$F_I(B)=0-(B(I)-B(q-p\rho-p))=-1$, and $I<q\le L$. So $V=-3$.
+
+(R) $J=p$, $T=p+1$, step $-\rho$, branch $L\le I$: $F_p(p+1)=1$, $\chi(1)=1$,
+$V=F_I(B)-S_{p,L}(B)$ with $S_{p,L}(B)=F_L(B-p\rho)-F_L(B-(p-1)\rho)+F_L(B)$. Put $k=p-\rho$,
+$L=kq+(p-1)(\rho-1)$, $B=L+q+p-1=(k+1)q+(p-1)\rho$. By the rule $L\notin S$ (index $p-1$) and
+$L-1\in S$ (index $0$). Then $F_L(B-(p-1)\rho)=F_L((k+1)q)=-1$,
+$F_L(B-p\rho)=F_L((k+1)q-\rho)=0$ (both use $p\rho<q$), and
+$F_L(B)=-(B(L)-B(L-1))=1$: $S_{p,L}(B)=2$. Also $B-p\in S$ (index 1), and the window
+$(B-p,B)$ contains numbers of every index in $\{0,2,3,\dots,p-1\}$, so for $3\le\rho$ one, $I$,
+has index above $k+1$ and is not in $S$. Then $F_I(B)=B(I)-B(B-p)=-1$ and $V=-3$.
+
+(±2) $J=p+1$, $T=2p$ ($F_J(2p)=-1$, $\chi(p-1)=1$), branch $L\le I$, $L=(p-2)q+p-1\notin S$, with
+$(p-2)q+p-2\in S$. For $r\equiv2$ take $B=(p-1)q-2$, $I=g-1$; the four arguments
+$B+(p+1)2$, $B+2p$, $B+2$, $B$ are $(p-1)q+2p$, $(p-1)q+2p-2$, $(p-1)q$, $(p-1)q-2$, with
+$F_L$ equal to $0,1,-1,0$, so $S=-2$; and $F_{g-1}(B)=B(g-1)-B(B-p)=-1$ ($B-p\in S$ by the
+rule). So $V=1+2=3$. For $r\equiv-2$ take $B=(p-1)q+2p$, $I=L+p$: the same four arguments
+appear in reverse order, $S=2$, and $F_I(B)=-(B(I)-B((p-2)q+p))=1$ as $I\notin S$. So $V=-3$.
+
+(N) $J=mp+1$, $T=(m+1)p$, step $-\rho$, $B=c=mp\rho$, $L$ the multiple of $p$ in $(a-p,a)$, $I$ the
+multiple of $p$ in $(c-q-p,c-q)$, branch $L\le I$, as in the case $m=1$ of Theorem 4A.4l. The
+arguments are $(i-1)\rho$, $i\le J$, so
+$S=F_L(-\rho)-F_L(0)+\sum_{1\le l\le m}\bigl(F_L((lp-1)\rho)-F_L(lp\rho)\bigr)$; the terms
+$-\rho$, $0$ and $l=m$ give $0-1-1-0$ exactly as there. A middle argument $y=j\rho$
+($l<m$) has $y-q<L$, so it can be nonzero only if $y\in(L,L+p)$ and $y-p\notin S$. Since
+$L+p\le a+p\le p\rho+p\le(p+1)\rho$, this needs $j\in\{p-1,p\}$; $p\rho-p\in S$, and
+$(p-1)\rho\in(L,L+p)$ is excluded by the block condition. So $S=-2$, $F_I(c)=-1$, $V=3$. ∎
+
+The witnesses were checked against formula (1) on the pairs used above (evidence). In (N) the
+block condition fails, for example, when $(m-1)p\rho=q+1$, such as $(5,89)$ with $\rho=9$; that
+case is open.
+
 **What the counterexample on main shows.** The exact example $(5,19,7411,5595691)$ in
 [a2-counterexample.md](a2-counterexample.md) has $q\equiv-1\pmod p$, $r\equiv1\pmod{pq}$:
 precisely the case Theorems 4A.4g and 4A.4j leave out, and its family certificate gives
@@ -1394,6 +1450,8 @@ the height is at least 3 for $r\equiv1$ when $q\not\equiv-1$ (Theorems 4A.4g, 4A
 $r\equiv-1$ outside one range of $q\bmod p$ (4A.4h, 4A.4i), on the windows (4A.4c, 4A.4d),
 and for every $\rho$ except $\pm\rho$ with $2\le\rho<q$, $\rho\equiv q\pmod p$ or $\rho\le q\bmod p$ (4A.4k),
 of which 4A.4l removes $+\rho$ for $\rho\equiv q$, $\rho\ge p$, and $-\rho$ for $\rho\equiv q$, $q<(p-1)\rho$.
+Theorem 4A.4m removes most of the rest; for $q\equiv-1\pmod p$ with $p(p+1)<q$ only $\rho=\pm1$ and the
+block exception of 4A.4m(N) remain.
 
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
@@ -1587,7 +1645,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged). Restated after the A2 counterexample: **Lean** `b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1), `case_two_B`, `case_one_B`, `flat_case_three_B` (Case III with B1, B2); the A2 theorems are kept as implications | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
+| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
