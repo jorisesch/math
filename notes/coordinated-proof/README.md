@@ -33,7 +33,8 @@ OpenAI (the A2 counterexample, [a2-counterexample.md](a2-counterexample.md)).
 - r ≡ ±1 mod pq: height at most 2 exactly when q ≡ −1 mod p (**Lean**,
   `Window.height_le_two_iff`, PR 94; this closes former Ask E).
 - every other ρ except the residues listed below: 3 ≤ A(pqrs) (paper, Theorem 4A.4k, PR 93, and
-  Theorem 4A.4l for ρ ≡ q mod p, PR 96).
+  Theorem 4A.4l for ρ ≡ q mod p, PR 96). Theorem 4A.4k is **Lean** for 5 ≤ p
+  (`Window.three_le_height_end`, EndResidues.lean).
 
 What remains inside the family (open): r ≡ −ρ mod pq with ρ ≡ q mod p and ρ ≤ q/(p−1); and
 r ≡ ±ρ mod pq with 2 ≤ ρ < p and ρ ≤ q mod p.
@@ -1306,7 +1307,7 @@ each giving $+1$; so the double sum is $-2$. Finally, with $I=q-p-1=(a-1)p\in S$
 gives $S_I(q-p)=B(I)-B(q-2p)=1-0$ and $S_I(2q-p)=0$, so $P_I(2q-p)=1$ and
 $V=-2-1=-3$, at row $k=(2q+1)r+(q-1)w+p-1$. ∎
 
-**Theorem 4A.4k (paper, all but the small residues).** Keep the assumptions of Theorem 4A.4c
+**Theorem 4A.4k (paper; Lean for $5\le p$, all but the small residues).** Keep the assumptions of Theorem 4A.4c
 on $w$, $r$, $s$ and write $\rho=r\bmod pq$, $\tau=q\bmod p$. Then $3\le A(pqrs)$ when $\rho$ or
 $pq-\rho$ lies in one of
 
@@ -1376,6 +1377,19 @@ $F_L(2q)=S_L(2q)-S_L(q)=0-1$ as $2q\ge L+p$, and $F_L(2q+\rho)=0-S_L(q+\rho)
 $c-p\notin S$ (if $c-p\ge q$ its class is $3q\notin\{0,q\}$; if $c-p<q$ it is not a multiple of
 $p$), and $(c-p,c)$ contains an $I\in S$ ($q$ if $c-p<q$, else the multiple of $p$), so
 $S_I(c)=1$, $S_I(c-q)=[q-\rho\in q\mathbb N]=0$ (as $c-q\le I$), and $F_I(c)=1$. ∎
+
+*Lean* ([EndResidues.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/EndResidues.lean),
+`Window.three_le_height_end`, standard axioms, primes free, $5\le p$). In Lean's prefix sums
+(length $L+1$, sign $-F_L$ of the text) the value at $J=2$, $T=q+p$ is
+$V_2=-F_{I+1}(x)-F_{L+1}(x+2\rho)+F_{L+1}(x+\rho)$ (`Base.exists_coeff_V2`, any $L,I\le g-1$).
+The mirror is proved once for $V_2$ (`V2_neg`), so every family holds for $r\equiv\rho$ and for
+$r\equiv-\rho$, in (X) for all of $q<pq-\rho<g$ (not only from $q+p$). The membership facts come
+from two lemmas: rule M1 by classes mod $p$ (`Bv_zero_of_cls`, `Bv_one_of_cls`) and rule M3
+(`exists_gap`, with `Bv_frob`: $g-1\notin S$). The witnesses are those of the proof above, with two
+simplifications: in (Z) the column is $L=q+\rho-1$, or $q+\rho-2$ when $p\mid\rho-1$ (no
+condition $j\le q-p$ is needed, as $2q-p\notin S$); in (Y) the row is read through the
+symmetry at $I'=q$ ($\rho\le p$) or the multiple of $p$ in $[q+\rho-p,q+\rho)$. Values:
+(X) $V_2=-3$, (Y), (Z) $V_2=3$.
 
 So after Theorem 4A.4k the lower half of A2′(a) is open only for $\pm\rho$ with $2\le\rho<q$ and
 $\rho\equiv q\pmod p$ or $\rho\le q\bmod p$, plus the parts of $\rho=\pm1$ left by 4A.4g–j.
@@ -1754,7 +1768,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged). Restated after the A2 counterexample: **Lean** `b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1), `case_two_B`, `case_one_B`, `flat_case_three_B` (Case III with B1, B2); the A2 theorems are kept as implications | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
+| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p; **Lean** for 5 ≤ p, `Window.three_le_height_end`): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
