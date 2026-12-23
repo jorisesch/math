@@ -77,6 +77,8 @@ notes/
                                    closed forms and a reduction of the other three (and code/ check)
   moments/                         note on moments along a residue class (and code/ checks)
   inverse-gap/                     small inverses and four-prime flatness (paper only)
+  coordinated-proof/               attempted coordinated proof of Elder's five-prime conjecture:
+                                   the spine, the open lemmas, routes and the ledger
   literature/                      what the literature says: notes on papers read, and a report
                                    on published bounds for four primes
 .github/workflows/lean.yml         CI that builds the Lean project
