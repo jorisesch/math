@@ -69,7 +69,7 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 | R0 | the spine | Lean reduction with the lemmas as hypotheses | Lean (PR 72, merged) |
 | R1 | A2 | large ratio height of u mod r forces column energy above 4φ(m)² | **refuted** (paper, a model of OpenAI): for fixed 5 ≤ p < q there are infinitely many r and inverse classes u, w mod pqr with ratio height going to infinity and energy o(φ(pqr)²), namely w small against r, where E(u) = O(rw) |
 | R2 | A2 | explicit witnesses of size 3 for the classes energy cannot see | redesigned: first the classes u ≡ 1/w mod pqr with w ≡ 1 mod pq, where no column can certify height 3 |
-| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.4 for SignStrip and the first wrap. |
+| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.6 for SignStrip and the use of up to three positions after a wrap. |
 | R4 | T5 | lifting of column sums from base n to base ns | **promoted**, see §4 |
 | R5 | Case III, A2low | lone monomials below the thresholds | Lean (PR 72); thresholds on t alone (Spine.lean, `parent_of_big_t`); the box bound n!·∏deg f_k is at least D, so going lower needs a lone monomial that is not a box vertex |
 | R6 | A2 via P2→1 | a parent coefficient ±2 next to a flat child | started: one block of the child gives no contradiction (the forced pattern extends by an n-periodic correction), so a proof must use two blocks or the whole walk |
@@ -87,7 +87,7 @@ choose the test according to the information available about $t$.
 | --- | --- | --- |
 | $ms<t$ and $D<L_m(t)$ | R4, §§4–4.1 | Lift the lower column. The first overlap is a draft for review. |
 | $ms<t$ and $t\equiv y=\pm1\pmod m$ | The last argument in §4.1 | An exact column in a restricted range, even though $L_m(t)=D$. |
-| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.3 | A coefficient directly, including when $t<ms$. See §4.4 for the Lean handoff. |
+| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.6 | A coefficient directly, including when $t<ms$. For larger $r$ see the two-position bound in §4.5 and the support gap in §4.6. |
 
 **Keep the two inverses separate.** The column calculation uses $w=t^{-1}\bmod ms$.
 For the direct coefficient, first take $w_s=t^{-1}\bmod s$ in $[1,s)$.
@@ -368,7 +368,405 @@ In the first range $0\le\Delta<m$, only $j=1$ is possible. This restricts
 the extra terms to $(k+1)T\le\Delta$ and $(k+2)c\le\Delta$. The next step
 is to use the signs of $a_e a_c h_u h_{T-u}$ over that range to rule out
 the three values of $W$, or to find where this particular coefficient fails.
-A failure at one degree would leave other coefficients to check.
+Sections 4.5 and 4.6 use this second approach, changing the degree
+when a wrap is possible.
+
+### 4.5. Moving the coefficient when cancellation is possible (A4, R3, W2)
+
+**Paper draft for review**, a model of OpenAI. **Lean** verifies the arithmetic
+of the choice of positions and the isolation of the two terms, as detailed below.
+We can avoid computing $W$ in §4.4. A possible extra term at one degree tells
+us where to move the two reciprocal indices. At most three degrees suffice in
+the following ranges.
+
+**Claim.** Let $5\le p<q<r<s<t$ be primes, $m=pqr$, $s\equiv x$ and
+$t\equiv y\pmod m$ with $x,y\in\{1,-1\}$. Keep $\lambda=xU\bmod m$ from
+§4.3. Write
+
+$$
+n=p+q-1,\qquad g=(p-1)(q-1)=pq-n,\qquad G=g+p-1=(p-1)q.
+$$
+
+For $1\le k\le p-3$, either $\lambda\equiv-k$ or $\lambda\equiv 2+k\pmod m$
+gives a coefficient $2xy$ under **either** of the following hypotheses.
+
+| Positions used | Sufficient hypotheses |
+| --- | --- |
+| At most two | $2(k+2)G<r$ and $2(k+1)<(p-k-2)(q-k-2)$ |
+| At most three | $2n(k+2)G<r$ |
+
+There is no restriction on $U/s$ or on $t$ relative to $ms$. In particular,
+if $2n(p-1)G<r$, combining this with §§4.2–4.3 and the central cases
+cited there excludes the entire interval $3-p\le\lambda\le p-1$ modulo $m$.
+That is $2p-3$ inverse residues on the sign slice. The bound in §4.3 remains
+useful for smaller $r$. When $p$ and $q$ are close, §4.3 alone reaches about
+$p/2$ on each side, even as $r$ grows.
+
+**The positions.** Swap $s,t$ if necessary as in §4.3, so $\lambda=-k$.
+Keep $\beta,K,b,B$ from that construction. For $d\in\{0,1\}$ and
+$d\le a\le k+1$, take
+
+$$
+I=U+\begin{cases}E-ar&x=1,\\ ar&x=-1,\end{cases}
+\qquad
+J=\begin{cases}(a-d)r+b&y=1,\\ E-(a-d)r-b&y=-1,\end{cases}
+\qquad N_{a,d}=B+It+Js+Kst.
+$$
+
+Here $E=nr+g$, $D=g(r-1)$. We still have $U\le I\le U+E$,
+$0\le J\le E$ and $[t\le J+V]=\beta$. Indeed $t-V\equiv(k+2)y\pmod m$,
+$E<m-(k+2)$, and $k+2\le J$ for $y=1$. Thus §4.3 gives the same bounds
+on $e,c,z$ and the same two admissible triples. After reversal the weight
+is $xy\,a_e a_c h_P h_Q$, now with
+
+$$
+P=(n-a)r+g-k+ke+z,\qquad Q=(a-d)r+p+k-1-(k+1)e-c-z.
+$$
+
+We also need $\theta=U/s$ and $-2<z-\theta e<p-2$. The lower bound follows
+from $I<2s$. The upper bound follows from
+$z\le K-c+\theta e+(J-e\delta/s)/t$ and $J+D/s<t$.
+
+**Where extra terms can occur.** Put $F=\Phi_{pq}$. The identity
+
+$$
+H=F(X)(1-X^{qr})\sum_{i=0}^{p-1}X^{ir}
+$$
+
+splits the support into disjoint blocks since $g<r$. For $h_P h_Q\ne0$ write
+
+$$
+P=Lm+ir+u,\qquad Q=Mm+jr+v,
+$$
+
+where $i,j\in[0,p-1]\cup[q,n]$ and $0\le u,v\le g$. Here $0\le L$ since
+$0\le P$. Adding the equations gives
+
+$$
+h=n-d-i-j-(L+M)pq,\qquad e=hr+e_0,\qquad e_0=G-c-u-v.
+$$
+
+The integer $h$ denotes a block number, distinct from the sequence $h_i$.
+Now $1-g\le e_0\le G<r$ and $0\le e\le g(r-1)$ give $0\le h\le g-1$.
+Consequently $L+M=0$ or $-1$. In the latter case necessarily
+$d=1$, $i=j=n$ and $h=g-1$.
+
+Set $f=Lpq+i-n+a$, $\alpha=k+\theta$ and $\epsilon=(k+2)G/r$.
+The first block equation gives
+
+$$
+r(f-\alpha h)=g-k-u+\alpha e_0+z-\theta e,
+\qquad |f-\alpha h|<\epsilon<1/2 .
+$$
+
+Indeed $|g-k-u|\le g$, $|e_0|\le G$ and $|z-\theta e|<p-2$.
+All positions use the **same** $\alpha$. In particular $kh\le f\le(k+1)h$.
+For any two points with $f<f'$, we have $h<h'$ and
+$k(h'-h)\le f'-f$ by subtraction and integrality.
+
+First take $L+M=0$. Then $h+i+j+d=n$.
+
+* If $L=0$, then $kh\le f=a-d-j-h$, so $(k+1)h\le a-d$.
+  The only exception to $h=0$ is $a=k+1,d=0,h=1,f=k$.
+* If $1\le L$, then $L=1$. Indeed $f\le(k+1)n$ and
+
+$$
+Z=(k+1)n-g=(k+1)(k+2)-(p-k-2)(q-k-2)<pq,
+$$
+
+  while $2\le L$ would give $g+pq\le f$. Call the case $L=1$ a wrap.
+  It has $f=g+a+i$.
+
+For $L=h=0$ we have $f=0$, $i=n-a$, $j=a-d$. The first block has sign
+$-1$ and the second $+1$. The offsets are
+$u=g-k+ke+z$ and $v=p+k-1-(k+1)e-c-z$. The same edge argument as §4.3,
+using reciprocity of $F$ and $F_0=F_p=1,F_1=-1,F_2=\cdots=F_{p-1}=0$,
+leaves only
+
+| $(e,c,z)$ | $(u,v)$ | $-F_uF_v$ |
+| --- | --- | --- |
+| $(0,0,k-1)$ | $(g-1,p)$ | $1$ |
+| $(1,p-3,0)$ | $(g,1)$ | $1$ |
+
+Thus whenever the other cases are absent, the coefficient is exactly $2xy$.
+
+**Two positions.** Start at $(a,d)=(0,0)$. If there is a wrap, choose
+any such term, write $\ell=n-h=i+j$, and set $a=i+1$. From
+$g+i\le(k+1)h$ we have
+
+$$
+(k+1)\ell+i\le Z.
+$$
+
+The first row of the claim gives $Z<k(k+1)$, so $\ell<k$ and $a\le k$.
+At $(a,0)$ only a wrap could interfere. But any new wrap has
+$f'-f=1+i'$, forcing $h<h'$ and
+
+$$
+k\le k(h'-h)\le1+i'\le1+n-h'\le\ell<k .
+$$
+
+This contradiction proves the first row.
+
+**Three positions.** Under the second row $2n\epsilon<1$. Start in the
+same way. Since $Z\le(k+1)(k+2)-3$, we still have
+$\ell\le k+1$, $i\le k$, $q+1\le h$ and $a=i+1\le k+1$.
+Any two points in the strip with $0\le h,h'\le n$ satisfy
+
+$$
+|fh'-f'h|<(h+h')\epsilon<1
+$$
+
+when $0<h+h'$. Their determinant vanishes.
+
+At $(a,0)$ the unwrapped exception would require $i=k$ and the point
+$(1,k)$. The determinant with the initial point gives
+$g+k=kh\le k(n-k)$, impossible since $g+k-k(n-k)=(p-k-1)(q-k-1)$
+is positive.
+
+Consider a second wrap at $(a,d)$ for **either** $d$. We have
+
+$$
+k(h'-h)\le1+i'\le\ell-d\le k+1.
+$$
+
+Here $2\le k$, since $k=1$ gives $Z<0$ and no initial wrap.
+Thus $h'=h+1$. The determinant gives $g+i=(1+i')h$.
+If $1+i'<\ell$, then $1+i'=k$ and $\ell=k+1$, giving
+$i=-(p-k-1)(q-k-1)$, impossible. Hence
+
+$$
+d=0,\qquad k\le\ell\le k+1,\qquad g+i=\ell h,\qquad
+i=\ell-(p-\ell-1)(q-\ell-1).
+$$
+
+If a second wrap occurs at $(a,0)$, move to $(a,1)$. The preceding argument
+has already ruled out a wrap there. The only remaining possibility is
+$L+M=-1$, with $h'=g-1$ and $f'=Lpq+i+1$. The initial point gives
+$|\ell-\alpha|<\epsilon/h$, so
+
+$$
+|f'-\ell(g-1)|<\epsilon(1+(g-1)/h)<1
+$$
+
+by $q+1\le h$ and $g=(p-1)(q-1)$. Equality $f'=\ell(g-1)$ would imply
+
+$$
+(L-\ell+1)pq=n-\ell(\ell+1)-2i-1 .
+$$
+
+The right side lies strictly between $-pq$ and zero. Indeed put
+$u_1=p-\ell-1$, $u_2=q-\ell-1$. Then $1\le u_1$, $3\le u_2$,
+$u_1u_2=\ell-i\le\ell$, whence $3\le\ell$ and
+$n=2\ell+1+u_1+u_2\le3\ell+2$. This gives the upper bound. The lower
+bound follows from $i\le\ell$ and $(\ell+2)(\ell+4)\le pq$.
+This eliminates the last possibility and proves the second row.
+
+**Lean and open work.** In [SignStripBlocks.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripBlocks.lean)
+the namespace is `Quinary.SignStripBlocks`. The integer scales `R,S,B` are
+$rs,(ks+U)r,s(k+2)G$ respectively. This local `B` is the error bound
+after clearing denominators.
+
+* `twoPositions` and `threePositions` select a position free of all three
+  possible kinds of interference, encoded by `Risk`.
+* `blockPair` derives the block and offset conclusions at such a position
+  from the two decompositions and index bounds. It uses `bezoutError`,
+  `nearFromIndices`, `level` and `classify`.
+* `edges` isolates the two triples from the offset equations and edge zeros.
+  All four theorems use only `propext`, `Classical.choice` and `Quot.sound`.
+
+The cyclotomic support, construction of the finite sum and its evaluation
+from these lemmas still need formalization. The paper proof needs a second
+reader. Without $2n\epsilon<1$ the determinant can be nonzero. Section 4.6
+uses the gap between the blocks instead and lowers the bound for non-flatness.
+For $r\le g$ the binary blocks themselves can overlap. A4 also requires
+inverse residues beyond the interval treated here.
+
+### 4.6. Using the gap between the binary blocks (A4, R3, W2)
+
+**Paper draft for review**, a model of OpenAI. **Lean** checks the choice
+of positions and the block argument below. We can drop the factor $n$ in
+the three-position estimate of §4.5 at the price of allowing either sign
+of the witness.
+
+**Claim.** Use the primes, signs and notation of §4.5. For $1\le k\le p-3$,
+
+$$
+4(k+2)(p-1)q<r,\qquad
+\lambda\equiv-k\ \text{or}\ 2+k\pmod m
+\quad\Longrightarrow\quad
+\text{some coefficient of }\Phi_{mst}\text{ has absolute value }2.
+$$
+
+Thus $4(p-1)^2q<r$ suffices for the whole interval $3-p$ through $p-1$
+modulo $m$, using the earlier central cases for $0,1,2$. This is still
+conditional on $s,t\equiv\pm1\pmod m$, with signs chosen independently.
+
+**Positions and possible extra terms.** Write $(a,b')$ for the two
+displacements in blocks, so $b'=a-d$ in §4.5. Keep the constant $b$
+in $J$ unchanged. Allow $0\le b'\le a\le n$, with $a\le p-1$ or $q\le a$.
+Take $b'\le k$, except that $(q+k-1,k+1)$ is also allowed.
+All the bounds on $I,J,\beta$ still hold. We have $\epsilon<1/4$.
+Call $(h,f)$ a point if its coordinates are integers and
+$|f-\alpha h|<\epsilon$. As in §4.5 the numerator range gives
+$0\le h\le g-1$. Even with $d\le n$ the two quotients still sum to
+$0$ or $-1$, since $0\le h+i+j+d\le g-1+3n$.
+
+* With quotient sum zero and $L=0$, $(k+1)h\le b'$. In the exceptional
+  position a positive $h$ forces $h=1,f=k$ and hence $i=n-a+f=p$.
+  This block is absent because $p<q$. Thus the two desired terms are
+  the only ones in this case. They give $2xy$ for $a\le p-1$ and
+  $-2xy$ for $q\le a$, since the first block then changes sign.
+* With quotient sum zero and $1\le L$, the estimate on $Z$ again forces
+  $L=1$. A **low** obstruction is a point $(h,g+a+i)$ with
+  $0\le h,i$ and $h+i+a-b'\le n$.
+* With quotient sum $-1$, put $v_1=g-h$ and $w_1=i-n+a$. The bounds
+  $i,j\le n$ give a **high** obstruction, a point
+  $(g-v_1,Lpq+w_1)$ with $1\le v_1\le a-b'$ and $b'+v_1\le w_1\le a$.
+
+Start at $(0,0)$. If it has a low obstruction, take any one, denoted
+$(h,g+i)$. As in §4.5, $\ell=n-h\le k+1$ and $i\le k$.
+Try $(i+1,i)$. If this too has an obstruction, the table gives the
+third position.
+
+| Obstruction at $(i+1,i)$ | Third position $(a,b')$ |
+| --- | --- |
+| High | $(q+\max(0,i-1),i+1)$ |
+| Low, $i=0$ | $(k+1,k)$ |
+| Low, $1\le i$ | $(i+1,i-1)$ |
+
+To check the table, any low obstruction $(h',g+a+j)$ with $i<a$ has
+$1\le z_1=h'-h$ and, by the common slope estimate,
+
+$$
+kz_1\le a+j-i\le\min\{(k+1)z_1,\ \ell-z_1+b'-i\}. \tag{1}
+$$
+
+**High case.** At $(i+1,i)$ the high point is $(g-1,Lpq+i+1)$.
+In the first row of the table, (1) forces $z_1=1$, but $k+1<a-i$.
+A new high point has $v_1\le q-1$ and $i+1<w_1\le a$.
+Its ordinate cannot exceed the old one since its abscissa is at most
+$g-1$. Its multiple of $pq$ must therefore decrease. The ordinate
+would fall by at least $pq+i+1-a$, yet it can fall by at most
+$(k+1)(q-2)$. This contradicts $(k+1)(q-2)+a<pq$.
+
+**Low case.** At $(i+1,i)$, (1) forces $\ell=k+1$, $z_1=1$ and an
+ordinate increase of $k$. The two errors give $0<\theta<2\epsilon<1/2$.
+For the third position with $1\le i$, (1) now gives $kz_1\le k-z_1$.
+For $i=0$, (1) forces $z_1=1$ but the required increase is at least
+$k+1$. At $h+1$ there is already a point with increase $k$ and the strip
+has width less than one. This rules out a low obstruction in both rows.
+
+To rule out a high obstruction, put $c_1=p-k-1$, $c_2=q-k-1$.
+We have $2\le c_1$, $4\le c_2$, $h=k+c_1+c_2$ and
+$g+i-kh=c_1c_2+i$. Since $\theta<1/2$ and $\epsilon<1/4$,
+integrality gives $2(c_1c_2+i)\le h$. Thus
+$5c_1c_2\le4k$, $5(c_1+c_2)\le3k$ and $10\le k$, using
+$4(c_1+c_2)\le3c_1c_2$. In particular
+
+$$
+pq+2n=k^2+6k+3+(k+3)(c_1+c_2)+c_1c_2
+\le (2k+1)(k+2)+1 .
+$$
+
+In either low row of the table a high point would have $1\le v_1\le2$
+and $1\le w_1\le k+1$. Add it to the initial point. The resulting
+abscissa and ordinate are
+
+$$
+X=pq-k-1-v_1,\qquad Y=(L+1)pq+i+w_1-n,\qquad |Y-\alpha X|<1/2 .
+$$
+
+If $L\le k-2$, then $Y+1\le kX$ by $i+w_1\le n$ and
+$k(k+3)+1\le pq$. If $k-1\le L$, the bound on $pq+2n$ gives
+$(2k+1)X+1\le2Y$. Both contradict $k<\alpha<k+1/2$ and the error
+bound. This proves the claim subject to review.
+
+**Lean.** [SignStripGap.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripGap.lean)
+imports the file of §4.5. In `Quinary.SignStripBlocks`, `chooseGap`
+uses `escapeHigh` and `escapeLow` to find a position. The theorem
+`gapPair` derives the required block indices and offsets from the two
+decompositions and admissibility bounds. Apply `edges` from §4.5.
+The axiom checks give only `propext`, `Classical.choice` and `Quot.sound`.
+The coefficient expansion, binary block support, signs and assembly into
+a theorem from primes remain paper steps.
+
+**What remains.** The two-position bound of §4.5 is better when its
+extra inequality holds. To reach that bound throughout the interval,
+the low case here needs a replacement for $\theta<1/2$. The disjoint
+block argument itself requires $g<r$. Neither this calculation nor §4.5
+settles the other inverse residues or A4.
+
+## 4A. Four primes: state of A2, A2low and P2→1 (W1)
+
+Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
+not derived again. Notation: $n=pq$, $g=\varphi(n)$, $m=nr$, $b_e=[X^e]\Phi_n$,
+$\gamma(z)=-[X^{z \bmod m}]\psi_m$, and for a prime $s>m$ in the class $u$ the walk
+$V_k(x)=\sum_{l\le k}a_m(l)\,\gamma(x-lu)$, whose entries are the coefficients of $\Phi_{ms}$.
+
+### 4A.1. P2→1: one block of the child is consistent (paper)
+
+Let $n\ge2$, let $t$ be a prime with $n-\varphi(n)<t$, write $c$ for the coefficients of
+$\Phi_{nt}$, and suppose $c$ takes values in $\{-1,0,1\}$ while $a_n(i_0)=2\sigma$ with
+$\sigma=\pm1$. Since $t$ exceeds $\deg\psi_n$, the identity
+$\Phi_{nt}(X)(X^n-1)=\Phi_n(X^t)\psi_n(X)$ gives, for $0\le e<t$,
+
+$$
+c(ti_0+e-n)-c(ti_0+e)=2\sigma\,\psi_n(e),
+$$
+
+so on $S=\operatorname{supp}\psi_n$ the child is forced: $c(ti_0+e)=-\sigma\psi_n(e)$ and
+$c(ti_0+e-n)=\sigma\psi_n(e)$. Put $\delta(y)=c(ti_0+y)+\sigma\psi_n(y)$ for $-\varphi(n)\le y<t$.
+The identity $\Phi_{nt}\Phi_n=\Phi_n(X^t)$ at the degrees $ti_0+e$, $0\le e<t$, together with
+$\Phi_n\psi_n=X^n-1$, gives $\sum_k a_n(k)\delta(e-k)=\sigma([e=0]+[e=n])$, and the block
+$ti_0-n+y$ gives the same equation for the same $\delta$ on $[0,t)$. Solving with $a_n(0)=1$:
+on $[0,t)$, $\delta$ is $-\sigma\psi_n(y)$ for $y<n$ and $-2\sigma\psi_n(y \bmod n)$ for $n\le y$,
+plus an $n$-periodic correction $H=P\psi_n$ with $\deg P<\varphi(n)$ fixed by the values of
+$c$ on the $\varphi(n)$ places before the block. The forcing asks $H=\sigma\psi_n$ on $S$ and
+$|H|\le1$ elsewhere, and $P=\sigma$ satisfies both. **So no contradiction comes from one
+block.** A proof of P2→1 must couple at least two blocks $i_0$, $i_1$ (for instance two
+parent coefficients, or a parent coefficient and the end $W_{\varphi}=0$ of the walk).
+
+### 4A.2. R2: the classes $u\equiv1/w$ with $w\equiv1 \pmod n$, rows below $r$ (paper)
+
+Assume $2\le w$, $w\equiv1\pmod n$, $gw<r$, and let $u=w^{-1}\bmod m$, so $u\equiv1\pmod n$.
+For $k<r$ we have $a_m(l)=-\psi_n(l \bmod n)$, and $\gamma(ir+e)=-b_e\psi_n(i)$ for
+$0\le e\le g$, zero otherwise. Write $x=ku+y$. For each $0\le e\le g$ exactly one
+$0\le j<r$ has $(y+ju)\bmod r=e$, namely $j_e=(e-y)w \bmod r$. As $e$ runs over $[0,g]$ these
+form one progression of step $w$ that wraps modulo $r$ at most once, and because
+$w\equiv1\pmod n$ the index $i$ of $\gamma$ is constant on each of the two pieces, $i_1$ and
+$i_1+1$. Hence
+
+$$
+V_k(ku+y)=-\psi_n(i_1)\,P_1-\psi_n(i_1+1)\,P_2,\qquad
+P_\nu=\sum_{e\in I_\nu}b_e\,\psi_n\bigl((\kappa-e)\bmod n\bigr),
+$$
+
+where $I_1$ is an initial segment of $[0,g]$, $I_2$ an interval, and $\kappa$ depends only on
+$k$, $y$, $r$ modulo $n$. In the column $y=g$ this is
+$V_k(ku+g)=-\psi_n(k)-\sum_{e\le e_0}b_e\psi_n(\kappa-e)$ with $\kappa=k-r+g$ and
+$e_0=g-\lceil(r-k)/w\rceil$. The prefix sums $\sum_{e\le e_0}b_e\psi_n(\kappa-e)$ lie in
+$\{-1,0,1\}$ (the prefix bound on page 3 of the note behind §1 of R1, paper), so
+**$|V_k(ku+g)|\le2$ for every $k<r$**. A coefficient 3 below row $r$ would need both pieces,
+with $P_2$ an interval sum of size 2. Evidence: in the computed cases with $gw<r$ the first
+coefficient of size 3 lies above row $r$ and is a sum of many terms, so a witness for this
+family has to be found in the rows $r\le k$, where $a_m(l)=-\sum_i b_i\psi_n(l-ir)$ has several
+layers. When $r<gw$ the progression is cut short and the column $y=g$ can reach 3 below row
+$r$ (evidence).
+
+### 4A.3. A2low: the low rows (paper) and a test (evidence)
+
+For $r<s<m$ and $N<\min(ps,m)$, since $a_m(i)=1$ for $i<p$ and $1/\Phi_m$ has the $m$-periodic
+coefficients $\gamma$,
+
+$$
+a_{ms}(N)=\sum_{0\le j\le N/s}\gamma(N-js),\qquad \gamma(ir+e)=-b_e\,\psi_n(i).
+$$
+
+Two terms $j<j'$ can both be nonzero only if $(j'-j)s$ is within $g$ of a multiple of $r$,
+with $j'-j<p$, so these rows give a coefficient 3 only for $s$ whose multiples $hs$,
+$1\le h<p$, come that close to $r\mathbb Z$. The general $s<m$ needs the deeper rows as in §4A.2.
+Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le A(pqrs)$.
 
 ## 5. How to contribute
 
@@ -388,14 +786,14 @@ A failure at one degree would leave other coefficients to check.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
-| A2low | open. Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | |
+| A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
+| A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
-| A4 | open. Interval of inverse residues in draft, including s < t < pqrs. Cancellation in the first wrap remains unresolved. | W2 | §§4.2–4.4 |
-| SignStrip | Lean checks the conditional finite sum. Deriving it from the cyclotomic coefficient remains open. | W2 | [§4.4](#44-signstrip-review-and-next-calculation-w2) |
+| A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
+| SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
 | T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
-| P2→1 | open; one-block analysis gives no contradiction | W1 | |
+| P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
 | Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs | W3 | Spine.lean `flat_case_three'` |
 
