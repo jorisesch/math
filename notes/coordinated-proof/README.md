@@ -29,6 +29,14 @@ tagged **Lean**, **paper** (a written proof, checked by at least one other reade
 
 ## 2. The spine
 
+**A2 is false as stated.** [Counterexample and exact checks](a2-counterexample.md)
+by a model of OpenAI. The primes $(5,19,7411,5595691)$ give height two,
+although $5595691$ is $667376$ modulo $704045$. The full coefficient
+walk and an independent binary prefix bound agree. This is a computational
+disproof pending independent review. The Lean results below remain valid
+as implications. Any use of A2 now needs a replacement. Elder's conjecture
+remains open.
+
 The conjecture splits by which of the two large primes is large compared with the rest. For
 5 ≤ p, Quinary/Spine.lean (PR 72) proves the two large cases from four open lemmas, stated
 there as `Prop`s, so that closing one in Lean removes it from the statements.
@@ -50,7 +58,7 @@ there as `Prop`s, so that closing one in Lean removes it from the statements.
 
 The open lemmas, as stated in Spine.lean:
 
-- **A2** (four primes, height two). For primes 5 ≤ p < q < r and a prime s with pqr < s:
+- **A2** (four primes, height two, refuted). For primes 5 ≤ p < q < r and a prime s with pqr < s:
   if A(pqrs) ≤ 2 then s ≡ ±1 mod pqr.
 - **A2low** (small fourth prime). For primes 5 ≤ p < q < r < s with s < pqr: A(pqrs) is at
   least 3.
@@ -1126,7 +1134,9 @@ $q \bmod p$ and its inverse lie in $((p-1)/2,\,p-1)$.
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
-three-term witness. **Open:** the other residues of $r$ modulo $pq$. Lemma 4A.4b reduces each to
+three-term witness. **Correction.** Other residues can have height only two, as shown in the
+[full calculation](a2-counterexample.md). Lemma 4A.4b gives a sufficient
+test for a coefficient of magnitude at least three via
 a finite statement about $\Phi_{pq}$ and $\psi_{pq}$ with no $r$ or $w$ in it: find $K\le g-2$,
 $1\le e_0\le e_0+D\le g$ and $c$ with $3\le|V|$. Evidence: an exhaustive search over the
 finite statement for $(p,q)=(5,7),(5,11)$ finds such a choice for every unit $\rho$, with
@@ -1202,7 +1212,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
+| A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the remaining ternary heights 1 or 2 outside the windows require classification. the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
