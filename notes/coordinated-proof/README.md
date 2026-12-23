@@ -129,9 +129,10 @@ corners: every pair s ≡ ±1/w, t ≡ ±1/w′ is excluded (Theorem 4A.6c, one 
 every pair (±1, ±1/w′) too (Theorem 4A.6d, a 2 in the class 1/w′ next to a 1 in the class 1, in
 a row just above r; (p, q) = (3, 5) with r ≡ −1 aside; **Lean**, `Window.not_flat_flat_parent`,
 Quinary/FlatParent.lean). Without spacing (s > 2DE, one primitive relation ls − dt = δ):
-pairs w⁻¹, −w′⁻¹ of opposite signs are excluded when d > p (r ≡ 1) or d > q (r ≡ −1), by the
-offset 0 or φ(pqr) (Theorem 4A.6e, paper); same signs too when t > pqrs. Still open: small
-steps d, same signs with t < pqrs, flat parents without spacing, and (±1, ±1), which is A4′.
+pairs w⁻¹, −w′⁻¹ of opposite signs are excluded unless d = 1, by the offset 0 or φ(pqr) and
+witnesses at columns 1 and E − 1 (Theorems 4A.6e, 4A.6f; the witness row is Ada's); same signs
+too when t > pqrs. Still open: the step d = 1 (Ada's café lines 614, 615 cut it down further,
+not yet checked), same signs with t < pqrs, flat parents without spacing, and (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -1909,7 +1910,29 @@ such a prime $t'>t$ exists, and $t'\equiv-t\pmod m$ has the opposite sign. From 
 we get $dt'\equiv\delta\pmod s$, so $(s,t')$ has the relation with the same $d$ (and $-\delta$), or
 none if $(s,t)$ has none. ∎
 
-Left after 4A.6e: the steps $d\le i_0$; two classes of the same sign with $t<ms$; and the pairs
+**Theorem 4A.6f (opposite signs without spacing, every step d ≥ 2).** This sharpens
+Theorem 4A.6e; the witness is by Ada (Café Galois, line 613). Put $n=pq$, $v=n-p+2$, $K=1$ if
+$r\equiv1$, $K=q$ if $r\equiv-1\pmod n$, and take the row $k=Kr-v$. Then $c=a_m(k)=\varepsilon$, and
+every class $w^{-1}$ of the family has $\alpha=c$ at column $1$. So every class $-w^{-1}$ has
+$\alpha=c$ at column $E-1$ (Kaplan's reflection). The proof of Theorem 4A.6e, run with $i_0=1$,
+then gives: for $2DE<s<t$, one class $\equiv w^{-1}$ and the other $\equiv-w'^{-1}$, $\Phi_{mst}$
+is not flat unless the primitive relation has $d=1$. Same signs too when $t>ms$.
+
+*Check for $r\equiv1$ (paper).* Here $k=r-v<r$ and $k\equiv1-v\equiv p-1\pmod n$, so
+$c=\chi(p-1)=1$. At column $z=1$: $w+k=r+(w-v)$ with $0<w-v<r$, so $T=1$ and $B=w-v\equiv p-1$.
+Then $J=\lfloor(r+(g-1)w)/r\rfloor=1$, $I=\lfloor B/w\rfloor=0$ and $L=\lfloor(w-1)/w\rfloor=0$. So
+$V=F_1(1)F_0(B)-\chi(0)\bigl(F_0(B+1)-F_0(B)\bigr)=0-(\chi(p)-\chi(p-1))=1$, and $\alpha=\psi(1)V=1$.
+*For $r\equiv-1$*, Ada's computation gives the same through formula (1) with $T=J=q$ and
+$I=L=0$, using $q\equiv-1\pmod p$. It is checked against the direct coefficient over
+$5\cdot19\cdot14249$: row $19r-92$, column $1$, classes $1/96$ and $1/191$, with $\alpha=c=-1$
+(evidence).
+
+*The step $d=1$ (claim, not yet checked here).* Café lines 614 and 615 (Ada) take a general
+offset $b=u$ or $b=D-u$ with $a_u\ne0$. Then only $z=\pm1$ with weight $a_{u+e}$ is left, where
+$e=|\delta|$. From this they conclude that a flat $\Phi_{mst}$ with $d=1$ needs $e<r$, and
+$e<p/2$ or $e=q$ or $pq\mid e$.
+
+Left after 4A.6f: the step $d=1$; two classes of the same sign with $t<ms$; and the pairs
 with a flat parent without spacing. The columns of Theorem 4A.6d are not near $0$ or $E$, so they
 need other witnesses.
 
