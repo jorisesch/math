@@ -1069,6 +1069,32 @@ $\tau\ne1,p-1$, so it is below the least element $jq$ of $S$ in its class. So $P
 
 This is the residue where the ternary base is flat, so Corollary 4A.4f gives nothing there.
 
+**Theorem 4A.4h (paper, $r\equiv-1 \pmod{pq}$, the other flat base).** Same assumptions as
+Theorem 4A.4c on $w$, $r$, $s$, with $r\equiv-1\pmod{pq}$ and $q\equiv\tau\pmod p$,
+$2\le\tau\le(p-1)/2$. Then $3\le A(pqrs)$.
+
+*Proof.* The palindrome $b_e=b_{g-e}$ and $\tilde\psi(z)=-\tilde\psi(q+p-1-z)$ give, since
+$\sum_e b_e\tilde\psi(c-e)=0$, the symmetry $P_I(c)=P_{g-1-I}(-c)$. Take $K=q$,
+$e_0=g-q$, $D=q-1$, $c_0=2\tau-1$ in Lemma 4A.4b; then $c\equiv-c^*$ with $c^*=2q+h$,
+$h=p+1-2\tau\in[2,p-3]$, and by the symmetry ($\rho=-1$)
+
+$$
+V=-\sum_{i\le q}b_iP_q(c^*-i)+b_qP_0(c^*-q).
+$$
+
+As in Theorem 4A.4g, $\sum_{e\le q}b_eX^e=\sum_{j\le a}(X^{jp}-X^{jp+1})+X^q$ and
+$\sum_{e\le q}b_eX^e\,\psi_n=-G+X^{q+1}\psi_n$, with all exponents below $n$, so
+
+$$
+V=[X^{c^*}]\Bigl(\sum_{e\le q}b_eX^e\Bigr)G+[X^{q+h-1}]G-[X^{h-2}]\psi_n+\tilde\psi(q+h).
+$$
+
+The last two terms are $+1$ each ($0\le h-2<h<p$). $[X^{q+h-1}]G=0$, since $q+h-1=q+p-2\tau$ is
+none of $0,E,q+p,2q,q+E,2q+p$. In the first term the only pair of exponents adding to $2q+h$ is
+$(ap+1)+E$, with signs $(-)(-)$: the other exponents of $G$ would need $\alpha=q+1-2\tau$, $h$,
+or a negative $\alpha$, none of which is $jp$, $jp+1$ or $q$. So $V=3$, at row
+$k=qr+(q-1)w+2\tau-1$. ∎
+
 So for each $p<q$ the classes $u\equiv\pm1/w$ of §4A.2 have height at least 3 whenever $r$ lies
 in the window $r+q\equiv\delta\pmod{pq}$, $-(p-1)\le\delta\le p-2$ (all of it, except
 $\delta=-(p-1)$ when $q\equiv1$ and $\delta=p-2$ when $q\equiv-1\pmod p$), with an explicit
@@ -1097,7 +1123,7 @@ always; $\rho\equiv\pm1$ needs the deepest rows.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p proved too (Thm 4A.4g); open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
+| A2 | open. R1 refuted; R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq with 2 ≤ q mod p ≤ (p−1)/2 (Thm 4A.4h) proved too; open: ternary height 1 or 2 outside the windows; the other r mod pq reduce to a finite statement over Φ_pq, ψ_pq (Lemma 4A.4b); below row r at most 2 in the column ku + g (§4A.2) | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
