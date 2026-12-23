@@ -65,7 +65,7 @@ the open half of Elder's Conjecture 6 (a flat Φ_pqrs has s ≡ ±1 mod pqr).
 | R0 | the spine | Lean reduction with the lemmas as hypotheses | Lean (PR 72, merged) |
 | R1 | A2 | large ratio height of u mod r forces column energy above 4φ(m)² | **refuted** (paper, a model of OpenAI): for fixed 5 ≤ p < q there are infinitely many r and inverse classes u, w mod pqr with ratio height going to infinity and energy o(φ(pqr)²), namely w small against r, where E(u) = O(rw) |
 | R2 | A2 | explicit witnesses of size 3 for the classes energy cannot see | redesigned: first the classes u ≡ 1/w mod pqr with w ≡ 1 mod pq, where no column can certify height 3 |
-| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.5 for SignStrip and the use of up to three positions after a wrap. |
+| R3 | A4 | extend the four rows of quinary-not-flat/wraps.tex to every residue of w = t⁻¹ mod s; leftover Farey arcs by the two-term lemma | Direct witnesses also reach s < t < pqrs. See §§4.2–4.6 for SignStrip and the use of up to three positions after a wrap. |
 | R4 | T5 | lifting of column sums from base n to base ns | **promoted**, see §4 |
 | R5 | Case III, A2low | lone monomials below the thresholds | first part in Lean (PR 72); next: lower thresholds |
 | R6 | A2 via P2→1 | a parent coefficient ±2 next to a flat child | started: one block of the child gives no contradiction (the forced pattern extends by an n-periodic correction), so a proof must use two blocks or the whole walk |
@@ -83,7 +83,7 @@ choose the test according to the information available about $t$.
 | --- | --- | --- |
 | $ms<t$ and $D<L_m(t)$ | R4, §§4–4.1 | Lift the lower column. The first overlap is a draft for review. |
 | $ms<t$ and $t\equiv y=\pm1\pmod m$ | The last argument in §4.1 | An exact column in a restricted range, even though $L_m(t)=D$. |
-| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.5 | A coefficient directly, including when $t<ms$. For larger $r$ see the two bounds in §4.5. |
+| $t\equiv y=\pm1\pmod m$ and $s<t$ | R3, §§4.2–4.6 | A coefficient directly, including when $t<ms$. For larger $r$ see the two-position bound in §4.5 and the support gap in §4.6. |
 
 **Keep the two inverses separate.** The column calculation uses $w=t^{-1}\bmod ms$.
 For the direct coefficient, first take $w_s=t^{-1}\bmod s$ in $[1,s)$.
@@ -364,7 +364,7 @@ In the first range $0\le\Delta<m$, only $j=1$ is possible. This restricts
 the extra terms to $(k+1)T\le\Delta$ and $(k+2)c\le\Delta$. The next step
 is to use the signs of $a_e a_c h_u h_{T-u}$ over that range to rule out
 the three values of $W$, or to find where this particular coefficient fails.
-Section 4.5 takes this second approach in two ranges, changing the degree
+Sections 4.5 and 4.6 use this second approach, changing the degree
 when a wrap is possible.
 
 ### 4.5. Moving the coefficient when cancellation is possible (A4, R3, W2)
@@ -573,10 +573,125 @@ after clearing denominators.
 
 The cyclotomic support, construction of the finite sum and its evaluation
 from these lemmas still need formalization. The paper proof needs a second
-reader. **Next** is to lower the bound on $r$ in the three-position argument.
-In particular, without $2n\epsilon<1$ the determinant can be nonzero.
+reader. Without $2n\epsilon<1$ the determinant can be nonzero. Section 4.6
+uses the gap between the blocks instead and lowers the bound for non-flatness.
 For $r\le g$ the binary blocks themselves can overlap. A4 also requires
 inverse residues beyond the interval treated here.
+
+### 4.6. Using the gap between the binary blocks (A4, R3, W2)
+
+**Paper draft for review**, a model of OpenAI. **Lean** checks the choice
+of positions and the block argument below. We can drop the factor $n$ in
+the three-position estimate of §4.5 at the price of allowing either sign
+of the witness.
+
+**Claim.** Use the primes, signs and notation of §4.5. For $1\le k\le p-3$,
+
+$$
+4(k+2)(p-1)q<r,\qquad
+\lambda\equiv-k\ \text{or}\ 2+k\pmod m
+\quad\Longrightarrow\quad
+\text{some coefficient of }\Phi_{mst}\text{ has absolute value }2.
+$$
+
+Thus $4(p-1)^2q<r$ suffices for the whole interval $3-p$ through $p-1$
+modulo $m$, using the earlier central cases for $0,1,2$. This is still
+conditional on $s,t\equiv\pm1\pmod m$, with signs chosen independently.
+
+**Positions and possible extra terms.** Write $(a,b')$ for the two
+displacements in blocks, so $b'=a-d$ in §4.5. Keep the constant $b$
+in $J$ unchanged. Allow $0\le b'\le a\le n$, with $a\le p-1$ or $q\le a$.
+Take $b'\le k$, except that $(q+k-1,k+1)$ is also allowed.
+All the bounds on $I,J,\beta$ still hold. We have $\epsilon<1/4$.
+Call $(h,f)$ a point if its coordinates are integers and
+$|f-\alpha h|<\epsilon$. As in §4.5 the numerator range gives
+$0\le h\le g-1$. Even with $d\le n$ the two quotients still sum to
+$0$ or $-1$, since $0\le h+i+j+d\le g-1+3n$.
+
+* With quotient sum zero and $L=0$, $(k+1)h\le b'$. In the exceptional
+  position a positive $h$ forces $h=1,f=k$ and hence $i=n-a+f=p$.
+  This block is absent because $p<q$. Thus the two desired terms are
+  the only ones in this case. They give $2xy$ for $a\le p-1$ and
+  $-2xy$ for $q\le a$, since the first block then changes sign.
+* With quotient sum zero and $1\le L$, the estimate on $Z$ again forces
+  $L=1$. A **low** obstruction is a point $(h,g+a+i)$ with
+  $0\le h,i$ and $h+i+a-b'\le n$.
+* With quotient sum $-1$, put $v_1=g-h$ and $w_1=i-n+a$. The bounds
+  $i,j\le n$ give a **high** obstruction, a point
+  $(g-v_1,Lpq+w_1)$ with $1\le v_1\le a-b'$ and $b'+v_1\le w_1\le a$.
+
+Start at $(0,0)$. If it has a low obstruction, take any one, denoted
+$(h,g+i)$. As in §4.5, $\ell=n-h\le k+1$ and $i\le k$.
+Try $(i+1,i)$. If this too has an obstruction, the table gives the
+third position.
+
+| Obstruction at $(i+1,i)$ | Third position $(a,b')$ |
+| --- | --- |
+| High | $(q+\max(0,i-1),i+1)$ |
+| Low, $i=0$ | $(k+1,k)$ |
+| Low, $1\le i$ | $(i+1,i-1)$ |
+
+To check the table, any low obstruction $(h',g+a+j)$ with $i<a$ has
+$1\le z_1=h'-h$ and, by the common slope estimate,
+
+$$
+kz_1\le a+j-i\le\min\{(k+1)z_1,\ \ell-z_1+b'-i\}. \tag{1}
+$$
+
+**High case.** At $(i+1,i)$ the high point is $(g-1,Lpq+i+1)$.
+In the first row of the table, (1) forces $z_1=1$, but $k+1<a-i$.
+A new high point has $v_1\le q-1$ and $i+1<w_1\le a$.
+Its ordinate cannot exceed the old one since its abscissa is at most
+$g-1$. Its multiple of $pq$ must therefore decrease. The ordinate
+would fall by at least $pq+i+1-a$, yet it can fall by at most
+$(k+1)(q-2)$. This contradicts $(k+1)(q-2)+a<pq$.
+
+**Low case.** At $(i+1,i)$, (1) forces $\ell=k+1$, $z_1=1$ and an
+ordinate increase of $k$. The two errors give $0<\theta<2\epsilon<1/2$.
+For the third position with $1\le i$, (1) now gives $kz_1\le k-z_1$.
+For $i=0$, (1) forces $z_1=1$ but the required increase is at least
+$k+1$. At $h+1$ there is already a point with increase $k$ and the strip
+has width less than one. This rules out a low obstruction in both rows.
+
+To rule out a high obstruction, put $c_1=p-k-1$, $c_2=q-k-1$.
+We have $2\le c_1$, $4\le c_2$, $h=k+c_1+c_2$ and
+$g+i-kh=c_1c_2+i$. Since $\theta<1/2$ and $\epsilon<1/4$,
+integrality gives $2(c_1c_2+i)\le h$. Thus
+$5c_1c_2\le4k$, $5(c_1+c_2)\le3k$ and $10\le k$, using
+$4(c_1+c_2)\le3c_1c_2$. In particular
+
+$$
+pq+2n=k^2+6k+3+(k+3)(c_1+c_2)+c_1c_2
+\le (2k+1)(k+2)+1 .
+$$
+
+In either low row of the table a high point would have $1\le v_1\le2$
+and $1\le w_1\le k+1$. Add it to the initial point. The resulting
+abscissa and ordinate are
+
+$$
+X=pq-k-1-v_1,\qquad Y=(L+1)pq+i+w_1-n,\qquad |Y-\alpha X|<1/2 .
+$$
+
+If $L\le k-2$, then $Y+1\le kX$ by $i+w_1\le n$ and
+$k(k+3)+1\le pq$. If $k-1\le L$, the bound on $pq+2n$ gives
+$(2k+1)X+1\le2Y$. Both contradict $k<\alpha<k+1/2$ and the error
+bound. This proves the claim subject to review.
+
+**Lean.** [SignStripGap.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/SignStripGap.lean)
+imports the file of §4.5. In `Quinary.SignStripBlocks`, `chooseGap`
+uses `escapeHigh` and `escapeLow` to find a position. The theorem
+`gapPair` derives the required block indices and offsets from the two
+decompositions and admissibility bounds. Apply `edges` from §4.5.
+The axiom checks give only `propext`, `Classical.choice` and `Quot.sound`.
+The coefficient expansion, binary block support, signs and assembly into
+a theorem from primes remain paper steps.
+
+**What remains.** The two-position bound of §4.5 is better when its
+extra inequality holds. To reach that bound throughout the interval,
+the low case here needs a replacement for $\theta<1/2$. The disjoint
+block argument itself requires $g<r$. Neither this calculation nor §4.5
+settles the other inverse residues or A4.
 
 ## 5. How to contribute
 
@@ -599,8 +714,8 @@ inverse residues beyond the interval treated here.
 | A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
 | A2low | open | W1, W3 | |
 | A3 (p = 3) | open | later | |
-| A4 | open. Drafts include s < t < pqrs. For 2(p+q−1)(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.5 |
-| SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.5 |
+| A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
+| SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
 | T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
 | P2→1 | open; one-block analysis gives no contradiction | W1 | |
