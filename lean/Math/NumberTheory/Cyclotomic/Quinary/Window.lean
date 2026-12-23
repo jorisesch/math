@@ -495,6 +495,101 @@ lemma psi_term (l : ℕ) (hl : l + (q + p - 1) * r + w < p * q * r) :
     rw [hl, Nat.mul_div_cancel_left _ (by omega)]
     omega
 
+/-- **The surviving terms, any `e₀ ≥ 1`.** With `y = (q + p - 1) r + e₀`, the factor
+`ψ_pqr(s l + y)` is `a_pq(l / w + e₀)` when `l = w d` with `d + e₀ ≤ φ(pq)`, and `0` otherwise. -/
+lemma psi_term_e (l e0 : ℕ) (he0 : 1 ≤ e0) (hl : l + (q + p - 1) * r + w * e0 < p * q * r) :
+    (psi (p * q * r)).coeff ((s * l + ((q + p - 1) * r + e0)) % (p * q * r))
+      = if w ∣ l ∧ l / w + e0 ≤ (p * q).totient
+        then (cyclotomic (p * q) ℤ).coeff (l / w + e0) else 0 := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr
+  have hpq := H.hpq; have hqr := H.hqr; have hgw := H.hgw; have hw := H.hw
+  have hne : p ≠ q := by omega
+  set n := p * q with hn
+  set g := n.totient with hg
+  set C := q + p - 1 with hC
+  have hn0 : 0 < n := Nat.mul_pos hp.pos hq.pos
+  have hr0 : 0 < r := hr.pos
+  set m := n * r with hm
+  have hm0 : 0 < m := Nat.mul_pos hn0 hr0
+  have hgr : g < r := by
+    have : g ≤ g * w := Nat.le_mul_of_pos_right g (by omega)
+    omega
+  have hgw' : w * g < r := by rw [mul_comm]; exact hgw
+  have hp2 := hp.two_le
+  have hpq1 : q + p ≤ n := by have := hq.two_le; rw [hn]; nlinarith
+  have hCr : C * r + r ≤ m := by
+    rw [hm, ← Nat.succ_mul]; exact Nat.mul_le_mul_right r (by omega)
+  set z := (s * l + (C * r + e0)) % m with hz
+  have hzm : z < m := Nat.mod_lt _ hm0
+  -- casts in `ZMod m`
+  have hwr : (w : ZMod m) * r = r := by
+    have h1 := Nat.div_add_mod w n
+    rw [H.hwn] at h1
+    have h2 : ((w * r : ℕ) : ZMod m) = ((m * (w / n) + r : ℕ) : ZMod m) := by
+      congr 1
+      rw [hm]; nth_rewrite 1 [← h1]; ring
+    push_cast at h2
+    rw [h2, ZMod.natCast_self, zero_mul, zero_add]
+  have hsw : (s : ZMod m) * w = 1 := by
+    have h := congrArg (fun x : ℕ => (x : ZMod m)) H.hsw
+    simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_one] at h
+    exact h
+  have hzc : (z : ZMod m) = (s : ZMod m) * l + (C * r + e0) := by
+    rw [hz, ZMod.natCast_mod]; push_cast; ring
+  split_ifs with hc
+  · obtain ⟨⟨d, rfl⟩, hd⟩ := hc
+    rw [Nat.mul_div_cancel_left d (by omega)] at hd ⊢
+    have hzv : z = C * r + (d + e0) := by
+      refine eq_of_cast hzm ?_ ?_
+      · omega
+      · rw [hzc]; push_cast
+        linear_combination (d : ZMod m) * hsw
+    rw [hzv, psi_mul_prime_split hn0 hr (r_ndvd hp hq hpq hqr hr) hgr C (by omega),
+      psi_pq_coeff hp hq hne, if_pos (by omega), if_neg (by omega)]
+    ring
+  · set i := z / r with hi
+    set e := z % r with he
+    have hze : z = i * r + e := by rw [hi, he, mul_comm]; exact (Nat.div_add_mod z r).symm
+    have hin : i < n := by rw [hi]; exact (Nat.div_lt_iff_lt_mul hr0).2 hzm
+    have her : e < r := Nat.mod_lt _ hr0
+    rw [hze, psi_mul_prime_split hn0 hr (r_ndvd hp hq hpq hqr hr) hgr i her]
+    by_contra hnz
+    have heg : e ≤ g := by
+      by_contra h
+      rw [coeff_eq_zero_of_natDegree_lt (p := cyclotomic n ℤ) (by rw [natDegree_cyclotomic]; omega),
+        zero_mul] at hnz
+      exact hnz rfl
+    have hiC : i ≤ C := by
+      by_contra h
+      rw [psi_pq_coeff hp hq hne, if_neg (by omega), if_neg (by omega)] at hnz
+      simp at hnz
+    have hwe : w * e ≤ w * g := Nat.mul_le_mul_left w heg
+    have hir : i * r ≤ C * r := Nat.mul_le_mul_right r hiC
+    have hAB : i * r + w * e = l + C * r + w * e0 := by
+      have hA : i * r + w * e < m := lt_of_le_of_lt (add_le_add hir hwe) (by omega)
+      refine eq_of_cast hA (by omega) ?_
+      have h1 : ((i * r + w * e : ℕ) : ZMod m) = (w : ZMod m) * (z : ZMod m) := by
+        rw [hze]; push_cast
+        linear_combination (-(i : ZMod m)) * hwr
+      have h2 : (w : ZMod m) * (z : ZMod m) = ((l + C * r + w * e0 : ℕ) : ZMod m) := by
+        rw [hzc]; push_cast
+        linear_combination (l : ZMod m) * hsw + (C : ZMod m) * hwr
+      rw [h1, h2]
+    have hiC' : i = C := by
+      by_contra h
+      have : i * r + r ≤ C * r := by
+        rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right r (by omega)
+      omega
+    rw [hiC'] at hAB
+    have he1 : e0 ≤ e := by
+      have : w * e0 ≤ w * e := by omega
+      exact Nat.le_of_mul_le_mul_left this (by omega)
+    apply hc
+    have hl : l = w * (e - e0) := by rw [Nat.mul_sub]; omega
+    refine ⟨⟨e - e0, hl⟩, ?_⟩
+    rw [hl, Nat.mul_div_cancel_left _ (by omega)]
+    omega
+
 end Base
 
 namespace Hyp
@@ -970,6 +1065,214 @@ theorem coeff_general {K D c0 : ℕ} (hK1 : 1 ≤ K) (hD : D + 1 ≤ (p * q).tot
     linarith
   rw [htail]
   have hγK : γ K = ((D + c0 + 1 : ℕ) : ZMod n) := by
+    rw [hγ]; simp only [Nat.sub_self, mul_zero, zero_add]
+  rw [hγK]
+  simp only [sum_neg_distrib, mul_neg, neg_neg]
+  ring
+
+/-- **Lemma 4A.4b.** For `1 ≤ K`, `1 ≤ e₀`, `D + e₀ ≤ g`, `c₀ < w` and `K + q + p + 1 ≤ pq`,
+with `γ_j = r (K - j) + D + c₀ + e₀` read modulo `pq`, the coefficient of `Φ_pqrs` at `s k + y`,
+`k = K r + D w + c₀`, `y = (q + p - 1) r + e₀`, is
+`-Σ_{j ≤ K} a_pq(j) P_{e₀-1}(γ_j) + a_pq(K) P_{e₀+D}(γ_K)`, where
+`P_I(c) = Σ_{e ≤ I} a_pq(e) ψ_pq(c - e)`. -/
+theorem coeff_general_e {K D c0 e0 : ℕ} (hK1 : 1 ≤ K) (he0 : 1 ≤ e0)
+    (hD : D + e0 ≤ (p * q).totient) (hc0 : c0 < w) (hK : K + q + p + 1 ≤ p * q) :
+    (cyclotomic (p * q * r * s) ℤ).coeff (s * (K * r + D * w + c0) + ((q + p - 1) * r + e0))
+      = - ∑ j ∈ range (K + 1), (cyclotomic (p * q) ℤ).coeff j * ∑ e ∈ range e0,
+            (cyclotomic (p * q) ℤ).coeff e
+            * Ψ (p * q) (((r * (K - j) + D + c0 + e0 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q)))
+        + (cyclotomic (p * q) ℤ).coeff K * ∑ e ∈ range (D + e0 + 1), (cyclotomic (p * q) ℤ).coeff e
+            * Ψ (p * q) (((D + c0 + e0 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q))) := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr; have hs := H.hs
+  have hpq := H.hpq; have hqr := H.hqr; have hgw := H.hgw; have hw := H.hw
+  have hnw := H.n_lt_w
+  have hp2 := hp.two_le
+  have hn2 : 2 ≤ p * q := two_le_mul2 hp hq
+  set n := p * q with hn
+  set g := n.totient with hg
+  set k := K * r + D * w + c0 with hk
+  have hgr : g < r := by
+    have : g ≤ g * w := Nat.le_mul_of_pos_right g (by omega)
+    omega
+  have hDw : D * w + w ≤ g * w := by
+    rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right w (by omega)
+  have he0w : w * e0 ≤ w * g := Nat.mul_le_mul_left w (by omega)
+  have hwr : w < r := by
+    have : w ≤ g * w := Nat.le_mul_of_pos_left w (by omega)
+    omega
+  have hkB : k + (q + p - 1) * r + w < n * r := by
+    have : K * r + (q + p - 1) * r + 2 * r ≤ n * r := by
+      rw [← add_mul, ← add_mul]; exact Nat.mul_le_mul_right r (by omega)
+    omega
+  have hkB2 : k + (q + p - 1) * r + w * e0 < n * r := by
+    have : K * r + (q + p - 1) * r + 2 * r ≤ n * r := by
+      rw [← add_mul, ← add_mul]; exact Nat.mul_le_mul_right r (by omega)
+    have h1 : w * g < r := by rw [mul_comm]; exact hgw
+    omega
+  have hrm : (q + p - 1) * r + e0 < n * r := by
+    have : (q + p - 1) * r + r ≤ n * r := by
+      rw [← Nat.succ_mul]; exact Nat.mul_le_mul_right r (by omega)
+    have := hr.pos
+    omega
+  have hys : (q + p - 1) * r + e0 < s := lt_trans hrm H.hms
+  have hsdiv : ¬ s ∣ n * r := fun h => absurd (Nat.le_of_dvd (Nat.mul_pos (by omega) hr.pos) h)
+    (not_le.2 H.hms)
+  have hrdiv := r_ndvd hp hq hpq hqr hr
+  have hgw' : w * g < r := by rw [mul_comm]; exact hgw
+  have hKr : r ≤ K * r := Nat.le_mul_of_pos_left r hK1
+  rw [class_formula (two_le_mul3 hp hq hr) hs hsdiv k _ hys, ← sum_range_reflect]
+  have hC : ∑ j ∈ range (k + 1), (cyclotomic (n * r) ℤ).coeff (k + 1 - 1 - j)
+        * (psi (n * r)).coeff ((s * (k - (k + 1 - 1 - j)) + ((q + p - 1) * r + e0)) % (n * r))
+      = ∑ d ∈ range (g + 1 - e0), (cyclotomic (n * r) ℤ).coeff (k - w * d)
+          * (cyclotomic n ℤ).coeff (d + e0) := by
+    have h1 : ∀ l ∈ range (k + 1), (cyclotomic (n * r) ℤ).coeff (k + 1 - 1 - l)
+        * (psi (n * r)).coeff ((s * (k - (k + 1 - 1 - l)) + ((q + p - 1) * r + e0)) % (n * r))
+        = if w ∣ l ∧ l / w + e0 ≤ g then
+            (cyclotomic (n * r) ℤ).coeff (k - l) * (cyclotomic n ℤ).coeff (l / w + e0) else 0 := by
+      intro l hl
+      have hlk : l ≤ k := Nat.lt_succ_iff.1 (mem_range.1 hl)
+      rw [show k + 1 - 1 - l = k - l by omega, show k - (k - l) = l by omega,
+        H.psi_term_e l e0 he0 (by rw [← hn]; have := hkB2; omega)]
+      split_ifs <;> ring
+    rw [sum_congr rfl h1, ← sum_filter]
+    have hinj : Set.InjOn (fun d => w * d) (range (g + 1 - e0) : Set ℕ) := fun x _ y _ h =>
+      Nat.eq_of_mul_eq_mul_left (by omega) h
+    have hset : (range (k + 1)).filter (fun l => w ∣ l ∧ l / w + e0 ≤ g)
+        = (range (g + 1 - e0)).image (fun d => w * d) := by
+      ext l
+      simp only [mem_filter, mem_range, mem_image]
+      constructor
+      · rintro ⟨-, ⟨d, rfl⟩, hd⟩
+        rw [Nat.mul_div_cancel_left d (by omega)] at hd
+        exact ⟨d, by omega, rfl⟩
+      · rintro ⟨d, hd, rfl⟩
+        have : w * d < w * g := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
+        refine ⟨by omega, ⟨d, rfl⟩, ?_⟩
+        rw [Nat.mul_div_cancel_left d (by omega)]
+        omega
+    rw [hset, sum_image hinj]
+    refine sum_congr rfl fun d _ => ?_
+    rw [Nat.mul_div_cancel_left d (by omega)]
+  rw [hC]
+  have hw1 : (w : ZMod n) = 1 := by rw [← ZMod.natCast_mod, H.hwn, Nat.cast_one]
+  set γ : ℕ → ZMod n := fun j => ((r * (K - j) + D + c0 + e0 : ℕ) : ZMod n) with hγ
+  have hband : ∀ K' x, x < r → (cyclotomic (n * r) ℤ).coeff (r * K' + x)
+      = - ∑ j ∈ range (K' + 1), (cyclotomic n ℤ).coeff j * Ψ n ((r * (K' - j) + x : ℕ) : ZMod n) := by
+    intro K' x hx
+    rw [class_formula hn2 hr hrdiv K' x hx]
+    congr 1
+    refine sum_congr rfl fun j _ => ?_
+    rw [Ψ, ZMod.val_natCast]
+  -- rows `d ≤ D`: band `K`
+  have hlow : ∀ d, d ≤ D → (cyclotomic (n * r) ℤ).coeff (k - w * d)
+      = - ∑ j ∈ range (K + 1), (cyclotomic n ℤ).coeff j * Ψ n (γ j - ((d + e0 : ℕ) : ZMod n)) := by
+    intro d hd
+    have hdw : (D - d) * w + d * w = D * w := by rw [← add_mul]; congr 1; omega
+    have hx : (D - d) * w + c0 < r := by
+      have : (D - d) * w ≤ D * w := Nat.mul_le_mul_right w (by omega)
+      omega
+    have hkx : k - w * d = r * K + ((D - d) * w + c0) := by
+      rw [mul_comm w d, mul_comm r K]; omega
+    rw [hkx, hband _ _ hx]
+    congr 1
+    refine sum_congr rfl fun j _ => ?_
+    congr 2
+    rw [hγ]
+    simp only
+    rw [eq_sub_iff_add_eq]
+    push_cast
+    rw [Nat.cast_sub hd, hw1]
+    push_cast
+    ring
+  -- rows `D < d < g`: band `K - 1`
+  have hhigh : ∀ d, D < d → d < g + 1 - e0 → (cyclotomic (n * r) ℤ).coeff (k - w * d)
+      = - ∑ j ∈ range K, (cyclotomic n ℤ).coeff j * Ψ n (γ j - ((d + e0 : ℕ) : ZMod n)) := by
+    intro d hd1 hd2
+    have hdD : (d - D) * w + D * w = d * w := by rw [← add_mul]; congr 1; omega
+    have hdg : (d - D) * w ≤ g * w := Nat.mul_le_mul_right w (by omega)
+    have hdg' : (d - D) * w + w * e0 ≤ g * w + w := by
+      have : (d - D) * w + w * e0 ≤ (g + 1) * w := by
+        rw [mul_comm w e0, ← add_mul]; exact Nat.mul_le_mul_right w (by omega)
+      linarith [this, show (g + 1) * w = g * w + w by ring]
+    have hdc : c0 < (d - D) * w := by
+      have : w ≤ (d - D) * w := Nat.le_mul_of_pos_left w (by omega)
+      omega
+    have hx : r - (d - D) * w + c0 < r := by omega
+    have hK' : K - 1 + 1 = K := by omega
+    have hkx : k - w * d = r * (K - 1) + (r - (d - D) * w + c0) := by
+      have : r * (K - 1) + r = K * r := by
+        rw [mul_comm K r, ← Nat.mul_succ, Nat.succ_eq_add_one, hK']
+      rw [mul_comm w d]; omega
+    rw [hkx, hband _ _ hx, hK']
+    congr 1
+    refine sum_congr rfl fun j hj => ?_
+    have hjK : j < K := mem_range.1 hj
+    congr 2
+    rw [hγ]
+    simp only
+    rw [eq_sub_iff_add_eq]
+    have e1 : r * (K - j) = r * (K - 1 - j) + r := by
+      rw [← Nat.mul_succ]; congr 1; omega
+    rw [e1]
+    push_cast
+    rw [Nat.cast_sub (by omega : (d - D) * w ≤ r), Nat.cast_mul, Nat.cast_sub (by omega : D ≤ d),
+      hw1]
+    ring
+  -- assemble
+  have hcyc : ∀ c : ZMod n, ∑ d ∈ range (g + 1 - e0), (cyclotomic n ℤ).coeff (d + e0)
+      * Ψ n (c - ((d + e0 : ℕ) : ZMod n))
+        = - ∑ e ∈ range e0, (cyclotomic n ℤ).coeff e * Ψ n (c - (e : ZMod n)) := by
+    intro c
+    have h := cyclic hn2 c
+    rw [← sum_range_add_sum_Ico _ (by omega : e0 ≤ g + 1)] at h
+    have h2 : ∑ e ∈ Ico e0 (g + 1), (cyclotomic n ℤ).coeff e * Ψ n (c - (e : ZMod n))
+        = ∑ d ∈ range (g + 1 - e0), (cyclotomic n ℤ).coeff (d + e0)
+          * Ψ n (c - ((d + e0 : ℕ) : ZMod n)) := by
+      rw [sum_Ico_eq_sum_range]
+      refine sum_congr rfl fun d _ => ?_
+      rw [add_comm e0 d]
+    linarith
+  have hsplit : ∀ d ∈ range (g + 1 - e0), (cyclotomic (n * r) ℤ).coeff (k - w * d)
+      * (cyclotomic n ℤ).coeff (d + e0)
+      = - ∑ j ∈ range (K + 1), (cyclotomic n ℤ).coeff j * ((cyclotomic n ℤ).coeff (d + e0)
+          * Ψ n (γ j - ((d + e0 : ℕ) : ZMod n)))
+        + (if D < d then (cyclotomic n ℤ).coeff K * ((cyclotomic n ℤ).coeff (d + e0)
+          * Ψ n (γ K - ((d + e0 : ℕ) : ZMod n))) else 0) := by
+    intro d hd
+    have hdg := mem_range.1 hd
+    split_ifs with h
+    · rw [hhigh d h hdg, sum_range_succ, neg_mul, sum_mul]
+      rw [show ∑ j ∈ range K, (cyclotomic n ℤ).coeff j * Ψ n (γ j - ((d + e0 : ℕ) : ZMod n))
+          * (cyclotomic n ℤ).coeff (d + e0) = ∑ j ∈ range K, (cyclotomic n ℤ).coeff j
+          * ((cyclotomic n ℤ).coeff (d + e0) * Ψ n (γ j - ((d + e0 : ℕ) : ZMod n)))
+          from sum_congr rfl fun j _ => by ring]
+      ring
+    · rw [hlow d (by omega), neg_mul, sum_mul, add_zero]
+      congr 1
+      refine sum_congr rfl fun j _ => ?_
+      ring
+  rw [sum_congr rfl hsplit, sum_add_distrib, sum_neg_distrib, sum_comm]
+  simp_rw [← mul_sum]
+  rw [sum_congr rfl fun j _ => by rw [hcyc (γ j)]]
+  rw [← sum_filter, ← mul_sum]
+  have hfilt : (range (g + 1 - e0)).filter (fun d => D < d) = Ico (D + 1) (g + 1 - e0) := by
+    ext d; simp only [mem_filter, mem_range, mem_Ico]; omega
+  rw [hfilt]
+  have htail : ∑ d ∈ Ico (D + 1) (g + 1 - e0), (cyclotomic n ℤ).coeff (d + e0)
+      * Ψ n (γ K - ((d + e0 : ℕ) : ZMod n))
+      = - ∑ e ∈ range (D + e0 + 1), (cyclotomic n ℤ).coeff e * Ψ n (γ K - (e : ZMod n)) := by
+    have h := cyclic hn2 (γ K)
+    rw [← sum_range_add_sum_Ico _ (by omega : D + e0 + 1 ≤ g + 1)] at h
+    have h2 : ∑ e ∈ Ico (D + e0 + 1) (g + 1), (cyclotomic n ℤ).coeff e * Ψ n (γ K - (e : ZMod n))
+        = ∑ d ∈ Ico (D + 1) (g + 1 - e0), (cyclotomic n ℤ).coeff (d + e0)
+          * Ψ n (γ K - ((d + e0 : ℕ) : ZMod n)) := by
+      rw [sum_Ico_eq_sum_range, sum_Ico_eq_sum_range]
+      rw [show g + 1 - (D + e0 + 1) = g + 1 - e0 - (D + 1) by omega]
+      refine sum_congr rfl fun d _ => ?_
+      rw [show D + e0 + 1 + d = D + 1 + d + e0 by ring]
+    linarith
+  rw [htail]
+  have hγK : γ K = ((D + c0 + e0 : ℕ) : ZMod n) := by
     rw [hγ]; simp only [Nat.sub_self, mul_zero, zero_add]
   rw [hγK]
   simp only [sum_neg_distrib, mul_neg, neg_neg]

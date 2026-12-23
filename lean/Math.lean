@@ -48,5 +48,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.Spine
 import Math.NumberTheory.Cyclotomic.Quinary.Lift
 import Math.NumberTheory.Cyclotomic.Quinary.LiftHalf
 import Math.NumberTheory.Cyclotomic.Quinary.Window
+import Math.NumberTheory.Cyclotomic.Quinary.Prefix
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
+import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
