@@ -1,0 +1,43 @@
+1. progression formula against the direct convolution
+   m=15 s=31 w=46: 465 columns, mismatches 0
+   m=15 s=29 w=76: 435 columns, mismatches 0
+   m=21 s=43 w=64: 40 columns, mismatches 0
+   m=21 s=41 w=106: 40 columns, mismatches 0
+   m=105 s=211 w=106: 40 columns, mismatches 0
+   m=105 s=419 w=316: 40 columns, mismatches 0
+2. the table W: integer values, zero exactly at the idempotent residues
+   m=105 g=48: W = 0 exactly for the 8 idempotents [0, 1, 15, 21, 36, 70, 85, 91]; least max|W| otherwise 73 (= 1.521 g) at d0=46
+   m=165 g=80: W = 0 exactly for the 8 idempotents [0, 1, 45, 55, 66, 100, 111, 121]; least max|W| otherwise 106 (= 1.325 g) at d0=61
+   m=195 g=96: W = 0 exactly for the 8 idempotents [0, 1, 40, 66, 91, 105, 130, 156]; least max|W| otherwise 137 (= 1.427 g) at d0=76
+   m=231 g=120: W = 0 exactly for the 8 idempotents [0, 1, 22, 78, 99, 133, 154, 210]; least max|W| otherwise 182 (= 1.517 g) at d0=64
+3. windows at a small angle, on columns computed as traces
+   m=15 s=331 d=2: 4785 columns in the windows 0, 1, g agree; max ratio in window g 1.631, overall 1.631
+   m=15 s=331 d=3: 4695 columns in the windows 0, 1, g agree; max ratio in window g 1.004, overall 1.255
+   m=15 s=331 d=6: 4425 columns in the windows 0, 1, g agree; max ratio in window g 0.018, overall 1.008
+   m=15 s=331 d=7: 4335 columns in the windows 0, 1, g agree; max ratio in window g 1.526, overall 1.750
+   m=15 s=331 d=10: 4065 columns in the windows 0, 1, g agree; max ratio in window g 0.030, overall 1.007
+   m=15 s=331 d=11: 3975 columns in the windows 0, 1, g agree; max ratio in window g 1.638, overall 1.764
+   m=15 s=331 d=13: 3795 columns in the windows 0, 1, g agree; max ratio in window g 1.008, overall 1.495
+   m=21 s=421 d=2: 8421 columns in the windows 0, 1, g agree; max ratio in window g 1.671, overall 1.671
+   m=21 s=421 d=3: 8211 columns in the windows 0, 1, g agree; max ratio in window g 1.003, overall 1.421
+   m=21 s=421 d=6: 7581 columns in the windows 0, 1, g agree; max ratio in window g 1.506, overall 1.589
+   m=21 s=421 d=7: 7371 columns in the windows 0, 1, g agree; max ratio in window g 0.017, overall 1.005
+   m=21 s=421 d=10: 6741 columns in the windows 0, 1, g agree; max ratio in window g 1.004, overall 1.335
+   m=21 s=421 d=11: 6531 columns in the windows 0, 1, g agree; max ratio in window g 1.668, overall 2.009
+   m=21 s=421 d=13: 6111 columns in the windows 0, 1, g agree; max ratio in window g 1.509, overall 1.676
+   m=15 s=449 d=2: 6555 columns in the windows 0, 1, g agree; max ratio in window g 1.628, overall 1.628
+   m=15 s=449 d=3: 6465 columns in the windows 0, 1, g agree; max ratio in window g 1.006, overall 1.503
+   m=15 s=449 d=6: 6195 columns in the windows 0, 1, g agree; max ratio in window g 0.013, overall 1.006
+   m=15 s=449 d=7: 6105 columns in the windows 0, 1, g agree; max ratio in window g 1.507, overall 2.251
+   m=15 s=449 d=10: 5835 columns in the windows 0, 1, g agree; max ratio in window g 0.022, overall 1.005
+   m=15 s=449 d=11: 5745 columns in the windows 0, 1, g agree; max ratio in window g 1.632, overall 1.757
+   m=15 s=449 d=13: 5565 columns in the windows 0, 1, g agree; max ratio in window g 1.017, overall 1.489
+4. the idempotent residues: Theorem thm:idemcols on 3*5*11 (r > (p-1)(q-1))
+   d=45: C(J) = g s + d = 1240925 > phi(M) = 1240800
+   d=55: C(J) = g s + d = 1240935 > phi(M) = 1240800
+   d=66: C(J) = g s + d = 1240946 > phi(M) = 1240800
+   d=100: C(J) = g s + d = 1240980 > phi(M) = 1240800
+   d=111: C(J) = g s + d = 1240991 > phi(M) = 1240800
+   d=121: C(J) = g s + d = 1241001 > phi(M) = 1240800
+   d=166: C(J) = g s + d = 1241046 > phi(M) = 1240800
+all checks passed

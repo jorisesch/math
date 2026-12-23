@@ -1,0 +1,231 @@
+\section{The classes of $\pm1$ over a tower base}\label{sec:towerslice}
+
+We keep the notation of Section~\ref{sec:towercolumns}: $m$ odd and squarefree, $g=\varphi(m)$,
+$s$ a prime with $s\equiv\varepsilon\pmod m$, $\varepsilon=\pm1$, $M=ms$. Here the unit $u$ lies in
+the class of $1$ modulo $m$; by Corollary~\ref{cor:slice} the class of $-1$ has the same column
+values up to sign. Let $w$ be the inverse of $u$ modulo $M$, $0<w<M$, so $w\equiv1\pmod m$, and let
+\[
+  d=w\bmod s,\qquad 0<d<s .
+\]
+For every prime $t\equiv u\pmod M$ we have $d=t^{-1}\bmod s$: this is the angle of the wraps
+section of \cite{QNF}. For an integer $J$ write $C(J)=\sum_ib_ic_M(J-i)$; by
+Corollary~\ref{cor:slice} this is the column $C_j(M,u)$ with $J=wj$, so $\max_J|C(J)|$ is the
+largest column. Lemma T5 on these classes is the statement $\varphi(M)<\max_J|C(J)|$.
+
+Write $a_e$ for the coefficients of $\Phi_m$, and $h_z$, $0\le z<m$, for the coefficients of the
+polynomial $H=(1-x^m)/\Phi_m$ of degree $m-g$, padded with zeros to length $m$; so
+$1/\Phi_m=\sum_{i\ge0}h_{i\bmod m}x^i$. Put
+\[
+  P(\nu)=\sum_{z=0}^{m-1}h_z\,c_m(\nu-z),\qquad
+  \Gamma_\nu(y)=\sum_{z=0}^{y-1}\Bigl(h_z\,c_m(\nu-z)-\frac{P(\nu)}m\Bigr)\quad(0\le y<m),
+\]
+and extend $\Gamma_\nu$ to all integers $y$ with period $m$ (the sum over a full period is zero).
+Everything in this section is proved on paper and checked numerically
+(\texttt{code/tower\_slice.py}, output in \texttt{code/tower\_slice.txt}); none of it is in Lean.
+
+\begin{lemma}\label{lem:slicesums}
+For all integers $\nu$, $n$ and $y$:
+(a) $\sum_ea_e\,c_m(n-e)=0$;
+(b) $\sum_ea_eP(\nu-e)=0$ and $\sum_ea_e\Gamma_{\nu-e}(y)=0$;
+(c) $\sum_e e\,a_eP(\nu-e)=-m\,c_m(\nu)$;
+(d) $\sum_ea_e\,h_{(y-e)\bmod m}=0$.
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_ea_ec_m(n-e)=\sum_\alpha\alpha^n\Phi_m(\alpha^{-1})=0$, the sum over $\alpha\in\mu_m^*$.
+(b) follows from (a), since $P$ and $\Gamma_\nu(y)$ are combinations of the values $c_m(\nu-z)$
+with coefficients that do not depend on $\nu$, apart from the term $yP(\nu)/m$. (d) is the
+coefficient of $x^y$ in $\Phi_mH=1-x^m\equiv0\pmod{x^m-1}$. (c) $P(\nu)=\sum_\alpha\alpha^\nu
+H(\alpha^{-1})$, so the sum is $\sum_\alpha\alpha^\nu\beta\Phi_m'(\beta)H(\beta)$ with
+$\beta=\alpha^{-1}$. Differentiating $\Phi_mH=1-x^m$ and using $\Phi_m(\beta)=0$ gives
+$\beta\Phi_m'(\beta)H(\beta)=-m$.
+\end{proof}
+
+\begin{theorem}\label{thm:progression}
+Let $J$ be an integer, $c=J\bmod s$, $\mu=J\bmod m$, and $\rho_e=(c-de)\bmod s$ for
+$0\le e\le g$. Then
+\[
+  \frac{C(J)}s=-\sum_{e=0}^{g}a_e\Bigl(\frac{\rho_e}{s}\,\frac{P(\mu-e)}m
+   +\varepsilon\,\Gamma_{\mu-e}\bigl(\rho_e+\tfrac{1-\varepsilon}2\bigr)\Bigr).
+\]
+\end{theorem}
+
+So $C(J)$ depends on $u$ only through the arithmetic progression $c-de$ modulo $s$, read twice:
+its residues modulo $m$ and its sizes $\rho_e/s$. Everything else is a table of the base $m$.
+
+\begin{proof}
+\emph{The coefficients of $B_w$.} $B_w=\Phi_m(x^w)\cdot(1/\Phi_m)=\sum_ea_ex^{we}\sum_kh_{k\bmod
+m}x^k$, so $b_i=\sum_{e:\,we\le i}a_eh_{(i-we)\bmod m}=\sum_{e:\,we\le i}a_eh_{(i-e)\bmod m}$ for every
+$i\ge0$, as $w\equiv1$. For $gw\le i$ all $e$ take part and $b_i=0$ by
+Lemma~\ref{lem:slicesums}(d).
+
+\emph{Splitting off $s$.} $c_M=c_mc_s$ and $c_s(a)=s[s\mid a]-1$. As in the proof of
+Corollary~\ref{cor:slice}, $\sum_ib_ic_m(J-i)=\sum_\alpha\alpha^JB_w(\alpha^{-1})=w\,c_m(J)$,
+because $B_w(\alpha)=w$ on $\mu_m^*$. Hence
+\[
+  C(J)=s\sum_{i\equiv J\ (s)}b_i\,c_m(J-i)-w\,c_m(\mu).
+\]
+
+\emph{The progression.} Write $J=c+s\lambda$ and $i=c+s\ell$ with $\ell\ge0$. Then $J-i\equiv
+\varepsilon(\lambda-\ell)$ and $i\equiv c+\varepsilon\ell\pmod m$; $c_m$ is even. The index $e$
+takes part in $b_i$ when $\ell_e\le\ell$, where $\ell_e=\lceil(we-c)/s\rceil$, and $0\le\ell_e$ because $0\le c<s$.
+Choose $L$ with $gw\le c+sL$. With $f_e(\ell)=h_{(c+\varepsilon\ell-e)\bmod m}\,c_m(\lambda-\ell)$,
+\[
+  \frac{C(J)}s=\sum_ea_e\sum_{\ell=\ell_e}^{L-1}f_e(\ell)-\frac ws\,c_m(\mu).
+\]
+Each $f_e$ has period $m$. Substituting $z=c+\varepsilon\ell-e$ gives
+$c_m(\lambda-\ell)=c_m(\mu-e-z)$, so the sum of $f_e$ over a period is $P(\mu-e)$. Put
+$S_e(x)=\sum_{\ell<x}f_e(\ell)-xP(\mu-e)/m$, which has period $m$ in $x$. Then
+$\sum_{\ell_e}^{L-1}f_e=(L-\ell_e)P(\mu-e)/m+S_e(L)-S_e(\ell_e)$. The terms in $L$ cancel:
+$\sum_ea_eP(\mu-e)=0$, and $\sum_ea_eS_e(L)=\sum_{\ell<L}c_m(\lambda-\ell)\sum_ea_eh_{c+\varepsilon\ell-e}=0$
+by Lemma~\ref{lem:slicesums}(b) and (d).
+
+Now $s\ell_e=we-c+\rho_e$ with $\rho_e=(c-we)\bmod s=(c-de)\bmod s$. The part
+$-\sum_ea_e(we-c)P(\mu-e)/(sm)$ equals $+\tfrac ws\,c_m(\mu)$ by Lemma~\ref{lem:slicesums}(b), (c), and
+cancels the last term. What is left is
+$-\sum_ea_e\bigl(\tfrac{\rho_e}sP(\mu-e)/m+S_e(\ell_e)\bigr)$.
+
+\emph{The partial sums.} Reducing $s\ell_e=we-c+\rho_e$ modulo $m$ gives
+$\varepsilon\ell_e\equiv e-c+\rho_e$. For $\varepsilon=1$, $z$ runs from $c-e$ up to $\rho_e-1$,
+so $S_e(\ell_e)=\Gamma_{\mu-e}(\rho_e)-\Gamma_{\mu-e}(c-e)$. For $\varepsilon=-1$, $z$ runs from
+$c-e$ down to $\rho_e+1$, so $S_e(\ell_e)=\Gamma_{\mu-e}(c-e+1)-\Gamma_{\mu-e}(\rho_e+1)$. The terms
+$\sum_ea_e\Gamma_{\mu-e}(c-e+\delta)$ vanish for every fixed $\delta$. Their difference in $c$ is
+$c_m(\mu-c-\delta)\sum_ea_eh_{c+\delta-e}=0$ by (d), so they do not depend on $c$. Their average
+over $c$ is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which is zero by (b).
+\end{proof}
+
+\begin{corollary}[finitely many tables]\label{cor:patterns}
+Put $k_e=\lfloor(c-de)/s\rfloor$, $c_0=c\bmod m$, $d_0=d\bmod m$. Then
+\[
+  \frac{C(J)}s=-\frac ds\,c_m(\mu)+\sum_ea_e\Bigl(k_e\frac{P(\mu-e)}m
+  -\varepsilon\,\Gamma_{\mu-e}\bigl(c_0-ed_0-\varepsilon k_e+\tfrac{1-\varepsilon}2\bigr)\Bigr).
+\]
+The exponents $k_e\in\{0,-1,\dots\}$ depend only on $c/s$ and $d/s$, through the order of the
+points $\{-ed/s\}$ in the circle. So for fixed $m$ the ratio $\max_J|C(J)|/\varphi(M)$ is a function
+of $d_0$, of the cell of $d/s$ between Farey fractions of order $g$, and of the linear term
+$d/s$, up to the condition that the residues $c_0$ are reached within the arc of $c/s$
+(automatic for an arc longer than $m/s$).
+\end{corollary}
+
+\begin{proof}
+Substitute $\rho_e=c-de-sk_e$, so $\rho_e\equiv c_0-ed_0-\varepsilon k_e\pmod m$. The part
+$-\sum_ea_e(c-de)P(\mu-e)/(sm)$ is $-\tfrac ds\,c_m(\mu)$ by Lemma~\ref{lem:slicesums}(b), (c).
+\end{proof}
+
+This explains why the computed ratios on the $\pm1$ slice (Remark~\ref{rem:slicedata}) show no decay
+as $s$ grows: for $s\to\infty$ along a fixed $d_0$ and a fixed Farey cell of $d/s$ the columns divided
+by $s$ converge.
+
+\subsection{A small angle}
+
+Put
+\[
+  W(c_0,\mu)=\sum_ea_e\Gamma_{\mu-e}(c_0-ed_0),\qquad
+  R_j(c_0,\mu)=\sum_{j<e\le g}a_e\,h_{(c_0-ed_0)\bmod m}\,c_m\bigl(\mu-c_0+(d_0-1)e\bigr).
+\]
+Both depend on $d_0$; $W$ takes integer values (the fractional parts add up to
+$d_0c_m(\mu)$ by Lemma~\ref{lem:slicesums}(c)). By the definition of $\Gamma$,
+\begin{equation}\label{eq:Wstep}
+  W(c_0+1,\mu)-W(c_0,\mu)=R_{-1}(c_0,\mu).
+\end{equation}
+
+\begin{corollary}[windows]\label{cor:windows}
+Suppose $gd<s$. For $0\le j\le g$ and $jd\le c<\min((j+1)d,s)$,
+\[
+  \frac{C(J)}s=-\frac ds\,c_m(\mu)-R_j(c_0,\mu)+
+  \begin{cases}-W(c_0,\mu)&\varepsilon=1,\\ \phantom{-}W(c_0+1,\mu)&\varepsilon=-1.\end{cases}
+\]
+\end{corollary}
+
+\begin{proof}
+In this window $k_e=0$ for $e\le j$ and $k_e=-1$ for $j<e\le g$, because $-s<c-gd$. Put these
+exponents into Corollary~\ref{cor:patterns}. Each $e$ with $j<e$ moves the argument of $\Gamma$ by one, and
+$\Gamma_\nu(y+1)-\Gamma_\nu(y)=h_yc_m(\nu-y)-P(\nu)/m$ turns that move into the $e$-th term of
+$R_j$ and cancels $k_eP/m$.
+\end{proof}
+
+For fixed $\mu$, as $c_0$ runs through a period and $j$ runs from $g$ down to $-1$, the values
+$W+R_j$ form a closed walk, by \eqref{eq:Wstep}. Its steps are the terms of $R_{-1}$. The term $e$
+is a step of size $|a_eh|\,g$ exactly when $\mu\equiv c_0-(d_0-1)e\pmod m$, and is smaller
+otherwise. Window $g$, that is $gd\le c<s$, is the bare table: $C(J)/s=-\tfrac ds c_m(\mu)\mp W$.
+
+\begin{theorem}\label{thm:idempotent}
+$W$ vanishes identically if and only if $d_0$ is $0$ or $1$ modulo every prime factor of $m$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:Wstep}, $W(c_0+1,\mu)-W(c_0,\mu)=\sum_\alpha\alpha^{\mu-c_0}X_\alpha(c_0)$. Here
+$X_\alpha(c_0)$ is the coefficient of $x^{c_0}$ in $H(x)\,\Phi_m(\alpha^{d_0-1}x^{d_0})$ modulo
+$x^m-1$. The characters $\mu\mapsto\alpha^\mu$, $\alpha\in\mu_m^*$, are linearly independent.
+So the difference vanishes for all $c_0,\mu$ if and only if every $X_\alpha$ vanishes, that is,
+$H(\zeta)\Phi_m(\alpha^{d_0-1}\zeta^{d_0})=0$ for all $\zeta$ with $\zeta^m=1$. Now $H(\zeta)\ne0$
+exactly for primitive $\zeta$, so the condition is that $\alpha^{d_0-1}\zeta^{d_0}$ is a primitive
+$m$-th root for all primitive $\alpha,\zeta$. Look at the component at one prime $\ell\mid m$. If
+$d_0\equiv0$, the component is $\alpha_\ell^{-1}$; if $d_0\equiv1$, it is $\zeta_\ell$; both are
+$\ne1$. Otherwise $d_0$ and $d_0-1$ are units modulo $\ell$, and
+$\zeta_\ell=\alpha_\ell^{-(d_0-1)/d_0}$ is primitive and makes the component $1$. So the difference
+vanishes identically exactly at the idempotent residues. There $W$ does not depend on $c_0$, so it
+equals its average over $c_0$, which is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which
+is zero by Lemma~\ref{lem:slicesums}(b). At the other residues the difference is not identically
+zero, so neither is $W$.
+\end{proof}
+
+So at a small angle the bare table is blind exactly on the $2^k$ idempotent residues, $k$ the number
+of prime factors of $m$. There the windows below $gd$ take over. For idempotent $d_0$,
+\eqref{eq:Wstep} gives $R_{-1}=0$, so $R_0(c_0,\mu)=-h_{c_0}c_m(\mu-c_0)$, and in the window
+$0\le c<d$, for both signs $\varepsilon$,
+\begin{equation}\label{eq:window0}
+  \frac{C(J)}s=h_{c_0}\,c_m(\mu-c_0)-\frac ds\,c_m(\mu).
+\end{equation}
+At $\mu=c_0$ this is $g\,h_{c_0}-\tfrac dsc_m(c_0)$. It beats $g$ in absolute value when $h_{c_0}$ and
+$c_m(c_0)$ have opposite signs.
+
+\begin{lemma}\label{lem:signwitness}
+Let $m=pqr$ with primes $p<q<r$ and $(p-1)(q-1)<r$. There is $k\in\{1,2\}$ with $q\nmid kr+p$,
+and $y=kr+p$ has $h_y=1$ and $c_m(y)=-1$.
+\end{lemma}
+
+\begin{proof}
+At most one $k$ modulo $q$ has $q\mid kr+p$, and $1,2$ are distinct modulo $q$. Since
+$\Phi_{pqr}(x)=\Phi_{pq}(x^r)/\Phi_{pq}(x)$, we have $H=\Phi_{pq}(x)\,H_{pq}(x^r)$ with
+$H_{pq}=(1-x^p)(1-x^q)/(1-x)$, whose coefficients $\eta_i$ are $1$ for $0\le i<p$. So
+$h_y=\sum_i\eta_i\,a_{pq}(y-ir)$. Since $\deg\Phi_{pq}=(p-1)(q-1)<r$, only $i=k$ contributes, and
+$k<p$. That gives $h_y=a_{pq}(p)=1$: by $\Phi_{pq}=(1-x)\sum_{n\in\langle p,q\rangle}x^n$ below its
+degree, $p$ lies in the semigroup $\langle p,q\rangle$ and $p-1$ does not. Finally
+$c_m(y)=c_p(y)c_q(y)c_r(y)=(-1)(-1)(-1)$, because $p\nmid kr$ ($k<p$), $q\nmid y$ and $0<p<r$.
+\end{proof}
+
+\begin{theorem}\label{thm:idemcols}
+Let $p<q<r$ be odd primes with $(p-1)(q-1)<r$, $m=pqr$, $g=\varphi(m)$, and let $s$ be a prime with
+$s\equiv\pm1\pmod m$. Let $u\equiv\pm1\pmod m$ be a unit modulo $ms$, and let $d=u^{-1}\bmod s$. Suppose
+$d\bmod m$ is $0$ or $1$ modulo each of $p,q,r$, $gd<s$, and $y<d$ for the $y$ of
+Lemma~\ref{lem:signwitness} (for instance $2r+p<d$). Then $\varphi(ms)<\max_j|C_j(ms,u)|$, so
+$\Phi_{pqrst}$ is not flat for every prime $ms<t$ with $t\equiv u\pmod{ms}$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:slice} take $u\equiv1$. Choose $J$ with $J\bmod s=y$ and $J\bmod m=y$. Then
+$c=y<d$ lies in the window $j=0$, and \eqref{eq:window0} gives
+$C(J)=gs\,h_y-d\,c_m(y)=gs+d$. This exceeds $g(s-1)=\varphi(ms)$. The last claim is
+Corollary~\ref{cor:columns}.
+\end{proof}
+
+In the angle $t^{-1}\bmod s$ of \cite{QNF}, the cancellation theorem there covers, for $p\ge5$, two
+residues of the angle modulo $m$ for each pair of signs, at every angle. For the classes $s\equiv
+t\equiv\pm1$ these include the residue $0$, which is idempotent. Theorem~\ref{thm:idemcols} adds the
+other idempotent residues at a small angle, with $p=3$ allowed, for $pqrs<t$. The residue $1$ with
+$w=d$ is the isolated regime $g(w-1)<s$ of Section~\ref{sec:towercolumns}.
+
+\begin{remark}[data]\label{rem:tableW}
+For the residues that are not idempotent, the bare table must satisfy $g+1\le\max|W|$ for
+Corollary~\ref{cor:windows} to give a strict column at a small angle. On $m=105,165,195,231$ the least
+$\max|W|$ over those residues is $1.52g$, $1.33g$, $1.43g$, $1.52g$. The script checks
+Theorem~\ref{thm:progression} against the direct convolution on six bases, and
+Theorem~\ref{thm:idempotent} on these four. It also checks Corollary~\ref{cor:windows} in the
+windows $j=0$ and $j=g$ on columns computed as traces. This is evidence, not a proof.
+\end{remark}
+
+What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
+residues that are not idempotent; the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
+walk of the same kind over the Farey cells of $d/s$; and the idempotent residues when
+$r<(p-1)(q-1)$, where a witness $y$ with $h_y\,c_m(y)<0$ is needed beyond the first block.
