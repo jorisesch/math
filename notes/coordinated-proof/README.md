@@ -1210,6 +1210,52 @@ finite statement for $(p,q)=(5,7),(5,11)$ finds such a choice for every unit $\r
 $K\in\{1,p\}$ for most $\rho$ (the mirror window $r\equiv q+\delta$ uses $K=p$) and $K\le q$
 always; $\rho\equiv\pm1$ needs the deepest rows.
 
+### 4A.5. The upper bound in A2′(a): a rectangle lemma for $\Phi_{pq}$ (open, with a reduction)
+
+For $r\equiv\pm1\pmod{pq}$, formula (1) of [a2-counterexample.md](a2-counterexample.md) writes
+every coefficient of the family $u\equiv1/w$ ($w\equiv1 \bmod pq$, $2\le w$, $\varphi(pq)w<r$) as
+$F\cdot F-\chi\cdot S$ with $|F|,|\chi|\le1$ and $S=S_{J,L}(B)=\sum_{i\le J}b_iF_L(B+(J-i)\rho)$.
+For $\rho=1$, $-S$ is the rectangle sum below; for $\rho=-1$ the symmetry $P_I(c)=P_{g-1-I}(-c)$
+(proof of Theorem 4A.4h) turns $S$ into a rectangle sum with $L$ replaced by $g-1-L$. Put
+
+$$
+R_{J,L}(c)=\sum_{i\le J}\sum_{e\le L}b_ib_e\,\tilde\psi(c-i-e)=\sum_{i\le J}b_i\,P_L(c-i)
+\qquad(-1\le J,L\le g,\ c\in\mathbb Z/n).
+$$
+
+So $|V|\le1+\max|R_{J,L}(c)|$, and the height-2 half of A2′(a) follows from:
+
+**Rectangle lemma (conjecture).** For primes $5\le p<q$: $|R_{J,L}(c)|\le1$ for all $J,L,c$ if
+and only if $q\equiv-1\pmod p$.
+
+Evidence: exact over all $J,L,c$ for $(5,19),(7,13),(5,29),(7,41),(11,43),(13,103)$ (maximum 1)
+and $(5,7),(5,11),(5,13),(7,29),(11,23)$ (maximum 2). The "only if" half is what the witnesses of
+§4A.4 use; the "if" half is open.
+
+**Reduction (paper).** Let $K=\max\{k:kq\le L\}$ and, for $k\le K$, let $\tau_k$ be the least
+element of $S=p\mathbb N+q\mathbb N$ above $L$ in the class of $kq$ modulo $p$. Since
+$(1-X^p)\sum_{t\in S,t\le L}X^t=\sum_{k\le K}(X^{kq}-X^{\tau_k})$ and
+$\sum_{k\le K}X^{kq}(1-X^q)=1-X^{(K+1)q}$,
+
+$$
+\sum_{e\le L}b_eX^e\,\psi_n=-1+X^{(K+1)q}+(1-X^q)\Bigl(\sum_{k\le K}X^{\tau_k}-B(L)\,X^{L+1}\tfrac{1-X^p}{1-X}\Bigr).
+$$
+
+When $q\equiv-1\pmod p$ the class of $kq$ is $-k$, so the offsets $\tau_k-L-1\in[0,p-1]$ are
+$K+1$ cyclically consecutive residues; if $B(L)=1$ the bracket is minus the complementary set,
+again cyclically consecutive. So for $q\equiv-1$, with $O\subseteq[0,p-1]$ a cyclic interval of
+residues and $\varepsilon=1-2B(L)$,
+
+$$
+R_{J,L}(c)=-\hat b(c)+\hat b\bigl(c-(K+1)q\bigr)+\varepsilon\sum_{o\in O}\Bigl(\hat b(c-L-1-o)-\hat b(c-L-1-q-o)\Bigr),
+\qquad \hat b(x)=b_{x\bmod n}\,[x\bmod n\le J].
+$$
+
+Each sum over $O$ is one or two interval sums of $\hat b$, i.e. differences of
+$B(\min(\cdot,J))$, so every piece lies in $\{-1,0,1\}$; what is missing is the case analysis
+(on the semigroup $p\mathbb N+q\mathbb N$ with $q=(a+1)p-1$) showing the pieces never add up
+beyond 1.
+
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
 Nothing in this section closes a lemma; it records where the lone-monomial method of
