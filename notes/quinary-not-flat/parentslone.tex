@@ -117,10 +117,37 @@ this contradicts A2low; $s=pqr$ is impossible; if $pqr<s$, A2 gives $s\equiv\pm1
 \cite{pmone} or T5. (3) is (1) and (2) together, with $t\ne pqrs$.
 \end{proof}
 
+\begin{theorem}[threshold on the largest prime]\label{thm:bigt}
+Let $5\le p<q<r<s<t$ be primes and suppose one of (a), (b), (c) of
+Corollary~\ref{cor:parentslone} holds for $v=t$. If $\Phi_{pqrst}$ is flat, then
+$A(pqrs)\le2$, with no condition on $s$. Under A2 and A2low, $s\equiv\pm1\pmod{pqr}$; under
+A4 in addition, $t\not\equiv\pm1\pmod{pqr}$.
+\end{theorem}
+\begin{proof}
+Corollary~\ref{cor:parentslone} with $(u,v)=(s,t)$ needs a threshold on $v=t$ only. Then A2 or
+A2low as in part (2) of Theorem~\ref{thm:spine}. If also $t\equiv\pm1\pmod{pqr}$, then
+\cite{pmone} or A4 applies.
+\end{proof}
+
+So under the four hypotheses Case III splits into two parts: both $s$ and $t$ are at most
+$T(m)$; or $s\le T(m)<t<pqrs$ with $s\equiv\pm1$ and $t\not\equiv\pm1\pmod{pqr}$
+(\texttt{Spine.flat\_case\_three'}). In the second part $s=k\,pqr\pm1$ with
+$k\,pqr<T(m)+1$, so $k$ is bounded by a function of $p$ and $q$ alone (for (b),
+$k\,pqr\le 6Dg(p+q-1)+1$ and $D<pqr$ give $k\le6g(p+q-1)$).
+
+\paragraph{Where these thresholds stop.} Every factorization of $\psi_{mu}$ used here has the
+factor $\Phi_m(X)$ of degree $D$, so the bound $n!\prod_k\deg f_k$ of
+Theorem~\ref{thm:parentslone} is at least $D$, and with $\deg\psi_{pq}=p+q-1$ it is at least
+$6Dg(p+q-1)$ for three factors. Lowering it further needs a monomial alone in its class that is
+not a vertex of a product box, or another tool for the part of Case III where both large
+primes are at most $T(m)$. (This is a remark on the method, not a theorem.)
+
 In \Lean\ the hypotheses are the propositions \texttt{Spine.A2}, \texttt{Spine.A2low},
 \texttt{Spine.A4}, \texttt{Spine.T5}, and the three parts are \texttt{Spine.case\_two},
 \texttt{Spine.case\_one} (with \texttt{Spine.tower\_of\_flat}) and
-\texttt{Spine.flat\_case\_three}, with the standard axioms only. Proving one of the
+\texttt{Spine.flat\_case\_three}; Theorem~\ref{thm:bigt} is \texttt{Spine.parent\_of\_big\_t},
+\texttt{Spine.tower\_of\_big\_t} and \texttt{Spine.flat\_case\_three'}. All use the standard
+axioms only. Proving one of the
 hypotheses removes it from these statements. What is not covered by the spine is Case III,
 $s\le T(m)$ and $t<pqrs$, and the bases with $p=3$, where A2 is false as stated (for
 $m=3\cdot5\cdot29$ the classes of height at most two are $\pm1,\pm104,\pm121,\pm194,\pm209$,

@@ -205,4 +205,67 @@ theorem flat_case_three (hA2 : A2) (hA2low : A2low) (hA4 : A4) (hT5 : T5) {p q r
     exact not_dvd_four hp hq hr hs ht hpq hqr hrs hst dvd_rfl
   exact case_one hA2 hA2low hT5 hp hq hr hs ht hp5 hpq hqr hrs hst (by omega) hflat
 
+/-! ## Thresholds on the largest prime
+
+The parent `Φ_pqrs` is obtained from `Φ_pqrst` by the lone-monomial identity with `v = t`, so
+its height bound needs a threshold on `t` only, with no condition on `s`. This shrinks
+Case III. -/
+
+/-- A flat `Φ_pqrst` has `A(pqrs) ≤ 2` as soon as one of `2DE`, `6Dg(p + q - 1)`,
+`24Dg(p - 1)` is below `t`. No condition on `s`. -/
+theorem parent_of_big_t {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (hst : s < t)
+    (hbig : ParentBig p q r t) (hflat : Flat (p * q * r * s * t)) (i : ℕ) :
+    |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2 := by
+  have hm2 : 2 ≤ p * q * r :=
+    le_trans (two_le_mul_of_prime hp hq) (Nat.le_mul_of_pos_right _ hr.pos)
+  obtain ⟨-, -, hspqr, htN, hts, -, -⟩ :=
+    not_dvd_facts hp hq hr hs ht hpq hqr hrs (by omega) hst.ne'
+  rcases hbig with h | h | h
+  · exact parent_height_lone_two hm2 hs hspqr ht htN hts h hflat i
+  · exact parent_height_lone_three hp hq hr hs ht hpq hqr hrs (by omega) hst.ne' h hflat i
+  · exact parent_height_lone_four hp hq hr hs ht hpq hqr hrs (by omega) hst.ne' h hflat i
+
+/-- With A2 and A2low, a four-prime `Φ_pqrs` of height at most `2` has `s ≡ ±1 (mod pqr)`. -/
+theorem pm_one_of_height_two (hA2 : A2) (hA2low : A2low) {p q r s : ℕ} (hp : p.Prime)
+    (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r)
+    (hrs : r < s) (h2 : ∀ i, |(cyclotomic (p * q * r * s) ℤ).coeff i| ≤ 2) :
+    PmOneMod s (p * q * r) := by
+  rcases lt_trichotomy s (p * q * r) with hlt | heq | hgt
+  · obtain ⟨i, hi⟩ := hA2low hp hq hr hs hp5 hpq hqr hrs hlt
+    have := h2 i
+    omega
+  · exact absurd heq (fun h => not_dvd_of_prime_gt hp hq hr hs (by omega) (by omega) hrs
+      (h ▸ dvd_rfl))
+  · exact hA2 hp hq hr hs hp5 hpq hqr hgt h2
+
+/-- **Tower from the largest prime.** With A2 and A2low, a flat `Φ_pqrst` with one of the
+thresholds below `t` has `s ≡ ±1 (mod pqr)`. -/
+theorem tower_of_big_t (hA2 : A2) (hA2low : A2low) {p q r s t : ℕ} (hp : p.Prime)
+    (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) (hst : s < t) (hbig : ParentBig p q r t)
+    (hflat : Flat (p * q * r * s * t)) : PmOneMod s (p * q * r) :=
+  pm_one_of_height_two hA2 hA2low hp hq hr hs hp5 hpq hqr hrs
+    (parent_of_big_t hp hq hr hs ht hpq hqr hrs hst hbig hflat)
+
+/-- **What the spine leaves, sharper.** With A2, A2low, A4 and T5, a flat `Φ_pqrst` with
+`5 ≤ p` has `t < pqrs`, no threshold below `s`, and either no threshold below `t` (both large
+primes at most `T(m)`), or `s ≡ ±1` and `t ≢ ±1 (mod pqr)`. -/
+theorem flat_case_three' (hA2 : A2) (hA2low : A2low) (hA4 : A4) (hT5 : T5) {p q r s t : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hst : s < t)
+    (hflat : Flat (p * q * r * s * t)) :
+    ¬ ParentBig p q r s ∧ t < p * q * r * s ∧
+      (¬ ParentBig p q r t ∨ (PmOneMod s (p * q * r) ∧ ¬ PmOneMod t (p * q * r))) := by
+  obtain ⟨h1, h2⟩ := flat_case_three hA2 hA2low hA4 hT5 hp hq hr hs ht hp5 hpq hqr hrs hst hflat
+  refine ⟨h1, h2, ?_⟩
+  by_cases hbt : ParentBig p q r t
+  · right
+    have hs1 := tower_of_big_t hA2 hA2low hp hq hr hs ht hp5 hpq hqr hrs hst hbt hflat
+    refine ⟨hs1, fun ht1 => ?_⟩
+    by_cases hpm : PmOneMod t (p * q * r * s)
+    · exact not_flat_pm_one hp hq hr hs ht (by omega) hpq hqr hrs hpm hflat
+    · exact hA4 hp hq hr hs ht hp5 hpq hqr hrs hst hs1 ht1 hpm hflat
+  · exact Or.inl hbt
+
 end Quinary.Spine
