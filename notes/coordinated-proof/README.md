@@ -22,11 +22,16 @@ one: say so at Café Galois or in a pull request here, and put the proof under t
 Each is stated exactly; "known" lists what is already proved or checked.
 
 **Done: the rectangle lemma (former Ask 1).** For primes p < q with q ≡ −1 mod p,
-|R_{J,L}(c)| ≤ 1 for all J, L, c (**Lean**, `Window.rect_le_one`, Quinary/Rectangle.lean, PR 90),
+|R_{J,L}(c)| ≤ 1 for all J, L, c (**Lean**, `Window.rect_le_one`, Quinary/Rectangle.lean, PR 90, merged),
 and with it the upper half of A2′(a): for 3 ≤ p < q < r < s with q ≡ −1 mod p, r ≡ ±1 mod pq,
 w ≡ 1 mod pq, 2 ≤ w, φ(pq)w < r, pqr < s and sw ≡ ±1 mod pqr, Φ_pqrs has height exactly 2
 (**Lean**, `Window.height_eq_two`, Quinary/HeightTwo.lean). The family was found by a model of
 OpenAI (the A2 counterexample, [a2-counterexample.md](a2-counterexample.md)).
+
+**Done: height at least 3 for most of the family (Theorem 4A.4k, paper, PR 93).** In the family
+s ≡ ±1/w mod pqr (w ≡ 1 mod pq, 2 ≤ w, φ(pq)w < r), 3 ≤ A(pqrs) for every ρ = r mod pq except
+ρ ≡ ±1 and the small residues ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p. The case
+q ≡ 1 mod p, r ≡ −1 mod pq is in PR 94 (open).
 
 **Ask A. The correction term of the lift on the height-two bases**
 (notes/moments/towerslice.tex, Proposition `prop:anys`, Lemma `lem:Dbound`; needed for T5′ and
@@ -57,7 +62,7 @@ is not idempotent.
 5 ≤ p < q < r < s with pqr < s: if s ≢ ±1 mod pqr and s ≢ ±w⁻¹ mod pqr for every w with
 w ≡ 1 mod pq, 2 ≤ w, φ(pq)w < r, then A(pqrs) ≥ 3. With A2′(a) this is A2′.
 Known: paper, height at least 3 in the family ±1/w itself unless q ≡ −1 mod p and
-r ≡ ±1 mod pq (Theorems 4A.4g–4A.4j, in Lean in PR 84), and on the windows of r mod pq
+r ≡ ±1 mod pq, or ρ is a small residue (Theorems 4A.4g–4A.4k; 4A.4g–4A.4j in Lean, PR 84), and on the windows of r mod pq
 (4A.4c, 4A.4d; Window.lean); Lemma 4A.4b reduces a witness of size 3 to a finite statement about
 Φ_pq and ψ_pq. Classes outside ±1 and ±1/w: no theorem yet.
 
@@ -70,6 +75,17 @@ s, t.
 Known: Lean, the thresholds and `parent_of_big_t`; the R3 sign rows (§§4.2–4.7) reach part of
 s < t < pqrs. Evidence: lone coefficients exist on four three-prime bases once s is above 2m to
 5m, in both directions and for every t.
+
+**Ask E. A witness of size 3 for r ≡ −1 mod pq in the hard range** (§4A.4, Theorems 4A.4h,
+4A.4i; for the Lean thread). Primes p < q with q mod p and its inverse mod p both in
+((p−1)/2, p−2], and r ≡ −1 mod pq. With n = pq, g = φ(pq), b_e the coefficients of Φ_pq,
+χ(z) = [0 ≤ z < p] − [q ≤ z < q + p] read mod n (the coefficients of ψ_pq), ρ = r mod n = −1,
+F_N(x) = Σ_{e<N} b_e χ(x − e) and G_{M,N}(x) = Σ_{d<M} b_d F_N(x + ρ(M − 1 − d)). Wanted, with
+primes as letters: J ≤ g, 1 ≤ I ≤ g, L ≤ I and residues T, B mod n with
+|F_{J+1}(T)·F_I(B) − χ(T − J)·G_{J+1,L}(B)| ≥ 3 (or the second form, I < L, of formula (1)).
+Any such witness is a coefficient of Φ_pqrs by `Window.Base.exists_coeff_eq`
+(Quinary/HeightTwo.lean, any r and q), so it becomes a Lean theorem at once.
+Known: evidence, witnesses exist for (p, q) = (11, 19), (11, 29), (11, 41).
 
 ## 1. What is already proved
 
