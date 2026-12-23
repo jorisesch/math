@@ -2153,6 +2153,27 @@ coefficients of $\Phi_{Nv}$; so a flat $\Phi_{Nv}$ gives $A(N)\le 2$ (Lean). The
 `exists_lone` is only one way to find such an $e$, and it needs $n!\prod\deg f_k < v$, which
 is never below $D=\varphi(m)$ (paper, remark in parentslone.tex).
 
+**Lean, any lone place (2026-12-23).** `ParentPlace.parent_height_place`: with
+$\psi_{mu}=\Phi_m(X)\psi_m(X^u)$, call $(i_0,j_0)$ a lone place modulo $v$ if
+$a_m(i_0)\psi_m(j_0)\ne0$ and no other pair with $a_m(i)\psi_m(j)\ne0$ has
+$i+uj\equiv i_0+uj_0\pmod v$. Then $e=i_0+uj_0$ is a monomial of $\psi_{mu}$ alone in its class,
+its coefficient $c=a_m(i_0)\psi_m(j_0)$ is a nonzero integer (not necessarily $\pm1$), and
+$c\,a_{mu}(k)$ is a difference of two coefficients of $\Phi_{muv}$. So a flat $\Phi_{muv}$ gives
+$A(mu)\le2$, with no bound on $v$. `ParentPlace.parent_height_end` is the explicit criterion
+below in Lean: $i_0\in\{0,D\}$, $D<v$, and no $j\ne j_0$ in $\operatorname{supp}\psi_m$ and
+$i\le D$ with $i+uj\equiv i_0+uj_0$. Case III is therefore a question about residues only.
+
+**The end corners alone stop at $2DE$.** Take $j_0\in\{0,E\}$ and $i_0\in\{0,D\}$, and let
+$K=\operatorname{supp}\psi_m\setminus\{0\}$ (by $\psi_m(E-n)=-\psi_m(n)$ this is also the set of
+the $E-j$). Corner $(0,E)$ or $(D,0)$ fails exactly when some $k\in K$ has $k\tau\bmod s\le D$,
+and corner $(0,0)$ or $(D,E)$ fails exactly when some $k\in K$ has $-k\tau\bmod s\le D$
+(reverse question, $\tau=t\bmod s$; the forward one is the same with $s\bmod t$). If all four
+fail, with $k_1\tau\equiv a$ and $-k_2\tau\equiv b$, then $k_2a+k_1b\equiv0\pmod s$ and
+$0<k_2a+k_1b\le 2DE$. This is the proof of the $2DE$ threshold. Below it the failing $\tau$
+are the residues with $k_2a+k_1b=cs$, that is, near a fraction with denominator in $K$ from both
+sides. A bound $s_0(m)$ of order $m$ must use places with $0<i_0<D$, or $j_0$ inside
+$\operatorname{supp}\psi_m$ together with the gaps of $\operatorname{supp}\Phi_m$.
+
 **The two questions in Case III.** Take $N=ms$, $v=t$ (forward) and $N=mt$, $v=s$
 (reverse). Since $\psi_{mu}=\Phi_m(X)\,\psi_m(X^u)$ and $D<u$ for $m<u$, the nonzero
 coefficients of $\psi_{mu}$ are the products $a_m(i)\psi_m(j)$ at the distinct places
