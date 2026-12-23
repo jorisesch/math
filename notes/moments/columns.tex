@@ -5,7 +5,7 @@ squares $W_2$ adds the squares of all its entries. Here we add the entries of on
 squaring. The result is a trace of the inverse of the unit of Corollary~\ref{cor:unit}, and
 flatness bounds it by $\varphi$. In the classes of $1$ and $-1$ this bound is attained. Everything
 in this section holds for every $2\le M$ and every unit $u$ modulo $M$; it is proved on paper and
-checked numerically (Section~\ref{sec:checks}), not in Lean.
+checked numerically (Section~\ref{sec:checks}). In Lean (file \texttt{Quinary/Lift.lean}): the transform of the column sums, \eqref{eq:coltrace} in the form $\sum_jC_j\omega^j=M\psi_M(\omega)/\psi_M(\omega^u)$ at a primitive $\omega$ and $0$ at the other $M$-th roots of unity (\texttt{transform\_col}, \texttt{transform\_col\_of\_not}), and Corollary~\ref{cor:columns} (\texttt{walk\_eq\_coeff}, \texttt{col\_le\_of\_flat}).
 
 For $j\in\mathbb Z/M$ define the \emph{column sum}
 \[

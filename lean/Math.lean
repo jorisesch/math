@@ -45,4 +45,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.Ancestors
 import Math.NumberTheory.Cyclotomic.Quinary.Lone
 import Math.NumberTheory.Cyclotomic.Quinary.ParentLone
 import Math.NumberTheory.Cyclotomic.Quinary.Spine
+import Math.NumberTheory.Cyclotomic.Quinary.Lift
+import Math.NumberTheory.Cyclotomic.Quinary.LiftHalf
+import Math.NumberTheory.Cyclotomic.Quinary.Window
 import Math.NumberTheory.Cyclotomic.Moments.Linear
