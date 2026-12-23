@@ -1,0 +1,133 @@
+\section{Column sums of the walk: a linear test for a residue class}\label{sec:columns}
+
+The walk has $\varphi$ rows $V_0,\dots,V_{\varphi-1}$ and $M$ columns $x\in\mathbb Z/M$. The sum of
+squares $W_2$ adds the squares of all its entries. Here we add the entries of one column, without
+squaring. The result is a trace of the inverse of the unit of Corollary~\ref{cor:unit}, and
+flatness bounds it by $\varphi$. In the classes of $1$ and $-1$ this bound is attained. Everything
+in this section holds for every $2\le M$ and every unit $u$ modulo $M$; it is proved on paper and
+checked numerically (Section~\ref{sec:checks}), not in Lean.
+
+For $j\in\mathbb Z/M$ define the \emph{column sum}
+\[
+  C_j=C_j(M,u)=\sum_{k<\varphi}V_k^{(M,u)}(j).
+\]
+Let $\zeta=e^{2\pi i/M}$, and write $\operatorname{Tr}$ for the trace from $\mathbb Q(\zeta)$ to
+$\mathbb Q$.
+
+\begin{proposition}[Column sums]\label{prop:columns}
+Let $u$ be a unit modulo $M$ and $\eta_u=\psi_M(\zeta)/\psi_M(\zeta^u)$, a unit of $\mathbb Z[\zeta]$
+with conjugates $\eta_u(\omega)=\psi_M(\omega)/\psi_M(\omega^u)$, $\omega\in\mu_M^*$. Then for every
+$j\in\mathbb Z/M$:
+\begin{align}
+  C_j&=-\sum_{l=1}^{\varphi}l\,a_M(l)\,g(j-lu),\label{eq:colint}\\
+  C_j&=\operatorname{Tr}\bigl(\eta_u\,\zeta^{-j}\bigr)
+      =\sum_{\omega\in\mu_M^*}\frac{\psi_M(\omega)}{\psi_M(\omega^u)}\,\omega^{-j},\label{eq:coltrace}\\
+  C_j&=C_{(u-1)\varphi-j}.\label{eq:colsym}
+\end{align}
+Moreover
+\begin{equation}\label{eq:colnorm}
+  \varphi\ \le\ \sum_{\omega\in\mu_M^*}|\eta_u(\omega)|^2=\frac1M\sum_{j\in\mathbb Z/M}C_j^2,
+  \qquad
+  \max_{\omega\in\mu_M^*}|\eta_u(\omega)|\ \le\ \max_{j}|C_j|\ \le\ \sum_{\omega\in\mu_M^*}|\eta_u(\omega)| .
+\end{equation}
+For $u=1$ the column sum $C_j$ is the Ramanujan sum $c_M(j)=\operatorname{Tr}(\zeta^{j})$, and for
+$u=-1$ it is $-c_M(j+\varphi)$. In both classes the largest $|C_j|$ is exactly $\varphi$.
+\end{proposition}
+
+\begin{proof}
+The index $l$ occurs in $V_k$ for $l\le k<\varphi$, that is for $\varphi-l$ values of $k$, so
+$C_j=\sum_{l\le\varphi}(\varphi-l)\,a_M(l)\,g(j-lu)$. The vector
+$V_\varphi(x)=\sum_{l\le\varphi}a_M(l)g(x-lu)$ is zero: its transform
+$\sum_xV_\varphi(x)\omega^x=-\Phi_M(\omega^u)\psi_M(\omega)$ vanishes at every $M$-th root of unity
+$\omega$, because $\psi_M$ vanishes on $\mu_M^0$ and $\Phi_M(\omega^u)$ vanishes for
+$\omega\in\mu_M^*$. This gives \eqref{eq:colint}.
+
+Put $\widehat C(\omega)=\sum_jC_j\omega^j$. By \eqref{eq:colint}, and since
+$\sum_ll\,a_M(l)y^l=y\Phi_M'(y)$ and $\sum_xg(x)\omega^x=-\psi_M(\omega)$,
+\[
+  \widehat C(\omega)=\omega^u\,\Phi_M'(\omega^u)\,\psi_M(\omega).
+\]
+This vanishes on $\mu_M^0$. For $\omega\in\mu_M^*$, differentiating $\Phi_M\psi_M=x^M-1$ at
+$\omega^u$ gives $\Phi_M'(\omega^u)\psi_M(\omega^u)=M\omega^{-u}$, so
+$\widehat C(\omega)=M\,\psi_M(\omega)/\psi_M(\omega^u)$. Fourier inversion on $\mathbb Z/M$ is
+\eqref{eq:coltrace}. That $\eta_u$ is a unit follows as in Corollary~\ref{cor:unit}; it is the
+inverse of the unit $\varepsilon_u$ there.
+
+For \eqref{eq:colsym}: $\Phi_M$ is a palindrome of degree $\varphi$, so
+$\psi_M(1/x)=-x^{\varphi-M}\psi_M(x)$, and therefore
+$\overline{\eta_u(\omega)}=\eta_u(\omega^{-1})=\omega^{(1-u)\varphi}\eta_u(\omega)$. Since $C_j$ is
+real, $C_j=\sum_\omega\overline{\eta_u(\omega)}\,\omega^{j}=\sum_\omega\eta_u(\omega)\,\omega^{(1-u)\varphi+j}
+=C_{(u-1)\varphi-j}$.
+
+In \eqref{eq:colnorm} the equality is Parseval on $\mathbb Z/M$. The product of the
+$|\eta_u(\omega)|$ is $1$, since numerator and denominator run over the same set, which gives
+the bound $\varphi$ by the inequality of the arithmetic and geometric means. The bound
+$|C_j|\le\sum_\omega|\eta_u(\omega)|$ is the triangle inequality in \eqref{eq:coltrace}, and the
+inverse transform $\eta_u(\omega)=\frac1M\sum_jC_j\omega^{j}$ gives $|\eta_u(\omega)|\le\max_j|C_j|$.
+
+For $u=1$ we have $\eta_u=1$. For $u=-1$ the palindrome identity gives
+$\psi_M(\zeta^{-1})=-\zeta^{\varphi}\psi_M(\zeta)$, so $\eta_{-1}=-\zeta^{-\varphi}$ and
+$C_j=-c_M(j+\varphi)$. A Ramanujan sum has $|c_M(n)|\le\varphi$, with equality for $M\mid n$.
+\end{proof}
+
+\begin{corollary}[A linear test]\label{cor:columns}
+Let $t$ be a prime with $M<t$ and $t\equiv u\pmod M$. Then $C_j(M,u)$ is the sum of $\varphi$
+coefficients of $\Phi_{Mt}$, one from each block of degrees $tk\le m<tk+t$, $k<\varphi$: the
+coefficients at $m=tk+c_k$ with $0\le c_k<M$ and $tk+c_k\equiv j\pmod M$. If $\Phi_{Mt}$ is flat,
+then
+\[
+  |C_j(M,u)|\le\varphi(M)\quad\text{for every }j,\qquad\text{and so}\qquad
+  |\psi_M(\omega)|\le\varphi(M)\,|\psi_M(\omega^u)|\quad\text{for every }\omega\in\mu_M^*.
+\]
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:class}, $a_{Mt}(tk+c)=V_k((tk+c)\bmod M)$ for $0\le c<t$, and $c_k<M<t$. So each
+$V_k(j)$ is a coefficient of $\Phi_{Mt}$, and a flat polynomial has
+$|C_j|\le\sum_{k<\varphi}|V_k(j)|\le\varphi$. The second bound is \eqref{eq:colnorm}.
+\end{proof}
+
+The test ``some $|C_j|$ exceeds $\varphi$'' is linear in the walk, so it is never stronger than the
+sum of squares of the same column: $|C_j|\le\sum_k|V_k(j)|\le\sum_kV_k(j)^2$ for integer
+entries. What it gains is a closed form. The sum of squares $W_2(M,u)$ is the total over all $M$
+columns, and flatness bounds it only by $M\varphi$, which needs a mean square above $1$; the
+column test needs one column in which the signs do not cancel.
+
+\begin{remark}[A positive representative of the class]\label{rem:colprod}
+Let $u$ be a positive integer prime to $M$. Then
+\[
+  u\,\eta_u=\prod_{e\mid u,\ 1<e}\Phi_{Me}(\zeta).
+\]
+Indeed $\prod_{e\mid u}\Phi_{Me}(x)=\Phi_M(x^u)=\prod_{d\mid M}(x^{ud}-1)^{\mu(M/d)}$, so
+$\prod_{e\mid u,\,1<e}\Phi_{Me}(x)=\prod_{d\mid M}\bigl((x^{ud}-1)/(x^d-1)\bigr)^{\mu(M/d)}$. At
+$x=\zeta$ the factor $d=M$ is $u$, and the other factors give $\eta_u$ because
+$\psi_M=\prod_{d\mid M,\,d<M}(x^d-1)^{-\mu(M/d)}$. For example
+$C_j(M,2)=\tfrac12\operatorname{Tr}\bigl(\Phi_M(-\zeta)\,\zeta^{-j}\bigr)$ for odd $M$.
+\end{remark}
+
+\begin{remark}[How far the test reaches in computation]\label{rem:colreach}
+We have no proof that some $|C_j|$ exceeds $\varphi$ for any class. The computations
+(\texttt{code/column\_check.py}) show the following; classes are counted up to sign.
+\begin{itemize}
+\item \emph{Four primes, every class.} For $M=1155$, $1365$, $1785$, $2145$, $3003$, $3045$, $5005$,
+$5115$ and $17017$, every class other than $\pm1$ has some $|C_j|$ above $\varphi$. The least value
+of $\max_j|C_j|/\varphi$ over all these classes is $1.948$ ($M=5115$, $u=2557\equiv-1/2$).
+\item \emph{The flat base $M=3\cdot5\cdot31\cdot929$.} All $300$ classes of a random sample have
+some $|C_j|$ above $\varphi$, with least ratio $2.92$. The classes of $2$ and $1/2$ have ratios
+$1.064$ and $1.043$.
+\item \emph{The classes of $2$ and $1/2$ over other tower bases.} The ratios are $1.090$ and $1.045$
+for $3\cdot5\cdot29\cdot1741$, and $1.076$ and $1.022$ for $3\cdot5\cdot59\cdot3539$. For
+$3\cdot11\cdot67\cdot4421$ they are $0.953$ and $1.018$: there the test does not decide the
+class of $2$.
+\item \emph{Three primes.} The test fails for a few classes: $u=2,7$ for $M=15$; $u=2,5,10$ for
+$M=21$; $u=2,12,17$ for $M=35$; $u=52$ for $M=105$; $u=82$ for $M=165$; $u=192$ for $M=385$;
+$u=2,31$ for $M=435$; $u=2,29$ for $M=465$; and for no class of $M=231$.
+\end{itemize}
+The two general lower bounds in \eqref{eq:colnorm} do not explain this. For $M=1155$ and $u=2$
+we have $\varphi=480$ and $\max_j|C_j|=1159$, while the root mean square of the $C_j$ is $374$ and
+the largest conjugate of $\eta_u$ has modulus $100$. The upper bound
+$\sum_\omega|\eta_u(\omega)|$ is $3137$ there. So the observed excess over $\varphi$ comes from
+many conjugates of $\eta_u$ adding with nearly equal phases at one $j$, not from one large
+conjugate. A proof that this happens for every class of a four-prime base other than $\pm1$,
+$\pm2$ and $\pm1/2$ would settle Elder's question for all $pqrs<t$ outside those classes.
+\end{remark}
