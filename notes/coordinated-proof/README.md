@@ -80,8 +80,8 @@ Kaplan–Elder statement that a flat Φ_pqrs has s ≡ ±1 mod pqr. Ask F is the
 parents. Wanted: a short list P(p, q, r) of pairs (u, u′) of units mod pqr such that a flat
 Φ_pqrst with pqr < s < t, s ≡ u and t ≡ u′ mod pqr forces (u, u′) ∈ P, with P much smaller than
 the square of the height-two class list, ideally the pairs from ±1 and ±1/w only. Tools: the
-two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the equivalence
-that a flat Φ_pqrst has t ≡ ±1 mod pqrs (chalkboard, PmOne). Not yet stated precisely; a sharp
+two-prime class formula (t mod s enters there; notes/quinary-not-flat) and the reduction
+(PmOne) that the conjecture is equivalent to "a flat Φ_pqrst has t ≡ ±1 mod pqrs" (not proved). Not yet stated precisely; a sharp
 statement is itself welcome.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
