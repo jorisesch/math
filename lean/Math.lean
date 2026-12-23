@@ -52,6 +52,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.Prefix
 import Math.NumberTheory.Cyclotomic.Quinary.Rectangle
 import Math.NumberTheory.Cyclotomic.Quinary.HeightTwo
 import Math.NumberTheory.Cyclotomic.Quinary.HeightThree
+import Math.NumberTheory.Cyclotomic.Quinary.EndResidues
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
