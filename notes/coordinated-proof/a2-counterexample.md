@@ -33,6 +33,25 @@ There is no fifth prime in this counterexample. It settles neither
 A2low, A4, T5 nor Elder's conjecture. A replacement could retain the
 exceptional parents and use simultaneous constraints on the child.
 
+### Comparison with Elder's numbered conjectures
+
+See [Elder, §9.5 and §10, p. 48](https://arxiv.org/pdf/1207.5811#page=48).
+A2 is a strengthening proposed for the coordinated proof. Elder's
+**Conjecture 6** assumes $A(pqrs)=1$ and concludes that
+$q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$.
+Our example has the first two congruences and violates the last, but
+its coefficient $-2$ excludes the flatness hypothesis.
+
+**Conjecture 7** predicts height two under the assumptions
+$s\equiv\pm1\pmod{pqr}$, $r\equiv\pm1\pmod{pq}$ and
+$q\not\equiv-1\pmod p$. Here both the first and the third fail.
+In particular the example refutes neither Conjecture 6 nor 7.
+**Conjecture 8** concerns five primes. For a flat fifth-prime extension
+of this example one would also have a counterexample to
+[Conjecture 9, p. 50](https://arxiv.org/pdf/1207.5811#page=50),
+since the four-prime parent is already non-flat. No such extension
+is established here.
+
 ## 2. Direct certificate for all coefficients
 
 Run `python3 check_a2.py` in this directory. The [checker](check_a2.py)
