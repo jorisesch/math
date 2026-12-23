@@ -26,6 +26,9 @@ Notes: `notes/coordinated-proof/a2-counterexample.md`, §3, and
 * `Base.coeff_abs_le_two`, `Base.coeff_eq_two` (the witness at `s((q-1)w+2)+1`, value `2`) and
   `height_eq_two`: for `q ≡ -1 (mod p)`, `r ≡ ±1 (mod pq)` and `s w ≡ ±1 (mod pqr)`, the height
   of `Φ_pqrs` is exactly `2` (the case `s w ≡ -1` by Kaplan's reflection).
+* `Base.exists_coeff_eq` (the converse direction, any `r`, `q`): every value of formula (1), for
+  `J ≤ g`, `1 ≤ I ≤ g`, `Lc ≤ g` (`Lc < I` or `1 ≤ J`) and any residues `x`, `T`, is a coefficient
+  of `Φ_pqrs`. So a lower bound `A(pqrs) ≥ 3` in the family is a finite statement about `Φ_pq`.
 -/
 
 open Finset
@@ -851,5 +854,110 @@ theorem height_eq_two (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime
       exact this
     · obtain ⟨N', hN'⟩ := hrefl (s' * ((q - 1) * w + 2) + 1)
       exact ⟨N', by rw [hN', B'.coeff_eq_two hq1]; norm_num⟩
+
+/-- **Every value of formula (1) is a coefficient** (any `r`, any `q`). In the setting `Base`, for
+`J ≤ g`, `1 ≤ I ≤ g`, `Lc ≤ g` with `Lc < I` or `1 ≤ J`, and any residues `x`, `T` mod `pq`,
+some coefficient of `Φ_pqrs` equals `F_{J+1}(T) F_I(x) - χ(T-J) G_{J+1,Lc}(x)` if `Lc ≤ I`, and
+`F_J(T) F_I(x) - χ(T-J) G_{J,Lc}(x+ρ)` if `I < Lc`. So a lower bound for the height of the
+family reduces to a finite statement about `Φ_pq` and `ψ_pq`. -/
+theorem Base.exists_coeff_eq (H : Base p q r s w) {J Lc I : ℕ}
+    (hJ : J ≤ (p * q).totient) (hI1 : 1 ≤ I) (hIg : I ≤ (p * q).totient)
+    (hLc : Lc ≤ (p * q).totient) (hLJ : Lc < I ∨ 1 ≤ J) (x T : ZMod (p * q)) :
+    ∃ N, (cyclotomic (p * q * r * s) ℤ).coeff N =
+      if Lc ≤ I then
+        HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) (J + 1) T
+          * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I x
+          - Ψ (p * q) (T - (J : ZMod (p * q)))
+            * HeightTwo.G (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) (r : ZMod (p * q)) (J + 1) Lc x
+      else
+        HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) J T
+          * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I x
+          - Ψ (p * q) (T - (J : ZMod (p * q)))
+            * HeightTwo.G (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) (r : ZMod (p * q)) J Lc
+              (x + (r : ZMod (p * q))) := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr; have hs := H.hs
+  have hpq := H.hpq; have hgw := H.hgw; have hw := H.hw; have hms := H.hms
+  have hnw := H.n_lt_w
+  have hn2 : 2 ≤ p * q := by nlinarith [hp.two_le, hq.two_le]
+  have : NeZero (p * q) := ⟨by omega⟩
+  have : NeZero (p * q * r) := ⟨by have := hr.pos; positivity⟩
+  have hwn1 : (w : ZMod (p * q)) = 1 := by rw [← ZMod.natCast_mod, H.hwn, Nat.cast_one]
+  obtain ⟨g, hg⟩ : ∃ g, g = (p * q).totient := ⟨_, rfl⟩
+  rw [← hg] at hJ hIg hLc hgw
+  have hgn : g + 2 ≤ p * q := by
+    rw [hg, H.totient_eq]
+    have : (p - 1) * (q - 1) + p + q = p * q + 1 := by
+      have h1 : (p - 1) * (q - 1) + (q - 1) = p * (q - 1) := by
+        rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel hp.pos]
+      have h2 : p * (q - 1) + p = p * q := by
+        rw [← Nat.mul_succ, Nat.succ_eq_add_one, Nat.sub_add_cancel hq.pos]
+      omega
+    have := H.hp3
+    omega
+  -- the column: `B = (I - 1) w + β ≡ x`, `β < pq < w`
+  obtain ⟨β, hβ⟩ : ∃ β, β = (x - ((I - 1 : ℕ) : ZMod (p * q))).val := ⟨_, rfl⟩
+  have hβn : β < p * q := by rw [hβ]; exact ZMod.val_lt _
+  obtain ⟨B, hB⟩ : ∃ B, B = (I - 1) * w + β := ⟨_, rfl⟩
+  have hBx : (B : ZMod (p * q)) = x := by
+    rw [hB, hβ]; push_cast; rw [hwn1, ZMod.natCast_zmod_val]; ring
+  have hIw : I * w ≤ g * w := Nat.mul_le_mul_right w hIg
+  have hIw' : (I - 1) * w + w = I * w := by
+    rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel hI1]
+  have hBr : B < r := by omega
+  have hBw : B / w = I - 1 := by
+    rw [hB, Nat.add_comm, Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt (by omega),
+      zero_add]
+  -- the row: `k = J r + B - Lc w`
+  have hLw : Lc * w ≤ g * w := Nat.mul_le_mul_right w hLc
+  have hLB : Lc * w ≤ J * r + B := by
+    rcases hLJ with h | h
+    · have : Lc * w ≤ (I - 1) * w := Nat.mul_le_mul_right w (by omega)
+      omega
+    · have : r ≤ J * r := Nat.le_mul_of_pos_left r h
+      omega
+  obtain ⟨k, hk⟩ : ∃ k, k = J * r + B - Lc * w := ⟨_, rfl⟩
+  have hJr : (J + 2) * r ≤ p * q * r := Nat.mul_le_mul_right r (by omega)
+  rw [add_mul] at hJr
+  have hkm : k + g * w < p * q * r := by omega
+  have hJdiv : (k + g * w - B) / r = J := by
+    rw [show k + g * w - B = J * r + (g * w - Lc * w) by omega, Nat.add_comm,
+      Nat.add_mul_div_right _ _ hr.pos, Nat.div_eq_of_lt (by omega), zero_add]
+  have hLdiv : (J * r + B - k + w - 1) / w = Lc := by
+    rw [show J * r + B - k + w - 1 = (w - 1) + Lc * w by omega,
+      Nat.add_mul_div_right _ _ (by omega), Nat.div_eq_of_lt (by omega), zero_add]
+  have hIc : min (g + 1) (B / w + 1) = I := by rw [hBw]; omega
+  -- the coefficient: `N = s k + y` with `w N ≡ T r + B (mod pqr)`
+  obtain ⟨Tn, hTn⟩ : ∃ Tn, Tn = T.val := ⟨_, rfl⟩
+  have hTnn : Tn < p * q := by rw [hTn]; exact ZMod.val_lt _
+  have hTr : (Tn + 1) * r ≤ p * q * r := Nat.mul_le_mul_right r hTnn
+  rw [add_mul, one_mul] at hTr
+  obtain ⟨y, hy⟩ : ∃ y, y = ((s : ZMod (p * q * r)) * (((Tn * r + B : ℕ) : ZMod (p * q * r))
+    - (k : ZMod (p * q * r)))).val := ⟨_, rfl⟩
+  have hym : y < p * q * r := by rw [hy]; exact ZMod.val_lt _
+  refine ⟨s * k + y, ?_⟩
+  have hNs : (s * k + y) / s = k := by
+    rw [Nat.mul_add_div hs.pos, Nat.div_eq_of_lt (by omega), add_zero]
+  have hws : (w : ZMod (p * q * r)) * s = 1 := by
+    have h := congrArg (fun x : ℕ => (x : ZMod (p * q * r))) H.hsw
+    simp only [ZMod.natCast_mod, Nat.cast_mul, Nat.cast_one] at h
+    linear_combination h
+  have hwN : w * (s * k + y) % (p * q * r) = Tn * r + B := by
+    have : ((w * (s * k + y) : ℕ) : ZMod (p * q * r)) = ((Tn * r + B : ℕ) : ZMod (p * q * r)) := by
+      have hyc : (y : ZMod (p * q * r)) = (s : ZMod (p * q * r))
+          * (((Tn * r + B : ℕ) : ZMod (p * q * r)) - (k : ZMod (p * q * r))) := by
+        rw [hy, ZMod.natCast_zmod_val]
+      push_cast at hyc ⊢
+      rw [hyc]
+      linear_combination ((k : ZMod (p * q * r)) + ((Tn : ZMod (p * q * r)) * r + B - k)) * hws
+    rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt (by omega : Tn * r + B < p * q * r)] at this
+    exact this
+  have hBmod : (Tn * r + B) % r = B := by
+    rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hBr]
+  have hTdiv : (Tn * r + B) / r = Tn := by
+    rw [Nat.add_comm, Nat.add_mul_div_right _ _ hr.pos, Nat.div_eq_of_lt hBr, zero_add]
+  have hTc : ((Tn : ℕ) : ZMod (p * q)) = T := by rw [hTn, ZMod.natCast_zmod_val]
+  rw [H.coeff_eq_V _ (by rw [hNs, ← hg]; exact hkm), hNs, hwN, hBmod, hTdiv, hTc, ← hg,
+    HeightTwo.V_formula _ _ _ T (by omega) hgw (by omega) (hg ▸ F_cyclic hp hq) (by omega),
+    hJdiv, hIc, hLdiv, hBx]
 
 end Quinary.Window
