@@ -693,6 +693,77 @@ the low case here needs a replacement for $\theta<1/2$. The disjoint
 block argument itself requires $g<r$. Neither this calculation nor §4.5
 settles the other inverse residues or A4.
 
+## 4A. Four primes: state of A2, A2low and P2→1 (W1)
+
+Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
+not derived again. Notation: $n=pq$, $g=\varphi(n)$, $m=nr$, $b_e=[X^e]\Phi_n$,
+$\gamma(z)=-[X^{z \bmod m}]\psi_m$, and for a prime $s>m$ in the class $u$ the walk
+$V_k(x)=\sum_{l\le k}a_m(l)\,\gamma(x-lu)$, whose entries are the coefficients of $\Phi_{ms}$.
+
+### 4A.1. P2→1: one block of the child is consistent (paper)
+
+Let $n\ge2$, let $t$ be a prime with $n-\varphi(n)<t$, write $c$ for the coefficients of
+$\Phi_{nt}$, and suppose $c$ takes values in $\{-1,0,1\}$ while $a_n(i_0)=2\sigma$ with
+$\sigma=\pm1$. Since $t$ exceeds $\deg\psi_n$, the identity
+$\Phi_{nt}(X)(X^n-1)=\Phi_n(X^t)\psi_n(X)$ gives, for $0\le e<t$,
+
+$$
+c(ti_0+e-n)-c(ti_0+e)=2\sigma\,\psi_n(e),
+$$
+
+so on $S=\operatorname{supp}\psi_n$ the child is forced: $c(ti_0+e)=-\sigma\psi_n(e)$ and
+$c(ti_0+e-n)=\sigma\psi_n(e)$. Put $\delta(y)=c(ti_0+y)+\sigma\psi_n(y)$ for $-\varphi(n)\le y<t$.
+The identity $\Phi_{nt}\Phi_n=\Phi_n(X^t)$ at the degrees $ti_0+e$, $0\le e<t$, together with
+$\Phi_n\psi_n=X^n-1$, gives $\sum_k a_n(k)\delta(e-k)=\sigma([e=0]+[e=n])$, and the block
+$ti_0-n+y$ gives the same equation for the same $\delta$ on $[0,t)$. Solving with $a_n(0)=1$:
+on $[0,t)$, $\delta$ is $-\sigma\psi_n(y)$ for $y<n$ and $-2\sigma\psi_n(y \bmod n)$ for $n\le y$,
+plus an $n$-periodic correction $H=P\psi_n$ with $\deg P<\varphi(n)$ fixed by the values of
+$c$ on the $\varphi(n)$ places before the block. The forcing asks $H=\sigma\psi_n$ on $S$ and
+$|H|\le1$ elsewhere, and $P=\sigma$ satisfies both. **So no contradiction comes from one
+block.** A proof of P2→1 must couple at least two blocks $i_0$, $i_1$ (for instance two
+parent coefficients, or a parent coefficient and the end $W_{\varphi}=0$ of the walk).
+
+### 4A.2. R2: the classes $u\equiv1/w$ with $w\equiv1 \pmod n$, rows below $r$ (paper)
+
+Assume $2\le w$, $w\equiv1\pmod n$, $gw<r$, and let $u=w^{-1}\bmod m$, so $u\equiv1\pmod n$.
+For $k<r$ we have $a_m(l)=-\psi_n(l \bmod n)$, and $\gamma(ir+e)=-b_e\psi_n(i)$ for
+$0\le e\le g$, zero otherwise. Write $x=ku+y$. For each $0\le e\le g$ exactly one
+$0\le j<r$ has $(y+ju)\bmod r=e$, namely $j_e=(e-y)w \bmod r$. As $e$ runs over $[0,g]$ these
+form one progression of step $w$ that wraps modulo $r$ at most once, and because
+$w\equiv1\pmod n$ the index $i$ of $\gamma$ is constant on each of the two pieces, $i_1$ and
+$i_1+1$. Hence
+
+$$
+V_k(ku+y)=-\psi_n(i_1)\,P_1-\psi_n(i_1+1)\,P_2,\qquad
+P_\nu=\sum_{e\in I_\nu}b_e\,\psi_n\bigl((\kappa-e)\bmod n\bigr),
+$$
+
+where $I_1$ is an initial segment of $[0,g]$, $I_2$ an interval, and $\kappa$ depends only on
+$k$, $y$, $r$ modulo $n$. In the column $y=g$ this is
+$V_k(ku+g)=-\psi_n(k)-\sum_{e\le e_0}b_e\psi_n(\kappa-e)$ with $\kappa=k-r+g$ and
+$e_0=g-\lceil(r-k)/w\rceil$. The prefix sums $\sum_{e\le e_0}b_e\psi_n(\kappa-e)$ lie in
+$\{-1,0,1\}$ (the prefix bound on page 3 of the note behind §1 of R1, paper), so
+**$|V_k(ku+g)|\le2$ for every $k<r$**. A coefficient 3 below row $r$ would need both pieces,
+with $P_2$ an interval sum of size 2. Evidence: in the computed cases with $gw<r$ the first
+coefficient of size 3 lies above row $r$ and is a sum of many terms, so a witness for this
+family has to be found in the rows $r\le k$, where $a_m(l)=-\sum_i b_i\psi_n(l-ir)$ has several
+layers. When $r<gw$ the progression is cut short and the column $y=g$ can reach 3 below row
+$r$ (evidence).
+
+### 4A.3. A2low: the low rows (paper) and a test (evidence)
+
+For $r<s<m$ and $N<\min(ps,m)$, since $a_m(i)=1$ for $i<p$ and $1/\Phi_m$ has the $m$-periodic
+coefficients $\gamma$,
+
+$$
+a_{ms}(N)=\sum_{0\le j\le N/s}\gamma(N-js),\qquad \gamma(ir+e)=-b_e\,\psi_n(i).
+$$
+
+Two terms $j<j'$ can both be nonzero only if $(j'-j)s$ is within $g$ of a multiple of $r$,
+with $j'-j<p$, so these rows give a coefficient 3 only for $s$ whose multiples $hs$,
+$1\le h<p$, come that close to $r\mathbb Z$. The general $s<m$ needs the deeper rows as in §4A.2.
+Evidence: for $(p,q,r)=(5,7,11)$ and $(5,7,13)$ every prime $r<s<m$ gives $3\le A(pqrs)$.
+
 ## 5. How to contribute
 
 - Claim one ledger lemma at a time and say which route you use.
@@ -711,14 +782,14 @@ settles the other inverse residues or A4.
 | --- | --- | --- | --- |
 | R0 spine | Lean (PR 72, merged) | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
-| A2 | open (R1 refuted; R2 redesigned; R6 started) | W1 | |
-| A2low | open | W1, W3 | |
+| A2 | open. R1 refuted; R2: below row r the family u ≡ 1/w, w ≡ 1 mod pq gives at most 2 in the column ku + g, so witnesses lie deeper (§4A.2) | W1 | §4A |
+| A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3) | W1, W3 | §4A.3 |
 | A3 (p = 3) | open | later | |
 | A4 | open. Drafts include s < t < pqrs. For 4(p−1)²q < r the sign slice now reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.6 |
 | SignStrip | Lean checks the original conditional finite sum and the new choice of positions and block isolation. Passage from the cyclotomic coefficient remains open. | W2 | §§4.4–4.6 |
 | T5 | open. The original lift is checked. The exact column on part of the ±1 slice is a draft. The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | paper, checked in the original range. First overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 | §§4–4.1, notes/moments §13 (PR 74) |
-| P2→1 | open; one-block analysis gives no contradiction | W1 | |
+| P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
 | Case III | no spine | W3 | |
 
