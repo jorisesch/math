@@ -177,6 +177,14 @@ $\lfloor u/e\rfloor\le p-3$, since then $h_{1+z}=P_{1+z}=0$ when needed.
 In both cases (1) fails. In the first case
 $\lfloor(p-e)/e\rfloor\le(p-3)/2$.
 
+**Lean (2026-12-24).** The short offsets are `Window.not_flat_short_offset` (Quinary/StepShort.lean), standard axioms,
+for $\sigma=1$ ($s\equiv1/w$, $t\equiv-1/W$): $2\le|\delta|<p$ or $|\delta|=q$ gives a nonflat $\Phi_{mst}$, both signs
+of $r$. The corner at the offset $u$ (or $D-u$ for $\delta>0$) is `CornerShift.corner_flat_goodA` (Quinary/CornerAny.lean):
+`corner_flat_goodP` at any offset $b\le D$, where a relation term may also vanish through $a_{b+e}=0$, and both
+differences carry the factor $a_b$. The values $P_i=0$ ($2\le i\le p-2$) in row $k_0$ are `Window.Base.coeff_k0_zero`
+(Quinary/RowZero.lean). Lean also checks that every relation is a multiple $z(\ell,1,\delta)$ (from $s>2DE$).
+Not yet in Lean: $\sigma=-1$ (the parent zero would sit on the $t$ side).
+
 ## Reduction to the remaining offsets
 
 For $i=j=1$, any $0\le u<e$ with $a_u\ne0$ requires
