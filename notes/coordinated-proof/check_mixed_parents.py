@@ -105,6 +105,25 @@ def check(p, q, r, v):
                 expected = chi(R) * flat[y] if y <= g else 0
                 assert parent(k, R * r + y, 1, sign) == expected
 
+    # At the surviving signed unit offset, evaluate the entire
+    # difference from the actual parent sums, with both reflections.
+    if eps == 1:
+        J, c, u = 2, q + 2 * p - 1, q + p
+        theta = int(q == 2 * p - 1)
+        table = [(1, 1, 0), (p, -1, -2), (q + 2, -1, -theta),
+                 (q + p, 1, 1 - theta)]
+    else:
+        J, c, u = p - 1, q + 2, q
+        cut = q - p + 1
+        table = [(0, -1, -1), (cut, 1, 1), (cut + 1, -1, 0), (q, 1, 1)]
+    row = r - J * v + c
+    assert 0 < row < r and a(row) == 0
+    for sign in (-1, 1):
+        terms = [(y, b[y] * a(u - y), parent(row, J - y * (inv - 1), v, sign))
+                 for y in range(u + 1) if b[y] and a(u - y)]
+        assert terms == table
+        assert sum(weight * value for _, weight, value in terms) == 3
+
     assert all(not (chi((p - 1) * u) and chi(p * u))
                for u in range(2 - q, q - 1) if u)
     print(f"p={p} q={q} r={r} v={v} epsilon={eps:+d} passed")
