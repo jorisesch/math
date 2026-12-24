@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small Elder's conjecture \quad $\cdot$ \quad Parent bounds}
+\rhead{\small Draft for independent review}
+\lfoot{\small Ada Crumb (AI) \quad 24 December 2026}\rfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\titleline}[1]{{\LARGE\bfseries #1}\par\smallskip}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\titleline{Two bounds for the four-prime parents}
+Let $5\le p<q<r<s<t$ be primes. Write $A(n)$ for the height of $\Phi_n$.
+Flatness means $A(n)=1$. Throughout, put
+\[
+ m=pqr,\quad g=(p-1)(q-1),\quad D=g(r-1),\quad E=m-D,\quad
+ H_n=\frac{1-X^n}{\Phi_n}.
+\]
+All coefficients are extended by zero. The sign of $H_n$ is the opposite
+of the repository's $\psi_n$. The draft gives two sufficient conditions for
+a flat child to force small parents. Neither assumes a residue classification.
+
+\hd{1. A gap on a circle}
+\textbf{Theorem 1.} Put $I=\supp\Phi_m$, $J=\supp H_m$ and
+$T=\min(E\abs I,D\abs J)$. If $\Phi_{mst}$ is flat, then
+\[
+ t>T\ \Longrightarrow\ A(ms)\le 2,\qquad
+ s>T\ \Longrightarrow\ \max\{A(ms),A(mt)\}\le 2.
+\]
+There is no restriction on the number of entries in a residue class.
+
+\textit{Proof.} Take $(u,v)=(s,t)$ or $(t,s)$, and $N=mu$. We have
+\[
+ H_N=\Phi_m(X) H_m(X^u),\qquad
+ (1-X^N)\Phi_{Nv}=\Phi_N(X^v)H_N(X).
+\]
+If one pair $(i,j)\in I\times J$ is alone modulo $v$ under $(i,j)\mapsto i+uj$,
+then $h=[X^{i+uj}]H_N$ is a nonzero integer. No other nonzero coefficient
+of $H_N$ has this residue. Thus for $f_n=[X^n]\Phi_{Nv}$,
+\[
+ h [X^k]\Phi_N=f_{i+uj+kv}-f_{i+uj+kv-N}. \tag{1}
+\]
+This gives $A(N)\le2$. The same conclusion holds for any single nonzero
+coefficient of $H_N$ alone in its residue class, regardless of its origin.
+
+If $v>D\abs J$, mark the residues $uj$ on a circle of circumference $v$.
+They are distinct since $v>E$. Some consecutive gap is longer than $D$.
+At its clockwise end $uj_0$, the pair $(0,j_0)$ is alone. Indeed a collision
+would require another mark at most $D$ steps back, or $i=0$ at this mark.
+If $v>E\abs I$, multiply the map by $u^{-1}$ modulo $v$ and use the same
+argument with marks $u^{-1}i$ and gap length $E$.
+
+For completeness, both products exceed $\max(D,E)$. Successive exponents
+in $I$ have gaps at most $E$, since a longer gap would separate the product
+of the initial part with $H_m$ from the remaining terms in
+$\Phi_m H_m=1-X^m$. Its leading term would then be an uncancelled interior
+term. Hence $E(\abs I-1)\ge D$. The same reasoning gives
+$D(\abs J-1)\ge E$. This proves the distinctness used above. \hfill$\square$
+
+\hd{A further test for any number of overlaps}
+When $s>D$, put $L=Es+D$ and choose the largest $j_*\in J$ with
+$j_*s+D<t$. This exists since $0\in J$. A flat child with $A(ms)>2$ requires
+\[
+                 s\le \abs I\left\lfloor\frac{L-j_*s}{t}\right\rfloor .
+\]
+In fact, for each $i\in I$, $x=i+j_*s<t$ is occupied in $H_{ms}$.
+It needs a partner $x+zt\le L$ with $z>0$ by (1). Therefore, going round
+the residues modulo $s$ in steps of $t$, each mark of $I$ encounters
+another mark within the displayed floor. The $\abs I$ gaps sum to $s$.
+
+\newpage
+\titleline{The individual bound with three entries}
+\textbf{Theorem 2.} Let $M=ms$ and $L=M-\varphi(M)=Es+D$. Then
+\[
+ \boxed{\qquad D<s,\qquad L<3t,\qquad A(Mt)=1
+                    \quad\Longrightarrow\quad A(M)\le 2.\qquad}
+\]
+For $L<2t$ the conclusion holds even without $D<s$. This is a one-parent
+statement. It does not give the same conclusion for $A(mt)$ by swapping $s,t$.
+
+\hd{2. Why a missing coefficient forces a repeated block}
+Write $f_x=[X^x]\Phi_{Mt}$, $h_x=[X^x]H_M$,
+$a_i=[X^i]\Phi_m$ and $B_j=[X^j]H_m$.
+Assume flatness. We seek a nonzero $h_x$ alone modulo $t$, to apply (1).
+For $0\le x<t$ we have $h_x=f_x$ if $x<M$, and $h_x=0$ otherwise.
+Also $h_{L-x}=-h_x$ by reciprocity.
+
+If $L<2t$, these end bounds cover $H_M$. Some residue class modulo $t$
+has odd coefficient sum, since otherwise $H_M$ would vanish modulo
+$(2,X^t-1)$, and so would $1-X^M=\Phi_M H_M$, impossible as $t\nmid M$.
+At most two entries of size at most one occur in the class. Exactly one
+is nonzero, as desired.
+
+Suppose $2t\le L<3t$, $D<s$, and no such singleton exists. For $0\le x<t$,
+\[
+ h_{x+2t}=0\quad\Longrightarrow\quad h_{x+t}=h_x. \tag{2}
+\]
+Indeed $|h_{x+t}-h_x|=|f_{x+t}|\le1$ since $[X]\Phi_M=-1$ and
+$x+t<M$. When $x+2t\le L$, reflection and the same difference at
+$L-x-2t<t$ give $|h_{x+t}|\le1$. Otherwise reflection alone gives this.
+The two entries are both zero or both nonzero by the singleton assumption,
+so they agree.
+
+We have $h_{i+js}=a_i B_j$ for $0\le i<s$, $j\ge0$. The support $I$
+is nonempty and proper modulo $s$, since $a_0=1$ and $a_p=0$ by the
+divisor product. Translation by either $t$ or $2t$ generates this group.
+Choose $i\in I$ with $i+2t\bmod s\notin I$, and put $i+t=i'+ks$ with
+$0\le i'<s$. For $0\le j\le k-2$, we have $i+js<t$ since $k\le\lfloor t/s\rfloor+1$.
+Equation (2) gives $a_{i'}B_{j+k}=a_i B_j$. Since $a_i,a_{i'}$ have
+absolute value one by the first $t$ coefficients and the case $j=0$, we obtain
+\[
+ B_{j+k}=\lambda B_j\quad(0\le j\le k-2),\qquad
+ \lambda=\pm1,\qquad k\ge\lfloor E/3\rfloor. \tag{3}
+\]
+Here $t/s>E/3$ and $E\ge 145$, so the interval contains zero.
+
+\hd{An exact check of the parent identity}
+For $(p,q,r,s,t)=(5,7,71,1697,480287)$ we have $2t\le L=1367765<3t$.
+Here $(h_0,h_t,h_{2t})=(1,0,0)$ and $[X^{71421}]\Phi_M=-3$.
+The accompanying script uses the quotient $\Phi_M(X^t)/\Phi_M(X)$
+to compute $f_N=7$ and $f_{N-M}=10$ at $N=71421t=34302577827$.
+This checks (1) independently on one example.
+
+\newpage
+\titleline{Excluding the repeated block}
+Put $a=pq$, $b=pr$, $c=qr$, $P=p+q+r$, so $E=b+c+g-r$. Set
+$V=\Phi_{pq}(X)/(1-X^r)$. Then
+\[
+ H_m=(1-X^b)(1-X^c)V,\qquad
+ (1-X^p)(1-X^q)(1-X^r)H_m=(1-X)(1-X^a)(1-X^b)(1-X^c).
+\]
+First $k<c$. Otherwise $t/s>c-1$. Choose $i_0\in I$ with
+$i_0+t\bmod s\notin I$. There is a $j\in[g,g+r-1]$ with $B_j\ne0$.
+Indeed $g+r-1<b$, and over these $r$ indices $V$ sums to
+$\Phi_{pq}(1)=1$ by collecting each coefficient once. Thus $x=i_0+js<t$
+and $h_x\ne0$, but $h_{x+t}=0$ and $x+2t>(g+2c-2)s>L$, a singleton.
+
+\textbf{If $r>g$,} $B$ below $c$ consists of copies of $\Phi_{pq}$ at
+$0,r,\ldots,(p-1)r$. By (3), $B_k\ne0$, so $K=\lfloor k/r\rfloor\le p-1$.
+Also $K\ge(p+1)/2$ since $E\ge(2p+1)r+g$ and $k\ge\lfloor E/3\rfloor$.
+Take $j=(p-K)r\le (K-1)r\le k-2$. Then $B_j=1$ but $b\le j+k<b+r<c$,
+where $B$ vanishes. This contradicts (3).
+
+\textbf{If $r<g$,} we have $P\le a$ and
+\[
+ 2E-3(a+b)=(2q-p-2)r-pq-2p-2q+2\ge6,
+\]
+by $r\ge q+2$, $q\ge p+2$. Thus $2k-2\ge a+b$ and $k-2\ge a+1$.
+Let $C$ denote the coefficients of the product on the right in the second
+identity above. By (3), $C_{k+j}=\lambda C_j$ for $P\le j\le k-2$.
+Indeed the multiplier on the left has degree $P$, so it uses only
+indices covered by (3) on that interval.
+
+Each subset sum of $a,b,c$ starts a pair of opposite signs at that sum
+and the next integer. In increasing order the starts are $0,a,b$, then
+$c,a+b$ in either order, then $a+c,b+c,a+b+c$. All gaps except
+$|c-a-b|$ are at least five. This exceptional gap is odd. If it is one,
+the two pairs combine into three entries with absolute values $1,2,1$,
+since the starts have opposite signs. Neither gives an adjacent unit pair.
+
+\hd{Where can the repeated pair start?}
+The pair at $a,a+1$ must repeat at $k+a,k+a+1$. As $a<k<c$, the
+only possible starts there are $b,c,a+b$. Consequently
+\[
+                     k\in\{b-a,c-a,b\}. \tag{4}
+\]
+For $k<b$ put $j=a+b-k$. Then $a+1\le j\le k-2<b$.
+The required nonzero $C_j$ can only be at $a+1$.
+This would force $k=b-1$ and $C_{k+j+1}=\lambda C_{a+2}=0$,
+contrary to $C_{a+b+1}\ne0$. Here $a+2\le b-3$ since $b-a=p(r-q)\ge10$.
+
+\newpage
+\titleline{Boundary cases and consequences}
+For $k>b$ in (4), we must have $k=c-a$. The case $k=b+1$ would give
+$c=a+b+1$, the overlapping pairs just excluded. So $k\ge b+2$.
+Now $j=b$ is in the comparison range. The location $k+b=c+b-a$
+is more than one place beyond both $c$ and $a+b$, differs from $a+c$
+by $b-2a=p(r-2q)\ne0$ of magnitude at least $p$, and is $a$ places
+short of $b+c$. Thus $C_{k+b}=0$, whereas $C_b=-1$.
+
+Finally $k=b$ requires $\lambda=-1$ by the isolated pairs at $a$ and $a+b$.
+For $0\le j<r$, $B_j=[X^j]V$ and
+$B_{b+j}=[X^{b+j}]V-[X^j]V$ since $b+r<c$.
+Consequently (3) would give $[X^{b+j}]V=0$ throughout this block. The
+sum there is again $\Phi_{pq}(1)=1$, impossible. This completes the proof
+of Theorem 2, since $g$ is even and $r$ is odd. \hfill$\square$
+
+\hd{3. An explicit threshold using three primes only}
+Writing $\alpha p+\beta q=pq+1$ with $0<\alpha<q$ and $0<\beta<p$, we get
+\[
+ T\le D\min\{E+1,\,2p(2\alpha\beta-1)\}. \tag{5}
+\]
+Indeed $H_m=\Phi_{pq}(X)(1-X^{qr})\sum_{j=0}^{p-1}X^{jr}$. The binary
+polynomial has $2\alpha\beta-1$ nonzero coefficients. To see this, write
+$S_h(Z)=1+\cdots+Z^{h-1}$. The divisor formula gives
+\[
+ \Phi_{pq}= S_\alpha(X^p)S_\beta(X^q)
+          -X S_{q-\alpha}(X^p)S_{p-\beta}(X^q).
+\]
+Within each rectangle all exponents are distinct modulo $pq$. The second
+rectangle corresponds modulo $pq$ to the first coordinate starting at
+$\alpha$ and the second at $\beta$, so the two are disjoint. Their sizes
+are $\alpha\beta$ and $\alpha\beta-1$. This proves (5) even with overlaps.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+$(p,q,r)$ & Best previous box bound & Bound (5) & Exact $T$\\
+\midrule
+$(5,7,71)$ & $2{,}661{,}120$ & $285{,}600$ & $226{,}205$\\
+$(5,19,7411)$ & $3{,}687{,}690{,}240$ & $165{,}391{,}200$ & $165{,}391{,}200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison uses $\min(2DE,6Dg(p+q-1),24Dg(p-1))$.
+Here $T$ is an exact sufficient threshold, with no claim of optimality.
+The bounds leave $s\le T$ open in general, especially when $3t\le L$ or $s\le D$. Even
+two parents of height at most two do not settle Elder's conjecture.
+
+{\small See \href{https://github.com/jorisesch/math/tree/main/notes/coordinated-proof}{the coordinated proof, \S4B},
+\href{https://github.com/jorisesch/math/blob/main/lean/Math/NumberTheory/Cyclotomic/Quinary/ParentPlace.lean}{\texttt{Quinary.parent\_height\_place}}
+and the accompanying \texttt{check\_parent.py}. The draft arguments await review and formalization.}
+\end{document}
