@@ -39,7 +39,7 @@ $\Phi_{mt}$.
    $t$ must be within $D$ of an integer multiple of $s$.
 2. For either choice of signs, if $s$ is the flat side then
    for some integer $\ell\ge1$, $\delta=\ell s-t$ satisfies
-   $0<|\delta|$, $|\delta|+C<r$, and either $\delta=-\tau$ or $n\mid\delta$.
+   $0<|\delta|$, $|\delta|+C<r$, and $n\mid\delta$.
 3. If $t$ is the flat side and the signs agree, a primitive relation
    $\ell s-dt=\delta$, $1\le d\le E$, $0<|\delta|\le D$ must exist
    with $\ell\le E$. In particular this order is excluded for $t>ms$.
@@ -295,6 +295,72 @@ Of these, only $q-p+2,q+2$ have nonzero binary coefficients,
 both $-1$, and the two values are $1,-1$. Again the sum vanishes,
 contradicting (2). This leaves $\delta=-\tau$ or $n\mid e$.
 
+### The remaining unit offset gives a difference of three
+
+Suppose $w=1$, $d=1$ and $\delta=-\tau$, so $v\eta\ell\equiv1-v\bmod m$.
+In (2) put $i=0$, $j=J$, $(\alpha,\beta)=(-1,\eta\ell)$,
+and $k=r-Jv+c$. Choose the following data.
+
+| $\epsilon$ | $J$ | $c$ | $u$ |
+|---|---|---|---|
+| $+1$ | $2$ | $q+2p-1$ | $q+p$ |
+| $-1$ | $p-1$ | $q+2$ | $q$ |
+
+Here $0<k<r$, $a_k=\chi(\epsilon-J+c)=0$, and $u<c<v$.
+Again keep the negative shifts. For the difference $V$, positive
+shifts have negative first column. Writing $y=-z$ gives
+
+$
+ V=\sum_{y=0}^{u} b_y\chi(u-y)Q_y,\qquad
+ Q_y=P^v_k(J-y\eta\ell).
+$
+
+The dilated column is $X_y=Jv+y(v-1)<r$. Although $k$ itself may be
+small, $k+X_y=r+c+y(v-1)$ lies strictly between $g(v-1)$ and $2r$.
+Completing the convolution with $G_v$ as in (3) therefore gives
+
+$
+ Q_y=-\sum_{f=0}^{J+y-1} b_f\chi(c+\epsilon-f)
+          +\sum_{f=0}^y b_f\chi(c-f).
+$
+
+Indeed $fv<X_y$ cuts at $J+y-1$ and $k+X_y-fv\ge r$ cuts at $y$,
+since $0<c-y<v$. The second sum uses $b_1=-1$.
+
+For $\epsilon=1$ let $\theta=[q=2p-1]$. The complete list of
+nonzero weights and their columns is
+
+$
+\begin{array}{c|rrrr}
+ y&1&p&q+2&q+p\\ \hline
+ b_y\chi(u-y)&1&-1&-1&1\\
+ Q_y&0&-2&-\theta&1-\theta
+\end{array}
+$
+
+Indeed the negative bands of the two sums run over $[p+1,2p]$
+and $[p,2p-1]$, respectively, subject to their upper cuts.
+The positive bands begin at $q+p+1$ and $q+p$, reached only in
+the last column. Use $b_{2p}=1-\theta$, $b_{q+p}=1$, $b_{q+p+1}=0$.
+
+For $\epsilon=-1$ put $a=q-p+1$. The corresponding list is
+
+$
+\begin{array}{c|rrrr}
+ y&0&a&a+1&q\\ \hline
+ b_y\chi(u-y)&-1&1&-1&1\\
+ Q_y&-1&1&0&1
+\end{array}
+$
+
+Here the negative bands are $[0,1]$ and $[0,2]$, and the positive
+bands are $[a+1,q+1]$ and $[a+2,q+2]$. In their union above $a$
+the only nonzero binary coefficients through $q+1$ are $b_{a+1}=-1$
+and $b_q=1$. Both tables give $V=3$, impossible. Thus for $s$ flat
+we have proved $n\mid\delta$, completing the second assertion.
+
+### Put the flat side at $t$
+
 Now let $W=1$, so the columns are $j_*+\eta zd,1-z\ell$.
 For opposite signs and $\ell\le g$ the same proof works since
 $zd\le j_*$ implies $z\ell\le j_*g<k_*$. Thus only $\ell=d=1$
@@ -444,4 +510,4 @@ previously established final sign result.
 
 For the remaining order $w=1$ a useful question is whether the
 single correction at flat column one can have the required sign
-for every height-two column and every admissible offset in (6).
+for every height-two column when the offset is a nonzero multiple of $pq$.
