@@ -24,15 +24,19 @@ namespace Quinary.Window
 
 variable {p q r s w : ℕ}
 
-/-- **The offset for the columns `(1, 1)` with short relations.** -/
-lemma good_one_short {t k : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+/-- **The offset for the columns `(1, 1)`, relations outside the row.** If every relation
+`x s - y t = e` with `1 ≤ y ≤ E`, `|e| ≤ D` has `w (y - 1) + w g < g r` (no wrap) and
+`w (y - 1)` outside `[k - g (w - 1), k]`, the corner `(1, 1)` of row `k` has a good offset. -/
+lemma good_one_out {t k : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
     (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hms : p * q * r < s) (hst : s < t)
     (hw : 1 ≤ w) (hwn : w % (p * q) = 1) (hgw : (p * q).totient * w < r)
-    (hsw : (s * w) % (p * q * r) = 1) (hk1 : 1 ≤ k) (hkr : k < r)
+    (hsw : (s * w) % (p * q * r) = 1) (hk1 : 1 ≤ k) (hkm : k < p * q * r)
     (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
     (hsp : Corner.Spacing (p * q * r).totient 1 s t)
-    (hshort : ∀ x y e : ℤ, x * s - y * t = e → 1 ≤ y → y ≤ (p * q * r - (p * q * r).totient : ℕ) →
-      |e| ≤ (p * q * r).totient → w * (y - 1) + (p * q).totient * (w - 1) < k) :
+    (hout : ∀ x y e : ℤ, x * s - y * t = e → 1 ≤ y → y ≤ (p * q * r - (p * q * r).totient : ℕ) →
+      |e| ≤ (p * q * r).totient →
+        w * (y - 1) + w * (p * q).totient < (p * q).totient * r
+        ∧ (k < w * (y - 1) ∨ w * (y - 1) + (p * q).totient * (w - 1) < k)) :
     ∃ b, (b = 0 ∨ b = (p * q * r).totient) ∧ CornerShift.GoodZP (p * q * r) (p * q * r).totient
       (p * q * r - (p * q * r).totient) s t k 1 1 b := by
   classical
@@ -75,7 +79,7 @@ lemma good_one_short {t k : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (h
     · have := h.2.2.2 hp'; rw [if_neg hp'] at hb0; push_cast at hb0; omega
   · obtain ⟨hy0, hxy, -, -⟩ := h
     have hrel' : (-x) * s - (-y) * t = -e := by rw [← hrel]; ring
-    have hz := hshort (-x) (-y) (-e) hrel' (by omega) (by have := abs_le.1 hy; omega)
+    obtain ⟨hz1, hz2⟩ := hout (-x) (-y) (-e) hrel' (by omega) (by have := abs_le.1 hy; omega)
       (by rw [abs_neg]; exact he)
     refine Or.inr ⟨fun n' hn' => ?_, fun n' _ => Or.inr fun N hN => ?_⟩
     · exfalso; push_cast at hn'; omega
@@ -83,30 +87,58 @@ lemma good_one_short {t k : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (h
       obtain ⟨c, hc⟩ : ∃ c : ℕ, (c : ℤ) = -y - 1 := ⟨(-y - 1).toNat, by omega⟩
       have hc1 : 1 ≤ c := by omega
       have hcE : c ≤ E := by have := abs_le.1 hy; omega
-      have hwc : w * c + g * (w - 1) < k := by
-        have : ((w * c + g * (w - 1) : ℕ) : ℤ) < k := by
-          push_cast [Nat.cast_sub hw]
-          rw [hc]
-          push_cast [Nat.cast_sub hw] at hz
-          linarith
+      have hcy : (w : ℤ) * (-y - 1) = ((w * c : ℕ) : ℤ) := by push_cast; rw [hc]
+      have hwcg : w * c + w * g < g * r := by
+        have : ((w * c + w * g : ℕ) : ℤ) < ((g * r : ℕ) : ℤ) := by
+          push_cast at hcy ⊢; linarith
         exact_mod_cast this
+      have hwc : k < w * c ∨ w * c + g * (w - 1) < k := by
+        rcases hz2 with h | h
+        · left; have : (k : ℤ) < ((w * c : ℕ) : ℤ) := by rw [← hcy]; exact h
+          exact_mod_cast this
+        · right
+          have : ((w * c + g * (w - 1) : ℕ) : ℤ) < k := by
+            push_cast [Nat.cast_sub hw]
+            push_cast at hcy
+            linarith
+          exact_mod_cast this
       have hNeq : N = s * k - c := by
         have h1 : (N : ℤ) = s * k - c := by rw [hN, hc]; ring
         have h2' : c ≤ s * k := le_trans (by omega : c ≤ s) (Nat.le_mul_of_pos_right s hk1)
         omega
       have hwrap : w * c + r * (n - g) + w * g < n * r := by
-        have h1 : w * c + w * g < k + g := by
-          have : w * g = g * (w - 1) + g := by
-            obtain ⟨w', rfl⟩ : ∃ w', w = w' + 1 := ⟨w - 1, by omega⟩
-            rw [Nat.add_sub_cancel]; ring
-          omega
-        have h3 : r * 2 ≤ r * g := Nat.mul_le_mul_left r hg2
-        have h4 : g < r := lt_of_le_of_lt (Nat.le_mul_of_pos_right g hw) hgw
+        have h3 : g * r = r * g := mul_comm g r
         omega
       rw [hNeq]
-      have hkm : k < n * r := lt_of_lt_of_le hkr (Nat.le_mul_of_pos_left r (by omega))
       exact coeff_neg_col_eq_zero hn2 hr hrn hs hsm hgw hw hwn hsw hc1 (by omega) hk1
-        hkm hwrap (Or.inr hwc)
+        hkm hwrap hwc
+
+/-- **The offset for the columns `(1, 1)` with short relations**: `good_one_out` when every
+relation has `w (y - 1) + g (w - 1) < k`, for a row with `k + g < g r`. -/
+lemma good_one_short {t k : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hms : p * q * r < s) (hst : s < t)
+    (hw : 1 ≤ w) (hwn : w % (p * q) = 1) (hgw : (p * q).totient * w < r)
+    (hsw : (s * w) % (p * q * r) = 1) (hk1 : 1 ≤ k)
+    (hkr : k + (p * q).totient < (p * q).totient * r)
+    (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
+    (hsp : Corner.Spacing (p * q * r).totient 1 s t)
+    (hshort : ∀ x y e : ℤ, x * s - y * t = e → 1 ≤ y → y ≤ (p * q * r - (p * q * r).totient : ℕ) →
+      |e| ≤ (p * q * r).totient → w * (y - 1) + (p * q).totient * (w - 1) < k) :
+    ∃ b, (b = 0 ∨ b = (p * q * r).totient) ∧ CornerShift.GoodZP (p * q * r) (p * q * r).totient
+      (p * q * r - (p * q * r).totient) s t k 1 1 b := by
+  have hgn : (p * q).totient < p * q := Nat.totient_lt _ (by nlinarith [hp.two_le, hq.two_le])
+  have hkm : k < p * q * r := by
+    have : (p * q).totient * r ≤ p * q * r := Nat.mul_le_mul_right r hgn.le
+    omega
+  refine good_one_out hp hq hr hs ht hpq hqr hms hst hw hwn hgw hsw hk1 hkm h2 hsp
+    (fun x y e hrel hy1 hyE he => ?_)
+  have h := hshort x y e hrel hy1 hyE he
+  have hwg : ((w * (p * q).totient : ℕ) : ℤ) = (p * q).totient * (w - 1) + (p * q).totient := by
+    push_cast; ring
+  refine ⟨?_, Or.inr h⟩
+  have : (((p * q).totient * r : ℕ) : ℤ) > k + (p * q).totient := by exact_mod_cast hkr
+  push_cast at hwg this
+  linarith
 
 /-- **Proposition 4A.6k (b), `r ≡ 1 (mod pq)`, two positive classes.** Let `2DE < s < t` be
 primes in classes `w⁻¹, w'⁻¹` of the family, with no relation of step `1`. If every relation
@@ -154,7 +186,9 @@ theorem not_flat_family_short_pos {t w' : ℕ} (hp : p.Prime) (hq : q.Prime) (hr
   have hk1 : 1 ≤ k := by omega
   have hkr : k < r := by omega
   obtain ⟨b, hb, hG⟩ := good_one_short hp hq hr hs ht hpq hqr hms hst (by omega) hwn hgw h1
-    hk1 hkr h2 hsp (fun x y e hr hy1 hyE he => by have := hshort x y e hr hy1 hyE he; omega)
+    hk1 (by have : 2 * r ≤ (p * q).totient * r := Nat.mul_le_mul_right r (by omega); omega)
+    h2 hsp
+    (fun x y e hr hy1 hyE he => by have := hshort x y e hr hy1 hyE he; omega)
   have hE := le_psi_natDegree hp hq hr hp3 hpq hqr
   have h := (CornerShift.corner_flat_goodP hm2 hs ht (hdiv hms) (hdiv hmt) hst h2 hflat k 1 1
     (by omega) (by omega) hb hG).2

@@ -71,6 +71,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.EqualSigns
 import Math.NumberTheory.Cyclotomic.Quinary.NegColumn
 import Math.NumberTheory.Cyclotomic.Quinary.CornerProd
 import Math.NumberTheory.Cyclotomic.Quinary.ShortRel
+import Math.NumberTheory.Cyclotomic.Quinary.RowZero
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
