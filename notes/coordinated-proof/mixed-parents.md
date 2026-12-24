@@ -45,8 +45,8 @@ $\Phi_{mt}$.
    with $\ell\le E$. In particular this order is excluded for $t>ms$.
 
 Thus in the opposite-sign case the order of the parents matters.
-The case with $s$ flat and step one remains a necessary-condition
-problem. None of this classifies parents outside the hypotheses above.
+The corollary below excludes $s$ flat altogether for $r\equiv1\bmod n$
+and $q>2p$. None of this classifies parents outside the hypotheses above.
 
 ## The corner at a zero row
 
@@ -499,6 +499,140 @@ $t\equiv\tau\bmod ms$. The [proved final sign case](../quinary-pm-one/)
 (Lean theorem `exists_coeff_two_of_pm_one`) excludes flatness.
 This finishes (7) and the theorem, since $t>ms$ implies $\ell\ge m>E$.
 
+## Excluding the multiples of $pq$ when $r\equiv1$ and $q>2p$
+
+**Corollary.** Retain the theorem's hypotheses, with $\epsilon=1$
+and $q>2p$. Then $s$ cannot be the flat side for either sign pattern.
+In particular the mixed pair is impossible for opposite signs.
+For equal signs it is impossible if $t>ms$.
+
+Suppose $w=1$. By the theorem we need only consider $d=1$ and
+$n\mid e$. In particular $a_e=a_0=1$, since $e<r$.
+Here $q\ge3p-1$ by the assumed residue of $q$. Put
+
+$
+ K=p+1,\qquad A_0=pv-p+1,\qquad k=Kr-A_0.
+$
+
+Below we use (2) at $u=0$ with shifts $(-1,\eta\ell)$.
+All terms with $z>D/e$ vanish, so $z\le D/n<r<k$ for every
+contributing shift. This permits negative flat columns in this lower
+row exactly as in (3). For $0\le i\le p$ we have
+$a_{k+i}=F_p(p+i)$, since $k\equiv p\bmod n$.
+These values are zero at $0,p$ and one in between. Thus $a_k=0$,
+and through column $p$ the flat row $P$ is supported at $1,p$ with
+values $-1,1$ by (3).
+
+### Block formula for the height-two side
+
+Write $S(X)=P^v_k(v^{-1}X)$ with $X=Rr+Y\bmod m$, $0\le Y<r$.
+Only blocks with $\chi(R+a)\ne0$ for some $0\le a\le K$ can contribute
+to (1), since the lag is $ar+fv-Y$ with $0\le f\le g$.
+For a more precise test put
+
+$
+ y=Y-A_0,\quad I=\lfloor y/v\rfloor,\quad
+ J=\lfloor(r+y)/v\rfloor,\quad L=\lfloor(Y-1)/v\rfloor.
+$
+
+With $F_j$ as in (6)'s proof, empty sums zero and cuts capped at $g$,
+
+$
+\begin{aligned}
+ S(Rr+Y)={}& F_p(K+R)F_I(y)+F_p(K+R-1)F_J(y+1)\\
+ &-\chi(R)\sum_{0\le f\le L} b_f F_p(K+y-f).
+\end{aligned} \tag{11}
+$
+
+Indeed the ternary index in (1) is $(K-a)r+y-fv$. Start with
+the binary indices strictly below $K-a$ in the ternary expansion,
+summing over complete blocks of $f$. These sums vanish by $F_g=0$.
+When $a=0$ one must omit $f\le L$, giving the last term in (11).
+The index $K-a$ enters for $f\le I$ and $1\le a\le K$, giving the
+first term. For $f>J$ one must remove index $K-a-1$ when $a<K$.
+This is a complete tail since $J\ge L$, giving the second term by
+$F_g=0$. There are no further changes since $-2r<y-fv<r$.
+
+Take $\mathcal B=[0,p-2]\cup[q,q+p-2]$ in integer indices.
+At $Y=pv$ we have $y=p-1$, $I=0$, $J\ge g$, $L=p-1$.
+Here $F_p(K+B')=\chi(B')$ for $B'\in\mathcal B$ and the last sum
+in (11) is $F_p(2p)-F_p(2p-1)=-1$. Hence
+
+$
+ S(B'r+pv)=2\chi(B')\qquad(B'\in\mathcal B). \tag{12}
+$
+
+### The first shift has to enter block one
+
+Set $X=pv+v\eta\ell\bmod m$, written $Rr+Y$ as above.
+Because $v\eta\ell\equiv1+\tau v\delta\bmod m$ and $n\mid e$,
+we have $X\equiv p+1\bmod n$.
+Use $i=1$ and $j=B'r+p$ in (2). The first sum has magnitude one
+since all shifted flat columns vanish. The second sum is
+$-2\chi(B')+S(B'r+X)$, since only $z=1$ can correct it.
+Consequently $S(B'r+X)$ must have **strict sign** $\chi(B')$
+for every $B'\in\mathcal B$.
+
+By the block support test, $R+\mathcal B$ lies modulo $n$ in
+
+$
+ [-K,p-1]\ \cup\ [q-K,q+p-1].
+$
+
+The two intervals are separated by gaps. Each run of $p-1$ indices
+therefore lies in a single interval. The starts differ by $q$ and
+each interval has diameter $2p<q$, so the first run is in the first
+interval and the second in the second. The reversed placement would
+require $2q$ within $2p$ of a multiple of $n$, which is impossible.
+Thus $-K\le R\le1$ using a signed representative.
+
+For $-K\le R<0$ choose $0\le B'\le2$ so that
+$1-p\le R+B'\le-1$. Then $\chi(R+B')=0$ and
+$F_p(K+R+B')=F_p(K+R+B'-1)=0$ since $F_p$ vanishes at $1,\ldots,p$.
+This contradicts (11) and the strict sign.
+
+For $R=0$, we have $y\equiv p\bmod n$ and
+$F_p(K)=1$, $F_p(K-1)=0$. But $F_I(p)\le0$ for every cut, and
+
+$
+ \sum_{0\le f\le L} b_f F_p(2p+1-f)
+   =[L\ge p]-[L\ge2p+1]\ge0.
+$
+
+Indeed only $f=p,2p+1$ give nonzero products. For $2p+1<f\le g$
+the argument wraps past $C+p$, the degree of the polynomial for $F_p$.
+This contradicts positivity at $B'=0$. We conclude $R=1$.
+
+
+For the remaining $R=1$ we also need an upper bound on $Y$.
+Here $y\equiv p-1\bmod n$. If $Y>2pv$, then $J\ge I\ge p$,
+so $F_I(p-1)=F_J(p)=0$. Also $L\ge2p$, and the sum
+$\sum_{f\le L,\ f\ge0} b_f F_p(2p-f)$ is zero. Its only nonzero
+products are $-1$ at $1$ and $1$ at $2p$. Thus (11) again violates
+positivity. We have proved $0\le Y\le2pv$.
+
+### Column $p$ now has no correction
+
+Write $v\eta\ell\equiv r+b'\bmod m$ with $b'=Y-pv$,
+so $-pv\le b'\le pv$. Use $i=p$, $j=2r+p$ in (2).
+For $z=p-1,p$ the shifted dilated column is
+
+$
+ (2+z)r+pv+zb'\pmod m.
+$
+
+Its block number is at least $p$, since $pv+zb'>-r$ by $p^2v<r$.
+It is at most $p+2$ since $pv+zb'\le(p+1)pv<r$.
+No such block or any of its next $K$ blocks meets the support of
+$\chi$, as $p+2+K=2p+3<q$. Hence the shifted height-two columns
+and the shifted $h$ entries are all zero at these two shifts.
+
+In $U$ the only possible positive shift with nonzero flat column
+was $z=p-1$. In $V$ the only possible positive shifts with nonzero
+$h_{p-z}$ were $p-1,p$. Thus the central terms alone remain.
+They have magnitudes one and two by (12), contradicting (2).
+This proves the corollary.
+
 ## Checks and remaining question
 
 Run `python3 check_mixed_parents.py` in this directory. The
@@ -508,6 +642,6 @@ support rule (4) with the formulas above on sample bases.
 These are finite checks. The proof uses symbolic identities and the
 previously established final sign result.
 
-For the remaining order $w=1$ a useful question is whether the
-single correction at flat column one can have the required sign
-for every height-two column when the offset is a nonzero multiple of $pq$.
+For $w=1$ the remaining cases are $\epsilon=-1$ and the boundary
+$q=2p-1$ for $\epsilon=1$. In the latter case the row in (12) loses
+its factor of two. For $W=1$ the short equal-sign relations remain.

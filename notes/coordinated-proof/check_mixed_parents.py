@@ -126,6 +126,49 @@ def check(p, q, r, v):
 
     assert all(not (chi((p - 1) * u) and chi(p * u))
                for u in range(2 - q, q - 1) if u)
+    if eps == 1 and q > 2 * p:
+        # Check the extra row of the corollary, and compare (11)
+        # with the direct parent along the critical residue classes.
+        K, gap = p + 1, p * v - p + 1
+        row = K * r - gap
+        assert a(row) == 0
+        inv = pow(v, -1, m)
+
+        def prefix(cut, x):
+            return sum(b[f] * chi(x - f) for f in range(min(g, cut) + 1))
+
+        def block(R, Y):
+            y = Y - gap
+            I, J, L = y // v, (r + y) // v, (Y - 1) // v
+            val = (prefix(p, K + R) * prefix(I, y)
+                   + prefix(p, K + R - 1) * prefix(J, y + 1))
+            if chi(R):
+                val -= chi(R) * sum(b[f] * prefix(p, K + y - f)
+                                    for f in range(min(g, L) + 1) if b[f])
+            return val
+
+        for sign in (-1, 1):
+            assert [parent(row, i, 1, sign) for i in range(p + 1)] == (
+                [0, -1] + [0] * (p - 2) + [1])
+            for R in (*range(p - 1), *range(q, q + p - 1)):
+                assert parent(row, R * r + p, v, sign) == 2 * chi(R)
+        for R in range(-K, 2):
+            for Y in range((p + 1 - R) % n, r, n):
+                if R < 0:
+                    B = max(0, 1 - p - R)
+                else:
+                    B = 0
+                x = ((R + B) * r + Y) * inv % m
+                direct = parent(row, x, v, 1)
+                assert direct == block(R + B, Y)
+                if direct > 0:
+                    assert R == 1 and Y <= 2 * p * v
+                    for z in (p - 1, p):
+                        X = (2 + z) * r + p * v + z * (Y - p * v)
+                        assert p <= X // r <= p + 2
+                        assert not parent(row, X * inv % m, v, 1)
+                        assert (X * inv) % m not in H
+
     print(f"p={p} q={q} r={r} v={v} epsilon={eps:+d} passed")
 
 
