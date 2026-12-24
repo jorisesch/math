@@ -1,0 +1,80 @@
+\section{Five primes: the smallest prime $3$}\label{sec:smallthree}
+
+Theorem~\ref{thm:smallfour} needs $5\le p$ in two of its steps. For $p=3$ a shorter argument
+works. It uses the prefix coefficients $U_i(y)$, the centers, the tails $W_z(d)$ and
+Proposition~\ref{prop:mono} of Section~\ref{sec:smallfour}, and neither the nearby pairs nor
+the three translates.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourThree.lean}{Quinary.SmallFour.exists\_coeff\_two\_of\_lt'}]\label{thm:smallthree}
+Let $3\le p<q<r<s$ be primes with $s<pr$, and let $t$ be a prime with
+$t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+\begin{corollary}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{FortySeven.of\_flat\_five}]\label{cor:smallthree}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. If $\Phi_{pqrst}$ is flat,
+then $pr<s$, $r\equiv\pm1\pmod{pq}$, and either $q\equiv-1\pmod p$ or $s<pr+pq$.
+\end{corollary}
+
+For $5\le p$ the theorem is Theorem~\ref{thm:smallfour}; the case $p=3$ is new here
+(\texttt{three\_contra}). The corollary joins it with Theorem~\ref{thm:transfer}(a) and
+Corollary~\ref{cor:fortyseven-five}, which hold for $3\le p$. Only the standard Lean axioms are
+used. As in Section~\ref{sec:smallfour} we assume $|U_i(y)|\le1$ for all $i<y\le pr$ and derive
+a contradiction.
+
+\begin{proposition}[degree $2r$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/SmallFourThree.lean}{Lam\_two\_r\_le}]\label{prop:two-r}
+Let $3\le p$, assume flat prefixes and $s<2r$, and put $x=2r-s$. Then
+\begin{enumerate}
+\item[(a)] $U_{r-d}(r)=1+W_r(d)$ for $1\le d\le r$, so $W_r(d)\le0$ for all $1\le d$
+  (\texttt{U\_at\_r}, \texttt{Wt\_r\_nonpos});
+\item[(b)] $U_{x-d}(2r)=1+W_x(d)+W_r(s-r+d)$ for $1\le d\le x$ (\texttt{U\_at\_two\_r});
+\item[(c)] $\lambda(x)\le1$. So $x$ is prime to $pq$ or divisible by $pq$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) In~\eqref{eq:centers} with $y=r$ the centers are $0$ and $r$, with remaining degrees $r$
+and $0$. The first gives $T_r(d)=W_r(d)$ and the second gives $1$. For $r<d$ the sum $W_r(d)$
+is empty.
+
+(b) The centers up to $2r$ are $0$, $r$, $s$ and $2r$, with remaining degrees $2r$, $r$, $x$
+and $0$. Take $i=x-d$. Since $x<r$ and $g<r$, the remaining degree $2r$ is above $i+g$ and
+gives nothing. The remaining degree $r$ gives $T_r(r-i)=W_r(s-r+d)$. The remaining degree
+$x<r$ gives $T_x(d)=W_x(d)$, and the last one gives $1$.
+
+(c) By (b) and flatness, $W_x(d)+W_r(s-r+d)\le0$ for $1\le d\le x$; for $x<d$ both terms are
+empty sums. Sum over $1\le d\le g$. The first terms add up to $\lambda(x)$ by~\eqref{eq:lam}.
+The second terms are the values $W_r(d')$ at $g$ consecutive integers $s-r<d'$. By (a) all
+values of $W_r$ are at most $0$, they vanish for $g<d'$, and all of them together add up to
+$\lambda(r)=-1$. So the second terms add up to at least $-1$ (\texttt{shifted\_tail\_ge}), and
+$\lambda(x)-1\le0$. The values of $\lambda$ are $-1$, $p-1$, $q-1$ and $-g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smallthree} for $p=3$]
+By~\eqref{eq:A}, which holds for $3\le p$, the integer $A$ is $2$: so $s<2r$ and $3\mid x$ for
+$x=2r-s$. Proposition~\ref{prop:two-r}(c) gives $3q\mid x$. Now apply
+Proposition~\ref{prop:mono} at the center $\gamma_0=0$, with remaining degree $3r$: every other
+center is at least $g<r$ away. It says
+\[
+  0\le\Lambda(3r)-\Lambda(2r)-\Lambda(3r-s)+\Lambda(2r-s)=2+1+1-2(q-1)=6-2q ,
+\]
+because $3r-s=x+r$ is prime to $3q$ and $\Lambda(x)=-g$. This is false for $5\le q$.
+\end{proof}
+
+\begin{remark}[checks]
+The script \texttt{code/small\_three\_check.py} compares (a) and (b) with the prefix
+coefficients computed directly from the two power series ($29{,}656$ and $13{,}041$ values,
+$p\in\{3,5,7\}$), and checks (c) on the $915$ quadruples, out of $6{,}293$ with $p\in\{3,5,7\}$,
+$q<20$, $r<150$ and $s<2r$, whose prefixes at the degrees $r$ and $2r$ are flat. For $p=3$,
+$q<24$, $r<300$, $s<2r$ and $3\mid2r-s$ it finds a prefix coefficient of absolute value at
+least $2$ at degree $r$ ($1{,}573$ quadruples), else at degree $2r$ ($3{,}020$), else at
+degree $3r$ ($368$, all with $3q\mid 2r-s$), as the proof predicts. It also finds one in all
+$5{,}689$ quadruples with $p=3$, $q<24$, $r<150$ and $s<3r$.
+\end{remark}
+
+\begin{remark}[what is left in the family $t\equiv\pm1\pmod{pqrs}$]
+By Corollary~\ref{cor:smallthree}, for every $3\le p$ two cases are left: $pr<s$ with
+$r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$, and the short range $pr<s<pr+pq$ with
+$r\equiv\pm1\pmod{pq}$. Sections~\ref{sec:strip} to~\ref{sec:pmone} close both, for every
+$3\le p$, in Lean (Theorem~\ref{thm:pmone}). Outside this family, that is
+for $t\not\equiv\pm1\pmod{pqrs}$, nothing here applies.
+\end{remark}

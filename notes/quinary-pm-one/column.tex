@@ -1,0 +1,97 @@
+\section{Five primes: the fourth prime between $pr$ and $qr$}\label{sec:column}
+
+The argument of Section~\ref{sec:strip} does not need $s<(p+1)r$. This section runs it for
+every $s$ between $pr$ and $qr$, again with no condition on $q$ or $r$. Inside the family
+$t\equiv\pm1\pmod{pqrs}$ this leaves $qr<s$ with $r\equiv\pm1\pmod{pq}$ and
+$q\equiv-1\pmod p$. Section~\ref{sec:groups} goes on to $(p-1)qr$;
+Figure~\ref{fig:coverage} there shows the split.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Column.lean}{Quinary.Column.exists\_coeff\_two\_of\_wide}]\label{thm:wide}
+Let $3\le p<q<r<s$ be primes with $pr<s<qr$, and let $t$ be a prime with
+$t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+\begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Column.lean}{Column.covered}, \texttt{Column.of\_flat\_five}]\label{cor:covered-wide}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
+has a coefficient of absolute value at least $2$, or
+\[
+  qr<s,\qquad r\equiv\pm1\pmod{pq},\qquad q\equiv-1\pmod p .
+\]
+\end{corollary}
+
+The theorem follows from a statement about one column of the base $pqr$, for any $z$ prime to
+$pqr$ and not only for a prime. Write $m=pqr$ and
+\[
+  R_z(c)=\sum_{n<c}a_m(n)\,\psi_m(z-n)\qquad(0<c\le z).
+\]
+
+\begin{theorem}[no nonnegative column; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Column.lean}{Column.no\_column}]\label{thm:column}
+Let $3\le p<q<r$ be primes with $g=(p-1)(q-1)<r$, and let $pr\le z<qr$ with $z$ prime to
+$pqr$. Then $R_z(c)<0$ for some $0<c\le z$.
+\end{theorem}
+
+Theorem~\ref{thm:wide} is the case $z=s$: for a flat $\Phi_{pqrst}$ with
+$t\equiv\pm1\pmod{pqrs}$ we have $g<(p-1)q<r$ by Theorem~\ref{thm:transfer} and $0\le R_s$ by
+Proposition~\ref{prop:short-at}. Only the standard Lean axioms are used. The theorem and its
+proof are ours; the credit paragraph of Section~\ref{sec:strip} applies here too.
+
+\begin{proposition}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Column.lean}{Column.apqr\_all}, \texttt{R\_eq'}]\label{prop:R-all}
+For every $0\le i$, $a_{pqr}(i)=\sum_{l\le i/r}b_l\,c_{i-lr}$. Let $g<r$ and $pr\le z<qr$ with
+$r\nmid z$. For $x=z-c_0r$ with $0\le c_0<p$ and $1\le d\le g$,
+\[
+  R_z(x+1-d)=-\sum_{l\le x/r}b_l\,W_{x-lr}(d).
+\]
+\end{proposition}
+
+\begin{proof}
+The first formula is the class formula for $\Phi_{pqr}=\Phi_{pq}(x^r)/\Phi_{pq}(x)$. The second
+is the proof of Proposition~\ref{prop:R} with the first formula in place of the three terms
+$1-x^r+x^{pr}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:column}]
+Assume $0\le R_z$. Put $h=\lfloor z/r\rfloor$, so $p\le h<q$, and $\Lambda_k=\Lambda(z-kr)$ for
+$0\le k\le h$. Summing Proposition~\ref{prop:R-all} over $1\le d\le g$ with~\eqref{eq:lam}
+gives, for every $c<p$,
+\[
+  \sum_{l\le h-c}b_l\,\Lambda_{c+l}\le0
+\]
+(\texttt{Lam\_ineq'}). Here $l<q$, and below $q$ the coefficients of $\Phi_{pq}$ are $b_l=1$
+for $p\mid l$, $b_l=-1$ for $p\mid l-1$, and $0$ otherwise. Put
+\[
+  \sigma(c)=\sum_{\substack{c\le k\le h\\ k\equiv c\ (p)}}\Lambda_k .
+\]
+Then the inequality reads $\sigma(c)\le\sigma(c+1)$ for $0\le c<p$ (\texttt{sig\_step}), and
+$\sigma(p)=\sigma(0)-\Lambda_0=\sigma(0)+1$ because $z$ is prime to $pq$ (\texttt{sig\_p}). So
+\[
+  \sigma(0)\le\sigma(1)\le\dots\le\sigma(p-1)\le\sigma(0)+1. \tag{$*$}
+\]
+Let $A\in[1,p-1]$ be the class with $p\mid z-Ar$. For $k\equiv A$ we have
+$\Lambda_k\in\{p-1,\,-g\}$, and for $k\not\equiv A$ we have $\Lambda_k\in\{-1,\,q-1\}$. Since
+$h<q$, at most one $z-kr$ with $k\le h$ is divisible by $q$.
+
+\emph{Case 1: some $z-kr$ with $k\equiv A$ is divisible by $q$.} Let $u$ and $w$ be the number
+of $k\le h$ in the classes $A$ and $A-1$, less one each. Then $\sigma(A)\le-g+u(p-1)$ and
+$-(w+1)\le\sigma(A-1)$, with $pu\le q-2$ and $pw\le q-1$. So
+$\sigma(A)-\sigma(A-1)\le-g+u(p-1)+w+1<0$, against $(*)$.
+
+\emph{Case 2: no such $k$.} Then every term of $\sigma(A)$ is $p-1$, so $p-1\le\sigma(A)$, and
+by $(*)$ every $\sigma(c)$ with $0\le c<p$ is at least $1\le p-2$. A class $c\ne A$ with
+$0<\sigma(c)$ contains a $k$ with $q\mid z-kr$. There are two classes other than $A$, because
+$3\le p$, and only one such $k$.
+\end{proof}
+
+\begin{remark}[checks]
+The script \texttt{code/column\_check.py} compares the first formula of
+Proposition~\ref{prop:R-all} with the power series ($3{,}702$ coefficients), the second with
+the sums $R_z$ computed directly ($155{,}324$ values), and the identity
+$\sum_lb_l\Lambda_{c+l}=\sigma(c)-\sigma(c+1)$ ($366{,}166$ sums). For Theorem~\ref{thm:column}
+it finds a negative $R_z(c)$ in each of $8{,}438$ columns $z$ prime to $pqr$, and it checks
+that $(*)$ fails for all $451{,}770$ quadruples with $p\in\{3,5,7,11\}$, $q<60$, twelve values
+of $r$ each and every prime $s$ between $pr$ and $qr$.
+\end{remark}
+
+\begin{remark}[what is left]
+The chain $(*)$ uses only the first $p$ centers and $h<q$. For $qr<s$ the second group of
+centers $qr,\dots,(q+p-1)r$ enters; that is Section~\ref{sec:groups}.
+\end{remark}

@@ -1,0 +1,17 @@
+center, singles, doubles: 0 [0, -1, 0, 0, 0] [0, -1, 1, 1, 0, 1, -2, 0, 1, -1]
+pair scores: [1, -1, 1, 1, 1, 2, -1, 0, 1, -1]
+four vertices (1-based) [1, 2, 3, 4] (0, 0, 0, -1)
+four vertices (1-based) [1, 2, 3, 5] (0, 0, 0, 0)
+four vertices (1-based) [1, 2, 4, 5] (-1, 0, -1, 1)
+four vertices (1-based) [1, 3, 4, 5] (0, 0, 0, 0)
+four vertices (1-based) [2, 3, 4, 5] (-1, -1, 0, 1)
+15 comparisons on four vertices [0, -1, -1, 4, 0, -4, 0, -3, -3, -4, -3, 1, -3, 1, 4]
+15 comparisons on five vertices [-4, 1, 3, 1, 3, -4, -3, -5, 0, 4, 0, -2, -1, 7, 0]
+all 252 five-edge sets fit, exactly one of 210 six-edge sets fails
+single shifts (-1, -1, -1, 0, 1) failures (1-based) [(1, 3)]
+single shifts (0, 0, 0, 0, 0) failures (1-based) [(2, 4)]
+single shifts (0, -1, 0, 0, 0) failures (1-based) [(2, 5)]
+single shifts (-1, -1, 1, 0, 1) failures (1-based) [(3, 5)]
+single shifts (0, 0, 0, -1, 0) failures (1-based) [(4, 5)]
+single shifts (1, 0, -1, -1, 1) failures (1-based) [(1, 2), (1, 5), (3, 4)]
+direct expansion mod 256 passed, degree 43246080 witness 26927579 254

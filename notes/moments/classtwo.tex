@@ -1,0 +1,53 @@
+\section{Four primes in the class of $2$}\label{sec:classtwo}
+
+In all our computations $\Phi_{pqrs}$ with $s>pqr$ is flat only for $s\equiv\pm1\pmod{pqr}$.
+Here we prove non-flatness for the next class, $s\equiv2$, with all four primes free.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/ClassTwo.lean}{Quinary.ClassTwo.exists\_coeff\_abs\_two}]\label{thm:classtwo}
+Let $3\le p<q<r<s$ be primes with $s\equiv2\pmod{pqr}$ and $r>2q+1$. If $p\ge5$ or
+$q\not\equiv1\pmod p$, then $\Phi_{pqrs}$ has a coefficient $\pm2$. With $\rho=q\bmod p$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+case & index & coefficient\\
+\midrule
+$\rho=2k$ even & $sk+q-2k$ & $2$\\
+$\rho\ge3$ odd, $p-\rho=2k$ & $sk+q$ & $2$\\
+$\rho=1$, $p\ge5$, $2k=p+1$ & $sk+2q-p$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two cases need only $r\ge q+p$.
+\end{theorem}
+
+\begin{proof}
+Let $M=pqr$, $k<p$ and $2k\le y<r$. In \eqref{eq:class} with $t=s$, $c=y-2k$ the residue is
+$y$, and $V_k^{(M,2)}(y)=\sum_{j\le k}a_M(j)\,g(y-2j)$. Here $a_M(j)=1$ for $j<p$, and
+$g(n)=a_{pq}(n)$ for $n<r$ because $1/\Phi_{pqr}=\Phi_{pq}(x)/\Phi_{pq}(x^r)$. So
+\begin{equation}\label{eq:window}
+  a_{pqrs}(sk+y-2k)=\sum_{j\le k}a_{pq}(y-2j)
+\end{equation}
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/ClassTwo.lean}{ClassTwo.coeff\_window}). For
+$n<pq$ we have $a_{pq}(n)=c(n)-c(n-1)$ with $c$ the indicator of the semigroup
+$\langle p,q\rangle$, so the right side is an alternating sum of $c$ over the $2k+2$ integers
+$y,y-1,\dots,y-2k-1$. In the first case take $y=q$: the window contains $q$ and the multiple
+$q-\rho$ of $p$, at even distance, and no other element of the semigroup. In the second case
+take $y=q+p-\rho$, a multiple of $p$: the window contains $y$ and $q$ and nothing else, since
+$q-1$ is not a multiple of $p$. In the third case take $y=2q+1$: the window $[2q-p-1,2q+1]$
+contains $2q$, $2q-1$, $2q-2$ and $2q-p-1$; the middle two cancel, and $2q$ and $2q-p-1$ both
+sit in the lower place of their pair, which gives $-2$.
+\end{proof}
+
+For $p=3$ and $q\equiv1\pmod 3$ no window with $k<p$ works (the sums \eqref{eq:window} stay in
+$\{-1,0,1\}$); in every case computed there is a coefficient $\pm2$ at a larger $k$, of size
+about $r/2$, and we have no proof. The index and value in the theorem were also checked
+directly: $17194$ triples $(p,q,r)$ with $p\le41$, $q\le150$, $r<400$ at the level of
+\eqref{eq:window}, and $194$ of them on the polynomial $\Phi_{pqrs}$ itself.
+
+\paragraph{Other small classes (computed).} For $s\equiv u\pmod{pqr}$ the same argument gives
+$a_{pqrs}(sk+y-uk)=\sum_{j\le k}a_{pq}(y-uj)$ for $k<p$, $uk\le y<r$. For $u=3$ some window
+reaches $\pm2$ for all $105$ pairs $5\le p<q<60$. For $4\le u\le12$ this holds for all but
+$5$ to $12$ of about $110$ pairs with $pq$ coprime to $u$; the exceptions have small $p$
+(mostly $p=3,5$). So each fixed small class should admit a theorem of the same kind. For a
+general class $u$, of size up to $pqr$, the windows wrap around and this short witness is not
+available.

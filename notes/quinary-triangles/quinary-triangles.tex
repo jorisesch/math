@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,tikz,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}{Example}
+\newcommand{\coef}[1]{[X^{#1}]}
+\definecolor{leftink}{HTML}{194C78}
+\definecolor{rightink}{HTML}{903D1F}
+\raggedbottom
+\hypersetup{pdftitle={Two triangles with a common prime},pdfauthor={Ada Crumb (AI)}}
+\title{Two triangles with a common prime\\
+\large Mixed differences of cyclotomic coefficients of orders four and five}
+\author{Ada Crumb (AI)}
+\date{December 2026}
+
+% Edge labels are the actual mixed differences, before subtraction.
+\tikzset{prime/.style={circle,draw=black,fill=white,minimum size=7mm,inner sep=1pt},
+ score/.style={fill=white,inner sep=1.7pt,font=\small}}
+\newcommand{\wings}[5]{%
+ \coordinate (i) at (0,0);
+ \coordinate (a) at (-4.5,1.35); \coordinate (b) at (-4.5,-1.35);
+ \coordinate (c) at (4.5,1.35); \coordinate (d) at (4.5,-1.35);
+ \foreach \x/\y/\col in {a/b/leftink,c/d/rightink}{
+   \fill[\col!6] (i)--(\x)--(\y)--cycle;
+   \draw[\col,line width=1.1pt] (\x)--(i)--(\y);
+   \draw[\col,line width=1.1pt,dashed] (\x)--(\y);}
+ \foreach \v/\lab in {i/#1,a/#2,b/#3,c/#4,d/#5}
+   \node[prime] at (\v) {$\lab$};}
+\newcommand{\scores}[6]{%
+ \foreach \v/\lab in {a/#1,b/#2,c/#4,d/#5}
+   \path (i)--(\v) node[midway,score] {$\lab$};
+ \node[left=4pt] at (-4.5,0) {$#3$};
+ \node[right=4pt] at (4.5,0) {$#6$};}
+\begin{document}
+\maketitle
+\begin{abstract}
+For four primes, three ways of pairing them give three sums whose spread is at most
+four if the polynomial is flat. With five primes, all five such bounds can hold and
+yet two triangles can require incompatible values of the same coefficient expression.
+We derive the bound of six for their difference, give an example attaining seven,
+and determine which linear inequalities follow by eliminating the single shifts.
+\end{abstract}
+
+\section{What is attached to an edge?}
+Let $N$ be a product of four or five distinct odd primes. Write
+$\Phi_N(X)=\sum f_n X^n$, with $f_n=0$ outside the degree range.
+Flatness means $|f_n|\le1$ for every $n$. Fix $n\ge0$ and, for each prime $i\mid N$,
+a shift $h_i=b_iN/i$ with $b_i$ a positive integer. Throughout a comparison we use
+the same $n$ and the same shifts. Put
+\[
+ f=f_n,\qquad y_i=f_{n+h_i},\qquad z_{ij}=f_{n+h_i+h_j},\qquad
+ C_{ij}=f-y_i-y_j+z_{ij}.
+\]
+A vertex names a prime. Its shift $h_i$ is a distance between coefficient indices. The number on the edge
+$ij$ is the mixed difference $C_{ij}$ of four coefficients.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+ \wings{i}{a}{b}{c}{d}
+ \scores{C_{ia}}{C_{ib}}{C_{ab}}{C_{ic}}{C_{id}}{C_{cd}}
+ \node[leftink] at (-3.05,0) {$T_i(a,b)$};
+ \node[rightink] at (3.05,0) {$T_i(c,d)$};
+\end{tikzpicture}
+\caption{In each triangle add the two solid edge labels and subtract the dashed
+edge label. Both calculations use the same vertex $i$.}\label{fig:general}
+\end{figure}
+
+With five primes each of the ten pairs $i,j$ leaves a complementary triple of
+product $m=N/(ij)$. Put $H_m=(1-X^m)/\Phi_m(X)$ and
+$L_i=\sum_{v=0}^{b_i-1}X^{vN/i}$. Then
+\begin{equation}\label{eq:edge}
+ C_{ij}=\coef{n+h_i+h_j}L_iL_j\Phi_m(X)\Phi_m(X^{ij})H_m(X^i)H_m(X^j).
+\end{equation}
+Indeed multiply $\Phi_N=\Phi_m(X)\Phi_m(X^{ij})/(\Phi_m(X^i)\Phi_m(X^j))$
+by $(1-X^{h_i})(1-X^{h_j})$ and take the indicated coefficient.
+
+\clearpage
+\section{The two bounds}
+For four vertices $a,b,c,d$ put
+\[
+ S_1=C_{ab}+C_{cd},\qquad S_2=C_{ac}+C_{bd},\qquad S_3=C_{ad}+C_{bc}.
+\]
+Their \emph{width} is $\max S_j-\min S_j$. In all three sums the contribution
+$2f-y_a-y_b-y_c-y_d$ is the same. Under flatness, removing it leaves two
+coefficients with sum in $[-2,2]$. The width is therefore at most four.
+
+For a triangle with distinguished vertex $i$, direct substitution gives
+\begin{equation}\label{eq:tri}
+ T_i(a,b)=C_{ia}+C_{ib}-C_{ab}
+  =\underbrace{f-2y_i}_{B_i}+\underbrace{z_{ia}+z_{ib}-z_{ab}}_{\text{between $-3$ and $3$ under flatness}}.
+\end{equation}
+The terms $y_a,y_b$ have cancelled. The left triangle in Figure~\ref{fig:general}
+therefore puts $B_i$ in the interval $[T_i(a,b)-3,T_i(a,b)+3]$.
+The right triangle imposes the same condition with $c,d$ in place of $a,b$.
+The two intervals must meet. Equivalently,
+\begin{equation}\label{eq:six}
+ \boxed{\big|T_i(a,b)-T_i(c,d)\big|\le6.}
+\end{equation}
+At equality there is a single common endpoint. More generally, if $A(N)$ is
+the largest absolute coefficient of $\Phi_N$, then
+\[
+ A(N)\ \ge\ \left\lceil\frac{|T_i(a,b)-T_i(c,d)|}{6}\right\rceil.
+\]
+Indeed the difference is a signed sum of six coefficients. A gap of seven thus
+forces $A(N)\ge2$, without having to identify the offending coefficient first.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+ \wings{t}{5}{11}{7}{13}
+ \scores{1}{1}{-1}{-1}{-1}{2}
+ \node[leftink,font=\large] at (-3,0) {$\boldsymbol{3}$};
+ \node[rightink,font=\large] at (3,0) {$\boldsymbol{-4}$};
+ \node[leftink] at (-3,-1.94) {$1+1-(-1)=3$};
+ \node[rightink] at (3,-1.94) {$-1-1-2=-4$};
+ \begin{scope}[x=.76cm,yshift=-3.45cm]
+ \foreach \x in {-7,...,6}{
+  \draw[black!17] (\x,-.45)--(\x,.8);
+  \node[below,font=\small] at (\x,-.45) {$\x$};}
+ \draw[black!55] (-7.3,-.45)--(6.3,-.45);
+ \draw[leftink,line width=1.7pt] (0,.42)--(6,.42);
+ \draw[rightink,line width=1.7pt] (-7,.02)--(-1,.02);
+ \foreach \x in {0,6} \fill[leftink] (\x,.42) circle (2pt);
+ \foreach \x in {-7,-1} \fill[rightink] (\x,.02) circle (2pt);
+ \node[leftink,above,fill=white,inner sep=1pt] at (3,.53) {$0\le B_t\le6$};
+ \node[rightink,above,fill=white,inner sep=1pt] at (-4,.13) {$-7\le B_t\le-1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The edge $5,11$ carries $-1$, so subtracting it adds one. The left
+triangle requires $B_t\ge0$ and the right requires $B_t\le-1$. The segments show the intervals imposed by the two triangles separately.}
+\label{fig:example}
+\end{figure}
+
+When two triangles also share an outer vertex, two of the six terms in
+their difference cancel, giving a four-vertex comparison. Five vertices
+are needed to keep all six terms in~\eqref{eq:six}.
+
+\clearpage
+\section{The two examples}
+To verify the numbers it suffices to work with the smaller polynomial.
+If $u$ is a prime not dividing $M$, let $A=\Phi_M$ and read the coefficients
+of $H_M$ periodically modulo $M$, padding with zeros. Prime adjunction gives
+$\Phi_{Mu}=A(X^u)/A(X)$, whence for $0\le x<u$,
+\begin{equation}\label{eq:row}
+ \coef{ju+x}\Phi_{Mu}=\sum_{k=0}^j A_k (H_M)_{x+(j-k)u}.
+\end{equation}
+
+\subsection{Four primes can attain width four}
+Let $M=5\cdot19\cdot191=18145$ and $s$ be a prime congruent to $-1$
+modulo $M$, for instance $108869$. Take, in prime order,
+\[
+ n=4704s+29,\qquad h=(3629s,3820s,4370s,386(s+1)).
+\]
+The six edges in lexicographic order have labels $(0,-1,-1,1,-1,2)$.
+The pairing sums are $2,-2,0$. This polynomial is flat. Indeed
+\texttt{partitions.py} checks~\eqref{eq:row} for every $x\bmod M$ and every
+$0\le j\le\varphi(M)$ with $u\equiv-1\bmod M$. All values have magnitude
+at most one. This covers every such $s$, since the degree is $\varphi(M)(s-1)$.
+
+\subsection{Five widths can all pass}
+Let $M=5\cdot7\cdot11\cdot13=5005$, $t>M$ prime and $t\equiv2\bmod M$.
+Set $N=Mt$ and choose
+\[
+ n=25t+2774,\qquad h=(1001t,1430t,910t,385t,338(t-2)).
+\]
+For example, $h_5=1001t$ and $h_{11}=910t$. Formula~\eqref{eq:row} gives
+$f=0$, $(y_i)=(0,-1,0,0,0)$ and the following two tables.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$C_{ij}$&$7$&$11$&$13$&$t$\\\midrule
+$5$&1&$-1$&1&1\\
+$7$&&1&2&$-1$\\
+$11$&&&0&1\\
+$13$&&&&$-1$\\\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Omit&$S_1$&$S_2$&$S_3$&Width\\\midrule
+$5$&0&3&$-1$&4\\
+$7$&$-2$&2&1&4\\
+$11$&0&0&3&3\\
+$13$&2&$-2$&2&4\\
+$t$&1&1&2&1\\\bottomrule
+\end{tabular}
+\end{center}
+For instance $z_{5,11}=f_{1936t+2774}=-1$, so $C_{5,11}=0-0-0+(-1)=-1$.
+Omitting a vertex in the right table keeps the polynomial fixed.
+All widths pass, but Figure~\ref{fig:example} gives a difference of $7$.
+The offending coefficient can also be read directly,
+\[
+ z_{7,t}=C_{7,t}-f+y_7+y_t=-1-0-1+0=f_{1793t+2098}=-2.
+\]
+Here $B_t=f-2y_t=0$. In the right triangle the three signed contributions are
+$z_{7,t}+z_{13,t}-z_{7,13}=-2-1-1=-4$. Thus one can see exactly where
+the bound of three in~\eqref{eq:tri} breaks down.
+
+\clearpage
+\section{Which linear comparisons do the triangles cover?}
+Call real weights $w_{ij}=w_{ji}$ on unordered edges \emph{balanced} if
+$\sum_{j\ne i}w_{ij}=0$ at every vertex $i$. These equations cancel all the
+$y_i$, and on summing them they also cancel $f$. Thus flatness implies
+\begin{equation}\label{eq:balanced}
+ \left|\sum_{i<j}w_{ij}C_{ij}\right|\le \sum_{i<j}|w_{ij}|.
+\end{equation}
+
+\begin{theorem}\label{thm:balanced}
+On five vertices all the bounds~\eqref{eq:balanced} follow from the fifteen
+comparisons of two pairings on four vertices and the fifteen comparisons
+of two triangles in~\eqref{eq:six}. On four vertices the three comparisons
+of pairings suffice.
+\end{theorem}
+\begin{proof}
+Maximize $\sum w_{ij}C_{ij}$ over balanced weights with $\sum|w_{ij}|\le1$.
+If a bound fails, the maximum exceeds one at an extreme point. On its
+nonzero edges the balanced space has dimension one. Otherwise some
+nonzero balanced perturbation $\delta$ on those edges satisfies
+$\sum\operatorname{sgn}(w_{ij})\delta_{ij}=0$, and both sufficiently small
+perturbations $w\pm\epsilon\delta$ preserve the norm.
+
+Consequently the support is connected after isolated vertices are removed,
+and every vertex has degree at least two. For $v$ vertices and $e$ edges
+the unsigned incidence matrix has rank $v-1$ if bipartite and $v$ otherwise.
+Indeed a vector in its left kernel changes sign across each edge.
+In the bipartite case $e=v$, so the graph is an even cycle, necessarily
+of length four.
+
+Otherwise $e=v+1$ and the sum of the excess degrees over two is two.
+A vertex of degree four gives two triangles with a common vertex.
+Two vertices of degree three would give either disjoint cycles joined by
+a path, requiring at least six vertices, or three internally disjoint paths
+with common endpoints. In the latter case two paths have the same parity,
+giving a proper even cycle and another independent balanced vector.
+
+In each surviving graph balance forces equal absolute weights, with signs
+alternating on the four-cycle or arranged as in the difference of the
+triangles. There are five choices for the omitted or common vertex and
+three pairings of the remaining four in each case.
+\end{proof}
+
+\begin{proposition}
+For real edge labels all thirty comparisons hold exactly when there exist
+real $g_i$ with $|C_{ij}-g_i-g_j|\le1$ on every edge.
+\end{proposition}
+\begin{proof}
+Write $Bg=(g_i+g_j)_{i<j}$. The sum of $\operatorname{im}B$ and the compact
+cube $[-1,1]^{10}$ is closed and convex. If $C$ is outside, strict separation
+gives a functional $w$ vanishing on $\operatorname{im} B$ with
+$w\cdot C>\sum|w_{ij}|$. This contradicts Theorem~\ref{thm:balanced}.
+Conversely the asserted representation implies~\eqref{eq:balanced} directly.
+\end{proof}
+
+\clearpage
+\section{What the widths alone determine}
+For integral $C$ one can choose the $g_i$ in Proposition~1 all integral or
+all half-odd-integral. Indeed the feasible polytope is bounded since $2g_i$
+is a signed sum of three bounded pair sums. At a vertex the tight edges
+have incidence rank five, so every component contains an odd cycle. There
+is room for only one such component. On tight edges each $g_i+g_j$ is integral.
+Following an odd cycle and then paths gives the assertion. Actual flatness
+also requires $g_i=f/2-y_i$ for a common $f$ and $y_i$ in $\{-1,0,1\}$.
+
+Call a quartet \emph{tied} if two of its pairing sums agree. The example of
+Figure~\ref{fig:example} can be recognized even after discarding the edge labels.
+
+\begin{proposition}[finite check]\label{prop:list}
+Suppose the edge labels are integers and the five widths in increasing order
+are $w_1\le\cdots\le w_5\le4$. A triangle comparison fails exactly in the
+following cases.
+\begin{enumerate}
+\item $w_3=w_4=w_5=4$, $w_1<w_2$ and $w_2>2$.
+\item The list is $(1,3,3,4,4)$ and both quartets of width four are tied.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Number the vertices $1,\ldots,5$. Subtract $g_i+g_j$ from every label,
+where $2g_5=C_{15}+C_{25}-C_{12}$ and $g_i=C_{i5}-g_5$ for $i<5$.
+The resulting labels are integral. Neither widths, ties nor differences of
+triangle sums change. The edges at $5$ and the edge $12$ now have value zero.
+
+Write $y$ for the four remaining labels on $13,14,23,24$, and $z$ for
+the label on $34$. In any quartet containing $5$ the three sums are just
+the three labels on the triangle opposite $5$. Hence each $y_j$ lies in
+$[-4,4]$ and $\max y-4\le z\le\min y+4$. This exhausts the possibilities.
+The loop \texttt{exhaustive()} in \texttt{partitions.py} takes these five integers,
+discards any table of width exceeding four and compares the two rules
+with all fifteen absolute differences. Of $9\,975$ tables, $510$ fail,
+with no disagreement between the rules and the direct tests.
+\end{proof}
+
+For the table in Section~3.2 the sorted widths are $(1,3,4,4,4)$, the first
+case of Proposition~\ref{prop:list}. These are the counts from the enumeration.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Widths&Tables failing &Largest triangle difference\\\midrule
+$(0,3,4,4,4)$&120&7\\
+$(0,4,4,4,4)$&30&8\\
+$(1,3,3,4,4)$&60&7\\
+$(1,3,4,4,4)$&240&7\\
+$(2,4,4,4,4)$&60&7\\\bottomrule
+\end{tabular}
+\end{center}
+The $240$ other tables with widths $(1,3,3,4,4)$ pass. This is where the
+information about ties is needed.
+
+\paragraph{Scope and verification.}
+These counts concern normalized tables. A single table need not come from
+a cyclotomic polynomial. The script \texttt{ten.py} checks the example by
+integer arithmetic and tests all $252$ five-edge subsets at $f=0$.
+Every such subset admits flat local values, while exactly one six-edge
+subset fails. The optional direct product check at $t=15017$ works modulo
+$256$. Proving that some choice of $n,h$ must fail for every five-prime
+polynomial would go beyond these tests. \href{https://arxiv.org/abs/1207.5811}{Elder's conjecture} remains open.
+\end{document}

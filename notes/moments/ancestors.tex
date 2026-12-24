@@ -1,0 +1,136 @@
+\section{Several parents}\label{sec:ancestors}
+
+Section~\ref{sec:tower} writes a child $\Phi_{Mst}$ through rows of the walk of $M$. Here we ask
+the same with more primes on top of $M$, for example $\Phi_{pqrst}$ from $\Phi_{pqr}$,
+$\Phi_{pqs}$ and $\Phi_{pqt}$. There are two exact answers. The first needs no condition on the
+primes and involves the parents themselves and $\Phi_M$ at powers $x^{rs}$, $x^{rt}$, $x^{st}$.
+The second asks only that the last prime is $\equiv1$ modulo the product of the others, and gives
+every coefficient of the child as a short sum over the parent and the product of all the other
+ancestors. Both are proved in Lean
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Ancestors.lean}{Quinary/Ancestors.lean}).
+
+Throughout, $M\ge2$, $\psi_M=(x^M-1)/\Phi_M$, and $n\ge1$ is coprime to $M$, with $N=Mn$. The
+\emph{ancestors} of $\Phi_N$ over $M$ are the $\Phi_{Md}$ with $d\mid n$, $d<n$, and we write
+\[
+  D_n=\frac{\Phi_M(x^n)}{\Phi_N}=\prod_{d\mid n,\ d<n}\Phi_{Md}.
+\]
+For $n=s$ this is $\Phi_M$; for $n=rs$ it is $\Phi_M\Phi_{Mr}\Phi_{Ms}$; for $n$ with $k$ prime
+factors it has $2^k-1$ factors. In Lean $D_n$ is built by the recursion
+$D_{\ell n}=D_n(x^\ell)\,\Phi_{Mn}$ for a new prime $\ell$, which follows from
+$\Phi_m(x^\ell)=\Phi_{m\ell}\Phi_m$ (\texttt{expand\_eq\_mul\_ancestors}).
+
+\subsection{All primes free: the parents' product}
+
+\begin{theorem}[three parents]\label{thm:threeparents}
+For distinct primes $r,s,t$ not dividing $M$,
+\[
+  \Phi_{Mrst}\cdot\Phi_M(x^{rs})\,\Phi_M(x^{rt})\,\Phi_M(x^{st})
+  =\Phi_{Mr}\,\Phi_{Ms}\,\Phi_{Mt}\,\Phi_M^2\cdot\Phi_M(x^{rst}).
+\]
+Hence the coefficients of $\Phi_{Mrst}$ below $\min(rs,rt,st)$ are those of
+$\Phi_{Mr}\Phi_{Ms}\Phi_{Mt}\Phi_M^2$.
+\end{theorem}
+
+\begin{proof}
+Expand each $\Phi_M(x^{m})$ with $\Phi_m(x^\ell)=\Phi_{m\ell}\Phi_m$. Both sides equal
+\[
+  \Phi_{Mrst}\Phi_{Mrs}\Phi_{Mrt}\Phi_{Mst}\Phi_{Mr}^2\Phi_{Ms}^2\Phi_{Mt}^2\Phi_M^3.
+\]
+The second claim follows from $\Phi_M(x^m)=1+O(x^m)$
+(\texttt{three\_parents}, \texttt{coeff\_three\_parents}).
+\end{proof}
+
+With $M=pq$ this is the relation between $\Phi_{pqr}$, $\Phi_{pqs}$, $\Phi_{pqt}$ and
+$\Phi_{pqrst}$: the child is the product of its three parents and $\Phi_{pq}^2$, divided by
+$\Phi_{pq}$ at the three pairwise products and multiplied by it at $x^{rst}$. Between $rs$ and
+$rt$ (for $r<s<t$) one correction enters: $a_{Mrst}(m)=\sum_{\alpha\ge0}g(\alpha)\,
+[x^{m-\alpha rs}]\,\Phi_{Mr}\Phi_{Ms}\Phi_{Mt}\Phi_M^2$, with $g$ the period of $1/\Phi_M$.
+
+The same bookkeeping works for any number of parents. For distinct primes $s_1,\dots,s_k$ not
+dividing $M$, with $P_i=\Phi_{Ms_i}$ and $s_S=\prod_{i\in S}s_i$, Möbius inversion of
+$\Phi_M(x^{n})=\prod_{d\mid n}\Phi_{Md}$ gives
+\[
+  \Phi_{Ms_1\cdots s_k}=\bigl(P_1\cdots P_k\,\Phi_M^{\,k-1}\bigr)^{(-1)^{k-1}}
+  \prod_{|S|\ge2}\Phi_M(x^{s_S})^{(-1)^{k-|S|}} .
+\]
+So below the smallest product $s_is_j$ the child is $P_1\cdots P_k\Phi_M^{k-1}$ for odd $k$ and
+its inverse for even $k$; for five primes over $M=p$, $\Phi_{pqrst}\,\Phi_{pq}\Phi_{pr}\Phi_{ps}
+\Phi_{pt}\,\Phi_p^3\equiv1\pmod{x^{qr}}$. The general identity is elementary and checked
+numerically for $k=4$; only $k=3$ is in Lean. These windows are short: in the classes studied in this note
+($s,t\equiv\pm1$ modulo the product of the smaller primes) the large primes exceed $qr$, and the
+window only repeats a three-prime polynomial.
+
+\subsection{The last prime in the class of $1$: parent and ancestors}
+
+\begin{proposition}\label{lem:psiexpand}
+$\psi_N=\psi_M(x^n)\cdot D_n$. In particular $[x^i]\psi_N=-[x^i]D_n$ for $i<n$.
+\end{proposition}
+
+\begin{proof}
+$\Phi_N\psi_N=x^{Mn}-1=\Phi_M(x^n)\psi_M(x^n)=\Phi_N D_n\psi_M(x^n)$; cancel $\Phi_N$. Below
+$n$ only the constant term $\psi_M(0)=-1$ of $\psi_M(x^n)$ contributes (\texttt{psi\_expand}).
+\end{proof}
+
+\begin{theorem}[a child from its ancestors]\label{thm:ancestors}
+Let $t$ be a prime with $t\equiv1\pmod N$, and for $k\ge0$ and $c'\ge1$ put
+\[
+  S_k(c')=\sum_{i<c'}[x^i]D_n\cdot a_N(k+c'-i).
+\]
+Then for $0<c\le N$
+\[
+  a_{Nt}(tk+c)=\sum_{j\ge0,\ nj<c}\psi_M(j)\,S_k(c-nj),
+\]
+and for $0<c\le n$ this is $a_{Nt}(tk+c)=-S_k(c)$.
+\end{theorem}
+
+\begin{proof}
+Elder's short sum for $t\equiv1\pmod N$ is
+$a_{Nt}(tk+c)=\sum_{m<c}\psi_N(m)\,a_N(k+c-m)$ for $0<c\le N$
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Basic.lean}{Quinary.coeff\_mod\_one}). Write
+$\psi_N(m)=\sum_{nj\le m}\psi_M(j)[x^{m-nj}]D_n$ by Proposition~\ref{lem:psiexpand}, swap the sums
+and put $m=nj+i$ (\texttt{coeff\_ancestors\_full}, \texttt{coeff\_ancestors}).
+\end{proof}
+
+By the residue-class formula the coefficient at $tk+c$, $0<c<t$, depends on $c$ only modulo $N$,
+so the theorem gives every coefficient of $\Phi_{Nt}$. Only $t$ carries a congruence; the primes
+of $n$ are free. Special cases:
+\begin{itemize}
+\item $n=s$: $a_{Mst}(tk+c)=-\sum_{i<c}a_M(i)\,a_{Ms}(k+c-i)$ for $c\le s$, for every prime $s$.
+For $s\equiv1\pmod M$ the parent's coefficients are rows of the walk of $M$, and this is part~1
+of Theorem~\ref{thm:tower} (the entries $-g(j)B_{K,e}$, with $B_{K,e}=V_K*A_{\le e}$).
+\item $n=rs$ (\texttt{coeff\_three\_ancestors}): for $t\equiv1\pmod{Mrs}$ and $c\le rs$,
+\[
+  a_{Mrst}(tk+c)=-\sum_{i<c}[x^i]\bigl(\Phi_M\Phi_{Mr}\Phi_{Ms}\bigr)\cdot a_{Mrs}(k+c-i).
+\]
+With $M=pq$: the five-prime child is a short convolution of the four-prime parent $\Phi_{pqrs}$
+with the product $\Phi_{pq}\Phi_{pqr}\Phi_{pqs}$ of the three-prime parents and their base.
+\item $n=qrs$ over $M=p$: $D_n$ is the product of the seven ancestors $\Phi_p$, $\Phi_{pq}$,
+$\Phi_{pr}$, $\Phi_{ps}$, $\Phi_{pqr}$, $\Phi_{pqs}$, $\Phi_{prs}$, and $\Phi_{pqrst}$ comes from
+$\Phi_{pqrs}$ and these (\texttt{coeff\_ancestors\_list} covers any number of new primes).
+\end{itemize}
+
+\begin{corollary}\label{cor:ancestorsflat}
+If $\Phi_{Nt}$ is flat ($t\equiv1\pmod N$ prime), then $|S_k(c)|\le1$ for all $k\ge0$ and
+$0<c\le n$. For $M=pq$, $n=rs$: if $\Phi_{pqrst}$ is flat with $t\equiv1\pmod{pqrs}$, then every
+sum $\sum_{i<c}[x^i](\Phi_{pq}\Phi_{pqr}\Phi_{pqs})\,a_{pqrs}(k+c-i)$, $c\le rs$, is in
+$\{-1,0,1\}$ (\texttt{ancestors\_sum\_le\_one\_of\_flat}).
+\end{corollary}
+
+For $k=0$ the sum is $S_0(c)=-[x^c]D_n$ ($0<c<n$), so the corollary contains the known
+condition that $\psi_N$ is flat near $0$. The rows $k\ge1$ carry the rest: in the tower of
+Section~\ref{sec:tower} they produce the coefficients $\pm2$ of $\Phi_{3\cdot5\cdot29\cdot s\cdot t}$
+although $\Phi_{3\cdot5\cdot29\cdot s}$ is flat.
+
+\paragraph{Why three rows modulo $pq$ do not work.} Every row of the walk of $M$ is killed by
+$\Phi_M$: $V_K*\Phi_M=0$ cyclically, since $A\,V_K\equiv A_{\le K}(1-x^M)$. So the two-step
+quantity is a row convolved with a \emph{truncation} of $\Phi_M$, not with $\Phi_M$, and at
+three steps $\Phi_M$ is replaced by $D_{rs}=\Phi_M\Phi_{Mr}\Phi_{Ms}$, whose inverse has
+coefficients that grow linearly (it has double poles at the roots of unity of order dividing
+$M$ but not equal to $M$). Theorem~\ref{thm:ancestors} avoids the inverse: it uses the
+truncations of $D_n$ and the parent $\Phi_N$ itself.
+
+\paragraph{Checks.} \src{notes/moments/code/ancestors\_check.py}{code/ancestors\_check.py}
+checks Theorem~\ref{thm:ancestors} on every coefficient of the child for $(M,n)=(3,5)$, $(15,7)$,
+$(3,35)$, $(5,21)$, $(7,15)$, $(15,14)$, the product form of $D_n$, the windows of
+Theorem~\ref{thm:threeparents} and of the four-parent identity, and $V_K*\Phi_M=0$. In a
+separate run it also passed $(15,77)$ and $(3,385)$, about $2.2$ million coefficients in all.

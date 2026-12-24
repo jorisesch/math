@@ -1,0 +1,169 @@
+\section{Column sums over a tower base}\label{sec:towercolumns}
+
+This section takes the base $M=ms$ of Section~\ref{sec:columns} to be a tower: $m$ odd and
+squarefree, $g=\varphi(m)$, and $s$ a prime with $s\equiv\varepsilon\pmod m$, $\varepsilon=\pm1$.
+For $m=pqr$ this is the base of the lemma T5 of the plan for Elder's five-prime conjecture: by
+Corollary~\ref{cor:columns}, a column with $\varphi(ms)<|C_j(ms,u)|$ shows that $\Phi_{pqrst}$ is
+not flat for every prime $ms<t$ with $t\equiv u\pmod{ms}$. The column test reaches only $ms<t$.
+
+Fix a unit $u$ modulo $M=ms$ and let $w$ be its inverse modulo $M$, $0<w<M$. Put
+\[
+  B_w(x)=\frac{\Phi_m(x^w)}{\Phi_m(x)}=\sum_{i=0}^{G}b_ix^i,\qquad G=g(w-1),
+\]
+a polynomial since $\gcd(w,m)=1$, and write $c_N(a)=\sum_{\omega\in\mu_N^*}\omega^a$ for the
+Ramanujan sum. Everything in this section is proved on paper and checked numerically
+(\texttt{code/tower\_columns.py}, output in \texttt{code/tower\_columns.txt}). Proposition~\ref{prop:lift} is
+now in Lean, with $gw<s$ in place of $g(w+1)<2s$ (see the remark after its proof).
+
+\subsection{The columns of $ms$ from the columns of $m$}
+
+The identity and the lift below are due to a model of OpenAI; we checked
+the identity on every column of the cases in the script and went through the proof, which we
+give here in our notation.
+
+\begin{proposition}[a model of OpenAI]\label{prop:lift}
+Put $\tau=0$ if $s\equiv1$ and $\tau=(1-w)(m-g)$ if $s\equiv-1\pmod m$. For every $j$,
+\begin{equation}\label{eq:lift}
+  C_j(ms,u)=s\sum_{\substack{0\le i\le G\\ i\equiv wj\ (\mathrm{mod}\ s)}}b_i\,
+  C_{(wj-i)(ws)^{-1}}(m,u)\;-\;w\,c_m(wj-\tau),
+\end{equation}
+with $(ws)^{-1}$ taken modulo $m$ and $u$ read modulo $m$ on the right. Consequently, if
+$g(w+1)<2s$ and $Kg<\max_k|C_k(m,u)|$ for an integer $1\le K$, then
+$K\varphi(ms)<\max_j|C_j(ms,u)|$.
+\end{proposition}
+
+\begin{proof}
+Since $\Phi_{ms}=\Phi_m(x^s)/\Phi_m(x)$ we have $\psi_{ms}(x)=\Phi_m(x)\,\psi_m(x^s)$. Write
+$\omega=\alpha\beta$ with $\alpha\in\mu_m^*$, $\beta\in\mu_s^*$; then $\omega^s=\alpha^s$. Replacing
+$\omega$ by $\omega^w$ permutes $\mu_{ms}^*$, and $(\omega^w)^u=\omega$, so by \eqref{eq:coltrace}
+\[
+  C_j(ms,u)=\sum_{\omega}\eta_u(\omega^w)\,\omega^{-wj},\qquad
+  \eta_u(\omega^w)=\frac{\psi_{ms}(\omega^w)}{\psi_{ms}(\omega)}
+  =B_w(\omega)\,\frac{\psi_m(\alpha^{ws})}{\psi_m(\alpha^s)}=B_w(\omega)\,\eta_{m,u}(\alpha^{ws}),
+\]
+where $\eta_{m,u}(\gamma)=\psi_m(\gamma)/\psi_m(\gamma^u)$ is the unit of the base $m$ (note
+$(\alpha^{ws})^u=\alpha^s$). Summing over $\beta$ first,
+$\sum_\beta B_w(\alpha\beta)\beta^{-wj}=\sum_ib_i\alpha^i\bigl(s\,[s\mid i-wj]-1\bigr)$. The part with
+$s\,[s\mid i-wj]$ gives the first term of \eqref{eq:lift}: substituting $\gamma=\alpha^{ws}$,
+$\sum_\alpha\alpha^{i-wj}\eta_{m,u}(\alpha^{ws})=C_k(m,u)$ with $k=(wj-i)(ws)^{-1}$. The part with
+$-1$ is $-\sum_\alpha B_w(\alpha)\eta_{m,u}(\alpha^{ws})\alpha^{-wj}$. At $\alpha\in\mu_m^*$ both
+$\Phi_m(x^w)$ and $\Phi_m(x)$ vanish to first order, and $\Phi_m'(\gamma)\psi_m(\gamma)=m\gamma^{-1}$
+there, so $B_w(\alpha)=w\,\psi_m(\alpha)/\psi_m(\alpha^w)$. For $s\equiv1$ this makes
+$B_w(\alpha)\eta_{m,u}(\alpha^{ws})=w$. For $s\equiv-1$, $\alpha^s=\alpha^{-1}$ and
+$\psi_m(1/x)=-x^{g-m}\psi_m(x)$ give $w\,\alpha^{\tau}$. Summing over $\alpha$ gives
+$-w\,c_m(wj-\tau)$.
+
+For the lift: the support of $B_w$ has no gap longer than $g$ (otherwise the part below the gap,
+times $\Phi_m$, is a nonzero proper prefix $P(x^w)$ of $\Phi_m(x^w)$ with $\deg P<g$, and $P$
+vanishes at the primitive root $\alpha^w$). If $G<s$, the indices $0$ and the next index of the
+support are each alone in their class modulo $s$. If $s\le G$, every index in $[G-s+1,s-1]$ is
+alone in its class, and this interval has $2s-1-G$ integers; $g(w+1)<2s$ makes that at least
+$2g$, so it holds two consecutive indices of the support. In both cases we have two indices
+$i_1,i_2$, each alone modulo $s$, with $0<i_2-i_1\le g<m$. Take $k$ with $Kg<|C_k(m,u)|$ and
+choose $j$ with $wj\equiv i_\nu+wsk\pmod{ms}$; for one of the two choices $wj\not\equiv\tau$
+modulo $m$, and then $|c_m(wj-\tau)|\le g/2$ (a factor $-1$ from a prime not dividing $wj-\tau$,
+and the smallest prime of $m$ is at least $3$). Now \eqref{eq:lift} has one term in the sum, so
+$s(Kg+1)-wg/2\le s|C_k(m,u)|-wg/2\le|C_j(ms,u)|$. Since $wg<2s$ we have $sKg<s(Kg+1)-wg/2$, and
+$K\varphi(ms)=Kg(s-1)<sKg$.
+\end{proof}
+
+\begin{remark}[Lean]\label{rem:liftlean}
+The identity \eqref{eq:lift} is proved in Lean for every $2\le m$, every prime $s\nmid m$ with
+$s\equiv\pm1\pmod m$, every $u,w$ with $uw\equiv1\pmod{ms}$ and every $B$ with
+$\Phi_m(x^w)=\Phi_m(x)B(x)$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lift.lean}{Quinary.Lift.lift\_identity}).
+The proof compares the transforms of
+both sides at every $ms$-th root of unity, in the three cases of the proof above. The lift is proved
+with the hypothesis $gw<s$ (\texttt{Quinary.Lift.lift}). Then $G=g(w-1)<s$, so every index of $B_w$
+is alone modulo $s$ and the index $0$, where $b_0=1$, can be used, and the trivial bound
+$|c_m|\le g$ is enough: $|C_j(ms,u)|\ge s(Kg+1)-wg>sKg\ge K\varphi(ms)$. With
+Corollary~\ref{cor:columns}, also in Lean (\texttt{Quinary.Lift.col\_le\_of\_flat}), this gives
+\texttt{Quinary.Lift.not\_flat\_of\_lift}: if $2\le m$, $s\equiv\pm1\pmod m$ is prime, $t$ is a prime
+with $ms<t$, $w$ is the inverse of $t$ modulo $ms$, $gw<s$, and some $C_k(m,t)$ exceeds $g$ in
+absolute value, then $\Phi_{mst}$ is not flat. All primes are free; the axioms are the standard ones.
+
+For odd squarefree $m$ we can go further. The file
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/LiftHalf.lean}{LiftHalf.lean} proves the wider range in
+\texttt{Quinary.Lift.lift\_half} and \texttt{Quinary.Lift.not\_flat\_of\_lift\_half}
+under the conditions
+$g(w-1)<s$ and $gw<2s$, with $2\le w$. Two facts are added. First, $|c_m(x)|\le g/2$ when $m\nmid x$
+(\texttt{ram\_le\_half}): for a prime $p\mid m$ with $p\nmid x$ and $m=pn$, splitting the residues
+prime to $n$ by their class modulo $p$ gives $c_{pn}(x)=-c_n(x)$, and $p\ge3$. Second, the coefficient
+of $x$ in $\Phi_m$ is $\pm1$ for squarefree $m$ (\texttt{cyclotomic\_coeff\_one\_sq}, by
+$\Phi_n(x^p)=\Phi_{np}(x)\Phi_n(x)$), so $b_0=1$ and $b_1=\pm1$. Since $G<s$, both indices $0$ and $1$
+are alone modulo $s$; the two choices $wj\equiv i+swk\pmod{ms}$, $i=0,1$, give Ramanujan arguments
+that differ by $1$, so one of them is not a multiple of $m$, and
+$|C_j(ms,u)|\ge s(Kg+1)-wg/2>K\varphi(ms)$. For $w=2$ the condition is $g<s$, wider than
+$g(w+1)<2s$; for $w=3$ it is the same; for $4\le w$ it lies between $gw<s$ and $g(w+1)<2s$.
+\end{remark}
+
+The hypothesis $g(w+1)<2s$ makes every class modulo $s$ near the middle of the support of $B_w$
+a single term. For the classes $u\equiv\pm1\pmod m$ the lift says nothing, since there
+$\max_k|C_k(m,u)|=g$ (Proposition~\ref{prop:columns}). The next result and the computations show
+that the column at the top level is large in those classes anyway, with many terms in each class
+modulo $s$.
+
+\subsection{The classes $u\equiv\pm1$ modulo the base}
+
+\begin{corollary}\label{cor:slice}
+If $u\equiv1\pmod m$, then $w\equiv1\pmod m$ and for every $j$, with $J=wj$,
+\[
+  C_j(ms,u)=\sum_{i=0}^{G}b_i\,c_{ms}(J-i).
+\]
+For every unit $u$, $C_j(ms,-u)=-C_{j+u\varphi(ms)}(ms,u)$; so for $u\equiv-1\pmod m$ the
+column values are those of $-u\equiv1$, up to sign.
+\end{corollary}
+
+\begin{proof}
+For $u\equiv1$ the unit of the base is $\eta_{m,1}=1$, so $C_k(m,u)=c_m(k)$, an even function of
+$k$; also $(ws)^{-1}\equiv\varepsilon$ and $\tau\equiv0\pmod m$. By $B_w(\alpha)=w$ on $\mu_m^*$,
+$\sum_ib_ic_m(J-i)=w\,c_m(J)$. So \eqref{eq:lift} reads
+$\sum_ib_ic_m(J-i)\bigl(s[s\mid J-i]-1\bigr)$, and $s[s\mid a]-1=c_s(a)$,
+$c_mc_s=c_{ms}$. For the second claim, with $M=ms$: $\psi_M(1/x)=-x^{\varphi(M)-M}\psi_M(x)$ gives
+$\psi_M(\omega^{-u})=-\omega^{u\varphi(M)}\psi_M(\omega^u)$, so
+$\eta_{-u}(\omega)=-\omega^{-u\varphi(M)}\eta_u(\omega)$, and \eqref{eq:coltrace} gives the claim.
+\end{proof}
+
+So on these classes the test asks for one $J$ at which the Ramanujan sum of $ms$, convolved with
+the coefficients of $\Phi_m(x^w)/\Phi_m(x)$, exceeds $\varphi(ms)$. For $w=1$ (that is,
+$t\equiv1\pmod{ms}$) the convolution is $c_{ms}$ itself and the largest value is exactly
+$\varphi(ms)$. For $m=pqr$ and $w$ small enough that each class modulo $s$ meets the support of
+$B_w$ at most once, the corollary gives a column above $\varphi(ms)$ as soon as some $b_i$ has the
+sign opposite to $c_m(i)$; that range ($g(w-1)<s$) is, up to one value of $w$, inside the outer
+Farey interval of the note on five primes \cite{QNF} ($t^{-1}\bmod s=w$ and $gw<s$), which already
+gives a coefficient $\pm2$ there for every $t$, so it is not new. The open part is $w$ of the
+size of $ms$, where a class modulo $s$ meets the support about $gw/s$ times.
+
+\begin{remark}[Computations on tower bases]\label{rem:slicedata}
+We count classes up to sign and report the ratio $\max_j|C_j(ms,u)|/\varphi(ms)$.
+\begin{itemize}
+\item \emph{Every class.} For $105\cdot211$ ($s\equiv1$), $105\cdot419$ ($s\equiv-1$) and
+$231\cdot461$ ($s\equiv-1$, $\Phi_{231}$ flat), every class other than $\pm1$ has ratio above $1$.
+So for these three quadruples every prime $ms<t$ with $t\not\equiv\pm1\pmod{ms}$ gives a non-flat
+$\Phi_{mst}$. Remark~\ref{rem:colreach} shows that this does not hold on every tower base: for
+$3\cdot11\cdot67\cdot4421$ the class of $2$ has ratio $0.953$.
+\item \emph{The classes $u\equiv\pm1\pmod m$, all of them.} The least ratio over $u\ne\pm1$ is
+$1.884$ for $105\cdot211$ (at $w=m+1$), $1.362$ for $231\cdot461$ and $1.294$ for $231\cdot463$
+(both at $w\equiv22\pmod s$), and $1.799$ for $399\cdot797$ (at $w\equiv57\pmod s$; $\Phi_{399}$ is
+flat).
+\item \emph{Selected classes on larger flat bases}, $w\equiv1\pmod m$ and $w\equiv d\pmod s$ for
+a few residues $d$ ($\pm2$, $4$, $16$, $-15$, $31$, $-29$, $46$, and for $r=29,59,61$ also
+$\pm r$, $\pm(r\pm1)$, $\pm2r$): the least ratios found are $1.206$ for
+$435\cdot1741$ ($d=-29$), $1.531$ for $465\cdot929$ ($d=31$), $1.438$ for $885\cdot3539$
+($d=-59$) and $1.645$ for $915\cdot1831$ ($d=-60$). For $231\cdot2311$ the class $d=22$ has
+ratio $1.301$, against $1.362$ for $231\cdot461$: the weak classes are fixed residues $d$ of $w$
+modulo $s$, and their ratio does not move much with $s$.
+\item \emph{Two primes below.} For $m=15$ and $m=21$ some classes $u\equiv\pm1\pmod m$ are not
+decided (for $15\cdot31$, $w=16$ has ratio $232/240$). With three primes in $m$ none was
+undecided.
+\end{itemize}
+The first item is computed with \eqref{eq:coltrace} on all primitive roots, the others with
+Corollary~\ref{cor:slice}; the script reproduces the identity, the corollary and the value
+$1.884$.
+\end{remark}
+
+What this leaves for T5 at the size $pqrs<t$ is one statement with letters: for a tower base
+$M=pqrs$ and every unit $u$ outside the classes of $\pm1$, and outside $\pm2$, $\pm1/2$ where the
+test can fail and other tools apply, some column satisfies $\varphi(M)<|C_j(M,u)|$. On the classes
+$u\equiv\pm1\pmod{pqr}$ (the part of lemma A4 with $pqrs<t$) it is the statement that the
+convolution of Corollary~\ref{cor:slice} exceeds $\varphi(M)$ somewhere; the computed margin there
+is at least $1.2$.

@@ -1,0 +1,87 @@
+\section{From four primes to five: a duality of short sums}\label{sec:transfer}
+
+Recall from Section~\ref{sec:setup}, for a base $2\le m$,
+\[
+  S_m(k,c)=\sum_{n<c}\psi_m(n)\,a_m(k+c-n)\qquad(0\le k,\ 1\le c),
+\]
+the \emph{short sum} that ends at degree $k+c$. In the classes of $\pm1$ short sums are
+coefficients: for a prime $t\equiv1\pmod m$ and $0<c<t$, $c\le m$, we have
+$a_{mt}(tk+c)=S_m(k,c)$, and for $t\equiv-1\pmod m$ and $0<c\le\deg\psi_m$ we have
+$a_{mt}(tk+\deg\psi_m-c)=-S_m(k,c)$ (\texttt{Quinary.coeff\_mod\_one},
+\texttt{Quinary.coeff\_mod\_neg\_one}). Section~\ref{sec:eldersix} found, for
+$r\not\equiv\pm1\pmod{pq}$, a short sum of the base $pqr$ equal to $\pm2$. Here we show that such
+a sum is also a short sum of the base $pqrs$, for \emph{every} prime $s$ above its degree. So
+it is a coefficient of $\Phi_{pqrst}$ for $t\equiv\pm1\pmod{pqrs}$, whatever the class of $s$
+modulo $pqr$.
+
+\begin{proposition}[duality; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Transfer.lean}{Quinary.Transfer.short\_dual}]\label{prop:dual}
+Let $2\le m$, let $s$ be a prime not dividing $m$, and let $1\le c$, $0\le k$ with
+$k+c<\min(s,m)$. Then
+\[
+  S_{ms}(k,c)=-S_m(c-1,\,k+1).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $y=k+c$. Below $s$ we have $\psi_{ms}(n)=-a_m(n)$, because
+$\psi_{ms}=\Phi_m(x)\,\psi_m(x^s)$ and $\psi_m(0)=-1$; and $a_{ms}(J)=-\psi_m(J\bmod m)$, because
+$\Phi_{ms}=\Phi_m(x^s)/\Phi_m(x)=-\Phi_m(x^s)\psi_m(x)/(1-x^m)$. Since $y<s$ and $y<m$,
+\[
+  S_{ms}(k,c)=\sum_{n<c}a_m(n)\,\psi_m(y-n).
+\]
+The complete sum $\sum_{n\le y}a_m(n)\psi_m(y-n)$ is the coefficient of $x^m-1$ at $y$, which is
+$0$ for $0<y<m$. Hence $S_{ms}(k,c)=-\sum_{c\le n\le y}a_m(n)\psi_m(y-n)$, and with $j=y-n$ this
+is $-\sum_{j\le k}\psi_m(j)a_m(y-j)=-S_m(c-1,k+1)$.
+\end{proof}
+
+No congruence on $s$ is used. In words: the two factors $\Phi_m$ and $\psi_m$ change places
+when a prime is adjoined, and a short sum that ends at $y$ and takes $c$ terms becomes minus
+the short sum that ends at $y$ and takes the other $y+1-c$ terms.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Transfer.lean}{Quinary.Transfer.exists\_coeff\_two\_of\_gt}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Transfer.lean}{exists\_coeff\_two\_of\_mid}]\label{thm:transfer}
+Let $3\le p<q<r<s$ be primes, let $t$ be a prime with $t\equiv\pm1\pmod{pqrs}$, and put
+$R=r\bmod pq$. In each of the following cases $\Phi_{pqrst}$ has a coefficient of absolute
+value at least $2$:
+\begin{enumerate}
+\item[(a)] $pr<s$ and $r\not\equiv\pm1\pmod{pq}$;
+\item[(b)] $q<R<pq-q$, for every $s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The proof of Theorem~\ref{thm:eldersix} produces a short sum $S_{pqr}(k,c)=\pm2$ with $k+c=r$
+when the gap among $R$, $pq-R$ is above $q$, and with $k+c=pr$ when it is below $q$
+(\texttt{ElderSix.exists\_short}; the fourth prime plays no part in it). In case (b) both $R$
+and $pq-R$ are above $q$, so the sum ends at $r<s$. In case (a) it ends at $r$ or at $pr$, and
+both are below $s$. Both are also below $pqr$. By Proposition~\ref{prop:dual} with $m=pqr$,
+$S_{pqrs}(c-1,k+1)=\mp2$. This short sum has $k+1\le pr<s\le\deg\psi_{pqrs}$ terms, so it is, up
+to sign, a coefficient of $\Phi_{pqrst}$.
+\end{proof}
+
+\begin{corollary}[Lean: \texttt{Transfer.r\_of\_flat}, \texttt{r\_near\_of\_flat}, \texttt{r\_gt\_of\_flat}]\label{cor:transfer}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime with $\Phi_{pqrst}$ flat.
+Then $r\bmod pq$ is below $q$ or above $pq-q$; in particular $(p-1)q<r$. If moreover $pr<s$,
+then $r\equiv\pm1\pmod{pq}$.
+\end{corollary}
+
+\begin{remark}
+For $t\equiv1$ the coefficient is at $t(c-1)+k+1$ and for $t\equiv-1$ at
+$t(c-1)+\deg\psi_{pqrs}-k-1$, where $(k,c)$ is the pair of Section~\ref{sec:eldersix}. The script
+\texttt{code/transfer\_check.py} checks Proposition~\ref{prop:dual} on $33{,}076$ sums and finds
+the coefficient $\pm2$ at this place in $34$ polynomials $\Phi_{pqrst}$, computed directly as a
+power series.
+\end{remark}
+
+\begin{remark}[what this does and does not give]
+The family $t\equiv\pm1\pmod{pqrs}$ is a thin one: it holds two of the $\varphi(pqrs)$ classes of
+$t$. Inside it, Theorem~\ref{thm:transfer} removes every restriction on the class of $s$ once
+$pr<s$, and reduces the question to $r\equiv\pm1\pmod{pq}$. It does not reach $s<pr$ with $R$
+near $0$, nor the case $r\equiv\pm1\pmod{pq}$, where the short sums of the base $pqr$ are all
+flat when $q\equiv-1\pmod p$ (Kaplan's flat family \cite{Kaplan}) and a witness must end above
+$s$. The use of prefix products of
+the four-prime base inside the five-prime polynomial is due to a model of OpenAI, whose
+unpublished notes argue on paper that for $5\le p$ no $\Phi_{pqrst}$ with
+$t\equiv\pm1\pmod{pqrs}$ is flat; that argument is longer, uses Elder's Theorem~47 in one of
+its two halves, and is not in Lean. Theorem~\ref{thm:transfer} is the part of it that follows
+from Section~\ref{sec:eldersix} by duality alone.
+\end{remark}

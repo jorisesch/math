@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{Sign constraints and the two residue classes $\pm2$\\ for quinary cyclotomic polynomials}
+\author{Research note for review}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A flat extension is characterized by pairings with consistent binary
+sign equations. For a last prime exceeding the base, one prescribed
+pairing suffices. We compute the rank for odd nonzero magnitudes and construct odd collections for a family with first prime three. A separate application of the same prefix sums gives
+a symbolic obstruction: for odd primes $p<q<r<s<t$ with
+$q\not\equiv1\bmod p$ and $t\equiv\pm2\bmod pqrs$, the polynomial
+$\Phi_{pqrst}$ is not flat. Neither proof requires a finite search.
+\end{abstract}
+\section{Sign rigidity}
+Let $M>1$ be odd, $t$ a prime not dividing $M$, $u=t\bmod M$,
+$d=\varphi(M)$ and $e=M-d$. Write
+\[
+ A=\Phi_M=\sum_{j=0}^d a_jX^j,\qquad
+ G=(1-X^M)/A=\sum_{i=0}^{e}g_i X^i .
+\]
+Extend $g$ periodically modulo $M$ after padding with zeros.
+For $x\in\Z/M$ put $V_k(x)=\sum_{j=0}^k a_jg_{x-ju}$.
+Expansion of $\Phi_{Mt}=A(X^t)G(X)/(1-X^M)$ gives
+\[
+ [X^{kt+c}]\Phi_{Mt}=V_k(ku+c),\qquad 0\le c<t,\quad 0\le k<d .
+\]
+These blocks cover the entire degree $d(t-1)$. Moreover $V_d=0$:
+$A(X^u)G(X)=0$ modulo $X^M-1$ since $A$ divides $A(X^u)$.
+We call a polynomial flat if all its coefficients have magnitude at most one.
+
+\begin{lemma}\label{rigid}
+Suppose $A',G'$ are obtained by changing signs of coefficients of $A,G$.
+If $A'(X^u)G'(X)=0$ modulo $X^M-1$, then $A'=\pm A$, $G'=\pm G$.
+\end{lemma}
+\begin{proof}
+Normalize both constant terms to one. If there is a change, let $2^h$
+be the largest common power of two dividing all coefficients of
+both differences. Then $h\ge1$. Write the differences as $2^h B,2^h C$.
+Subtract the two product identities, divide by $2^h$ in the integral
+cyclic ring (free as a $\Z$-module), and reduce modulo two. This gives
+\[
+ B(X^u)G(X)+A(X^u)C(X)=0\pmod{X^M-1}.
+\]
+Over an algebraic closure of $\mathbb F_2$ the $M$-th roots are distinct
+since $M$ is odd. The roots of $A$ are exactly the primitive ones by
+the cyclotomic factorization, and $G$ has the others. Powering by $u$
+permutes each set. Evaluation at the two sets gives $A\mid B$ and
+$G\mid C$ modulo two. By the degree bounds and zero constant terms
+both $B,C$ vanish modulo two, contrary to maximality.
+\end{proof}
+
+\section{The pairing criterion}
+In each column $x\bmod M$, put $|a_jg_i|$ copies of $(j,i)$ whenever
+$ju+i\equiv x\bmod M$, in increasing order of $j$. The column has
+even length since $V_d(x)=0$. A cut after row $k<d$ is observed if
+$[x-ku]_M<t$, using least residues. In a pairing of the copies,
+a pair crosses a cut if its ends are on different sides.
+Use one bit $\alpha_j$ for each nonzero coefficient of $A$ and
+one bit $\beta_i$ for each nonzero coefficient of $G$. For a pair
+$(j,i),(l,h)$ impose the equation
+\begin{equation}\label{pair}
+ \alpha_j+\beta_i+\alpha_l+\beta_h=1\quad\text{in }\mathbb F_2.
+\end{equation}
+\begin{theorem}
+$\Phi_{Mt}$ is flat if and only if there are pairings within all
+columns such that at most one pair crosses each observed cut and
+the combined system \eqref{pair} is consistent.
+When $t>M$ it suffices to pair copies consecutively, first with second,
+third with fourth, and so on.
+\end{theorem}
+\begin{proof}
+Use the actual signs for necessity, writing $(-1)^{\alpha_j}$ for
+the sign of $a_j$, and similarly for $g_i$. Process each column
+from the start. Match a new copy to an unmatched opposite sign
+whenever possible. The unmatched copies all have one sign, so
+their number at any row cut is the absolute partial sum. At the end
+all copies are matched. Thus flatness gives the required cut condition.
+If all cuts are observed, within a row all copies have the same sign.
+The partial sums between individual copies are therefore between
+the row endpoint values. They too have magnitude at most one,
+forcing consecutive copies in positions $2b-1,2b$ to cancel.
+
+Conversely a solution defines signs of $A',G'$ retaining the original
+magnitudes. Each pair cancels, giving the product identity in
+Lemma~\ref{rigid}. Thus the assigned products agree with the true
+ones up to a common sign. At every observed cut, at most one
+uncancelled unit remains.
+\end{proof}
+
+For $t>M$, inconsistency is equivalent by binary elimination to an
+odd collection of pairs in which every row label and every coefficient
+label of $G$ occurs evenly. Such a certificate can be chosen with
+at most $|\operatorname{supp} A|+|\operatorname{supp}G|-1$ pairs:
+the coefficient matrix has two independent constant null vectors
+(one per set of labels), and a minimal inconsistent set has size at
+most the rank plus one. For $t<M$ the choice of pairing matters.
+This criterion uses magnitudes, hence only supports when both factors
+are flat.
+
+\paragraph{The first triangle.}
+Let $M=pqrs$ for odd primes $p<q<r<s$ and $t>M$.
+If $G$ is not flat, row zero suffices. Otherwise suppose that
+$g_x,g_{x+u},g_{x+pu}$ are nonzero and
+$g_{x+(p-1)u}=g_{x+(p+1)u}=0$.
+The initial terms of $A$ are $1-X+X^p$ through degree $p$.
+Columns $x+u,x+pu,x+(p+1)u$ pair rows $(0,1),(0,p),(1,p)$
+respectively first. Each of the three row labels and each of the
+three nonzero $G$ labels occurs twice. Summing the three equations
+gives $0=1$.
+
+\paragraph{A seven-pair certificate.}
+For the flat parent $M=3\cdot5\cdot31\cdot929$ and $u=1$ the following
+seven pairs give a contradiction. Each tuple $(j,l,i,h)$ pairs
+$(j,i)$ with $(l,h)$ in column $j+i=l+h$.
+\[
+\begin{gathered}
+(0,1,1,0),\quad (0,1,17,16),\quad (0,3,20,17),\quad (0,3,33,30),\\
+(4645,4646,1,0),\quad(4645,4649,20,16),\quad(4646,4649,33,30).
+\end{gathered}
+\]
+Every label occurs evenly within its factor. To verify membership in
+the consecutive pairing, it suffices to list the events up to column
+4679: $j+i\le d+e=M$ excludes wrap in every listed column.
+See \texttt{code/seven\_pairs.py}. This illustrates the criterion
+on an already settled class.
+
+\input{chains}
+
+\section{The classes \texorpdfstring{$\pm2$}{+2 and -2} without spacing assumptions}
+\begin{theorem}\label{two}
+Let $p<q<r<s<t$ be odd primes, $M=pqrs$, $q\not\equiv1\bmod p$.
+If $t\equiv\pm2\bmod M$, then $\Phi_{Mt}$ has a coefficient of
+magnitude at least two.
+\end{theorem}
+\begin{proof}
+For $t\equiv2$ we have $t>M$. For $t\equiv-2$, $t\ge M-2$.
+An entry $V_k(x)$ for step $2$ occurs with opposite sign for step
+$-2$ at coordinate $e-x$, by $g_{e-i}=-g_i$.
+The corresponding offset is $e-(x-2k)$.
+All witnesses below have $0\le x-2k<3q$.
+Since $e\ge M/p>3q$ and $d>2$, this reflected offset is observed
+even for $t=M-2$. Thus it suffices to work at step 2.
+
+Write $S=1+\cdots+X^{p-1}$. Through all degrees below $pq$,
+the product formula gives
+\[
+ G=S(1-X^q)(1-X^r)(1-X^s),\qquad
+ A=\frac{1-X}{(1-X^p)(1-X^q)(1-X^r)(1-X^s)} .
+\]
+In particular through $j<q$ the only nonzero $a_j$ are
+$a_{lp}=1,\ a_{lp+1}=-1$. If $r<q+p$ then $g_r=-2$, so assume
+$r>q+p$ (equality is even). Write $q=ap+\rho$, $2\le\rho<p$.
+
+\paragraph{Even $\rho$.}
+Take $x=q+p$ and $k=(x-\rho)/2$, a multiple of $p$ below $q$.
+The negative block $[q,q+p-1]$ in $G$ contributes $+1$ from $j=1$,
+and the block $[0,p-1]$ contributes $+1$ from $j=k$.
+No other nonzero $a_j$ reaches either block: the first requires
+$1\le2j\le p$ and the second requires $2(k-j)\le p-1-\rho$.
+Hence $V_k(x)=2$.
+
+\paragraph{Odd $\rho\ge3$.}
+Here $p\ge5$, $a$ is even, and $a_q=1$. Put $x=2q+p-\rho$.
+Through $x+1<q+r$ only the initial block of $G$ and the negative
+blocks starting at $q,r,s$ occur. If $s<r+p$ and $s\le x+1$,
+then $g_s=-2$. Otherwise consider $V_q(x)$ and $V_q(x+1)$.
+In both sums the initial block contributes $+1$ only from $j=q$
+(the next available index down is $q-\rho+1$), and the $q$ block
+contributes $+1$ only from $j=ap/2+1$.
+Indeed for $x+\epsilon$, $\epsilon=0,1$, the $q$ block requires
+$ap+1+\epsilon\le2j\le(a+1)p+\epsilon$.
+
+For $w=r,s$, an extra negative contribution at $x+\epsilon$
+requires $z=x+\epsilon-w\ge0$ and
+\[
+ z\bmod 2p\in\{0,1\}.
+\]
+In fact $z<q$, and the block contributes the negative of
+$\sum_{0\le z-2j<p}a_j$. The positive indices $lp$ contribute
+on residues $0,\ldots,p-1$ and the negative indices $lp+1$
+on $2,\ldots,p+1$. Since $x$ is even and $w$ odd, to spoil both
+witnesses the two primes must be
+\[
+ x-1-2hp,\qquad x+1-2lp,\qquad h,l\ge0
+\]
+in some order. Their distance is at least $p$ by the overlap check,
+so $h\ne l$, their distance is at least $2p-2$, and the smaller
+prime $r$ uses a positive multiplier of $2p$.
+
+\paragraph{Replacement witnesses.}
+If $r=x-1-2hp$, take $n=r+p$ and $c=\rho-1$.
+If $r=x+1-2lp$ and $\rho<p-2$, take $n=r+p+1$ and $c=\rho+2$.
+In both cases $n<2q$, $n<s$, and $k=(n-c)/2$ is a multiple of $p$
+below $q$. The initial block contributes $+1$ at $j=k$ and
+the $r$ block contributes $+1$ at $j=1$ alone.
+The $q$ block contributes zero since $n-q$ is congruent to
+$-1$ or $2$ modulo $2p$, respectively, by the same interval count.
+Thus $V_k(n)=2$.
+
+Finally let $r=x+1-2lp$, $s=x-1-2hp$ and $\rho=p-2$.
+Put $n=q+r<3q$, so $n-s=q+2-2(l-h)p$ is a positive odd
+multiple of $p$. Write it as $(2b+1)p$ and set $k=bp+1<q$.
+Here $n-2k=s+p-2$. In $[n-2k,n]$ the only terms of $G$ are
+the end of the negative $s$ block and the start of the positive
+$q+r$ block at $n$. Only $j=k$ and $j=0$ contribute, both with
+value $+1$. This completes the proof.
+\end{proof}
+
+The argument is symbolic. The auxiliary script \texttt{code/two\_check.py}
+checks the witness arithmetic independently by truncated products.
+The theorem leaves $q\equiv1\bmod p$ and other last-prime classes open.
+\end{document}

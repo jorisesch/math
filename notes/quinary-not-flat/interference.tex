@@ -1,0 +1,456 @@
+\section{Counting interference at all inverse residues}\label{sec:interference}
+Take $s>m$ and use the two cuts of Section~\ref{sec:cuts}.
+Write $A=\Phi_m$, $H=(1-X^m)/A$, $S=\operatorname{supp} A$,
+$T=\operatorname{supp} H$, $F=\Phi_{mst}$ and $f_N=[X^N]F$.
+Use ordinary coefficients $a_e,h_j$ with zero extension and
+$\bar h_j=h_{[j]_m}$ for the periodic version, where $[j]_m$
+denotes a least residue. We count how often any other term can
+reach a specified coefficient. A pair of residues will determine
+the competing exponent, saving a factor of $|S|$.
+
+\paragraph{What is counted.}
+Fix $m,s$ and a unit $y\bmod m$. There are $s-1$ reduced classes
+of $t\bmod ms$ over $y$. They are in bijection with
+$w=[t^{-1}]_s\in\{1,\ldots,s-1\}$. A class is excluded only if every
+prime $t>s$ in it gives a non-flat $F$. Our fractions refer to these
+classes. No distribution assumption about primes is needed.
+
+\subsection{One prescribed coefficient}
+Suppose $s>m$. Put $x=[s]_m$, $y=[t]_m$, and for $e\in S$ set
+\[
+ R_e=[ew]_s,\qquad L_e=(R_et-e)/s .
+\]
+Both are zero at $e=0$. For $e>0$ one has $1\le R_e<s$,
+$1\le L_e<t$. In fact $L_e\ge R_e$ and $t-L_e\ge s-R_e$,
+since $t>s$ and $0<e<s$. For $0\le I<s$, $0\le J<t$ and
+$K\ge0$ put $N=It+Js+Kst$. Then
+\begin{equation}\label{int:two}
+ f_N=\sum_{e\in S} a_e
+ \sum_{\substack{z\ge\alpha_e,\ v\ge-\beta_e\\z+v\le K}}
+ a_{K-z-v}\bar h_{I-R_e+zs}\bar h_{J+L_e+vt},
+\quad
+ \alpha_e=[I<R_e],\quad\beta_e=[J+L_e\ge t].
+\end{equation}
+Here brackets without a subscript denote indicators. Indeed
+$F=A(X)A(X^{st})/(A(X^s)A(X^t))$ and $1/A=H/(1-X^m)$.
+For exponent $e$ in the first numerator, the two reciprocal indices
+have the displayed form by $R_et-L_es=e$ and coprimality of $s,t$.
+Their nonnegativity gives the two bounds.
+
+\begin{theorem}[Counting interference]\label{int:count}
+Suppose the $e=0$ summand in \eqref{int:two} has magnitude at least two
+at some fixed residues $I,J\bmod m$. Put
+\[
+ U=T-\{0,x,\ldots,(K+1)x\},\qquad
+ V=T-\{-y,0,y,\ldots,Ky\}
+ \quad\text{in }\mathbb Z/m\mathbb Z .
+\]
+At most $|U||V|\lceil(s-1)/m\rceil$ inverse classes can admit any
+other nonzero summand, even allowing all lifts of those two residues.
+Outside them,
+\[
+ \sum_N(f_N^4-f_N^2)\ \ge\
+ 12\lfloor s/m\rfloor\lfloor t/m\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+A competing term requires $0\le z\le K+1$ and $-1\le v\le K$.
+Hence $a=[I-R_e]_m\in U$ and $b=[J+L_e]_m\in V$.
+The relation
+\[
+ e\equiv (I-a)y-(b-J)x\pmod m
+\]
+fixes $e$ uniquely since $1\le e\le D<m$. For this $e$,
+$R_e$ permutes $1,\ldots,s-1$ as $w$ varies, and must equal
+$I-a$ modulo $m$. This gives the stated count. Every allowed lift
+retains the same central summand. Distinct lifts give distinct $N$
+by reduction modulo $s$ and $t$. Each contributes at least 12.
+\end{proof}
+
+\subsection{A test with one unrestricted residue}
+\begin{corollary}\label{int:pair}
+Suppose $s>m$. If either $d=x$ or $d=y$ satisfies
+$\bar h_i\bar h_{i+d}>0$ for some $i$, the other residue may be
+any unit. For each such pair at most
+\[
+ 9|T|^2\lceil(s-1)/m\rceil
+\]
+inverse classes can contain a flat example.
+\end{corollary}
+\begin{proof}
+Take $d=y$ and $J=i$ modulo $m$. Choose $I$ with
+$\bar h_I\ne0$ but $\bar h_{I+x}=0$. Such an exit from $T$ exists
+because addition of $x$ visits every residue and $T$ is nonempty
+and proper. Since $a_0=a_1=1$, at $K=1$ the central summand is
+\[
+ \bar h_I(\bar h_J+\bar h_{J+y})+\bar h_{I+x}\bar h_J .
+\]
+Its magnitude is at least two. Interchanging the coordinates handles
+$d=x$. Each of $U,V$ has size at most $3|T|$ in
+Theorem~\ref{int:count}.
+\end{proof}
+
+For instance, if $r>g=(p-1)(q-1)$ then $H=\Phi_{pq}(X)C(X^r)$
+with $C=(1-X^q)(1+\cdots+X^{p-1})$. Its coefficients at
+$0,p,r,r+p$ all equal one. Thus $r+p$ and $r-p$ supply shifts,
+at least one of which is a unit modulo $m$ since $q$ cannot divide
+both. As $|T|\le 2p(g+1)$, for fixed $p,q$ the exceptional fraction
+is $O_{p,q}(1/r)$ uniformly in the unrestricted residue and $s>m$.
+
+\subsection{A uniform bound for both signs}
+Let $5\le p<q$, $g=(p-1)(q-1)$, $P=\Phi_{pq}$,
+$C=(1-X^q)(1+\cdots+X^{p-1})$. Then $H=P(X)C(X^r)$,
+$A=P(X^r)/P(X)$. Write $\rho=[q]_p$, $L=(p-1)/2$ and
+\[
+ B_k(i,j)=\sum_{\substack{z,v\ge0\\0\le k-z-v<p}}P_{i-z}P_{j-v}.
+\]
+The following local witnesses use ordinary binary coefficients.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Condition & $i$ & $K$ & $B_K(i,i)$\\
+\midrule
+$\rho=1$ & $Lq+1$ & $p$ & $-2$\\
+$\rho=p-1$ & $Lq$ & $p-1$ & $2$\\
+$2\le\rho\le L$ & $q$ & $2\rho-2$ & $2$\\
+$L<\rho<p-1$ & $q+p-\rho$ & $2(p-\rho)-2$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the table, below $pq$ the binary coefficients are first
+differences of the indicator of $\langle p,q\rangle$. In the first
+two rows membership at $j$ is equivalent to
+$[\pm j]_p\le\lfloor j/q\rfloor$ with the sign of $q\bmod p$.
+Thus $\sum_{z=0}^K P_{i-z}Z^z$ equals $-1+Z^{L+1}$ and
+$1-Z^L+Z^{2L}$ respectively. In the other rows only $q$ and the
+neighboring multiple of $p$ start runs in the window, giving
+$1-Z^{h-1}+Z^h$ for $h=\min(\rho,p-\rho)$. Square each window
+and multiply by $1+\cdots+Z^{p-1}$ to obtain the coefficient at $Z^K$.
+
+\begin{corollary}\label{int:signs}
+Take $r>g+K$ and $s\equiv x,\ t\equiv y\bmod m$ with
+$x,y\in\{1,-1\}$. Among the $s-1$ classes over $y$, the fraction
+that could contain a flat $F$ is at most
+\[
+ \boxed{\displaystyle
+ \min\left(1,\frac{4p^2(g+K+2)^2}{s-1}
+                  \left\lceil\frac{s-1}{pqr}\right\rceil\right).}
+\]
+In particular this is $O_{p,q}(1/r)$ uniformly in $s$.
+\end{corollary}
+\begin{proof}
+Here $s\ge2m-1$ since $s$ is odd. For $x=1$ choose $I=E-i$
+and for $x=-1$ choose $I=i$. Choose $J$ similarly using $y$.
+Anti-reciprocity gives $\bar h_{E-a}=-\bar h_a$. The $e=0$ term
+is $xy B_K(i,i)$, since $a_j=[j<p]$ through $K$ and $i<r$.
+The support $T$ lies in $2p$ intervals of length $g+1$.
+Each expands to at most $g+K+2$ positions in $U,V$. Apply
+Theorem~\ref{int:count} and use $\lceil(s-1)/m\rceil\le(s+1)/m$.
+\end{proof}
+
+\paragraph{Average moment bound.}
+Write $\eta$ for the boxed bound. Choose one prime $t_w>s$ in
+each class and write $F_w=\Phi_{mst_w}$. The $2p$ disjoint copies
+of $P$ in $H$ give $(2p)^2$ distinct choices of the two offsets,
+as detailed next. Applying Theorem~\ref{int:count} separately and counting
+their disjoint lifts yields
+\[
+ \frac{1}{s-1}\sum_w
+ \frac{\sum_N\bigl([X^N]F_w\bigr)^4-\sum_N\bigl([X^N]F_w\bigr)^2}
+ {\lfloor s/m\rfloor\lfloor t_w/m\rfloor}
+ \ \ge\ 48p^2(1-\eta).
+\]
+
+\subsection{Counting only terms with the opposite sign}\label{sec:signedtest}
+The preceding bound may exceed one before truncation. A sharper
+version keeps signs and the actual cuts. Write $M_0=p+q-1$, $E=M_0r+g$,
+$\mathcal C=\{0,\ldots,p-1,q,\ldots,M_0\}$, and choose
+\[
+ I_0=i+cr,\quad J_0=i+dr,\quad c,d\in\mathcal C .
+\]
+Take $I=I_0$ for $x=-1$ and $I=E-I_0$ for $x=1$, and similarly
+for $J$. The central term divided by $xy$ is
+$Z=C_c C_d B_K(i,i)$. Because $I+J\le2E<s$, the pair of cuts
+$(0,1)$ cannot occur. For each remaining $(\alpha,\beta)$ put
+$k=K-\alpha+\beta$. Subtract the lower limits from the two
+indices in \eqref{int:two}. In the reflected coordinates the two offsets
+become
+\[
+ a=[I_0+xR_e-\alpha]_m,\qquad b=[J_0-yL_e+\beta]_m.
+\]
+For each pair of block indices $c',d'\in\mathcal C$ and
+$B_k(u,v)\ne0$ put $a=c'r+u$, $b=d'r+v$. These enumerate the
+nonzero terms without overlap since $g+k<r$ and $E+k<m$.
+The competitor divided by $xy$ equals
+$a_e C_{c'} C_{d'} B_k(u,v)$. Hence retain a record only if
+\[
+ \begin{split}
+ e&=[xy(a+b-I_0-J_0+\alpha-\beta)]_m\in[1,D],\\
+ 0&>Z a_e C_{c'}C_{d'} B_k(u,v),\qquad
+ \ell=[x(a-I_0+\alpha)]_m .
+ \end{split}
+\]
+Each retained record requires $R_e\equiv\ell\bmod m$.
+The allowed ranges below are necessary, possibly enlarged.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Cuts & Range of $R_e$ & Extra filter & Count symbol\\
+\midrule
+$(1,0)$ & $[I+1,s-1]$ & none & $B$\\
+$(0,0)$ & $[1,I]$ & $1\le\ell\le I$ & $L_0$\\
+$(1,1)$ & $[s-J,s-1]$ & $1\le[x-\ell]_m\le J$ & $R_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses $s-R_e\le t-L_e\le J$. Each edge range has
+length below $m$. Thus at most
+\begin{equation}\label{int:sharp}
+ B\lceil(s-1)/m\rceil+L_0+R_0
+\end{equation}
+classes can cancel this witness. Equivalently, enumerate each
+allowed $R$ and retain $w=[R e^{-1}]_s$. Intersect these sets for
+several choices of $c,d$. An inverse class absent from the intersection
+has at least one witness that cannot be cancelled.
+
+\subsection{A bound for an infinite family}
+\begin{theorem}[Finite counts with a symbolic extension]\label{int:percent}
+For $p=5$, $q=19$, $r\equiv\pm1\bmod95$ and either sign of $s,t$
+modulo $m$, more than $77\%$ of the reduced last-prime classes
+over the chosen sign of $t$ are excluded, uniformly in $r,s$.
+\end{theorem}
+\begin{proof}
+Here $r\ge191$, $g=72$, $K=4$, $i=38$. The counts below use
+\texttt{interference/counts.py}. In each group the columns
+are $(B,L_0,R_0)$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$x$&$y$&$c$&$d$& $r\equiv1\bmod95$ & $r\equiv-1\bmod95$\\
+\midrule
+$-1$&$-1$&23&4&$(3546,3195,376)$&$(3599,3204,441)$\\
+$-1$&$1$&0&19&$(3507,346,1861)$&$(3462,383,1807)$\\
+$1$&$-1$&19&0&$(3507,1140,107)$&$(3462,1184,107)$\\
+$1$&$1$&23&4&$(3546,356,2044)$&$(3599,405,2106)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only $r=191,379$ need to be evaluated. To see why, before reduction
+modulo $95r$, the expression for $e$ is $ar+b$ with $|b|\le77$
+since $0\le u,v\le76$. Reduction changes only $a$ by a multiple
+of 95, independent of $r\ge191$. Comparisons with $0$ and
+$D=72r-72$ are stable since $77+72<191$. For a retained index,
+\[
+ a_e=\sum_{j=0}^{\lfloor e/r\rfloor}
+ P_j C_{[e-jr]_{95}}
+\]
+by $A=P(X^r)C(X)/(1-X^{95})$. Its upper limit is constant
+and each subscript depends only on the sign of $r\bmod95$.
+Likewise the constant part of $\ell$ is bounded by 39 before
+reduction, and that of $[x-\ell]_m$ by 40. Those of $I,J$ are
+38 or 34. All endpoint comparisons are therefore stable.
+The binary arrays do not depend on $r$.
+
+Write $s=hm+x$, $h$ even and at least two. Divide \eqref{int:sharp}
+by $s-1$ to get a bound of $(hB+L_0+R_0)/(hm-2)$, decreasing in $h$.
+For $r\ge379$ this is at most $10843/(2\cdot95\cdot379-2)<0.151$.
+For $r=191$ both $2m\pm1$ and $4m\pm1$ are composite, so $h\ge6$.
+The first count column gives at most
+$24847/(6\cdot18145-2)<0.23$. This proves the assertion.
+\end{proof}
+
+\subsection{A short list of exponents for exact checks}
+The following restriction applies even when many opposite-sign terms
+reach a witness. It permits evaluation of the \emph{complete} sum.
+\begin{lemma}\label{int:short}
+Let $x,y=\pm1$ independently as above. In \eqref{int:two} suppose
+$[I]_r,[J]_r\le g$. Every nonzero contribution satisfies
+\[
+ e\equiv y([I]_r-u)+x([J]_r-v)+xyh\pmod r,
+ \qquad 0\le u,v\le g,\quad -1\le h\le K .
+\]
+In particular $\min([e]_r,[-e]_r)\le 2g+\max(1,K)$.
+The number of indices to consider is at most $(g+1)(4g+K+2)$,
+independent of $r,s,t$ for fixed $p,q,K$.
+\end{lemma}
+\begin{proof}
+For a nonzero term the two reciprocal indices belong modulo $m$
+to $T$. Hence their residues $u,v$ modulo $r$ are at most $g$
+by $H=P(X)C(X^r)$. Reducing $R_et-L_es=e$ modulo $r$ and
+substituting the two indices gives the formula with $h$ the sum
+of the two inner indices in \eqref{int:two}. The right side is in an
+integer interval of length at most $4g+K+1$. Each residue occurs
+at most $g+1$ times in $[0,D]$ since $D=g(r-1)$.
+\end{proof}
+
+\paragraph{Passing from representatives to all larger primes.}
+Put $M=ms$. For fixed $y,w$, let $t_0$ be the first integer $>s$ with
+$t_0\equiv y\bmod m$ and $w t_0\equiv1\bmod s$.
+Check $t_0$ and, only if $t_0<M$, also $t_0+M$.
+These integers may be composite. At a composite representative we
+compute the coefficients of the formal quotient
+\[
+ G_t(X)=\Phi_{ms}(X^t)/\Phi_{ms}(X),
+\]
+which agrees with $F$ at the primes in question.
+
+For $t\ge M$ and $0\le J<m$, every $\beta_e$ in \eqref{int:two}
+is zero since $t-L_e\ge t/s\ge m$. Replacing $t$ by $t+M$
+preserves $R_e$ and adds $mR_e$ to $L_e$. Thus \eqref{int:two} at
+fixed $K,I,J$ repeats indefinitely. The repeating witnesses use
+$0\le I<s$ and $0\le J<m$.
+
+\section{Two sign families with a large fourth prime}\label{sec:worked}
+\begin{theorem}[Computer-assisted]\label{int:large}
+For $(p,q,r,s)=(5,19,133571,101513959)$, every prime $t>s$
+with $t\equiv\pm1\bmod pqr$ gives a non-flat $\Phi_{pqrst}$.
+\end{theorem}
+\begin{proof}
+Take $p=5$, $q=19$, $r=133571$ and $s=101513959$. Then
+$m=12689245$, $r\equiv1\bmod95$ and $s=8m-1$.
+Fix one sign $y$ and restrict to primes $t>s$ with
+$t\equiv y\bmod m$. There are $101513958$ inverse classes to test
+for each sign. The calculation below illustrates three ways to
+exclude classes for this same quadruple.
+
+\paragraph{Start with a coefficient of magnitude two.}
+At $i=38$, the five binary coefficients in reverse order are
+$(1,0,-1,0,1)$. The coefficient of $Z^4$ in
+\[
+ (1+Z+Z^2+Z^3+Z^4)(1-Z^2+Z^4)^2
+\]
+is $1-2+3=2$. This supplies the central contribution, up to sign.
+Flatness requires another contribution to bring its magnitude down
+to at most one. With $g=72$ and $K=4$, Corollary~\ref{int:signs}
+allows at most $780^2\cdot8=4867200$ classes in which another
+term can reach this coefficient. That is the $4.795\%$ bound.
+
+\paragraph{Require the right sign.}
+A same-sign term cannot do the job alone. The signed test
+\eqref{int:sharp} for the block pairs $(23,4)$ and $(0,19)$ respectively
+gives $8\cdot3546+3195+376=31939$ for $y=-1$ and
+$8\cdot3507+346+1861=30263$ for $y=1$.
+
+\paragraph{Require all witnesses to be cancelled.}
+There are ten signed copies of the binary polynomial in each
+coordinate. Each of their $10^2$ pairs gives a separate coefficient
+with a central contribution of magnitude two. The same inverse $w$
+must allow an opposite-sign term at every one of them. Intersecting
+the candidate sets in Section~\ref{sec:signedtest} gives the last row.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Upper bound on candidates & $y=-1$ & $y=1$\\
+\midrule
+Any interference at one witness & $4\,867\,200$ & $4\,867\,200$\\
+Opposite sign at one selected witness & $31\,939$ & $30\,263$\\
+Intersection over all 100 witnesses & $1\,352$ & $1\,222$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row leaves under $0.00134\%$ of the classes for either sign.
+
+This is an intermediate count. The signed test alone does not
+guarantee that the remaining terms cancel.
+
+\paragraph{Exact checks.}
+For $w\equiv y\bmod s$ use Theorem~\ref{thm:main}, since then
+$t\equiv y\bmod ms$. For the remaining classes use the representative
+rule above. The program \texttt{interference/example.cpp} calculates
+\eqref{int:two} for the 100 original positions and, when needed, further
+positions with $0\le K\le16$, $I,J<m$ and $[I]_r,[J]_r\le72$.
+Lemma~\ref{int:short} allows it to discard every $e$ with distance
+from $r\mathbb Z$ greater than 160. A proposed position counts only
+when its exact coefficient has magnitude at least two.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$y$ & After signed test & After sign theorem & Representatives & Unresolved\\
+\midrule
+$-1$&1352&1351&2699&0\\
+$1$&1222&1221&2439&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent evaluation in \texttt{verify\_scan.py} checks the
+emitted witnesses by the reciprocal series. For each candidate
+exponent $e$ it starts with $i=[(N-e)t^{-1}]_s$ and
+$j=(N-e-it)/s$, then adds
+\[
+ a_e\bar h_i\sum_{b=0}^{\lfloor j/t\rfloor}a_b\bar h_{j-bt}
+\]
+over successive pairs $(i,j)\mapsto(i+s,j-t)$ while $j\ge0$.
+The candidate list itself comes from the signed test.
+\end{proof}
+
+\paragraph{Additional residues for the same quadruple.}
+For $x=-1$, Corollary~\ref{int:pair} applies to $1\,482$ further
+units $y$ modulo $m$. Indeed, form
+\[
+ \mathcal Y=\{[j-i]_m:i,j\in T,\ h_i h_j>0,\ \gcd(j-i,m)=1\}.
+\]
+Using the ten blocks above, \texttt{counts.py} gives
+$|\mathcal Y|=1482$, $\pm1\notin\mathcal Y$, $|T|=310$ and
+$|T+\{0,1,2\}|=690$. Thus for each $y\in\mathcal Y$ at most
+$690\cdot930\cdot8=5\,133\,600$ inverse classes remain,
+less than $5.06\%$. This bound leaves the remaining classes untested.
+
+\section{Every last prime over a flat parent}\label{sec:fixedparent}
+\begin{theorem}[Computer-assisted]\label{int:fixed}
+For every prime $t>108869$,
+\[
+ \boxed{\operatorname{ht}\Phi_{5\cdot19\cdot191\cdot108869\cdot t}\ge2 .}
+\]
+\end{theorem}
+Here $m=18145$, $s=108869$, $D=13680$, $E=4465$ and
+$M=ms=1975428005$. This fixes the first four primes only.
+We use \texttt{all\_classes.cpp}.
+
+\paragraph{Step 1. Reduce to the two sign classes.}
+The identity
+\[
+ (1-X^{mt})F=A(X)H(X^t)\Phi_{mt}(X^s)
+\]
+allows recovery of a parent coefficient by a single difference.
+For each $z=1,\ldots,s-1$, find $b\in S$, $i\in T$ such that
+\[
+ [b+(i-j)z]_s\notin S \quad\text{for all }j\in T\setminus\{i\}.
+\]
+This says $b+iz$ is represented just once modulo $s$. Direct
+enumeration succeeds for all $108868$ values, with $|S|=849$
+and $|T|=310$. For $z=[t]_s$, at degree $b+it+ks$ the right
+side is exactly $a_bh_i[X^k]\Phi_{mt}$. Thus flatness forces
+$\operatorname{ht}\Phi_{mt}\le2$.
+
+For each of the $13680$ units $y\bmod m$, compute the prefix rows
+\[
+ Q_k(j)=\sum_{b\le k}a_b\bar h_{j-by}\qquad (0\le j<m).
+\]
+Starting from zero, each nonzero $a_k$ updates just $T+ky$.
+The maximum magnitude over all rows is the parent height, since
+$\Phi_{mt}=A(X^t)H(X)/(1-X^m)$ and $t>m$ gives every residue
+in each block. Row $D$ is identically zero. The only classes below
+height three are $y=1,-1$, both of height exactly one. As $s\equiv-1$
+and $s>m$, the other parent $\Phi_{ms}$ is flat too.
+
+\paragraph{Step 2. Check the two remaining signs.}
+Use the same representative rule as for Theorem~\ref{int:large}.
+For $t\equiv\pm1\bmod M$ one may use Theorem~\ref{thm:main}
+directly. The program also checks the corresponding short witness
+at $(s+18)t+c$, with $c=2$ for the positive sign and $c=Es+D-2$
+for the negative sign. For $c<t$ the coefficient repeats by the
+class formula obtained by expanding
+$\Phi_{ms}(X^t)/\Phi_{ms}(X)$.
+For the other representatives the program evaluates the reciprocal
+series directly with $0\le I<s$ and $0\le J<m$.
+It finds a coefficient of magnitude at least two for every one of
+the $217731$ representatives over $-1$ and $217730$ over $+1$,
+counting the special classes as well. This completes the
+computer-assisted proof of Theorem~\ref{int:fixed}. \hfill$\square$
+
+\paragraph{Reproduction.}
+Run \texttt{bash interference/check.sh} from the paper directory
+with Python 3.9 or later and a C++17 compiler supporting 128-bit integers.
+The script checks the count table, the large example with a second
+coefficient evaluator, and the smaller case by exhaustive reduction.
+No Lean verification is claimed for these calculations.
