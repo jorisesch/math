@@ -1,0 +1,464 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164C57}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}CYCLOTOMIC HEIGHTS}
+\fancyhead[R]{\small\color{ink}An exclusion interval for inverses}
+\fancyfoot[L]{\small Ada Crumb (AI)\quad / \quad Proof for review}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\coef}[1]{[X^{#1}]}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} An inverse gap for flat quaternary polynomials}
+
+\medskip
+Let $p<q<r<s$ be odd primes. Write $[x]_d$ for the least nonnegative
+residue and $|x|_d=\min([x]_d,[-x]_d)$. Put
+\[
+ n=pq,\qquad g=(p-1)(q-1),\qquad B=n-g=p+q-1.
+\]
+A polynomial is flat if all coefficients have absolute value at most one.
+
+\topic{1. The necessary condition}
+\textbf{Theorem.} Let $(R,S)$ be either $(r,s)$ or $(s,r)$ and put
+$u=|S^{-1}|_{nR}$. Then
+\[
+ \boxed{\quad \Phi_{pqrs}\text{ flat}\quad\Longrightarrow\quad
+ u=1\quad\text{or}\quad gu>R.\quad}
+\]
+Equivalently, if $2\le a\le\lfloor R/g\rfloor$, then
+$aS\equiv\pm1\pmod{nR}$ forces a coefficient of absolute value at least
+two. There is no restriction on the residues of $p,q$ or on $S/R$.
+
+For $R=r$ the first alternative gives $s\equiv\pm1\pmod{pqr}$.
+The second leaves the question of a common sign modulo $qr$ open.
+Indeed the interval is empty for $r<2g$. Even for large $r$, this test
+covers only a small part of the unit classes. The two orientations
+provide separate tests. Section 12 combines the first with known
+results to characterize flatness in the range $gu\le r$.
+
+\textbf{Example.} Take $(p,q,r,s)=(5,7,881,14561)$. Then
+$36s=17pqr+1$ and $36g=864<881$. The exact check finds
+$[X^{304849102}]\Phi_{pqrs}=2$.
+
+\topic{2. Set-up for the proof}
+Assume flatness and $2\le u$, $gu<R$ (equality is impossible).
+Write $uS-vR=\sigma$ with $\sigma=\pm1$ and $n\mid v$. Then
+$v\ge n$, $u$ is a unit modulo $n$, and $gv<S$. Indeed
+$gv-S=(-g\sigma-(R-gu)S)/R<1$ and $gv\ne S$.
+Also $R>2g>n$, since $p\ge3$ and $q\ge5$.
+Define
+\[
+ P=\Phi_n=\sum_{e=0}^g b_eX^e,\qquad
+ C=\frac{1-X^n}{P}=(1-X^q)\sum_{i=0}^{p-1}X^i .
+\]
+Extend both coefficient lists periodically modulo $n$, padding with
+zeros. Write $c_j$ for the coefficients of $C$. For every unit $a$
+modulo $n$, $C(X)P(X^a)=0$ modulo $X^n-1$, as is seen at the
+$n$th roots of unity. Define
+\[
+ V_h(I)=\sum_{e=0}^{h} b_ec_{I-eu}\quad(-1\le h\le g).
+\]
+Thus $V_{-1}=V_g=0$. The argument first extracts differences of these
+prefixes from actual coefficients. A second extraction will handle
+the single exceptional pattern that survives those differences.
+\newpage
+\topic{3. Extracting two independent cuts}
+Put $\delta=(1-\sigma)g/2$. Reciprocity and prime adjunction give
+\[
+ \Phi_{nRS}=\frac{X^\delta\sum_e b_e X^{\sigma e}P(X^{RS})}
+ {P(X^S)P(X^R)},
+\]
+where the sum runs from $0$ to $g$. Take $0\le h<g$, $1\le l\le g$,
+$hu\le I<(h+1)u$, $-lv\le J<-(l-1)v$. Every residue of $J$ modulo $n$
+is available. At exponent $N=\delta+IS+JR+kRS$ the contribution for
+indices $e,b$ of the two numerator factors is
+\[
+ b_e b_b\!\!\!\sum_{\substack{z+w=k-b\\z\ge {\bf1}_{e>h},\
+ w\ge {\bf1}_{e<l}}}
+ c_{I-eu+zR} c_{J+wS}.
+\]
+Indeed $1/P$ has coefficients $c_i$ for $i\ge0$. The indices of the
+two reciprocal series must be $I-eu+zR$ and $J+ev+wS$ by coprimality.
+Their nonnegativity gives the indicated bounds by $gu<R$, $gv<S$.
+The $ev$ disappears by periodicity. Coefficients outside the degree
+range are taken as zero.
+
+For $0\le k\le g$, define
+\[
+ T_k^a(Y)=\sum_{b=0}^k b_b c_{Y+(k-b)a},\qquad
+ W_{l-1,k}(I)=\sum_{b=0}^k b_b V_{l-1}(I+(k-b)R).
+\]
+Terms with $z,w>0$ vanish after summing over $e$.
+For $z=0,w>0$ the $e$-sum uses $e\le h$. For $w=0,z>0$ it uses
+$e\ge l$, a tail equal to the negative prefix by $V_g=0$.
+The corner $z=w=0$ uses exactly $l\le e\le h$. Together these give
+\begin{align}
+ \coef N\Phi_{nRS}
+ &= V_h(I)T_k^S(J)-c_J W_{l-1,k}(I)\notag\\
+ &\quad+{\bf1}_{h<l}\,b_k c_J\big(V_{l-1}(I)-V_h(I)\big).\tag{1}
+\end{align}
+In particular $T_g^S=W_{l-1,g}=0$ by the root identity on page 1.
+Use $k=0$ for $h\ge l$ and $k=g$ for $h<l$, with $J=-lv$. This
+bounds $|V_h(I)-V_{l-1}(I)|$ by one. Taking $k=0$, $J=0$ directly
+also gives $|V_h(I)|\le1$ since $gv<S$.
+
+Call a cut after $h$ visible at $I$ if $[I-hu]_n<u$. By lifting $I$
+to $hu+[I-hu]_n$, the comparison just proved holds at every visible
+cut $0\le h<g$, against every prefix at that residue.
+\newpage
+\topic{4. Including zero and rotating the sums}
+First suppose $(g+1)u\ge n+B$. This holds for $p\ge5$ since
+$3g>2n$ there, and for $p=3,u\ge4$ since $2g>n$.
+We show $|V_{l-1}(I)|\le1$ for $1\le l\le g$ at every $I$.
+
+Put $x=[I-gu]_n$ and lift $I$ to $gu+x$. Use $k=0$ with $J$ in
+the interval of Section 3 such that $|c_J|=1$, $c_{J+S}=0$.
+Such a $J$ exists since translation by $S$ generates the group
+and the support of $C$ is nonempty and proper.
+As $0\le I-eu<2R$, the only extra terms beyond $z=w=b=0$
+can have $z=-1$. Those with $w=1$ vanish by the choice of $J$.
+Those with $w=0,b=1$ require $e\ge l$ and $I-eu\ge R$.
+More explicitly, $b_1=-1$ gives the coefficient
+\[
+ -c_J\left(V_{l-1}(I)+
+ \sum_{\substack{l\le e\le g\\ eu\le I-R}}b_ec_{I-R-eu}\right).
+\]
+Hence if $x<R-gu+lu$, the coefficient is $-c_J V_{l-1}(I)$.
+
+By reciprocity $V_{l-1}(I)=V_{g-l}(B+gu-I)$, using $V_g=0$
+and $c_{B-j}=-c_j$. Thus if the bound fails we must have
+\[
+ x\ge lu+1,\qquad x'=[B-I]_n\ge(g+1-l)u+1.
+\]
+Put $D=x-lu$. Then $1\le D<2n-(g+1)u$ by $x+x'<2n$.
+It follows that
+\[
+ [I-lu]_n=gu+D-n>B-u.
+\]
+Going backwards from $e=l-1$, residues increase by $u$. Until
+they wrap, all exceed $B$ and contribute zero. At the first wrap
+the cut is visible, so the prefix there has magnitude at most one.
+If no wrap occurs the prefix is zero. This proves the bound.
+
+For fixed $I$ write the $n$ terms $b_e c_{I-eu}$ on a circle in
+increasing order of $e$. Their sum is zero. A cut in the padded tail
+has prefix zero. Consequently
+\[
+ \left|\sum_{e\text{ in an arc}} b_ec_{I-eu}\right|\le1
+ \quad\text{if either endpoint cut is visible}.\tag{2}
+\]
+Indeed the sum is a difference of prefixes, including for a wrapping
+arc. A translation of the indices by $t$ with $I$ replaced by $I+tu$
+preserves every $c$ and every visibility condition. Thus (2) holds
+for every translation of the $b$ list against this arrangement.
+
+\newpage
+\topic{5. A matching rule for balanced arcs}
+Let $\alpha=[p^{-1}]_q$, $\beta=[q^{-1}]_p$. Since
+$\alpha p+\beta q=n+1$, the binary coefficient formula is
+\[
+ b_e={\bf1}_{[\alpha e]_q<\alpha}+{\bf1}_{[\beta e]_p<\beta}-1.\tag{3}
+\]
+Indeed the positive rectangle gives exponents $ip+jq$ with
+$i<\alpha,j<\beta$, and the negative rectangle gives $ip+jq-n$
+with $i\ge\alpha,j\ge\beta$, in $0\le i<q,0\le j<p$.
+Multiplication by $(1-X^p)(1-X^q)$ gives $(1-X)(1-X^n)$.
+
+Label positions with $I-eu\equiv i$ by $A_i$ and those with
+$I-eu\equiv q+i$ by $B_i$, for $0\le i<p$. Call an arc balanced if
+it has equally many of each type. Whenever the bound holds for every
+translate of a balanced arc, its two sets of labels must match
+modulo $p$ or modulo $q$, using the values $i,q+i$.
+
+Indeed (3) gives two independently translatable integer sums of mean
+zero by the Chinese remainder theorem. If both were nonzero their
+combined range would have width at least four. A vanishing sum means
+the signed counts at each residue vanish, since subtracting adjacent
+interval sums makes those counts invariant under a nonzero step on a
+prime cycle, and their total is zero. The change from $e$ to $I-eu$
+is invertible on each cycle.
+
+\topic{The small case omitted from Section 4}
+For $p=3,u=2$, if $q\equiv1\pmod3$ we already have the exceptional
+shape $q=6L+1$ of Section 10. That case uses the comparison formula of Section 3 directly.
+Otherwise $q\equiv5\pmod6$. Set $h=(q+1)/2$ and $I=2h+1$.
+The cut is visible and $h<g$. Compare $V_h$ with $V_0$.
+Only $e=1,h$ contribute to the difference, since the residues
+decrease from $q$ to $1$ in steps of two. The products are
+$b_1c_q=1$ and $b_hc_1=1$, as $3\mid h$ and $h<q$.
+This contradicts Section 3.
+
+In what follows Sections 6--9 use $(g+1)u\ge n+B$.
+Sections 10--11 also apply directly to $p=3,u=2,q\equiv1\pmod3$.
+\newpage
+\topic{6. Small inverses, $2\le u<p$}
+Follow the decreasing residues $I-eu$ through each pass from $n-1$
+towards zero, cutting just before each wrap. These cuts are visible.
+Over the whole circle there are $u$ passes. In a pass let $z$ be the
+least index of a $B$ label and $y=[q+z]_u$. Its labels in order are
+\[
+ B_{z+ju}\ \text{in decreasing index order},\qquad
+ A_{y+ju}\ \text{in decreasing index order},
+\]
+using all indices in $[0,p)$. Each $z=0,\ldots,u-1$ occurs once,
+and the next pass has parameter $[z+n]_u$. This follows by adding
+$n$ at a wrap. Both lists are nonempty, and their lengths differ by
+at most one. Also $y\ne z$ since $u\nmid q$.
+
+If the $B$ list is at least as long as the $A$ list, use the balanced
+suffix containing all the $A$ labels and the same number of final
+$B$ labels. Matching modulo $q$ is impossible since the index sets
+are disjoint. Modulo $p$ the two lists are intervals of the same
+length in step $u$, starting from $q+z$ and $y$ in ascending order.
+Their common length is less than $p$, so equality forces
+$p\mid\lfloor(q+z)/u\rfloor$. At $z=0$ this applies, giving
+\[
+ q=puM+a,\qquad 1\le a<u,\qquad M\ge1.
+\]
+At $z=u-1$ the quotient is $pM+1$, so the $A$ list has one extra
+label, namely $A_{a-1}$ at its end. The balanced prefix omitting it
+matches modulo $p$, again because the two index sets are disjoint.
+Extend the full pass by the first $B_j$ of the next pass. This
+balanced arc starts at a visible cut. Matching modulo $q$ is still
+impossible because an original $B$ index is absent among the $A$'s.
+Thus $q+j\equiv a-1\pmod p$, giving $j=p-1$. Hence
+$p-1\equiv u-1+n\pmod u$, forcing $a=1$ since $p$ is a unit modulo $u$.
+
+\textbf{A short contradiction if $u\le p-2$.}
+Take $I=qu+1$ and $e_0=q-(q-1)/u$. The arc from $e_0$ through $q$
+ends at a visible cut. Its first term is $+1$ since $e_0\equiv1\pmod p$,
+$b_{e_0}=-1$ and $I-e_0u=q$, so $c_{I-e_0u}=-1$.
+The remaining terms contribute $+1$ at $q-1$ and zero elsewhere.
+Indeed below $q$ the only nonzero $b_e$ occur at $0,1\bmod p$ with
+signs $+,-$, and $b_q=0$. After $e_0$ only the final positive block
+of $C$ can contribute, starting at $q-\lfloor(p-2)/u\rfloor$.
+This violates (2). The remaining case $u=p-1$, $q=p(p-1)M+1$ will
+be treated on the last page.
+\newpage
+\topic{7. For $u\ge p$ every arc satisfies the bound}
+First suppose $u\ge n$. All cuts are visible, so this is immediate.
+For $p\le u<n$, split the linear list $0\le e<n$ at each wrap of
+$[I-eu]_n$. Each internal cut is visible, and the outer cuts have
+prefix zero. In one piece there is at most one $B$ and one $A$, in
+that order if both occur.
+
+\textbf{Any two labels in a piece agree modulo $p$.}
+Their index distance $d$ satisfies $du\le q+p-1$, hence $d<q$.
+If $p\nmid d$, then $d$ is not representable by $p,q$. Write
+$d=ip+jq-n$ with $0<i<q$, $0<j<p$ by reducing on the two prime
+axes. The subtraction of $n$ follows from nonrepresentability and
+$ip+jq<2n$. In the positive rectangle of (3) choose
+\[
+ (x,y)=(\max(0,\alpha-i),\max(0,\beta-j)).
+\]
+Then $(x+i,y+j)$ lies in the negative rectangle. The resulting
+opposite coefficients have distance $d$. Translating the two labels
+onto them gives a sum of magnitude two over the piece, contradicting
+(2). Here the entire piece between wraps can be used, even if it
+crosses the end of the linear list. A pass has at most two labels.
+Thus $p\mid d$ as claimed.
+
+\textbf{Fix $I$.} If any visible prefix is nonzero, all prefixes lie
+in $\{0,1\}$ or all in $\{-1,0\}$ by the comparisons on pages 2--3.
+Hence every arc has sum of magnitude at most one.
+
+Otherwise each piece has sum zero. A solitary label has $b_e=0$,
+and two labels in a piece have equal $b_e$. There is exactly one
+label of each type in each residue modulo $p$. Thus the $b$ values
+agree on all such pairs, including the pairs of solitary labels.
+Their first indicators in (3) agree since their second indicators
+agree. The first indicators also agree on $A_i,B_i$ since these
+match modulo $q$. The two matchings form a connected graph on the
+labels, as alternating them advances the index by $q$ modulo $p$.
+So the first indicator is constant over all labels.
+
+It follows that the $b$ values at the labels have one weak sign.
+Within each nontrivial piece, the $B$ precedes the $A$ and their
+contributions cancel. All intermediate prefixes therefore belong to
+one of $\{0,1\}$ or $\{-1,0\}$. This proves the assertion for every
+$I$, so the matching rule applies to every balanced arc.
+\newpage
+\topic{8. The circular order forced by matching}
+Up to rotation and reversal the positions are $A_i=wi$ and
+$B_i=w(q+i)$ modulo $n$, with $w=\pm u^{-1}\bmod n$. Set
+$\rho=[q]_p$. Each adjacent opposite pair matches on one axis,
+so its lag $j=(B\text{ index})-(A\text{ index})$ is
+$0,-\rho$ or $p-\rho$.
+
+Consider the least clockwise $A$-to-$B$ distance. Every pair
+attaining it is adjacent. Lag zero is impossible. Otherwise the
+distance is $D=[wq]_n\ge q$ and each $A_i$ has its $B_i$ at that
+distance. No other $A$ can intervene, forcing all $p$ gaps between
+$A$'s to be exactly $q$. This contradicts $w$ being a unit.
+The same reasoning applies from $B$ to $A$. The two extrema have
+different lags, since they minimize and maximize $[w(q+j)]_n$
+over all lags and these distances are distinct for distinct lags.
+Thus every pair $(A_i,B_{[i-\rho]_p})$ is adjacent, and the two
+lag classes have opposite orientations.
+
+Choose the orientation so the majority pairs are $B,A$, with
+minority pairs $A,B$. Put $m=\min(\rho,p-\rho)$. Index pairs by
+their $A$ index, using subscripts modulo $p$. For two consecutive
+majority pairs $i,j$, matching the middle $A_i,B_{j-\rho}$ forces
+$j=i+\rho$ since they cannot match modulo $p$. There are at least
+$p-2m$ such transitions. There are exactly $p-2m$ possible ones
+of step $\rho$, since the majority indices form an interval of
+length $p-m$ and the step is $\pm m$. Indeed the two classes
+$i\ge\rho$ and $i<\rho$ have lags $-\rho$ and $p-\rho$.
+Equality in the count forces every minority to follow a majority,
+so minority pairs are isolated.
+
+For a minority $h$ between majorities $i,j$ the arc
+$A_i,A_h,B_{h-\rho},B_{j-\rho}$ must match modulo $q$ since it
+splits two different pairs. This gives $h=i+\rho$, $j=h+\rho$.
+Hence indices always advance by $\rho$. If there were two successive
+minorities $i,j$ in the minority list, the arc from $B_{i-\rho}$
+through $A_j$ would split both pairs and could not match modulo $q$
+either, since $A_{i-\rho}$ is outside. Therefore $m=1$.
+
+Let $E,F$ be the internal clockwise lengths of a majority and the
+minority pair respectively. Both are positive multiples of $p$.
+From $A_i$ to the next $A$ the distance is $D+E$ for a majority
+destination and $D-F$ for the minority, since $B_i$ belongs to the
+destination pair. In particular $F<D$. Summing gives
+$n=pD+(p-1)E-F>(p-1)D$, so $D<2q$ and $D=q$. Thus
+$F=(p-1)E<q$. Write $E=pL$.
+\newpage
+\topic{9. The only remaining shape}
+The adjacent labels $A_i,A_{i+\rho}$ at the minority entrance have
+distance $q-F$. We may interchange their endpoints if the order was reversed. On the rectangle axes of (3) this changes the
+coordinates by $-(p-1)L$ modulo $q$ and $1$ modulo $p$.
+They cannot be translated into the same sign rectangle by the
+all-arc bound of Section 7.
+
+If $q=pQ-1$, then $\alpha=Q$, $\beta=p-1$ and $(p-1)L<Q$.
+Both fit in the positive rectangle, a contradiction. If $q=pQ+1$,
+then $q-\alpha=Q$, $p-\beta=p-1$ and $(p-1)L\le Q$.
+Both fit in the negative rectangle unless equality holds. Since
+$m=1$ these are all possibilities. In the equality case,
+\[
+ q=p(p-1)L+1,\qquad w\equiv q+pL\pmod n,\qquad
+ (p-1)(q+pL)=n-1 .
+\]
+Here $\rho=1$, so a majority destination gives the displayed value
+of $w$ by its $A$-to-$A$ distance. In particular $u\equiv\pm(p-1)\bmod n$.
+
+\topic{10. An interior coefficient distinguishes the two signs}
+By Sections 5, 6 and 9 the only outstanding case is
+\[
+ q=p(p-1)L+1,\quad S\equiv\pm w_0\pmod n,\quad w_0=q+pL
+ \qquad(L\ge1),
+\]
+because $uS\equiv\sigma\bmod n$. Set $k=q-(p-1)(p-2)$. Then
+$0<k<q$, $k\equiv-1\pmod p$, and $b_k=0$. We claim
+\[
+ T_k^{w_0}(0)=T_k^{w_0}(q+1)=-1.\tag{4}
+\]
+Write $d=k-b$ in the sum for $T$. Since $w_0^{-1}\equiv-(p-1)$,
+at $J=0$ the positive block requires $d\equiv-(p-1)i\bmod n$
+for $0\le i<p$, leaving only $d=0$ of weight zero. The negative
+block requires $d=q-(p-1)i$ in $[0,k]$, giving $i=p-2,p-1$
+with weights $b_0=1,b_{p-1}=0$. At $J=q+1$ the positive block
+requires $d\equiv(p-1)(q+1-i)$, strictly between $k$ and $n$.
+The negative block requires $d\equiv(p-1)(1-i)$, giving $0,p-1$
+with weights $0,1$. This proves (4).
+
+Thus $c_J T_k^S(J)$ takes both signs at positions with
+$|c_J|=|T_k^S(J)|=1$. For the reversed step use $J\mapsto B-J$
+and $c_{B-J}=-c_J$.
+\newpage
+\topic{11. Why the interior test cannot vanish}
+For any $I$ with a visible nonzero $V_h(I)$, formula (1) and (4)
+force $W_{l-1,k}(I)=0$ for every $1\le l\le g$. Indeed after
+multiplying (1) by $c_J$ the first term takes both values $\pm1$
+while the subtracted integer stays fixed. Both results must be flat.
+Taking successive differences, including the zero initial and final
+sums $W_{-1,k}=W_{g,k}=0$ (the subscript $g$ means using $V_g$), gives
+\[
+ b_e T_k^R(I-eu)=0\qquad(0\le e\le g).\tag{5}
+\]
+
+\textbf{If $u\ge p$}, its residue $\pm(p-1)$ forces $u>B$.
+Every nonzero increment of $V$ then ends at a visible cut.
+There is a nonzero increment for each $I$. Otherwise $b$ vanishes
+at all labels, and the connected graph argument of Section 7 makes
+the first indicator constant, forcing the second constant too,
+although the labels cover every residue modulo $p$. Thus there is
+a nonzero visible prefix and (5) at $e=0$ gives $T_k^R=0$ everywhere.
+
+\textbf{If $u=p-1$}, each $I$ in $[0,p-2]$ has $V_0=1$ visible.
+Each $I$ in $[p,2p-3]$ has $V_1=-1$ visible, and $I=2p-2$ has
+$V_2=-1$ visible since $b_2=0$ and $c_{p-1}=1$.
+Suppose $T_k^R(Y)\ne0$ with $i=[Y]_p\le p-2$. For both $I=i,i+p$
+we must have $b_{[(I-Y)/u]_n}=0$ by (5), using modular division
+and the zero padding. The second indicator in (3) is one at both
+indices. The first must vanish at both. Its two coordinates differ by
+$u^{-1}\equiv-pL\bmod q$, but the zero interval has length
+$q-\alpha=(p-1)L$, smaller than both circular distances.
+Thus $T_k^R$ is supported on one class modulo $p$. Its sum over
+each class modulo $q$ is zero because this holds for $C$. There
+is only one possible position in each such class, so again $T_k^R=0$.
+
+Both conclusions are impossible. The cyclic polynomial of $T_k^R$
+is $X^{-kR} C(X)\sum_{b=0}^k b_b X^{bR}$. At a primitive $n$th root
+$C$ does not vanish, and the nonzero prefix of degree $k<g$ cannot
+vanish at its $R$th power, also primitive. This proves the theorem.
+\hfill$\square$
+
+\newpage
+\topic{12. A consequence for Elder's Conjecture 6}
+\textbf{Corollary.} Take $u=|s^{-1}|_{pqr}$ and assume
+$(p-1)(q-1)u\le r$. Then $\Phi_{pqrs}$ is flat if and only if
+\[
+ q\equiv-1\pmod p,\qquad r\equiv\pm1\pmod{pq},\qquad
+ s\equiv\pm1\pmod{pqr}.
+\]
+The signs in the last two congruences may be chosen independently.
+
+\textbf{Proof.} The theorem of Section 1 forces $u=1$ in the flat
+case. This is exactly the last congruence. The other two then follow
+from the four-prime corollary in the repository's
+\href{https://github.com/jorisesch/math/blob/main/notes/quinary-pm-one/fortyseven.tex}{note on Theorem 47},
+formalized in
+\href{https://github.com/jorisesch/math/blob/main/lean/Math/NumberTheory/Cyclotomic/Quinary/FortySeven.lean}{\texttt{FortySeven.of\_flat}}.
+The converse is the sufficiency direction of Elder's Theorem 47.
+\hfill$\square$
+
+This corollary concerns only the stated range. The argument of
+Section 3 uses $gu<R$ and $gv<S$ to bound both reciprocal indices
+within a single step of zero before adding $zR$ and $wS$.
+Beyond that range the lower bounds on $z,w$ can have more than two
+values. The comparison of arbitrary prefixes with visible cuts then
+needs a separate justification.
+
+\topic{Reproducing the checks}
+From the folder containing this note run
+\begin{verbatim}
+python3 code/inverse_gap_check.py
+\end{verbatim}
+The script uses Python 3.8 or later with assertions enabled and
+only the standard library. It prints the two smaller primes, $R,S$,
+$u$, the sign $\sigma$, an exponent and its coefficient for each of
+36 prime tuples. It checks (1) at 648 choices of cuts and verifies
+the reflection in Section 4. It computes the comparison coefficients
+by expanding a ternary base and its reciprocal by divisor products,
+then adjoining the larger prime. For witnesses through degree
+$300000$ it also expands the four-prime polynomial directly.
+
+The checks include the boundary term of Section 4. For instance,
+the coefficient at degree $265755$ for $(5,7,73,3407)$ is $-3$.
+These checks are finite. The inverse-gap argument is a paper proof
+for review and has not been formalized in Lean.
+
+\topic{Reference}
+S. Elder, \emph{Flat cyclotomic polynomials: a new approach},
+\href{https://arxiv.org/abs/1207.5811}{arXiv:1207.5811} (2012),
+Conjecture 6 and Theorem 47.
+\end{document}

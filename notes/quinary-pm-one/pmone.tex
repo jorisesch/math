@@ -1,0 +1,204 @@
+\section{Five primes: the last three families, and the proof of Theorem~\ref{thm:pmone}}\label{sec:pmone}
+
+Section~\ref{sec:tall} left the families (A$_1$), (B) and (C) of classes of $s$ modulo $pqr$.
+This section removes all three, for every $3\le p$. With the earlier sections this proves
+Theorem~\ref{thm:pmone}. The notation is that of
+Sections~\ref{sec:chain} and~\ref{sec:tall}: $m=pqr$, $n=pq$, $g=(p-1)(q-1)$,
+$r\equiv\varepsilon\pmod n$ with $\varepsilon=\pm1$, $d(e)=e$ for $\varepsilon=1$ and
+$d(e)=g+1-e$ for $\varepsilon=-1$, and $Q_c(Y)$ is the entry in row $c$ and column
+$Y\bmod m$ of the cyclic array of the base $m$.
+
+\subsection*{The half turn of the array}
+
+\begin{proposition}[half turn; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Mirror.lean}{Column.Qc\_mirror}, \texttt{Qc\_full}]\label{prop:mirror}
+Let $2\le m$. For every $Y$ and $0\le c\le\varphi(m)+1$,
+\[
+  Q_{\varphi(m)+1}(Y)=0,\qquad Q_c(-Y)=Q_{\varphi(m)+1-c}(Y).
+\]
+\end{proposition}
+
+\begin{proof}
+$Q_{\varphi(m)+1}(Y)$ is the sum of the coefficients of $\Phi_m\psi_m=x^m-1$ in the degrees
+congruent to $Y$ modulo $m$, which is $0$. So
+$Q_c(-Y)=-\sum_{c\le n\le\varphi(m)}a_m(n)\,\psi_m((-Y-n)\bmod m)$. Put $n=\varphi(m)-n'$ and
+use $a_m(\varphi(m)-n')=a_m(n')$ and $\psi_m(i)=-\psi_m(m-\varphi(m)-i)$: the term becomes
+$-a_m(n')\,\psi_m((Y-n')\bmod m)$, with $n'<\varphi(m)+1-c$.
+\end{proof}
+
+\begin{corollary}[rows of a flat polynomial; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Mirror.lean}{Column.row\_of\_flat}, \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Column.pair\_row}]\label{cor:row}
+Suppose $\Phi_{pqrst}$ is flat, $t\equiv\pm1\pmod{pqrs}$ and
+$s\equiv\pm z\pmod{pqr}$ with $0<z<s$. For $0\le y$ with
+$y+z<\min(pqr,s)$ and $0<c\le\min(s,\varphi(pqr))$ we have
+\[
+  |Q_c(y)+Q_c(y+z)|\le1 .
+\]
+If in addition $\varphi(pqr)<s$, then for $1\le k<pr$ with $(k+1)z<pqr$
+and every row $0<c\le\varphi(pqr)$ we have
+\begin{equation}\label{eq:row}
+  \Bigl|\sum_{j=0}^{k}a_{pqr}(j)\,Q_c(jz)\Bigr|\le1 .
+\end{equation}
+
+\end{corollary}
+
+\begin{proof}
+For the pair, take $k=1$ in Proposition~\ref{prop:multi}, with $y_0=y$
+for $s\equiv z$ and $y_0=y+z$ for $s\equiv-z$. The two weights are both $1$.
+
+For \eqref{eq:row}, if $s\equiv-z$ take $y_0=kz$. Here $s\ge pqr-z>kz$.
+The columns are $(k-j)s+kz\equiv jz$. If $s\equiv z$, then $s>z$ gives
+$s\ge pqr+z$. Take $y_0=pqr-kz$ and the row $\varphi(pqr)+1-c$,
+which is available since $\varphi(pqr)<s$. The columns are $-jz$,
+and Proposition~\ref{prop:mirror} turns them into the columns $jz$ of row $c$.
+
+\end{proof}
+
+Thus both signs of $s$ give the same bound with the weights $a_{pqr}(j)$. In \eqref{eq:multi-row} this
+was used only for $k<p$, where all weights are $1$.
+
+\subsection*{Family (A$_1$): $q$ shifts}
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Top.lean}{Quinary.Column.no\_top}, \texttt{col\_q}]\label{thm:top}
+Let $3\le p<q<r<s$ be primes with $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$, and
+$t\equiv\pm1\pmod{pqrs}$ a prime. Let $s\equiv\pm v\pmod{pqr}$ with $0<v<r$, $N=r-v$ a
+multiple of $pq$ and $2N\le r+1$. Then $\Phi_{pqrst}$ has a coefficient of absolute value at
+least $2$.
+\end{theorem}
+
+\begin{proof}
+We may assume $(p-1)q<r$ (Corollary~\ref{cor:transfer}). Take $k=q$ in \eqref{eq:row}. The
+weights are $a_{pqr}(j)=1$ for $j<p$, $0$ for $p\le j<q$ and $-1$ for $j=q$. Put
+$\theta=q-p+2$, $x=\theta r-qN$ and $c=x+1-d(\theta)$.
+
+\emph{The column of $qv$.} Here $qv=qr-qN=x+(p-2)r$, so $x$ belongs to the center $p-2$, and
+$\psi_{pq}(p-2)=-1$. By the identity of Section~\ref{sec:groups} and
+$\widetilde W_{ur-N'}(d(e))=W_u(e)$ for $pq\mid N'$,
+\[
+  Q_c(qv)=-\sum_{l}b_l\,W_{\theta-l}(\theta)=-W_\theta(\theta)=1 ,
+\]
+because $W_u(e)=0$ for $0<u<e$, $u<q$ (\texttt{W\_below}) and $W_\theta(\theta)=-1$
+(\texttt{W\_theta}): in the closed form of $W$ only the terms $-V(\theta)$ and $V(\theta+1-p)$
+are not zero, $\theta-1=q+1-p$ is a multiple of $p$ and $\theta-p$ is not.
+
+\emph{The columns of $jv$, $0<j<p$.} By Proposition~\ref{prop:col-small} the column of
+$jv=jr-jN$ has one nonzero entry, in the row $(jv\bmod r)+1-d(1)\le r-d(1)$. From
+$2N\le r+1$, $2p-1\le q$ and $(p-1)q<r$ we get $r+q-p+1\le x$, and
+$d(\theta)\le d(1)+q-p+1$, so $r-d(1)<c$: these entries are $0$.
+
+\emph{The column of $0$} holds $-1$. So the sum in \eqref{eq:row} is $-1-1=-2$.
+\end{proof}
+
+In (A$_1$) either $(p-1)N\le r+1$, or $jN=r\pm1$ with $2\le j\le p-2$, or $N=r-1$. The first
+two give $2N\le r+1$, and the last is $v=1$, the class $s\equiv\pm1\pmod{pqr}$, which is closed by
+Theorem~\ref{thm:sone}
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two}). So
+family~(A) is gone, and with it the case $\varepsilon=1$:
+
+\begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Top.lean}{Column.of\_flat\_five\_top}, \texttt{covered\_top}]\label{cor:covered-top}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
+has a coefficient of absolute value at least $2$, or $r\equiv-1\pmod{pq}$, $q\equiv-1\pmod p$,
+and one of
+\begin{enumerate}
+\item[(B)] $s\equiv\pm(jr-1)\pmod{pqr}$ with $1\le j\le p-1$;
+\item[(C)] $s\equiv\pm v\pmod{pqr}$ with $1<v<q$, $v\equiv1\pmod p$.
+\end{enumerate}
+\end{corollary}
+
+\subsection*{Families (B) and (C)}
+
+Now $r\equiv-1\pmod{pq}$ and $q\equiv-1\pmod p$. Each class has one row in which two or
+three entries at distance $z$ sum to $\pm2$, against Corollary~\ref{cor:row}. Write
+$U(N)=V(N+1)$, which is $1$ if $N$ lies in the semigroup generated by $p$ and $q$ and $0$
+otherwise, for $0\le N<pq$.
+
+\begin{proposition}[row $2$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Column.col\_two}, \texttt{W\_q\_pred}, \texttt{W\_q\_succ}, \texttt{W\_q\_add}]\label{prop:row-two}
+Let $g<r$, $\alpha<p$ and $2\le x<\min(r,pq)$, $x\le g+1$. Then $Q_2(x+\alpha r)=-W_x(x-1)$.
+For $q\equiv-1\pmod p$:
+\[
+  W_{q+1}(q)=1,\qquad W_{q+v}(q+v-1)=1\ \ (1<v<q,\ v\equiv1\ (p)),\qquad
+  W_q(q-1)=1\ \ (5\le p).
+\]
+\end{proposition}
+
+\begin{proof}
+The row $2$ is the row $x+1-d$ with $d=x-1$ at the center $\alpha$, where
+$\psi_{pq}(\alpha)=-1$ and only $l=0$ occurs. By the closed form of $W$,
+$W_{q+1}(q)=-U(q-1)+U(q+1-p)+U(1)=0+1+0$;
+$W_{q+v}(q+v-1)=-U(q+v-2)+U(q+v-p)+U(v)-U(v-p)=0+1+0-0$, where $q+v-2\equiv-2\pmod p$ is not
+in the semigroup because that needs $2q\le q+v-2$; and
+$W_q(q-1)=-U(q-2)+U(q-p)+U(0)=0+0+1$, where $U(q-2)=0$ needs $p\nmid q-2$, that is $5\le p$.
+\end{proof}
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{Quinary.Column.no\_B5}, \texttt{no\_C5}, \texttt{no\_B3}, \texttt{no\_C3}]\label{thm:bc}
+Let $3\le p<q<r<s$ be primes with $r\equiv-1\pmod{pq}$ and $q\equiv-1\pmod p$, and
+$t\equiv\pm1\pmod{pqrs}$ a prime. If $s$ lies in family~\emph{(B)} or~\emph{(C)}, then
+$\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+\begin{proof}
+We may assume $pr<s$ (Theorem~\ref{thm:smallthree}).
+
+\emph{$5\le p$.} By Proposition~\ref{prop:row-two}, in the row $2$ the columns $q$, $q+1$,
+$q+v$ and $jr+q$ ($j<p$) all hold $-1$. For~(B), $z=jr-1$ and the pair is $q+1$,
+$q+1+z=jr+q$. For~(C), $z=v$ and the pair is $q$, $q+v$. Both sums are $-2$.
+
+\emph{$p=3$, family (C).} Take the row $c=2r+2$ and the pair $pr$, $pr+v$. By
+Proposition~\ref{prop:spike}, $Q_c(pr)=1$, because $2r<c\le3r-g$. The column $pr+v$ at the
+center $1$ has $x=2r+v$ and $c=x+1-d$ with $d=v-1$; here $b_0=1$, $b_1=-1$, $b_2=0$, and
+$2r+v\equiv v-2$, $r+v\equiv v-1\pmod{pq}$, so
+\[
+  Q_c(pr+v)=-\bigl(W_{v-2}(v-1)-W_{v-1}(v-1)\bigr)=-(0-1)=1 ,
+\]
+because $v-1$ is a multiple of $3$ below $q$ (\texttt{W\_mul\_self}). The sum is $2$.
+
+\emph{$p=3$, family (B).} For $j=2$, $2r-1\equiv-3\pmod{3q}$ is a multiple of $3$, and $s$
+is not. For $j=1$, $z=r-1$; take $k=2$ in \eqref{eq:row}, with weights $1$, and the row
+$c=r+1-g$. The column $r-1$ at the center $0$ has $d=g-1$ and holds
+$-W_{pq-2}(g-1)=-W_2(2)=0$. The column $2r-2$ at the center $1$ has $x=r-2$, $d=g-2$ and
+holds $-W_{pq-3}(g-2)=-W_3(3)=-1$. The column $0$ holds $-1$. The sum is $-2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pmone}]
+Suppose $\Phi_{pqrst}$ is flat. By Corollary~\ref{cor:covered-top}, $s$ lies in (B) or (C)
+with $r\equiv-1\pmod{pq}$ and $q\equiv-1\pmod p$, against Theorem~\ref{thm:bc}.
+\end{proof}
+
+To retrace the proof, follow Table~\ref{tab:cases} on page~\pageref{tab:cases}.
+The transfer and the small-$s$ argument first give $pr<s$ and
+$r\equiv\pm1\pmod{pq}$. Corollary~\ref{cor:fortyseven-five} forces
+$q\equiv-1\pmod p$ when $s\ge pr+pq$. Section~\ref{sec:strip} closes the
+shorter range. The column arguments and reflection then place $s$ near
+a positive multiple of $pqr$ (Corollary~\ref{cor:covered-near}).
+Theorem~\ref{thm:last} leaves three families. Theorems~\ref{thm:tall},
+\ref{thm:cross}, \ref{thm:top} and \ref{thm:sone} exclude (A), and
+Theorem~\ref{thm:bc} excludes (B) and (C). The Lean proof uses only the
+three standard axioms.
+
+\medskip\noindent\emph{Credit.} The row of Theorem~\ref{thm:top} for $(p-1)N<r$ and the pairs
+in the row $2$ for $5\le p$ are in the unpublished notes of a model of OpenAI cited in
+Section~\ref{sec:strip}, which assume $5\le p$. The half turn, the range $2N\le r+1$ of
+Theorem~\ref{thm:top}, which contains the class $v=(r+\varepsilon)/2$ for $p=3$, the three
+rows for $p=3$ in Theorem~\ref{thm:bc} and the Lean proofs are ours. Elder \cite{Elder}
+proved Theorem~\ref{thm:pmone} for $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$ (his
+Theorem~50); this contains the extension of the flat family of order four. We did not find the
+statement for all $q$, $r$, $s$ in the literature (Elder~\cite{Elder}, Kaplan~\cite{Kaplan},
+the survey~\cite{Sanna}).
+
+\begin{remark}[checks]
+The script \texttt{code/pmone\_check.py} checks Proposition~\ref{prop:mirror} for four bases
+($151{,}808$ entries) and compares the sums of Corollary~\ref{cor:row} with short sums
+computed from the coefficients of $\Phi_{pqrs}$ and $\psi_{pqrs}$, for both signs of $s$
+($768$ sums). For Theorem~\ref{thm:top} it takes all $41$ classes $v$ with $pq\mid r-v$ and
+$2(r-v)\le r+1$ of $19$ triples with $p\in\{3,5,7,11\}$ and finds the entries
+$-1,0,\dots,0,1$. For Theorem~\ref{thm:bc} it finds the stated entries in all $30$ classes of
+(B) and $24$ of (C) of these triples. Last, for the smaller triples and the least primes
+$pqr<s$ in each class and each sign, it computes the short sum of $\Phi_{pqrs}$ and
+$\psi_{pqrs}$ itself: all $82$ are $2$ or $-2$.
+\end{remark}
+
+\begin{remark}[what is left]\label{rem:left-pmone}
+Elder's Conjecture~8 says that no $\Phi_{pqrst}$ is flat. Theorem~\ref{thm:pmone} proves it
+for $t\equiv\pm1\pmod{pqrs}$. For the other classes of $t$ modulo $pqrs$ there is no argument
+here: every step above starts from \eqref{eq:short}, which turns a coefficient of
+$\Phi_{pqrst}$ into a short sum of the base $pqrs$ and needs $t\equiv\pm1\pmod{pqrs}$.
+Section~\ref{sec:open} says what is known there.
+\end{remark}

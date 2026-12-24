@@ -1,0 +1,661 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={No flat cyclotomic polynomial of order five for t congruent to plus or minus one modulo pqrs},
+  pdfauthor={Joris Esch},bookmarksnumbered=true,linktoc=all}
+\pdfstringdefDisableCommands{%
+  \def\pm{\textpm}\def\equiv{ congruent to }\def\pmod#1{ (mod #1)}}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\src}[2]{\href{https://github.com/jorisesch/math/blob/main/#1}{\texttt{#2}}}
+\newcommand{\Q}{lean/Math/NumberTheory/Cyclotomic/Quinary}
+
+% Lean statements are shown as they are in the source.
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb Z}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\lor}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+
+\title{No flat cyclotomic polynomial $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$:\\
+the proof and its Lean code}
+\author{Joris Esch}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Use of AI systems.} The results, proofs and Lean code in this note were found
+and written with the help of AI systems (Anthropic's Claude and OpenAI's Codex), under the
+author's direction.
+
+\begin{abstract}
+Elder conjectured that every cyclotomic polynomial of order five has
+a coefficient of absolute value at least two. We prove this for all primes
+$3\le p<q<r<s$ and every prime $t\equiv\pm1\pmod{pqrs}$. Elder's Theorem~50
+assumed in addition that $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$.
+We remove both restrictions. When $\Phi_{pqrs}$ is not flat the statement is
+immediate, so the new case is a flat $\Phi_{pqrs}$ outside Elder's family. None
+is known, and the proof does not need to know whether one exists.
+
+The key is to stop a convolution before its terms cancel. For each base $pqrs$
+we find a partial sum of magnitude at least two. It occurs as a coefficient
+of $\Phi_{pqrst}$ for every allowed $t$, up to sign. In the final cases we
+compute the sum by combining entries in one row of an array determined by
+$p,q,r$. The residue of $s$ determines their spacing. We give a worked
+example and trace the proof to its formalization in Lean~4 with Mathlib,
+which uses only the standard axioms.
+\end{abstract}
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{2pt}\@dottedtocline{1}{0pt}{1.8em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{The theorem}\label{sec:intro}
+
+Write $\Phi_n$ for the $n$th cyclotomic polynomial and $a_n(i)$ for its coefficient at $x^i$.
+The \emph{order} of $\Phi_n$ is the number of distinct odd primes that divide $n$, and
+$\Phi_n$ is \emph{flat} when $|a_n(i)|\le1$ for all $i$. Every $\Phi_n$ of order at most two is
+flat. Many of order three are flat. Kaplan \cite{Kaplan} found the first flat ones of order
+four, and Elder \cite{Elder} proved that $\Phi_{pqrs}$ is flat when $q\equiv-1\pmod p$,
+$r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. No flat polynomial of order five is known,
+and Elder's Conjecture~8 says that there is none.
+
+\begin{theorem}[Lean: \src{\Q/PmOne.lean}{Quinary.exists\_coeff\_two\_of\_pm\_one}, \texttt{Column.not\_flat\_five}]\label{thm:pmone}
+Let $3\le p<q<r<s$ be primes and $t$ a prime with $t\equiv\pm1\pmod{pqrs}$. Then
+$\Phi_{pqrst}$ has a coefficient of absolute value at least $2$.
+\end{theorem}
+
+The theorem covers two of the $\varphi(pqrs)$ invertible classes modulo $pqrs$.
+The first four primes are arbitrary. The congruence gives $t\ge pqrs-1>s$,
+so $t$ is automatically the largest prime.
+
+\paragraph{Scope.} Elder's Theorem~50 \cite{Elder} proves this conclusion when
+$r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. In particular it rules out
+extending the flat family above by another prime in a class of $\pm1$.
+For a prime $t\equiv\pm1\pmod{pqrs}$ every coefficient of $\Phi_{pqrs}$ occurs,
+up to sign, as a coefficient of $\Phi_{pqrst}$: this is the first step of
+Elder's proof (his Proposition~28, for every base) and the case $c=1$ of
+\eqref{eq:short}. So the theorem is immediate when $\Phi_{pqrs}$ is not flat,
+and Elder's theorem settles the flat polynomials of his Theorem~47. What the
+theorem adds is a flat $\Phi_{pqrs}$ outside that family. No such polynomial is
+known, and Elder's Conjecture~6 says that there is none; if that conjecture is
+true, the theorem covers the same primes as Elder's Theorem~50 with this
+observation. The theorem does not depend on the conjecture, and its proof does
+not decide which $\Phi_{pqrs}$ are flat: it uses sums with more than one
+term, which are coefficients of $\Phi_{pqrst}$ and need not be coefficients of
+$\Phi_{pqrs}$.
+Arnold and Monagan found no flat $\Phi_n$ of order five with $n<10^8$
+(see \cite{Elder}). We did not find the unrestricted statement for the first
+four primes in \cite{Elder,Kaplan,Sanna}. The general conjecture remains open
+for other classes of $t$ (Section~\ref{sec:open}).
+
+\paragraph{Contributions.} The unpublished OpenAI notes cited below grew out
+of the author's work with Codex. They supplied the two coefficients used at
+four primes (Section~\ref{sec:eldersix}), the prefix products used in
+Sections~\ref{sec:transfer} and~\ref{sec:smallfour}, and, for $p\ge5$, some of
+the rows in Sections~\ref{sec:reflect}--\ref{sec:pmone}. The individual sections
+give the precise scope of those arguments. The case $p=3$, several general
+lemmas and the Lean formalization are part of the present work.
+
+\paragraph{What the proof must explain.}
+A flat parent may contain two adjacent coefficients equal to $1$.
+In the two classes of the theorem their sum, up to sign, occurs as one
+coefficient of the five-prime polynomial. This settles some bases at once.
+The hard part is to find a different sum when no such pair is available.
+The choice of the sum depends on $p,q,r,s$, but the same choice works
+for both signs and for all primes $t$ in those classes.
+
+\paragraph{Reading guide.} Start with the two adjacent coefficients on
+page~\pageref{ex:adjacent}. Section~\ref{sec:outline} explains why the general
+proof needs longer sums and Table~\ref{tab:cases} lists the cases.
+Section~\ref{sec:lean} connects each step to its Lean declaration.
+Sections~\ref{sec:sone}--\ref{sec:pmone} give the proof. The numerical checks
+in Section~\ref{sec:checks} illustrate the arguments.
+A short version of ten pages, with the statement, the three tools and the
+steps of the proof in logical order, is
+\src{notes/quinary-pm-one/quinary-pm-one-short.pdf}{quinary-pm-one-short.pdf}
+in the same folder.
+
+\clearpage
+
+\section{How a short sum becomes a coefficient}\label{sec:setup}
+
+For this section let $m\ge2$ be any base. Its inverse cyclotomic polynomial
+$\psi_m$ has degree $E=m-\varphi(m)$ and constant term $-1$. The identity
+\[
+     \Phi_m(x)\,\psi_m(x)=x^m-1
+\]
+says that the coefficient at every degree strictly between $0$ and $m$ is
+zero. How large can a partial sum be before the terms cancel?
+
+\paragraph{Where to stop.}
+Write $\psi_m(i)$ for the coefficient of $x^i$ in $\psi_m$. Take both
+coefficient sequences to be zero outside their degree ranges. For $k\ge0$
+and $c\ge1$ put
+\[
+ S_m(k,c)=\sum_{n=0}^{c-1}\psi_m(n)\,a_m(k+c-n).
+\]
+This is the first $c$ terms of the convolution at degree $k+c$, starting
+with the constant term of $\psi_m$. For example,
+\[
+ S_m(2,3)=\psi_m(0)a_m(5)+\psi_m(1)a_m(4)+\psi_m(2)a_m(3).
+\]
+For $m>5$ the other three terms add to $-S_m(2,3)$.
+
+\paragraph{Where the sum occurs.}
+For a prime $t\nmid m$, the identities
+$\Phi_{mt}(x)=\Phi_m(x^t)/\Phi_m(x)$ and $1/\Phi_m=-\psi_m/(1-x^m)$
+give the class formula (\src{\Q/Basic.lean}{Quinary.class\_formula})
+\begin{equation}\label{eq:class}
+ a_{mt}(tk+b)=-\sum_{j=0}^k a_m(j)\,\psi_m\bigl((t(k-j)+b)\bmod m\bigr),
+ \qquad 0\le b<t .
+\end{equation}
+The denominator $1-x^m$ repeats a block of $m$ coefficients. Advancing by
+$t$ moves one place forward in that block when $t\equiv1\pmod m$ and one
+place backward when $t\equiv-1\pmod m$. In these two cases we get
+\begin{equation}\label{eq:short}
+\begin{aligned}
+ a_{mt}(tk+c)&= S_m(k,c) &&(t\equiv 1\pmod m,\ 0<c<t,\ c\le m),\\
+ a_{mt}(tk+E-c)&=-S_m(k,c) &&(t\equiv-1\pmod m,\ 0<c\le E).
+\end{aligned}
+\end{equation}
+
+\paragraph{Why the signs differ.}
+Set $y=k+c$. Reduce $\Phi_m\psi_m=x^m-1$ modulo $x^m-1$ and read the
+coefficient in residue $y$. Splitting at $j=k$ gives
+\[
+ 0=\underbrace{\sum_{j=0}^{k}a_m(j)\psi_m((y-j)\bmod m)}_{\text{terms with }j\le k}
+   +\underbrace{\sum_{j=k+1}^{y}a_m(j)\psi_m(y-j)}_{S_m(k,c)} .
+\]
+Indeed $0\le y-j<c\le m$ in the second sum. When $y<j\le\varphi(m)$
+the residue $m+y-j$ exceeds $E$, so the omitted terms vanish.
+For $t\equiv1$, equation~\eqref{eq:class} with $b=c$ gives the negative of
+the first sum. For $t\equiv-1$ take $b=E-c$ and use
+$\psi_m((E-i)\bmod m)=-\psi_m(i\bmod m)$, which follows from reciprocity
+of $\Phi_m$ and the zero padding. This reverses the sign
+(\src{\Q/Basic.lean}{coeff\_mod\_one} and \texttt{coeff\_mod\_neg\_one}).
+
+\clearpage
+\subsection*{Two adjacent coefficients in a flat parent}\label{ex:adjacent}
+
+From here on let $m=pqr$ and $M=ms$. We call $\Phi_M$ the parent of
+$\Phi_{Mt}$. Since $\deg\psi_M=M-\varphi(M)\ge M/p>s$, both lines of
+\eqref{eq:short} apply to the base $M$ whenever $1\le c\le s$.
+\emph{For each base we need just one pair $k,c$ in this range with
+$|S_M(k,c)|\ge2$.} That pair works for every allowed $t$
+(\src{\Q/Setup.lean}{Quinary.Base.lift}).
+
+For a prime $s\nmid m$ we have
+\[
+ \psi_{ms}(x)=\Phi_m(x)\psi_m(x^s),\qquad
+ \Phi_{ms}(x)=\Phi_m(x^s)/\Phi_m(x).
+\]
+Below degree $s$ these give $\psi_{ms}(i)=-a_m(i)$ and
+$a_{ms}(i)=-\psi_m(i\bmod m)$. In particular $a_m(0)=a_m(1)=1$
+for three odd primes, so
+\[
+ \boxed{S_M(k,2)=-a_M(k+1)-a_M(k+2).}
+\]
+Two adjacent $+1$ coefficients are compatible with flatness of the parent.
+They force a coefficient of magnitude two in the five-prime polynomial.
+
+\paragraph{Example.}
+Take $(p,q,r,s)=(5,19,191,108\,869)$. Here $q=4p-1$, $r=2pq+1$ and
+$s=6m-1$, so $\Phi_M$ is flat by Elder's Theorem~47 \cite{Elder}.
+To find the two entries it suffices to compute through degree $20$ in
+$\Phi_{95}$. Write $b_j=a_{95}(j)$. Since
+\[
+ \Phi_{95}(x)\equiv(1-x)(1+x^5+x^{10}+x^{15}+x^{20}+x^{19})
+       \pmod{x^{21}},
+\]
+we have $(b_{18},b_{19},b_{20})=(0,1,0)$. Below $r$, $\psi_m(i)=-b_i$.
+Apply \eqref{eq:class} to the base $m$ with new prime $s\equiv-1\pmod m$
+and block index $1$. This gives the two rows
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$u$ & $b_{u-1}$ & $b_u$ & $a_M(s+u)=b_{u-1}+b_u$\\
+\midrule
+19 & 0 & 1 & 1\\
+20 & 1 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $k=s+18=108\,887$ gives $S_M(k,2)=-2$. For example,
+$M=1\,975\,428\,005$ and $t=8M+1=15\,803\,424\,041$ is prime. Hence
+\[
+ a_{Mt}(108\,887\,t+2)=-2 .
+\]
+For any prime $t\equiv-1\pmod M$ the same pair gives $+2$ at
+$108\,887\,t+\deg\psi_M-2$. Section~\ref{sec:sone} treats the entire
+family $s\equiv\pm1\pmod m$.
+
+\paragraph{Notation for the proof.}
+Write $n=pq$, $g=(p-1)(q-1)$, $b_j=a_{pq}(j)$ and $R=r\bmod pq$.
+For $0\le J<pq$,
+$\psi_{pq}(J)=[q\le J<q+p]-[J<p]$, where brackets denote indicators.
+Thus $\psi_m(x)=\Phi_{pq}(x)\psi_{pq}(x^r)$ consists of $2p$ signed copies of
+$\Phi_{pq}$ at the \emph{centers} $\alpha r$. When $r\equiv\pm1\pmod{pq}$
+we denote its sign by $\varepsilon$. Section~\ref{sec:lean} lists the notation
+alongside the Lean names.
+
+\clearpage
+
+\section{Outline of the proof}\label{sec:outline}
+
+Equation~\eqref{eq:short} reduces the problem to the four-prime base $M=pqrs$. The question is where to find
+a short sum of magnitude at least two.
+
+\paragraph{1. Transfer a sum from three primes.}
+For $m=pqr$ and $k+c<\min(s,m)$ the two coefficient sequences switch
+roles below $s$. Taking the complementary part of the convolution gives
+\[
+ S_{ms}(k,c)=-S_m(c-1,k+1)
+ \qquad\text{(Proposition~\ref{prop:dual}).}
+\]
+Thus one witness at degree $y<m$ works for every $s>y$, in any residue
+class. When $r\not\equiv\pm1\pmod{pq}$, Section~\ref{sec:eldersix}
+finds a witness at $r$ or $pr$. When $r\equiv\pm1\pmod{pq}$ and
+$q\not\equiv-1\pmod p$, Section~\ref{sec:fortyseven} finds one below $pr+pq$.
+
+\paragraph{2. Handle small $s$ directly.}
+When $s<pr$ a witness at $pr$ is out of reach of this transfer.
+Through degree $pr$ we can instead write
+\[
+ \Phi_{pqrs}(x)\equiv\Phi_{pq}(x)
+ \sum_{0\le\alpha,\beta<p}x^{\alpha r+\beta s}\pmod{x^{pr+1}}.
+\]
+For $p\ge5$ flatness forces a monotonicity inequality that the positions
+$\alpha r+\beta s$ violate (Section~\ref{sec:smallfour}). For $p=3$ the
+argument compares degrees $2r$ and $3r$ (Section~\ref{sec:smallthree}).
+
+\paragraph{3. Combine entries in one row.}
+When $r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$, the transfer alone
+cannot work. Every $S_m(k,c)$ with $1\le c\le m$ has magnitude at most one
+by \eqref{eq:short} applied to a prime $s'\equiv1\pmod m$ and Elder's
+Theorem~47. To see how $s$ changes the sum, form the array
+\[
+ Q_c(Y)=\sum_{i=0}^{c-1}a_m(i)\,\psi_m((Y-i)\bmod m).
+\]
+The row records how many terms we keep. Columns are residues modulo $m$.
+Let $1\le c\le\min(s,\varphi(m))$, $1\le k<pr$ and $0\le y_0<s$.
+Proposition~\ref{prop:multi} rewrites a sum ending at $ks+y_0$ as
+\[
+ S_M(ks+y_0-c,c)=\sum_{j=0}^{k}a_m(j)\,Q_c\bigl(y_0+(k-j)s\bigr).
+\]
+Successive columns are spaced by $s\bmod m$. For $k=1$ both weights
+are $1$. Flatness would therefore require
+\[
+ |Q_c(y_0)+Q_c(y_0+s)|\le1.
+\]
+At $y_0=0$, since $Q_c(0)=-1$, this forces $Q_c(s)\ge0$.
+A negative entry in that column suffices. If none occurs, we can vary
+$y_0$ or use more columns. For $s\equiv\pm z\pmod m$, $0<z<s$,
+$\varphi(m)<s$ and $(k+1)z<m$, the half turn of the array gives the
+same bound for $\sum_{j=0}^k a_m(j)Q_c(jz)$ for either sign
+(Corollary~\ref{cor:row}).
+
+\paragraph{The example in this array.}
+For the primes on page~\pageref{ex:adjacent}, take $k=1$, $c=2$ and $y_0=20$.
+Since $s\equiv-1\pmod m$, the columns are $20$ and $19$.
+In this range $Q_2(Y)=-b_Y-b_{Y-1}$, so
+\[
+ S_M(s+18,2)=Q_2(20)+Q_2(19)=-(0+1)-(1+0)=-2.
+\]
+The two descriptions pick out exactly the same coefficient.
+
+\clearpage
+\subsection*{How the cases fit together}
+Table~\ref{tab:cases} tracks what survives each step.
+Figure~\ref{fig:coverage} shows the remaining range before the final three families.
+
+\begin{table}[!ht]
+\renewcommand{\arraystretch}{1.16}
+\centering\small
+\begin{tabular}{@{}rp{0.36\textwidth}p{0.30\textwidth}ll@{}}
+\toprule
+ & case removed & how & Sec. & Thm.\\
+\midrule
+1 & $s\equiv\pm1\pmod{pqr}$ & explicit short sums near $q$ and near $s+r$
+  & \ref{sec:sone} & \ref{thm:sone}\\
+2 & $r\not\equiv\pm1\pmod{pq}$ and $pr<s$; also $q<r\bmod pq<pq-q$, every $s$
+  & four primes: two coefficients of each row; then duality
+  & \ref{sec:eldersix}, \ref{sec:transfer} & \ref{thm:eldersix}, \ref{thm:transfer}\\
+3 & $s<pr$ & the base is explicit through degree $pr$; a monotonicity inequality
+  & \ref{sec:smallfour}, \ref{sec:smallthree} & \ref{thm:smallfour}, \ref{thm:smallthree}\\
+4 & $r\equiv\pm1\pmod{pq}$, $q\not\equiv-1\pmod p$, $pr+pq\le s$
+  & a short sum of the base $pqr$ that ends just above $pr$; duality
+  & \ref{sec:fortyseven} & \ref{cor:fortyseven-five}\\
+5 & $pr<s<qr$ & the column of $s$ at the first $p$ centers
+  & \ref{sec:strip}, \ref{sec:column} & \ref{thm:strip}, \ref{thm:wide}\\
+6 & $qr<s<(p-1)qr$ & two groups of $p$ centers with opposite signs
+  & \ref{sec:groups} & \ref{thm:mid}\\
+7 & $(p-1)r\le s\bmod pqr\le pqr-(p-1)r$, every $s$
+  & the column of $s\bmod pqr$; a column near $pqr$ mirrors one near $0$
+  & \ref{sec:reflect} & \ref{thm:far}\\
+8 & $s$ within $(p-1)r$ of a multiple of $pqr$, outside three families (A), (B), (C) of
+  classes & sums of two shifted entries; a chain of inequalities & \ref{sec:chain}
+  & \ref{thm:last}\\
+9 & family (A), except a top slice and a few single classes & sums of $k+1\le p$ shifted
+  entries
+  & \ref{sec:tall} & \ref{thm:tall}, \ref{thm:cross}\\
+10 & the rest of (A) & half turn; $q+1$ shifted entries & \ref{sec:pmone}
+  & \ref{thm:top}\\
+11 & families (B) and (C) & two entries in row $2$ for $5\le p$; three other rows for $p=3$
+  & \ref{sec:pmone} & \ref{thm:bc}\\
+\bottomrule
+\end{tabular}
+\caption{Each line excludes the indicated case under the hypotheses of Theorem~\ref{thm:pmone}. After line 4 a flat $\Phi_{pqrst}$ has $pr<s$,
+$r\equiv\pm1\pmod{pq}$, and $q\equiv-1\pmod p$ or $s<pr+pq$. After line 7 it has
+$r\equiv\pm1\pmod{pq}$, $q\equiv-1\pmod p$ and $|s-k\,pqr|<(p-1)r$ for some $1\le k$. The
+remaining families are (A) $s\equiv\pm(hr+v)$ with $v\equiv r\pmod{pq}$, (B) $r\equiv-1\pmod{pq}$ and
+$s\equiv\pm(jr-1)$, and (C) $r\equiv-1\pmod{pq}$ and $s\equiv\pm v$ with $v<q$,
+$v\equiv1\pmod p$. Congruences on $s$ are modulo $pqr$, with parameter ranges in
+Theorem~\ref{thm:last} and Corollary~\ref{cor:covered-top}.}\label{tab:cases}
+\end{table}
+
+\paragraph{Reading the last two lines.}
+The entries can be evaluated using representability by $p$ and $q$
+(Section~\ref{sec:eldersix}). One difficult part of (A) uses $k=q$.
+The weights are $1$ for $0\le j<p$, zero for $p\le j<q$ and $-1$ for
+$j=q$. In the row of Theorem~\ref{thm:top}, the columns $0,v,\ldots,(p-1)v$
+hold $-1,0,\ldots,0$, and the column $qv$ holds $1$. Their weighted
+sum is $-1-1=-2$. For (B) and (C) with $p\ge5$, just two entries
+of row $2$ suffice. Both equal $-1$. Section~\ref{sec:pmone} handles
+$p=3$ separately.
+
+\clearpage
+\section{The Lean code}\label{sec:lean}
+
+The proof is formalised in Lean~4 with Mathlib, in the repository
+\href{https://github.com/jorisesch/math}{\texttt{github.com/jorisesch/math}}, in the folder
+\src{\Q}{Quinary} under \texttt{lean/Math/NumberTheory/Cyclotomic}. The final statement, in
+\src{\Q/PmOne.lean}{PmOne.lean}, is (line breaks adjusted):
+\begin{verbatim}
+theorem Quinary.exists_coeff_two_of_pm_one {p q r s t : ℕ}
+    (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (ht : t.Prime)
+    (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r) (hrs : r < s)
+    (ht1 : t % (p * q * r * s) = 1 ∨ t % (p * q * r * s) = p * q * r * s - 1) :
+    ∃ N, 2 ≤ |(cyclotomic (p * q * r * s * t) ℤ).coeff N|
+\end{verbatim}
+Here \texttt{cyclotomic n ℤ} is Mathlib's cyclotomic polynomial with integer coefficients,
+\texttt{.coeff N} is its coefficient at $x^N$, and \texttt{\%} is the remainder, so the
+hypothesis \texttt{ht1} says $t\equiv1$ or $t\equiv-1\pmod{pqrs}$. Nothing else is assumed.
+
+\paragraph{What has to be trusted.} To accept the theorem one has to read this statement and
+trust the Lean kernel and Mathlib's definitions of \texttt{Nat.Prime} and
+\texttt{Polynomial.cyclotomic}. None of the proof has to be read. The proof has no
+\texttt{sorry} and no \texttt{native\_decide}, and it depends only on the three standard
+axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{How to check it.} With \href{https://github.com/leanprover/elan}{elan} installed, run the following commands.
+\begin{verbatim}
+cd lean
+lake exe cache get      # prebuilt Mathlib
+lake build Math         # compiles every proof in the repository
+\end{verbatim}
+The Lean version (\texttt{v4.38.0-rc1}) and the Mathlib commit are pinned in the files
+\texttt{lean-toolchain} and \texttt{lake-manifest.json} of that folder. To see the axioms,
+compile a file with the two lines
+\begin{verbatim}
+import Math
+#print axioms Quinary.exists_coeff_two_of_pm_one
+\end{verbatim}
+GitHub also checks pull requests and pushes to the main branch
+(\src{.github/workflows/lean.yml}{.github/workflows/lean.yml}).
+
+\paragraph{Size and layout.} The theorem imports $30$ files of the folder, about $11{,}600$
+lines, and through them $8$ older files of the repository, from which it uses a few general
+lemmas (on $x^n-1$ and on the symmetry of $\Phi_n$). Each file opens with a comment that states
+its results in the notation of this note. Table~\ref{tab:files} lists the files in the order
+of the proof.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}r>{\raggedright\arraybackslash}p{0.40\textwidth}l@{}}
+\toprule
+files & lines & content & Sec.\\
+\midrule
+\texttt{Basic}, \texttt{Low}, \texttt{Setup} & 704 & $\psi_m$, the class formula, short
+  sums in the classes $\pm1$; small coefficients; the hypotheses \texttt{Base} and the lift
+  to $t$ & \ref{sec:setup}\\
+\texttt{Witness}, \texttt{Special}, \texttt{Exceptional}, \texttt{Main} & 1075 &
+  the class $s\equiv\pm1\pmod{pqr}$ & \ref{sec:sone}\\
+\texttt{ElderSix} & 1059 & four primes: $s\equiv\pm1$ and flat force $r\equiv\pm1$
+  & \ref{sec:eldersix}\\
+\texttt{Transfer} & 208 & duality of short sums & \ref{sec:transfer}\\
+\texttt{Ancestors}, \texttt{SmallFour}, \texttt{SmallFourTails}, \texttt{SmallFourFirst},
+  \texttt{SmallFourMono}, \texttt{SmallFourPairs}, \texttt{SmallFourFinal} & 2707 &
+  $s<pr$ for $5\le p$; the tails $W_z(d)$ and $\Lambda$ & \ref{sec:smallfour}\\
+\texttt{SmallFourThree} & 261 & $s<pr$ for $p=3$ & \ref{sec:smallthree}\\
+\texttt{FortySeven} & 517 & $q\equiv-1\pmod p$ is necessary & \ref{sec:fortyseven}\\
+\texttt{Strip}, \texttt{Column} & 992 & $pr<s<qr$; the entries $K(x,c)$ and the columns
+  & \ref{sec:strip}, \ref{sec:column}\\
+\texttt{Groups} & 461 & $qr<s<(p-1)qr$ & \ref{sec:groups}\\
+\texttt{Reflect} & 445 & every $s$ away from the multiples of $pqr$ & \ref{sec:reflect}\\
+\texttt{Pair}, \texttt{Chain} & 1179 & pairs of entries; all but three families
+  & \ref{sec:chain}\\
+\texttt{Multi}, \texttt{Tall}, \texttt{Cross} & 970 & the array $Q_c(Y)$, several shifted
+  entries; family (A) below the top slice & \ref{sec:tall}\\
+\texttt{Mirror}, \texttt{Top}, \texttt{PmOne} & 987 & half turn; the top slice; families
+  (B), (C); the final theorem & \ref{sec:pmone}\\
+\bottomrule
+\end{tabular}
+\caption{The Lean files behind Theorem~\ref{thm:pmone}, all in the folder
+\texttt{Quinary}.}\label{tab:files}
+\end{table}
+
+\paragraph{How the cases are put together.} The hypotheses on $p,q,r,s$ are bundled in the
+structure \texttt{Quinary.Base p q r s} (four primes, $3\le p<q<r<s$). Each case of
+Table~\ref{tab:cases} is a theorem that produces a coefficient, for example
+\texttt{Column.exists\_coeff\_two\_of\_far}. The cases are joined by a chain of lemmas of the
+form ``if $\Phi_{pqrst}$ is flat and $t\equiv\pm1$, then \dots'', each of which calls the one
+before it and narrows the conclusion. The table following Table~\ref{tab:files}
+gives the chain.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean lemma & a flat $\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$ has\\
+\midrule
+\texttt{Transfer.r\_gt\_of\_flat} & $(p-1)q<r$, so $g<r$\\
+\texttt{FortySeven.of\_flat\_five} & $pr<s$, $r\equiv\pm1\pmod{pq}$, and $q\equiv-1\pmod p$ or
+  $s<pr+pq$\\
+\texttt{Strip.of\_flat\_five'} & $(p+1)r<s$, $r\equiv\pm1$, $q\equiv-1$\\
+\texttt{Column.of\_flat\_five} & $qr<s$, and the same\\
+\texttt{Column.of\_flat\_five\_mid} & $(p-1)qr<s$, and the same\\
+\texttt{Column.of\_flat\_five\_near} & $s$ within $(p-1)r$ of a multiple of $pqr$, and the
+  same\\
+\texttt{Column.of\_flat\_five\_last} & $s$ in family (A), (B) or (C)\\
+\texttt{Column.of\_flat\_five\_tall} & the same with $h=0$ in family (A)\\
+\texttt{Column.of\_flat\_five\_cross} & the same with (A) cut to a top slice and single
+  classes\\
+\texttt{Column.of\_flat\_five\_top} & $r\equiv-1\pmod{pq}$ and $s$ in family (B) or (C)\\
+\texttt{Column.not\_flat\_five} & a contradiction\\
+\bottomrule
+\end{tabular}
+\end{center}
+Most of these also come as a statement without the word flat, ``either $\Phi_{pqrst}$ has a
+coefficient of absolute value at least $2$, or \dots'' (\texttt{Strip.covered},
+\texttt{Column.covered}, \texttt{covered\_mid}, \texttt{covered\_near},
+\texttt{covered\_last}, \texttt{covered\_tall}, \texttt{covered\_cross},
+\texttt{covered\_top}); these are the coverage corollaries of the sections.
+
+\clearpage
+\begin{center}
+\textbf{Notation and Lean names}\par\smallskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+this note & Lean & defined in\\
+\midrule
+$a_m(i)$ & \texttt{(cyclotomic m ℤ).coeff i} & Mathlib\\
+$\psi_m$ & \texttt{Quinary.psi m} & \texttt{Basic}\\
+$S_m(k,c)$ & written out as a sum over \texttt{range c} & \\
+$b_j$, $V(N)$ & \texttt{ElderSix.b p q j}, \texttt{ElderSix.V p q N} & \texttt{ElderSix}\\
+$\kappa(z,j)$, $W_z(d)$ & \texttt{ElderSix.κ p q z j}, \texttt{ElderSix.W p q z d}
+  & \texttt{ElderSix}\\
+$W_z(d)$ as a tail, for every $z$ & \texttt{SmallFour.Wt p q z d} & \texttt{SmallFour}\\
+$\lambda(z)$ & \texttt{SmallFour.lam p q z} & \texttt{SmallFourTails}\\
+$K(x,c)$ & \texttt{Strip.K p q r x c} & \texttt{Strip}\\
+$T(\alpha)$ & \texttt{Column.Tc p q r z α} & \texttt{Groups}\\
+$Q_c(Y)$ & \texttt{Column.Qc m c Y} & \texttt{Multi}\\
+$d(e)$ & \texttt{Column.dR p q r e} & \texttt{Multi}\\
+$3\le p<q<r<s$ primes & \texttt{Quinary.Base p q r s} & \texttt{Setup}\\
+$t\equiv-1\pmod{pqrs}$ & \texttt{t \% (p * q * r * s) = p * q * r * s - 1} & \\
+$\Phi_n$ flat & \texttt{∀ N, |(cyclotomic n ℤ).coeff N| ≤ 1} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+All names are in the namespace \texttt{Quinary}. A column $R_y(c)$ is written in Lean as the
+sum that defines it, or as \texttt{Qc m c y} when $c\le y+1$ (\texttt{Column.Qc\_eq}).
+
+\paragraph{How the Lean proofs differ from the text.} Indices are natural numbers, so a
+difference such as $x+1-d$ is truncated at $0$ and each use carries a proof that it is not.
+Congruences are equations between remainders. Most of the arithmetic of indices is done by
+the decision procedure \texttt{omega}, which does not multiply variables; products such as
+$pr$ are therefore given to it as explicit facts. Where the text treats $r\equiv1$ and $r\equiv-1\pmod{pq}$
+together, Lean often has two lemmas (for example \texttt{Column.classes\_pos} and
+\texttt{classes\_neg}). The statements are otherwise the same as here. Every theorem and
+proposition below names its Lean declaration; the few sentences that rest on a result that
+is not in Lean, such as the flatness half of Elder's Theorem~47, say so.
+
+\input{sone}
+\input{eldersix}
+\input{transfer}
+\input{smallfour}
+\input{fortyseven}
+\input{smallthree}
+\input{strip}
+\input{column}
+\input{groups}
+\input{reflect}
+\input{chain}
+\input{tall}
+\input{pmone}
+
+\section{Numerical checks}\label{sec:checks}
+
+\paragraph{A direct check of both signs.}
+The script \src{notes/quinary-pm-one/code/adjacent_check.py}{code/adjacent\_check.py}
+computes the parent through degree $s+20$ by the divisor product.
+It then evaluates \eqref{eq:class} directly at $k=s+18$. It needs only the
+sampled entries of $-\psi_M(x)=\Phi_m(x)(-\psi_m(x^s))$. In this example
+$\varphi(m)<s$, so the shifted copies of $\Phi_m$ do not overlap.
+One division with remainder by $s$ identifies the block and the offset
+of each sampled entry.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Prime $t$ & Degree in $\Phi_{Mt}$ & Coefficient\\
+\midrule
+$8M+1$ & $1\,720\,787\,433\,552\,369$ & $-2$\\
+$6M-1$ & $1\,290\,591\,061\,087\,486$ & $+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python3 code/adjacent\_check.py} from the note directory.
+Both rows use the same two parent coefficients on page~\pageref{ex:adjacent}.
+
+\paragraph{Checks for the general argument.}
+The scripts in \src{notes/quinary-pm-one/code}{code/} use exact integer arithmetic.
+They compare the intermediate formulas with coefficients computed directly for
+selected bases with $p\in\{3,5,7,11\}$ and test the stated witnesses.
+Each section describes the scope of its checks. The proof of
+Theorem~\ref{thm:pmone} is independent of these tests.
+
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+section & script & section & script\\
+\midrule
+\ref{sec:eldersix} & \texttt{elder\_six\_check.py} & \ref{sec:column} & \texttt{column\_check.py}\\
+\ref{sec:transfer} & \texttt{transfer\_check.py} & \ref{sec:groups} & \texttt{groups\_check.py}\\
+\ref{sec:smallfour} & \texttt{small\_four\_check.py} & \ref{sec:reflect} & \texttt{reflect\_check.py}\\
+\ref{sec:fortyseven} & \texttt{forty\_seven\_check.py} & \ref{sec:chain} & \texttt{chain\_check.py}\\
+\ref{sec:smallthree} & \texttt{small\_three\_check.py} & \ref{sec:tall} & \texttt{multi\_check.py}\\
+\ref{sec:strip} & \texttt{strip\_check.py} & \ref{sec:pmone} & \texttt{pmone\_check.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The witnesses of Section~\ref{sec:sone} were compared with directly computed coefficients on
+the bases listed in \cite{QNF}.
+
+\clearpage
+\section{What is open}\label{sec:open}
+
+\paragraph{Other classes of the fifth prime.}
+Let $M=pqrs$, $u=t\bmod M$ and $t>M$. In each block $tk+b$ the
+offset $0\le b<t$ runs through all residues modulo $M$. Consequently
+\eqref{eq:class} makes flatness equivalent to
+\[
+ \left|\sum_{j=0}^k a_M(j)\,\psi_M((Y-ju)\bmod M)\right|\le1
+ \quad(0\le k<\varphi(M),\ 0\le Y<M).
+\]
+For $u=\pm1$ the consecutive indices give the complementary sums of
+Section~\ref{sec:setup}. For other units the step is $u$, and the same
+argument no longer identifies the missing terms with a consecutive
+prefix. For $t<M$ a block samples only $t$ offsets, so one must also
+check that a proposed witness occurs at an available offset.
+
+Some classes admit other arguments. For $t\equiv\pm2\pmod M$,
+$q\not\equiv1\pmod p$ and $r>2q+p$, see
+\src{\Q/FiveClassTwo.lean}{FiveClassTwo.lean}.
+More generally, for $t>M$ and $\ell\in\{2,3\}$ with $\ell\nmid M$,
+non-flatness of $\Phi_{M\ell}$ implies non-flatness of $\Phi_{Mt}$
+when $t\equiv\pm\ell\pmod M$
+(\src{\Q/KaplanReflect.lean}{KaplanReflect.not\_flat\_of\_class\_pm}).
+For $\ell=2$ this leaves the flat parents, since $\Phi_{2M}(x)=\Phi_M(-x)$.
+
+There is also a test for any prime $\ell<M$ with $\ell\nmid M$.
+If $\Phi_{pq\ell}$ has a coefficient of absolute value at least two
+in degree strictly below $r$, then $\Phi_{Mt}$ is non-flat for every
+prime $t>M$ with $t\equiv\pm\ell\pmod M$
+(\src{\Q/PrimeClass.lean}{PrimeClass.not\_flat\_of\_ternary}).
+A coefficient in degree $r$ or higher does not suffice for this test.
+
+The \src{notes/quinary-inverses/README.md}{inverse-class note} gives paper
+proofs for certain $at\equiv\pm b\pmod M$ under additional hypotheses.
+For bounds on the heights of the two parents see \cite{QNF}.
+Elder's Conjecture~8 remains open in general.
+
+\paragraph{Two further questions.}
+Can a flat $\Phi_{pqrs}$ occur outside $s\equiv\pm1\pmod{pqr}$?
+Section~\ref{sec:eldersix} explains why this is the remaining question in
+Elder's Conjecture~6. Within Theorem~\ref{thm:pmone}, can one find a single
+argument for all classes of $s$ in place of the cases in Table~\ref{tab:cases}?
+
+\begin{thebibliography}{9}
+\bibitem{Elder} S.~Elder, Flat cyclotomic polynomials: a new approach, arXiv:1207.5811 (2012).
+\bibitem{Kaplan} N.~Kaplan, Flat cyclotomic polynomials of order four and higher, Integers 10
+(2010), A30, 357--363.
+\bibitem{Sanna} C.~Sanna, A survey on coefficients of cyclotomic polynomials, arXiv:2111.04034
+(2021).
+\bibitem{Zhang} B.~Zhang, A note on ternary cyclotomic polynomials, Bull. Korean Math. Soc. 51
+(2014), no.~4, 949--955.
+\bibitem{QNF} J.~Esch, Coefficients of cyclotomic polynomials of order five: what is proved,
+checked and open, note, December 2026,
+\src{notes/quinary-not-flat/quinary-not-flat.pdf}{notes/quinary-not-flat}.
+\bibitem{Mom} J.~Esch, Moments of cyclotomic coefficients along a residue class, note,
+December 2026, \src{notes/moments/moments.pdf}{notes/moments}.
+\end{thebibliography}
+
+\end{document}

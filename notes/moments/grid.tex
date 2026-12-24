@@ -54,6 +54,31 @@ $E_k$ at consecutive residues plus one boundary term in $\{-1,0,1\}$. The identi
 every class $u$ and every $k$ for $(p,q)=(3,5),(3,7),(5,7),(5,19),(7,13)$
 (\src{notes/moments/code/grid_check.py}{code/grid\_check.py}).
 
+\begin{corollary}[no boundary term]\label{cor:reflect}
+For $0\le k<\varphi$ and all $x$,
+\[
+ V_k^{(M,u)}(x)=V_{\varphi-1-k}^{(M,u)}\bigl(u\varphi+p+q-1-x\bigr),
+\]
+and exactly one of $k$, $\varphi-1-k$ has $c=0$. Hence for every $f\colon\mathbb Z\to\mathbb Z$
+\[
+ W_f(pq,u)=2\sum_{\substack{0\le k<\varphi\\ c(k)=0}}\ \sum_{x\in\mathbb Z/M}
+ f\Bigl(\sum_{i=0}^{u-1}E_k(x-i)\Bigr).
+\]
+\end{corollary}
+\begin{proof}
+Let $F_k(X)=\sum_xV_k(x)X^x\equiv g(X)A_k(X^u)$. Since $g(X)\Phi_{pq}(X^u)\equiv0$ modulo
+$X^M-1$, $F_k\equiv-g(X)\sum_{k<j\le\varphi}a_M(j)X^{uj}$. By $a_M(j)=a_M(\varphi-j)$ this is
+$-X^{u\varphi}g(X)A_{\varphi-1-k}(X^{-u})$, and $g(X)=-X^{p+q-1}g(X^{-1})$, so
+$F_k(X)\equiv X^{u\varphi+p+q-1}F_{\varphi-1-k}(X^{-1})$. That is the first claim. The second is
+Sylvester's theorem: $\varphi-1=pq-p-q$, and of two integers with sum $pq-p-q$ exactly one is
+$ap+bq$ with $a,b\ge0$. For the formula, the terms with $c(k)=0$ have no boundary term in
+Theorem~\ref{thm:grid}, and the terms with $c(k)=1$ are, by the reflection, the same multiset of
+values as those of $\varphi-1-k$.
+\end{proof}
+
+The reflection and the formula were checked for every class on six pairs
+(\src{notes/moments/code/grid_check.py}{code/grid\_check.py}).
+
 \paragraph{The class $u=2$.} Take representatives $0\le\alpha<q$, $0\le\beta<p$ and write
 $\alpha\bmod2$ for the parity. For $u=2$ the four times of $P=(\alpha,\beta)$ are
 \[
@@ -117,31 +142,43 @@ $t_1'=t_0+\frac{M-1}2$, after the first phase of $P$ ends at $t_0+\frac{M-q}2$; 
 phase of $P$ starts at $t_1\ge\frac{p-1}2q+\frac{M-p}2>\varphi$. No meeting.
 \end{proof}
 
-\paragraph{The boundary term, and the count of coefficients $\pm2$.} The boundary term
-$c(k)g(x-2k-2)$ moves some of these pairs: in every case computed it removes exactly as many
-entries $\pm2$ as it creates, the created ones sitting at the grid points $(\alpha+1,\beta+1)$
-at times shifted by $p\bigl(\frac{q-1}2-\mu\bigr)$. We have not written a proof of this
-matching. With it, Proposition~\ref{prop:main} and Theorem~\ref{thm:affine} give:
-
-\begin{quote}
-\emph{Statement (checked, boundary term not proved).} Let $p<q$ be odd primes with
-$q\equiv-1\pmod p$. The walk $V^{(pq,2)}$ has height $2$ and exactly
-$(p^2-1)(q+1)/(8p)$ entries $\pm2$. Hence for every prime $r\equiv2\pmod{pq}$ the polynomial
-$\Phi_{pqr}$ has height $2$, exactly
+\begin{theorem}[coefficients $\pm2$ for $r\equiv2$]\label{thm:two}
+Let $p<q$ be odd primes with $q\equiv-1\pmod p$. The walk $V^{(pq,2)}$ has height $2$ and
+exactly $(p^2-1)(q+1)/(8p)$ entries $\pm2$. Hence for every prime $r\equiv2\pmod{pq}$ the
+polynomial $\Phi_{pqr}$ has height $2$, exactly
 \[
  \frac{(p^2-1)(q+1)(r-2)}{8p^2q}
 \]
 coefficients equal to $\pm2$, and $\sum a^4-\sum a^2$ is $12$ times that number.
-\end{quote}
+\end{theorem}
+\begin{proof}
+For $u=2$ the sum in Corollary~\ref{cor:reflect} is $E_k(P)+E_k(P')$, of absolute value at most
+$2$ by \eqref{eq:phases}, so the walk has height at most $2$ and its number of entries $\pm2$ is
+twice the number of pairs $(k,P)$ of Proposition~\ref{prop:main} with $c(k)=0$. Fix such a
+point $P=(\alpha,\beta)$ and write $\beta=2b$. Its values of $k$ are $w+i$, $0\le i\le\frac{p-1}2$,
+with $w=t_0+\frac12(M-q-1-p)=a_0p+bq$, $a_0=\frac\alpha2+\frac{q-1-\mu}2$. Since $\mu p-q=1$,
+\[
+ w+i=(a_0+i\mu)\,p+(b-i)\,q,\qquad a_0+i\mu\le q-1-\tfrac\mu2<q .
+\]
+For $i\le b$ this shows $c(w+i)=1$. For $i>b$ any other representation
+$(a_0+i\mu-jq)p+(b-i+jp)q$ with $b-i+jp\ge0$ has $j\ge1$ and a negative first coefficient, so
+$c(w+i)=0$. So $P$ contributes $\frac{p-1}2-b$ pairs with $c(k)=0$. Summing over
+$b=0,\dots,\frac{p-3}2$ gives $\frac{p^2-1}8$, there are $\frac\mu2$ values of $\alpha$, and
+doubling gives $\mu(p^2-1)/8=(p^2-1)(q+1)/(8p)$, which is positive. The statement on
+$\Phi_{pqr}$ follows from Theorem~\ref{thm:affine} and \eqref{eq:class}: the base term is zero
+because $\Phi_{pq}(x^2)/\Phi_{pq}(x)=\Phi_{pq}(-x)$ is flat, each step $r\mapsto r+pq$ adds the
+entries of one walk, and with height $2$ the defect is $12$ times the number of coefficients
+$\pm2$.
+\end{proof}
 
-The base term is zero because $\Phi_{pq}(x^2)/\Phi_{pq}(x)=\Phi_{pq}(-x)$ is flat. The count of
+The count of
 walk entries was checked for all $63$ pairs with $q\equiv-1\pmod p$ and $pq<4000$, and the count
 of coefficients directly on $\Phi_{3\cdot5\cdot17}$, $\Phi_{3\cdot5\cdot47}$ and
 $\Phi_{5\cdot19\cdot97}$ ($2$, $6$ and $12$ coefficients $\pm2$)
 (\src{notes/moments/code/grid_two.py}{code/grid\_two.py}). For the other residues of $q$ modulo
 $p$ the computation shows the same shape: the height is at most $2$ (all $p\le13$), the number
 of entries $\pm2$ is $\alpha\,k+\gamma$ for $q=\rho+pk$ with integers $\alpha,\gamma$ depending
-on $p$ and $\rho$, and it is zero for $\rho=1$. For $p=5$ the values of $(\alpha,\gamma)$ at
+on $p$ and $\rho$, and it is zero for $\rho=1$ (the height bound is proved above for every $q$; the linear shape is observed). For $p=5$ the values of $(\alpha,\gamma)$ at
 $\rho=2,3,4$ are $(5,1),(3,2),(3,3)$; for $p=7$ at $\rho=2,\dots,6$ they are
 $(13,3),(8,2),(11,5),(8,6),(6,6)$. We have no formula for them.
 
@@ -155,7 +192,8 @@ $\Phi_{pqrs}$) there are $4$ generators $1,pq,pr,qr$ for $3$ directions, and the
 switches per residue is no longer bounded: the maximum is $36$ for $M=105$, $88$ for $M=231$,
 $205$ for $M=385$ and $172$ for $M=435$, about $M/4$ on average
 (\src{notes/moments/code/grid_four.py}{code/grid\_four.py}). The values of the analogue of
-$E_k$ reach $35$ to $193$ in these cases while the walk has height $3$ to $5$, so the split into
-a main and a boundary term is no longer useful as it stands. For $n=4$ (the polynomials
-$\Phi_{pqrst}$) there are $8$ generators for $4$ directions. Section~\ref{sec:switches} instead counts
-the intervals of the walk directly at both levels.
+$E_k$ reach $35$ to $193$ in these cases while the walk has height $3$ to $5$, so the method above does not carry over as it stands. For $n=4$ (the polynomials
+$\Phi_{pqrst}$) there are $8$ generators for $4$ directions.
+Section~\ref{sec:switches} counts intervals between changes of the walk for each
+unit residue. Section~\ref{sec:tower} gives exact counts at four and five primes
+in the class of $1$ by a different route.

@@ -1,0 +1,12 @@
+M =    15  units    8  W_2(M,1) =        36  least other W_2 =        72  ratio  2.00  spectral form: relative error 1.5e-15  tau in [2.80, 5.7]
+M =    21  units   12  W_2(M,1) =        56  least other W_2 =       108  ratio  1.93  spectral form: relative error 8.4e-16  tau in [2.23, 5.9]
+M =    35  units   24  W_2(M,1) =       140  least other W_2 =       360  ratio  2.57  spectral form: relative error 2.5e-15  tau in [1.86, 14.1]
+M =   105  units   48  W_2(M,1) =      1160  least other W_2 =      2676  ratio  2.31  spectral form: relative error 9.2e-15  tau in [2.83, 102.9]
+M =   165  units   80  W_2(M,1) =      2592  least other W_2 =      8704  ratio  3.36  spectral form: relative error 2.0e-14  tau in [2.54, 177.8]
+M =   231  units  120  W_2(M,1) =      4544  least other W_2 =     12164  ratio  2.68  spectral form: relative error 1.9e-14  tau in [2.47, 308.3]
+M =   385  units  240  W_2(M,1) =     16632  least other W_2 =     67996  ratio  4.09  spectral form: relative error 3.0e-14  tau in [2.14, 685.7]
+M =   435  units  224  W_2(M,1) =      5280  least other W_2 =     26124  ratio  4.95  spectral form: relative error 4.2e-14  tau in [2.28, 119.0]
+M =   465  units  240  W_2(M,1) =      5688  least other W_2 =     28980  ratio  5.09  spectral form: relative error 3.9e-14  tau in [2.27, 115.1]
+M =  1155  units  480  W_2(M,1) =   1199640  least other W_2 =   1715760  ratio  1.43  spectral form: relative error 1.6e-13  tau in [3.12, 95713.5]
+M =  1365  units  576  W_2(M,1) =    662432  least other W_2 =   3126172  ratio  4.72  spectral form: relative error 3.2e-13  tau in [3.18, 40380.5]
+all checks passed

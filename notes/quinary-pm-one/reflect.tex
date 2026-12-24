@@ -1,0 +1,147 @@
+\section{Five primes: the fourth prime away from the multiples of $pqr$}\label{sec:reflect}
+
+Sections~\ref{sec:strip} to~\ref{sec:groups} took $s<pqr$. Two more steps remove that bound.
+The duality at degree $s$ holds for every prime $s$, with the column of $z=s\bmod pqr$. And
+a column near $pqr$ is the mirror image of a column near $0$. Together with the two column
+theorems this leaves only the $s$ within $(p-1)r$ of a multiple of $pqr$.
+Figure~\ref{fig:coverage} shows the family $t\equiv\pm1\pmod{pqrs}$ after this step.
+
+\begin{theorem}[Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Reflect.lean}{Quinary.Column.exists\_coeff\_two\_of\_far}]\label{thm:far}
+Let $3\le p<q<r<s$ be primes with
+\[
+  (p-1)r\;\le\;s\bmod pqr\;\le\;pqr-(p-1)r,
+\]
+and let $t$ be a prime with $t\equiv\pm1\pmod{pqrs}$. Then $\Phi_{pqrst}$ has a coefficient
+of absolute value at least $2$.
+\end{theorem}
+
+There is no condition on $q$ or $r$, and $s$ may be larger than $pqr$. For $s<pqr$ this
+contains Theorem~\ref{thm:mid}.
+
+\begin{corollary}[coverage; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Reflect.lean}{Column.covered\_near}, \texttt{Column.of\_flat\_five\_near}]\label{cor:covered-near}
+Let $3\le p<q<r<s$ be primes and $t\equiv\pm1\pmod{pqrs}$ a prime. Then either $\Phi_{pqrst}$
+has a coefficient of absolute value at least $2$, or
+\[
+  |s-k\,pqr|<(p-1)r\ \text{ for some }1\le k,\qquad r\equiv\pm1\pmod{pq},\qquad
+  q\equiv-1\pmod p .
+\]
+\end{corollary}
+
+Of the $\varphi(pqr)=(p-1)(q-1)(r-1)$ classes of $s$ modulo $pqr$, fewer than $2(p-1)r$ are
+left, a share of about $2/q$.
+
+\medskip\noindent\emph{Credit.} For $5\le p$ the bound $|s-k\,pqr|<(p-1)r$, with a finer
+condition on the residues of $v,v+r,\dots$ modulo $pq$, is in the unpublished notes of a
+model of OpenAI cited in Section~\ref{sec:strip}. The route here (duality at degree $s$,
+reflection, the two groups of centers), the case $p=3$ and the Lean proof are ours.
+
+\begin{proposition}[duality at degree $s$, every $s$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Reflect.lean}{Column.short\_at\_mod}, \texttt{column\_of\_flat}]\label{prop:short-at-mod}
+Let $2\le m$ and let $s$ be a prime not dividing $m$. For $0<c\le s$,
+\[
+  \sum_{n<c}\psi_{ms}(n)\,a_{ms}(s-n)
+   =\sum_{n<c}a_m(n)\,\psi_m\bigl((s-n)\bmod m\bigr)\;-\;a_m(1).
+\]
+For $m=pqr$, $z=s\bmod m$ and $c\le z$ the right side is $R_z(c)-1$. So if $\Phi_{pqrst}$ is
+flat and $t\equiv\pm1\pmod{pqrs}$, then $0\le R_z(c)$ for all $0<c\le z$.
+\end{proposition}
+
+\begin{proof}
+The proof of Proposition~\ref{prop:short-at} did not use $s<m$ except to drop the reduction
+modulo $m$: for $J<s$, $a_{ms}(J)=-\psi_m(J\bmod m)$, and
+$a_{ms}(s)=-\psi_m(s\bmod m)+a_m(1)$. For $n<c\le z$ we have $(s-n)\bmod m=z-n$.
+\end{proof}
+
+\begin{proposition}[reflection; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Reflect.lean}{Column.column\_reflect}]\label{prop:reflect}
+Let $2\le m$, $D=\varphi(m)$ and $0<z<m$. Put $R_z(0)=0$. For $0<c\le m-z$,
+\[
+  R_{m-z}(c)=R_z\bigl(\min(\max(D+1-c,0),\,z+1)\bigr),\qquad R_z(z+1)=0 .
+\]
+So if $0\le R_z(c)$ for all $0<c\le z$, then $0\le R_{m-z}(c)$ for all $0<c\le m-z$.
+\end{proposition}
+
+\begin{proof}
+$R_z(z+1)$ is the coefficient of $x^z$ in $\Phi_m\psi_m=x^m-1$. Let $E=m-D$ be the degree of
+$\psi_m$. Since $a_m(n)=a_m(D-n)$ and $\psi_m(k)=-\psi_m(E-k)$,
+\[
+  a_m(n)\,\psi_m(m-z-n)=-\,a_m(j)\,\psi_m(z-j),\qquad j=D-n,
+\]
+when $j\le z$, and the left side is $0$ when $z<j$ (then $E<m-z-n$). So
+$R_{m-z}(c)=-\sum a_m(j)\psi_m(z-j)$ over $D-c<j\le\min(D,z)$. Adding the whole column
+$\sum_{j\le z}a_m(j)\psi_m(z-j)=0$ leaves the terms $j\le D-c$, $j\le z$.
+\end{proof}
+
+\begin{proposition}[a nonnegative column below $pr$; Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Reflect.lean}{Column.units\_of\_column}]\label{prop:units}
+Let $p<q<r$ be primes with $g<r$, and let $z<pr$ be prime to $pqr$, $h=\lfloor z/r\rfloor$.
+If $0\le R_z(c)$ for all $0<c\le z$, then every $z-kr$ with $0\le k\le h$ is prime to $pq$,
+and $z<(p-1)r$.
+\end{proposition}
+
+\begin{proof}
+All centers $\alpha\le h$ are in the first group, so $T(\alpha)\le0$ by
+Proposition~\ref{prop:R-centers}. Here $l\le h<p$, and below $p$ the coefficients of
+$\Phi_{pq}$ are $b_0=1$, $b_1=-1$ and $0$. So $T(\alpha)=\Lambda_\alpha-\Lambda_{\alpha+1}$
+for $\alpha<h$ and $T(h)=\Lambda_h$ (\texttt{Tc\_low}), with $\Lambda_k=\Lambda(z-kr)$:
+\[
+  -1=\Lambda_0\le\Lambda_1\le\dots\le\Lambda_h\le0 .
+\]
+The values of $\Lambda$ at a positive integer are $-1$ (prime to $pq$), $p-1$, $q-1$ and
+$-g$. Only $-1$ lies in $[-1,0]$. If $h=p-1$, then $z,z-r,\dots,z-(p-1)r$ run over all
+classes modulo $p$, and one of them is divisible by $p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:far}]
+Assume $\Phi_{pqrst}$ is flat. Then $g<(p-1)q<r$ (Section~\ref{sec:transfer}). Let
+$z=s\bmod pqr$; it is prime to $pqr$. By Proposition~\ref{prop:short-at-mod} the column of
+$z$ is nonnegative, and by Proposition~\ref{prop:reflect} so is the column of $pqr-z$. By
+Theorems~\ref{thm:column} and~\ref{thm:groups} each of $w=z$ and $w=pqr-z$ is below $pr$ or
+at least $(p-1)qr$ (\texttt{near\_of\_columns}). Both cannot be at least $(p-1)qr$, because
+$p<2(p-1)$. So one of them is below $pr$, and then below $(p-1)r$ by
+Proposition~\ref{prop:units}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.9cm,y=1.25cm,font=\small]
+  \definecolor{lean}{RGB}{198,232,204}
+  \definecolor{papr}{RGB}{250,226,170}
+  \foreach \i/\lab in {0/{$r<s<pr$},1/{$pr<s$, far from $pqr\,\mathbb Z$},2/{$pr<s$, near $pqr\,\mathbb Z$}}
+    \node at (\i+0.5,3.35) {\lab};
+  \node[anchor=east] at (-0.05,2.5) {$r\not\equiv\pm1\ (pq)$};
+  \node[anchor=east,align=right] at (-0.05,1.5) {$r\equiv\pm1\ (pq)$,\\ $q\not\equiv-1\ (p)$};
+  \node[anchor=east,align=right] at (-0.05,0.5) {$r\equiv\pm1\ (pq)$,\\ $q\equiv-1\ (p)$};
+  \foreach \i/\j/\lab in {0/2/{Thm.~\ref{thm:smallthree}},1/2/{Thm.~\ref{thm:far}, \ref{thm:transfer}},2/2/{Thm.~\ref{thm:transfer}},
+                          0/1/{Thm.~\ref{thm:smallthree}},1/1/{Thm.~\ref{thm:far}},2/1/{Cor.~\ref{cor:fortyseven-five}},
+                          0/0/{Thm.~\ref{thm:smallthree}},1/0/{Thm.~\ref{thm:far}}}
+    \draw[fill=lean] (\i,\j) rectangle ++(1,1) node[pos=.5,align=center] {Lean\\ \lab};
+  \draw[fill=lean] (2,0) rectangle ++(1,1)
+    node[pos=.5,align=center] {Lean\\ Thm.~\ref{thm:last}, \ref{thm:tall}, \ref{thm:cross},\\ \ref{thm:top}, \ref{thm:bc}};
+\end{tikzpicture}
+\caption{The family $t\equiv\pm1\pmod{pqrs}$, all primes $3\le p<q<r<s$. Here $s$ is
+\emph{near} $pqr\,\mathbb Z$ if $|s-k\,pqr|<(p-1)r$ for some $1\le k$, and \emph{far}
+otherwise. Every quadruple lies in exactly one cell ($s=pr$ is not prime). In the green
+cells $\Phi_{pqrst}$ has a coefficient of absolute value at least $2$, proved in Lean; that
+there is no other case is Corollary~\ref{cor:covered-near}. The last cell takes
+Sections~\ref{sec:chain} to~\ref{sec:pmone}. So every cell is green: no $\Phi_{pqrst}$ with
+$t\equiv\pm1\pmod{pqrs}$ is flat (Theorem~\ref{thm:pmone}). The classes
+$t\not\equiv\pm1\pmod{pqrs}$ are not in this picture: nothing here applies to
+them.}\label{fig:coverage}
+\end{figure}
+
+\begin{remark}[checks]
+The script \texttt{code/reflect\_check.py} compares Proposition~\ref{prop:short-at-mod} with
+the coefficients of $\Phi_{pqrs}$ and $\psi_{pqrs}$ for primes $s$ up to $4\,pqr$ ($5{,}688$
+sums) and Proposition~\ref{prop:reflect} with the columns computed directly ($237{,}918$
+values). For the theorem it takes all $19{,}148$ pairs of columns $z$, $pqr-z$ with $z$ prime
+to $pqr$, for $21$ triples with $p\in\{3,5,7\}$: in $193$ pairs neither column has a negative
+entry, and all of these have $z<(p-1)r$ with every $z-kr$ prime to $pq$.
+\end{remark}
+
+\begin{remark}[what is left]
+After this section one cell is left in the family $t\equiv\pm1\pmod{pqrs}$: $s$ near a multiple of $pqr$, with
+$r\equiv\pm1\pmod{pq}$ and $q\equiv-1\pmod p$. There all short sums of the base $pqr$ are
+flat (the other half of Elder's Theorem~47), so a witness has to use $s$. A single column is
+not enough for it: the column of $z=1$ is nonnegative, so this test sees nothing for
+$s\equiv\pm1\pmod{pqr}$, and by the count above some other columns pass it too. Sums of two
+or more shifted entries of a row are needed. Sections~\ref{sec:chain}
+to~\ref{sec:pmone} do this.
+\end{remark}

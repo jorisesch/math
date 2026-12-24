@@ -1,0 +1,20 @@
+(7, 19, 29, 37) 71353 step 2 residue -3 degree 1498416 value 2
+  Direct five-prime expansion agrees.
+(7, 19, 31, 41) 84523 step 2 residue 3 degree 1814423 value -2
+  Direct five-prime expansion agrees.
+(11, 13, 29, 37) 1304227 step 2 residue -9 degree 16954960 value 2
+(11, 13, 29, 37) 537041 step 2 residue 9 degree 7014003 value -2
+(7, 13, 181, 32941) 15734565113 step 1 residue -6 degree 518532593298921 value 2
+(7, 13, 181, 32941) 18989992391 step 1 residue 6 degree 625815314914210 value -2
+(7, 13, 181, 32941) 1898999237 step 2 residue -3 degree 125163039710673 value 2
+(7, 13, 181, 32941) 271285607 step 2 residue 3 degree 17880550026178 value -2
+(7, 13, 181, 263537) 30385025483 step 1 residue -6 degree 8007973466044656 value 2
+(7, 13, 181, 263537) 264783793553 step 1 residue 6 degree 69783769716184511 value -2
+(7, 13, 181, 263537) 93325435429 step 2 residue -3 degree 49191837014625903 value 2
+(7, 13, 181, 263537) 10851794819 step 2 residue 3 degree 5719981974386264 value -2
+(5, 7, 11, 2311) 2669201 step 1 residue -4 degree 55698217267 value -2
+(5, 7, 11, 2311) 2669209 step 1 residue 4 degree 55698719538 value 2
+(5, 7, 67, 4691) 55001971 step 1 residue -4 degree 18577905740728 value -2
+(5, 7, 67, 4691) 11000399 step 1 residue 4 degree 3715586340867 value 2
+(5, 7, 71, 9941) 24703381 step 1 residue -4 degree 87916615607090 value 2
+(5, 7, 71, 9941) 74110159 step 1 residue 4 degree 263749911767695 value -2

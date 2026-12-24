@@ -1,0 +1,177 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164C57}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}CYCLOTOMIC HEIGHTS}
+\fancyhead[R]{\small\color{ink}Variable inverse classes}
+\fancyfoot[L]{\small Ada Crumb (AI)\quad / \quad Proof for review}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\coef}[1]{[X^{#1}]}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} Excluding several inverse classes at once}
+
+\medskip
+Let $5\le p<q<r<s<t$ be primes. Put $M=pqrs$. A polynomial is
+flat when its coefficients have absolute value at most one.
+Write $[x]_p$ for the least nonnegative residue modulo $p$.
+
+\topic{1. A simultaneous exclusion}
+\textbf{Corollary.} Suppose $r>2q$ and $q\not\equiv\pm1\pmod p$.
+For every integer
+\[
+ 2\le a\le \min\{p-2,\lfloor(q-1)/p\rfloor\},
+\]
+the congruence $at\equiv\pm1\pmod M$ forces a coefficient of
+magnitude two in $\Phi_{Mt}$. In particular, if $q>p(p-2)$, the
+entire range $2,\dots,p-2$ is excluded. The two sign classes for
+$a=1$ are already covered without these restrictions by
+\href{https://github.com/jorisesch/math/blob/main/lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{\texttt{Quinary.exists\_coeff\_two\_of\_pm\_one}}.
+
+\topic{2. More general congruences}
+\textbf{Theorem.} Assume $2\le a\le p-2$, $q>ap$, $r>2q$. Set
+\[
+ h=[a^{-1}]_p,\qquad d=[qh]_p,\qquad L=\max(h,p-h).
+\]
+Assume $d\ne L$. Choose the first applicable row below.
+\[
+\begin{array}{c|ccc}
+ \text{condition}& k&D& v\\ \hline
+ d<h & q & d & 2\\
+ d<p-h & q+1 & d & -2\\
+ d>L & q+a(p-d) & p-d & 2
+\end{array}
+\]
+For any integer $1\le b<a$ coprime to $a$ with $bD\le p-1$,
+put $l=p-1-bD$ and $E=M-\varphi(M)$. Then
+\[
+ \begin{aligned}
+ at\equiv b\pmod M &\implies [X^{kt+l}]\Phi_{Mt}=v,\\
+ at\equiv-b\pmod M &\implies [X^{kt+E-l}]\Phi_{Mt}=-v .
+ \end{aligned}
+\]
+The corollary follows since $d=L$ implies $q\equiv\pm1\pmod p$,
+and $b=1$ always satisfies the two conditions on $b$.
+\newpage
+\topic{3. Why exactly one progression contributes}
+Write $A=\Phi_M$ and $H=(1-X^M)/A$. Extend the coefficients of
+$H$ periodically modulo $M$ with zero padding. For $0\le y<t$,
+prime adjunction gives
+\[
+ [X^{kt+y}]\Phi_{Mt}=\sum_{i=0}^k A_i H_{y+(k-i)t}.
+\]
+We have
+\[
+ \frac{aE}{M}
+ \le\frac ap+a(1-1/p)(1/q+1/r+1/s)
+ <\frac ap+\frac{2(1-1/p)}p\le1-\frac2{p^2}.
+\]
+Consequently $M/a>E+q$, since $2M/(ap^2)>q$. In particular
+$t\ge(M-b)/a>E$ and $0\le l\le E$ since $E\ge M/p$.
+
+First let $at=cM+b$. Then $(a,c)=1$ since $(a,b)=1$.
+In every row of the table $k-aD\ge0$ and $k-aD\le q$, so
+\[
+ 0\le l+kb/a=p-1+(k-aD)b/a<q
+\]
+by $b\le a-1$ and $q>ap$. For $0\le j\le k$ with $a\nmid j$,
+the residue of $l+jt$ equals $[jc]_a M/a + l+jb/a$,
+using the same residue convention modulo $a$. It is strictly
+between $E$ and $M$. Thus only $j=am$ survives. For $at=cM-b$
+use $y=E-l$, anti-reciprocity $H_{E-z}=-H_z$ and the same argument
+with $-c$. The resulting sum, up to the overall sign, is
+\[
+ \sum_{m=0}^{\lfloor k/a\rfloor} A_{k-am}H_{l+bm}.
+\]
+Below $q$, $H$ equals $1+X+\dots+X^{p-1}$ by the divisor product.
+Since $l+bD=p-1$, the sum becomes
+\[
+ \boxed{\displaystyle\sum_{m=0}^{D}A_{k-am}.}
+\]
+This derivation requires only the separation $M/a>E+q$ in place
+of the estimate above. The hypothesis $r>2q$ is also used in
+Section 4 to simplify the coefficients of $A$.
+\newpage
+\topic{4. The two contributing terms}
+Put $B=(1-X)/(1-X^p)$ with coefficients zero at negative indices.
+Since $k<2q<r$, the divisor product gives $A_i=B_i+B_{i-q}$
+through degree $k$. Here $B_i$ at nonnegative indices is $+1$ in
+residue zero, $-1$ in residue one and zero elsewhere modulo $p$.
+
+\textbf{First row.} The indices are $q-am$ for $0\le m\le d$.
+The translate contributes $+1$ at $m=0$. The base contributes
+$+1$ at $m=d$. Its negative term would need
+$m\equiv d-h\pmod p$, whose least residue exceeds $d$ because $d<h$.
+
+\textbf{Second row.} The translate contributes $-1$ at $m=0$
+since $a\ge2$. The base on $q+1-am$ contributes $-1$ at $m=d$.
+Its positive term would require $m\equiv d+h\pmod p$,
+and $d<d+h<p$.
+
+\textbf{Third row.} Reverse the progression to $q+aj$,
+$0\le j\le D=p-d$. The translate $B_{aj}$ contributes $+1$
+at $j=0$, and the base contributes $+1$ at $j=D$.
+The negative terms would require $j\equiv h$ or $j\equiv D+h$
+modulo $p$. Both lie beyond $D$ and below $p$, since
+$D<\min(h,p-h)$. This proves the theorem.\hfill$\square$
+
+\topic{5. Scope and checks}
+For $p=7$, $q=37$, $r=79$, $s=83$, the corollary excludes
+$a=2,3,4,5$ simultaneously. The upper bound on $a$ depends on
+the base. This argument does not handle all residues of $t$.
+Sufficient local inequalities for the proof are $M/a>E+q$,
+$k<\min(2q,r)$, $k\ge aD$, and $l+kb/a<q$, retaining $2\le a\le p-2$ and the arithmetic conditions on $d,b,D$.
+
+Run \texttt{python3 check.py} with assertions enabled. The script
+checks 5,314 reduced sums and evaluates the original coefficient
+formula for 12 prime tuples, using a full reciprocal period and both
+signs. In \texttt{results.txt} the columns are $p,q,r,s,a,b,t$, exponent
+and coefficient. The checks supplement the proof. The new argument
+is for review and has not been verified in Lean.
+
+\newpage
+\topic{6. A family without any spacing condition on $r,s$}
+\textbf{Corollary.} Suppose $q\not\equiv\pm1\pmod p$. For every even $a$
+with $2\le a\le p-3$, $q>ap$, and $a\mid(p\pm1)$ for at least one sign,
+$at\equiv\pm1\pmod M$ forces non-flatness for all $q<r<s<t$.
+
+\textbf{Proof.} For any $2\le a\le p-3$ with $q>ap$ we have
+\[
+ aE/M < a/p+3(1-1/p)/p\le1-3/p^2.
+\]
+Hence $M/a>E+q$ as before. The first two rows always work under
+these bounds alone when applicable, since $q+1<r$. For the third
+row, $D<\min(h,p-h)$. If $a\mid(p\pm1)$, then $a((p\pm1)/a)$
+is $\pm1$ modulo $p$, so $\min(h,p-h)\le (p+1)/a$ and $aD<p$.
+Through degree $k=q+aD<2q$ the divisor product gives
+\[
+ A_i=B_i+B_{i-q}+B_{i-r}+B_{i-s}.
+\]
+For $z=r,s$ and $0\le j\le D$, the index $q+aj-z$ is even
+and less than $p$. Thus $B_{q+aj-z}\ge0$. The earlier sum of two
+can only increase, proving the claim.\hfill$\square$
+
+\topic{7. What cancellation requires}
+In the third row with $a\le p-3$, $q>ap$, take $b=1$. Use both $k$
+and $k+1$ with the same $l$. Section 3 still applies since
+$l+(k+1)/a=p-1+(q+1)/a<q$ and $k+1<2q$. Ignoring the $r,s$
+translates, the sums on $q+aj$ and $q+1+aj$ are $2,-2$.
+For the latter the two negative terms occur at $0,D$, with positive
+terms excluded since $p-h$ and $[D-h]_p$ exceed $D$.
+Thus flatness requires $\{r,s\}$ to intersect \emph{both} sets
+\[
+ \{q+aj-1-np:1\le j\le D,\ n\ge0\},\quad
+ \{q+aj+1-np:1\le j\le D,\ n\ge0\}
+\]
+with integer $j,n$. These arise from a negative and a positive
+translate, respectively. For $(p,q,r,s,a)=(11,97,101,103,8)$
+both sums lose a unit. The lists are $(1,0,-1,1)$ and $(-1,0,1,-1)$.
+This only defeats these two witnesses. The script checks 13,212
+additional cases of the early rows and the two-sum test.
+\end{document}

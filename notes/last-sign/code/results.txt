@@ -1,0 +1,9 @@
+Prime diagonals checked: 15288 with the required pattern: 7419
+(5, 7, 13) B, C, 3B^2-4C, v^2-1: -22 111 1008 168
+(5, 7, 31) B, C, 3B^2-4C, v^2-1: -16 -48 960 960
+(5, 7, 43) B, C, 3B^2-4C, v^2-1: 18 -429 2688 1848
+M=455, t, index, actual coefficient: 2729 19264 -2
+M=455, t, index, actual coefficient: 911 6383 2
+Direct signed expansions checked: 10
+Direct coefficient at 373395 is -2. Full height for 435*1741 is 1.
+5,7,31 passes the prime tests but fails at degree 155, maximum: 2

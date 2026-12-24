@@ -1,0 +1,83 @@
+0. the column identity for every fourth prime (prop:anys)
+   m=15 s=17 sigma=2: mismatches 0
+   m=15 s=23 sigma=8: mismatches 0
+   m=21 s=31 sigma=10: mismatches 0
+1. progression formula against the direct convolution
+   m=15 s=31 sigma=1 w=46: 465 columns, mismatches 0
+   m=15 s=29 sigma=14 w=76: 435 columns, mismatches 0
+   m=21 s=43 sigma=1 w=64: 40 columns, mismatches 0
+   m=21 s=41 sigma=20 w=106: 40 columns, mismatches 0
+   m=105 s=211 sigma=1 w=106: 40 columns, mismatches 0
+   m=105 s=419 sigma=104 w=316: 40 columns, mismatches 0
+   m=15 s=17 sigma=2 w=16: 255 columns, mismatches 0
+   m=15 s=23 sigma=8 w=46: 345 columns, mismatches 0
+   m=21 s=31 sigma=10 w=22: 651 columns, mismatches 0
+   m=15 s=37 sigma=7 w=16: 555 columns, mismatches 0
+2. the bare table W: integer values, zero exactly at the idempotent residues
+   m=105 g=48: W = 0 exactly for the 8 idempotents [0, 1, 15, 21, 36, 70, 85, 91]; least max|W| otherwise 73 (= 1.521 g) at d0=46
+   m=165 g=80: W = 0 exactly for the 8 idempotents [0, 1, 45, 55, 66, 100, 111, 121]; least max|W| otherwise 106 (= 1.325 g) at d0=61
+   m=195 g=96: W = 0 exactly for the 8 idempotents [0, 1, 40, 66, 91, 105, 130, 156]; least max|W| otherwise 137 (= 1.427 g) at d0=76
+   m=231 g=120: W = 0 exactly for the 8 idempotents [0, 1, 22, 78, 99, 133, 154, 210]; least max|W| otherwise 182 (= 1.517 g) at d0=64
+   m=105 sigma=2: the table is 0 exactly at the 8 idempotents
+   m=105 sigma=13: the table is 0 exactly at the 8 idempotents
+   m=105 sigma=104: the table is 0 exactly at the 8 idempotents
+3. windows at a small angle, on columns computed as traces
+   m=15 s=331 sigma=1 d=2: 4785 columns in the windows 0, 1, g agree; overall max ratio 1.631
+   m=15 s=331 sigma=1 d=3: 4695 columns in the windows 0, 1, g agree; overall max ratio 1.255
+   m=15 s=331 sigma=1 d=6: 4425 columns in the windows 0, 1, g agree; overall max ratio 1.008
+   m=15 s=331 sigma=1 d=7: 4335 columns in the windows 0, 1, g agree; overall max ratio 1.750
+   m=15 s=331 sigma=1 d=10: 4065 columns in the windows 0, 1, g agree; overall max ratio 1.007
+   m=15 s=331 sigma=1 d=11: 3975 columns in the windows 0, 1, g agree; overall max ratio 1.764
+   m=15 s=331 sigma=1 d=13: 3795 columns in the windows 0, 1, g agree; overall max ratio 1.495
+   m=21 s=421 sigma=1 d=2: 8421 columns in the windows 0, 1, g agree; overall max ratio 1.671
+   m=21 s=421 sigma=1 d=3: 8211 columns in the windows 0, 1, g agree; overall max ratio 1.421
+   m=21 s=421 sigma=1 d=6: 7581 columns in the windows 0, 1, g agree; overall max ratio 1.589
+   m=21 s=421 sigma=1 d=7: 7371 columns in the windows 0, 1, g agree; overall max ratio 1.005
+   m=21 s=421 sigma=1 d=10: 6741 columns in the windows 0, 1, g agree; overall max ratio 1.335
+   m=21 s=421 sigma=1 d=11: 6531 columns in the windows 0, 1, g agree; overall max ratio 2.009
+   m=21 s=421 sigma=1 d=13: 6111 columns in the windows 0, 1, g agree; overall max ratio 1.676
+   m=15 s=449 sigma=14 d=2: 6555 columns in the windows 0, 1, g agree; overall max ratio 1.628
+   m=15 s=449 sigma=14 d=3: 6465 columns in the windows 0, 1, g agree; overall max ratio 1.503
+   m=15 s=449 sigma=14 d=6: 6195 columns in the windows 0, 1, g agree; overall max ratio 1.006
+   m=15 s=449 sigma=14 d=7: 6105 columns in the windows 0, 1, g agree; overall max ratio 2.251
+   m=15 s=449 sigma=14 d=10: 5835 columns in the windows 0, 1, g agree; overall max ratio 1.005
+   m=15 s=449 sigma=14 d=11: 5745 columns in the windows 0, 1, g agree; overall max ratio 1.757
+   m=15 s=449 sigma=14 d=13: 5565 columns in the windows 0, 1, g agree; overall max ratio 1.489
+   m=15 s=337 sigma=7 d=2: 4875 columns in the windows 0, 1, g agree; overall max ratio 1.505
+   m=15 s=337 sigma=7 d=3: 4785 columns in the windows 0, 1, g agree; overall max ratio 1.753
+   m=15 s=337 sigma=7 d=6: 4515 columns in the windows 0, 1, g agree; overall max ratio 1.007
+   m=15 s=337 sigma=7 d=7: 4425 columns in the windows 0, 1, g agree; overall max ratio 1.632
+   m=15 s=337 sigma=7 d=10: 4155 columns in the windows 0, 1, g agree; overall max ratio 1.007
+   m=15 s=337 sigma=7 d=11: 4065 columns in the windows 0, 1, g agree; overall max ratio 1.638
+   m=15 s=337 sigma=7 d=13: 3885 columns in the windows 0, 1, g agree; overall max ratio 1.794
+   m=21 s=433 sigma=13 d=2: 8673 columns in the windows 0, 1, g agree; overall max ratio 1.586
+   m=21 s=433 sigma=13 d=3: 8463 columns in the windows 0, 1, g agree; overall max ratio 1.672
+   m=21 s=433 sigma=13 d=6: 7833 columns in the windows 0, 1, g agree; overall max ratio 1.505
+   m=21 s=433 sigma=13 d=7: 7623 columns in the windows 0, 1, g agree; overall max ratio 1.005
+   m=21 s=433 sigma=13 d=10: 6993 columns in the windows 0, 1, g agree; overall max ratio 1.591
+   m=21 s=433 sigma=13 d=11: 6783 columns in the windows 0, 1, g agree; overall max ratio 1.673
+   m=21 s=433 sigma=13 d=13: 6363 columns in the windows 0, 1, g agree; overall max ratio 1.172
+4. the idempotent residues: Theorem thm:idemcols on 3*5*11 (r > (p-1)(q-1))
+   s=15511 (sigma=1): C(J) = g s + d > phi(M) at d = 45, 55, 66, 100, 111, 121, 166
+   s=15527 (sigma=17): C(J) = g s + d > phi(M) at d = 45, 55, 66, 100, 111, 121, 166
+5. aligned pairs (prop:pairs), sigma = 1: mean of N^2 / (g^2/4) at the residues that are not idempotent
+   m=105: weighted sums of N vanish for every d0; least ratio 1.495 at d0=90
+   m=165: weighted sums of N vanish for every d0; least ratio 1.214 at d0=164
+6. Lemma lem:Dbound (b), (c) on 3*5*151 with sigma = 1/16 mod m
+   sigma=991 w=2: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 1.76
+   sigma=991 w=7: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 3.65
+   sigma=991 w=17: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 19.38
+   sigma=991 w=61: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 5.79
+   sigma=1274 w=2: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 1.76
+   sigma=1274 w=7: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 3.65
+   sigma=1274 w=17: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 19.38
+   sigma=1274 w=61: |kappa| = |f/f(sigma)| on all 1200 roots; max|D_j|/g = 5.79
+7. Lemma lem:signwitness (b): q != 1 mod p, p+q < r gives h_{p+q} = 1, c_m(p+q) = -1
+   32 bases, all with h_(p+q) = 1 and p+q prime to pqr
+   5*7*13 (r < (p-1)(q-1)), s=26669, d=91: C(J) = g s + d = 7680763 > phi(M)
+8. Lemma lem:signwitness on every base: a witness y < 3r with h_y = 1, c_m(y) = -1
+   13360 bases, every one with h_y = 1 and c_m(y) = -1 at the y of the lemma
+   3*7*11 (q = 1 mod p, r < (p-1)(q-1)), y=17, s=18713, d=154: C(J) = g s + d = 2245714 > phi(M)
+9. Lemma lem:Dbound (d): Delta <= sqrt(S(sigma) S(1/sigma)), uniform in w
+   3*5*151, sigma=1/16: max_j|D_j| <= 22.9 g for w < 200, bound sqrt(S S') = 117.0 g
+all checks passed

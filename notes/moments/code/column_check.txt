@@ -1,0 +1,35 @@
+M =    15  phi =    8  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 7]  centre column above phi for 0 of 6 units  least sum of moduli / phi 1.333
+M =    21  phi =   12  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 5, 10]  centre column above phi for 0 of 10 units  least sum of moduli / phi 1.355
+M =    35  phi =   24  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 12, 17]  centre column above phi for 2 of 22 units  least sum of moduli / phi 1.616
+M =   105  phi =   48  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [52]  centre column above phi for 14 of 46 units  least sum of moduli / phi 2.105
+M =   165  phi =   80  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [82]  centre column above phi for 22 of 78 units  least sum of moduli / phi 2.120
+M =   231  phi =  120  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 56 of 118 units  least sum of moduli / phi 2.526
+M =   385  phi =  240  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [192]  centre column above phi for 112 of 238 units  least sum of moduli / phi 3.087
+M =   435  phi =  224  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 31]  centre column above phi for 86 of 222 units  least sum of moduli / phi 2.538
+M =   465  phi =  240  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: [2, 29]  centre column above phi for 92 of 238 units  least sum of moduli / phi 2.537
+M =  1155  phi =  480  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 420 of 478 units  least sum of moduli / phi 6.007
+M =  1365  phi =  576  identities hold for every unit  classes up to sign with every |C_j| <= phi, other than 1: []  centre column above phi for 444 of 574 units  least sum of moduli / phi 5.942
+M =    15  even characters other than 1:    3  with vanishing component:   1  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =    21  even characters other than 1:    5  with vanishing component:   0  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =    35  even characters other than 1:   11  with vanishing component:   0  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =   105  even characters other than 1:   23  with vanishing component:   1  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =   385  even characters other than 1:  119  with vanishing component:   0  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =   435  even characters other than 1:  111  with vanishing component:   4  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =  1155  even characters other than 1:  239  with vanishing component:   2  (exactly those with conductor prime to 3 and chi(3) = -1)
+M =  3003  even characters other than 1:  719  with vanishing component:  12  (exactly those with conductor prime to 3 and chi(3) = -1)
+-- observation: every class other than 1, -1
+M =     1155  phi =     480  classes   239  caught   239  least ratios u=2: 2.415, u=577: 2.817, u=211: 2.875
+M =     1365  phi =     576  classes   287  caught   287  least ratios u=682: 1.993, u=421: 2.378, u=314: 2.569
+M =     1785  phi =     768  classes   383  caught   383  least ratios u=892: 2.401, u=4: 3.452, u=839: 3.560
+M =     2145  phi =     960  classes   479  caught   479  least ratios u=779: 2.996, u=2: 3.528, u=389: 3.557
+M =     3003  phi =    1440  classes   719  caught   719  least ratios u=2: 2.641, u=925: 2.974, u=694: 3.228
+M =     3045  phi =    1344  classes   671  caught   671  least ratios u=839: 2.054, u=209: 2.208, u=736: 2.345
+M =     5005  phi =    2880  classes  1439  caught  1439  least ratios u=2: 3.606, u=2502: 6.477, u=1154: 7.027
+M =     5115  phi =    2400  classes  1199  caught  1199  least ratios u=2557: 1.948, u=931: 2.491, u=929: 2.854
+M =    17017  phi =   11520  classes  5759  caught  5759  least ratios u=2: 6.985, u=8508: 7.170, u=7006: 7.396
+M =   431985  phi =  222720  random classes   300  caught   300  least ratios u=375721: 2.920, u=86489: 3.335, u=74219: 4.701
+M =   431985  phi =  222720  3*5*31*929: 2 and 1/2, classes     2  caught     2  least ratios u=215993: 1.043, u=2: 1.064
+M =   757335  phi =  389760  3*5*29*1741: 2 and 1/2, classes     2  caught     2  least ratios u=378668: 1.045, u=2: 1.090
+M =  3132015  phi = 1641632  3*5*59*3539: 2 and 1/2, classes     2  caught     2  least ratios u=1566008: 1.022, u=2: 1.076
+M =  9774831  phi = 5834400  3*11*67*4421: 2 and 1/2, classes     2  caught     1  least ratios u=2: 0.953, u=4887416: 1.018
+all checks passed

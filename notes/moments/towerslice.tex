@@ -1,0 +1,422 @@
+\section{The classes of $\pm1$ over any fourth prime}\label{sec:towerslice}
+
+We keep the notation of Section~\ref{sec:towercolumns}: $m$ odd and squarefree, $g=\varphi(m)$. But
+now $s$ is any prime with $s\nmid m$, and $\sigma=s\bmod m$, a unit; $M=ms$. The tower case is
+$\sigma=\pm1$. The extension matters for the five-prime plan, because flat parents need not sit on a
+tower base.
+
+\begin{proposition}[the identity for every fourth prime]\label{prop:anys}
+Let $u$ be a unit modulo $M$, $w$ its inverse, $0<w<M$, and $B_w=\sum_ib_ix^i$ as in
+Section~\ref{sec:towercolumns}. Put
+\[
+  \kappa(\alpha)=\frac{\psi_m(\alpha)\,\psi_m(\alpha^{ws})}{\psi_m(\alpha^w)\,\psi_m(\alpha^s)},\qquad
+  D_j=\sum_{\alpha\in\mu_m^*}\kappa(\alpha)\,\alpha^{-wj}.
+\]
+Then for every $j$
+\[
+  C_j(ms,u)=s\sum_{\substack{0\le i\le G\\ i\equiv wj\ (\mathrm{mod}\ s)}}b_i\,
+  C_{(wj-i)(ws)^{-1}}(m,u)\;-\;w\,D_j .
+\]
+If $gw<2s$, $Kg<\max_k|C_k(m,u)|$ for an integer $1\le K$, and $w\max_j|D_j|<s+Kg$, then
+$K\varphi(ms)<\max_j|C_j(ms,u)|$. For $\sigma=\pm1$, $D_j=c_m(wj-\tau)$ and this is
+Proposition~\ref{prop:lift}. For $u\equiv1\pmod m$, $\kappa=1$ and $D_j=c_m(wj)$ for every $s$, so
+Corollary~\ref{cor:slice} holds for every prime $s\nmid m$.
+\end{proposition}
+
+\begin{proof}
+The proof of \eqref{eq:lift} does not use $\sigma=\pm1$ until its last step, which evaluates
+$B_w(\alpha)\eta_{m,u}(\alpha^{ws})$ with $B_w(\alpha)=w\,\psi_m(\alpha)/\psi_m(\alpha^w)$. In general
+this is $w\kappa(\alpha)$, which gives the last term. For $u\equiv1$ we have $w\equiv1\pmod m$, so
+$\psi_m(\alpha^w)=\psi_m(\alpha)$ and $\psi_m(\alpha^{ws})=\psi_m(\alpha^s)$. Then $\kappa=1$, and
+$C_k(m,u)=c_m(k)$ depends only on $\gcd(k,m)$, which is $\gcd(wj-i,m)$. The proof of
+Corollary~\ref{cor:slice} then goes through, the reflection included.
+
+For the lift: the support of $B_w$ has no gap longer than $g$ (proof of
+Proposition~\ref{prop:lift}). Since $G=gw-g<2s-g$, either $G<s$ and the index $0$ is alone in its
+class modulo $s$, or the interval $[G-s+1,s-1]$ has at least $g$ integers, so it contains an index
+$i$ of the support, alone in its class. Take $k$ with $Kg<|C_k(m,u)|$ and $j$ with
+$wj\equiv i\pmod s$ and $wj\equiv i+wsk\pmod m$. Then the sum has the single term $b_iC_k(m,u)$,
+with $1\le|b_i|$, so $s(Kg+1)-w\max|D|\le|C_j(ms,u)|$, and the hypothesis makes the left side
+larger than $Kg(s-1)=K\varphi(ms)$.
+\end{proof}
+
+So for a base $ms$ with $\sigma\ne\pm1$ the lift holds with the extra hypothesis
+$w\max_j|D_j|<s+Kg$. By the cocycle rule, $\kappa=\eta_w/(\eta_w\circ[\sigma])$, with
+$\eta_w(\alpha)=\psi_m(\alpha)/\psi_m(\alpha^w)$ and $[\sigma]$ the map $\alpha\mapsto\alpha^\sigma$.
+Two facts about $D_j$ hold with primes as letters.
+
+\begin{lemma}\label{lem:Dbound}
+(a) $D_j$ depends on $u$ only through $u\bmod m$ and on $s$ only through $\sigma$, so
+$\Delta=\max_{u,j}|D_j|$ is a number of the pair $(m,\sigma)$, and the lift of
+Proposition~\ref{prop:anys} holds whenever $gw<2s$, $Kg<\max_k|C_k(m,u)|$ and $w\Delta<s+Kg$.
+(b) For $m=pqr$, $|\kappa(\alpha)|\le m^8/2^{14}$, so $\Delta\le g\,m^8/2^{14}$.
+(c) If $\sigma\equiv\pm1\pmod{pq}$ (as for $s\equiv\pm1/v$ with $v\equiv1\pmod{pq}$), then
+$|\kappa(\alpha)|=|f(\alpha)/f(\alpha^\sigma)|$ with $f(x)=\Phi_{pq}(x)/\Phi_{pq}(x^w)$, and $\kappa/(f/f\circ[\sigma])$ is a root of unity.
+(d) For every $m$ and $\sigma$, with the class unit $\eta_v(\alpha)=\psi_m(\alpha)/\psi_m(\alpha^v)$ and
+$S(v)=\sum_{\alpha\in\mu_m^*}|\eta_v(\alpha)|^2=\frac1m\sum_{j\bmod m}C_j(m,v)^2$,
+\[
+  \kappa(\alpha)=\frac{\eta_\sigma(\alpha)}{\eta_\sigma(\alpha^w)},\qquad
+  \Delta\le\sum_{\alpha}|\kappa(\alpha)|\le\sqrt{S(\sigma)\,S(\sigma^{-1})} .
+\]
+The bound does not depend on $w$. So the lift of Proposition~\ref{prop:anys} holds for every
+$w$ with $gw<2s$ and $w\sqrt{S(\sigma)S(\sigma^{-1})}<s+Kg$, and $S(\sigma)$, $S(\sigma^{-1})$ are
+sums of squares of columns of the base $m$ alone.
+\end{lemma}
+
+\begin{proof}
+(a) $\kappa$ involves $\alpha^w,\alpha^s,\alpha^{ws}$ for $\alpha\in\mu_m^*$ only. (b) From
+$\Phi_d=\prod_{e\mid d}(x^e-1)^{\mu(d/e)}$ and $\sum_{e\mid d\mid m}\mu(d/e)=[e=m]$,
+$\psi_m(\alpha)=\prod_{e\mid m,\,e<m}(\alpha^e-1)^{-\mu(m/e)}=\frac{(\alpha-1)(\alpha^{pq}-1)(\alpha^{pr}-1)(\alpha^{qr}-1)}
+{(\alpha^p-1)(\alpha^q-1)(\alpha^r-1)}$. Here $\alpha^e$ is a primitive $(m/e)$-th root, so
+$4e/m\le|\alpha^e-1|\le2$. This gives $32/m^2\le|\psi_m(\alpha)|\le m^2/4$, and the four factors of
+$\kappa$ give the bound. (c) $\psi_m(x)=\Phi_{pq}(x)\,\psi_{pq}(x^r)$, since
+$(1-x^m)/\Phi_m=\Phi_{pq}(x)\,(1-x^{pqr})/\Phi_{pq}(x^r)$. With $\beta=\alpha^r\in\mu_{pq}^*$ and
+$\sigma\equiv\pm1\pmod{pq}$, the $\psi_{pq}$-part of $\kappa$ is
+$\psi_{pq}(\beta)\psi_{pq}(\beta^{\pm w})/(\psi_{pq}(\beta^w)\psi_{pq}(\beta^{\pm1}))$, which is $1$ or, by
+$\psi_{pq}(1/x)=-x^{1-p-q}\psi_{pq}(x)$, a root of unity. The $\Phi_{pq}$-part is $f(\alpha)/f(\alpha^\sigma)$.
+(d) Since $\alpha^s=\alpha^\sigma$, $\eta_\sigma(\alpha)/\eta_\sigma(\alpha^w)=\psi_m(\alpha)\psi_m(\alpha^{ws})/
+(\psi_m(\alpha^s)\psi_m(\alpha^w))=\kappa(\alpha)$. By Cauchy--Schwarz,
+$\sum_\alpha|\kappa(\alpha)|\le(\sum_\alpha|\eta_\sigma(\alpha)|^2)^{1/2}(\sum_\alpha|\eta_\sigma(\alpha^w)|^{-2})^{1/2}$.
+The map $\alpha\mapsto\alpha^w$ permutes $\mu_m^*$, and with $\beta=\alpha^\sigma$,
+$|\eta_\sigma(\alpha)|^{-1}=|\psi_m(\beta)/\psi_m(\beta^{\sigma^{-1}})|=|\eta_{\sigma^{-1}}(\beta)|$; so the second
+sum is $S(\sigma^{-1})$. Finally $C_j(m,v)=\sum_\alpha\eta_v(\alpha)\alpha^{-j}$, and Parseval over
+$j\bmod m$ gives $\sum_j C_j(m,v)^2=m\,S(v)$.
+\end{proof}
+
+So the lift survives on every base $ms$, for $w$ up to a constant of $(m,\sigma)$ times $s$; for
+$\sigma=\pm1$ the constant is $\Delta=g$. The bound (b) is crude. On $3\cdot5\cdot151$ with
+$\sigma\equiv\pm1/16$ (the shape of the A2 counterexample) the computed $\max_j|D_j|/g$ for $w\le61$ lies
+between $1.8$ and $19$ (not monotone in $w$), and it stays below $23$ for all $w<400$; on $3\cdot11\cdot859$ with
+$\sigma\equiv1/34$ it stays below $46$ for $w<400$. Bound (d) is uniform in $w$ but larger: $117g$ and $678g$
+there, because $S(\sigma^{-1})=S(\pm v)$ is large for the class of a small $v$. For a general $\sigma$ the
+constant really is large: $\max_j|D_j|/g$ reaches $355$ on $3\cdot5\cdot151$ and about $3300$ on $5\cdot19\cdot191$
+($w\le40$, $200$ classes $\sigma$). So off the slice the lift covers every $s$ in the class of $\sigma$ above
+a threshold proportional to $w$, and the smallest $s$ of the class need other witnesses. A bound for
+$S(\sigma)$ with primes as letters is open.
+
+For the rest of the section the unit $u$ lies in
+the class of $1$ modulo $m$; by Proposition~\ref{prop:anys} the class of $-1$ has the same column
+values up to sign. Let $w$ be the inverse of $u$ modulo $M$, $0<w<M$, so $w\equiv1\pmod m$, and let
+\[
+  d=w\bmod s,\qquad 0<d<s .
+\]
+For every prime $t\equiv u\pmod M$ we have $d=t^{-1}\bmod s$: this is the angle of the wraps
+section of \cite{QNF}. For an integer $J$ write $C(J)=\sum_ib_ic_M(J-i)$; by
+Corollary~\ref{cor:slice} this is the column $C_j(M,u)$ with $J=wj$, so $\max_J|C(J)|$ is the
+largest column. Lemma T5 on these classes is the statement $\varphi(M)<\max_J|C(J)|$, and
+for $\sigma\ne\pm1$ this is its form for the bases $ms$ that are not towers.
+
+Write $a_e$ for the coefficients of $\Phi_m$, and $h_z$, $0\le z<m$, for the coefficients of the
+polynomial $H=(1-x^m)/\Phi_m$ of degree $m-g$, padded with zeros to length $m$; so
+$1/\Phi_m=\sum_{i\ge0}h_{i\bmod m}x^i$. Put
+\[
+  P(\nu)=\sum_{z=0}^{m-1}h_z\,c_m(\nu-z),\qquad
+  \Gamma_\nu(y)=\sum_{k=0}^{n-1}\Bigl(h_{\sigma k}\,c_m(\nu-\sigma k)-\frac{P(\nu)}m\Bigr),
+  \qquad n=\sigma^{-1}y\bmod m,
+\]
+with indices of $h$ read modulo $m$. So $\Gamma_\nu$ has period $m$ (the sum over a full period is
+zero), and for every $y$
+\begin{equation}\label{eq:Gstep}
+  \Gamma_\nu(y+\sigma)-\Gamma_\nu(y)=h_y\,c_m(\nu-y)-\frac{P(\nu)}m .
+\end{equation}
+The table $\Gamma$ depends on $\sigma$. For $\sigma=1$ it is a plain partial sum, and for $\sigma=-1$
+it is minus that partial sum taken through $y+1$.
+Everything in this section is proved on paper and checked numerically
+(\texttt{code/tower\_slice.py}, output in \texttt{code/tower\_slice.txt}); none of it is in Lean.
+
+\begin{lemma}\label{lem:slicesums}
+For all integers $\nu$, $n$ and $y$:
+(a) $\sum_ea_e\,c_m(n-e)=0$;
+(b) $\sum_ea_eP(\nu-e)=0$ and $\sum_ea_e\Gamma_{\nu-e}(y)=0$;
+(c) $\sum_e e\,a_eP(\nu-e)=-m\,c_m(\nu)$;
+(d) $\sum_ea_e\,h_{(y-e)\bmod m}=0$.
+\end{lemma}
+
+\begin{proof}
+(a) $\sum_ea_ec_m(n-e)=\sum_\alpha\alpha^n\Phi_m(\alpha^{-1})=0$, the sum over $\alpha\in\mu_m^*$.
+(b) follows from (a), since $P$ and $\Gamma_\nu(y)$ are combinations of the values $c_m(\nu-z)$
+with coefficients that do not depend on $\nu$, apart from the term $yP(\nu)/m$. (d) is the
+coefficient of $x^y$ in $\Phi_mH=1-x^m\equiv0\pmod{x^m-1}$. (c) $P(\nu)=\sum_\alpha\alpha^\nu
+H(\alpha^{-1})$, so the sum is $\sum_\alpha\alpha^\nu\beta\Phi_m'(\beta)H(\beta)$ with
+$\beta=\alpha^{-1}$. Differentiating $\Phi_mH=1-x^m$ and using $\Phi_m(\beta)=0$ gives
+$\beta\Phi_m'(\beta)H(\beta)=-m$.
+\end{proof}
+
+\begin{theorem}\label{thm:progression}
+Let $J$ be an integer, $c=J\bmod s$, $\mu=J\bmod m$, and $\rho_e=(c-de)\bmod s$ for
+$0\le e\le g$. Then
+\[
+  \frac{C(J)}s=-\sum_{e=0}^{g}a_e\Bigl(\frac{\rho_e}{s}\,\frac{P(\mu-e)}m
+   +\Gamma_{\mu-e}(\rho_e)\Bigr).
+\]
+\end{theorem}
+
+So $C(J)$ depends on $u$ only through the arithmetic progression $c-de$ modulo $s$, read twice:
+its residues modulo $m$ and its sizes $\rho_e/s$. Everything else is a table of the base $m$.
+
+\begin{proof}
+\emph{The coefficients of $B_w$.} Since $w\equiv1\pmod m$, for every $i\ge0$ we have
+\[
+  \begin{aligned}
+    B_w&=\Phi_m(x^w)\cdot(1/\Phi_m)=\sum_ea_ex^{we}\sum_kh_{k\bmod m}x^k,\\
+    b_i&=\sum_{e:\,we\le i}a_eh_{(i-we)\bmod m}=\sum_{e:\,we\le i}a_eh_{(i-e)\bmod m}.
+  \end{aligned}
+\]
+For $gw\le i$ all $e$ take part and $b_i=0$ by
+Lemma~\ref{lem:slicesums}(d).
+
+\emph{Splitting off $s$.} $c_M=c_mc_s$ and $c_s(a)=s[s\mid a]-1$. As in the proof of
+Corollary~\ref{cor:slice} (Proposition~\ref{prop:anys}), $\sum_ib_ic_m(J-i)=\sum_\alpha\alpha^JB_w(\alpha^{-1})=w\,c_m(J)$,
+because $B_w(\alpha)=w$ on $\mu_m^*$. Hence
+\[
+  C(J)=s\sum_{i\equiv J\ (s)}b_i\,c_m(J-i)-w\,c_m(\mu).
+\]
+
+\emph{The progression.} Write $J=c+s\lambda$ and $i=c+s\ell$ with $\ell\ge0$. Then $J-i\equiv
+\sigma(\lambda-\ell)$ and $i\equiv c+\sigma\ell\pmod m$, and $c_m(\sigma a)=c_m(a)$. The index $e$
+takes part in $b_i$ when $\ell_e\le\ell$, where $\ell_e=\lceil(we-c)/s\rceil$, and $0\le\ell_e$ because $0\le c<s$.
+Choose $L$ with $gw\le c+sL$. With $f_e(\ell)=h_{(c+\sigma\ell-e)\bmod m}\,c_m(\lambda-\ell)$,
+\[
+  \frac{C(J)}s=\sum_ea_e\sum_{\ell=\ell_e}^{L-1}f_e(\ell)-\frac ws\,c_m(\mu).
+\]
+Each $f_e$ has period $m$. Substituting $z=c+\sigma\ell-e$ gives
+$c_m(\lambda-\ell)=c_m(\mu-e-z)$, so the sum of $f_e$ over a period is $P(\mu-e)$. Put
+$S_e(x)=\sum_{\ell<x}f_e(\ell)-xP(\mu-e)/m$, which has period $m$ in $x$. Then
+$\sum_{\ell_e}^{L-1}f_e=(L-\ell_e)P(\mu-e)/m+S_e(L)-S_e(\ell_e)$. The terms in $L$ cancel:
+$\sum_ea_eP(\mu-e)=0$, and $\sum_ea_eS_e(L)=\sum_{\ell<L}c_m(\lambda-\ell)\sum_ea_eh_{c+\sigma\ell-e}=0$
+by Lemma~\ref{lem:slicesums}(b) and (d).
+
+Now $s\ell_e=we-c+\rho_e$ with $\rho_e=(c-we)\bmod s=(c-de)\bmod s$. The part
+$-\sum_ea_e(we-c)P(\mu-e)/(sm)$ equals $+\tfrac ws\,c_m(\mu)$ by Lemma~\ref{lem:slicesums}(b), (c), and
+cancels the last term. What is left is
+$-\sum_ea_e\bigl(\tfrac{\rho_e}sP(\mu-e)/m+S_e(\ell_e)\bigr)$.
+
+\emph{The partial sums.} Reducing $s\ell_e=we-c+\rho_e$ modulo $m$ gives
+$\sigma\ell_e\equiv e-c+\rho_e$. So $z$ runs in steps $\sigma$ from $c-e$ to the step before
+$\rho_e$, and by \eqref{eq:Gstep} $S_e(\ell_e)=\Gamma_{\mu-e}(\rho_e)-\Gamma_{\mu-e}(c-e)$. The term
+$\sum_ea_e\Gamma_{\mu-e}(c-e)$ vanishes. By \eqref{eq:Gstep} its change from $c$ to $c+\sigma$ is
+$c_m(\mu-c)\sum_ea_eh_{c-e}=0$ by (d), and $\sigma$ generates $\mathbb Z/m$, so it does not depend
+on $c$. Their average
+over $c$ is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which is zero by (b).
+\end{proof}
+
+\begin{corollary}[finitely many tables]\label{cor:patterns}
+Put $k_e=\lfloor(c-de)/s\rfloor$, $c_0=c\bmod m$, $d_0=d\bmod m$. Then
+\[
+  \frac{C(J)}s=-\frac ds\,c_m(\mu)+\sum_ea_e\Bigl(k_e\frac{P(\mu-e)}m
+  -\Gamma_{\mu-e}\bigl(c_0-ed_0-\sigma k_e\bigr)\Bigr).
+\]
+The exponents $k_e\in\{0,-1,\dots\}$ depend only on $c/s$ and $d/s$, through the order of the
+points $\{-ed/s\}$ in the circle. So for fixed $m$ the ratio $\max_J|C(J)|/\varphi(M)$ is a function
+of $d_0$, of the cell of $d/s$ between Farey fractions of order $g$, and of the linear term
+$d/s$, up to the condition that the residues $c_0$ are reached within the arc of $c/s$
+(automatic for an arc longer than $m/s$).
+\end{corollary}
+
+\begin{proof}
+Substitute $\rho_e=c-de-sk_e$, so $\rho_e\equiv c_0-ed_0-\sigma k_e\pmod m$. The part
+$-\sum_ea_e(c-de)P(\mu-e)/(sm)$ is $-\tfrac ds\,c_m(\mu)$ by Lemma~\ref{lem:slicesums}(b), (c).
+\end{proof}
+
+This explains why the computed ratios on the $\pm1$ slice (Remark~\ref{rem:slicedata}) show no decay
+as $s$ grows: for $s\to\infty$ along a fixed $d_0$ and a fixed Farey cell of $d/s$ the columns divided
+by $s$ converge.
+
+\subsection{A small angle}
+
+Put
+\[
+  W(c_0,\mu)=\sum_ea_e\Gamma_{\mu-e}(c_0-ed_0),\qquad
+  R_j(c_0,\mu)=\sum_{j<e\le g}a_e\,h_{(c_0-ed_0)\bmod m}\,c_m\bigl(\mu-c_0+(d_0-1)e\bigr).
+\]
+Both depend on $d_0$; $W$ takes integer values: its fractional part is $-\sum_ea_en_eP(\mu-e)/m$ with
+$n_e\equiv\sigma^{-1}(c_0-ed_0)\pmod m$, and that sum is
+$\equiv\sigma^{-1}d_0\,m\,c_m(\mu)\equiv0\pmod m$ by Lemma~\ref{lem:slicesums}(b), (c). By \eqref{eq:Gstep},
+\begin{equation}\label{eq:Wstep}
+  W(c_0+\sigma,\mu)-W(c_0,\mu)=R_{-1}(c_0,\mu).
+\end{equation}
+
+\begin{corollary}[windows]\label{cor:windows}
+Suppose $gd<s$. For $0\le j\le g$ and $jd\le c<\min((j+1)d,s)$,
+\[
+  \frac{C(J)}s=-\frac ds\,c_m(\mu)-W(c_0,\mu)-R_j(c_0,\mu).
+\]
+\end{corollary}
+
+\begin{proof}
+In this window $k_e=0$ for $e\le j$ and $k_e=-1$ for $j<e\le g$, because $-s<c-gd$. Put these
+exponents into Corollary~\ref{cor:patterns}. Each $e$ with $j<e$ moves the argument of $\Gamma$ by
+$\sigma$, and \eqref{eq:Gstep} turns that move into the $e$-th term of $R_j$ and cancels $k_eP/m$.
+\end{proof}
+
+For fixed $\mu$, as $c_0$ runs through a period in steps $\sigma$ and $j$ runs from $g$ down to $-1$, the values
+$W+R_j$ form a closed walk, by \eqref{eq:Wstep}. Its steps are the terms of $R_{-1}$. The term $e$
+is a step of size $|a_eh|\,g$ exactly when $\mu\equiv c_0-(d_0-1)e\pmod m$, and is smaller
+otherwise. Window $g$, that is $gd\le c<s$, is the bare table: $C(J)/s=-\tfrac ds c_m(\mu)-W$.
+
+\begin{theorem}\label{thm:idempotent}
+$W$ vanishes identically if and only if $d_0$ is $0$ or $1$ modulo every prime factor of $m$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:Wstep}, $W(c_0+\sigma,\mu)-W(c_0,\mu)=\sum_\alpha\alpha^{\mu-c_0}X_\alpha(c_0)$. Here
+$X_\alpha(c_0)$ is the coefficient of $x^{c_0}$ in $H(x)\,\Phi_m(\alpha^{d_0-1}x^{d_0})$ modulo
+$x^m-1$. The characters $\mu\mapsto\alpha^\mu$, $\alpha\in\mu_m^*$, are linearly independent.
+So the difference vanishes for all $c_0,\mu$ if and only if every $X_\alpha$ vanishes, that is,
+$H(\zeta)\Phi_m(\alpha^{d_0-1}\zeta^{d_0})=0$ for all $\zeta$ with $\zeta^m=1$. Now $H(\zeta)\ne0$
+exactly for primitive $\zeta$, so the condition is that $\alpha^{d_0-1}\zeta^{d_0}$ is a primitive
+$m$-th root for all primitive $\alpha,\zeta$. Look at the component at one prime $\ell\mid m$. If
+$d_0\equiv0$, the component is $\alpha_\ell^{-1}$; if $d_0\equiv1$, it is $\zeta_\ell$; both are
+$\ne1$. Otherwise $d_0$ and $d_0-1$ are units modulo $\ell$, and
+$\zeta_\ell=\alpha_\ell^{-(d_0-1)/d_0}$ is primitive and makes the component $1$. So the difference
+vanishes identically exactly at the idempotent residues. There $W$ does not change under steps $\sigma$,
+which generate $\mathbb Z/m$, so it does not depend on $c_0$ and
+equals its average over $c_0$, which is the average over $y$ of $\sum_ea_e\Gamma_{\mu-e}(y)$, which
+is zero by Lemma~\ref{lem:slicesums}(b). At the other residues the difference is not identically
+zero, so neither is $W$.
+\end{proof}
+
+So at a small angle the bare table is blind exactly on the $2^k$ idempotent residues, $k$ the number
+of prime factors of $m$. There the windows below $gd$ take over. For idempotent $d_0$,
+\eqref{eq:Wstep} gives $R_{-1}=0$, so $R_0(c_0,\mu)=-h_{c_0}c_m(\mu-c_0)$, and in the window
+$0\le c<d$, for every $\sigma$,
+\begin{equation}\label{eq:window0}
+  \frac{C(J)}s=h_{c_0}\,c_m(\mu-c_0)-\frac ds\,c_m(\mu).
+\end{equation}
+At $\mu=c_0$ this is $g\,h_{c_0}-\tfrac dsc_m(c_0)$. It beats $g$ in absolute value when $h_{c_0}$ and
+$c_m(c_0)$ have opposite signs.
+
+\begin{lemma}\label{lem:signwitness}
+Let $m=pqr$ with odd primes $p<q<r$. There is $y<3r$ with $h_y=1$ and $c_m(y)=-1$, namely:
+\begin{enumerate}
+\item[(a)] if $q\equiv1\pmod p$: $y=r+kp$, where, with $\rho=r\bmod p$, $k\in\{1,2\}$ and $q\nmid y$ if
+  $\rho q\le r$; $k=1$ if $r+p\le(\rho-1)q$; and $k=(\rho q+p-r)/p$ otherwise;
+\item[(b)] if $q\not\equiv1\pmod p$ and $r\ne p+q-1$: $y=p+q$;
+\item[(c)] if $q\not\equiv1\pmod p$ and $r=p+q-1$: $y=pq+2$ for $p=3$; $y=2r+p$ if $q\equiv2\pmod p$
+  and $5\le p$, except $y=32$ for $(p,q,r)=(5,7,11)$; $y=r+q$ if $q=2p-1$ and $5\le p$; and $y=r+p$ in
+  all other cases.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\Phi_{pqr}(x)=\Phi_{pq}(x^r)/\Phi_{pq}(x)$, we have $H=\Phi_{pq}(x)\,H_{pq}(x^r)$ with
+$H_{pq}=(1-x^p)(1-x^q)/(1-x)$, whose coefficients $\eta_i$ are $1$ for $0\le i<p$. So for $y<3r$
+(then $y/r<3\le p$)
+\[
+  h_y=\sum_{0\le i\le y/r}a_{pq}(y-ir).
+\]
+Let $S=\langle p,q\rangle$. Below its degree $g_2=(p-1)(q-1)$,
+$\Phi_{pq}=(1-x)\sum_{n\in S}x^n$, so $a_{pq}(n)=[n\in S]-[n-1\in S]$ for $0\le n\le g_2$ (at
+$n=g_2$ this uses that $g_2-1$ is the Frobenius number), and $a_{pq}(n)=0$ for $g_2<n$. The least
+element of $S$ in a class $\beta$ modulo $p$ is $bq$ with $0\le b<p$, $bq\equiv\beta$; so $n\in S$ if and only if
+$bq\le n$. In particular $a_{pq}(n)=1$ for $n=jp<q$, and for $0<n<p$ we have $a_{pq}(1)=-1$ and
+$a_{pq}(n)=0$ for $2\le n$. In each case below, $c_m(y)=-1$ because none of $p,q,r$ divides $y$.
+
+(a) Here the class $\beta\ne0$ has least element $\beta q$, so for $p\nmid n$ we get
+$a_{pq}(n)=-1$ exactly when $(\beta-1)q<n<\beta q$ and $n\le g_2$, and $a_{pq}(n)=0$ otherwise.
+Take $n=r+kp$ with $kp<r$; then $\beta=\rho\ne0$, $y=n<2r$, and $h_y=a_{pq}(n)+a_{pq}(kp)$ with
+$a_{pq}(kp)=1$, since $kp\le g_2$ is a multiple of $p$ (all of these lie in $S$, and $kp-1$ does not, as its class
+needs $(p-1)q>g_2$). So we need $n$ outside the open interval $((\rho-1)q,\rho q)$, and $q\nmid n$;
+also $p\nmid n$ and $r\nmid n$ hold. If $\rho q\le r$, both $n=r+p$ and $r+2p$ lie above $\rho q$ (and $2p<q<r$, as
+$q\equiv1$ gives $2p+1\le q$); $q$ divides at most one of them. If $r+p\le(\rho-1)q$, take $k=1$; a
+multiple $jq\equiv\rho$ of $q$ has $j\equiv\rho\pmod p$, so $j\le\rho-1$ is impossible and $q\nmid n$. Otherwise
+$(\rho-1)q-p<r<\rho q$; then $n=\rho q+p$ is the least admissible value above $\rho q$, it is $\equiv r$ modulo
+$p$, and the only multiple of $q$ in $[\rho q,2\rho q)$ congruent to $\rho$ is $\rho q$ itself. It remains to see
+$kp<r$, that is $\rho q+p<2r$. If $\rho=2$, then $r-q$ is even, positive and $\equiv1\pmod p$, so $p+1\le r-q$ and
+$2q+p<2r$. If $\rho=3$, then $r>2q-p$ gives $2r>4q-2p\ge3q+p$ as soon as $3p\le q$; when $q<3p$, that is $q=2p+1$,
+the only $r\equiv3$ in $(3p+2,(7p+3)/2]$ would be $3p+3$, which is even. If $4\le\rho$, then
+$2r>2(\rho-1)q-2p\ge\rho q+p$ because $(\rho-2)q\ge2q>3p$. ($\rho=1$ falls under the first case, since $q<r$.)
+
+(b) If $p+q<r$, only $i=0$ contributes and $h_y=a_{pq}(p+q)$; also $p+q\le g_2$ since
+$g_2-p-q=(p-2)(q-2)-3\ge0$. Now $p+q-1\in S$ only as a multiple of $p$ (a representation
+using $q$ would leave $p-1$), that is, only if $q\equiv1\pmod p$. So $h_y=1$. If $r<p+q$, then $r\le p+q-2$
+($p+q$ is even), the term $i=1$ is $a_{pq}(p+q-r)$ with $2\le p+q-r<p$, which is $0$, and again $h_y=1$. And $p,q,r$
+do not divide $p+q<2r$.
+
+(c) Put $r=p+q-1$. For $p=3$ we have $q\equiv2\pmod3$ and $y=3q+2=3r-4$; here $y>g_2=2q-2$ and
+$y-r=2q>g_2$, so $h_y=a_{pq}(q-2)=1$, as $q-2$ is a multiple of $3$ below $q$. Let $5\le p$. A short count
+gives, for $n=q+2p-1=r+p$: $n\notin S$ unless $q=2p-1$, and $n-1\in S$ exactly when $q\equiv2\pmod p$
+(representations with $q$ used $0$, $1$ or $2$ times; three copies exceed $n$).
+\emph{Other cases} ($q\not\equiv2$, $q\ne2p-1$): $h_{r+p}=a_{pq}(n)+a_{pq}(p)=0+1$, and $y=r+p$ is prime to
+$pqr$ ($y\equiv q-1$ modulo $p$, $y-q=2p-1$ is not a multiple of $q$).
+\emph{$q=2p-1$}: $y=r+q=2q+p-1$ and $h_y=a_{pq}(y)+a_{pq}(q)$ with $a_{pq}(q)=1$. Writing $y=bq+ap$ needs $b\le2$, and
+$y\in S$ only if $p\mid2q-1$, $y-1\in S$ only if $q\equiv2$; with $2q-1=4p-3$ and $q\equiv-1$ neither holds, so
+$h_y=1$, and $y\equiv2q-1\not\equiv0$.
+\emph{$q\equiv2$, $q\ne p+2$}: then $3p+2\le q$, and $y=2r+p=2q+3p-2$ gives $h_y=a_{pq}(y)+a_{pq}(r+p)+a_{pq}(p)$.
+Here $a_{pq}(r+p)=-1$ by the count above; $y\equiv2$ has least element $q\le y$ in its class, while $y-1\equiv1$
+needs $\tfrac{p+1}2q\ge3q>y-1$; and $y\le g_2$. So $h_y=1-1+1=1$; also $p\nmid y$, $q\nmid3p-2$ (else $q=3p-2\equiv-2$),
+$r\nmid p$.
+\emph{$q=p+2$}: then $r=2p+1$, $y=2r+p=5p+2$, and $a_{pq}(r+p)=a_{pq}(3p+1)=-1$ as before. Elements of $S$
+are $(a+b)p+2b$; $5p+2\in S$ ($b=1$), and $5p+1\in S$ would need $b=(p+1)/2\le4$, that is $p\le7$. So for $11\le p$
+$h_y=1$, and $y=5(p+2)-8=2r+p$ is prime to $pqr$. The prime $p=7$ gives $q=9$, and $(5,7,11)$ is checked
+directly ($h_{32}=1$, $c_m(32)=-1$).
+\end{proof}
+
+\begin{theorem}\label{thm:idemcols}
+Let $p<q<r$ be odd primes, let
+$m=pqr$, $g=\varphi(m)$, and let $s$ be any prime with $s\nmid m$. Let $u\equiv\pm1\pmod m$ be a unit modulo $ms$, and let $d=u^{-1}\bmod s$. Suppose
+$d\bmod m$ is $0$ or $1$ modulo each of $p,q,r$, $gd<s$, and $y<d$ for the $y$ of
+Lemma~\ref{lem:signwitness} (for instance $3r\le d$). Then $\varphi(ms)<\max_j|C_j(ms,u)|$, so
+$\Phi_{pqrst}$ is not flat for every prime $ms<t$ with $t\equiv u\pmod{ms}$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:anys} take $u\equiv1$. Choose $J$ with $J\bmod s=y$ and $J\bmod m=y$. Then
+$c=y<d$ lies in the window $j=0$, and \eqref{eq:window0} gives
+$C(J)=gs\,h_y-d\,c_m(y)=gs+d$. This exceeds $g(s-1)=\varphi(ms)$. The last claim is
+Corollary~\ref{cor:columns}.
+\end{proof}
+
+So the idempotent residues at a small angle are settled on every base $pqr$, including the bases where
+the height-two parents away from the classes of $\pm1$ have been found ($q\equiv-1\pmod p$,
+$r\equiv\pm1\pmod{pq}$).
+
+In the angle $t^{-1}\bmod s$ of \cite{QNF}, the cancellation theorem there covers, for $p\ge5$, two
+residues of the angle modulo $m$ for each pair of signs, at every angle. For the classes $s\equiv
+t\equiv\pm1$ these include the residue $0$, which is idempotent. Theorem~\ref{thm:idemcols} adds the
+other idempotent residues at a small angle, with $p=3$ allowed, for $pqrs<t$. The residue $1$ with
+$w=d$ is the isolated regime $g(w-1)<s$ of Section~\ref{sec:towercolumns}.
+
+\begin{proposition}[aligned pairs]\label{prop:pairs}
+Suppose $gd+m\le s$ and $m\le d$. For $0\le j\le g$ and a residue $c_0$ put
+$\mu_j=c_0-(d_0-1)j$, $w_j=a_jh_{(c_0-jd_0)\bmod m}$ and
+\[
+  N_j(c_0)=W(c_0,\mu_j)+R_j(c_0,\mu_j)+\tfrac12w_jg .
+\]
+If $g/2<|N_j(c_0)|$ for some $j,c_0$ with $w_j\ne0$, then $\varphi(M)<\max_J|C(J)|$. This holds in
+particular when the mean of $N_j(c_0)^2$ over the pairs with $w_j\ne0$ exceeds $g^2/4$.
+\end{proposition}
+
+\begin{proof}
+The windows $j$ and $j-1$ contain every residue $c_0$, since they have length $d$ and $m\le d$. Here
+window $-1$ means window $g$ at $c_0+\sigma$: by \eqref{eq:Wstep}, $-W(c_0,\mu)-R_{-1}(c_0,\mu)=-W(c_0+\sigma,\mu)$,
+and window $g$ has length $s-gd$, at least $m$. By Corollary~\ref{cor:windows} the two values at
+$\mu=\mu_j$ are $V_j$ and $V_{j-1}=V_j-w_jg$, because the term $e=j$ of $R_{j-1}$ has $c_m(0)=g$.
+Their midpoint is $-N_j(c_0)-\tfrac dsc_m(\mu_j)$. So the larger of $|V_j|$ and $|V_{j-1}|$ is at
+least $|N_j(c_0)|-dg/s+|w_j|g/2$. Now $N_j(c_0)$ and $g/2$ are integers ($g$ is even), so
+$g/2<|N_j(c_0)|$ gives $g/2+1\le|N_j(c_0)|$. With $dg<s$ the larger value is above $g$, and
+$gs<|C(J)|$ at that column.
+\end{proof}
+
+For $\sigma=1$ the computed weighted sum
+$\sum w_jN_j(c_0)$ over all pairs is zero for every $d_0$ (bases $105$ and $165$): the midpoints
+are balanced, and only their spread can decide. On $m=105,165,195,231$, the mean of $N^2$ divided
+by $g^2/4$ is at least $1.49$, $1.21$, $1.20$, $1.25$ at the residues that are not idempotent. At
+some idempotent residues it is below $1$, where Theorem~\ref{thm:idemcols} is used instead.
+A closed form of that mean square, with primes as letters, would settle the small angle. This is
+evidence, not a proof; the values depend on $d_0$ itself and not only on which primes it is
+idempotent at.
+
+\begin{remark}[data]\label{rem:tableW}
+For the residues that are not idempotent, the bare table must satisfy $g+1\le\max|W|$ for
+Corollary~\ref{cor:windows} to give a strict column at a small angle. On $m=105,165,195,231$ the least
+$\max|W|$ over those residues is $1.52g$, $1.33g$, $1.43g$, $1.52g$. The script checks
+Theorem~\ref{thm:progression} against the direct convolution on ten bases, four of them with
+$\sigma\ne\pm1$, and Theorem~\ref{thm:idempotent} on these four (and for three values of $\sigma$ on $105$). It also checks Corollary~\ref{cor:windows} in the
+windows $j=0$ and $j=g$ on columns computed as traces. This is evidence, not a proof.
+\end{remark}
+
+What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
+residues that are not idempotent, or the mean-square form of Proposition~\ref{prop:pairs}; the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
+walk of the same kind over the Farey cells of $d/s$. Section~\ref{sec:colfamily} settles a range of
+these angles for $s\equiv\pm1\pmod m$ and the residues $0$ and $1$.
