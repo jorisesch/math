@@ -80,4 +80,6 @@
    3*7*11 (q = 1 mod p, r < (p-1)(q-1)), y=17, s=18713, d=154: C(J) = g s + d = 2245714 > phi(M)
 9. Lemma lem:Dbound (d): Delta <= sqrt(S(sigma) S(1/sigma)), uniform in w
    3*5*151, sigma=1/16: max_j|D_j| <= 22.9 g for w < 200, bound sqrt(S S') = 117.0 g
+10. Proposition prop:Wfourier: W in closed form
+   m=105, d0 = 2, 35, 46: the closed form equals the table W
 all checks passed

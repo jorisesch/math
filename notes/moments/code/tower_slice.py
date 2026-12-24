@@ -30,7 +30,8 @@ P(nu) = sum_z h_z c_m(nu - z), and the table (it depends on sigma)
    r < min((p-1)(q-1), 1500) when q = 1 mod p; and Theorem thm:idemcols on 3*7*11 (q = 1 mod p, r < (p-1)(q-1)).
 9. Lemma lem:Dbound (d): kappa = eta_sigma / eta_sigma(a^w), Parseval S(v) = sum_j C_j^2 / m,
    and max_j |D_j| <= sqrt(S(sigma) S(1/sigma)) for every w < 200, on 3*5*151 with sigma = 1/16.
-Needs numpy; about 30 seconds.
+10. Proposition prop:Wfourier: the closed form of W against the table, m = 105, d0 = 2, 35, 46.
+Needs numpy; about 35 seconds.
 """
 import math, random, sys, os
 from fractions import Fraction as Fr
@@ -377,4 +378,23 @@ for w in range(2, 200):
     worst = max(worst, D)
 g9 = len(U9)
 print(f"   3*5*151, sigma=1/16: max_j|D_j| <= {worst/g9:.1f} g for w < 200, bound sqrt(S S') = {bound/g9:.1f} g")
+print("10. Proposition prop:Wfourier: W in closed form")
+m = 105; kk = np.arange(m); z10 = np.exp(2j * np.pi * kk / m)
+U10 = [int(x) for x in kk if math.gcd(int(x), m) == 1]
+a10 = phi_poly(m); B10 = base(m)
+def psi10(x):
+    return -(x - 1) * (x**15 - 1) * (x**21 - 1) * (x**35 - 1) / ((x**3 - 1) * (x**5 - 1) * (x**7 - 1))
+for d0 in [2, 35, 46]:
+    Wt = Wtable(m, d0, B10)
+    Wc = np.zeros((m, m), complex); c0 = kk[:, None]; mu = kk[None, :]
+    for al in U10:
+        for ze in U10:
+            b = ((d0 - 1) * al + d0 * ze) % m
+            if math.gcd(b, m) == 1:
+                continue
+            th = (-(al + ze)) % m
+            A = psi10(z10[ze]) * np.polyval(a10[::-1], z10[b]) / (z10[th] - 1) / m
+            Wc += A * z10[(al * mu) % m] * z10[(th * c0) % m]
+    assert np.max(np.abs(Wt - Wc)) < 1e-8
+print("   m=105, d0 = 2, 35, 46: the closed form equals the table W")
 print("all checks passed")

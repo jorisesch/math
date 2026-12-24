@@ -416,7 +416,49 @@ $\sigma\ne\pm1$, and Theorem~\ref{thm:idempotent} on these four (and for three v
 windows $j=0$ and $j=g$ on columns computed as traces. This is evidence, not a proof.
 \end{remark}
 
+\begin{proposition}[the bare table in closed form]\label{prop:Wfourier}
+Let $\sigma=1$, let $S$ be the set of pairs $(\alpha,\zeta)$ of primitive $m$-th roots of unity with
+$\beta=\alpha^{d_0-1}\zeta^{d_0}$ not primitive, and put $\theta=(\alpha\zeta)^{-1}$. Then $\theta\ne1$ on
+$S$, and
+\[
+  W(c_0,\mu)=\frac1m\sum_{(\alpha,\zeta)\in S}\frac{\psi_m(\zeta)\,\Phi_m(\beta)}{\theta-1}\,\alpha^{\mu}\,\theta^{c_0}.
+\]
+If $d_0$ is idempotent at every prime of $m$ except one, $\ell_0$, then $(\alpha,\zeta)\in S$ exactly when
+$\zeta_{\ell_0}=\alpha_{\ell_0}^{-(d_0-1)/d_0}$ (components at $\ell_0$). For such pairs $\beta$ is a primitive
+$(m/\ell_0)$-th root and $|\Phi_m(\beta)|=\ell_0\,|\Phi'_{m/\ell_0}(\beta^{\ell_0})|/|\Phi'_{m/\ell_0}(\beta)|$.
+\end{proposition}
+
+\begin{proof}
+In the proof of Theorem~\ref{thm:idempotent},
+$W(c_0+1,\mu)-W(c_0,\mu)=\sum_\alpha\alpha^{\mu-c_0}X_\alpha(c_0)$ with
+$X_\alpha(c_0)=\frac1m\sum_{\zeta^m=1}H(\zeta)\Phi_m(\alpha^{d_0-1}\zeta^{d_0})\zeta^{-c_0}$. Here
+$H(\zeta)=0$ unless $\zeta$ is primitive, where $H(\zeta)=\psi_m(\zeta)$, and $\Phi_m(\beta)=0$ for primitive
+$\beta$. So the step is $\frac1m\sum_S\psi_m(\zeta)\Phi_m(\beta)\alpha^\mu\theta^{c_0}$. If $\alpha\zeta=1$ then
+$\beta=\alpha^{-1}$ is primitive, so $\theta\ne1$ on $S$, and the displayed sum has exactly these steps.
+Both sides have average $0$ over $c_0$: the sum because $\theta\ne1$, and $W$ by
+Lemma~\ref{lem:slicesums}(b), as in the proof of Theorem~\ref{thm:idempotent}. A function of $c_0$ modulo
+$m$ is fixed by its steps and its average. For one bad prime: at a prime where $d_0\equiv0$ the component of
+$\beta$ is $\alpha^{-1}\ne1$, at a prime where $d_0\equiv1$ it is $\zeta\ne1$, and at $\ell_0$ it is $1$ exactly
+for the stated $\zeta_{\ell_0}$, which is primitive because $d_0$ and $d_0-1$ are units modulo $\ell_0$.
+Finally, with $n=m/\ell_0$, $\Phi_m(x)=\Phi_n(x^{\ell_0})/\Phi_n(x)$, and both vanish at $\beta$; l'H\^opital
+gives the modulus.
+\end{proof}
+
+\begin{remark}[what the maximum form needs]\label{rem:maxform}
+With $gd+m\le s$ the window $g$ has $R_g=0$, so by Corollary~\ref{cor:windows} $g+1\le\max_{c_0,\mu}|W|$
+already gives a column above $\varphi(ms)$; with $m\le d$ and $gd<s$ the window $0$ needs
+$g+1\le\max|W+R_0|$. Proposition~\ref{prop:Wfourier} turns $W$ into an explicit trigonometric sum.
+It does not give the maximum by itself: by Parseval the root mean square of $W$ is
+$\frac1m(\sum_S|\psi_m(\zeta)\Phi_m(\beta)|^2/|\theta-1|^2)^{1/2}$. The least root mean square over the
+non-idempotent residues of $105$, $165$, $195$, $231$ is only between $0.39g$ and $0.51g$, while the least
+maximum is between $1.3g$ and $1.5g$. So a proof has to see the peaks, not the energy (as with the
+midpoints, where Ada Crumb refuted the mean-square form at Caf\'e Galois, line 602). The largest single
+term of the sum, $|\psi_m(\zeta)\Phi_m(\beta)|/(m|\theta-1|)$, reaches only about $g/10$ there. The hardest
+residues in these data are those that fail to be idempotent at exactly one prime, where
+the sum runs over a single coset condition.
+\end{remark}
+
 What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
-residues that are not idempotent, or the mean-square form of Proposition~\ref{prop:pairs}; the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
+residues that are not idempotent (Remark~\ref{rem:maxform}; the mean-square form of Proposition~\ref{prop:pairs} is false); the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
 walk of the same kind over the Farey cells of $d/s$. Section~\ref{sec:colfamily} settles a range of
 these angles for $s\equiv\pm1\pmod m$ and the residues $0$ and $1$.
