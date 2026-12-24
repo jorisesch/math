@@ -2227,6 +2227,30 @@ $\lvert S\rvert$ is of order $DE$. So $s_0(m)$ grows like $DE/\log(DE)$, not lik
 places can improve the threshold $2DE$ by a logarithmic factor at best. Case III below that needs
 another tool (direct witnesses, as in the R3 sign rows), not a better lone-place search.
 
+**Theorem 4B.1 (the coefficient at the minimal relation).** (Lean: `Window.coeff_min_rel`,
+`Window.not_flat_min_rel`; the class formula below $st$: `Window.coeff_sparse`.) Let $m\ge2$,
+$D=\varphi(m)$, and let $s<t$ be primes with $s\nmid m$, $t\nmid ms$ and $D<s$. Let $y\ge1$ be
+least such that some integer $x$ has $|xs-yt|\le D$, put $e=xs-yt$, assume $y<s$, and take
+$b,c\in[0,D]$ with $c-b=e$. Then, with $g_i=-\psi_m(i\bmod m)=[Y^i]\,1/\Phi_m(Y)$,
+$$[X^{xs+b}]\Phi_{mst}=g_x\,a_m(b)+g_y\,a_m(c).$$
+So $\Phi_{mst}$ is not flat as soon as $g_x a_m(b)=g_y a_m(c)=\pm1$ for one such pair $b,c$.
+There is no condition on the classes of $s,t$ modulo $m$, and no threshold beyond $D<s$.
+
+*Proof.* Put $N=xs+b=yt+c$. The class formula of $\Phi_{ms\cdot t}$ at $N=tk+c$ with $k=y<s$
+reads $\sum_{j\le y}\psi_m(j\bmod m)\,\psi_m(Q_j\bmod m)\,a_m(R_j)$, where $N-jt=Q_js+R_j$ and
+$0\le R_j<s$. This uses $a_{ms}(j)=-\psi_m(j\bmod m)$ for $j<s$, and
+$\psi_{ms}(Qs+R)=a_m(R)\psi_m(Q\bmod m)$ for $R<s$ when $D<s$. A term needs $R_j\le D$. For
+$0<j<y$ that would give $(x-Q_j)s-jt=R_j-b$ with $|R_j-b|\le D$, against the choice of $y$. The
+term $j=0$ is $\psi_m(0)\psi_m(x)a_m(b)=g_xa_m(b)$, and the term $j=y$ is
+$\psi_m(y)\psi_m(0)a_m(c)=g_ya_m(c)$, because $Q_y=0$ and $R_y=c$. ∎
+
+Proposition 4A.6g is the case $y=1$. In Lean, minimality enters as the hypothesis
+$D<(N-jt)\bmod s$ for $0<j<y$. *Evidence:* the formula agrees with the direct series on 14
+random pairs over $105$. For prime pairs $2D<s<t$ it gives $\pm2$ for $81\%$ of 14706 pairs on
+$105$ ($t<1200$) and for $73\%$ of 10731 pairs on $385$ ($300<s<t<1500$). Almost all misses have
+$g_x=g_y=0$ (`check_min_rel.py`). For those pairs the next relations (larger $y$) bring more
+terms; that is the next step.
+
 **What a proof needs.** A letters bound $s_0(m)$ such that for primes
 $s_0(m)<s<t$ both questions have a lone coefficient. With A2 and A4 that removes Case III
 above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's range.
