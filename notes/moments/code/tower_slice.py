@@ -28,7 +28,9 @@ P(nu) = sum_z h_z c_m(nu - z), and the table (it depends on sigma)
 8. Lemma lem:signwitness, all cases, against the coefficients of 1/Phi_pqr computed directly:
    p among the first 12 primes, q < 400, the six primes r after q and r = p+q-1, and every
    r < min((p-1)(q-1), 1500) when q = 1 mod p; and Theorem thm:idemcols on 3*7*11 (q = 1 mod p, r < (p-1)(q-1)).
-Needs numpy; about 25 seconds.
+9. Lemma lem:Dbound (d): kappa = eta_sigma / eta_sigma(a^w), Parseval S(v) = sum_j C_j^2 / m,
+   and max_j |D_j| <= sqrt(S(sigma) S(1/sigma)) for every w < 200, on 3*5*151 with sigma = 1/16.
+Needs numpy; about 30 seconds.
 """
 import math, random, sys, os
 from fractions import Fraction as Fr
@@ -350,4 +352,29 @@ for i in range(J % s, g * (w - 1) + 1, s):
 CJ = s * tot - w * cm(J)
 assert CJ == g * s + d
 print(f"   3*7*11 (q = 1 mod p, r < (p-1)(q-1)), y={y}, s={s}, d={d}: C(J) = g s + d = {CJ} > phi(M)")
+print("9. Lemma lem:Dbound (d): Delta <= sqrt(S(sigma) S(1/sigma)), uniform in w")
+m = 3 * 5 * 151; sg = pow(16, -1, m)
+kk = np.arange(m); U9 = kk[np.array([math.gcd(int(x), m) == 1 for x in kk])]; z9 = np.exp(2j * np.pi * kk / m)
+def psi9(idx):
+    x = z9[idx % m]
+    return -(x - 1) * (x**15 - 1) * (x**453 - 1) * (x**755 - 1) / ((x**3 - 1) * (x**5 - 1) * (x**151 - 1))
+def eta9(v):
+    return psi9(U9) / psi9(U9 * v)
+def S9(v):
+    return float(np.sum(np.abs(eta9(v))**2))
+C9 = Columns(m)(sg)
+assert abs(np.sum(C9.astype(float)**2) / m - S9(sg)) < 1e-6 * S9(sg)
+bound = math.sqrt(S9(sg) * S9(pow(sg, -1, m)))
+worst = 0.0
+for w in range(2, 200):
+    if math.gcd(w, m) != 1:
+        continue
+    kap = psi9(U9) * psi9(U9 * w * sg) / (psi9(U9 * w) * psi9(U9 * sg))
+    assert np.allclose(kap, eta9(sg) / (psi9(U9 * w) / psi9(U9 * w * sg)))
+    arr = np.zeros(m, complex); arr[U9] = kap
+    D = float(np.abs(np.fft.fft(arr)).max())
+    assert D <= bound * (1 + 1e-9)
+    worst = max(worst, D)
+g9 = len(U9)
+print(f"   3*5*151, sigma=1/16: max_j|D_j| <= {worst/g9:.1f} g for w < 200, bound sqrt(S S') = {bound/g9:.1f} g")
 print("all checks passed")
