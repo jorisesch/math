@@ -178,12 +178,14 @@ In both cases (1) fails. In the first case
 $\lfloor(p-e)/e\rfloor\le(p-3)/2$.
 
 **Lean (2026-12-24).** The short offsets are `Window.not_flat_short_offset` (Quinary/StepShort.lean), standard axioms,
-for $\sigma=1$ ($s\equiv1/w$, $t\equiv-1/W$): $2\le|\delta|<p$ or $|\delta|=q$ gives a nonflat $\Phi_{mst}$, both signs
+for both $\sigma$ (opposite classes $s\equiv\pm1/w$, $t\equiv\mp1/W$): $2\le|\delta|<p$ or $|\delta|=q$ gives a nonflat $\Phi_{mst}$, both signs
 of $r$. The corner at the offset $u$ (or $D-u$ for $\delta>0$) is `CornerShift.corner_flat_goodA` (Quinary/CornerAny.lean):
 `corner_flat_goodP` at any offset $b\le D$, where a relation term may also vanish through $a_{b+e}=0$, and both
 differences carry the factor $a_b$. The values $P_i=0$ ($2\le i\le p-2$) in row $k_0$ are `Window.Base.coeff_k0_zero`
 (Quinary/RowZero.lean). Lean also checks that every relation is a multiple $z(\ell,1,\delta)$ (from $s>2DE$).
-Not yet in Lean: $\sigma=-1$ (the parent zero would sit on the $t$ side).
+For $\sigma=-1$ the corner is $(E-1,1)$ at the offset $u$ (or $D-u$ for $\delta<0$), the terms $z\le-1$ are
+the ones with $|z|e\le u$, and the parent zeros at the columns $E-i$ are the reflection of $P_i=0$
+(`Window.coeff_k0_zero_neg`).
 
 ## Reduction to the remaining offsets
 
