@@ -326,6 +326,13 @@ indices move by $e_1\lambda$ and $e_1(\lambda-1)$, and all $e<e_1$ contribute ab
 $e\theta$ admissible $z$ each. I found no cancellation argument there, and no single
 argument for all $\lambda$. **This is the open part of A4**, with or without flat parents.
 
+**Continued** in [a4-outside-interval.md](a4-outside-interval.md): a second term at
+$e_1\ge2$ settles the residues $-\kappa/e_1$ and $2+\kappa/e_1$ with
+$(\kappa+2e_1)(E+p-1)\le m$; a count shows that no pairing of two indices at bounded level
+reaches a number of residues that grows with $r$; and a position where the index $e=0$
+alone gives $2xy$ works for every $\lambda$ outside an explicit exceptional set of $U$
+whose share is $O(1/r)$.
+
 ## Checks
 
 `python3 notes/coordinated-proof/check_diagonal.py` (about half a minute) builds $A$ and
