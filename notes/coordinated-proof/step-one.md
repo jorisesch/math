@@ -158,6 +158,8 @@ $$
 $$
 
 Indeed $c=C_K(-v)$ and at column one $I=L=0$.
+**Lean (2026-12-24).** Row $k_0$, both signs: `Window.Base.col_one_k0` (Quinary/RowZero.lean); row $k_1$:
+`Window.Base.col_one_pos`, `Window.Base.col_one_neg` (Quinary/PairsShift.lean). Standard axioms.
 In row $k_0$, for $2\le i\le p-2$ we also have $P_i=0$.
 Here $I=L=i-1$ and the two sums reduce to differences of values
 at $q+i,q+i-1$ of $\chi$ and $C_{K_0}$ respectively. Both differences vanish.
