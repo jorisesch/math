@@ -67,6 +67,7 @@ import Math.NumberTheory.Cyclotomic.Quinary.CornerRel
 import Math.NumberTheory.Cyclotomic.Quinary.FlatRel
 import Math.NumberTheory.Cyclotomic.Quinary.ParentPlace
 import Math.NumberTheory.Cyclotomic.Quinary.MinRel
+import Math.NumberTheory.Cyclotomic.Quinary.EqualSigns
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
