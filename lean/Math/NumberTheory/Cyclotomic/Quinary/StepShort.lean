@@ -121,7 +121,8 @@ theorem not_flat_short_core {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq :
     (hms : p * q * r < s) (hst : s < t)
     (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
     (hsign : (s * w) % (p * q * r) = 1 ∧ (t * w') % (p * q * r) = p * q * r - 1)
-    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (hue : u + e ≤ (p * q * r).totient)
+    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (huD : u ≤ (p * q * r).totient)
+    (heD : e ≤ (p * q * r).totient)
     (hau : (cyclotomic (p * q * r) ℤ).coeff u = 1 ∨ (cyclotomic (p * q * r) ℤ).coeff u = -1)
     (hau0 : (cyclotomic (p * q * r) ℤ).coeff (u + e) = 0)
     (hu : ∀ z : ℕ, 1 ≤ z → z * e ≤ u → z + 1 ≤ p - 2) :
@@ -160,7 +161,7 @@ theorem not_flat_short_core {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq :
       · have : δ = e := by rw [← hδe, abs_of_nonneg hδ]
         have hn' : n = D - (u + e) := by
           push_cast [Nat.cast_sub (show u ≤ D by omega)] at hn; omega
-        rw [hn', hsym _ hue, hau0]
+        rw [hn', hsym _ (by omega), hau0]
     · refine ⟨u, by omega, rfl, fun z h0 hD' => ?_, fun n hn => ?_⟩
       · have : δ = -e := by rw [← hδe, abs_of_neg hδ]; ring
         rw [this] at h0; linarith
@@ -288,7 +289,8 @@ theorem not_flat_short_core_neg {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (
     (hms : p * q * r < s) (hst : s < t)
     (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
     (hsign : (s * w) % (p * q * r) = p * q * r - 1 ∧ (t * w') % (p * q * r) = 1)
-    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (hue : u + e ≤ (p * q * r).totient)
+    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (huD : u ≤ (p * q * r).totient)
+    (heD : e ≤ (p * q * r).totient)
     (hau : (cyclotomic (p * q * r) ℤ).coeff u = 1 ∨ (cyclotomic (p * q * r) ℤ).coeff u = -1)
     (hau0 : (cyclotomic (p * q * r) ℤ).coeff (u + e) = 0)
     (hu : ∀ z : ℕ, 1 ≤ z → z * e ≤ u → z + 1 ≤ p - 2) :
@@ -331,7 +333,7 @@ theorem not_flat_short_core_neg {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (
       · have : δ = -e := by rw [← hδe, abs_of_neg hδ]; ring
         have hn' : n = D - (u + e) := by
           push_cast [Nat.cast_sub (show u ≤ D by omega)] at hn; omega
-        rw [hn', hsym _ hue, hau0]
+        rw [hn', hsym _ (by omega), hau0]
   have hG := good_short_neg hp hq hr hs hp3 hpq hqr hq1 hr1 hms hw hwn hgw h1 hst h2 hrel hδe
     (by omega) hbz hu hb1
   have h := (CornerShift.corner_flat_goodA hm2 hs ht (hdiv hms) (hdiv hmt) hst h2 hflat k (E - 1)
@@ -351,16 +353,17 @@ theorem not_flat_short_core_any {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (
     (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
     (hsign : ((s * w) % (p * q * r) = 1 ∧ (t * w') % (p * q * r) = p * q * r - 1)
       ∨ ((s * w) % (p * q * r) = p * q * r - 1 ∧ (t * w') % (p * q * r) = 1))
-    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (hue : u + e ≤ (p * q * r).totient)
+    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (huD : u ≤ (p * q * r).totient)
+    (heD : e ≤ (p * q * r).totient)
     (hau : (cyclotomic (p * q * r) ℤ).coeff u = 1 ∨ (cyclotomic (p * q * r) ℤ).coeff u = -1)
     (hau0 : (cyclotomic (p * q * r) ℤ).coeff (u + e) = 0)
     (hu : ∀ z : ℕ, 1 ≤ z → z * e ≤ u → z + 1 ≤ p - 2) :
     ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
   rcases hsign with hsg | hsg
   · exact not_flat_short_core hp hq hr hs ht hp3 hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw' hms hst
-      h2 hsg hrel hδe hue hau hau0 hu
+      h2 hsg hrel hδe huD heD hau hau0 hu
   · exact not_flat_short_core_neg hp hq hr hs ht hp3 hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw' hms
-      hst h2 hsg hrel hδe hue hau hau0 hu
+      hst h2 hsg hrel hδe huD heD hau hau0 hu
 
 /-- **Step one, short offsets** (step-one proof). For `5 ≤ p`, opposite classes `s ≡ 1/w`,
 `t ≡ -1/w'` of the family (or `s ≡ -1/w`, `t ≡ 1/w'`), `2DE < s < t`, and a relation
@@ -420,9 +423,9 @@ theorem not_flat_short_offset {t w' : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq : q
       omega
     rcases hsign with hsg | hsg
     · exact not_flat_short_core (u := p - e) (e := e) hp hq hr hs ht (by omega) hpq hqr hq1 hr1
-        hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (Or.inl ha1) ha0 hz
+        hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (by omega) (Or.inl ha1) ha0 hz
     · exact not_flat_short_core_neg (u := p - e) (e := e) hp hq hr hs ht (by omega) hpq hqr hq1
-        hr1 hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (Or.inl ha1) ha0 hz
+        hr1 hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (by omega) (Or.inl ha1) ha0 hz
   · -- `u = q`: `a_q = -1`, `a_{2q} = 0`
     have heq : e = q := by omega
     subst heq
@@ -441,9 +444,9 @@ theorem not_flat_short_offset {t w' : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq : q
       omega
     rcases hsign with hsg | hsg
     · exact not_flat_short_core (u := e) (e := e) hp hq hr hs ht (by omega) hpq hqr hq1 hr1
-        hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (Or.inr ha1) ha0 hz
+        hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (by omega) (Or.inr ha1) ha0 hz
     · exact not_flat_short_core_neg (u := e) (e := e) hp hq hr hs ht (by omega) hpq hqr hq1 hr1
-        hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (Or.inr ha1) ha0 hz
+        hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (by omega) (Or.inr ha1) ha0 hz
 
 
 /-- **Step one below `r`** (step-one proof, "Reduction to the remaining offsets", the case
@@ -520,7 +523,7 @@ theorem not_flat_step_one_below {t w' : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq :
     · refine ⟨0, by omega, by omega, Or.inl (ha _ (by omega) (by simp; omega)),
         hz _ (by omega) (Or.inr (by rw [hmod _ (by omega)]; omega))⟩
   exact not_flat_short_core_any hp hq hr hs ht (by omega) hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw'
-    hms hst h2 hsign hrel he.symm (by omega) hau hau0
+    hms hst h2 hsign hrel he.symm (by omega) (by omega) hau hau0
     (fun z hz hze => absurd (le_trans (Nat.le_mul_of_pos_left e hz) hze) (by omega))
 
 end Quinary.Window
