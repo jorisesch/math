@@ -1,24 +1,31 @@
-(5,19): Theorem A 3 values of l, Theorem B 11 values of l
-(5,29): Theorem A 4 values of l, Theorem B 17 values of l
-(5,59): Theorem A 9 values of l, Theorem B 35 values of l
-(5,89): Theorem A 13 values of l, Theorem B 53 values of l
-(5,149): Theorem A 22 values of l, Theorem B 89 values of l
-(7,13): Theorem A 1 values of l, Theorem B 9 values of l
-(7,41): Theorem A 5 values of l, Theorem B 29 values of l
-(7,83): Theorem A 10 values of l, Theorem B 59 values of l
-(7,139): Theorem A 16 values of l, Theorem B 99 values of l
-(11,43): Theorem A 3 values of l, Theorem B 35 values of l
-(11,109): Theorem A 9 values of l, Theorem B 89 values of l
-(13,103): Theorem A 7 values of l, Theorem B 87 values of l
-(17,67): Theorem A 3 values of l, Theorem B 59 values of l
-(19,37): Theorem A 1 values of l, Theorem B 33 values of l
-obstruction scan (5,19) l=41: no witness with i, j <= g
-obstruction scan (5,19) l=46: no witness with i, j <= g
-obstruction scan (5,19) l=51: no witness with i, j <= g
-obstruction scan (5,19) l=56: no witness with i, j <= g
-obstruction scan (5,19) l=61: no witness with i, j <= g
-obstruction scan (5,19) l=66: no witness with i, j <= g
-obstruction scan (7,41) l=141: no witness with i, j <= g
-obstruction scan (7,41) l=176: no witness with i, j <= g
-obstruction scan (7,41) l=211: no witness with i, j <= g
+(5,19): witnesses A/C 7, B 11, D 3 values of l; Lemma 3 violations 0
+(5,29): witnesses A/C 11, B 17, D 5 values of l; Lemma 3 violations 0
+(5,59): witnesses A/C 23, B 35, D 11 values of l; Lemma 3 violations 0
+(5,89): witnesses A/C 35, B 53, D 17 values of l; Lemma 3 violations 0
+(5,149): witnesses A/C 59, B 89, D 29 values of l; Lemma 3 violations 0
+(7,13): witnesses A/C 4, B 9, D 1 values of l; Lemma 3 violations 0
+(7,41): witnesses A/C 15, B 29, D 5 values of l; Lemma 3 violations 0
+(7,83): witnesses A/C 31, B 59, D 11 values of l; Lemma 3 violations 0
+(7,139): witnesses A/C 52, B 99, D 19 values of l; Lemma 3 violations 0
+(11,43): witnesses A/C 13, B 35, D 3 values of l; Lemma 3 violations 0
+(11,109): witnesses A/C 34, B 89, D 9 values of l; Lemma 3 violations 0
+(13,103): witnesses A/C 30, B 87, D 7 values of l; Lemma 3 violations 0
+(17,67): witnesses A/C 16, B 59, D 3 values of l; Lemma 3 violations 0
+(19,37): witnesses A/C 7, B 33, D 1 values of l; Lemma 3 violations 0
+Theorem C, both signs vs criterion (5,19): disagreements []
+Theorem C, both signs vs criterion (7,13): disagreements []
+Theorem C, both signs vs criterion (7,41): disagreements []
+Theorem C, both signs vs criterion (11,43): disagreements []
+brute scan (5,19) l=41: no witness with i, j <= g
+brute scan (5,19) l=46: no witness with i, j <= g
+brute scan (5,19) l=51: no witness with i, j <= g
+brute scan (5,19) l=56: no witness with i, j <= g
+brute scan (5,19) l=61: no witness with i, j <= g
+brute scan (5,19) l=66: no witness with i, j <= g
+brute scan (7,13) l=22: no witness with i, j <= g
+brute scan (7,41) l=71: no witness with i, j <= g
+brute scan (7,41) l=78: no witness with i, j <= g
+brute scan (7,41) l=141: no witness with i, j <= g
+brute scan (7,41) l=176: no witness with i, j <= g
+brute scan (7,41) l=211: no witness with i, j <= g
 OK
