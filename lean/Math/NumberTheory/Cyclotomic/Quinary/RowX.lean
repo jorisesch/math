@@ -1015,4 +1015,54 @@ lemma Bv_2q_add (hp : p.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 
     · rw [show 2 * q + 3 - 2 * q = 3 by omega] at h
       exact absurd (Nat.le_of_dvd (by omega) h) (by omega)
 
+section BinaryEntries
+
+variable (hp : p.Prime) (hq : q.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1)
+include hp hq hp5 hpq hq1
+
+/-- `b_j = [j = p] - [j = 1 ∨ j = p + 1]` for `1 ≤ j ≤ p + 2`. -/
+lemma b_small {j : ℕ} (hj1 : 1 ≤ j) (hj : j ≤ p + 2) :
+    (cyclotomic (p * q) ℤ).coeff j = (if j = p then 1 else 0) - (if j = 1 ∨ j = p + 1 then 1 else 0) := by
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  rw [coeff_lt_q hp hq hpq hj1 (by omega)]
+  congr 1
+  · exact if_congr (by rw [dvd_small_iff (k := j) hp.pos (by omega)]; omega) rfl rfl
+  · exact if_congr (by rw [dvd_small_iff (k := j - 1) hp.pos (by omega)]; omega) rfl rfl
+
+lemma b_q_add {u : ℕ} (hu1 : 1 ≤ u) (hu : u ≤ p + 2) :
+    (cyclotomic (p * q) ℤ).coeff (q + u)
+      = (if u ≤ 1 ∨ u = p ∨ u = p + 1 then 1 else 0)
+        - (if u - 1 ≤ 1 ∨ u - 1 = p ∨ u - 1 = p + 1 then 1 else 0) := by
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  rw [coeff_pq_B hp hq hpq.ne (by omega), if_pos (by omega), Bv_q_add hp hp5 hpq hq1 hu,
+    show q + u - 1 = q + (u - 1) by omega, Bv_q_add hp hp5 hpq hq1 (by omega)]
+
+lemma b_qK0_add {h : ℕ} (h2 : 2 ≤ h) (hh : h + 2 ≤ p) :
+    (cyclotomic (p * q) ℤ).coeff (q + (q - p + 1) + h) = -(if h = 2 then 1 else 0) := by
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  rw [coeff_pq_B hp hq hpq.ne (by omega), if_pos (by omega), Bv_qK0_add hp hp5 hpq hq1 (by omega) hh,
+    show q + (q - p + 1) + h - 1 = q + (q - p + 1) + (h - 1) by omega,
+    Bv_qK0_add hp hp5 hpq hq1 (by omega) (by omega), if_neg (by omega)]
+  split_ifs <;> omega
+
+lemma b_two_q : (cyclotomic (p * q) ℤ).coeff (2 * q) = 1 := by
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  have h := Bv_2q_add hp hp5 hpq hq1 (u := 0) (by omega)
+  rw [add_zero, if_pos (by omega)] at h
+  rw [coeff_pq_B hp hq hpq.ne (by omega), if_pos (by omega), h,
+    show 2 * q - 1 = q + (q - p + 1) + (p - 2) by omega,
+    Bv_qK0_add hp hp5 hpq hq1 (by omega) (by omega), if_neg (by omega)]; ring
+
+lemma b_two_q_three : (cyclotomic (p * q) ℤ).coeff (2 * q + 3) = -1 := by
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  rw [coeff_pq_B hp hq hpq.ne (by omega), if_pos (by omega), Bv_2q_add hp hp5 hpq hq1 le_rfl,
+    show 2 * q + 3 - 1 = 2 * q + 2 by omega, Bv_2q_add hp hp5 hpq hq1 (by omega),
+    if_neg (by omega), if_pos (by omega)]; ring
+
+end BinaryEntries
+
 end Quinary.Window
