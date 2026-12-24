@@ -155,9 +155,14 @@ So $C(J)$ depends on $u$ only through the arithmetic progression $c-de$ modulo $
 its residues modulo $m$ and its sizes $\rho_e/s$. Everything else is a table of the base $m$.
 
 \begin{proof}
-\emph{The coefficients of $B_w$.} $B_w=\Phi_m(x^w)\cdot(1/\Phi_m)=\sum_ea_ex^{we}\sum_kh_{k\bmod
-m}x^k$, so $b_i=\sum_{e:\,we\le i}a_eh_{(i-we)\bmod m}=\sum_{e:\,we\le i}a_eh_{(i-e)\bmod m}$ for every
-$i\ge0$, as $w\equiv1$. For $gw\le i$ all $e$ take part and $b_i=0$ by
+\emph{The coefficients of $B_w$.} Since $w\equiv1\pmod m$, for every $i\ge0$ we have
+\[
+  \begin{aligned}
+    B_w&=\Phi_m(x^w)\cdot(1/\Phi_m)=\sum_ea_ex^{we}\sum_kh_{k\bmod m}x^k,\\
+    b_i&=\sum_{e:\,we\le i}a_eh_{(i-we)\bmod m}=\sum_{e:\,we\le i}a_eh_{(i-e)\bmod m}.
+  \end{aligned}
+\]
+For $gw\le i$ all $e$ take part and $b_i=0$ by
 Lemma~\ref{lem:slicesums}(d).
 
 \emph{Splitting off $s$.} $c_M=c_mc_s$ and $c_s(a)=s[s\mid a]-1$. As in the proof of

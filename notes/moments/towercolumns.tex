@@ -70,8 +70,8 @@ $K\varphi(ms)=Kg(s-1)<sKg$.
 \begin{remark}[Lean]\label{rem:liftlean}
 The identity \eqref{eq:lift} is proved in Lean for every $2\le m$, every prime $s\nmid m$ with
 $s\equiv\pm1\pmod m$, every $u,w$ with $uw\equiv1\pmod{ms}$ and every $B$ with
-$\Phi_m(x^w)=\Phi_m(x)B(x)$ (\texttt{Quinary.Lift.lift\_identity}, file
-\texttt{lean/Math/NumberTheory/Cyclotomic/Quinary/Lift.lean}); the proof compares the transforms of
+$\Phi_m(x^w)=\Phi_m(x)B(x)$ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Lift.lean}{Quinary.Lift.lift\_identity}).
+The proof compares the transforms of
 both sides at every $ms$-th root of unity, in the three cases of the proof above. The lift is proved
 with the hypothesis $gw<s$ (\texttt{Quinary.Lift.lift}). Then $G=g(w-1)<s$, so every index of $B_w$
 is alone modulo $s$ and the index $0$, where $b_0=1$, can be used, and the trivial bound
@@ -81,8 +81,10 @@ Corollary~\ref{cor:columns}, also in Lean (\texttt{Quinary.Lift.col\_le\_of\_fla
 with $ms<t$, $w$ is the inverse of $t$ modulo $ms$, $gw<s$, and some $C_k(m,t)$ exceeds $g$ in
 absolute value, then $\Phi_{mst}$ is not flat. All primes are free; the axioms are the standard ones.
 
-For odd squarefree $m$ the range is wider (\texttt{Quinary.Lift.lift\_half} and
-\texttt{Quinary.Lift.not\_flat\_of\_lift\_half}, file \texttt{LiftHalf.lean}): it suffices that
+For odd squarefree $m$ we can go further. The file
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/LiftHalf.lean}{LiftHalf.lean} proves the wider range in
+\texttt{Quinary.Lift.lift\_half} and \texttt{Quinary.Lift.not\_flat\_of\_lift\_half}
+under the conditions
 $g(w-1)<s$ and $gw<2s$, with $2\le w$. Two facts are added. First, $|c_m(x)|\le g/2$ when $m\nmid x$
 (\texttt{ram\_le\_half}): for a prime $p\mid m$ with $p\nmid x$ and $m=pn$, splitting the residues
 prime to $n$ by their class modulo $p$ gives $c_{pn}(x)=-c_n(x)$, and $p\ge3$. Second, the coefficient
@@ -132,7 +134,7 @@ gives a coefficient $\pm2$ there for every $t$, so it is not new. The open part 
 size of $ms$, where a class modulo $s$ meets the support about $gw/s$ times.
 
 \begin{remark}[Computations on tower bases]\label{rem:slicedata}
-Classes are counted up to sign; ratios are $\max_j|C_j(ms,u)|/\varphi(ms)$.
+We count classes up to sign and report the ratio $\max_j|C_j(ms,u)|/\varphi(ms)$.
 \begin{itemize}
 \item \emph{Every class.} For $105\cdot211$ ($s\equiv1$), $105\cdot419$ ($s\equiv-1$) and
 $231\cdot461$ ($s\equiv-1$, $\Phi_{231}$ flat), every class other than $\pm1$ has ratio above $1$.

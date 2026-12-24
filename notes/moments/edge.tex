@@ -1,0 +1,142 @@
+\section{A symbolic family with all five primes variable}\label{sec:edge}
+Write $m=pqr$, $B=\varphi(m)$, $E=m-B$, $g=(p-1)(q-1)$,
+$A=\Phi_m$ and $H=(1-X^m)/A$. Use $a_i$ for the ordinary
+coefficients of $A$ and $h_j$ for those of $H$ extended periodically
+modulo $m$. Let $p<q<r<s<t$ be odd primes.
+The point of using an edge of $A$ is that the auxiliary index $j$
+below need not be less than $L$, even when $t$ is close to $s$.
+
+\begin{proposition}[Two terms at an edge]\label{prop:edge}
+Suppose $t=Ls\pm b$, $L\ge1$, $1\le b<p$, and
+$s>B+b(E+1)$. Let $N_L$ count $0\le j<m$ with $h_jh_{j+L}<0$.
+Then
+\[
+ D(mst)\ge24\min(b,p-b)N_L,\qquad
+ Q(mst)-O(mst)\ge8\min(b,p-b)N_L.
+\]
+For $b=1$ the hypothesis on $s$ follows from $s>m$.
+\end{proposition}
+\begin{proof}
+Choose $b\le i<\min(2b,p)$ and put $c=i$ for the plus sign,
+$c=B-i$ for the minus sign. For a counted $j$ we have $j\le E$.
+Take $n=(L+j)s+c$. Then $n<(L+j+1)s\le st$ since
+$L+E+1\le Ls-b$. In
+\[
+ \Phi_{mst}(X)=\frac{A(X)A(X^{st})}{A(X^s)A(X^t)}
+\]
+the factor $A(X^{st})$ contributes only its constant term.
+A term of index $z$ from the reciprocal in $X^t$ has remaining
+degree $(L+j-zL)s+c\mp zb$. We have $z\le E+1$ since
+$(E+2)t-(L+E+1)s\ge s-(E+2)b>0$.
+For $z\ge2$ the offset $c\mp zb$ lies in $(B-s,0)$ or $(B,s)$,
+so its residue cannot be a degree of $A$. For $z=0,1$
+the offsets both have coefficient one by reciprocity and
+$a_0=\cdots=a_{p-1}=1$. Since $h_0=1$ and $h_1=-1$,
+\[
+ [X^n]\Phi_{mst}=h_{j+L}-h_j.
+\]
+These distinct indices are below $st$, hence below half the degree
+$B(s-1)(t-1)$. Their reflected partners double the bounds.
+\end{proof}
+
+\begin{theorem}[An explicit set of multipliers]\label{thm:edge}
+Under the hypotheses of Proposition~\ref{prop:edge}, suppose $r>g$.
+Let $\alpha p+\beta q=pq+1$ with $1\le\alpha<q$,
+$1\le\beta<p$, and put
+\[
+ \mathcal R=\{ip+jq-1:\ \alpha-q\le i<\alpha,\
+                         \beta-p\le j<\beta\}.
+\]
+If $L\equiv vr+\delta\pmod m$ with $|v|<p$ and
+$\delta\in\mathcal R$, then
+\[
+ D(mst)\ge48\min(b,p-b)(p-|v|).
+\]
+In particular this covers $L\equiv\delta\bmod m$ for every
+$0<|\delta|<p+q$ coprime to $pq$.
+For $r>2g$ the displayed family has exactly $(2p-1)g$ distinct
+multiplier classes before imposing primality of $t$.
+\end{theorem}
+\begin{proof}
+Put $P=\Phi_{pq}$. Its positive exponents (including zero) are
+$ip+jq$ for $0\le i<\alpha$, $0\le j<\beta$ and its negative
+exponents are $1+ip+jq$ for $0\le i<q-\alpha$, $0\le j<p-\beta$.
+Indeed, multiplying the difference of the two rectangle sums by
+$(1-X^p)(1-X^q)$ gives $(1-X)(1-X^{pq})$. Within each rectangle
+the exponents are distinct, and the two sets are disjoint by
+reduction modulo $q$ using $\alpha p\equiv1\bmod q$.
+Their positive-minus-negative differences are precisely $\mathcal R$.
+Modulo $q$ the first coordinate omits only $\alpha$, and modulo $p$
+the second omits only $\beta$. Thus $\mathcal R$ represents each unit
+modulo $pq$ exactly once. It lies in $[1-g,g-1]$, so a unit of
+absolute value less than $p+q$ cannot have a different representative
+there, since $pq-(p+q)=g-1$.
+
+Now
+\[
+ H=P(X)(1-X^{qr})\sum_{a=0}^{p-1}X^{ar}.
+\]
+The blocks are disjoint since $r>g$. Fix a pair of opposite entries
+of $P$ at signed difference $\delta$. In each of the two runs of
+$p$ blocks there are $p-|v|$ ordered pairs of blocks at displacement
+$vr$. Inserting the fixed pair gives $2(p-|v|)$ distinct starting
+indices counted by $N_L$. This proves the bound. If $r>2g$,
+reducing modulo $r$ first determines $\delta$, then reducing the
+quotient modulo $pq$ determines $v$ uniquely.
+\end{proof}
+
+\begin{corollary}[No spacing condition on the third prime]\label{cor:lagtwo}
+Suppose $q\equiv\pm1\bmod p$, $s>m$, $t=Ls\pm1$ and
+$L\equiv\pm2\bmod m$. Then $D(mst)\ge24$.
+\end{corollary}
+\begin{proof}
+It suffices to find opposite entries of $H$ at distance two.
+For $p=3$ take $h_1=-1,h_3=1$. For $p\ge5$, below $pq$ we have
+$h_n=R(n)-R(n-1)$ where $R(n)$ counts representations by
+$p,q,r$ with nonnegative multipliers, by the cyclotomic product.
+When $q\equiv1$ the counts from $q-2$ through $q+1$ are
+$0,1,1,0$. When $q\equiv-1$ and $r>q+2$ they are
+$0,1,1,0$ from $q-1$ through $q+2$.
+
+It remains to treat $q\equiv-1$ and $r=q+2$.
+Put $a=(p-3)/2$. For $p-3\le z\le p$, a representation of
+$aq+z<pq$ uses at most $a$ copies of $q$ and $r$ together.
+With $c$ such copies, of which $e$ are $r$, the residual
+$(a-c)q+z-2e$ is a multiple of $p$ exactly when
+$z\equiv a-c+2e\bmod p$. Since $0\le a-c+2e\le2a=p-3$,
+the four counts are $1,0,0,1$ (the two solutions have $c=a$,
+$e=a$ and $e=0$, respectively). Thus the entries at $aq+p-2$
+and $aq+p$ have opposite signs. Apply Proposition~\ref{prop:edge}.
+\end{proof}
+
+\begin{corollary}[A shorter threshold for arbitrary $q$]\label{cor:shorter}
+For $p\ge5$ let $b_0$ be the least positive integer with
+$b_0 q\equiv\pm1$ or $\pm3\bmod p$. Then $b_0\le(p-1)/2$.
+If $r>b_0q+3$, $s>m$, $t=Ls\pm1$ and $L\equiv\pm2\bmod m$,
+then $D(mst)\ge24$.
+\end{corollary}
+\begin{proof}
+The bound follows by taking the smaller signed inverse of $q$.
+The number $b_0q$ and a multiple of $p$ differ by one or three.
+For distance one, take four consecutive integers with this pair in
+the middle. For distance three, take them as endpoints.
+All four numbers are positive and at most $b_0q+3<r$, and below
+$pq$. Thus each has at most one representation by $p,q,r$,
+using between zero and $b_0$ copies of $q$ and no $r$.
+Any adjacent representable pair must use zero and $b_0$ copies of
+$q$ in some order, since the difference of the two counts times $q$
+is congruent to $\pm1$ modulo $p$. Each count can occur only once
+in this interval of length four since $p\ge5$. Any third
+representable number would be adjacent to a chosen one and force
+a repeated count. Hence the pattern is $0,1,1,0$ or $1,0,0,1$,
+giving opposite entries of $H$ at distance two.
+\end{proof}
+
+In particular, for $s,t\equiv\pm1\bmod m$ independently,
+$t\equiv\pm1\bmod s$ implies $L\equiv0,\pm2\bmod m$.
+The zero case is the sign theorem in \cite{PM}.
+Thus this entire range is non-flat if $q\equiv\pm1\bmod p$
+or if $p\ge5$ and $r>b_0q+3$. There is no separate lower bound on
+$s$ since $s\equiv\pm1\bmod m$ forces $s>m$. The proof uses no
+enumeration. It does not settle all multipliers or, for this last
+conclusion, the joint range $r\le b_0q+3$, $q\not\equiv\pm1\bmod p$.

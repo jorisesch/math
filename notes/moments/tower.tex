@@ -27,7 +27,7 @@ $1$, for $0\le k<\varphi\cdot(s-1)$, and write $k=Ks+\rho$ with $0\le\rho<s$.
 \begin{enumerate}
 \item If $\rho<s-\varphi$, then $W_k$ is zero except for
 \[
-  W_k(sx)=V_K(x)\quad(x\in\mathbb Z/M),\qquad
+  W_k(sx)=V_K(x)\quad(x\in\mathbb Z/M),\quad
   W_k(k+1+js+e)=-g(j)\,B_{K,e}(k+1+e)\quad(j<M,\ e<\varphi),
 \]
 and these $M+M\varphi$ positions are distinct modulo $Ms$.
@@ -67,7 +67,10 @@ which depends only on $n\bmod M$. Truncating $A(x^s)/A(x)$ at degree $k=Ks+\rho$
 $\sum_{i\le K}a(i)x^{is}(1/A)_{\le k-is}$. Multiplying by $A(x)\Gamma(x^s)$, and using
 $k-is\equiv k-i\pmod M$,
 \[
-  W_k\equiv\Gamma(x^s)A_{\le K}(x^s)-x^{k+1}\,\Gamma(x^s)\,U(x)\pmod{x^{Ms}-1},\qquad
+  W_k\equiv\Gamma(x^s)A_{\le K}(x^s)-x^{k+1}\,\Gamma(x^s)\,U(x)\pmod{x^{Ms}-1},
+\]
+where
+\[
   U=\sum_{i\le K}a(i)T_{k-i}=\sum_{e<\varphi}B_{K,e}(k+1+e)\,x^e .
 \]
 The first term is $V_K$ placed on the multiples of $s$. The second has the entries
