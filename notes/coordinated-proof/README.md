@@ -2290,6 +2290,18 @@ $A(mu)\le2$, with no bound on $v$. `ParentPlace.parent_height_end` is the explic
 below in Lean: $i_0\in\{0,D\}$, $D<v$, and no $j\ne j_0$ in $\operatorname{supp}\psi_m$ and
 $i\le D$ with $i+uj\equiv i_0+uj_0$. Case III is therefore a question about residues only.
 
+**Lean, the circle-gap threshold and the parity test (2026-12-24, parent-step draft).**
+`ParentGap.parent_height_gap`: for $m\ge2$, primes $u\nmid m$, $v\nmid mu$ and
+$T(m)=\min(E|I|,D|J|)<v$ (`gapT`, $I=\operatorname{supp}\Phi_m$, $J=\operatorname{supp}\psi_m$),
+a flat $\Phi_{muv}$ gives $A(mu)\le2$. `parents_gap` ($p<q<r<s<t$, $m=pqr$): $T(m)<t$ gives
+$A(ms)\le2$, and $T(m)<s$ gives $A(ms),A(mt)\le2$; no spacing, no bound on class sizes, no
+relation between $m$ and $s$. Pieces: `exists_gap` (marks on $\mathbb Z/v$ with $v>B\cdot\#$
+leave one with $B$ empty steps behind), `support_gap`/`support_card` (successive exponents of a
+factor $f$ of $X^m-1$ differ by at most $m-\deg f$, so $E|I|\ge m$ and $D|J|\ge m$,
+`support_card_bounds`). `parent_height_parity`: for any $M\ge2$, prime $t\nmid M$ with
+$M-\varphi(M)<2t$, a flat $\Phi_{Mt}$ gives $A(M)\le2$; `parent_parity_five` is the case
+$M=pqrs$, $L=Es+D<2t$, any $s$. Standard axioms only.
+
 **The end corners alone stop at $2DE$.** Take $j_0\in\{0,E\}$ and $i_0\in\{0,D\}$, and let
 $K=\operatorname{supp}\psi_m\setminus\{0\}$ (by $\psi_m(E-n)=-\psi_m(n)$ this is also the set of
 the $E-j$). Corner $(0,E)$ or $(D,0)$ fails exactly when some $k\in K$ has $k\tau\bmod s\le D$,
