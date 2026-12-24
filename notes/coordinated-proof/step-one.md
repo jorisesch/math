@@ -230,7 +230,12 @@ therefore leave only $e=1$ and $n\mid e<r$.
 **Lean (2026-12-24), the case $e+C<r$.** `Window.not_flat_step_one_below` (Quinary/StepShort.lean), standard axioms,
 both arrangements of opposite classes: if $2\le e$, $e+p+q\le r$ and $n\nmid e$, then $\Phi_{mst}$ is not flat.
 It uses the corner of the short offsets with an offset $u<e$ ($a_u=\pm1$, $a_{u+e}=0$), where no term $z\ge1$ survives.
-The rows $e+C\ge r$ (the support of $F_K$) are not in Lean yet.
+**Lean, the rows $e+C\ge r$.** `Window.not_flat_step_one_rows` (Quinary/StepRows.lean), standard axioms, any $e\le D$
+with $r<e+p+q$. Row values `row_pos`, `row_neg` ($a_{rK+c}=\mp F_{K+1}$), support `F_support`
+($F_{K+1}(x)\ne0\Rightarrow x=0$ or $K+1\le x\le K+C$ mod $n$) and `no_two_runs` (no runs of $p$ nonzero values
+at $y$ and $y+q$). For $e<(g-2)r$ the offsets $b+[0,p)$ and $b+q+[0,p)$, $b\in\{0,n\}$, land in one row $K$ and would
+give two such runs; for $e\ge(g-2)r$ one offset in row 3 with $a_u=\pm1$ is pushed past the degree.
+Together: `Window.step_one_remaining`: flat and $1\le e\le D$ give $e=1$, or $n\mid e$ and $e+p+q\le r$.
 
 ## Common localization for the unit and multiple cases
 
