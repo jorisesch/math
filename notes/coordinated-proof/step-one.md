@@ -227,6 +227,11 @@ of $\chi$, so $e$ is $0$ or $q$ modulo $n$. If $e\equiv q$ and $e>q$,
 taking $u=q$ contradicts $\chi(2q)=0$. The short offsets already handled
 therefore leave only $e=1$ and $n\mid e<r$.
 
+**Lean (2026-12-24), the case $e+C<r$.** `Window.not_flat_step_one_below` (Quinary/StepShort.lean), standard axioms,
+both arrangements of opposite classes: if $2\le e$, $e+p+q\le r$ and $n\nmid e$, then $\Phi_{mst}$ is not flat.
+It uses the corner of the short offsets with an offset $u<e$ ($a_u=\pm1$, $a_{u+e}=0$), where no term $z\ge1$ survives.
+The rows $e+C\ge r$ (the support of $F_K$) are not in Lean yet.
+
 ## Common localization for the unit and multiple cases
 
 Assume flatness. Then $\ell\equiv\sigma\delta-1\bmod n$,

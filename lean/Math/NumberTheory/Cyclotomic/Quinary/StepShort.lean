@@ -341,6 +341,27 @@ theorem not_flat_short_core_neg {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (
   rw [hu1, one_mul] at h
   exact not_corner (Or.inl rfl) hα hβ hK h
 
+/-- Both arrangements of opposite classes. -/
+theorem not_flat_short_core_any {t w' u e : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq : q.Prime)
+    (hr : r.Prime) (hs : s.Prime) (ht : t.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hqr : q < r)
+    (hq1 : q % p = p - 1) (hr1 : r % (p * q) = 1 ∨ r % (p * q) = p * q - 1)
+    (hw : 2 ≤ w) (hwn : w % (p * q) = 1) (hgw : (p * q).totient * w < r)
+    (hw' : 2 ≤ w') (hwn' : w' % (p * q) = 1) (hgw' : (p * q).totient * w' < r)
+    (hms : p * q * r < s) (hst : s < t)
+    (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
+    (hsign : ((s * w) % (p * q * r) = 1 ∧ (t * w') % (p * q * r) = p * q * r - 1)
+      ∨ ((s * w) % (p * q * r) = p * q * r - 1 ∧ (t * w') % (p * q * r) = 1))
+    (hrel : ℓ * s - t = δ) (hδe : |δ| = e) (hue : u + e ≤ (p * q * r).totient)
+    (hau : (cyclotomic (p * q * r) ℤ).coeff u = 1 ∨ (cyclotomic (p * q * r) ℤ).coeff u = -1)
+    (hau0 : (cyclotomic (p * q * r) ℤ).coeff (u + e) = 0)
+    (hu : ∀ z : ℕ, 1 ≤ z → z * e ≤ u → z + 1 ≤ p - 2) :
+    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
+  rcases hsign with hsg | hsg
+  · exact not_flat_short_core hp hq hr hs ht hp3 hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw' hms hst
+      h2 hsg hrel hδe hue hau hau0 hu
+  · exact not_flat_short_core_neg hp hq hr hs ht hp3 hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw' hms
+      hst h2 hsg hrel hδe hue hau hau0 hu
+
 /-- **Step one, short offsets** (step-one proof). For `5 ≤ p`, opposite classes `s ≡ 1/w`,
 `t ≡ -1/w'` of the family (or `s ≡ -1/w`, `t ≡ 1/w'`), `2DE < s < t`, and a relation
 `ℓ s - t = δ` with `2 ≤ |δ| < p` or `|δ| = q`, `Φ_mst` is not flat. -/
@@ -423,5 +444,83 @@ theorem not_flat_short_offset {t w' : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq : q
         hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (Or.inr ha1) ha0 hz
     · exact not_flat_short_core_neg (u := e) (e := e) hp hq hr hs ht (by omega) hpq hqr hq1 hr1
         hw hwn hgw hw' hwn' hgw' hms hst h2 hsg hrel he.symm (by omega) (Or.inr ha1) ha0 hz
+
+
+/-- **Step one below `r`** (step-one proof, "Reduction to the remaining offsets", the case
+`e + C < r`, `C = p + q - 1`). Setting of `not_flat_short_offset`. If `ℓ s - t = δ` with
+`2 ≤ |δ|`, `|δ| + p + q ≤ r` and `pq ∤ |δ|`, then `Φ_mst` is not flat. The offsets `u < p`
+(`a_u = 1`) need `a_{u+|δ|} ≠ 0` for all `u < p`, a full band of `χ`, so `|δ| ≡ 0` or `q (mod pq)`;
+`|δ| ≡ q`, `|δ| > q` fails at `u = q` (`a_{2q} = 0`), and `|δ| < p`, `|δ| = q` are the short offsets. -/
+theorem not_flat_step_one_below {t w' : ℕ} {ℓ δ : ℤ} (hp : p.Prime) (hq : q.Prime)
+    (hr : r.Prime) (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r)
+    (hq1 : q % p = p - 1) (hr1 : r % (p * q) = 1 ∨ r % (p * q) = p * q - 1)
+    (hw : 2 ≤ w) (hwn : w % (p * q) = 1) (hgw : (p * q).totient * w < r)
+    (hw' : 2 ≤ w') (hwn' : w' % (p * q) = 1) (hgw' : (p * q).totient * w' < r)
+    (hms : p * q * r < s) (hst : s < t)
+    (h2 : 2 * (p * q * r).totient * (p * q * r - (p * q * r).totient) < s)
+    (hsign : ((s * w) % (p * q * r) = 1 ∧ (t * w') % (p * q * r) = p * q * r - 1)
+      ∨ ((s * w) % (p * q * r) = p * q * r - 1 ∧ (t * w') % (p * q * r) = 1))
+    (hrel : ℓ * s - t = δ) (hδ2 : 2 ≤ |δ|) (hδr : |δ| + p + q ≤ r)
+    (hδn : ¬ (p * q : ℤ) ∣ |δ|) :
+    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
+  obtain ⟨e, he⟩ : ∃ e : ℕ, (e : ℤ) = |δ| := ⟨|δ|.toNat, by have := abs_nonneg δ; omega⟩
+  -- the short offsets
+  by_cases hshort : (e < p) ∨ e = q
+  · exact not_flat_short_offset hp hq hr hs ht hp5 hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw' hms
+      hst h2 hsign hrel (by rcases hshort with h | h <;> [left; right] <;> omega)
+  push_neg at hshort
+  obtain ⟨hep, heq⟩ := hshort
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  have hrD : r ≤ (p * q * r).totient := by
+    rw [Nat.totient_mul ((Nat.coprime_mul_iff_left).2 ⟨(Nat.coprime_primes hp hr).2 (by omega),
+      (Nat.coprime_primes hq hr).2 (by omega)⟩), Nat.totient_prime hr]
+    have : 2 ≤ (p * q).totient := by
+      rw [Nat.totient_mul ((Nat.coprime_primes hp hq).2 hpq.ne), Nat.totient_prime hp,
+        Nat.totient_prime hq]
+      have : 1 * 2 ≤ (p - 1) * (q - 1) := Nat.mul_le_mul (by omega) (by omega)
+      omega
+    have : 2 * (r - 1) ≤ (p * q).totient * (r - 1) := Nat.mul_le_mul_right _ this
+    omega
+  have hapqr : ∀ J, J < r → (cyclotomic (p * q * r) ℤ).coeff J
+      = -((if q ≤ J % (p * q) ∧ J % (p * q) < q + p then 1 else 0)
+          - (if J % (p * q) < p then 1 else 0)) := fun J hJ => by
+    rw [apqr_lt_r hp hq hr hpq hqr hJ, psi_pq_coeff hp hq (by omega)]
+  have hen : ¬ p * q ∣ e := fun h => hδn (by rw [← he]; exact_mod_cast h)
+  -- an offset `u` with `a_u = ±1`, `a_{u+e} = 0`, `u < e`
+  obtain ⟨u, hue, huq, hau, hau0⟩ : ∃ u : ℕ, u < e ∧ u ≤ q ∧ ((cyclotomic (p * q * r) ℤ).coeff u = 1
+      ∨ (cyclotomic (p * q * r) ℤ).coeff u = -1) ∧ (cyclotomic (p * q * r) ℤ).coeff (u + e) = 0 := by
+    set x := e % (p * q) with hx
+    have hxn : x < p * q := Nat.mod_lt _ (by omega)
+    have hx0 : x ≠ 0 := fun h => hen (Nat.dvd_of_mod_eq_zero h)
+    have hmod : ∀ u, u + x < p * q → (u + e) % (p * q) = u + x := by
+      intro u hu
+      rw [Nat.add_mod, Nat.mod_eq_of_lt (show u < p * q by omega), ← hx, Nat.mod_eq_of_lt hu]
+    have ha : ∀ u, u < r → u % (p * q) < p → (cyclotomic (p * q * r) ℤ).coeff u = 1 := by
+      intro u hu hup; rw [hapqr u hu, if_neg (by omega), if_pos hup]; ring
+    have hz : ∀ u, u + e < r → ((u + e) % (p * q) < q ∧ p ≤ (u + e) % (p * q)
+        ∨ q + p ≤ (u + e) % (p * q)) → (cyclotomic (p * q * r) ℤ).coeff (u + e) = 0 := by
+      intro u hu hout; rw [hapqr _ hu, if_neg (by omega), if_neg (by omega)]; ring
+    rcases Nat.lt_or_ge x p with h1 | h1
+    · refine ⟨p - x, by omega, by omega, Or.inl (ha _ (by omega) (by rw [Nat.mod_eq_of_lt (by omega)]; omega)),
+        hz _ (by omega) (Or.inl (by rw [hmod _ (by omega)]; omega))⟩
+    rcases Nat.lt_or_ge x q with h2 | h2
+    · refine ⟨0, by omega, by omega, Or.inl (ha _ (by omega) (by simp; omega)),
+        hz _ (by omega) (Or.inl (by rw [hmod _ (by omega)]; omega))⟩
+    rcases eq_or_lt_of_le h2 with h3 | h3
+    · -- `e ≡ q`, `e > q`
+      have heq' : q < e := by
+        have := Nat.mod_le e (p * q); omega
+      refine ⟨q, heq', le_rfl, Or.inr ?_, hz _ (by omega) (Or.inr (by rw [hmod _ (by omega)]; omega))⟩
+      rw [hapqr q (by omega), Nat.mod_eq_of_lt (by omega), if_pos (by omega), if_neg (by omega)]
+      ring
+    rcases Nat.lt_or_ge x (q + p) with h4 | h4
+    · refine ⟨q + p - x, by omega, by omega,
+        Or.inl (ha _ (by omega) (by rw [Nat.mod_eq_of_lt (by omega)]; omega)),
+        hz _ (by omega) (Or.inr (by rw [hmod _ (by omega)]; omega))⟩
+    · refine ⟨0, by omega, by omega, Or.inl (ha _ (by omega) (by simp; omega)),
+        hz _ (by omega) (Or.inr (by rw [hmod _ (by omega)]; omega))⟩
+  exact not_flat_short_core_any hp hq hr hs ht (by omega) hpq hqr hq1 hr1 hw hwn hgw hw' hwn' hgw'
+    hms hst h2 hsign hrel he.symm (by omega) hau hau0
+    (fun z hz hze => absurd (le_trans (Nat.le_mul_of_pos_left e hz) hze) (by omega))
 
 end Quinary.Window
