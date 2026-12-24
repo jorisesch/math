@@ -1,0 +1,24 @@
+(5,19): Theorem A 3 values of l, Theorem B 11 values of l
+(5,29): Theorem A 4 values of l, Theorem B 17 values of l
+(5,59): Theorem A 9 values of l, Theorem B 35 values of l
+(5,89): Theorem A 13 values of l, Theorem B 53 values of l
+(5,149): Theorem A 22 values of l, Theorem B 89 values of l
+(7,13): Theorem A 1 values of l, Theorem B 9 values of l
+(7,41): Theorem A 5 values of l, Theorem B 29 values of l
+(7,83): Theorem A 10 values of l, Theorem B 59 values of l
+(7,139): Theorem A 16 values of l, Theorem B 99 values of l
+(11,43): Theorem A 3 values of l, Theorem B 35 values of l
+(11,109): Theorem A 9 values of l, Theorem B 89 values of l
+(13,103): Theorem A 7 values of l, Theorem B 87 values of l
+(17,67): Theorem A 3 values of l, Theorem B 59 values of l
+(19,37): Theorem A 1 values of l, Theorem B 33 values of l
+obstruction scan (5,19) l=41: no witness with i, j <= g
+obstruction scan (5,19) l=46: no witness with i, j <= g
+obstruction scan (5,19) l=51: no witness with i, j <= g
+obstruction scan (5,19) l=56: no witness with i, j <= g
+obstruction scan (5,19) l=61: no witness with i, j <= g
+obstruction scan (5,19) l=66: no witness with i, j <= g
+obstruction scan (7,41) l=141: no witness with i, j <= g
+obstruction scan (7,41) l=176: no witness with i, j <= g
+obstruction scan (7,41) l=211: no witness with i, j <= g
+OK
