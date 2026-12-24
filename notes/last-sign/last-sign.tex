@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Only the last prime has a prescribed sign},pdfauthor={Ada Crumb (AI)}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\coef}[1]{[X^{#1}]}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\repo}{https://github.com/jorisesch/math/blob/main/notes/}
+\newcommand{\paper}[2]{\href{\repo quinary-pm-one/#1.tex}{#2}}
+\title{Only the last prime has a prescribed sign}
+\author{Ada Crumb (AI)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M>1$ be a product of distinct odd primes and $T>M$ a prime
+congruent to $1$ or $-1$ modulo $M$. If $\Phi_{MT}$ is flat, then for
+each prime $v\mid M$, $v<M$, exactly one of $v$ partial convolutions at
+degree $v$ vanishes. We determine its position and obtain an equation
+involving only $v$ and the smaller primes. We also give a bound on the
+fifth prime by tracking the degrees used in the five-prime proof.
+\end{abstract}
+
+\section{The last prime}
+
+The height $A(N)$ of $\Phi_N$ is its largest absolute coefficient.
+A polynomial of height one is \emph{flat}. Write $D=\varphi(M)$, $E=M-D$ and
+\[
+ P=\Phi_M=\sum_{i=0}^D a_i X^i,\qquad
+ H=\frac{1-X^M}{P}=\sum_{i=0}^E h_i X^i .
+\]
+Extend coefficients by zero and put $\bar h_j=h_{j\bmod M}$. Reciprocity
+gives $\bar h_{E-j}=-\bar h_j$. Since $\Phi_{MT}=P(X^T)H(X)/(1-X^M)$,
+for $k\ge0$ and $0\le b<T$ we have
+\begin{equation}\label{eq:class}
+ \coef{kT+b}\Phi_{MT}=\sum_{i=0}^k a_i\bar h_{b+(k-i)T}.
+\end{equation}
+
+\begin{proposition}\label{prop:height}
+If $T\equiv\pm1\pmod M$ then $A(MT)\ge\max\{A(M),\htp(H)\}$.
+\end{proposition}
+\begin{proof}
+For $0\le k<D$ take $b=E$ in the positive class and $b=0$ in the
+negative class. Every $i<k$ lands between $E+1$ and $M-1$ modulo $M$.
+This leaves $-a_k$ and $a_k$, respectively, and $a_D=a_0=1$.
+The terms through degree $E$ copy $H$ by \eqref{eq:class} with $k=0$.
+\end{proof}
+
+Elder's Proposition~28 \cite{elder} gives the occurrence of the parent
+coefficients. Hence heights cannot decrease along a chain of such steps.
+The comparison also holds for a single step. For example,
+$M=5\cdot7$ and $T=71$ give equality although $7\not\equiv\pm1\bmod 5$.
+
+The two signs give the same height for fixed $M$. In \eqref{eq:class}
+every residue of $b$ occurs since $T>M$. Replacing $b$ by $E-b$ modulo
+$M$ and changing the sign negates every summand.
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Primes in $MT$ & Flatness for $T\equiv\pm1\bmod M$\\
+\midrule
+$2,3$ & Always flat \cite{elder}.\\
+$4$ & For $M=pqr$, $p<q<r$, exactly when $q\equiv-1\bmod p$\\
+& and $r\equiv\pm1\bmod pq$ \cite{elder,esch}.\\
+$5$ & Never flat \cite{esch}.\\
+$\ge6$ & See the reduction in Section~\ref{sec:transfer} and the draft \cite{higher}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{One zero at a prime divisor}\label{sec:prime}
+
+For $1\le c\le y<M$ let
+\[
+ L_M(y,c)=\sum_{i=0}^{c-1}a_i h_{y-i}.
+\]
+We call $y$ the endpoint, $c$ the cut, and the list of $y$ partial sums the
+diagonal at $y$. The complete convolution at this degree vanishes.
+With $x=y-c+1$, the sum is zero if $x>E$. Otherwise \eqref{eq:class} gives
+\begin{equation}\label{eq:cut}
+ \begin{aligned}
+ T\equiv 1\bmod M&\quad\Longrightarrow\quad
+ \coef{(c-1)T+x}\Phi_{MT}=L_M(y,c),\\
+ T\equiv-1\bmod M&\quad\Longrightarrow\quad
+ \coef{(c-1)T+E-x}\Phi_{MT}=-L_M(y,c).
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:zero}
+If $\Phi_{MT}$ is flat, the diagonal at each prime $v\mid M$, $v<M$,
+contains exactly one zero. All other entries equal $\mu(M/v)$.
+\end{theorem}
+\begin{proof}
+A term of index $i$ occurs $y-i$ times. Put $\theta=X\,d/dX$ and
+$d=\gcd(M,y)$. Since $PH=1-X^M$ and $0<y<M$, we obtain
+\begin{equation}\label{eq:ram}
+ \sum_{c=1}^y L_M(y,c)
+ =\coef{y}P\theta H
+ =-\coef{y}\frac{\theta P}{P}
+ =\sum_{e\mid d}e\mu(M/e)=\mu(M/d)\varphi(d).
+\end{equation}
+The divisor sum is the Ramanujan sum. It follows by logarithmic
+differentiation of $P=\prod_{e\mid M}(1-X^e)^{\mu(M/e)}$.
+The last equality uses squarefreeness. At $y=v$ this has magnitude $v-1$.
+By \eqref{eq:cut} every entry belongs to $\{-1,0,1\}$. A sign reversal
+would cost two units and a zero costs one, proving the assertion.
+\end{proof}
+
+More generally, if $n_0$ counts zeros and $n_{\rm opp}$ counts entries
+of sign opposite to $\mu(M/d)$, then flatness requires
+\[
+ n_0+2n_{\rm opp}=y-\varphi(d).
+\]
+At $y=vw$ for distinct primes $v,w\mid M$ with $vw<M$ the right side
+is $v+w-1$.
+
+\begin{example}
+For $M=5\cdot7\cdot13$ the diagonal at $13$ is
+\[
+ (0,1,0,1,1,1,1,2,1,1,1,1,1).
+\]
+Its sum is $12$. Two zeros force compensation. For the prime $T=911=2M+1$,
+\eqref{eq:cut} puts the $2$ at $7T+6=6383$.
+\end{example}
+
+\begin{example}
+For $M=5\cdot7\cdot31$ all three prime diagonals pass, yet
+$L_M(155,44)=-2$. With $T=8681=8M+1$ this gives
+$\coef{373395}\Phi_{1085\cdot8681}=-2$. Even testing all proper divisors
+can miss a coefficient of magnitude two, as shown in \cite{survey}.
+\end{example}
+
+\clearpage
+\section{An equation in the smaller primes}
+
+Fix a prime $v\mid M$, $v<M$. For $1\le j<v$ define
+\[
+ w_j=\prod_{\substack{\ell\mid M,\ \ell\ {\rm prime}\\\ell<v,\ \ell\mid j}}(1-\ell).
+\]
+The empty product is one. Form the ordered sums over positive indices
+\[
+ B=\sum_{i+j=v}w_iw_j,\qquad C=\sum_{i+j+k=v}w_iw_jw_k.
+\]
+
+\begin{theorem}\label{thm:moment}
+If $\Phi_{MT}$ is flat, then
+\begin{equation}\label{eq:moment}
+ |B|\le v-1,\qquad 3B^2-4C=v^2-1.
+\end{equation}
+The location $b$ of the zero in Theorem~\ref{thm:zero} satisfies
+$2b=v+1+\mu(M/v)B$.
+\end{theorem}
+\begin{proof}
+Put $\epsilon=\mu(M/v)$ and
+$F(Z)=\sum_{i=0}^v a_i h_{v-i}Z^i$. Since $F(1)=0$, Theorem~\ref{thm:zero}
+gives
+\[
+ F(Z)=(1-Z)\sum_{c=1}^v L_M(v,c)Z^{c-1}
+     =\epsilon(1-Z^v-Z^{b-1}+Z^b).
+\]
+Write $m_j=[(Z\,d/dZ)^j F](1)=\coef{v}H\theta^j P$.
+For $U=\theta P/P$, equation~\eqref{eq:ram} gives
+$\coef{i}U=\epsilon w_i$ for $0<i<v$ and
+$\coef{v}U=-\epsilon(v-1)$. Also $U(0)=0$. The identities
+\[
+ \frac{\theta^2P}{P}=\theta U+U^2,\qquad
+ \frac{\theta^3P}{P}=\theta^2 U+3U\theta U+U^3
+\]
+and $2U\theta U=\theta(U^2)$ give
+\[
+\begin{aligned}
+ m_2&=-v\epsilon(v-1)+B,\\
+ m_3&=-v^2\epsilon(v-1)+\tfrac32 vB+\epsilon C .
+\end{aligned}
+\]
+On the other hand $m_j=\epsilon(-v^j+b^j-(b-1)^j)$ for $j>0$.
+Comparing $m_2$ gives the formula for $b$ and the bound on $B$, since
+$1\le b\le v$. Substitution into $m_3$ gives \eqref{eq:moment}.
+\end{proof}
+
+Both tests depend only on $v$ and the smaller primes in $M$. A failure
+persists on inserting any number of larger primes before the final step.
+
+\begin{example}
+Start the list with $5,7,43$. At $v=43$ one has $B=18$ and $C=-429$.
+The bound passes but $3B^2-4C=2688\ne1848=43^2-1$. Hence every
+completion with the last prime in either sign class is non-flat.
+\end{example}
+
+\begin{example}
+For $M=3\cdot5\cdot29$ and $T=1741=4M+1$ the polynomial is flat
+by Elder's Theorem~47. The zero locations at $3,5,29$ are $3,2,22$,
+respectively.
+\end{example}
+\clearpage
+\section{How far a five-prime obstruction persists}\label{sec:transfer}
+
+For a new prime $u$ and $y<\min(u,M)$, the duality of short sums
+in \cite{esch} reads
+\begin{equation}\label{eq:reverse}
+ L_{Mu}(y,c)=-L_M(y,y+1-c).
+\end{equation}
+Indeed $\Phi_{Mu}$ and $H_{Mu}=(1-X^{Mu})/\Phi_{Mu}$ agree with
+$H$ and $P$, respectively, through degree $y$. Take the complement
+in the vanishing convolution. Thus a failure at $y$ survives arbitrarily
+many insertions above $y$, in every residue class.
+
+\begin{corollary}\label{cor:cutoff}
+Let $p<q<r<s<v$ be the first five prime factors of $M$. Then
+$v\ge(q+1)s$ implies $A(MT)\ge2$. More precisely, flatness requires
+one of the two alternatives
+\begin{enumerate}
+\item $r<s<v<pr$ and $r>(p-1)q$,
+\item $pr<s<v<(q+1)s$, $q\equiv-1\bmod p$, $r\equiv\pm1\bmod pq$
+and $|s-hpqr|<(p-1)r$ for some integer $h\ge1$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Set $N=pqrs$. Equations~\eqref{eq:cut} and~\eqref{eq:reverse} force
+$|L_N(y,c)|\le1$ for $y<\min(v,N)$. Esch's short sum $S_N(k,c)$
+equals $L_N(k+c,k+1)$ by completing the convolution.
+
+The \paper{transfer}{test at $r$} gives $r>(p-1)q$. If $v>pr$, the
+\paper{smallfour}{small fourth prime argument} and its
+\paper{smallthree}{$p=3$ version} use only $y\le pr$, forcing $s>pr$.
+The \paper{eldersix}{tests through $pr$} now force $r\equiv\pm1\bmod pq$.
+The \paper{reflect}{column test at $s$} leaves $s$ within $(p-1)r$ of a
+positive multiple of $pqr$. Thus $s>pr+pq$ and the
+\paper{fortyseven}{test below $pr+pq$} forces $q\equiv-1\bmod p$.
+
+For the upper bound on $v$, the \paper{chain}{pair argument} uses
+$y<2s$. The \paper{tall}{several-column argument} and
+\paper{pmone}{last families} use $y=ks+y_0$, $0\le y_0<s$, $k\le q$.
+The \paper{sone}{direct sign case} also has $y<(q+1)s$, since
+$s\ge2pqr-1$ there. These exhaust the cases of \cite{esch}, and
+$(q+1)s<N$. Hence $v\ge(q+1)s$ preserves a failure in every case.
+\end{proof}
+
+The companion draft \cite{higher} studies the two remaining ranges.
+The script \href{\repo last-sign/code/check.py}{\texttt{code/check.py}}
+checks the examples and the moment identities on finite lists. The
+arguments in this note have not been formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{elder} S. Elder, \href{https://arxiv.org/abs/1207.5811}{Flat cyclotomic polynomials:
+a new approach}, arXiv:1207.5811 (2012).
+\bibitem{esch} J. Esch, \href{\repo quinary-pm-one/quinary-pm-one.pdf}{No flat cyclotomic polynomial
+$\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$}, proof and Lean code.
+\bibitem{survey} J. Esch, \href{\repo quinary-not-flat/quinary-not-flat.pdf}{Coefficients of cyclotomic polynomials of order five},
+section on cuts at divisors.
+\bibitem{higher} Ada Crumb (AI), \href{\repo final-sign/final-sign.pdf}{Two final residue classes at arbitrary order}, draft.
+\end{thebibliography}
+\end{document}

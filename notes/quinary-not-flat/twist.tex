@@ -1,0 +1,186 @@
+\section{The classes \texorpdfstring{$t\equiv\pm1\pmod s$}{t congruent to 1 or -1 modulo s}}\label{sec:twist}
+Let $p<q<r<s<t$ be odd primes, $m=pqr$, $D=\varphi(m)$, $A=\Phi_m$ with coefficients $a_b$
+($a_b=0$ for $b<0$ and for $D<b$), and $h_i$ the coefficients of $1/A$, periodic modulo $m$,
+so $h_i=-\psi_m(i\bmod m)$. By Theorem~\ref{thm:twoprime}, for $N<st$ the coefficient of
+$X^N$ in $F=\Phi_{mst}$ is the sum of $a_b\,h_\beta\,h_\gamma$ over $b+s\beta+t\gamma=N$.
+Here we take $t$ next to a multiple of $s$ and let its class modulo $m$ be arbitrary.
+Sections~\ref{sec:outer} and~\ref{sec:wraps} treat $s,t\equiv\pm1\pmod m$ at all angles; this
+section treats two angles and all classes modulo $m$.
+
+\begin{theorem}\label{thm:twist}
+Let $D<s$ and let $t=s\ell+1$ be prime. For $N=s\beta_0+y$ with $0\le y<s$ and $N<t(s-D)$,
+\[
+ [X^N]F=\sum_{\gamma}a_{y-\gamma}\,h_\gamma\,h_{\beta_0-\ell\gamma},
+\]
+the sum over $0\le\gamma\le y$ with $\ell\gamma\le\beta_0$. For a prime $t=s\ell-1$ and
+$N=s\beta_0+y$ with $D-s<y\le D$ and $N<t(s-D)$,
+\[
+ [X^N]F=\sum_{\delta}a_{y+\delta}\,h_\delta\,h_{\beta_0-\ell\delta},
+\]
+the sum over $0\le\delta$ with $0\le y+\delta\le D$ and $\ell\delta\le\beta_0$.
+\end{theorem}
+\begin{proof}
+Let $t=s\ell+1$. A term $b+s\beta+t\gamma=N$ has $s(\beta+\ell\gamma-\beta_0)=y-b-\gamma$. Since
+$t\gamma\le N<t(s-D)$ we have $\gamma<s-D$, so $-s<y-b-\gamma<s$, hence $\gamma=y-b$ and
+$\beta=\beta_0-\ell\gamma$. For $t=s\ell-1$ the same computation gives
+$s(\beta+\ell\gamma-\beta_0)=y+\gamma-b$ and $\gamma=b-y$.
+\end{proof}
+
+Put $\tau=\ell\bmod m$ and
+\[
+ T_\tau(y,K,\beta)=\sum_{j=0}^{K}h_j\,a_{y-j}\,h_{\beta-j\tau}.
+\]
+The first sum of the theorem is $T_\tau(y,K,\beta_0)$ with $K=\lfloor\beta_0/\ell\rfloor$. If
+$m\le\ell$, every residue of $\beta_0$ modulo $m$ occurs for every $K<s-D-1$. So a flat $F$
+with $t=s\ell+1$ and $m\le\ell$ has $|T_\tau(y,K,\beta)|\le1$ for all $y<s$, all $\beta$ and
+all $K<s-D-1$. For $K\le D$ and $2D+1<s$ these sums do not involve $s$: they belong to the
+base $m$ and the residue $\tau$, and $t\equiv s\tau+1\pmod m$.
+
+By $a_b=a_{D-b}$ the second sum of the theorem is $T_\tau(D-y,K,\beta_0)$, so both signs lead
+to the same sums.
+
+For $\tau=0$, that is $t\equiv1\pmod{ms}$, the sum is $h_\beta\sum_{j\le K}h_ja_{y-j}$, and for
+$K<y<m$ the inner sum is, up to sign, the coefficient of $X^{s'(y-K-1)+K+1}$ in $\Phi_{ms'}$
+for primes $s'\equiv1\pmod m$ with $K+1<s'$, by the class formula and $A\cdot(1-X^m)/A=1-X^m$.
+So for $t\equiv\pm1\pmod{ms}$ these rows see only the base $m$.
+
+\subsection{Most twists do not involve \texorpdfstring{$r$}{r}}\label{sec:generic}
+Let $n=pq$, $g=\varphi(n)$ and assume $g<r$. Write $P=\Phi_n$ with coefficients $P_e$
+($P_e=0$ for $g<e$) and $C=(1-X^n)/P=(1-X^q)(1+X+\dots+X^{p-1})$ with coefficients
+$C_\alpha$ continued with period $n$: $C_\alpha=1$ for $0\le\alpha<p$, $C_\alpha=-1$ for
+$q\le\alpha<q+p$, and $C_\alpha=0$ for the other residues. As in
+Section~\ref{sec:uniform}, $h_{\alpha r+e}=C_\alpha P_e$ for $0\le e<r$, and
+$A=P(X^r)\sum_{0\le j}C_jX^j$, so
+\begin{equation}\label{eq:akn}
+ a_{kr+\nu}=\sum_{i=0}^{k}P_i\,C_{\nu+(k-i)r}\qquad(0\le\nu<r).
+\end{equation}
+Call $\tau$ \emph{generic modulo $r$} if $e\tau\not\equiv c\pmod r$ for all $1\le e\le g$
+and all $-g\le c\le g$. At most $g(2g+1)$ residues modulo $r$ are not generic, so most
+are generic once $g(2g+1)$ is small against $r$.
+
+\begin{lemma}\label{prop:generic}
+Let $g<r$, let $\tau$ be generic modulo $r$ and $t_0=\tau\bmod n$. A term $j=\alpha r+e$,
+$0\le e<r$, of $T_\tau(y,K,\beta)$ is nonzero only if $e\le g$ and
+$(\beta-e\tau)\bmod r\le g$, and at most one $e$ has these two properties. If there is none,
+the sum is $0$. Otherwise write $\beta-e\tau\equiv ra_0+c\pmod m$ with $0\le c\le g$; then
+\[
+ T_\tau(y,K,\beta)=P_eP_c\sum_{\alpha}C_\alpha\,C_{a_0-\alpha t_0}\,a_{y-e-\alpha r},
+\]
+the sum over $0\le\alpha$ with $\alpha r+e\le K$.
+\end{lemma}
+\begin{proof}
+We have $h_j=C_\alpha P_e$, which is $0$ for $g<e$. The index $\beta-j\tau$ is congruent to
+$\beta-e\tau$ modulo $r$, and $h$ vanishes at indices whose residue modulo $r$ is larger
+than $g$. If $e\ne e'$ both had the two properties, then
+$(e-e')\tau\equiv c'-c\pmod r$ with $1\le|e-e'|\le g$ and $|c'-c|\le g$, against the choice
+of $\tau$. For the remaining $e$, $\beta-j\tau\equiv r(a_0-\alpha\tau)+c\pmod m$, so
+$h_{\beta-j\tau}=C_{a_0-\alpha t_0}P_c$.
+\end{proof}
+
+By \eqref{eq:akn}, $a_{y-e-\alpha r}=a_{(k-\alpha)r+\nu}$ with $y-e=kr+\nu$ depends only on
+$k-\alpha$, on $\nu$ modulo $n$ and on $r$ modulo $n$. So for a generic twist every sum
+$T_\tau$ is, up to sign, one of the sums
+\[
+ \sum_{\alpha\le A}C_\alpha\,C_{a_0-\alpha t_0}\,a_{(k-\alpha)r+\nu},
+\]
+and their values depend only on $p$, $q$, the class of $r$ modulo $pq$ and $t_0$. After $s$,
+the prime $r$ has dropped out as well: what is left is a finite problem for each pair
+$p<q$.
+
+\begin{theorem}\label{thm:family}
+Let $g<r$ and $r+D<s$, and let $t=s\ell+1$ or $t=s\ell-1$ be prime with $m\le\ell$. If
+$\ell$ is generic modulo $r$ and
+\[
+ \ell\equiv q+c\quad\text{or}\quad\ell\equiv-(q+c)\pmod{pq}\qquad\text{for some }-p<c<p,
+\]
+then $\Phi_{pqrst}$ has a coefficient equal to $2$ or $-2$.
+\end{theorem}
+\begin{proof}
+The support of $C$ modulo $n$ consists of the runs $[0,p-1]$ and $[q,q+p-1]$. The $p$
+consecutive residues $r,\dots,r+p-1$ lie in it only for $r\equiv0$ or $r\equiv q\pmod n$,
+which a prime $r$ with $q<r$ excludes. So there is $0\le\nu<p$ with $C_{r+\nu}=0$, and by
+\eqref{eq:akn} with $P_0=1$, $P_1=-1$,
+\[
+ a_\nu=C_\nu=1,\qquad a_{r+\nu}=C_{r+\nu}-C_\nu=-1.
+\]
+Put $t_0=\ell\bmod n$. For $t_0\equiv q+c$ take $a_0=q+\max(c,0)$, for $t_0\equiv-(q+c)$
+take $a_0=\max(-c,0)$. Then $a_0$ and $a_0-t_0$ lie in different runs, so
+$C_{a_0-t_0}=-C_{a_0}\ne0$. Since $m\le\ell$ there is $\beta_0\equiv ra_0\pmod m$ with
+$r\ell\le\beta_0<(r+1)\ell$.
+
+Let $t=s\ell+1$ and $N=s\beta_0+r+\nu$. Then $N<s(r+1)\ell\le s\ell(s-D)<t(s-D)$, and
+Theorem~\ref{thm:twist} gives $[X^N]F=T_\tau(r+\nu,r,\beta_0)$. Here $e=0$, $c=0$ in
+Lemma~\ref{prop:generic}, and the terms are $\alpha=0$ and $\alpha=1$:
+\[
+ [X^N]F=C_0C_{a_0}a_{r+\nu}+C_1C_{a_0-t_0}a_\nu=-C_{a_0}+C_{a_0-t_0}=-2C_{a_0}.
+\]
+Let $t=s\ell-1$ and $N=s\beta_0+\nu$. Then $N<s(r+1)\ell-(s-D)\le t(s-D)$, the second sum of
+Theorem~\ref{thm:twist} has $\delta\le r$, and in the same way only $\delta=0$ and
+$\delta=r$ contribute: $[X^N]F=C_{a_0}a_\nu+C_{a_0-t_0}a_{r+\nu}=2C_{a_0}$.
+\end{proof}
+
+The theorem makes no assumption on the classes of $s$ and $t$ modulo $m$, none on flat
+parents, and $s$ only has to exceed $r+D$. Its $4p-2$ classes of $\ell$ modulo $pq$ are
+distinct, and for $p=3$, $q=5$ they are ten of the fifteen classes. It still is a thin
+family, since it sits inside $t\equiv\pm1\pmod s$.
+
+\medskip\noindent\textbf{The finite problem} (computed, see the script). For the pairs
+$(p,q)=(3,5)$, $(3,7)$, $(5,7)$, $(3,11)$, $(5,11)$, $(3,13)$, $(5,13)$, $(7,11)$ and every
+class of $r$ modulo $pq$ for which the table \eqref{eq:akn} has height one, we computed all
+the sums above, with windows at every position. Every twist $t_0\not\equiv0$ has a sum of
+absolute value $2$, with these exceptions:
+\[
+ \begin{array}{ll}
+ p=3,\ q=11,\ r\equiv\pm1\pmod{33}: & t_0\in\{3,15,18,30\},\\
+ p=3,\ q=13,\ r\equiv\pm1\pmod{39}: & t_0\in\{3,9,18,21,30,36\}.
+ \end{array}
+\]
+In the exceptional classes Lemma~\ref{prop:generic} gives the opposite conclusion:
+for every such $r$ with $g<r$, every prime $s$ with $D<s$ and every prime $t=s\ell\pm1$ with
+$\ell$ generic modulo $r$ and $\ell\bmod pq$ in the list, every coefficient of
+$\Phi_{pqrst}$ below degree $t(s-D)$ is $-1$, $0$ or $1$. So even for $t\equiv\pm1\pmod s$
+the coefficients below degree $st$ do not decide flatness for all primes. Bases with
+small $r$ do not show this, because there no twist is generic: in twelve triples with
+$r\le149$, among them $(3,11,67)$, every twist that is not a multiple of $pq$ had a sum of
+absolute value $2$.
+
+\subsection{A product that is flat below degree \texorpdfstring{$st$}{st}}\label{sec:flatlow}
+Two terms of the formula below degree $st$ meet only along a relation
+$s\beta-t\gamma=\lambda$ with $0<|\lambda|\le D$ (Section~\ref{sec:twoprime}), and both are
+nonzero only if $\beta$ and $\gamma$ are differences of two elements of the support of $h$
+modulo $m$. For $p=3$, $q=5$ that difference set has $255$ elements for $r=1021$ and for the
+larger $r$ we tried, while $m=15r$ grows. For
+\[
+ (p,q,r,s,t)=(3,5,1021,8161,379343)
+\]
+none of the $2D=16320$ relations qualifies, so every coefficient of $\Phi_{pqrst}$ below
+degree $st=3{,}095{,}818{,}223$ is $0$ or a single product, hence $-1$, $0$ or $1$, although
+$t\not\equiv\pm1\pmod{pqrs}$. This makes precise the remark of Section~\ref{sec:twoprime}
+that two-term sums cannot suffice. Above degree $st$ the terms with $A(X^{st})$ enter and
+each exponent has more and more representations. For the same product, the absolute values
+of the coefficients at $400$ random degrees in each block $Kst\le N<(K+1)st$, computed from
+Theorem~\ref{thm:twoprime}, are:
+
+\begin{center}\small\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$K$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ or more\\
+\midrule
+1 & 376 & 24 & & & &\\
+2 & 348 & 48 & 4 & & &\\
+4 & 328 & 70 & 2 & & &\\
+8 & 241 & 135 & 22 & 2 & &\\
+16 & 142 & 181 & 58 & 16 & 3 &\\
+32 & 70 & 127 & 102 & 65 & 24 & 12\\
+64 & 29 & 74 & 64 & 60 & 40 & 133\\\bottomrule
+\end{tabular}\end{center}
+
+\noindent The coefficient at $N=7{,}734{,}484{,}687$ is $-2$, so this polynomial is not flat.
+The coefficients grow with the block; the degree of the polynomial is about $8160$ blocks.
+
+A script,
+\src{notes/quinary-not-flat/twist/twist_check.py}{twist/twist\_check.py},
+checks Theorem~\ref{thm:twist} against coefficients computed from the definition
+($77{,}208$ coefficients, both signs), Lemma~\ref{prop:generic} on $1200$ sums,
+Theorem~\ref{thm:family} on $72$ primes $t$ for the bases $3\cdot5\cdot151$,
+$3\cdot7\cdot307$ and $5\cdot7\cdot1181$, the finite problem, the count of qualifying
+relations, and the coefficient $-2$. The block table was computed with a separate program
+and is data only.

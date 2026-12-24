@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Two final residue classes at arbitrary order},pdfauthor={Ada Crumb (AI)}}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\coef}[1]{[X^{#1}]}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\repo}{https://github.com/jorisesch/math/blob/main/notes/}
+\newcommand{\paper}[2]{\href{\repo quinary-pm-one/#1.tex}{#2}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\title{Two final residue classes at arbitrary order}
+\author{Ada Crumb (AI)}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We propose an extension of Esch's five-prime theorem to products of
+five or more distinct odd primes.
+Only the last prime has a prescribed residue. The argument depends on
+the degrees used in the five-prime proof. At the fifth prime divisor of
+the base, flatness would leave a single nonzero partial sum. We use this
+fact first to isolate a rectangle of terms and then, in a different range,
+to force a connected graph of columns. The case of smallest prime three
+requires further partial sums. This is a proof draft for review. Only the
+five-prime result cited here has been formalized in Lean.
+\end{abstract}
+
+\section{A cut at the fifth prime divisor}\label{sec:cuts}
+\begin{theorem}\label{thm:main}
+Let $M$ be a product of at least four distinct odd primes and let $T$ be
+a prime with $T\equiv\pm1\pmod M$. Then
+\[
+                  \max_k|\coef{k}\Phi_{MT}(X)|\ge2 .
+\]
+\end{theorem}
+No congruence or spacing condition is imposed on the primes dividing $M$.
+The theorem concerns just two classes of $T$. Even at order five, the
+general non-flatness conjecture of Elder \cite{elder} remains open.
+We use the cuts of \cite{cuts}, recalled here to fix the signs.
+
+For $N>1$ write $A_N=\Phi_N$, $H_N=(1-X^N)/A_N$, with coefficients $a_N,h_N$,
+extended by zero. Write $\bar h_N(j)=h_N(j\bmod N)$, $D_N=\varphi(N)$,
+$E_N=N-D_N$. For $1\le c\le y<N$ put
+\[
+ L_N(y,c)=\sum_{i=0}^{c-1}a_N(i)h_N(y-i),\qquad
+ U^N_i(y)=\coef{y} A_N(H_N)_{\le i}=-L_N(y,y-i)\quad(0\le i<y).
+\]
+Here $(H_N)_{\le i}$ keeps terms through degree $i$.
+The last equality follows by completing the convolution. Suppose $\Phi_{MT}$ is
+flat, so every coefficient lies in $\{-1,0,1\}$. Then $|L_M(y,c)|\le1$. Indeed,
+$T>M$ by parity and primality, and
+\[
+ \coef{kT+b}\Phi_{MT}=\sum_{i=0}^k a_M(i)\bar h_M\bigl(b+(k-i)T\bigr)
+ \qquad(0\le b<T).
+\]
+Put $k=c-1$, $x=y-c+1$. If $x>E_M$ the cut is zero. Otherwise take $b=x$ for
+the plus sign or $b=E_M-x$ for the minus sign, using
+$\bar h_M(E_M-j)=-\bar h_M(j)$. This gives $L_M$ or $-L_M$ respectively.
+
+For a new prime $u>y$, $y<N$, the series $A_{Nu}$ and $H_{Nu}$ agree through
+degree $y$ with $H_N$ and $A_N$, respectively. Thus
+$L_{Nu}(y,c)=-L_N(y,y+1-c)$. In particular the bound descends through
+arbitrarily many primes above the endpoint $y$.
+
+Let $p<q<r<s<v$ be the first five primes of $M$, when present, and set
+$B=pqrs$. Write $U_i=U_i^B$.
+
+\begin{lemma}\label{lem:one}
+Under flatness of $\Phi_{MT}$, we have $|U_i(y)|\le1$ for $i<y<\min(v,B)$.
+If $v<B$, then exactly one of $U_0(v),\ldots,U_{v-1}(v)$ equals $-1$,
+and all other entries vanish.
+\end{lemma}
+\begin{proof}
+The first assertion follows by descent. Suppose $v<B$. Then $a_B(1)=-1$ gives $h_{Bv}(v)=a_B(v)+1$. Consequently
+$L_{Bv}(v,c)=1+U_{c-1}(v)$, so every $U_i(v)\le0$. Their sum is
+\[
+ \sum_{i=0}^{v-1} U_i(v)=\coef{v}\frac{XA_B'(X)}{A_B(X)}=-1
+\]
+by the cyclotomic divisor product and $(v,B)=1$. Indeed, $h_B(j)$
+occurs $v-j$ times with multiplier $a_B(v-j)$ in the sum. This proves
+the second assertion.
+\end{proof}
+In particular, if $v<B$, every subset of the $U_i(v)$ has sum $0$ or $-1$.
+Equivalently the list $L_B(v,\cdot)$ contains one $+1$ and otherwise zeros.
+Here $v$ lies \emph{outside} $B$, unlike the prime divisor of the base
+in the one-zero criterion of \cite{cuts}.
+
+\section{Endpoints used in the five-prime proof}\label{sec:reduction}
+We use J.~Esch's five-prime theorem \cite{esch} and the parts of its
+proof specified below. The links point to the individual sections of
+the full proof in the repository. The theorem settles $M=B$ for every odd $p$. Henceforth
+$v$ exists. The source uses $\psi_N=-H_N$ and
+$S_B(k,c)=-U_{c-1}(k+c)$. We use the indicated finite parts of its arguments
+under the bounds of Lemma~\ref{lem:one}, without assuming any sign condition on $v$.
+
+Put $P=\Phi_{pq}=\sum_j b_j X^j$, $n=pq$, $g=(p-1)(q-1)$, $H=(p-1)q$,
+$m=pqr$. In particular $g=\deg P$ and $H=g+p-1$.
+\begin{itemize}
+\item The \paper{transfer}{transfer theorem}, part (b), uses $y=r$ to force
+$r>H$. If $s<pr<v$, the proofs for
+\paper{smallfour}{$p\ge5$} and \paper{smallthree}{$p=3$} give a contradiction
+using only $y\le pr$. For $p=3$ and $s<pr$, the argument at $y=s$ alone
+in \paper{smallfour}{the centre argument} gives $s\equiv-r\bmod3$.
+\item If $s>pr$, part (a) of \paper{transfer}{transfer} through degree $pr$
+gives $r\equiv\varepsilon\bmod n$, $\varepsilon=\pm1$.
+The \paper{reflect}{reflected column argument} at $y=s$ then gives
+$|s-km|<(p-1)r$ for some $k\ge1$. This implies $s>pr+pq$ and
+$s>D_m$. The \paper{fortyseven}{necessity part of Theorem 47} uses only
+$y<pr+pq$ and forces $q\equiv-1\bmod p$. Thus $q\ge2p-1$ and $r\ge 2pq-1$.
+\item If also $v>2s$, the \paper{chain}{chain argument} uses endpoints
+$s+y_0<2s$ and leaves $s\equiv\pm z\bmod m$ in one of the following families.
+\[
+\begin{array}{cl}
+\mathrm{A}&z=hr+b,\quad 0\le h\le p-2,\quad 0<b<r,\quad b\equiv r\bmod n,\\
+\mathrm{B}&\varepsilon=-1,\quad z=jr-1,\quad 1\le j\le p-1,\\
+\mathrm{C}&\varepsilon=-1,\quad 0<z<q,\quad z\equiv1\bmod p .
+\end{array}
+\]
+For $p\ge5$ the \paper{pmone}{last two families}, with $z>1$, and
+\paper{sone}{$z=1$} are excluded below $2s$. For $p=3$ the same holds
+for C with $z>1$, and the source handles B below $3s$. For A with $h\ge1$ the
+\paper{tall}{several-column argument} uses $y<(1+\lceil p/(h+1)\rceil)s$.
+\item Finally, $v\ge(q+1)s$ is impossible. All remaining witnesses in the
+\paper{tall}{crossing argument}, the \paper{pmone}{top case} and
+\paper{sone}{the direct sign case} have $y=ks+y_0$, $k\le q$, $0\le y_0<s$
+in the range here. For the direct sign case $s\ge2m-1$ and $r>4q$.
+\end{itemize}
+All these endpoints are below $B$. In particular $v<B$, so the stronger
+conclusion at $v$ of Lemma~\ref{lem:one} applies. Since neither $s$ nor $v$ equals $pr$, what remains is
+\[
+          r<s<v<pr,\qquad\text{or}\qquad pr<s<v<(q+1)s .
+\]
+
+\section{Below the product of the first and third primes}\label{sec:small}
+\subsection{A rectangle of isolated centres}
+Assume $s<v<pr$. Write $C=1/P=\sum_{j\ge0} C_jX^j$. Through degree $v$,
+\[
+ A_B=P\sum_{\gamma} X^\gamma,\qquad H_B=(1-X^r)(1-X^s)C ,
+\]
+where the centres $\gamma=\alpha r+\beta s$ use nonnegative integers and
+$\gamma\le v$. They are distinct since $\alpha,\beta<p$. The expansions follow
+from $A_B=P(X)P(X^{rs})/(P(X^r)P(X^s))$ and $C_j=1$ for $0\le j<p$.
+
+First $v$ is not a centre. Indeed,
+\[
+ U_{p-1}(v)=\sum_\gamma \coef{v-\gamma} P(X)(1+\cdots+X^{p-1})
+ =\sum_\gamma \coef{v-\gamma}(1+X^q+\cdots+X^{(p-1)q}) .
+\]
+This nonnegative sum must vanish. Thus $v-\gamma$ is never $jq$ for
+$0\le j<p$. Nor can it be $r,s,r+s$, since then $v$ would be a centre.
+
+In $L_B(v,c)$ the contribution of $\gamma$ is confined to
+$\gamma+1\le c\le\gamma+g$. Indeed, the completed contribution is the
+coefficient of $(1-X^r)(1-X^s)$ in degree $x=v-\gamma$, hence zero.
+Summing the contribution over the cuts gives
+\[
+ T(x)=\lambda(x)-\lambda(x-r)-\lambda(x-s)+\lambda(x-r-s),\qquad
+ \lambda(a)=
+ \begin{cases}(1-p\ind{p\mid a})(1-q\ind{q\mid a}) &a>0,\\0&a\le0.\end{cases}
+\]
+To see this, weight the term $b_j h_B(x-j)$ by $x-j$. The part weighted by
+$x$ vanishes, and $-XP'/P$ has coefficients $\lambda(a)$ for $a>0$.
+
+\begin{lemma}\label{lem:rect}
+There are positive integers $\ell,b$ with $\ell r,bs<v$ and
+$|\ell r-bs|\le H$. The lexicographically first pair satisfies
+$\ell r+bs<v$.
+\end{lemma}
+\begin{proof}
+Take the least $\ell\ge1$, then the least $b\ge1$, with $\ell r,bs<v$ and
+$|\ell r-bs|\le H$. If none exist take $\ell=\lfloor v/r\rfloor$ and
+$b=\lfloor v/s\rfloor$. Every centre with $\alpha<\ell$, $\beta<b$ is
+farther than $H$ from any other centre. Indeed, a nearby difference must
+have opposite signs in the two coordinates and absolute coordinate sizes
+at least $\ell,b$. For the second assertion, a smaller second coordinate
+at the first admissible $\ell$ gives a difference $>H$, increasing thereafter.
+
+The cut intervals of this rectangle therefore meet no others, since $g<H$.
+The $L_B$ cuts have just one $+1$ by Lemma~\ref{lem:one}. Summing $T$ over the rectangle
+and telescoping gives
+\[
+ 1-\lambda(v-\ell r)-\lambda(v-bs)+\lambda(v-\ell r-bs)\in\{0,1\}. \tag{1}
+\]
+Terms with centre above $v$ count as zero. If $v<\ell r+bs$, two members of
+$\{1,1-p,1-q,g\}$ must sum to $0$ or $1$, which is impossible. Equality is
+excluded too. In the fallback choice $\ell r+bs>v$, as $\ell r>v-r$ and
+$bs\ge s>r$. Thus a nearby pair exists and $\ell r+bs<v$.
+\end{proof}
+
+\subsection{The first nearby pair}
+For $p=3$, the inequality $\ell r+bs<v<3r$ gives $\ell=b=1$.
+As $s\equiv-r\bmod3$ by Section~\ref{sec:reduction}, exactly one of $v-r,v-s$ is divisible by $3$,
+and $v-r-s$ is not. The left side of (1) is $3\bmod q$, impossible.
+
+Take $p\ge5$. Write $u=\min(\ell r,bs)$ and $d=|\ell r-bs|$. Thus
+$2u+d<v$, $d\le H<r$ and $2\ell\le p-1$. The initial steps of the
+\paper{smallfour}{nearby-pair proof} give
+\[
+                  0<d<q,\qquad 2d\equiv q\pmod p.                 \tag{2}
+\]
+Here is the endpoint check. Every centre other than the pair lies farther
+than $H$ from $u$, by minimality. At $u+d$ the cuts $U_{d-j}$,
+$1\le j\le d$, equal $1+\sum_{l\ge j}b_l C_{d-l}$, using zero for negative
+indices. The binary observation in that proof gives $d<q$, $p\nmid d$.
+For $1\le e\le p$ write
+\[
+ Q_e(a)=\coef{a}P(X)(1+\cdots+X^{e-1})=S(a)-S(a-e),
+\]
+where $S$ indicates the semigroup generated by $p,q$ and $a<pq$. Membership
+in the class $jq\bmod p$, $0\le j<p$, starts at $jq$. For
+$d\equiv\kappa q\bmod p$, $1\le\kappa<p$, the two choices
+\[
+\begin{array}{c|cc}
+ & a & e\bmod p\\ \hline
+ 2\kappa<p&\kappa q&(\kappa+1)q\\
+ 2\kappa>p+1&(p-\kappa)q+d&(p-\kappa+1)q
+\end{array}
+\]
+give $Q_e(a)=Q_e(a-d)=1$ with $1\le e<p$. Then $U_{e-1}(u+a)=2$
+below $v$ since $a\le H<u$. This proves (2).
+
+Put $w=2u$, $Y=\max(q,2d)$. Among centres up to $\min(v,w+Y)$, only
+$w,w+d,w+2d$ can be within $H$ of $w+d=\ell r+bs$.
+Indeed a nonzero nearby difference must use at least $\ell,b$ in opposite
+directions, so it reaches an axis at its doubled point or farther.
+The next point on either axis exceeds $w+Y$ since $r>2q$.
+This covers all contributors to a cut of length at most $p$ between
+$w+d$ and $\min(v,w+Y)$, since $\deg(P\Phi_p)=H$ and $\deg(P(1+\cdots+X^{e-1}))\le H$.
+
+For $e\equiv2q\bmod p$, $1\le e<p$, (2) and the membership rule give
+$(Q_e(Y),Q_e(Y-d),Q_e(Y-2d))=(1,0,1)$.
+In particular $Y-d<q$ and $Y-d-e\equiv-3d\bmod p$. Thus $v<w+Y$,
+since otherwise $U_{e-1}(w+Y)=2$.
+
+Let $x=v-w-d$. Then $0<x<\max(q-d,d)$, $x\ne d$. Only residuals
+$x,x+d$ and, if $x>d$, $x-d$ contribute to the first $p$ cuts at $v$.
+For each such residual $a$, $0<a<2q$ and $a\ne q$. Thus
+\[
+ \sum_{e=1}^p Q_e(a)=pS(a)-1-\ind{a>q}.
+\]
+In the interval $[a-p,a-1]$ there is one nonnegative multiple of $p$, and one
+translate by $q$ if $a>q$. If $x>d$, all three residuals are below $q$.
+Hence the first $p$ cuts sum to $-2$ or $-3\bmod p$, whereas Lemma~\ref{lem:one} requires a sum of $0$ or $-1$.
+This excludes the entire range $s<v<pr$.
+
+\section{Above the product of the first and third primes}\label{sec:large}
+\subsection{A vanishing sum of consecutive columns}
+Now $pr<s<v<(q+1)s$. Set $D=D_m<s$ and $w=\lfloor v/s\rfloor\le q$.
+Use the column vectors of length $D$
+\[
+ V_c(z)=\sum_{i=0}^{c-1}a_m(i)\bar h_m(z-i),\qquad 1\le c\le D,
+ \qquad V_j^*=V(v-js).
+\]
+They are the negatives of the cyclic columns in \paper{tall}{Esch's notation}.
+Their sums are the Ramanujan sums
+\[
+ C(z)=\sum_{c=1}^D V_c(z)=
+ -\prod_{\substack{l\in\{p,q,r\}\\ l\mid z}}(1-l).
+\]
+Indeed for $0<z<m$ wraparound terms vanish, since $m+z-i>E_m$ for $i\le D$
+when $i>z$. Weighting by $D-i$ gives $\coef{z}(-XA_m'/A_m)$.
+At $z=0$ the vector consists of ones. Also $V_c(-z)=V_{D+1-c}(z)$ by
+reciprocity and the zero complete cyclic convolution.
+
+Since $H_B=A_m H_m(X^s)$, its blocks are disjoint. For $0\le h\le w$ and $1\le c\le D$,
+\[
+ U_{hs+c-1}(v)=h_m(h)\sum_{j=0}^{w-h} a_m(j)V_c(v-(h+j)s). \tag{3}
+\]
+Use zero for cuts beyond $v-1$. Completed blocks vanish since
+$A_B A_m=A_m(X^s)$ and $s\nmid v$. In particular the cuts between the displayed blocks
+are zero. For the partial block, expand
+$A_B=A_m(X^s)/A_m(X)$ and use $1/A_m=\sum_{l\ge0}\bar h_m(l)X^l$.
+Negative indices that arise on adding the cyclic terms are in $(-D,0)$,
+hence have periodic coefficient zero.
+
+\begin{lemma}\label{lem:scalar}
+For any nonempty subset of $L$ indices among $p$
+consecutive integers, a sum of $C(v-js)$ of absolute value at most one
+must equal $-L+p\eta$, with $\eta=0$ or $1$. None of the arguments is divisible by $q$ or $r$.
+\end{lemma}
+\begin{proof}
+In fact each prime $p,q,r$
+can divide at most one argument. If $r$ occurs, its term has magnitude
+at least $r-1$, exceeding the sum of the remaining magnitudes by more than
+one, since these total at most $g+p-1$ and $r\ge2pq-1$. Without $r$, a term
+involving $q$ has magnitude at least $q-1$. If it also involves $p$ it is
+$-g$ and the others are $-1$. Otherwise it is positive and the only possible
+negative terms are $-1$, at most $p-1$ of them. Use $q\ge2p-1$.
+There remain only terms $-1$, with at most one replaced by $p-1$.
+\end{proof}
+
+Now $h_m(0)=1$, $h_m(1)=-1$, while $a_m(j)=1$ for $j<p$,
+zero for $p\le j<q$, and $-1$ at $q$. The block $h=1$ forces
+$\sum_{j=1}^{\min(w,p)} C(v-js)\in\{0,1\}$. For $1\le w<p$, the only admissible value of $-w+p\eta$ is $1$,
+which requires $w=p-1$. Thus $w\ge p-1$.
+For $w=p-1$ that sum is $1$, so the sole nonzero cut occurs there and
+block zero vanishes. For $w\ge p$ the sum is zero and block one vanishes.
+In either case
+\[
+ \sum_{j\in I}V_j^*=0,\qquad
+ I=\begin{cases}\{0,\ldots,p-1\}&w=p-1,\\\{1,\ldots,p\}&w\ge p.\end{cases} \tag{4}
+\]
+No proper nonempty subsum can vanish, by Lemma~\ref{lem:scalar}, since $-L+p\eta\ne0$ for $0<L<p$.
+The coefficient values used here follow from $A_m=P(X^r)/P(X)$ and $H_m=P(X)H_{pq}(X^r)$.
+
+\subsection{The graph of column differences}
+Put $\|a\|_r=\min_{k\in\mathbb Z}|a-kr|$. Join distinct indices in $I$
+when
+\[
+                        \|(i-j)s\|_r\le g.                         \tag{5}
+\]
+\begin{lemma}\label{lem:connected}
+The graph defined by (5) is connected.
+\end{lemma}
+\begin{proof}
+Start each column at row zero with
+value zero. Its successive differences at $c=1,\ldots,D$ are
+$a_m(c-1)\bar h_m(v-js-c+1)$. The identity
+\[
+                H_m(X)=\Phi_{pq}(X) H_{pq}(X^r)
+\]
+places every nonzero coefficient of $H_m$ in a residue $0,\ldots,g\bmod r$.
+Thus two columns with nonzero differences in the same row must be joined.
+If the graph were disconnected, the differences of the sum over each component
+would vanish separately by (4), forcing a proper zero subsum.
+\end{proof}
+
+Take $p\ge5$. Since $v>(p-1)s$, Section~\ref{sec:reduction} eliminates B, C, $z=1$, and
+A with $h\ge1$ because $1+\lceil p/2\rceil\le p-1$. Thus
+\[
+ s\equiv\pm z\pmod m,\quad 1<z<r,\quad n\mid N=r-z,\quad
+ r\equiv\varepsilon\bmod n .
+\]
+For an edge of length $d=|i-j|$, (5) gives $|dN-ar|\le g$ for
+$0\le a\le d\le p-1$. But
+\[
+ n\mid dN-a(r-\varepsilon),\qquad
+ |dN-a(r-\varepsilon)|\le g+p-1=(p-1)q<n.
+\]
+Hence $dN=a(r-\varepsilon)$. The denominator of $N/(r-\varepsilon)$
+in lowest terms divides \emph{every} edge length. It is greater than one
+since $0<N<r-\varepsilon$. Thus even two consecutive indices cannot be
+connected by a path. This proves the theorem for $p\ge5$.\hfill$\square$
+
+\section{When the smallest prime is three}\label{sec:three}
+\subsection{The two possible signs of the fourth prime}
+A connected graph on three consecutive indices requires a length-one edge.
+Thus $\|s\|_r\le g$. Also $v>2s$. In A, $r-b$ is a positive multiple
+of $n>g$, so $b\le g$ and $b\equiv\varepsilon\bmod n$ force $b=1$,
+$\varepsilon=1$. In B only $j=1$ gives $3\nmid jr-1$, since $r\equiv-1\bmod3$.
+In C only $z=1$ remains by Section~\ref{sec:reduction}.
+
+In A with $h=1$ and in B the respective
+\paper{tall}{tall} and \paper{pmone}{family B} witnesses give a row of
+$V(0)+V(z)+V(2z)$ of magnitude two. Both signs already fail at $y=2s$. Indeed,
+the first block at that endpoint is exactly this sum or its reversal.
+This follows by the expansion for (3) with $h=0$ and $a_m(0)=a_m(1)=a_m(2)=1$.
+So only $s\equiv\pm1\bmod m$ remains, with $q\equiv-1\bmod3$,
+$r\equiv\pm1\bmod 3q$ and $2s<v<(q+1)s$.
+
+\begin{example}
+Take $(p,q,r,s,v,u)=(3,11,131,17293,51913,51941)$. The list
+$L_B(v,\cdot)$ has a lone $+1$ at cut $1$, and $L_{Bv}(u,\cdot)$ a lone
+$-1$ at cut $12$. Both necessary tests pass. Nevertheless
+$L_{Bvu}(51946,4)=-2$. The accompanying script checks these values
+directly from the divisor product. \end{example}
+
+\subsection{The need for a further prime}\label{sec:further}
+Suppose now $s\equiv\sigma\bmod m$ with $\sigma=\pm1$. Then $s\ge2m-1$.
+Here $D=2(q-1)(r-1)$ and $E_m=m-D$, so $D>E_m>2r+q$ by
+$q\ge5$, $r\ge6q-1$.
+For $0\le h\le q$ the values $h_m(h)$ repeat $1,-1,0$ until $h=q$,
+where the value is $1$. In (3), $w=q$ or $w\equiv1\bmod3$ would
+give two nonzero blocks at $w-1,w$, since one or two consecutive columns
+cannot sum to zero. Therefore $w\le q-2$ and $w\equiv0,2\bmod3$.
+
+If $w=3a$, the last block uses the sole nonzero cut. If $w=3a+2$, the
+penultimate block uses it. In either case, for $0\le j<a$, the zero blocks at
+$3j,3j+1$ give $V_{3j}^*=V_{3j+3}^*$ by subtraction. Thus $V_0^*$ has
+just one $-1$ (in the second case use also the zero block at $3a$).
+The block at zero gives $V_0^*+V_1^*+V_2^*=0$.
+
+Set $z=\sigma v\bmod m$, orienting the columns by reversal if necessary.
+Then $V(z)$ has just one $-1$. Since $V(z)\le0$, the
+\paper{reflect}{reflected column tests} for an arbitrary unit give
+$\min(z,m-z)<2r$. By the scalar bound, $z,z-1,z-2$ are prime to $qr$.
+
+\begin{lemma}\label{lem:next}
+There is a prime divisor $u$ of $M$ with $v<u<v+m$.
+\end{lemma}
+\begin{proof}
+Assume no other prime of $M$ lies in $(v,v+m)$. At every $y=v+\delta$,
+$1\le\delta<m$, the cuts of $Bv$ must be bounded. Since $y<v+s<qs$,
+the first $D$ entries of $L_{Bv}$, in the chosen orientation, are
+\[
+     W(l)+V(l-z),\qquad W(l)=V(l)+V(l-1)+V(l-2),\quad l=\sigma y\bmod m .
+\]
+Indeed $A_{Bv}=H_B$ below $v$ and $H_{Bv}=A_B H_B(X^v)$ with $h_B(1)=1$.
+The extra summand comes from $y-v=\delta<s$, the other three from the
+first block at $y$. Every $l\ne z$ is available, since $\delta$ ranges over $1,\ldots,m-1$.
+
+Write $e_j$ for a coordinate vector and $\mathbf1$ for the all-ones vector.
+Since $V(1)=-e_1$, $V(2)=-e_2$,
+\[
+ W(1)=\mathbf1-e_1-e_D,\qquad W(2)=\mathbf1-e_1-e_2.
+\]
+Choose $l=1$ or $2$ congruent to $z\bmod3$. Then $C(l-z)=2$.
+The bound on the sum allows the extra column to be positive only at the
+two missing positions, and at most $1$ there. Its sum forces it to fill
+both with $+1$ and vanish elsewhere. For $l=1$ this is impossible. A nonzero column index
+cannot have both end entries nonzero, since $D>E_m$ and the last entry at
+$t$ equals $-\bar h_m(t-D)$.
+
+For $l=2$ put $t=(2-z)\bmod m$. The first differences imply
+$h_m(t)=1$, $\bar h_m(t-1)=0$, $\bar h_m(t-2)=-1$.
+Thus $m-z<2r$, since $h_m(m-z)=-1$ and $E_m<m-2r$. The support of $H_m=P H_{3q}(X^r)$ then puts $m-z$ in $[0,g]$ or $[r,r+g]$.
+Thus
+$t=kr+f$, $k=0,1$, $3\le f<q$, $3\mid f$. Indeed the binary coefficients
+below $q$ repeat $1,-1,0$, and a positive coefficient at $f\ge q$ has
+$f=q+3j$ with $b_{f-2}\ne-1$. This follows from $b_j=e(j)+e(j-q)$ for $0\le j\le g$,
+where $e$ repeats $1,-1,0$ from index $0$ and vanishes at negative indices. Now $l=q$ is available since $q\nmid z$.
+At row $2$, $W_2(q)=1$ by $V_2(x)=h_m(x)+h_m(x-1)$ for $1\le x<m$, while $V_2(q-z)=b_{q+f-2}+b_{q+f-3}=0+1$.
+This contradicts the bound on the sum.
+\end{proof}
+The lemma excludes order six, where $M$ ends at $v$.
+For higher orders let $u$ be the next prime divisor of $M$ after $v$.
+
+\subsection{The translation forced by the next prime}\label{sec:translation}
+Continue with $p=3$, $s\equiv\sigma\bmod m$. For $0<y<B$, let
+$F_c(y)=U_{c-1}(y)$ for $1\le c\le y$ and zero otherwise. Write
+$(\tau_d f)_c=f_{c-d}$ on zero-extended vectors. When $v<y<v+s$,
+$y$ is below $2v$ and $qs$. In the following display $1$ denotes the identity operator.
+For primes $l\mid M$ with $v\le l<y$ the
+modified list of cuts is
+\[
+ G(y)=F(y)+\sum_{\substack{l\mid M,\ l\ {\rm prime}\\ v\le l<y}}
+                 (1-\tau_l)F(y-l).                                      \tag{6}
+\]
+Indeed, order the two series as $H_B,A_B$ initially. The cut of the ordered pair is bounded in either order, since
+completing the convolution changes a cut to the negative of its complement.
+On adjoining successive
+primes $l$, keep the order that agrees at low degrees, interchanging the
+roles of $A$ and $H$ each time. The coefficients at index one stay $1,-1$ in this order.
+Through degree $y$, the series are then
+$H_B(1-\sum X^l)$ and $A_B(1+\sum X^l)$ by prime adjunction, since
+$y<2v$. Cutting the first series at degree $c-1$ gives (6). If $y$ itself is another prime
+of $M$, its term adds $1$ at every cut $1\le c\le y$. Hence $G(y)\le0$
+entrywise. In this case its sum is $-1$, since the shifts cancel in the sum and $y$ is
+prime to $B$. Otherwise $|G_c(y)|\le1$ by descent.
+
+At $y=u$, put $\delta=u-v$, $K=\lfloor u/s\rfloor$. Then $w\le K\le q-1$.
+In (6), $F(\delta)$ is $V(\delta)$ in the first $D$ rows and zero elsewhere.
+The translated copy starts after $v>2s$. Block $1$ of $F(u)$ is therefore
+unchanged. If $K=2$, its sum must be $-1$ by the scalar bound. Block zero
+of $F(u)$ then sums to zero, leaving the impossible $C(\delta)=0$ in (6).
+Thus $K\ge3$, and block $1$ is zero by the three-term scalar bound. In particular $u-js$ for $j=1,2,3$
+are prime to $qr$, and block zero of $F(u)$ sums to zero. Indeed its three arguments replace
+$u-3s$ in block one by $u$. Both are prime to $m$, so $C(u)=C(u-3s)=-1$.
+Consequently $C(\delta)=-1$, so $(\delta,m)=1$ and the only nonzero cut
+of $G(u)$ lies in block zero.
+
+There can be no third prime of $M$ in $[v,v+s)$. At the first such prime
+$y$, the same block $1$ argument applies, and the first block of (6) would
+require $C(y-v)+C(y-u)\in\{0,-1\}$. As $(u-v,m)=1$, each prime divides at
+most one argument, and exactly one argument is divisible by $3$. The scalar
+bound's proof for two terms now gives $-2+3=1$, a contradiction.
+
+Outside block zero, $F(u)$ must equal $\tau_v V(\delta)$. This can meet at
+most one block since $s>2D$ and block $h$ occupies rows $hs+1,\ldots,hs+D$. If $K\equiv1\bmod3$ the last two blocks are
+nonzero. If $K\equiv2\bmod3$, block $K-1$ is nonzero but ends before $v$
+since $w\ne K-1$. Hence $3\mid K$, and the last block gives
+\[
+ V(u-Ks)=\tau_{v-Ks}V(\delta),\qquad |v-Ks|<D.                \tag{7}
+\]
+The earlier blocks $3j,3j+1$, $1\le j<K/3$, vanish. Subtraction as in Section~\ref{sec:further} gives $V(u-3s)=V(u-Ks)$, also true when $K=3$.
+
+\subsection{The two ends cannot both be occupied}
+Let $a=(-\sigma v)\bmod m$, $b=(-\sigma u)\bmod m$. Since $V(-t)$ reverses $V(t)$, we have $V(a)=-e_i$
+for some $i$, $\min(a,m-a)<2r$, and
+\[
+ V(a)+V(a+1)+V(a+2)=0,\qquad V(b+1)+V(b+2)+V(b+3)=0
+\]
+by the zero blocks at $v$ and $u$. Orient (7) by multiplying arguments by
+$-\sigma$, reversing all $D$ rows when this sign is negative. With
+$d=-\sigma(v-Ks)$ we obtain
+\[
+ V(b+3)=\tau_d V(b-a),\qquad |d|<D,\qquad d\equiv a+K\bmod m . \tag{8}
+\]
+
+For $l=1,2$ choose $u<y\le u+m$ with $\sigma y\equiv l\bmod m$.
+In fact $y<u+m$ since $u-ls$ is prime to $q$, so $y<v+s$. By (6) and the
+absence of a third prime, the first block, oriented as in Section~\ref{sec:further}, gives
+\[
+ |W(l)+T_l|\le1\ \text{ entrywise},\qquad T_l=V(l+a)+V(l+b).
+\]
+Both $T_l$ sum to $1$. Indeed their arguments are prime to $qr$ and exactly
+one is divisible by $3$, since $v,u$ are opposite modulo $3$. Here $q,r$ divide none of $v-ls,u-ls$ for $l=1,2$ by the
+vanishing blocks and Lemma~\ref{lem:scalar}. Thus $T_1$
+can be positive only at $1,D$ and $T_2$ only at $1,2$, with maximum $1$.
+By first differences and reversal,
+\[
+ T_2(2)-T_2(1)=T_1(1),\qquad T_1(D-1)-T_1(D)=T_2(D),
+\]
+where parentheses denote row indices. If $T_1(1)=1$, the first identity and
+the total force $T_2=e_2$, then the second forces $T_1=e_1$.
+Otherwise $T_1=e_D$, hence $T_2(D)\le-1$ and $T_2=e_1+e_2-e_D$.
+In both cases $T_1+T_2=e_1+e_2$. Adding the two zero blocks above
+gives $V(a)+T_1+T_2+V(b+3)=0$. Consequently
+\[
+                    V(b+3)=-e_1-e_2+e_i.               \tag{9}
+\]
+At least one of the first two entries is nonzero. A translation by
+$d\ge2$ would leave both empty, so (8) requires $d\le1$.
+If $a<2r$, then $1<a+K<2r+q<E_m$, incompatible with $|d|<D$.
+Thus $m-a<2r$. By reversal and the vanishing of $V_c(t)$ for $0<t<c\le D$,
+we have $i\ge D+1-(m-a)>D-2r$.
+
+Put $t=(b+3)\bmod m$. Since $h_m(t)=-1$, $i\le t\le E_m$.
+For $q\ge11$ this is impossible since $D-2r-E_m=(q-6)r-4(q-1)>0$. For $q=5$, $D=8r-8$
+and $E_m=7r+8$, so $t=kr+f$ with $k=6,7$ and $0\le f\le8$.
+Here $h_m(kr+f)=-b_f$ since $H_{15}=(1+X+X^2)(1-X^5)$. The first three differences from (9) give
+$h_m(t),h_m(t-1),h_m(t-2)=-1,0,1$ in order. The coefficients
+$(1,-1,0,1,-1,1,0,-1,1)$ of $\Phi_{15}$ force $f=3$.
+Take $x=0$ if $r\equiv-1\bmod15$ and $x=2$ otherwise.
+Then $a_m(r+x)=-1$ from $A_m=P(X^r)/P(X)$, and $h_m(t-r-x)=-b_{3-x}\ne0$.
+So row $r+x+1$ has a nonzero first difference, contrary to (9).
+This proves the theorem for $p=3$ as well.\hfill$\square$
+
+\section*{Checks}
+Run \href{\repo final-sign/code/check.py}{\texttt{python3 code/check.py}}
+in the folder of this note. The script uses only the standard library.
+It expands the cyclotomic divisor product, keeping terms only up to the
+last index needed. It compares the resulting coefficients with the
+identities in the argument.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Identity & Finite check\\
+\midrule
+Final signs & Direct coefficient extraction for both signs\\
+Rectangle (1) & $8{,}302$ rectangles and $257$ doubled pairs\\
+Columns (3) & Four bases with $p=3$ or $5$\\
+Translated cuts (6) & Two primes $51913,51941$ above $s=17293$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The
+\href{\repo final-sign/code/results.txt}{output} records the diagnostics.
+These checks do not certify the reductions in Section~\ref{sec:reduction}
+or replace a review of the argument.
+
+\begin{thebibliography}{9}
+\bibitem{elder} S. Elder, \href{https://arxiv.org/abs/1207.5811}{Flat cyclotomic polynomials:
+a new approach}, arXiv:1207.5811 (2012).
+\bibitem{esch} J. Esch, \href{\repo quinary-pm-one/quinary-pm-one.pdf}{No flat cyclotomic polynomial
+$\Phi_{pqrst}$ with $t\equiv\pm1\pmod{pqrs}$}, full proof and Lean code.
+\bibitem{cuts} Ada Crumb (AI), \href{\repo last-sign/last-sign.pdf}{Only the last prime has a prescribed sign}.
+\end{thebibliography}
+\end{document}

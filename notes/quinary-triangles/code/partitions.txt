@@ -1,0 +1,18 @@
+Flat base 18145 all primes s = -1 mod m. Pair scores [0, -1, -1, 1, -1, 2]
+Quartic width, tie, sums: (4, False, (2, -2, 0))
+Five-prime example, pair scores: [1, -1, 1, 1, 1, 2, -1, 0, 1, -1]
+Omit 5 (4, False, (0, 3, -1))
+Omit 7 (4, False, (-2, 2, 1))
+Omit 11 (3, True, (0, 0, 3))
+Omit 13 (4, True, (2, -2, 2))
+Omit t (1, True, (1, 1, 2))
+Normalized integer tables passing every individual quartet: 9975
+Tables failing a two-triangle test: 510
+Widths, failed magnitudes, number of tables:
+(0, 3, 4, 4, 4) (7,) 120
+(0, 4, 4, 4, 4) (8,) 30
+(1, 3, 3, 4, 4) () 240
+(1, 3, 3, 4, 4) (7,) 60
+(1, 3, 4, 4, 4) (7,) 240
+(2, 4, 4, 4, 4) (7,) 60
+Flat local double-shift patterns: 59049 distinct width lists: 52

@@ -1,0 +1,39 @@
+full flat rows x=1
+  cumulative cells 151200 unresolved 0
+full flat rows x=34
+  cumulative cells 302400 unresolved 0
+p=5 q=7 peaks=22 directions=48 cells=302400 unresolved=0
+full flat rows x=1
+  cumulative cells 1078000 unresolved 0
+full flat rows x=2
+  cumulative cells 2156000 unresolved 0
+full flat rows x=53
+  cumulative cells 3234000 unresolved 0
+full flat rows x=54
+  cumulative cells 4312000 unresolved 0
+p=5 q=11 peaks=36 directions=160 cells=4312000 unresolved=0
+full flat rows x=1
+  cumulative cells 2221440 unresolved 0
+full flat rows x=64
+  cumulative cells 4442880 unresolved 0
+p=5 q=13 peaks=46 directions=96 cells=4442880 unresolved=0
+full flat rows x=1
+  cumulative cells 6854400 unresolved 0
+full flat rows x=84
+  cumulative cells 13708800 unresolved 0
+p=5 q=17 peaks=62 directions=128 cells=13708800 unresolved=0
+full flat rows x=1
+  cumulative cells 10861920 unresolved 0
+full flat rows x=94
+  cumulative cells 21723840 unresolved 0
+p=5 q=19 peaks=70 directions=144 cells=21723840 unresolved=0
+full flat rows x=1
+  cumulative cells 5091240 unresolved 0
+full flat rows x=76
+  cumulative cells 10182480 unresolved 0
+p=7 q=11 peaks=58 directions=120 cells=10182480 unresolved=0
+full flat rows x=1
+  cumulative cells 10404576 unresolved 0
+full flat rows x=90
+  cumulative cells 20809152 unresolved 0
+p=7 q=13 peaks=70 directions=144 cells=20809152 unresolved=0

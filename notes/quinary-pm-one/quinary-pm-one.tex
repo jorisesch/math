@@ -49,7 +49,9 @@ Elder conjectured that every cyclotomic polynomial of order five has
 a coefficient of absolute value at least two. We prove this for all primes
 $3\le p<q<r<s$ and every prime $t\equiv\pm1\pmod{pqrs}$. Elder's Theorem~50
 assumed in addition that $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$.
-We remove both restrictions.
+We remove both restrictions. When $\Phi_{pqrs}$ is not flat the statement is
+immediate, so the new case is a flat $\Phi_{pqrs}$ outside Elder's family. None
+is known, and the proof does not need to know whether one exists.
 
 The key is to stop a convolution before its terms cancel. For each base $pqrs$
 we find a partial sum of magnitude at least two. It occurs as a coefficient
@@ -90,6 +92,18 @@ so $t$ is automatically the largest prime.
 \paragraph{Scope.} Elder's Theorem~50 \cite{Elder} proves this conclusion when
 $r\equiv\pm1\pmod{pq}$ and $s\equiv\pm1\pmod{pqr}$. In particular it rules out
 extending the flat family above by another prime in a class of $\pm1$.
+For a prime $t\equiv\pm1\pmod{pqrs}$ every coefficient of $\Phi_{pqrs}$ occurs,
+up to sign, as a coefficient of $\Phi_{pqrst}$: this is the first step of
+Elder's proof (his Proposition~28, for every base) and the case $c=1$ of
+\eqref{eq:short}. So the theorem is immediate when $\Phi_{pqrs}$ is not flat,
+and Elder's theorem settles the flat polynomials of his Theorem~47. What the
+theorem adds is a flat $\Phi_{pqrs}$ outside that family. No such polynomial is
+known, and Elder's Conjecture~6 says that there is none; if that conjecture is
+true, the theorem covers the same primes as Elder's Theorem~50 with this
+observation. The theorem does not depend on the conjecture, and its proof does
+not decide which $\Phi_{pqrs}$ are flat: it uses sums with more than one
+term, which are coefficients of $\Phi_{pqrst}$ and need not be coefficients of
+$\Phi_{pqrs}$.
 Arnold and Monagan found no flat $\Phi_n$ of order five with $n<10^8$
 (see \cite{Elder}). We did not find the unrestricted statement for the first
 four primes in \cite{Elder,Kaplan,Sanna}. The general conjecture remains open
@@ -117,6 +131,10 @@ proof needs longer sums and Table~\ref{tab:cases} lists the cases.
 Section~\ref{sec:lean} connects each step to its Lean declaration.
 Sections~\ref{sec:sone}--\ref{sec:pmone} give the proof. The numerical checks
 in Section~\ref{sec:checks} illustrate the arguments.
+A short version of ten pages, with the statement, the three tools and the
+steps of the proof in logical order, is
+\src{notes/quinary-pm-one/quinary-pm-one-short.pdf}{quinary-pm-one-short.pdf}
+in the same folder.
 
 \clearpage
 

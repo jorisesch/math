@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The ten mixed differences of the coefficients of a cyclotomic polynomial of order five},
+  pdfauthor={Joris Esch},bookmarksnumbered=true}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\src}[2]{\href{https://github.com/jorisesch/math/blob/main/#1}{\texttt{#2}}}
+\newcommand{\coef}[1]{[X^{#1}]}
+
+\title{The ten mixed differences of the coefficients of $\Phi_{pqrst}$:\\
+seven closed forms and a reduction of the other three}
+\author{Joris Esch}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Use of AI systems.} The results, proofs and programs in this note were found
+and written with the help of AI systems (Anthropic's Claude and OpenAI's Codex), under the
+author's direction. The mixed differences and the comparison of two triangles that this note
+builds on are due to a model of OpenAI \cite{T}.
+
+\begin{abstract}
+For five primes $p<q<r<s<t$ and each pair $i,j$ of them, the mixed difference $C_{ij}$ is a
+signed sum of four coefficients of $\Phi_{pqrst}$ at the corners of a parallelogram with sides
+$pqrst/i$ and $pqrst/j$. If the polynomial is flat, the ten numbers $C_{ij}$ at one position
+satisfy thirty inequalities \cite{T}. We evaluate the $C_{ij}$ with all five primes free. The
+four with $j=t$ are, when $pqrs-\varphi(pqrs)<t$, a difference of two coefficients of
+$\Phi_{pqrs}$ times one coefficient of $(1-X^{pqrs})/\Phi_{pqrs}$. The three with $j=s$ are, for spaced $s$ and $t$, a difference of
+two coefficients of $\Phi_{pqrt}$ times two numbers of the base $pqr$. The last three, with
+$i,j$ among $p,q,r$, are the two-prime class formula with $\Phi_{pqr}$ replaced by a short
+seed made of blocks. Of the thirty inequalities, only three avoid these last three numbers, and
+those three hold whenever both four-prime parents are flat. So an obstruction to flatness from
+the thirty inequalities has to come through $C_{pq}$, $C_{pr}$ and $C_{qr}$. We do not
+evaluate these three for general $s$ and $t$, and nothing in this note proves that a
+polynomial is not flat.
+\end{abstract}
+
+\section{Mixed differences}
+
+Let $p<q<r<s<t$ be odd primes, $N=pqrst$, and $\Phi_N(X)=\sum_n f(n)X^n$, with $f(n)=0$
+outside $0\le n\le\varphi(N)$. The polynomial is \emph{flat} when $|f(n)|\le1$ for all $n$.
+For a squarefree $n$ write $a_n(k)$ for the coefficients of $\Phi_n$ and
+\[ H_n(X)=\frac{1-X^n}{\Phi_n(X)},\qquad \deg H_n=n-\varphi(n), \]
+with coefficients $H_n(k)$. Both $a_n(k)$ and $H_n(k)$ are $0$ for $k$ outside the range of
+degrees, in particular for $k<0$. Throughout,
+\[ m=pqr,\qquad D=\varphi(m),\qquad E=m-D,\qquad M=pqrs . \]
+For two distinct primes $i,j$ dividing $N$ and an integer $n$ put
+\begin{equation}\label{eq:def}
+ C_{ij}(n)=f(n)-f(n-N/i)-f(n-N/j)+f(n-N/i-N/j)
+  =\coef{n}\,\Phi_N(X)\,(1-X^{N/i})(1-X^{N/j}).
+\end{equation}
+
+\begin{remark}[relation to \cite{T}]\label{rem:T}
+In \cite{T} the four coefficients are $f(n')$, $f(n'+h_i)$, $f(n'+h_j)$, $f(n'+h_i+h_j)$ with
+$h_i=b_iN/i$ for positive integers $b_i$. Since $\Phi_N$ is palindromic,
+$f(n)=f(\varphi(N)-n)$, so for $b_i=b_j=1$ that number is $C_{ij}(\varphi(N)-n')$. For general
+$b_i$ it is the sum of the $C_{ij}(\varphi(N)-n'-vN/i-wN/j)$ over $0\le v<b_i$, $0\le w<b_j$,
+because $1-X^{b_iN/i}=(1-X^{N/i})(1+X^{N/i}+\dots+X^{(b_i-1)N/i})$. So the unit shifts
+of~\eqref{eq:def} are enough. All statements of \cite{T} about one position $n'$ and its shifts
+hold for one position $n$ and the shifts of~\eqref{eq:def}, with
+$f=f(n)$, $y_i=f(n-N/i)$ and $z_{ij}=f(n-N/i-N/j)$.
+\end{remark}
+
+\begin{lemma}[\cite{T}, equation~(2)]\label{lem:master}
+Let $i,j$ be distinct primes dividing $N$ and $n_0=N/(ij)$. Then
+\[ \Phi_N(X)(1-X^{N/i})(1-X^{N/j})
+   =\Phi_{n_0}(X)\,\Phi_{n_0}(X^{ij})\,H_{n_0}(X^i)\,H_{n_0}(X^j). \]
+\end{lemma}
+\begin{proof}
+We have
+\[ \Phi_N(X)=\frac{\Phi_{n_0}(X)\,\Phi_{n_0}(X^{ij})}{\Phi_{n_0}(X^i)\,\Phi_{n_0}(X^j)},\qquad
+   1-X^{N/i}=1-(X^j)^{n_0}=\Phi_{n_0}(X^j)\,H_{n_0}(X^j), \]
+and the same for $1-X^{N/j}$ with $i$ and $j$ exchanged.
+\end{proof}
+
+All four factors are polynomials. So $C_{ij}(n)$ is a sum of products of four coefficients,
+over the ways to write $n$ as $e+ij\,x+i\,y+j\,z$. The sections below reorganize this sum for
+each kind of pair, so that it has one term or few.
+
+\section{The four edges at \texorpdfstring{$t$}{t}}
+
+\begin{proposition}\label{prop:t}
+Suppose $M-\varphi(M)<t$. Write $n=tk+c$ with $0\le c<t$. Then
+\[ f(n)-f(n-M)=a_M(k)\,H_M(c), \]
+and for every prime $a\in\{p,q,r,s\}$
+\begin{equation}\label{eq:t}
+ C_{at}(n)=\bigl(a_M(k)-a_M(k-M/a)\bigr)\,H_M(c).
+\end{equation}
+\end{proposition}
+\begin{proof}
+$\Phi_N(X)=\Phi_M(X^t)/\Phi_M(X)$ and $N/t=M$, so
+$\Phi_N(X)(1-X^M)=\Phi_M(X^t)H_M(X)$. The degree of $H_M$ is $M-\varphi(M)<t$, so the
+coefficient at $tk+c$ is $a_M(k)H_M(c)$. Multiplying by $1-X^{N/a}=1-X^{t\,M/a}$ replaces
+$a_M(k)$ by $a_M(k)-a_M(k-M/a)$.
+\end{proof}
+
+For $c=0$ the first identity is $a_M(k)=f(tk)-f(tk-M)$, which is \texttt{coeff\_parent} in
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{Parent.lean}. When $D<s$ the
+factor $H_M=\Phi_m(X)H_m(X^s)$ has the single term $H_M(si'+e')=H_m(i')a_m(e')$ for
+$0\le i'\le E$, $0\le e'\le D$, and vanishes elsewhere.
+
+\section{The three edges at \texorpdfstring{$s$}{s}}
+
+Here the parent is $\Phi_{mt}=\Phi_{pqrt}$. We use the spacing hypothesis of the four-corner
+lemma of \cite{QNF}, which is \texttt{Spacing} in
+\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Corner.lean}{Corner.lean}:
+\begin{equation}\label{eq:S}
+ D<s,\qquad\text{and}\qquad D<|dt-cs|\ \text{ for all integers } 1\le d\le E \text{ and } c .
+\end{equation}
+
+\begin{proposition}\label{prop:s}
+For all primes,
+\begin{equation}\label{eq:s-series}
+ \Phi_N(X)(1-X^{mt})=\Phi_{mt}(X^s)\,\Phi_m(X)\,H_m(X^t),
+\end{equation}
+so $f(n)-f(n-mt)$ is the sum of $a_{mt}(y)H_m(i)a_m(e)$ over the triples with
+$n=sy+ti+e$, $0\le y$, $0\le i\le E$, $0\le e\le D$. Under~\eqref{eq:S} there is at most one
+such triple with $H_m(i)a_m(e)\ne0$. If there is one, then for every prime $a\in\{p,q,r\}$
+\begin{equation}\label{eq:s}
+ f(n)-f(n-mt)=a_{mt}(y)\,H_m(i)\,a_m(e),\qquad
+ C_{as}(n)=\bigl(a_{mt}(y)-a_{mt}(y-mt/a)\bigr)\,H_m(i)\,a_m(e),
+\end{equation}
+and if there is none, both numbers are $0$.
+\end{proposition}
+\begin{proof}
+$\Phi_N(X)=\Phi_{mt}(X^s)/\Phi_{mt}(X)$ and $N/s=mt$, so
+$\Phi_N(X)(1-X^{mt})=\Phi_{mt}(X^s)H_{mt}(X)$, and
+$H_{mt}(X)=(1-X^{mt})\Phi_m(X)/\Phi_m(X^t)=\Phi_m(X)H_m(X^t)$. This is~\eqref{eq:s-series}.
+Let $(y,i,e)$ and $(y',i',e')$ be two triples for the same $n$. Then
+$s(y-y')=t(i'-i)+(e'-e)$ and $|e'-e|\le D$. If $i=i'$, then $s$ divides $e'-e$ and $D<s$
+gives $e=e'$, $y=y'$. Otherwise $d=|i'-i|$ satisfies $1\le d\le E$ and
+$|dt-cs|\le D$ for $c=\pm(y-y')$, against~\eqref{eq:S}. Finally
+$1-X^{N/a}=1-X^{s\,mt/a}$ replaces $a_{mt}(y)$ by $a_{mt}(y)-a_{mt}(y-mt/a)$ and leaves $i$
+and $e$ alone.
+\end{proof}
+
+Formulas~\eqref{eq:t} and~\eqref{eq:s} have the same shape. An edge at $t$ is a first
+difference of the parent $\Phi_{pqrs}$ in the direction $a$, and an edge at $s$ is a first
+difference of the parent $\Phi_{pqrt}$ in the direction $a$, each times numbers of the base.
+The first identity of~\eqref{eq:s} with $e=0$ is one of the four-corner identities of
+\cite{QNF} (\texttt{four\_corners} in Lean).
+
+\section{The three edges among \texorpdfstring{$p$, $q$, $r$}{p, q, r}}
+
+Let $\{a,b,\ell\}=\{p,q,r\}$. Now $N/a=b\ell\cdot st$ and $N/b=a\ell\cdot st$, so both
+shifts move the index of $\Phi_m(X^{st})$ and nothing else.
+
+\begin{proposition}\label{prop:seed}
+Put $d_{ab}(Y)=\Phi_m(Y)(1-Y^{a\ell})(1-Y^{b\ell})$. Then
+\begin{equation}\label{eq:seed-series}
+ \Phi_N(X)(1-X^{N/a})(1-X^{N/b})
+  =\frac{d_{ab}(X^{st})\,\Phi_m(X)}{\Phi_m(X^s)\,\Phi_m(X^t)},
+\end{equation}
+and
+\begin{equation}\label{eq:seed}
+ d_{ab}(Y)=H_{pq}(Y)\,(1-Y^r)\,\bigl(1+Y^{ab}+Y^{2ab}+\dots+Y^{(\ell-1)ab}\bigr).
+\end{equation}
+Here $H_{pq}(Y)=(1-Y^p)(1-Y^q)/(1-Y)$ has the coefficient $1$ on $[0,p)$, $-1$ on $[q,q+p)$
+and $0$ elsewhere. So $d_{ab}$ consists of $\ell$ translates of the block
+$H_{pq}(Y)(1-Y^r)$, and it has at most $4p\ell$ nonzero coefficients.
+\end{proposition}
+\begin{proof}
+$\Phi_N(X)=\Phi_m(X^{st})\Phi_m(X)/(\Phi_m(X^s)\Phi_m(X^t))$ gives~\eqref{eq:seed-series}.
+For~\eqref{eq:seed} use
+\[ \Phi_m(Y)=\frac{(1-Y^m)(1-Y^p)(1-Y^q)(1-Y^r)}{(1-Y)(1-Y^{pq})(1-Y^{pr})(1-Y^{qr})} \]
+and cancel $(1-Y^{a\ell})(1-Y^{b\ell})$. What is left is
+$\dfrac{(1-Y^p)(1-Y^q)(1-Y^r)}{1-Y}\cdot\dfrac{1-Y^m}{1-Y^{ab}}$.
+\end{proof}
+
+The right side of~\eqref{eq:seed-series} is the product that gives the coefficients
+themselves, with $\Phi_m(X^{st})$ replaced by $d_{ab}(X^{st})$. So the two-prime class formula
+(Theorem ``two-prime class formula'' of \cite{QNF}) holds with the same proof:
+
+\begin{corollary}\label{cor:seed}
+Let $g$ be the coefficients of $1/\Phi_m$, periodic modulo $m$. Write an integer
+$0\le n'$ as $n'=Kst+it+js$ with $0\le i<s$, $0\le j<t$ and $-1\le K$, and put
+\[ Q_{ab}(K;i,j)=\sum_{k+u+v=K}d_{ab}(k)\,g(i+us)\,g(j+vt)\quad(0\le K),\qquad
+   Q_{ab}(-1;i,j)=0, \]
+the sum over integers $0\le k,u,v$. Then $C_{ab}(n)=\sum_{e=0}^{D}a_m(e)\,Q_{ab}(K_e;i_e,j_e)$,
+where $(K_e,i_e,j_e)$ belongs to $n'=n-e$ and terms with $n<e$ are omitted.
+\end{corollary}
+
+For the coefficient $f(n)$ the same formula has $a_m(k)$ in place of $d_{ab}(k)$. The seed is
+much shorter than $\Phi_m$: for the pair $q,r$ it is $p$ blocks of at most $4p$ entries, while
+$\Phi_m$ has degree $(p-1)(q-1)(r-1)$. The sums over $u$ and $v$ are as long as before.
+
+\section{What the thirty comparisons can use}
+
+Fix $n$, and write $C_{ij}=C_{ij}(n)$ and $z_{ij}=f(n-N/i-N/j)$. Call weights $w_{ij}$ on the ten pairs \emph{balanced} when
+$\sum_{j\ne i}w_{ij}=0$ for every prime $i$; then $\sum w_{ij}C_{ij}=\sum w_{ij}z_{ij}$, so
+flatness gives $|\sum w_{ij}C_{ij}|\le\sum|w_{ij}|$. By \cite{T} and Remark~\ref{rem:T}, all
+these bounds follow from thirty comparisons. For four
+primes $a,b,c,d$ in a cycle,
+\begin{equation}\label{eq:cycle}
+ C_{ab}-C_{bc}+C_{cd}-C_{da}=z_{ab}-z_{bc}+z_{cd}-z_{da},\qquad\text{so}\quad
+ |C_{ab}-C_{bc}+C_{cd}-C_{da}|\le4,
+\end{equation}
+fifteen comparisons in all. For two triangles $\{i,a,b\}$ and $\{i,c,d\}$ with the common prime $i$,
+\begin{equation}\label{eq:bow}
+ |(C_{ia}+C_{ib}-C_{ab})-(C_{ic}+C_{id}-C_{cd})|\le6,
+\end{equation}
+again fifteen. The left side of~\eqref{eq:bow} equals
+$z_{ia}+z_{ib}-z_{ab}-z_{ic}-z_{id}+z_{cd}$.
+
+\begin{proposition}\label{prop:use}
+\begin{enumerate}
+\item Every comparison~\eqref{eq:bow} contains at least one of $C_{pq}$, $C_{pr}$, $C_{qr}$,
+and so do twelve of the fifteen comparisons~\eqref{eq:cycle}. The three that do not are the
+cycles $a,s,b,t$ with $a,b\in\{p,q,r\}$.
+\item Suppose $M-\varphi(M)<t$ and~\eqref{eq:S}. With $n=tk+c$ as in
+Proposition~\ref{prop:t}, and with $(y,i,e)$ the triple of Proposition~\ref{prop:s} if there
+is one,
+\begin{align*}
+ C_{as}-C_{bs}+C_{bt}-C_{at}
+   &=\bigl(a_{mt}(y-mt/b)-a_{mt}(y-mt/a)\bigr)\,H_m(i)\,a_m(e)\\
+   &\quad+\bigl(a_M(k-M/a)-a_M(k-M/b)\bigr)\,H_M(c),
+\end{align*}
+where the first term is absent if there is no triple.
+\item If moreover $\Phi_m$, $H_m$, $\Phi_{pqrs}$ and $\Phi_{pqrt}$ are flat, the three
+comparisons of the cycles $a,s,b,t$ hold at every $n$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) In~\eqref{eq:bow} the four primes other than $i$ are split into two pairs $\{a,b\}$ and
+$\{c,d\}$. If $i\in\{p,q,r\}$, one of the edges at $i$ ends at another prime of $\{p,q,r\}$.
+If $i\in\{s,t\}$, the other four primes contain $p,q,r$ and one more prime, so one of the
+pairs $\{a,b\}$, $\{c,d\}$ lies in $\{p,q,r\}$. A cycle on four primes has two disjoint pairs
+of opposite vertices and every other pair is an edge. If it contains $p$, $q$ and $r$, at most
+one of the pairs $pq$, $pr$, $qr$ is a pair of opposite vertices, because any two of them
+share a prime, so another one is an edge. Otherwise it contains $s$, $t$ and two primes
+$a,b$ of $\{p,q,r\}$, and it avoids the edge $ab$ exactly when $a$ and $b$ are opposite.
+(2) Subtract~\eqref{eq:s} for $b$ from~\eqref{eq:s} for $a$, and~\eqref{eq:t} for $a$
+from~\eqref{eq:t} for $b$. (3) Under these hypotheses $|H_M(c)|\le1$ by the remark after
+Proposition~\ref{prop:t}, each factor in~(2) is at most $1$ in absolute value, and each
+difference of two parent coefficients is at most $2$. So the left side is at most $4$.
+\end{proof}
+
+So under the hypotheses of~(3) the comparisons that use only the seven closed forms test
+nothing beyond the flatness of the two parents. Any contradiction with flatness that the
+thirty comparisons can give has to use $C_{pq}$, $C_{pr}$ or $C_{qr}$, that is, the sums of
+Corollary~\ref{cor:seed}.
+
+\section{Checks}
+
+The program \src{notes/quinary-edges/code/edges_check.py}{edges\_check.py} in the folder
+\texttt{code} checks the following with exact integers. It needs Python with NumPy and runs
+for about $40$ seconds; its output is saved beside it.
+\begin{enumerate}
+\item Lemma~\ref{lem:master} for all ten pairs, the series behind~\eqref{eq:t},
+\eqref{eq:s-series}, \eqref{eq:seed-series} and the seed~\eqref{eq:seed}, as polynomial
+identities on the full polynomials of $3\cdot5\cdot7\cdot11\cdot13$ and
+$5\cdot7\cdot11\cdot13\cdot17$ (heights $23$ and $67$).
+\item Proposition~\ref{prop:t} at every degree of the full polynomials of
+$3\cdot5\cdot7\cdot11\cdot677$ and $3\cdot5\cdot7\cdot13\cdot797$, where
+$M-\varphi(M)$ is $675$ and $789$.
+\item Proposition~\ref{prop:s} at $400$ degrees for the base $3\cdot5\cdot7$ with
+$s=2851$, $t=5653$ and at $200$ degrees for the base $3\cdot5\cdot11$ with $s=6977$,
+$t=10141$; both pairs satisfy~\eqref{eq:S}. Half of the degrees are random and half are of the
+form $sy+ti+e$. No degree has two triples, and all three edges at $s$ agree with~\eqref{eq:s}.
+\item The count in Proposition~\ref{prop:use}(1).
+\end{enumerate}
+The example of \cite{T} ($5\cdot7\cdot11\cdot13\cdot t$ with $t\equiv2\pmod{5005}$) was
+recomputed separately on the full polynomial for $t=15017$.
+
+\section{What is open}
+
+The three sums $C_{pq}$, $C_{pr}$, $C_{qr}$ are not evaluated here for general residues of
+$s$ and $t$ modulo $m$. Each failing comparison is a signed sum of four or six coefficients of
+$\Phi_N$ that exceeds $4$ or $6$, so it can only occur at a position where one of those
+coefficients already has absolute value at least $2$ \cite{T}. To prove that some comparison
+fails for all primes is therefore at least as hard as Elder's conjecture \cite{Elder} that no
+$\Phi_{pqrst}$ is flat, which remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Elder} S.~Elder, Flat cyclotomic polynomials: a new approach, arXiv:1207.5811 (2012).
+\bibitem{T} Two triangles with a common prime: mixed differences of cyclotomic coefficients
+of orders four and five, note by a model of OpenAI, December 2026,
+\src{notes/quinary-triangles/quinary-triangles.pdf}{notes/quinary-triangles}.
+\bibitem{QNF} J.~Esch, Coefficients of cyclotomic polynomials of order five: what is proved,
+checked and open, note, December 2026,
+\src{notes/quinary-not-flat/quinary-not-flat.pdf}{notes/quinary-not-flat}.
+\end{thebibliography}
+\end{document}

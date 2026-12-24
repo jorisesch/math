@@ -1,0 +1,139 @@
+\section{From local pairs to an odd collection}
+\begin{theorem}[Column sums determine the rank]\label{rank}
+Suppose all nonzero coefficients of both $A$ and $G$ are odd.
+Let $n=|\operatorname{supp} A|+|\operatorname{supp}G|$.
+For \emph{any} within-column pairings, the matrix of
+\eqref{pair} has rank exactly $n-2$ over $\mathbb F_2$.
+Even summing its rows within each column before taking the rank
+gives the same answer.
+\end{theorem}
+\begin{proof}
+Take any vector $(\alpha,\beta)$ in the kernel of the summed
+matrix. Form $B,C$ having these bits as coefficients on the
+respective supports, zero elsewhere. Each copy contributes exactly
+once to the sum for its column. Since every nonzero multiplicity is
+odd, the kernel equations are precisely
+\[
+ B(X^u)G(X)+A(X^u)C(X)=0
+ \quad\text{in }\mathbb F_2[X]/(X^M-1).
+\]
+As in Lemma~\ref{rigid}, evaluation on the two sets of roots gives
+$A\mid B$ and $G\mid C$. The degree bounds make both multiples
+constant, leaving only the two independent constant vectors.
+Both already annihilate the unsummed matrix.
+\end{proof}
+
+There is a useful refinement. The column sums with their summed
+right sides are always consistent: use the actual signs. In each
+column exactly half the copies have negative product, by $V_d=0$.
+Thus for $t>M$ and odd nonzero magnitudes a failed pair can always
+be turned into an odd collection by adding whole columns.
+Indeed express its row as a sum of column rows by Theorem~\ref{rank}.
+The actual signs evaluate its left side to zero, so the chosen
+columns together contain an even number of pairs. Take their
+symmetric difference with the failed pair. This gives odd cardinality
+and zero total row. The rank itself therefore cannot distinguish
+flatness. The decisive issue is the parity of the right sides.
+
+\subsection{Two chains for an infinite family}
+Here is a direct construction without solving a linear system.
+It explains an obstruction in a known non-flat family. It does not
+require flatness of the parent.
+\begin{theorem}\label{chains}
+Let $q=3h+2$ be an odd prime, $r>4q$ prime, $m=3qr$, and
+$s>r$ prime with $s\equiv-1\bmod m$. For $M=ms$ and $u=1$,
+the consecutive pairing has an odd collection of $4h+7$ pairs
+with every label occurring evenly.
+\end{theorem}
+\begin{proof}
+Put $J=qs$. Write $(a,b;c,d')$ for the pair joining
+$(a,c)$ to $(b,d')$. The six low pairs are
+\[
+ (0,1;i,i-1)\quad(i=1,q+1,q+2,3q+2),\qquad
+ (0,q-2;i,i-q+2)\quad(i=q,4q).
+\]
+In the remaining pairs add $J$ to both row labels. In these
+relative coordinates take two paths, each with alternating steps
+$1,2,1,2,\ldots$:
+\[
+ 0\longrightarrow q-4\quad(2h-1\text{ steps}),\qquad
+ q-1\longrightarrow2q-3\quad(2h\text{ steps}).
+\]
+For a step $a\to b$ take $(a,b;b-a,0)$. Close the paths with
+\[
+ (q-4,2q-3;q+2,1),\qquad (0,q-1;4q,3q+1).
+\]
+The high rows form a cycle. The low rows have even counts as well.
+There are $2h$ steps of size one and $2h-1$ of size two.
+After including the closing pairs the odd $G$ labels are exactly
+$0,1,2,q+2,3q+1,4q$, just as in the six low pairs.
+The total size is $6+(2h-1)+2h+2=4h+7$.
+
+\paragraph{Why these pairs actually occur.}
+Put $P=\Phi_{3q}$ and $C=(1-X^q)(1+X+X^2)$.
+Up to degree $4q$ the low rows of $A$ agree with $P$, and
+$G$ agrees with $C/(1-X^{3q})$. Indeed, writing $F=\Phi_m$,
+we have $F=P(X^r)/P(X)$, $(1-X^m)/F=P(X)C(X^r)$,
+$A=F(X^s)/F(X)$ and $G=F(X)(1-X^{ms})/F(X^s)$.
+Consequently each low pair is first in its column:
+for the longer steps the next support entry below $q$ or $4q$
+in $G$ lies exactly $q-2$ places earlier, and $[X^{q-2}]P=1$.
+
+Through relative index $4q$, the high rows $a_{J+z}$ agree with
+\[
+ B=-P+X^{q-2}(1+X^q+X^{2q}).
+\]
+Indeed the terms from $F(X^s)$ have indices $0,1,2,q$
+with signs $+,+,+,-$. The first three give
+$X^{q-2}(1+X+X^2)P$ since $s\equiv-1\bmod m$ and
+the negative offsets $-q,\ldots,-1$ hit the zero gap of
+$(1-X^m)/F$ modulo $m$. Also $s>4q$.
+The support of $B$ consists of the vertices of the two paths
+and the single index $3q-2$, all of magnitude one. To see this,
+use $[X^i]P=f(i)+f(i-q)$ for $0\le i<2q$,
+where $f$ vanishes at negative indices and takes the values
+$1,-1,0$ on residues $0,1,2$ modulo three. The added monomials
+cancel the entries at $q-2,2q-2$ and introduce $3q-2$.
+
+Every step pair is last in its column since its endpoints
+are consecutive support indices of $B$ and $g_0,g_1,g_2=1$.
+In relative column $2q-2$, from row $q-4$ onward the only events
+are $q-4,2q-3$: the possible $G$ offsets are
+$q+2,q+1,q,2,1,0$. In relative column $4q$, from row zero
+onward the events are $0,q-1,q,3q-2$.
+These suffixes start at a pair boundary because each column
+has even length. The columns used are strictly between zero and
+$M$, so $j+i\le M$ precludes any wrap. This verifies the closing
+pairs and finishes the proof.
+\end{proof}
+The script \texttt{code/chains.py} checks example instances by
+truncated products. No computation is needed in the proof.
+
+\begin{corollary}[Six translated copies]
+Under the hypotheses of Theorem~\ref{chains}, for primes
+$t\equiv\pm1\bmod M$ we have
+\[
+ \sum_n\bigl([X^n]\Phi_{Mt}\bigr)^4-
+ \sum_n\bigl([X^n]\Phi_{Mt}\bigr)^2
+ \ \ge\ 144\lfloor t/M\rfloor .
+\]
+\end{corollary}
+\begin{proof}
+Replace $J$ by $J_b=qs+br$ for each
+$b\in\{0,1,2,q,q+1,q+2\}$. The high rows now agree with
+$[X^b]C$ times $B$ through relative index $4q$.
+Indeed $(q+2)r+4q<s$ and the offsets $br+z-q+i$
+for $i=0,1,2$ below $br$ land in a zero gap:
+the preceding block ends at most at $(b-1)r+2q-2$.
+For $b=0$ use the original periodic gap.
+In relative column $4q$ the last four products are therefore
+$[X^b]C$ times $(1,1,-1,-1)$ in row order. Since the full column
+sum is zero, row $k=J_b+q-1$ has value $2[X^b]C$ at $J_b+4q$
+for step one. For step minus one reflect the column by $x\mapsto e-x$
+and negate the value by anti-reciprocity of $G$.
+
+The six rows are distinct and $k+1<(q+1)s<d/4$ since
+$d=2(q-1)(r-1)(s-1)$. Both signs have $t>M$ since $M-1$ is even.
+Each row gives at least $\lfloor t/M\rfloor$ indices below half the
+degree, each contributing 12. Reciprocity doubles the sum.
+\end{proof}

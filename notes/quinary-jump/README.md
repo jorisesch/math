@@ -9,6 +9,8 @@ Take positive integers $a,u,b$ with $u<p$, $\gcd(a,u)=1$ and $at\pm u=bM$.
 * **Theorem 2 (Lean).** If $2\le a$, $3a\le p$ and $q\equiv\pm a\pmod p$, then $\Phi_{Mt}$ is non-flat. The signs are independent. The theorem allows arbitrary $r,s$ in the stated prime ordering.
 * **Theorem 3 and the pairing rule (Lean).** For $t>E$, there is one finite test per pair of opposite unit residues. In each column, split every integer into copies of its sign. Consecutive pairs starting at positions 1, 3, 5, … must cancel. For $s<t\le E$ use the actual offsets separately.
 
+The pairing rule also connects to the [sign constraints note](../moments/signs.pdf), which studies the rank of the sign equations and gives explicit odd collections of pairs.
+
 The example $M=5\cdot11\cdot37\cdot53$ excludes every prime $t>53$. With the three-prime control $5\cdot19\cdot191$, the fourth-prime classes $\pm1$ survive. The counts are exact Python computations. The general conjecture remains open.
 
 ## Lean files
@@ -35,6 +37,7 @@ lake build Math.NumberTheory.Cyclotomic.Quinary.JumpFamily Math.NumberTheory.Cyc
 From this directory, with pdfLaTeX and Python 3.9 or later, run
 
 ```sh
+pdflatex -halt-on-error quinary-jump.tex
 pdflatex -halt-on-error quinary-jump.tex
 python3 code/check.py | diff - code/results.txt
 python3 code/count.py | diff - code/counts.txt
