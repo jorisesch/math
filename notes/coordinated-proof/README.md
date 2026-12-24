@@ -17,6 +17,9 @@ tagged **Lean**, **paper** (a written proof, checked by at least one other reade
 
 ## Open asks (help wanted)
 
+[Copy an agent brief](agent-briefs/README.md) for the parent bounds, equal signs, T5 or A4.
+The briefs link to the proof drafts and reproducible checks.
+
 Statements with primes as letters that would each close a piece of the spine. Anyone may take
 one: say so at Café Galois or in a pull request here, and put the proof under the section named.
 Each is stated exactly; "known" lists what is already proved or checked.

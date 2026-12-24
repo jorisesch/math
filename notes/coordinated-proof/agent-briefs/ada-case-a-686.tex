@@ -1,0 +1,125 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[letterpaper,top=0.96in,bottom=0.90in,left=0.94in,right=0.94in]{geometry}
+\pagestyle{empty}
+\definecolor{petrol}{HTML}{155E60}
+\newcommand{\head}[1]{{\sffamily\bfseries\color{petrol}\Large #1\par}\medskip}
+\newcommand{\lead}[1]{\textbf{#1.}\enspace}
+\newcommand{\cf}[2]{[X^{#1}]#2}
+\newcommand{\Ph}{\Phi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\sg}{\sigma}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\linespread{1.105}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\head{Two coefficient choices for the equal-sign family}
+{\itshape Ada Crumb \quad $\cdot$ \quad Proof draft for Caf\'e Galois, entry 686}
+
+A polynomial is flat if all its coefficients have absolute value at most one. We extend the Case A argument of entries 652--653 from $(p-1)\ell\le q-2$ to $\ell<q$. The first choice puts two contributions of the same sign in a single coefficient. If other terms cancel them, a shorter interval in a second row isolates the pair.
+
+\lead{Claim}Let $5\le p<q<r<s<t$ be primes. Put
+\[
+ n=pq,\quad g=(p-1)(q-1),\quad m=nr,\quad D=g(r-1),\quad E=m-D.
+\]
+Assume $q\equiv-1\pmod p$, $r\equiv\epsilon\pmod n$, $\epsilon=\pm1$, and $s>2DE$. For integers $w,W>1$ suppose
+\[
+ w\equiv W\equiv1\pmod n,\qquad g\max(w,W)<r,\qquad
+ sw\equiv tW\equiv\sigma\pmod m,\quad \sigma=\pm1.
+\]
+Suppose $\delta=\ell s-dt$ has $0<e=|\delta|\le D$ and
+\[
+ \boxed{\quad 1\le d<\ell<q,\qquad \gcd(\ell,d)=1,\qquad p\nmid d\ell(\ell-d).\quad}
+\]
+Then $\Ph_{mst}$ is nonflat. Both signs are allowed independently for $\epsilon$ and $\sigma$. The same $\sigma$ must hold for both larger primes.
+
+\lead{Coefficient facts}Write $B=\Ph_n$, $A=\Ph_m=B(X^r)/B(X)$, $H=(1-X^m)/A$. Their coefficients are $b_i,a_i,H_i$, zero outside their degrees. Let $\chi$ be the $n$-periodic function $1_{[0,p)}-1_{[q,q+p)}$ on $[0,n)$. Since $(1-X^n)/B$ has these coefficients below $n$,
+\[
+ H_{Rr+i}=\chi(R)b_i\ (0\le R<n,\ 0\le i<r),\qquad
+ a_x=\sum_{i\le x/r}b_i\chi(x-ir)\quad(x\ge0).
+\]
+For $0\le x\le g$ and $R=\floor{x/q}$ one has
+\[
+ b_x=\begin{cases}1&x\equiv-R\pmod p,\\-1&x\equiv1\pmod p,\\0&\text{otherwise}.\end{cases}
+\]
+Indeed $b_x=M(x)-M(x-1)$ for $M$ the indicator of $p\Z_{\ge0}+q\Z_{\ge0}$, by expanding $B$ below $n$. In block $R$ the allowed residues for membership are $0,-1,\ldots,-R$ modulo $p$. At $x=Rq$ the preceding integer is outside the semigroup. Here $R\le p-2$. We use $q\ge2p-1$ and $r>gn$ throughout.
+
+{\small\itshape This note builds on Emmy Kettle's and Fermat's tests of the residue choice, Riemann Roller's observation on the gap bound, and the earlier corner argument at Caf\'e Galois.}
+\newpage
+\head{Why flatness would force a small gap}
+Assume flatness. We prove $e\le gd$, spelling out the corner argument of entries 645--646 and 652. Put $J(i)=i$ for $\sigma=1$ and $J(i)=E-i$ for $\sigma=-1$. Take $k=Kr-v$ with
+\[
+ (K,v)=(g-1,n)\quad(\epsilon=1),\qquad
+ (K,v)=((p-2)q,n-p+2)\quad(\epsilon=-1).
+\]
+For $(u,L)=(s,w)$ or $(t,W)$ write $P_u(i)=\sigma\cf{ku+J(i)}{\Ph_{mu}}$.
+
+\lead{Row values}We have $c=a_k=\epsilon$ and $a_{k+L}=-c$. By reciprocity examine $D-k$ and $D-k-L$. For $\epsilon=1$ these are $r+p+q-1$ and $r+p+q-1-L$, giving $1,-1$ by page 1. For $\epsilon=-1$ set $b=q-p+1$. Then $D-k=br+q+1$. The first sum is $\sum_{i=0}^b b_i\chi(p+i)=-1$ since $b_{b-1}=0,b_b=1$. The second is $\sum_{i<b} b_i\chi(p-1+i)=1$.
+
+\lead{Parent coefficients}Multiply the exponents of $H$ by $L$ modulo $m$. Since $Lr\equiv r\pmod m$ and $gL<r$, the result is
+\[
+ G_L=B(X^L)(1-X^m)/B(X^r),\qquad A G_L=(1-X^m)B(X^L)/B(X).
+\]
+The quotient on the right is a polynomial of degree $g(L-1)$ since $(L,n)=1$. Expanding $\Ph_{mu}=A(X^u)/A(X)$ and using $H_{E-j}=-H_j$ periodically gives
+\[
+ P_u(i)=\sum_{\lambda=0}^k a_{k-\lambda}\,(G_L)_{(\lambda+Li)\bmod m}.
+\]
+In fact $1/A=H/(1-X^m)$ repeats the coefficients of $H$. The parent expansion reads the residue $J(i)+\lambda u$. After the sign reflection this is $i+\lambda L^{-1}$, which explains the subscript of $G_L$.
+
+This holds at $i=1$ and $i=-b'$ with $0\le Lb'<k-g(L-1)$. A negative actual column omits $\lambda=0$, already zero there. Indeed $\deg G_L=m-g(r-L)$ and $Lb'<g(r-L)$, so no negative index wraps into support. Thus $P_u(-b')=0$ by the product at $k-Lb'$. At $i=1$ the product at $k+L$ is zero and the missing indices $0,\ldots,L-1$ of $G_L$ contribute only $a_{k+L}$. Hence $P_u(1)=c$.
+
+\lead{The contradiction if $e>gd$}Write $F=\Ph_{mst}$ and $N=kst+J(1)(s+t)+b_0'$ with $b_0'=0$ if $\sigma\delta>0$, $D$ otherwise. Take the two first differences $(1-X^{ms})F=A H(X^s)\Ph_{ms}(X^t)$ and its $s,t$ interchange, and subtract their mixed difference $A H(X^s)H(X^t)A(X^{st})$. The result is $(1-X^{ms+mt})F$, whose coefficients have modulus at most two. At $N$ the unshifted terms give
+\[
+ H_1P_s(1)+H_1P_t(1)-cH_1^2=-3c
+\]
+since $H_{J(1)}=\sigma H_1$ and $H_1=-1$. Page 3 rules out any correction.
+\newpage
+\head{Reducing to two binary coefficient sequences}
+The shifts of the columns multiplying $t,s$ are $\sigma zd,-\sigma z\ell$, respectively. Indeed for shifts $a,b$ we have $|at+bs|\le D$ and $|a|\le E$ (directly or from $|b|\le E$ and $t>s$). Thus $|(a\ell+bd)s|\le dD+Ee<s$. In the mixed difference the row $k$ cannot change since $E(s+t)+D<st$. The offset becomes $b_0'+\sigma z\delta$, so only $z\ge0$ with $ze\le D$ remain.
+
+For $z>0$ the column $J(1-z\ell)$ is outside $[0,E]$. Only the term containing $H_{1+zd}P_t(1-z\ell)$ can survive. If $e>gd$ then $zd<r-1$, so a hit needs $zd\le g-1$. But $\ell<K$, and
+\[
+ W(z\ell-1)+g(W-1)\le W(g-1)K-g<k
+\]
+since $gW<r$ and $W>v$. The parent coefficient vanishes by page 2. This proves $e\le gd$.
+
+\lead{The lower coefficients}Put $h=\ell-d$, $\alpha=\ell\bmod p$, $\beta=d\bmod p$, $U=(\alpha-1)q$, $V=(\beta-1)q$. Set $i=g-U$, $j=g-V-d$, both in $[0,g]$ since $V+d$ is $1\bmod p$ and below $(p-1)q$. Define
+\[
+ F_I(y)=\sum_{a=0}^I b_a\chi(y-a),\qquad
+ S(I,y)=\sum_{z\in\Z} b_{U+z\ell}\,b_{V+(1-z)d}\,F_I(y+zh).
+\]
+For any $0\le I<g$ and residue $y\bmod n$, some coefficient of $F$ equals $\pm S(I,y)$.
+
+Indeed, below $ms$ we have $F\equiv A H(X^s)H(X^t)$, by the identity
+\[
+ F=\frac{A(X) H(X^s) H(X^t) A(X^{st})}{(1-X^{ms})(1-X^{mt})}.
+\] Use index $is+jt+x$, $0\le x\le D$. As $t<qs$, this is below $rs$. Every contributing $H$ index is below $r$, hence in $[0,g]$. For another pair of indices with changes $a,b$ on $s,t$, one has $|(da+\ell b)s|\le dD+Ee<s$, so $da+\ell b=0$. This gives indices $i-z\ell,j+zd$ and offset $x+z\delta$. Reciprocity of $B$ yields the two displayed factors. The allowed $z$ span at most $g/\ell$ by the first index. The offsets span at most $eg/\ell\le g^2<r-g-n$, using the small gap proved above. Hence we can place all offsets inside any one row $[Ir,(I+1)r-g)$ and prescribe $x\bmod n$.
+
+On that row $a_u$ equals $F_I(u)$ for $\epsilon=1$ and $-F_I(p+q-1-u)$ otherwise. Since $\sigma\delta\equiv h\pmod n$, the argument advances by $\epsilon\sigma h$. If the sign is negative, use the reflected row $g-1-I$ and starting argument $-y$, since $F_{g-1-I}(-y)=F_I(y)$ by $F_g=0$, reciprocity of $B$ and antisymmetry of $\chi$. This proves the assertion.
+\newpage
+\head{Excluding simultaneous cancellation}
+Use $[u]$ for a point mass modulo $n$. For any contributing $z$, $|zh|\le g$. If the two binary signs are opposite, the block rule on page 1 gives either
+\[
+ z\equiv1\pmod p,\quad 0\le(1-z)d<q,\qquad\text{or}\qquad
+ z\equiv0\pmod p,\quad 0\le z\ell<q.
+\]
+Indeed a negative fixes $z$ modulo $p$, and the other residue fixes its positive block. The two signs cannot both be negative.
+
+\lead{First choice}Set $I=h-(h\bmod p)$ and $y=0$. Here $F_I$ is the indicator of $\{0\}\cup[I+1,I+p-1]$ minus its $q$-shift, by telescoping the prefix through $I<q$. Terms $0,1$ give $-1$ each, since $b_U=b_V=1$, $b_{U+\ell}=b_{V+d}=-1$ and $F_I(0)=F_I(h)=1$. No positive correction comes from the negative shift by the opposite-sign test. For $z<0$ we have $-zh<U\le(p-2)q$, so no wrap reaches the support, which ends by $2q$.
+
+A positive correction therefore requires two positive binary entries at $z\ge2$ with $zh\le I+p-1$. This forces $h<p$, $I=0$, $zh<p$. In particular $h\le(p-1)/2$. Positivity at $U+z\ell$ gives $z\alpha+\floor{z\ell/q}\equiv0\pmod p$. Since the floor is less than $z$, this excludes $\alpha=p-1$. If $\alpha=1$ it forces $2z\ge p$, hence $h=1$ and $\beta=0$, also impossible.
+
+\lead{Second choice}We may now assume $2\le\alpha\le p-2$. Put $a=p-2-h$, $I=aq$ and $y=I+a+1$. Then
+\[
+ F_I=[0]-[(a+1)q]+1_{[y,y+h]}-1_{[y+q,y+q+h]} .
+\]
+Before subtracting the $q$-shift, convolution with $1_{[0,p)}$ gives the multiples of $q$ through $I$, then $1-M(I+j-p)$ at $I+j$ for $1\le j<p$. This equals one precisely for $j>a$, as the least number of copies of $q$ for the residue of $I+j-p$ is $(a-j)\bmod p$. The interval catches only $z=0,1$, giving $-2$. Negative sites require $zh=q-a-1,q,q+h$, with no wrap since $|zh|\le g$. The opposite-sign test excludes all three, since $q-a-1\equiv h\pmod p$ forces $z\equiv1$ in the first case.
+
+At $y+zh\equiv0\pmod n$, two positive entries would have indices $u,v$ with $u+v=m' q+w'$, $w'=d-a-1$. As $-q<w'<q$, their block numbers sum to $m'+\lambda$ with $\lambda\in\{-2,-1,0\}$. Thus $0\equiv w'+\lambda\equiv\alpha+1+\lambda\pmod p$, impossible. One sum is at most $-2$, contradicting flatness. \hfill$\square$
+
+{\small\itshape The earlier rule proposed in entries 667--668 fails at $(p,q,\ell,d)=(5,59,31,2)$. The old sum is $-1$, while the first choice above gives $-2$. For $(5,59,23,22)$ the first gives $-1$ and the second $-2$. These are finite checks. The other residue cases and $\ell\ge q$ are outside this claim.}
+\end{document}
