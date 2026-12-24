@@ -277,6 +277,14 @@ at $k+x<m$. The quotient is a polynomial since $W$ is coprime to $n$.
 The two intervals for $x$ in (6) for $k_0,k_1$ are disjoint, as $|k_1-k_0|>r$.
 Thus $X\le(q+p-1)r+gW$.
 
+**Lean (2026-12-24), this first part.** `Window.loc_wrap` (Quinary/Localize.lean), standard axioms, for
+$s\equiv1/w$, $t\equiv-1/w'$ and $\ell\ge2$: if $\Phi_{mst}$ is flat, $|\delta|=e\ge1$ and $a_e=1$, then every
+$N\ge1$ with $N\equiv1+w'(\ell-1)\pmod m$ has $N+(q+p-1)r+gw'\ge m$. Here $N=m+1-X$. Ingredients:
+`CornerShift.corner_flat_goodA1` (Quinary/CornerTwo.lean, the corner with the one surviving term $z=-1$),
+`Window.loc_extra` (that term is nonzero in every row with $\alpha=\beta=a_k=\pm1$, which is (5)) and
+`Window.coeff_neg_mod_eq_zero` ((6) with $wc$ replaced by its residue mod $m$, so any $\ell$ is allowed).
+The mirror arrangement $s\equiv-1/w$, $t\equiv1/w'$ is not in Lean yet.
+
 We show $X<pr$. In (3) take $R=\lfloor X/r\rfloor$.
 The row $K_0$ has $F_{K_0-1}(K_0+R)=C_{K_0,+}(R)$.
 For $p\le R<q$ both main terms are zero. The last term could occur only

@@ -75,6 +75,8 @@ import Math.NumberTheory.Cyclotomic.Quinary.RowZero
 import Math.NumberTheory.Cyclotomic.Quinary.CornerAny
 import Math.NumberTheory.Cyclotomic.Quinary.StepShort
 import Math.NumberTheory.Cyclotomic.Quinary.StepRows
+import Math.NumberTheory.Cyclotomic.Quinary.CornerTwo
+import Math.NumberTheory.Cyclotomic.Quinary.Localize
 import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
