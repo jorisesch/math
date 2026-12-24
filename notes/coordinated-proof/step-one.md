@@ -235,6 +235,13 @@ $$
 
 ### Localizing X
 
+**Lean (2026-12-24).** (6) is `Window.coeff_neg_col_eq_zero` in Quinary/NegColumn.lean, standard axioms. In the form proved,
+for $sw\equiv1\pmod m$, $w\equiv1\pmod n$, $gw<r$, $1\le c\le s$, $1\le k<m$ and $w(c+g)+(q+p-1)r<m$:
+$[X^{sk-c}]\Phi_{ms}=[X^{k-wc}]\,\Phi_n(X^w)/\Phi_n(X)$ if $wc\le k$ and $0$ otherwise (`Window.coeff_neg_col`),
+so the coefficient vanishes unless $0\le k-wc\le g(w-1)$. Its core is `Window.psi_mod_eq_S`:
+$\psi_m((sy)\bmod m)=[X^y]\,\psi_n(X^r)\Phi_n(X^w)$ for $y<m$. That identity is formula (2) at negative columns
+($\tau=1$). At nonnegative columns, (2) is `HeightTwo.Base.coeff_eq_V`.
+
 First, for a negative representative $x$ with
 $-m+(q+p-1)r+gW<x<0$, (2) can be nonzero only if
 
