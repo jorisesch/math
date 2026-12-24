@@ -86,4 +86,6 @@
    3*5*31, d0 = 0 and 1 mod 15, d0 = 2, 16, 30 mod 31: the sawtooth sum equals the table W
    x = 1 + pq: max|W| = g + pq + phi(pq) on 3*5*151, 3*11*661, 5*7*911, 5*11*2311
    p = 3, x = 1/2: max|W| = g + 2q - 1 on 3*5*151, 3*11*67
+12. Theorem thm:sawnear: W = na + sign(a) rG when (v+1)|a| <= L
+   164 cases on 8 pairs (p, q), two primes r each: the value is exact
 all checks passed

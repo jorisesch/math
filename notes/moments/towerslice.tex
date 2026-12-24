@@ -518,7 +518,64 @@ $\max Q-\min Q$ can be below $2\varphi(n)$ ($13<16$ for $3\cdot5\cdot31$ at $x=1
 $5\cdot11\cdot331$), so the peak uses the asymmetry of $Q$ about its mean. Evidence (check part 11), not a proof.
 \end{remark}
 
+\begin{theorem}[residues near $1$]\label{thm:sawnear}
+In the setting of Proposition~\ref{prop:sawtooth} write $r=1+nL$, $G=\varphi(n)$, and let $a$ be the
+residue of $(x-1)/n$ modulo $r$ in the centered range, so $a\ne0$. Let $v$ be prime to $n$ with
+$q\le v\le p+q-1$ (one of $q+1$, $q+2$ will do), and assume
+\[
+  (v+1)\,|a|\le L .
+\]
+Take $c_0\equiv\mu\equiv v\pmod n$ and $y=(c_0-x\mu)/n\equiv[a<0]\pmod r$. Then
+\[
+  W(c_0,\mu)=na+\operatorname{sign}(a)\,rG ,
+\]
+so $\max|W|\ge rG+n|a|>g+1$, where $g=G(r-1)=\varphi(m)$.
+\end{theorem}
+
+\begin{proof}
+Since $x-1=na$ and $n^{-1}\equiv-L$, the position of the term $(k,i)$ in Proposition~\ref{prop:sawtooth}
+is $y-kL+ai$ modulo $r$, and $A=0$, so its weight is $-\varphi_ic_n(k)h_{v+k-i}$. Three facts about
+$\Phi_n$ are used.
+(i) $\sum_i\varphi_ih_{c-i}=0$ for every $c$, since the periodic product of $\Phi_n$ and $1/\Phi_n$ is
+$1-X^n\equiv0$.
+(ii) $\sum_ii\varphi_ih_{c-i}=-c_n(c)$: this is the periodic coefficient of $X\Phi_n'/\Phi_n$, and from
+$\Phi_n=\prod_{e\mid n}(1-X^e)^{\mu(n/e)}$ one gets $X\Phi_n'/\Phi_n=-\sum_{e\mid n}\mu(n/e)\,e\sum_{j\ge1}X^{ej}$,
+whose coefficient at $c$ is $-\sum_{e\mid(c,n)}\mu(n/e)e=-c_n(c)$.
+(iii) $1/\Phi_n=-(X^p-1)(1+X+\dots+X^{q-1})/(1-X^n)$, so modulo $n$ the coefficient $h_j$ is $1$ on
+$[0,p)$, $-1$ on $[q,q+p)$ and $0$ elsewhere; in particular $h_v=-1$ and $h_j=0$ for
+$j\in[1-G,-1]$ modulo $n$ (since $n-p-q=G-1$).
+
+Let $a>0$ and $y=0$. Compare each value $\langle-kL+ai\rangle$ with the linear value $\ell_{k,i}=r-kL+ai$.
+For $k=0$ the value is $ai=\ell_{0,i}-r$ when $i\ge1$ and $r=\ell_{0,0}$ when $i=0$; here $aG<r$ because
+$aG\le GL/(q+1)<nL$. For $k\ge1$ we have $\ell_{k,i}\ge r-(n-1)L=L+1$ and $\ell_{k,i}<2r$, and the value is
+$\ell_{k,i}-r$ exactly when $ai>kL$, otherwise $\ell_{k,i}$. In the linear part the terms $r-kL$ vanish by
+(i), and the terms $ai$ give by (ii)
+\[
+  a\sum_kc_n(k)c_n(v+k)=n\,a\,c_n(v)=na,
+\]
+since $c_n*c_n=n\,c_n$ and $c_n(v)=\mu(n)=1$. The corrections are $+r\varphi_0c_n(0)h_v$ from $k=0$ (all
+$i\ge1$, using (i) to remove the full sum), which is $-rG\,h_v=rG$, and for each $k\ge1$
+$r\,c_n(k)\sum_{i>kL/a}\varphi_ih_{v+k-i}$. In the last sum the index $v+k-i$ runs over
+$[v+k-G,\;v+k-\lfloor kL/a\rfloor-1]$. This lies in $[1-G,-1]$, where $h=0$ by (iii), because
+$\lfloor kL/a\rfloor\ge k(v+1)\ge v+k$. So $W=na+rG$. For $a<0$ take $y=1$ and the linear value
+$r+1-kL+ai$. For $k=0$ only the term $i=0$ differs (value $1$), which gives $rG\,h_v=-rG$. For $k\ge1$,
+with $k'=n-k$, the value is the linear value plus $r$ exactly when $|a|i>k'L$. Such $i\le G$ exist only
+when $k'(v+1)<G$, so $k'<p-1<v$, and then the index $v+k-i\equiv v-k'-i$ runs over
+$[v-k'-G,\;v-k'-\lfloor k'L/|a|\rfloor-1]\subset[1-G,-1]$. So these corrections vanish too, and $W=na-rG$.
+\end{proof}
+
+\begin{remark}\label{rem:sawnear}
+Theorem~\ref{thm:sawnear} answers a question of Ada Crumb (who proposed the value $na+\operatorname{sign}(a)rG$
+for $|a|G\le L$, from the logarithmic derivative of $\Phi_n$ and the group $k=0$). The proof shows that the
+wraps of the groups $k\ge1$ meet only the zero block of $1/\Phi_n$, so the range extends from $|a|\le L/G$
+to $|a|\le L/(v+1)$. For $5\le p$ this contains the first overlap $L<|a|G\le2L$, since
+$q+3\le(p-1)(q-1)/2$. Check part 12 confirms the value exactly in every case with $(v+1)|a|\le L$ on
+$3\cdot5$, $3\cdot7$, $3\cdot11$, $5\cdot7$, $5\cdot11$, $5\cdot13$, $7\cdot11$, $7\cdot13$ (two primes $r$ each).
+With Corollary~\ref{cor:windows} (window $g$, $gd+m\le s$) it gives a column above $\varphi(ms)$ for every
+such residue $d$. The residues with $L/(q+2)<|a|$, a proportion close to $1$ of all $x$, stay open.
+\end{remark}
+
 What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
-residues that are not idempotent (Remark~\ref{rem:maxform}; the mean-square form of Proposition~\ref{prop:pairs} is false; for $r\equiv1\pmod{pq}$ and the bad prime $r$ Proposition~\ref{prop:sawtooth} makes it a finite sum whose peak exceeds $g$ by a margin that does not grow with $r$, Remark~\ref{rem:sawdata}); the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
+residues that are not idempotent (Remark~\ref{rem:maxform}; the mean-square form of Proposition~\ref{prop:pairs} is false; for $r\equiv1\pmod{pq}$ and the bad prime $r$ Proposition~\ref{prop:sawtooth} makes it a finite sum whose peak exceeds $g$ by a margin that does not grow with $r$, Remark~\ref{rem:sawdata}, and Theorem~\ref{thm:sawnear} proves it when $|(x-1)/n|\le L/(q+2)$); the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
 walk of the same kind over the Farey cells of $d/s$. Section~\ref{sec:colfamily} settles a range of
 these angles for $s\equiv\pm1\pmod m$ and the residues $0$ and $1$.

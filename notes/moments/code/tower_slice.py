@@ -440,4 +440,26 @@ print("   x = 1 + pq: max|W| = g + pq + phi(pq) on 3*5*151, 3*11*661, 5*7*911, 5
 for (qq, r) in [(5, 151), (11, 67)]:
     S = saw_setup(3, qq); assert saw_max(r, (r + 1) // 2, S) == 2 * (qq - 1) * (r - 1) + 2 * qq - 1
 print("   p = 3, x = 1/2: max|W| = g + 2q - 1 on 3*5*151, 3*11*67")
+print("12. Theorem thm:sawnear: W = na + sign(a) rG when (v+1)|a| <= L")
+def saw_at(r, x, c0n, A, y, S):
+    n, ph, hh, cn, I = S; nu = pow(n, -1, r); tot = 0
+    for i in I:
+        for k in range(n):
+            u = (y + nu * (k - (1 - x) * i)) % r or r
+            tot += -ph[i] * cn[(A - k) % n] * hh[(c0n + k - i) % n] * u
+    return int(tot)
+from sympy import isprime
+cases = 0
+for (pp, qq) in [(3, 5), (3, 7), (3, 11), (5, 7), (5, 11), (5, 13), (7, 11), (7, 13)]:
+    S = saw_setup(pp, qq); n = pp * qq; G = (pp - 1) * (qq - 1)
+    vs = [v for v in range(qq, pp + qq) if math.gcd(v, n) == 1][:2]
+    for r in [r for r in range(4 * n * qq + 1, 10**6, n) if isprime(r)][:2]:
+        L = (r - 1) // n
+        for v in vs:
+            for a in range(1, L // (v + 1) + 1):
+                for sg in (1, -1):
+                    x = (1 + n * sg * a) % r
+                    assert saw_at(r, x, v % n, 0, 1 if sg < 0 else 0, S) == n * sg * a + sg * r * G
+                    cases += 1
+print(f"   {cases} cases on 8 pairs (p, q), two primes r each: the value is exact")
 print("all checks passed")
