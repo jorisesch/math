@@ -52,6 +52,15 @@ Proposition~\ref{prop:anys} holds whenever $gw<2s$, $Kg<\max_k|C_k(m,u)|$ and $w
 (b) For $m=pqr$, $|\kappa(\alpha)|\le m^8/2^{14}$, so $\Delta\le g\,m^8/2^{14}$.
 (c) If $\sigma\equiv\pm1\pmod{pq}$ (as for $s\equiv\pm1/v$ with $v\equiv1\pmod{pq}$), then
 $|\kappa(\alpha)|=|f(\alpha)/f(\alpha^\sigma)|$ with $f(x)=\Phi_{pq}(x)/\Phi_{pq}(x^w)$, and $\kappa/(f/f\circ[\sigma])$ is a root of unity.
+(d) For every $m$ and $\sigma$, with the class unit $\eta_v(\alpha)=\psi_m(\alpha)/\psi_m(\alpha^v)$ and
+$S(v)=\sum_{\alpha\in\mu_m^*}|\eta_v(\alpha)|^2=\frac1m\sum_{j\bmod m}C_j(m,v)^2$,
+\[
+  \kappa(\alpha)=\frac{\eta_\sigma(\alpha)}{\eta_\sigma(\alpha^w)},\qquad
+  \Delta\le\sum_{\alpha}|\kappa(\alpha)|\le\sqrt{S(\sigma)\,S(\sigma^{-1})} .
+\]
+The bound does not depend on $w$. So the lift of Proposition~\ref{prop:anys} holds for every
+$w$ with $gw<2s$ and $w\sqrt{S(\sigma)S(\sigma^{-1})}<s+Kg$, and $S(\sigma)$, $S(\sigma^{-1})$ are
+sums of squares of columns of the base $m$ alone.
 \end{lemma}
 
 \begin{proof}
@@ -65,13 +74,25 @@ $(1-x^m)/\Phi_m=\Phi_{pq}(x)\,(1-x^{pqr})/\Phi_{pq}(x^r)$. With $\beta=\alpha^r\
 $\sigma\equiv\pm1\pmod{pq}$, the $\psi_{pq}$-part of $\kappa$ is
 $\psi_{pq}(\beta)\psi_{pq}(\beta^{\pm w})/(\psi_{pq}(\beta^w)\psi_{pq}(\beta^{\pm1}))$, which is $1$ or, by
 $\psi_{pq}(1/x)=-x^{1-p-q}\psi_{pq}(x)$, a root of unity. The $\Phi_{pq}$-part is $f(\alpha)/f(\alpha^\sigma)$.
+(d) Since $\alpha^s=\alpha^\sigma$, $\eta_\sigma(\alpha)/\eta_\sigma(\alpha^w)=\psi_m(\alpha)\psi_m(\alpha^{ws})/
+(\psi_m(\alpha^s)\psi_m(\alpha^w))=\kappa(\alpha)$. By Cauchy--Schwarz,
+$\sum_\alpha|\kappa(\alpha)|\le(\sum_\alpha|\eta_\sigma(\alpha)|^2)^{1/2}(\sum_\alpha|\eta_\sigma(\alpha^w)|^{-2})^{1/2}$.
+The map $\alpha\mapsto\alpha^w$ permutes $\mu_m^*$, and with $\beta=\alpha^\sigma$,
+$|\eta_\sigma(\alpha)|^{-1}=|\psi_m(\beta)/\psi_m(\beta^{\sigma^{-1}})|=|\eta_{\sigma^{-1}}(\beta)|$; so the second
+sum is $S(\sigma^{-1})$. Finally $C_j(m,v)=\sum_\alpha\eta_v(\alpha)\alpha^{-j}$, and Parseval over
+$j\bmod m$ gives $\sum_j C_j(m,v)^2=m\,S(v)$.
 \end{proof}
 
 So the lift survives on every base $ms$, for $w$ up to a constant of $(m,\sigma)$ times $s$; for
 $\sigma=\pm1$ the constant is $\Delta=g$. The bound (b) is crude. On $3\cdot5\cdot151$ with
 $\sigma\equiv\pm1/16$ (the shape of the A2 counterexample) the computed $\max_j|D_j|/g$ for $w\le61$ lies
-between $1.8$ and $19$ (not monotone in $w$): the lift off the slice costs a factor of that size in the range
-of $w$. A sharp bound for $\Delta$ with primes as letters is open.
+between $1.8$ and $19$ (not monotone in $w$), and it stays below $23$ for all $w<400$; on $3\cdot11\cdot859$ with
+$\sigma\equiv1/34$ it stays below $46$ for $w<400$. Bound (d) is uniform in $w$ but larger: $117g$ and $678g$
+there, because $S(\sigma^{-1})=S(\pm v)$ is large for the class of a small $v$. For a general $\sigma$ the
+constant really is large: $\max_j|D_j|/g$ reaches $355$ on $3\cdot5\cdot151$ and about $3300$ on $5\cdot19\cdot191$
+($w\le40$, $200$ classes $\sigma$). So off the slice the lift covers every $s$ in the class of $\sigma$ above
+a threshold proportional to $w$, and the smallest $s$ of the class need other witnesses. A bound for
+$S(\sigma)$ with primes as letters is open.
 
 For the rest of the section the unit $u$ lies in
 the class of $1$ modulo $m$; by Proposition~\ref{prop:anys} the class of $-1$ has the same column
