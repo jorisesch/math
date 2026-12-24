@@ -2183,7 +2183,7 @@ $\alpha=c$ at column 1, `not_flat_family_equal` is the proposition, and `psiFree
 `not_flat_family_equal_long` gives the case $(E+1)s+D<t$.
 
 **Proposition 4A.6k (equal signs, short relations: two rows).** (Paper. It uses the rows $k_0$, $k_1$ and the
-support bound (6) of the [step-one proof](step-one.md).) Setting of Proposition 4A.6j, two positive classes $w^{-1},w'^{-1}$, $d\ge2$, and
+support bound (6) of the [step-one proof](step-one.md), which is Lean: `Window.coeff_neg_col_eq_zero`.) Setting of Proposition 4A.6j, two positive classes $w^{-1},w'^{-1}$, $d\ge2$, and
 $z^*=\lfloor D/|\delta|\rfloor$. Let $k_0=(q-p+1)r-(pq-q)$, $k_1=Kr-(pq-p+2)$ ($K=1$ or $q$), and
 $k_{\min}=\min(k_0,k_1)$. Then $\Phi_{mst}$ is not flat in either of these cases:
 (a) $|\delta|>D/2$ (so $z^*=1$) and $w(d-1)<g(r-w)$;
