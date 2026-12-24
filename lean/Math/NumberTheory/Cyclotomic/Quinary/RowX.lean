@@ -1384,4 +1384,216 @@ theorem Base.k1_neg_a (H : Base p q r t w) (hp5 : 5 ≤ p) (hq1 : q % p = p - 1)
   rw [e1, e2, e3, e4, if_neg (show ¬ p * q + (d + a) - (q + 1) < Y / w + 1 by omega)]
   ring
 
+/-- **Row `k₀`, `ε = -1`, regimes `Y < v₀` and `g w ≤ Y`**: the coefficient is `0`. -/
+theorem Base.k0_neg_bc (H : Base p q r t w) (hp5 : 5 ≤ p) (hq1 : q % p = p - 1)
+    (hr1 : r % (p * q) = p * q - 1) {a Y N d : ℕ} (ha : a < p) (hYr : Y < r)
+    (hN : N / t = (q - p + 1) * r - (p * q - q) - 1)
+    (hZ : (w * N) % (p * q * r) = (q - p + 1) * r - (p * q - q) + ((q + a) * r + Y))
+    (hd1 : 1 ≤ d) (hd3 : d ≤ 3) (hd : (((q + a) * r + Y : ℕ) : ZMod (p * q)) = d)
+    (hreg : Y < p * q - q ∨ (p * q).totient * w ≤ Y) :
+    (cyclotomic (p * q * r * t) ℤ).coeff N = 0 := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr; have hgw := H.hgw; have hw := H.hw
+  have hpq := H.hpq; have hqr := H.hqr; have hnw := H.n_lt_w; have hp3 := H.hp3
+  have : NeZero (p * q) := ⟨Nat.mul_ne_zero hp.ne_zero hq.ne_zero⟩
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  have hgpq := totient_add_pq hp hq hpq
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hwg : w ≤ (p * q).totient * w := Nat.le_mul_of_pos_left w (Nat.totient_pos.2 (by omega))
+  have hrc : (r : ZMod (p * q)) = -1 := by
+    rw [← ZMod.natCast_mod, hr1, Nat.cast_sub (by omega), ZMod.natCast_self]; ring
+  have hYc : (Y : ZMod (p * q)) = d + q + a := by
+    push_cast at hd; rw [hrc] at hd; linear_combination hd
+  have hgc : (((p * q).totient : ℕ) : ZMod (p * q)) = 1 - p - q := by
+    have h := congrArg (fun x : ℕ => (x : ZMod (p * q))) hgpq
+    push_cast at h
+    linear_combination h + pq_zero_aux
+  have hΨ0 : ∀ k : ℕ, q + p ≤ k → k < p * q → Ψ (p * q) ((k : ℕ) : ZMod (p * q)) = 0 := by
+    intro k hk1 hk2
+    rw [Psi_nat hp hq hpq hk2, if_neg (by omega), if_neg (by omega)]; ring
+  have hKR : (q - p + 1 + (q + a) + 1) * r ≤ p * q * r := Nat.mul_le_mul_right r (by omega)
+  have eKR : (q - p + 1 + (q + a)) * r = (q - p + 1) * r + (q + a) * r := by ring
+  have h3r : 3 * r ≤ (q - p + 1) * r := Nat.mul_le_mul_right r (by omega)
+  rcases hreg with hvY | hYg
+  · have eKR' : (q - p + 1 + (q + a) - 1) * r + r = (q - p + 1) * r + (q + a) * r := by
+      rw [← eKR, ← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (by omega)]
+    rw [H.coeff_row_c (K := q - p + 1) (v := p * q - q) (R := q + a) (Y := Y) (by omega) (by omega)
+      (by omega) hKR hYr hN (by rw [hZ]; omega) hvY]
+    have hB : ((r + Y - (p * q - q) : ℕ) : ZMod (p * q)) = ((2 * q + (d + a) - 1 : ℕ) : ZMod (p * q)) := by
+      rw [Nat.cast_sub (by omega), Nat.cast_add, hYc, hrc, Nat.cast_sub (by omega),
+        Nat.cast_sub (by omega)]; push_cast; linear_combination (-1 : ZMod (p * q)) * pq_zero_aux
+    have hIc : (p * q).totient ≤ min ((p * q).totient + 1) ((r + Y - (p * q - q)) / w + 1) := by
+      apply le_min (by omega)
+      have : ((p * q).totient - 1) * w ≤ r + Y - (p * q - q) := by
+        have e : ((p * q).totient - 1) * w + w = (p * q).totient * w := by
+          rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (Nat.totient_pos.2 (by omega))]
+        omega
+      have := (Nat.le_div_iff_mul_le (by omega)).2 this
+      omega
+    have hF : HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q))
+        (min ((p * q).totient + 1) ((r + Y - (p * q - q)) / w + 1))
+        ((r + Y - (p * q - q) : ℕ) : ZMod (p * q)) = 0 := by
+      apply F_top_zero hp hq hIc (min_le_left _ _)
+      rw [hB, hgc, show ((2 * q + (d + a) - 1 : ℕ) : ZMod (p * q)) - (1 - p - q)
+          = ((3 * q + p + (d + a) - 2 : ℕ) : ZMod (p * q)) by
+        push_cast [Nat.cast_sub (show 1 ≤ 2 * q + (d + a) by omega),
+          Nat.cast_sub (show 2 ≤ 3 * q + p + (d + a) by omega)]; ring]
+      exact hΨ0 _ (by omega) (by omega)
+    have hLg : (1 : ℕ) ≤ p * q := by omega
+    have hG : HeightTwo.G (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) (r : ZMod (p * q)) (q - p + 1) 1
+        ((r + Y - (p * q - q) : ℕ) : ZMod (p * q)) = 0 := by
+      rw [G_K0_neg hp hq hp3 hpq hq1 _ hrc hLg _ _ rfl]
+      have hz : ((q + p - 1 : ℕ) : ZMod (p * q)) - ((r + Y - (p * q - q) : ℕ) : ZMod (p * q))
+          + ((q - p + 1 - 1 : ℕ) : ZMod (p * q)) = -((d + a : ℕ) : ZMod (p * q)) := by
+        rw [hB, show q - p + 1 - 1 = q - p by omega]
+        push_cast [Nat.cast_sub (show 1 ≤ q + p by omega), Nat.cast_sub hpq.le,
+          Nat.cast_sub (show 1 ≤ 2 * q + (d + a) by omega)]; ring
+      rw [hz]
+      have e : ∀ c : ℕ, c + (d + a) < p * q →
+          (((c : ℕ) : ZMod (p * q)) - -((d + a : ℕ) : ZMod (p * q))).val = c + (d + a) := by
+        intro c hc
+        rw [show ((c : ℕ) : ZMod (p * q)) - -((d + a : ℕ) : ZMod (p * q)) = ((c + (d + a) : ℕ) : ZMod (p * q))
+          by push_cast; ring, val_cast_lt hc]
+      rw [e _ (by omega), e _ (by omega), e _ (by omega), e _ (by omega),
+        if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+      ring
+    rw [hF, hG]; ring
+  · have hvY : p * q - q ≤ Y := by omega
+    rw [H.coeff_row_b (K := q - p + 1) (v := p * q - q) (R := q + a) (Y := Y) (by omega) (by omega)
+      (by omega) hKR hYr hN (by rw [hZ, eKR]; omega) hvY hYg]
+    have hB : ((Y - (p * q - q) : ℕ) : ZMod (p * q)) = ((2 * q + (d + a) : ℕ) : ZMod (p * q)) := by
+      rw [Nat.cast_sub hvY, hYc, Nat.cast_sub (by omega)]; push_cast
+      linear_combination (-1 : ZMod (p * q)) * pq_zero_aux
+    have hIc : (p * q).totient ≤ min ((p * q).totient + 1) ((Y - (p * q - q)) / w + 1) := by
+      apply le_min (by omega)
+      have : ((p * q).totient - 1) * w ≤ Y - (p * q - q) := by
+        have e : ((p * q).totient - 1) * w + w = (p * q).totient * w := by
+          rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (Nat.totient_pos.2 (by omega))]
+        omega
+      have := (Nat.le_div_iff_mul_le (by omega)).2 this
+      omega
+    rw [F_top_zero hp hq hIc (min_le_left _ _), mul_zero]
+    rw [hB, hgc, show ((2 * q + (d + a) : ℕ) : ZMod (p * q)) - (1 - p - q)
+        = ((3 * q + p + (d + a) - 1 : ℕ) : ZMod (p * q)) by
+      push_cast [Nat.cast_sub (show 1 ≤ 3 * q + p + (d + a) by omega)]; ring]
+    exact hΨ0 _ (by omega) (by omega)
+
+/-- **Row `k₁`, `ε = -1`, regime `Y < v₁`**: the coefficient is `[h = 1] ≥ 0`. -/
+theorem Base.k1_neg_c (H : Base p q r t w) (hp5 : 5 ≤ p) (hq1 : q % p = p - 1)
+    (hr1 : r % (p * q) = p * q - 1) {a Y N d : ℕ} (ha : a < p) (hYr : Y < r)
+    (hN : N / t = q * r - (p * q - p + 2) - 1)
+    (hZ : (w * N) % (p * q * r) = q * r - (p * q - p + 2) + ((q + a) * r + Y))
+    (hd1 : 1 ≤ d) (hd3 : d ≤ 3) (hd : (((q + a) * r + Y : ℕ) : ZMod (p * q)) = d)
+    (hvY : Y < p * q - p + 2) : 0 ≤ (cyclotomic (p * q * r * t) ℤ).coeff N := by
+  have hp := H.hp; have hq := H.hq; have hr := H.hr; have hgw := H.hgw; have hw := H.hw
+  have hpq := H.hpq; have hqr := H.hqr; have hnw := H.n_lt_w; have hp3 := H.hp3
+  have : NeZero (p * q) := ⟨Nat.mul_ne_zero hp.ne_zero hq.ne_zero⟩
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  have hgpq := totient_add_pq hp hq hpq
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hwg : w ≤ (p * q).totient * w := Nat.le_mul_of_pos_left w (Nat.totient_pos.2 (by omega))
+  have hrc : (r : ZMod (p * q)) = -1 := by
+    rw [← ZMod.natCast_mod, hr1, Nat.cast_sub (by omega), ZMod.natCast_self]; ring
+  have hYc : (Y : ZMod (p * q)) = d + q + a := by
+    push_cast at hd; rw [hrc] at hd; linear_combination hd
+  have hgc : (((p * q).totient : ℕ) : ZMod (p * q)) = 1 - p - q := by
+    have h := congrArg (fun x : ℕ => (x : ZMod (p * q))) hgpq
+    push_cast at h
+    linear_combination h + pq_zero_aux
+  have hΨ0 : ∀ k : ℕ, q + p ≤ k → k < p * q → Ψ (p * q) ((k : ℕ) : ZMod (p * q)) = 0 := by
+    intro k hk1 hk2
+    rw [Psi_nat hp hq hpq hk2, if_neg (by omega), if_neg (by omega)]; ring
+  have hKR : (q + (q + a) + 1) * r ≤ p * q * r := Nat.mul_le_mul_right r (by omega)
+  have hqr' : 3 * r ≤ q * r := Nat.mul_le_mul_right r (by omega)
+  have eKR : (q + (q + a) - 1) * r + r = q * r + (q + a) * r := by
+    rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (by omega)]; ring
+  rw [H.coeff_row_c (K := q) (v := p * q - p + 2) (R := q + a) (Y := Y) (by omega) (by omega)
+    (by omega) hKR hYr hN (by rw [hZ]; omega) hvY]
+  have hB : ((r + Y - (p * q - p + 2) : ℕ) : ZMod (p * q))
+      = ((q + p + (d + a) - 3 : ℕ) : ZMod (p * q)) := by
+    rw [Nat.cast_sub (by omega), Nat.cast_add, hYc, hrc, Nat.cast_add, Nat.cast_sub (by nlinarith),
+      Nat.cast_sub (by omega)]; push_cast; linear_combination (-1 : ZMod (p * q)) * pq_zero_aux
+  have hIc : (p * q).totient ≤ min ((p * q).totient + 1) ((r + Y - (p * q - p + 2)) / w + 1) := by
+    apply le_min (by omega)
+    have : ((p * q).totient - 1) * w ≤ r + Y - (p * q - p + 2) := by
+      have e : ((p * q).totient - 1) * w + w = (p * q).totient * w := by
+        rw [← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel (Nat.totient_pos.2 (by omega))]
+      omega
+    have := (Nat.le_div_iff_mul_le (by omega)).2 this
+    omega
+  rw [F_top_zero hp hq hIc (min_le_left _ _) _ (by
+      rw [hB, hgc, show ((q + p + (d + a) - 3 : ℕ) : ZMod (p * q)) - (1 - p - q)
+          = ((2 * q + 2 * p + (d + a) - 4 : ℕ) : ZMod (p * q)) by
+        push_cast [Nat.cast_sub (show 3 ≤ q + p + (d + a) by omega),
+          Nat.cast_sub (show 4 ≤ 2 * q + 2 * p + (d + a) by omega)]; ring]
+      exact hΨ0 _ (by omega) (by omega)), mul_zero, zero_sub,
+    show ((q + (q + a) - 1 : ℕ) : ZMod (p * q)) - ((q - 1 : ℕ) : ZMod (p * q))
+      = ((q + a : ℕ) : ZMod (p * q)) by
+      push_cast [Nat.cast_sub (show 1 ≤ q + (q + a) by omega), Nat.cast_sub (show 1 ≤ q by omega)]; ring,
+    Psi_nat hp hq hpq (show q + a < p * q by omega), if_pos (show q ≤ q + a ∧ q + a < q + p by omega),
+    if_neg (show ¬ q + a < p by omega), G_q_neg hp hq hp3 hpq hq1 _ hrc (L := 1) (by omega) _ _ rfl]
+  have hz : ((q + p - 1 : ℕ) : ZMod (p * q)) - ((r + Y - (p * q - p + 2) : ℕ) : ZMod (p * q))
+      + ((q - 1 : ℕ) : ZMod (p * q)) = ((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)) := by
+    rw [hB]
+    push_cast [Nat.cast_sub (show 1 ≤ q + p by omega), Nat.cast_sub (show 3 ≤ q + p + (d + a) by omega),
+      Nat.cast_sub (show 1 ≤ q by omega)]; ring
+  rw [hz]
+  have e2 : (((q + 1 : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))).val
+      = d + a := by
+    rw [show ((q + 1 : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))
+      = ((d + a : ℕ) : ZMod (p * q)) by ring, val_cast_lt (by omega)]
+  have e3 : (((2 * q + 1 : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))).val
+      = q + (d + a) := by
+    rw [show ((2 * q + 1 : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))
+      = ((q + (d + a) : ℕ) : ZMod (p * q)) by push_cast; ring, val_cast_lt (by omega)]
+  have e4 : (((0 : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))).val
+      = p * q + (d + a) - (q + 1) := by
+    rw [show ((0 : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))
+      = ((p * q + (d + a) - (q + 1) : ℕ) : ZMod (p * q)) by
+        rw [Nat.cast_sub (by omega)]; push_cast; linear_combination (-1 : ZMod (p * q)) * pq_zero_aux,
+      val_cast_lt (by omega)]
+  rw [e2, e3, e4, if_neg (show ¬ d + a < 1 by omega), if_neg (show ¬ q + (d + a) < 1 by omega),
+    if_neg (show ¬ p * q + (d + a) - (q + 1) < 1 by omega)]
+  split_ifs with h1
+  · have : (((q : ℕ) : ZMod (p * q)) - (((q + 1 : ℕ) : ZMod (p * q)) - ((d + a : ℕ) : ZMod (p * q)))).val = 0 := by omega
+    rw [this, cyclotomic_coeff_zero ℤ (by omega)]; norm_num
+  · norm_num
+
+/-- **The band `R = q + a` for `ε = -1`** (step-one proof, "We show `X < pr`"): rows `k₀` and
+`k₁ = q r - (pq - p + 2)` at the same transformed column `X = (q + a) r + Y`, `X ≡ d (mod pq)`,
+`1 ≤ d ≤ 3`, never have `[X^{N₀}] > 0` and `[X^{N₁}] < 0` together. -/
+theorem Base.band_neg (H : Base p q r t w) (hp5 : 5 ≤ p) (hq1 : q % p = p - 1)
+    (hr1 : r % (p * q) = p * q - 1) {a Y N0 N1 d : ℕ} (ha : a < p) (hYr : Y < r)
+    (hN0 : N0 / t = (q - p + 1) * r - (p * q - q) - 1)
+    (hZ0 : (w * N0) % (p * q * r) = (q - p + 1) * r - (p * q - q) + ((q + a) * r + Y))
+    (hN1 : N1 / t = q * r - (p * q - p + 2) - 1)
+    (hZ1 : (w * N1) % (p * q * r) = q * r - (p * q - p + 2) + ((q + a) * r + Y))
+    (hd1 : 1 ≤ d) (hd3 : d ≤ 3) (hd : (((q + a) * r + Y : ℕ) : ZMod (p * q)) = d)
+    (h0 : 0 < (cyclotomic (p * q * r * t) ℤ).coeff N0)
+    (h1 : (cyclotomic (p * q * r * t) ℤ).coeff N1 < 0) : False := by
+  have hp := H.hp; have hq := H.hq; have hw := H.hw; have hnw := H.n_lt_w; have hpq := H.hpq
+  have hgpq := totient_add_pq hp hq hpq
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  rcases lt_or_ge Y (p * q - q) with hY0 | hY0
+  · rw [H.k0_neg_bc hp5 hq1 hr1 ha hYr hN0 hZ0 hd1 hd3 hd (Or.inl hY0)] at h0; exact lt_irrefl 0 h0
+  rcases le_or_gt ((p * q).totient * w) Y with hYg | hYg
+  · rw [H.k0_neg_bc hp5 hq1 hr1 ha hYr hN0 hZ0 hd1 hd3 hd (Or.inr hYg)] at h0; exact lt_irrefl 0 h0
+  rcases lt_or_ge Y (p * q - p + 2) with hY1 | hY1
+  · exact absurd (H.k1_neg_c hp5 hq1 hr1 ha hYr hN1 hZ1 hd1 hd3 hd hY1) (not_le.2 h1)
+  rw [H.k0_neg_a hp5 hq1 hr1 ha hYr hN0 hZ0 hd1 hd3 hd hY0 hYg] at h0
+  rw [H.k1_neg_a hp5 hq1 hr1 ha hYr hN1 hZ1 hd1 hd3 hd hY1 hYg] at h1
+  have hLg : Y / w + 1 ≤ (p * q).totient := by
+    have := (Nat.div_lt_iff_lt_mul (by omega)).2 hYg; omega
+  have hI1 : Y / w + 1 ≤ min ((p * q).totient + 1) ((Y - (p * q - p + 2)) / w + 1) + 1 := by
+    have hdm := Nat.div_mul_le_self Y w
+    have key : Y / w - 1 ≤ (Y - (p * q - p + 2)) / w := by
+      apply (Nat.le_div_iff_mul_le (by omega)).2
+      rw [Nat.sub_one_mul]
+      omega
+    exact Nat.add_le_add_right (le_min (by omega) (by omega)) 1
+  have hI0 : 1 ≤ min ((p * q).totient + 1) ((Y - (p * q - q)) / w + 1) :=
+    le_min (Nat.le_add_left 1 _) (Nat.le_add_left 1 _)
+  exact band_neg_comb (L := Y / w + 1) hp hq hp5 hpq hq1 ha hd1 hd3 (Nat.le_add_left 1 _) hLg hI0 (min_le_left _ _) hI1
+    (min_le_left _ _) h0 h1
+
 end Quinary.Window
