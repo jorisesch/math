@@ -289,4 +289,39 @@ theorem Base.coeff_k0_band (H : Base p q r t w) (hp5 : 5 ≤ p) (hq1 : q % p = p
           Psi_nat hp hq hpq (by omega), if_neg (by omega), if_neg (by omega)]; ring
     · ring
 
+/-- **`G` for `ρ = 1`**: `G_{M,N}(x) = Σ_{e<N} b_e F_M(x + M - 1 - e)`. -/
+lemma G_swap_pos (ρ : ZMod (p * q)) (hρ : ρ = 1) (M N : ℕ) (x : ZMod (p * q)) :
+    HeightTwo.G (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) ρ M N x
+      = ∑ e ∈ range N, (cyclotomic (p * q) ℤ).coeff e
+          * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) M
+              (x + ((M - 1 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q))) := by
+  unfold HeightTwo.G HeightTwo.F
+  simp only [mul_sum]
+  rw [sum_comm]
+  refine sum_congr rfl fun e _ => sum_congr rfl fun d hd => ?_
+  have hdM := mem_range.1 hd
+  rw [hρ, one_mul]
+  have : x + ((M - 1 - d : ℕ) : ZMod (p * q)) - (e : ZMod (p * q))
+      = x + ((M - 1 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q)) - (d : ZMod (p * q)) := by
+    push_cast [Nat.cast_sub (show d ≤ M - 1 by omega)]; ring
+  rw [this]; ring
+
+/-- **`G` for `ρ = -1`**: `G_{M,N}(x) = Σ_{e<N} b_e F'_M(x - (M - 1) - e)` with the reflected
+inner sum `Σ_{d<M} b_d χ(y + d)`. -/
+lemma G_swap_neg (ρ : ZMod (p * q)) (hρ : ρ = -1) (M N : ℕ) (x : ZMod (p * q)) :
+    HeightTwo.G (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) ρ M N x
+      = ∑ e ∈ range N, (cyclotomic (p * q) ℤ).coeff e
+          * ∑ d ∈ range M, (cyclotomic (p * q) ℤ).coeff d
+              * Ψ (p * q) (x - ((M - 1 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q)) + (d : ZMod (p * q))) := by
+  unfold HeightTwo.G HeightTwo.F
+  simp only [mul_sum]
+  rw [sum_comm]
+  refine sum_congr rfl fun e _ => sum_congr rfl fun d hd => ?_
+  have hdM := mem_range.1 hd
+  rw [hρ]
+  have : x + -1 * ((M - 1 - d : ℕ) : ZMod (p * q)) - (e : ZMod (p * q))
+      = x - ((M - 1 : ℕ) : ZMod (p * q)) - (e : ZMod (p * q)) + (d : ZMod (p * q)) := by
+    push_cast [Nat.cast_sub (show d ≤ M - 1 by omega)]; ring
+  rw [this]; ring
+
 end Quinary.Window
