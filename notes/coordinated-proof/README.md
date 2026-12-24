@@ -2209,7 +2209,25 @@ Evidence: it finds a lone coefficient for 98–100% of $t$ (all $t$ on $105$ wit
 its failures sit at $t<2.7s$ (for $s>2m$) and at larger $t$ for $s$ near $m$ (up to $14s$ on $385$), so
 neither "$3s<t$" nor any other bound on $t/s$ alone suffices.
 
-**What a proof needs.** A letters bound $s_0(m)$, of order $m$, such that for primes
+**Lone places do not reach $s$ of order $m$ (evidence, 2026-12-24).** The small bases above
+mislead. A scan of the reverse question over the full support $S=\operatorname{supp}\Phi_m\times
+\operatorname{supp}\psi_m$ (any place, not only ends; `check_case3_lone.py`) gives:
+
+| $m$ | $\lvert S\rvert$ | $\lvert S\rvert/\ln\lvert S\rvert$ | $s$ and share of $\tau$ with no lone place |
+| --- | --- | --- | --- |
+| 105 | 858 | 127 | 2.0m: 28/210; 3.0m: 0 |
+| 1001 | 48150 | 4460 (4.5m) | 3m: 2958/3010; 6m: 2202/6006; 8m: 16/8008; 10m: 0 |
+| 2431 | 310800 | 24400 (10m) | 10m: 283/300 sampled; 20m, 30m, 40m: 0/300 sampled |
+
+The last failing $s$ is about $1.5$ to $2.5$ times $\lvert S\rvert/\ln\lvert S\rvert$, which is what a
+random model predicts: a class has about $\lambda=\lvert S\rvert/s$ places, and a lone class is
+expected once $\lvert S\rvert e^{-\lambda}\gtrsim1$. Since $\lvert\operatorname{supp}\Phi_m\rvert$ and
+$\lvert\operatorname{supp}\psi_m\rvert$ are positive fractions of $D$ and $E$ on these bases,
+$\lvert S\rvert$ is of order $DE$. So $s_0(m)$ grows like $DE/\log(DE)$, not like $m$, and lone
+places can improve the threshold $2DE$ by a logarithmic factor at best. Case III below that needs
+another tool (direct witnesses, as in the R3 sign rows), not a better lone-place search.
+
+**What a proof needs.** A letters bound $s_0(m)$ such that for primes
 $s_0(m)<s<t$ both questions have a lone coefficient. With A2 and A4 that removes Case III
 above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's range.
 
