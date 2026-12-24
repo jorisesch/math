@@ -283,7 +283,9 @@ $N\ge1$ with $N\equiv1+w'(\ell-1)\pmod m$ has $N+(q+p-1)r+gw'\ge m$. Here $N=m+1
 `CornerShift.corner_flat_goodA1` (Quinary/CornerTwo.lean, the corner with the one surviving term $z=-1$),
 `Window.loc_extra` (that term is nonzero in every row with $\alpha=\beta=a_k=\pm1$, which is (5)) and
 `Window.coeff_neg_mod_eq_zero` ((6) with $wc$ replaced by its residue mod $m$, so any $\ell$ is allowed).
-The mirror arrangement $s\equiv-1/w$, $t\equiv1/w'$ is not in Lean yet.
+The mirror arrangement $s\equiv-1/w$, $t\equiv1/w'$ is `Window.loc_wrap_neg`: corner $(k,E-1,1)$, the
+surviving term is $z=1$ at the negative column $1-\ell$ of $\Phi_{mt}$ itself (`corner_flat_goodA2`,
+`loc_extra_neg`), and the bound holds for every $N\ge1$ with $N\equiv w'(\ell-1)\pmod m$.
 
 We show $X<pr$. In (3) take $R=\lfloor X/r\rfloor$.
 The row $K_0$ has $F_{K_0-1}(K_0+R)=C_{K_0,+}(R)$.
