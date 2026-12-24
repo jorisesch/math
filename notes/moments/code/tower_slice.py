@@ -397,4 +397,47 @@ for d0 in [2, 35, 46]:
             Wc += A * z10[(al * mu) % m] * z10[(th * c0) % m]
     assert np.max(np.abs(Wt - Wc)) < 1e-8
 print("   m=105, d0 = 2, 35, 46: the closed form equals the table W")
+print("11. Proposition prop:sawtooth: r = 1 mod pq, one bad prime r")
+def saw_setup(pp, qq):
+    n = pp * qq; ph = phi_poly(n)
+    hh = [-x for x in psi_poly(n, ph)]; hh += [0] * (n - len(hh))
+    cn = [((pp - 1) if t % pp == 0 else -1) * ((qq - 1) if t % qq == 0 else -1) for t in range(n)]
+    return n, ph, np.array(hh), np.array(cn), [i for i, f in enumerate(ph) if f]
+def saw_W(r, x, c0, mu, S):
+    n, ph, hh, cn, I = S; inv = pow(n, -1, r); tot = 0
+    for i in I:
+        for k in range(n):
+            u = ((c0 + k - x * mu - (1 - x) * i) * inv) % r or r
+            tot += ph[i] * cn[(mu - c0 - k) % n] * hh[(c0 + k - i) % n] * u
+    return -int(tot)
+def saw_max(r, x, S):
+    n, ph, hh, cn, I = S; nu = pow(n, -1, r); kk = np.arange(n); Ia = np.array(I)
+    T = ((nu * (kk[None, :] - (1 - x) * Ia[:, None])) % r).ravel()
+    PH = np.array([ph[i] for i in I])[:, None]; vals = np.arange(r); vals[0] = r; best = 0
+    for c0 in range(n):
+        H = hh[(c0 + kk[None, :] - Ia[:, None]) % n] * PH
+        for A in range(n):
+            w = (-(H * cn[(A - kk) % n][None, :])).ravel()
+            N = np.bincount(T, weights=w, minlength=r).astype(np.int64)
+            steps = N.sum() - r * N[(-np.arange(r)) % r]
+            Wy = int(N @ vals) + np.concatenate(([0], np.cumsum(steps)[:-1]))
+            best = max(best, int(np.abs(Wy).max()))
+    return best
+S11 = saw_setup(3, 5); m = 465; B11 = base(m); rng = random.Random(11)
+for x in [2, 16, 30]:
+    for eps in [0, 1]:
+        d0 = next(d for d in range(m) if d % 15 == eps and d % 31 == x)
+        Wt = Wtable(m, d0, B11)
+        for _ in range(60):
+            c0, mu = rng.randrange(m), rng.randrange(m)
+            assert saw_W(31, x, c0, mu, S11) == Wt[c0, mu]
+        assert saw_max(31, x, S11) == int(np.max(np.abs(Wt)))
+print("   3*5*31, d0 = 0 and 1 mod 15, d0 = 2, 16, 30 mod 31: the sawtooth sum equals the table W")
+for (pp, qq, r) in [(3, 5, 151), (3, 11, 661), (5, 7, 911), (5, 11, 2311)]:
+    S = saw_setup(pp, qq); n = pp * qq; gq = (pp - 1) * (qq - 1); g = gq * (r - 1)
+    assert saw_max(r, 1 + n, S) == g + n + gq
+print("   x = 1 + pq: max|W| = g + pq + phi(pq) on 3*5*151, 3*11*661, 5*7*911, 5*11*2311")
+for (qq, r) in [(5, 151), (11, 67)]:
+    S = saw_setup(3, qq); assert saw_max(r, (r + 1) // 2, S) == 2 * (qq - 1) * (r - 1) + 2 * qq - 1
+print("   p = 3, x = 1/2: max|W| = g + 2q - 1 on 3*5*151, 3*11*67")
 print("all checks passed")

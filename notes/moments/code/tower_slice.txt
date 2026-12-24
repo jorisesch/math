@@ -82,4 +82,8 @@
    3*5*151, sigma=1/16: max_j|D_j| <= 22.9 g for w < 200, bound sqrt(S S') = 117.0 g
 10. Proposition prop:Wfourier: W in closed form
    m=105, d0 = 2, 35, 46: the closed form equals the table W
+11. Proposition prop:sawtooth: r = 1 mod pq, one bad prime r
+   3*5*31, d0 = 0 and 1 mod 15, d0 = 2, 16, 30 mod 31: the sawtooth sum equals the table W
+   x = 1 + pq: max|W| = g + pq + phi(pq) on 3*5*151, 3*11*661, 5*7*911, 5*11*2311
+   p = 3, x = 1/2: max|W| = g + 2q - 1 on 3*5*151, 3*11*67
 all checks passed

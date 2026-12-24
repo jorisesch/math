@@ -458,7 +458,67 @@ residues in these data are those that fail to be idempotent at exactly one prime
 the sum runs over a single coset condition.
 \end{remark}
 
+\begin{proposition}[one bad prime as a sawtooth sum]\label{prop:sawtooth}
+Let $\sigma=1$, $n=pq$, $r\equiv1\pmod n$, let $d_0$ be $0$ or $1$ modulo each of $p$ and $q$, and let
+$x=d_0\bmod r$ with $x\ne0,1$. Write $\varphi_i$ for the coefficients of $\Phi_n$, $h_j$ for the periodic
+coefficients of $1/\Phi_n$, $c_n$ for the Ramanujan sum, and $\langle y\rangle\in\{1,\dots,r\}$ for the
+residue of $y$ modulo $r$, where a quotient by $n$ means multiplication by $n^{-1}\bmod r$. Then
+\[
+  W(c_0,\mu)=-\sum_{i=0}^{\varphi(n)}\sum_{k=0}^{n-1}\varphi_i\,c_n(\mu-c_0-k)\,h_{c_0+k-i}\,
+  \Bigl\langle\frac{c_0+k-x\mu-(1-x)i}{n}\Bigr\rangle .
+\]
+In particular $W$ does not depend on $d_0\bmod n$, and it depends on $c_0,\mu$ only through
+$c_0\bmod n$, $A=\mu-c_0\bmod n$ and $y=(c_0-x\mu)/n\bmod r$.
+\end{proposition}
+
+\begin{proof}
+Use Proposition~\ref{prop:Wfourier} with $\ell_0=r$. Split $\alpha=a a'$, $\zeta=zz'$ into primitive $n$-th
+roots $a,z$ and primitive $r$-th roots $a',z'$. The $n$-part of $\beta$ is $a^{-1}$ or $z$ at each prime of
+$n$, so $\beta$ is a primitive $n$-th root, and $z'=a'^{(1-x)/x}$. Then $\theta=(az)^{-1}a'^{-1/x}$. Since
+$\Phi_m(X)=\Phi_n(X^r)/\Phi_n(X)$ and $\beta^r=\beta$, l'H\^opital gives $\Phi_m(\beta)=r\beta^{r-1}=r$, for
+every choice of $d_0\bmod n$. Next $\psi_m(X)=\Phi_n(X)\psi_n(X^r)$, so
+$\psi_m(\zeta)=\psi_n(z)\Phi_n(zz')=\psi_n(z)\sum_i\varphi_i z^i a'^{(1-x)i/x}$. Since $\theta^n=a'^{-n/x}\ne1$,
+\[
+  \frac1{\theta-1}=\frac1{a'^{-n/x}-1}\sum_{k=0}^{n-1}(az)^{-k}a'^{-k/x}.
+\]
+The sum over $a$ of $a^{\mu-c_0-k}$ is $c_n(\mu-c_0-k)$. The sum over $z$ of $\psi_n(z)z^{i-c_0-k}$ is
+$n\,h_{c_0+k-i}$ (partial fractions of $1/\Phi_n$, with $\psi_n=(1-X^n)/\Phi_n$). The sum over $a'$ is
+$\sum_{b}b^{j}/(b-1)$ with $b=a'^{-n/x}$ and $j=(c_0+k-x\mu-(1-x)i)/n$, and for a prime $r$ this equals
+$\frac{r+1}2-\langle j\rangle$. The constant $\frac{r+1}2$ drops out because $\sum_i\varphi_iz^i=\Phi_n(z)=0$.
+Collecting the factors $\frac1m\cdot r\cdot n\cdot(-1)=-1$ gives the formula.
+\end{proof}
+
+\begin{corollary}[the peak as a deviation from the mean]\label{cor:sawpeak}
+Fix $c_0\bmod n$ and $A$, and write the sum of Proposition~\ref{prop:sawtooth} as
+$\sum_jw_j\langle y+t_j\rangle$ with positions $t_j=(k-(1-x)i)/n$ and weights $w_j$. Then $\sum_jw_j=0$, and
+with $Q(s)=\sum_{\langle t_j\rangle>s}w_j$ for $0\le s<r$ and $\bar Q$ its average,
+\[
+  W=r\bigl(\bar Q-Q(r-y)\bigr),\qquad \max_y|W|=r\max_s|Q(s)-\bar Q| .
+\]
+So $g+1\le\max|W|$ holds as soon as some $(c_0,A,s)$ has $|Q(s)-\bar Q|\ge\varphi(n)$.
+\end{corollary}
+
+\begin{proof}
+$\sum_jw_j=-\sum_kc_n(A-k)\sum_i\varphi_ih_{c_0+k-i}$, and the inner sum is $0$ because the periodic
+product of $\Phi_n$ and $1/\Phi_n$ is $1-X^n\equiv0$. Abel summation gives
+$\sum_jw_j\langle y+t_j\rangle=\sum_sQ(s)-rQ(r-y)$. Finally $r\varphi(n)>(r-1)\varphi(n)=g$.
+\end{proof}
+
+\begin{remark}[exact peaks and what a proof must do]\label{rem:sawdata}
+Proposition~\ref{prop:sawtooth} computes $\max|W|$ in $O(n^3\varphi(n)+n^2r)$ steps, so large $r$ can be
+checked. Over the bad prime $r$ (with $r\equiv1\pmod{pq}$ and all $x$) the least $\max|W|$ falls toward $g$:
+$3\cdot5\cdot r$ gives $g+9$ for $r=31,61$; $5\cdot7\cdot r$ gives $g+436$, $g+270$, $g+108$ and then $g+59$
+for $r=421,491,631$, always at $x=1+pq$. The residue $x=1+pq$ (where the positions are $i-kL$ with $r=1+nL$)
+gives exactly $\max|W|=g+pq+\varphi(pq)$ on every pair tried from $(3,5)$ to $(11,13)$, independent of $r$
+once $pq\,\varphi(pq)<r$. For $p=3$, $q\equiv2\pmod3$ and $x=1/2$ it is exactly $g+2q-1$ ($3\cdot5\cdot31$,
+$3\cdot5\cdot61$, $3\cdot5\cdot151$, $3\cdot11\cdot67$, $3\cdot17\cdot103$). So $g+1\le\max|W|$ holds here by a
+margin that does not grow with $r$, and a proof must find an exact peak. The criterion of
+Corollary~\ref{cor:sawpeak} with the plain half range does not suffice: the largest arc weight
+$\max Q-\min Q$ can be below $2\varphi(n)$ ($13<16$ for $3\cdot5\cdot31$ at $x=1/2$; $76<80$ for
+$5\cdot11\cdot331$), so the peak uses the asymmetry of $Q$ about its mean. Evidence (check part 11), not a proof.
+\end{remark}
+
 What is open on the $\pm1$ classes, with primes as letters: the inequality $g+1\le\max|W|$ for the
-residues that are not idempotent (Remark~\ref{rem:maxform}; the mean-square form of Proposition~\ref{prop:pairs} is false); the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
+residues that are not idempotent (Remark~\ref{rem:maxform}; the mean-square form of Proposition~\ref{prop:pairs} is false; for $r\equiv1\pmod{pq}$ and the bad prime $r$ Proposition~\ref{prop:sawtooth} makes it a finite sum whose peak exceeds $g$ by a margin that does not grow with $r$, Remark~\ref{rem:sawdata}); the angles $s\le gd$, where Corollary~\ref{cor:patterns} gives a
 walk of the same kind over the Farey cells of $d/s$. Section~\ref{sec:colfamily} settles a range of
 these angles for $s\equiv\pm1\pmod m$ and the residues $0$ and $1$.
