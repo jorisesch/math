@@ -1,4 +1,4 @@
-"""Finite checks for mixed-parents.md. Python 3.10+, standard library only."""
+"""Finite checks for mixed-parents.md and mixed-parent-blocks.md. Python 3.10+, standard library only."""
 
 from functools import lru_cache
 from math import isqrt
@@ -168,6 +168,97 @@ def check(p, q, r, v):
                         assert p <= X // r <= p + 2
                         assert not parent(row, X * inv % m, v, 1)
                         assert (X * inv) % m not in H
+
+    # Last-block argument for W = 1. Here k, flat and ends are from (8).
+    y = ends[1]
+    assert y + p * g < A0
+    only = 1 if eps == 1 else p - 1
+    for sign in (-1, 1):
+        for endpoint in ends:
+            col = C * r + endpoint
+            assert abs(H[col]) == 1
+            assert parent(k, col, 1, sign) == -flat[endpoint]
+        for x in range(-g, p):
+            assert parent(k, x, v, sign) == int(x == only)
+        assert parent(k, p, v, sign) == -2
+        for x in range(y + 2, g + 1):
+            assert parent(k, C * r + x, 1, sign) == 0
+    z = p - only
+    assert -2 * H[C * r + y] + H.get(C * r + y + z, 0) not in (-1, 0, 1)
+    for lam in range(1, q - 1):
+        assert not (chi(C + (p - 1) * lam) and chi(C + p * lam))
+
+    if eps == -1 or q == 2 * p - 1:
+        # Companion note, equations (13)-(17). M is computed independently
+        # from the prefix, then compared with the proposed support.
+        if eps == -1:
+            j0 = q + 2
+            data = ((2 * q - p + 1, C), (2 * q, C - 1))
+            bands = {0: 2, 1: 2, p - 1: 2, q: -2, q + 1: -2}
+        else:
+            j0 = p
+            data = ((p + 1, C), (g - p, p - 1))
+            bands = {u: -2 for u in range(p - 2)}
+            bands.update({u: 2 for u in range(q, q + p - 1)})
+
+        def F(cut, x):
+            return sum(b[f] * chi(x - f) for f in range(min(g, cut) + 1))
+
+        for idx, (K, c) in enumerate(data):
+            row = K * r - j0 * v + c
+            assert r < row < D and a(row) == 0 and abs(b[j0]) == 1
+            M = [F(K - 1, K + t) for t in range(n)]
+            if eps == -1:
+                neg = (0, 1, p - 1) if idx == 0 else (0, 1, 2)
+                pos = (n - K, q + idx, q + idx + 1)
+            elif idx == 0:
+                neg = range(q, q + p - 1)
+                pos = (n - K, *range(p - 2))
+            else:
+                neg = range(p - 1)
+                pos = (2 * q, *range(q + 1, q + p - 1))
+            assert M == [int(t in pos) - int(t in neg) for t in range(n)]
+
+            def block_value(B, Y):
+                y0 = Y - j0 * v + c
+                I, J, L = y0 // v, (r + y0) // v, (Y - 1) // v
+                val = (M[B % n] * F(I, y0)
+                       + M[(B - 1) % n] * F(J, y0 + eps))
+                for f in range(min(g, L) + 1):
+                    term = M[(y0 - f) % n] if eps == 1 else -M[(C + f - y0) % n]
+                    val -= chi(B) * b[f] * term
+                return val
+
+            if idx == 0:
+                allowed = {t for t in range(n) if M[t] or M[t - 1] or chi(t)}
+                assert [R for R in range(n)
+                        if all((B + R) % n in allowed for B in bands)] == [0, 1]
+            tests = bands if idx == 0 else {0: -2 * eps}
+            for sign in (-1, 1):
+                assert abs(parent(row, 1, 1, sign)) == 1
+                for B, value in tests.items():
+                    assert parent(row, B * r + j0, v, sign) == value
+                    assert block_value(B, j0 * v) == value
+                if eps == 1 and idx == 0:
+                    assert [parent(row, t, 1, sign) for t in range(p + 1)] == (
+                        [0, 1] + [0] * (p - 2) + [-1])
+
+            # Row one tests R=1, row two tests R=0. Test every Y with
+            # the required residue in these blocks against (1).
+            R = 1 - idx
+            B = p - 1 if eps == -1 and R == 1 else 0
+            for Y in range((j0 + 1 - eps * R) % n, r, n):
+                x = ((R + B) * r + Y) * inv % m
+                direct = parent(row, x, v, 1)
+                assert direct == block_value(R + B, Y)
+                if direct * tests[B] <= 0:
+                    continue
+                assert eps == 1 and R == 1 and Y <= (2 * p + 1) * v
+                for z in (p - 1, p):
+                    X = (2 + z) * r + p * v + z * (Y - p * v)
+                    assert p <= X // r <= p + 2
+                    assert not parent(row, X * inv % m, v, 1)
+                    assert (X * inv) % m not in H
 
     print(f"p={p} q={q} r={r} v={v} epsilon={eps:+d} passed")
 
