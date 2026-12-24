@@ -1065,4 +1065,72 @@ lemma b_two_q_three : (cyclotomic (p * q) ℤ).coeff (2 * q + 3) = -1 := by
 
 end BinaryEntries
 
+/-- `F_I(2q + 2) ≥ 0` (step-one proof, the exception `a = 0`, `h = 2`). -/
+lemma F_two_q_two (hp : p.Prime) (hq : q.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1)
+    {I : ℕ} (hI1 : 1 ≤ I) (hIg : I ≤ (p * q).totient + 1) :
+    0 ≤ HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I ((2 * q + 2 : ℕ) : ZMod (p * q)) := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  have hgpq := totient_add_pq hp hq hpq
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  rcases eq_or_lt_of_le hIg with h | h
+  · rw [h, F_cyclic hp hq]
+  rw [F_eq_Tz' hp hq hpq hI1 (by omega) (by omega)]
+  have hm : ((I - 1) / q + 1) * q ≠ 2 * q + 2 := by
+    intro he
+    have h1 : q ∣ 2 * q + 2 := he ▸ dvd_mul_left q _
+    have h2 : q ∣ 2 := by
+      have := Nat.dvd_sub h1 (dvd_mul_left q 2); rwa [show 2 * q + 2 - 2 * q = 2 by omega] at this
+    have := Nat.le_of_dvd (by omega) h2; omega
+  have hB1 : Bz p q (((q + 2 : ℕ) : ℤ) - p) = 0 := by
+    rw [show ((q + 2 : ℕ) : ℤ) - p = ((q + 2 - p : ℕ) : ℤ) by push_cast [Nat.cast_sub (show p ≤ q + 2 by omega)]; ring,
+      Bz_natCast, B_lt_q hp (by omega), if_neg]
+    intro hd
+    have h1 : p ∣ q + 2 := by
+      have := Nat.dvd_add hd (dvd_refl p); rwa [Nat.sub_add_cancel (by omega)] at this
+    have h2 : p ∣ 1 := by
+      have := Nat.dvd_sub h1 hdvd; rwa [show q + 2 - (q + 1) = 1 by omega] at this
+    exact hp.one_lt.ne' (Nat.dvd_one.1 h2)
+  have hB2 : Bz p q (((2 * q + 2 : ℕ) : ℤ) - p) = 1 := by
+    rw [show ((2 * q + 2 : ℕ) : ℤ) - p = ((2 * q + 2 - p : ℕ) : ℤ) by
+        push_cast [Nat.cast_sub (show p ≤ 2 * q + 2 by omega)]; ring, Bz_natCast]
+    apply Bv_one (j := 0) hp.pos (by simp)
+    simp only [zero_mul, Nat.sub_zero]
+    exact Nat.dvd_sub (show p ∣ 2 * q + 2 by rw [show 2 * q + 2 = 2 * (q + 1) by ring]; exact Dvd.dvd.mul_left hdvd 2)
+      (dvd_refl p)
+  unfold Tz Ez
+  rw [if_neg (show ¬ ((2 * q + 2 : ℕ) : ℤ) = 0 by omega),
+    if_neg (show ¬ ((2 * q + 2 : ℕ) : ℤ) = (((I - 1) / q + 1) * q : ℕ) by
+      intro h; exact hm (by exact_mod_cast h.symm)),
+    show ((2 * q + 2 : ℕ) : ℤ) - q = ((q + 2 : ℕ) : ℤ) by push_cast; ring, hB1, hB2]
+  have := Bv_nonneg (p := p) (q := q) (I - 1)
+  have := Bv_le_one (p := p) (q := q) (I - 1)
+  split_ifs <;> linarith
+
+/-- `F_I(q + p + 2) ≤ 0` for `I ≥ p + 3` (step-one proof, the exception `p = 5`, `h = 4`). -/
+lemma F_q_p_two (hp : p.Prime) (hq : q.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1)
+    {I : ℕ} (hI : p + 3 ≤ I) (hIg : I ≤ (p * q).totient + 1) :
+    HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I ((q + p + 2 : ℕ) : ZMod (p * q)) ≤ 0 := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  have hgpq := totient_add_pq hp hq hpq
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  rcases eq_or_lt_of_le hIg with h | h
+  · rw [h, F_cyclic hp hq]
+  rw [F_eq_Tz' hp hq hpq (by omega) (by omega) (by omega)]
+  have hm : ((I - 1) / q + 1) * q ≠ q + p + 2 := by
+    intro he
+    have h1 : q ∣ q + p + 2 := he ▸ dvd_mul_left q _
+    have h2 : q ∣ p + 2 := by
+      have := Nat.dvd_sub h1 (dvd_refl q); rwa [show q + p + 2 - q = p + 2 by omega] at this
+    have := Nat.le_of_dvd (by omega) h2; omega
+  have hB : Bz p q (((q + p + 2 : ℕ) : ℤ) - p) = 0 := by
+    rw [show ((q + p + 2 : ℕ) : ℤ) - p = ((q + 2 : ℕ) : ℤ) by push_cast; ring, Bz_natCast,
+      Bv_q_add hp hp5 hpq hq1 (by omega), if_neg (by omega)]
+  unfold Tz Ez
+  rw [if_neg (show ¬ ((q + p + 2 : ℕ) : ℤ) = 0 by omega),
+    if_neg (show ¬ ((q + p + 2 : ℕ) : ℤ) = (((I - 1) / q + 1) * q : ℕ) by
+      intro h; exact hm (by exact_mod_cast h.symm)), hB,
+    if_neg (show ¬ (((I - 1 : ℕ) : ℤ) < ((q + p + 2 : ℕ) : ℤ) - q ∧ _) by push_cast; omega)]
+  have := Bv_nonneg (p := p) (q := q) (I - 1)
+  split_ifs <;> linarith
+
 end Quinary.Window
