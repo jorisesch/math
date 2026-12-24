@@ -143,7 +143,7 @@ corner inequality without spacing `CornerShift.corner_flat_shift`). A flat paren
 a class ∓1/w is excluded without spacing too, unless d ≤ p, by a witness at columns p and E − p
 (Theorem 4A.6h; same signs for t > pqrs; **Lean**, `Window.not_flat_flat_shift`,
 Quinary/FlatShift.lean). Still open: the step d = 1 with |δ| < p/2 and g_l ∈ {0, 1}, |δ| = q and g_l ∈ {0, −1}, or pq | |δ| < r (Prop 4A.6g: g_l = [Y^l]1/Φ_pqr, t = ls − δ) (Ada's offset
-argument, audited; one run lemma still a claim), same signs with t < pqrs, flat parents with a relation whose x or y is p − 1 or p (Theorem 4A.6i), and (±1, ±1), which is A4′.
+argument, audited; one run lemma still a claim), same signs with t ≤ (E + 1)s + D and a short relation (l < E) with ψ(1 + zl) ≠ 0 (Proposition 4A.6j settles equal signs for (E + 1)s + D < t and for every relation whose points 1 + zl miss the support of ψ_pqr), flat parents with a relation whose x or y is p − 1 or p (Theorem 4A.6i), and (±1, ±1), which is A4′.
 
 **Ask D. The case s < t < pqrs** (Case III, Spine.lean `flat_case_three'`, §4B). Under the other
 lemmas what remains is: Φ_pqrst is not flat when (i) s and t are both at most every parent
@@ -2122,7 +2122,37 @@ Left after 4A.6i for flat parents: the relations with some multiple $zd$ or $zl$
 ($z|\delta|\le D$). Their terms survive with $\psi_m(1)=1$ or $\psi_m(0)=-1$ and bring coefficients of the
 other parent at shifted rows.
 
-Left after 4A.6h: the step $d=1$; two classes of the same sign with $t<ms$; and a flat parent next
+**Proposition 4A.6j (equal signs below $ms$: long relations).** (Paper; Lean-ready from
+`CornerShift.corner_flat_good` and `Base.col_one_pos`, `Base.col_one_neg`.) Setting of Theorem
+4A.6f: $2DE<s<t$ primes, both $\equiv w^{-1},w'^{-1}$ or both $\equiv-w^{-1},-w'^{-1}\pmod m$,
+with the primitive relation $ls-dt=\delta$ of Lemma lem:direction, $d\ge2$. Suppose
+$\psi_m(1+zl)=0$ for every $z\ge1$ with $z|\delta|\le D$ (this includes every $z$ with $1+zl>E$).
+Then $\Phi_{mst}$ is not flat. In particular this holds when $l\ge E$, so whenever $(E+1)s+D<t$.
+
+*Proof.* Take Ada's row $k=Kr-v$ of Theorem 4A.6f, where $c=a_m(k)=\varepsilon$, and both classes
+$w^{-1},w'^{-1}$ have $\alpha=\beta=c$ at column $1$. Use the corner at the columns $(i,j)=(1,1)$.
+The relation terms are the multiples $z(l,d,\delta)$, $z\ne0$, $z|\delta|\le D$. The term $z$ meets
+$\psi_m$ at $I_z=1-zd$ (its $V$ part) and at $J_z=1+zl$ (its $U$ part); its $W$ part meets both.
+Choose the offset $b\in\{0,D\}$ (so $a_b=1$) that removes the terms $z\le-1$ (Theorem 4A.6e). For
+$z\ge1$ we have $I_z\le1-d<0$, so $\psi_m(I_z)=0$, and $\psi_m(J_z)=0$ by hypothesis. So every
+relation term meets zeros of $\psi_m$ at both places, which is `GoodZ`, and the corner inequality
+holds with the values of $z=0$: $|\alpha+\beta+c|=|3c|=3$, a contradiction. For two negative
+classes use the columns $(E-1,E-1)$, where both have $\alpha=\beta=c$ (Kaplan's reflection), and
+remove the terms $z\ge1$ instead: then $I_z=E-1+|z|d>E$ and $J_z=E-1-|z|l$, and
+$\psi_m(E-1-|z|l)=-\psi_m(1+|z|l)=0$ by the antisymmetry $\psi_m(E-x)=-\psi_m(x)$. If $l\ge E$ then
+$1+zl>E$ for all $z\ge1$. Finally $ls=dt+\delta\ge t-D$, so $(E+1)s+D<t$ gives $l>E$. ∎
+
+So equal signs are settled for $(E+1)s+D<t$ instead of $ms<t$, a gain of the factor $m/E$, which
+is more than $p/3$ (as $E/m<1/p+1/q+1/r$). For short relations, $l<E$, only the values $z$ with $1+zl\le E$ and
+$\psi_m(1+zl)\ne0$ survive. Since $\psi_m(Rr+x)=-\chi(R)b_x$ for $x\le g$ and $\psi_m$ vanishes on
+$g<x<r$, a surviving $1+zl=Rr+x$ needs $R\bmod pq\in[0,p)\cup[q,q+p)$, $x\le g$ and $b_x\ne0$. When
+$D/2<|\delta|$ only $z=1$ is a relation term, so the pair is excluded unless $1+l$ lies in that set.
+Each surviving term brings one coefficient of $\Phi_{ms}$ (class $w^{-1}$) at the column $1-zd<0$,
+that is, in the row below $k$; this is where the short relations still need an argument. The step
+$d=1$ adds one $V$ term at $I_1=0$, as for opposite signs (the step-one draft treats that case
+for opposite signs only).
+
+Left after 4A.6h and 4A.6j: the step $d=1$; two classes of the same sign with $t\le(E+1)s+D$ and a short relation hitting the support of $\psi_m$ (Proposition 4A.6j); and a flat parent next
 to a height-two parent when some $|dt-cs|\le D$ has $d\le p$.
 
 *The corner test cannot reach the pairs $(\pm1,\pm1)$ (A4).* Both parents are flat there
@@ -2234,7 +2264,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p; **Lean** for 5 ≤ p, `Window.three_le_height_end`): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses; **Lean** for 5 ≤ p, `Window.three_le_height_l`) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper; **Lean** for (Q), (R), (±2), `Window.three_le_height_m`): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
-| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further. Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Steps d ≤ p too, unless some relation has |x| or |y| ∈ {p − 1, p} (opposite signs; **Lean** `Window.not_flat_flat_rel`; Thm 4A.6i: the relation terms meet zeros of ψ). Open: those d = 1 cases, same signs with t < pqrs, flat parents with a relation hitting p − 1 or p, (±1, ±1) = A4′ | W1 | §4A.6 |
+| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further. Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Steps d ≤ p too, unless some relation has |x| or |y| ∈ {p − 1, p} (opposite signs; **Lean** `Window.not_flat_flat_rel`; Thm 4A.6i: the relation terms meet zeros of ψ). Equal signs, d ≥ 2: not flat for (E + 1)s + D < t, or whenever ψ_pqr(1 + zl) = 0 for all relation multiples z (paper, Prop 4A.6j, Lean-ready). Open: those d = 1 cases, same signs with t ≤ (E + 1)s + D and a short relation, flat parents with a relation hitting p − 1 or p, (±1, ±1) = A4′ | W1 | §4A.6 |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
 | Ask F, one flat parent | [Mixed-parent draft](step-one.md#a-further-reduction-for-one-flat-and-one-height-two-parent) under 4A.6h with 5 ≤ p and opposite signs. The proposed surviving steps divide p − 1 or equal p. Independent review and Lean formalization pending. | W1 | §4A.6h |
 | Ask F, step one | [Proof draft](step-one.md) for opposite signs in the family of 4A.6f with 5 ≤ p and 2DE < s. Independent review and Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
