@@ -352,6 +352,17 @@ $$
  X<pr,\qquad d=3\ \Longrightarrow\ X>2W. \tag{7}
 $$
 
+**Lean (2026-12-24), the exclusion of $p\le R<q+p$.** Quinary/RowX.lean, standard axioms. Formula (3) in a row
+$k=Kr-v$ at the column $X=Rr+Y$ is `Window.Base.coeff_row_a'` (regime $v\le Y<gW$, one expression
+$F_K(K+R)F_{I_c}(Y-v)-\chi(R)G_{K,L}(Y-v+r)$), `coeff_row_b` ($gW\le Y$) and `coeff_row_c` ($Y<v$).
+Row $k_0$ vanishes for $p\le R<q$ (`Base.coeff_k0_band`). For $R=q+a$ and $r\equiv1$: a positive coefficient in
+row $k_0$ forces $L\le K_0$ (`Base.band_k0_pos`), and then row $k_1$ is $\le0$ (`Base.band_k1_nonpos`).
+For $r\equiv-1$, rows $k_0$ and $k_1=qr-(pq-p+2)$ are never $>0$ and $<0$ together (`Base.band_neg`;
+the table of binary entries is `b_small`, `b_q_add`, `b_qK0_add`, `b_two_q`, `b_two_q_three`, the case analysis on
+$h=d+a$ is `band_neg_comb`). Closed forms used: $F_{K_0}$ and $F_q$ have four unit masses (`F_K0_eq`, `F_q_eq`), and
+(4) for $\rho=\pm1$ picks four binary entries (`G_K0`, `G_K0_neg`, `G_q_neg`). Not yet Lean: the case $d=3$, $X\le2W$,
+and the link from the corner arrangement of `loc_wrap` to these rows.
+
 ## The unit case
 
 Here $d=1$ or $3$.
