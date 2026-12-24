@@ -2139,8 +2139,8 @@ Left after 4A.6i for flat parents: the relations with some multiple $zd$ or $zl$
 ($z|\delta|\le D$). Their terms survive with $\psi_m(1)=1$ or $\psi_m(0)=-1$ and bring coefficients of the
 other parent at shifted rows.
 
-**Proposition 4A.6j (equal signs below $ms$: long relations).** (Paper; Lean-ready from
-`CornerShift.corner_flat_good` and `Base.col_one_pos`, `Base.col_one_neg`.) Setting of Theorem
+**Proposition 4A.6j (equal signs below $ms$: long relations).** (Lean: `Window.not_flat_family_equal`,
+`Window.not_flat_family_equal_long`; corner `CornerShift.corner_flat_good`, rows `Base.col_one_pos`, `Base.col_one_neg`.) Setting of Theorem
 4A.6f: $2DE<s<t$ primes, both $\equiv w^{-1},w'^{-1}$ or both $\equiv-w^{-1},-w'^{-1}\pmod m$,
 with the primitive relation $ls-dt=\delta$ of Lemma lem:direction, $d\ge2$. Suppose
 $\psi_m(1+zl)=0$ for every $z\ge1$ with $z|\delta|\le D$ (this includes every $z$ with $1+zl>E$).
@@ -2174,6 +2174,13 @@ opposite signs. The two-block reduction of the step-one draft uses only the $a_N
 unchanged and leaves $e<p/2$, $e=q$, $e=1$ and $pq\mid e<r$. The rest of that draft (short offsets with
 $u\ge e$, localization) uses the opposite-sign normalization. It does not carry over as it
 stands: for equal signs the terms $z\le-2$ meet $h_{1+|z|}$, which is nonzero from $|z|=p-1$ on.
+
+**Lean (Proposition 4A.6j).** Quinary/EqualSigns.lean, standard axioms only, $3\le p$. `PsiFreeOne` is the
+hypothesis ($\psi_m(1+x)=0$ for every relation $xs-yt=e$ with $1\le y\le E$, $|e|\le D$), and
+`Corner.Spacing D 1 s t` excludes the step $d=1$. `good_one_low` and `good_one_high` are the offsets
+for the columns $(1,1)$ and $(E-1,E-1)$. `not_flat_of_row_equal` works from any row with
+$\alpha=c$ at column 1, `not_flat_family_equal` is the proposition, and `psiFreeOne_long` with
+`not_flat_family_equal_long` gives the case $(E+1)s+D<t$.
 
 **Proposition 4A.6k (equal signs, short relations: two rows).** (Paper. It uses the rows $k_0$, $k_1$ and the
 support bound (6) of the [step-one proof](step-one.md).) Setting of Proposition 4A.6j, two positive classes $w^{-1},w'^{-1}$, $d\ge2$, and
@@ -2285,7 +2292,49 @@ Evidence: it finds a lone coefficient for 98–100% of $t$ (all $t$ on $105$ wit
 its failures sit at $t<2.7s$ (for $s>2m$) and at larger $t$ for $s$ near $m$ (up to $14s$ on $385$), so
 neither "$3s<t$" nor any other bound on $t/s$ alone suffices.
 
-**What a proof needs.** A letters bound $s_0(m)$, of order $m$, such that for primes
+**Lone places do not reach $s$ of order $m$ (evidence, 2026-12-24).** The small bases above
+mislead. A scan of the reverse question over the full support $S=\operatorname{supp}\Phi_m\times
+\operatorname{supp}\psi_m$ (any place, not only ends; `check_case3_lone.py`) gives:
+
+| $m$ | $\lvert S\rvert$ | $\lvert S\rvert/\ln\lvert S\rvert$ | $s$ and share of $\tau$ with no lone place |
+| --- | --- | --- | --- |
+| 105 | 858 | 127 | 2.0m: 28/210; 3.0m: 0 |
+| 1001 | 48150 | 4460 (4.5m) | 3m: 2958/3010; 6m: 2202/6006; 8m: 16/8008; 10m: 0 |
+| 2431 | 310800 | 24400 (10m) | 10m: 283/300 sampled; 20m, 30m, 40m: 0/300 sampled |
+
+The last failing $s$ is about $1.5$ to $2.5$ times $\lvert S\rvert/\ln\lvert S\rvert$, which is what a
+random model predicts: a class has about $\lambda=\lvert S\rvert/s$ places, and a lone class is
+expected once $\lvert S\rvert e^{-\lambda}\gtrsim1$. Since $\lvert\operatorname{supp}\Phi_m\rvert$ and
+$\lvert\operatorname{supp}\psi_m\rvert$ are positive fractions of $D$ and $E$ on these bases,
+$\lvert S\rvert$ is of order $DE$. So $s_0(m)$ grows like $DE/\log(DE)$, not like $m$, and lone
+places can improve the threshold $2DE$ by a logarithmic factor at best. Case III below that needs
+another tool (direct witnesses, as in the R3 sign rows), not a better lone-place search.
+
+**Theorem 4B.1 (the coefficient at the minimal relation).** (Lean: `Window.coeff_min_rel`,
+`Window.not_flat_min_rel`; the class formula below $st$: `Window.coeff_sparse`.) Let $m\ge2$,
+$D=\varphi(m)$, and let $s<t$ be primes with $s\nmid m$, $t\nmid ms$ and $D<s$. Let $y\ge1$ be
+least such that some integer $x$ has $|xs-yt|\le D$, put $e=xs-yt$, assume $y<s$, and take
+$b,c\in[0,D]$ with $c-b=e$. Then, with $g_i=-\psi_m(i\bmod m)=[Y^i]\,1/\Phi_m(Y)$,
+$$[X^{xs+b}]\Phi_{mst}=g_x\,a_m(b)+g_y\,a_m(c).$$
+So $\Phi_{mst}$ is not flat as soon as $g_x a_m(b)=g_y a_m(c)=\pm1$ for one such pair $b,c$.
+There is no condition on the classes of $s,t$ modulo $m$, and no threshold beyond $D<s$.
+
+*Proof.* Put $N=xs+b=yt+c$. The class formula of $\Phi_{ms\cdot t}$ at $N=tk+c$ with $k=y<s$
+reads $\sum_{j\le y}\psi_m(j\bmod m)\,\psi_m(Q_j\bmod m)\,a_m(R_j)$, where $N-jt=Q_js+R_j$ and
+$0\le R_j<s$. This uses $a_{ms}(j)=-\psi_m(j\bmod m)$ for $j<s$, and
+$\psi_{ms}(Qs+R)=a_m(R)\psi_m(Q\bmod m)$ for $R<s$ when $D<s$. A term needs $R_j\le D$. For
+$0<j<y$ that would give $(x-Q_j)s-jt=R_j-b$ with $|R_j-b|\le D$, against the choice of $y$. The
+term $j=0$ is $\psi_m(0)\psi_m(x)a_m(b)=g_xa_m(b)$, and the term $j=y$ is
+$\psi_m(y)\psi_m(0)a_m(c)=g_ya_m(c)$, because $Q_y=0$ and $R_y=c$. ∎
+
+Proposition 4A.6g is the case $y=1$. In Lean, minimality enters as the hypothesis
+$D<(N-jt)\bmod s$ for $0<j<y$. *Evidence:* the formula agrees with the direct series on 14
+random pairs over $105$. For prime pairs $2D<s<t$ it gives $\pm2$ for $81\%$ of 14706 pairs on
+$105$ ($t<1200$) and for $73\%$ of 10731 pairs on $385$ ($300<s<t<1500$). Almost all misses have
+$g_x=g_y=0$ (`check_min_rel.py`). For those pairs the next relations (larger $y$) bring more
+terms; that is the next step.
+
+**What a proof needs.** A letters bound $s_0(m)$ such that for primes
 $s_0(m)<s<t$ both questions have a lone coefficient. With A2 and A4 that removes Case III
 above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's range.
 
@@ -2310,7 +2359,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p; **Lean** for 5 ≤ p, `Window.three_le_height_end`): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses; **Lean** for 5 ≤ p, `Window.three_le_height_l`) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper; **Lean** for (Q), (R), (±2), `Window.three_le_height_m`): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |
 | A2low | open. Low rows give 3 only when some hs, h < p, is within g of a multiple of r (§4A.3). Evidence: no s < pqr with A(pqrs) ≤ 2 on the 19 bases 5·7·r (r ≤ 37), 5·11·r (r ≤ 37), 5·13·r (r ≤ 29), all primes r < s < pqr (search 2026-12-23); for pqr = 385 every s < pqr has A(pqrs) ≥ 4 | W1, W3 | §4A.3 |
 | A3 (p = 3) | open, parked (Joris 2026-12-23: no work on concrete cases unless the general proof needs it). One finding for the plan (evidence): X(m) is not a short list. For 3·q·r with Φ_m flat (r ≡ ±1 mod 3q) the number of height-two classes grows with r (3·5·149: 23 pairs ±u), so A3 needs a letters description, not a list. For 5 ≤ p the flat bases 5·7·71, 5·7·139, 5·11·109 have only ±1, as A2 predicts | later | |
-| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further; opposite signs with d = 1 settled on paper by the [step-one proof](step-one.md) (a model of OpenAI; second reading W1). Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Steps d ≤ p too, unless some relation has |x| or |y| ∈ {p − 1, p} (opposite signs; **Lean** `Window.not_flat_flat_rel`; Thm 4A.6i: the relation terms meet zeros of ψ). Equal signs, d ≥ 2: not flat for (E + 1)s + D < t, or whenever ψ_pqr(1 + zl) = 0 for all relation multiples z (paper, Prop 4A.6j, Lean-ready). Open: equal signs with d = 1 (for l ≥ E reduced to |δ| < p/2, |δ| ∈ {1, q}, pq ∣ |δ| < r), equal signs with t ≤ (E + 1)s + D and a short relation (Prop 4A.6k, paper: excluded when |δ| > D/2 and w(d − 1) < g(r − w) or w′(l − 1) < g(r − w′), or when every multiple stays below the lower row), flat parents with a relation hitting p − 1 or p, (±1, ±1) = A4′ | W1 | §4A.6 |
+| Ask F pair lemma (Case II) | Family q ≡ −1 mod p, r ≡ ±1 mod pq, classes ±1, ±1/w. With spacing: pairs (±1/w, ±1/w′) and (±1, ±1/w′) not flat (**Lean** `Window.not_flat_family_pair`, `Window.not_flat_flat_parent`; Thms 4A.6c, 4A.6d). Without spacing, s > 2DE: opposite signs not flat for every primitive step d ≥ 2, same signs too for t > pqrs (**Lean** `Window.not_flat_family_col_one`, `Window.not_flat_family_shift`, `CornerShift.corner_flat_shift`; Thms 4A.6e, 4A.6f; offsets 0, φ(pqr) by Joris, witness at columns 1, E − 1 by Ada); d = 1 cut to |δ| < p/2, |δ| = q, pq ∣ |δ| < r (audit of Ada's offset argument; her run lemma is a claim); Prop 4A.6g (t = ls ± e, all primes free: a ±2 below st when g_l = [Y^l]1/Φ_pqr is −1 and e < p, or g_l = 1 and e = q; **Lean** `Window.not_flat_near`) cuts it further; opposite signs with d = 1 settled on paper by the [step-one proof](step-one.md) (a model of OpenAI; second reading W1). Flat parent next to a height-two parent without spacing, s > 2DE: not flat unless a relation has step d ≤ p (opposite signs; same signs for t > pqrs) (**Lean** `Window.not_flat_flat_shift`; Thm 4A.6h; witness at columns p, E − p). Steps d ≤ p too, unless some relation has |x| or |y| ∈ {p − 1, p} (opposite signs; **Lean** `Window.not_flat_flat_rel`; Thm 4A.6i: the relation terms meet zeros of ψ). Equal signs, d ≥ 2: not flat for (E + 1)s + D < t, or whenever ψ_pqr(1 + zl) = 0 for all relation multiples z (**Lean** `Window.not_flat_family_equal`, `not_flat_family_equal_long`; Prop 4A.6j). Open: equal signs with d = 1 (for l ≥ E reduced to |δ| < p/2, |δ| ∈ {1, q}, pq ∣ |δ| < r), equal signs with t ≤ (E + 1)s + D and a short relation (Prop 4A.6k, paper: excluded when |δ| > D/2 and w(d − 1) < g(r − w) or w′(l − 1) < g(r − w′), or when every multiple stays below the lower row), flat parents with a relation hitting p − 1 or p, (±1, ±1) = A4′ | W1 | §4A.6 |
 | A4 | open. Drafts include s < t < pqrs. For 2(p−1)²q < r the sign slice reaches 3−p through p−1 modulo m. Smaller r and other inverse residues remain. | W2 | §§4.2–4.7 |
 | Ask F, one flat parent | [Mixed-parent draft](step-one.md#a-further-reduction-for-one-flat-and-one-height-two-parent) under 4A.6h with 5 ≤ p and opposite signs. The proposed surviving steps divide p − 1 or equal p. Independent review and Lean formalization pending. | W1 | §4A.6h |
 | Ask F, step one | [Proof](step-one.md) for opposite signs, d = 1, in the family of 4A.6f with 5 ≤ p and 2DE < s (a model of OpenAI). Second reading by W1 on paper: holds, no gap (§4A.6f). Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
