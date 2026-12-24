@@ -805,4 +805,114 @@ theorem Base.band_k1_nonpos (H : Base p q r t w) (hp5 : 5 ≤ p) (hq1 : q % p = 
         Psi_nat hp hq hpq (by omega), if_neg (show ¬ d + 2 * p - (2 + a) < p by omega)]
       split_ifs <;> norm_num
 
+/-- Picking one term, forward version: `Σ_{e<N} f_e [z + e = c] = [v < N] f_v`, `v = (c - z).val`. -/
+lemma sum_pick_add [NeZero (p * q)] (f : ℕ → ℤ) {N : ℕ} (hN : N ≤ p * q) (z c : ZMod (p * q)) :
+    ∑ e ∈ range N, f e * (if z + (e : ZMod (p * q)) = c then 1 else 0)
+      = if (c - z).val < N then f (c - z).val else 0 := by
+  have key : ∀ e ∈ range N, (z + (e : ZMod (p * q)) = c ↔ e = (c - z).val) := by
+    intro e he
+    have he' := mem_range.1 he
+    constructor
+    · intro h
+      rw [show c - z = (e : ZMod (p * q)) by rw [← h]; ring, ZMod.val_natCast,
+        Nat.mod_eq_of_lt (by omega)]
+    · intro h
+      rw [h, ZMod.natCast_zmod_val]; ring
+  rw [sum_congr rfl fun e he => by rw [if_congr (key e he) rfl rfl]]
+  simp only [mul_ite, mul_one, mul_zero]
+  rw [sum_ite_eq' (range N) (c - z).val f]
+  simp only [mem_range]
+
+/-- **`G` for `ρ = -1` through `F`**: by the antisymmetry of `ψ_pq`,
+`G_{M,L}(x) = -Σ_{e<L} b_e F_M(C - x + (M - 1) + e)`, `C = q + p - 1`. -/
+lemma G_negF (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (ρ : ZMod (p * q)) (hρ : ρ = -1)
+    (M L : ℕ) (x : ZMod (p * q)) :
+    HeightTwo.G (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) ρ M L x
+      = -∑ e ∈ range L, (cyclotomic (p * q) ℤ).coeff e
+          * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) M
+              (((q + p - 1 : ℕ) : ZMod (p * q)) - x + ((M - 1 : ℕ) : ZMod (p * q)) + (e : ZMod (p * q))) := by
+  rw [G_swap_neg ρ hρ, ← sum_neg_distrib]
+  refine sum_congr rfl fun e _ => ?_
+  unfold HeightTwo.F
+  rw [← mul_neg, ← sum_neg_distrib]
+  congr 1
+  refine sum_congr rfl fun d _ => ?_
+  rw [Psi_antisymm hp hq hpq]
+  congr 2
+  ring
+
+/-- `E_{q-1}(a) = -[a = q + 1]`. -/
+lemma Ez_qm1 (hp : p.Prime) (hq : q.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1) (a : ℤ) :
+    Ez p q (q - 1) a = -(if a = ((q + 1 : ℕ) : ℤ) then 1 else 0) := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  have hp0 := hp.pos
+  have c1 : ((q - 1 : ℕ) : ℤ) = (q : ℤ) - 1 := by rw [Nat.cast_sub (by omega)]; rfl
+  have hBv : Bv p q (q - 1) = 0 := by
+    rw [B_lt_q hp (by omega), if_neg]
+    intro h
+    have := Nat.dvd_sub hdvd h
+    rw [show q + 1 - (q - 1) = 2 by omega] at this
+    have := Nat.le_of_dvd (by omega) this; omega
+  unfold Ez
+  rw [hBv]
+  by_cases hw : ((q - 1 : ℕ) : ℤ) < a ∧ a ≤ ((q - 1 : ℕ) : ℤ) + p
+  · rw [if_pos hw]
+    rw [c1] at hw
+    obtain ⟨t, ht⟩ : ∃ t : ℕ, a - p = t := ⟨(a - p).toNat, by omega⟩
+    rw [ht, Bz_natCast, B_lt_q hp (by omega)]
+    by_cases ha : a = ((q + 1 : ℕ) : ℤ)
+    · rw [if_pos ha, if_pos]
+      · ring
+      · have : t = q + 1 - p := by push_cast at ha; omega
+        rw [this]; exact Nat.dvd_sub hdvd (dvd_refl p)
+    · rw [if_neg ha, if_neg]
+      · ring
+      intro hpt
+      have h1 : p ∣ t - (q + 1 - p) := Nat.dvd_sub hpt (Nat.dvd_sub hdvd (dvd_refl p))
+      have h3 : t - (q + 1 - p) < p := by push_cast at ha; omega
+      have h4 := Nat.eq_zero_of_dvd_of_lt h1 h3
+      have h5 : t ≠ q - p := by
+        intro h; rw [h] at hpt
+        have h2 : p ∣ q := by
+          have := Nat.dvd_add hpt (dvd_refl p); rwa [Nat.sub_add_cancel hpq.le] at this
+        have := (Nat.prime_dvd_prime_iff_eq hp hq).1 h2; omega
+      apply ha; push_cast; omega
+  · rw [if_neg hw, if_neg]
+    · ring
+    intro ha; apply hw; rw [ha, c1]; push_cast; omega
+
+/-- **`F_q` in closed form**: unit masses `+1` at `q`, `q + 1` and `-1` at `2q + 1`, `0`. -/
+lemma F_q_eq (hp : p.Prime) (hq : q.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1)
+    (x : ZMod (p * q)) :
+    HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) q x
+      = (if x = ((q : ℕ) : ZMod (p * q)) then 1 else 0)
+        + (if x = ((q + 1 : ℕ) : ZMod (p * q)) then 1 else 0)
+        - (if x = ((2 * q + 1 : ℕ) : ZMod (p * q)) then 1 else 0)
+        - (if x = ((0 : ℕ) : ZMod (p * q)) then 1 else 0) := by
+  have : NeZero (p * q) := ⟨Nat.mul_ne_zero hp.ne_zero hq.ne_zero⟩
+  have hpq5 : 3 * q ≤ p * q := Nat.mul_le_mul_right q hp3
+  obtain ⟨-, h2p⟩ := k0_aux hp hpq hq1
+  obtain ⟨y, rfl⟩ : ∃ y : ℕ, ((y : ℕ) : ZMod (p * q)) = x := ⟨x.val, ZMod.natCast_zmod_val x⟩
+  wlog hy : y < p * q generalizing y
+  · have := this (y % (p * q)) (Nat.mod_lt _ (by omega))
+    rwa [ZMod.natCast_mod] at this
+  have h := F_eq_Tz hp hq hpq (L := q - 1) (y := y) (by omega) hy
+  rw [show q - 1 + 1 = q by omega] at h
+  rw [h]
+  unfold Tz
+  rw [Nat.div_eq_of_lt (show q - 1 < q by omega), zero_add, one_mul, Ez_qm1 hp hq hp3 hpq hq1,
+    Ez_qm1 hp hq hp3 hpq hq1]
+  simp only [cast_inj_lt (p := p) (q := q) hy (show q < p * q by omega),
+    cast_inj_lt (p := p) (q := q) hy (show q + 1 < p * q by omega),
+    cast_inj_lt (p := p) (q := q) hy (show 2 * q + 1 < p * q by omega),
+    cast_inj_lt (p := p) (q := q) hy (show 0 < p * q by omega)]
+  have e1 : ((y : ℤ) = ((q : ℕ) : ℤ)) ↔ y = q := by constructor <;> intro h <;> omega
+  have e2 : ((y : ℤ) - (q : ℤ) = ((q + 1 : ℕ) : ℤ)) ↔ y = 2 * q + 1 := by
+    constructor <;> intro h <;> push_cast at h ⊢ <;> omega
+  have e3 : ((y : ℤ) = ((q + 1 : ℕ) : ℤ)) ↔ y = q + 1 := by
+    constructor <;> intro h <;> push_cast at h ⊢ <;> omega
+  have e4 : ((y : ℤ) = 0) ↔ y = 0 := by constructor <;> intro h <;> omega
+  rw [if_congr e1 rfl rfl, if_congr e2 rfl rfl, if_congr e3 rfl rfl, if_congr e4 rfl rfl]
+  ring
+
 end Quinary.Window
