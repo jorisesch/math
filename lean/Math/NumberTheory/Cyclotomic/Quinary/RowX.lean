@@ -1133,4 +1133,85 @@ lemma F_q_p_two (hp : p.Prime) (hq : q.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1
   have := Bv_nonneg (p := p) (q := q) (I - 1)
   split_ifs <;> linarith
 
+set_option maxHeartbeats 2000000 in
+/-- **The `ε = -1` band, the case analysis on `h = d + a`** (step-one proof, "We show `X < pr`",
+table of binary entries). With `P₀ = B(K₀+h) + B(q+h) - B(2q-p+1+h) - B(h)` and
+`P₁ = B(h-1) + B(h) - B(q+h)`, `B(j) = [j < L] b_j`, the two row values
+`Q₀ = -[a = 0] F_{I₀}(2q + h) + P₀` and `Q₁ = -[a = 1] F_{I₁}(q + p - 2 + h) + P₁` are never
+`Q₀ > 0` and `Q₁ < 0` together. -/
+lemma band_neg_comb (hp : p.Prime) (hq : q.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1)
+    {a d L I0 I1 : ℕ} (ha : a < p) (hd1 : 1 ≤ d) (hd3 : d ≤ 3) (hL1 : 1 ≤ L)
+    (hLg : L ≤ (p * q).totient) (hI0 : 1 ≤ I0) (hI0g : I0 ≤ (p * q).totient + 1)
+    (hI1 : L ≤ I1 + 1) (hI1g : I1 ≤ (p * q).totient + 1)
+    (h0 : 0 < -(if a = 0 then (1 : ℤ) else 0)
+        * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I0 ((2 * q + (d + a) : ℕ) : ZMod (p * q))
+      + ((if q - p + 1 + (d + a) < L then (cyclotomic (p * q) ℤ).coeff (q - p + 1 + (d + a)) else 0)
+        + (if q + (d + a) < L then (cyclotomic (p * q) ℤ).coeff (q + (d + a)) else 0)
+        - (if 2 * q - p + 1 + (d + a) < L then (cyclotomic (p * q) ℤ).coeff (2 * q - p + 1 + (d + a)) else 0)
+        - (if d + a < L then (cyclotomic (p * q) ℤ).coeff (d + a) else 0)))
+    (h1 : -(if a = 1 then (1 : ℤ) else 0)
+        * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I1 ((q + p - 2 + (d + a) : ℕ) : ZMod (p * q))
+      + ((if d + a - 1 < L then (cyclotomic (p * q) ℤ).coeff (d + a - 1) else 0)
+        + (if d + a < L then (cyclotomic (p * q) ℤ).coeff (d + a) else 0)
+        - (if q + (d + a) < L then (cyclotomic (p * q) ℤ).coeff (q + (d + a)) else 0)) < 0) : False := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  have hgpq := totient_add_pq hp hq hpq
+  have hpq5 : 5 * q ≤ p * q := Nat.mul_le_mul_right q hp5
+  have hb0 : (cyclotomic (p * q) ℤ).coeff 0 = 1 := cyclotomic_coeff_zero ℤ (by omega)
+  generalize hh : d + a = h at h0 h1
+  by_cases hA : h = 2 ∨ h = p + 2
+  · -- `Q₀ ≤ 0`
+    have hF : 0 ≤ (if a = 0 then (1 : ℤ) else 0)
+        * HeightTwo.F (cyclotomic (p * q) ℤ).coeff (Ψ (p * q)) I0 ((2 * q + h : ℕ) : ZMod (p * q)) := by
+      by_cases ha0 : a = 0
+      · rw [if_pos ha0, one_mul, show h = 2 by omega]; exact F_two_q_two hp hq hp5 hpq hq1 hI0 hI0g
+      · rw [if_neg ha0, zero_mul]
+    rcases hA with hA | hA
+    · rw [hA] at h0 hF
+      rw [coeff_K0_add hp hq hpq hq1 (by omega), b_small hp hq hp5 hpq hq1 (by omega) (by omega),
+        b_q_add hp hq hp5 hpq hq1 (by omega) (by omega),
+        show 2 * q - p + 1 + 2 = q + (q - p + 1) + 2 by omega,
+        b_qK0_add hp hq hp5 hpq hq1 le_rfl (by omega)] at h0
+      split_ifs at h0 hF <;> omega
+    · rw [hA, if_neg (show ¬ a = 0 by omega), neg_zero, zero_mul, zero_add] at h0
+      clear hF
+      rw [show q - p + 1 + (p + 2) = q + 3 by omega, b_q_add hp hq hp5 hpq hq1 (by omega) (by omega),
+        b_q_add hp hq hp5 hpq hq1 (by omega) (by omega),
+        show 2 * q - p + 1 + (p + 2) = 2 * q + 3 by omega, b_two_q_three hp hq hp5 hpq hq1,
+        b_small hp hq hp5 hpq hq1 (by omega) (by omega)] at h0
+      split_ifs at h0 <;> omega
+  by_cases hB : a = 1 ∧ (h = 3 ∨ h = 4)
+  · obtain ⟨ha1, hB⟩ := hB
+    rw [if_neg (by omega), neg_zero, zero_mul, zero_add] at h0
+    by_cases hhp : h + 2 ≤ p
+    · rw [coeff_K0_add hp hq hpq hq1 (by omega), b_small hp hq hp5 hpq hq1 (by omega) (by omega),
+        b_q_add hp hq hp5 hpq hq1 (by omega) (by omega),
+        show 2 * q - p + 1 + h = q + (q - p + 1) + h by omega,
+        b_qK0_add hp hq hp5 hpq hq1 (by omega) hhp] at h0
+      split_ifs at h0 <;> omega
+    · have hp5' : p = 5 := by omega
+      have hh4 : h = 4 := by omega
+      by_cases hLq : L ≤ q
+      · rw [hh4, show q - p + 1 + 4 = q by omega, show 2 * q - p + 1 + 4 = 2 * q by omega,
+          if_neg (show ¬ q < L by omega), if_neg (show ¬ 2 * q < L by omega),
+          if_neg (show ¬ q + 4 < L by omega), b_small hp hq hp5 hpq hq1 (by omega) (by omega)] at h0
+        split_ifs at h0 <;> omega
+      · have hF := F_q_p_two hp hq hp5 hpq hq1 (I := I1) (by omega) hI1g
+        rw [hh4, if_pos ha1, show q + p - 2 + 4 = q + p + 2 by omega,
+          b_small hp hq hp5 hpq hq1 (by omega) (by omega),
+          b_small hp hq hp5 hpq hq1 (by omega) (by omega),
+          b_q_add hp hq hp5 hpq hq1 (by omega) (by omega)] at h1
+        split_ifs at h1 <;> omega
+  · -- `Q₁ ≥ 0`
+    rw [if_neg (by omega), neg_zero, zero_mul, zero_add] at h1
+    rcases Nat.lt_or_ge h 3 with hh3 | hh3
+    · have hh1 : h = 1 := by omega
+      rw [hh1, show 1 - 1 = 0 by omega, hb0, b_small hp hq hp5 hpq hq1 le_rfl (by omega),
+        b_q_add hp hq hp5 hpq hq1 le_rfl (by omega)] at h1
+      split_ifs at h1 <;> omega
+    · rw [b_small hp hq hp5 hpq hq1 (by omega) (by omega),
+        b_small hp hq hp5 hpq hq1 (by omega) (by omega),
+        b_q_add hp hq hp5 hpq hq1 (by omega) (by omega)] at h1
+      split_ifs at h1 <;> omega
+
 end Quinary.Window
