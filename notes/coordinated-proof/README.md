@@ -2268,6 +2268,20 @@ $(\pm1,\pm1)$, which are A4′. The rows $qw+b$ of Proposition 4A.6b are not sha
 classes (for $\lfloor k/w'\rfloor<q$ the second class only has $\beta\in\{0,-c\}$, evidence on 7 pairs
 $(p,q)$); the shared rows are those just below $r$.
 
+### 4A.7. Two height-two parents, row by row (paper and evidence)
+
+[two-parents.md](two-parents.md) works through the brief for agent 1. Under spacing, the
+corner inequalities over a whole row are exactly $L_s(k)+L_t(k)\le4$, with
+$L_v(k)=\max_{y\in S}|a_y+b_y|$ (the walk values at one position before and after row $k$).
+A value $\pm2$ in the window of row $k$ gives $L\ge4-|a_m(k)|$. So the brief's "transition
+forces $L\ge3$" holds exactly when $|a_m(k)|=1$.
+
+**Reflection case:** if $s\equiv\pm t\pmod m$ and $\Phi_{mst}$ is flat, the 2s of the
+parents change only at rows with $|a_m(k)|\ge2$, so over a flat $\Phi_m$ both parents are
+flat. **Unrelated residues:** a common light transition row excludes the pair, and at every
+transition row of one parent the other's window must be clean. That the transition sets meet
+is not proved. No counterexample was found on any computable pair (evidence).
+
 ## 4B. Case III: lone coefficients far below the box bound (W3)
 
 Nothing in this section closes a lemma; it records where the lone-monomial method of
@@ -2289,6 +2303,18 @@ $c\,a_{mu}(k)$ is a difference of two coefficients of $\Phi_{muv}$. So a flat $\
 $A(mu)\le2$, with no bound on $v$. `ParentPlace.parent_height_end` is the explicit criterion
 below in Lean: $i_0\in\{0,D\}$, $D<v$, and no $j\ne j_0$ in $\operatorname{supp}\psi_m$ and
 $i\le D$ with $i+uj\equiv i_0+uj_0$. Case III is therefore a question about residues only.
+
+**Lean, the circle-gap threshold and the parity test (2026-12-24, parent-step draft).**
+`ParentGap.parent_height_gap`: for $m\ge2$, primes $u\nmid m$, $v\nmid mu$ and
+$T(m)=\min(E|I|,D|J|)<v$ (`gapT`, $I=\operatorname{supp}\Phi_m$, $J=\operatorname{supp}\psi_m$),
+a flat $\Phi_{muv}$ gives $A(mu)\le2$. `parents_gap` ($p<q<r<s<t$, $m=pqr$): $T(m)<t$ gives
+$A(ms)\le2$, and $T(m)<s$ gives $A(ms),A(mt)\le2$; no spacing, no bound on class sizes, no
+relation between $m$ and $s$. Pieces: `exists_gap` (marks on $\mathbb Z/v$ with $v>B\cdot\#$
+leave one with $B$ empty steps behind), `support_gap`/`support_card` (successive exponents of a
+factor $f$ of $X^m-1$ differ by at most $m-\deg f$, so $E|I|\ge m$ and $D|J|\ge m$,
+`support_card_bounds`). `parent_height_parity`: for any $M\ge2$, prime $t\nmid M$ with
+$M-\varphi(M)<2t$, a flat $\Phi_{Mt}$ gives $A(M)\le2$; `parent_parity_five` is the case
+$M=pqrs$, $L=Es+D<2t$, any $s$. Standard axioms only.
 
 **The end corners alone stop at $2DE$.** Take $j_0\in\{0,E\}$ and $i_0\in\{0,D\}$, and let
 $K=\operatorname{supp}\psi_m\setminus\{0\}$ (by $\psi_m(E-n)=-\psi_m(n)$ this is also the set of
@@ -2416,6 +2442,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Column identity over any fourth prime, prop:anys (moments §14, PR 85) | **Lean** `Lift.lift_identity_any`: any prime s ∤ m, uw ≡ 1 mod ms ⇒ C_j(ms,u) = s·Σ_i b_i C_{(wj−i)/(ws)}(m,u) − w·D(wj), D(a) = Σ_α κ(α⁻¹)α^a (the note's D_j after α ↦ α⁻¹). **Lean** `Lift.lift_any`: φ(m)w < s, Kφ(m) < |C_k(m,u)|, w·max|D| < s + Kφ(m) ⇒ Kφ(ms) < max|C_j(ms,u)| (the note's version with g(w+1) < 2s is not formalized). **Lean** `Lift.Dk_of_w_one`: w ≡ 1 mod m ⇒ D = c_m. Open: a bound on max|D| with letters | W2 (paper), W3 (Lean) | moments §14, Quinary/LiftAny.lean |
 | Rectangle lemma for Φ_pq, §4A.5 (four-prime thread's PR 86) | **Lean** `Window.rect_le_one`: primes p < q, q ≡ −1 mod p ⇒ \|R_{J,L}(c)\| ≤ 1 for all J, L, c (R_{J,L}(c) = Σ_{i≤J}Σ_{e≤L} b_i b_e ψ̃(c−i−e)). With formula (1) of a2-counterexample.md (paper) this is the height-two half of A2′(a). Open: the converse (5 ≤ p, q ≢ −1 ⇒ some \|R\| ≥ 2) | W1 (statement, reduction), W3 (proof, Lean) | §4A.5, Quinary/Rectangle.lean |
 | Height exactly 2 of the family ±1/w, A2′(a) "if" half, §4A.5 and formula (1) of a2-counterexample.md | **Lean** `Window.height_eq_two`: primes 3 ≤ p < q < r < s, q ≡ −1 mod p, r ≡ ±1 mod pq, w ≥ 2, w ≡ 1 mod pq, φ(pq)w < r, pqr < s, sw ≡ ±1 mod pqr ⇒ every coefficient of Φ_pqrs is ≤ 2 in absolute value and one is ±2. Also `Base.coeff_eq_V` (every coefficient as the double sum of formula (1), any r, q), `HeightTwo.V_formula` (formula (1)) and `Base.exists_coeff_eq` (every value of formula (1) is a coefficient, any r, q: lower bounds become finite statements about Φ_pq). Open: the "only if" half (A2′(a) for other r, q) and A2′ itself | W3 (Lean), counterexample note (formula) | §4A.5, Quinary/HeightTwo.lean |
+| Two height-two parents (agent 1 brief) | paper (one reader): row form $L_s+L_t\le4$ of the corner test; transition bound $L\ge4-\|a_m(k)\|$; reflection pairs $s\equiv\pm t$ over flat $\Phi_m$ force flat parents; a common light transition row excludes any pair. Open: that two height-two classes share a light transition row (no proof; no counterexample on 3·5·7, 3·7·11, 3·5·29, 3·13·17, 5·19·14249) | W1 | §4A.7, [two-parents.md](two-parents.md) |
 | P2→1 | open. One block of the child is consistent (paper, §4A.1); a proof must couple two blocks | W1 | §4A.1 |
 | C6 (four primes) | open | W1 | |
 | Case III | narrowed in Lean: both s, t at most T(m), or the tower window s ≡ ±1, t ≢ ±1 mod pqr, t < pqrs. Evidence: lone coefficients exist on 105, 165, 195, 231 once s is above 2m to 5m (both directions, every t), against the box bound near 2DE; letters bound s₀(m) open | W3 | Spine.lean `flat_case_three'`, §4B |
