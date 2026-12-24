@@ -595,6 +595,36 @@ These magnitudes lie between $0.2\,p^2q$ and $0.26\,p^2q$.
 For large $p$ the truth is of order
 $p^3q$ by~\cite{Bz16}, with a constant between $0.0055$ and $\frac7{30}$.
 
+\paragraph{What this method cannot do.} Two computations show that a constant much below
+$\frac7{30}$ needs a different argument, not sharper bookkeeping in this one. They are not
+part of the proof and are not checked in Lean; the programs are \texttt{reduction\_limit.py}
+and \texttt{column\_ceiling.py} in the folder
+\texttt{notes/\allowbreak lean-proven-bounds/\allowbreak code/\allowbreak quaternary} of
+the repository.
+\begin{enumerate}
+\item \emph{The reduction is used up.} Evaluated exactly, with the best admissible selection in
+every $J$, the right side of Theorem~\ref{thm:reduction} divided by $2p^3q$ has the maximum
+$0.2311$ over $B$, $d$, $b$ at $(p,q)=(11,13)$, and $0.2307$ at $(17,19)$, $0.2295$ at
+$(23,67)$, $0.2294$ at $(41,43)$ and $0.2292$ at $(61,181)$. So Theorem~\ref{thm:reduction}
+cannot give a constant below $0.2311$, whatever is done in Section~\ref{sec:finite}; the linear
+bounds for $A_t$ cost almost nothing.
+\item \emph{One column at a time is not enough.} Proposition~\ref{prop:column} bounds each
+column by itself, using that its lower indices agree modulo $p$, are distinct modulo $q$, and lie
+in the lower half when the pair is split. Take the actual coefficients of $\Phi_{pqr}$, and for
+each class modulo $p$ add up, over the $W$ best classes modulo $q$, the largest value of a split
+pair $S(\lo)+S(\lo+dQ)$ in the class. Any bound for a single column that uses only those three
+facts is at least this sum. Weighted over the columns as in Theorem~\ref{thm:reduction}, it comes
+to $0.1866\,p^3q$ for $(p,q,r)=(11,13,127)$ with $d=1$, and to $0.1829\,p^3q$ for $(5,7,17)$
+with $d=1$. So an argument of this kind cannot reach $0.18$, while the largest
+coefficients we know are below $0.075\,p^3q$.
+\end{enumerate}
+In the examples of largest height that we computed ($3\cdot5\cdot71\cdot1039$,
+$5\cdot7\cdot59\cdot2129$, $7\cdot11\cdot47\cdot10691$) all columns contribute with the same
+sign at the extremal coefficient, but the columns do not reach their largest values at the
+same $n$: for the first example the separate maxima over $n$ of the column sums add up to $39$,
+against $2A=20$. The columns share $n$ and $s$, and a sharper constant has to use this coupling
+between them.
+
 \appendix
 
 \section{How the bound fell}\label{app:history}

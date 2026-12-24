@@ -23,3 +23,9 @@ For the five additional maxima in Appendix B, run from this directory
 The scan reports inverse residue pairs. Invert each component modulo pq to
 compare with the prime classes in the paper. The lift checks a second +26
 coefficient above the periodicity threshold. These checks are separate from Lean.
+
+Two programs measure the limits of the column argument behind 7/30 (Remarks of
+`notes/seven-thirty`); they are not part of any proof:
+
+    python3 reduction_limit.py            # the reduction theorem evaluated exactly: about 0.229 to 0.231 for p >= 7
+    python3 column_ceiling.py 11 13 127   # best possible bound for one column at a time: 0.1866 (needs numpy)
