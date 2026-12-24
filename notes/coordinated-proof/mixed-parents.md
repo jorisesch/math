@@ -8,6 +8,9 @@ Lean formalization of the new deductions are pending.
 
 ## Result
 
+The [companion note](mixed-parent-blocks.md) uses the reductions here
+to exclude both orders and both sign patterns under these hypotheses.
+
 Let $5\le p<q<r<s<t$ be primes. Write
 
 $$
@@ -267,9 +270,9 @@ larger offsets, retaining negative $z$ as well. Positive shifts
 still give nothing. For $z=-b'<0$ we need $1\le b'\le u/e$.
 Then $2\le1+b'\le p-1$, so $h_{1+b'}=0$. Also
 
-$
+$$
  v(j_*-b'\eta\ell)\equiv (j_*-b'\tau\delta)v-b'\pmod m.
-$
+$$
 
 The right side has magnitude below $r$, since $b'e\le q$ and
 $(j_*+q+1)v\le gv<r$. If negative it wraps above $Cr+gv$.
@@ -282,9 +285,9 @@ Finally suppose $\delta=\tau$. At $u=0$ the required correction
 has $v(j_*+\eta\ell)\equiv(j_*+1)v+1\bmod m$.
 Completing the convolution as in (3) gives its parent value
 
-$
+$$
  -\sum_{i=0}^{j_*+1} b_i T(\epsilon K+c+2-i).
-$
+$$
 
 Indeed only $i=0,1$ reach row $K$, and both extra terms vanish
 since $\chi(c+1)=\chi(c+2)=0$. For $\epsilon=1$, the arguments of
@@ -310,19 +313,19 @@ Here $0<k<r$, $a_k=\chi(\epsilon-J+c)=0$, and $u<c<v$.
 Again keep the negative shifts. For the difference $V$, positive
 shifts have negative first column. Writing $y=-z$ gives
 
-$
+$$
  V=\sum_{y=0}^{u} b_y\chi(u-y)Q_y,\qquad
  Q_y=P^v_k(J-y\eta\ell).
-$
+$$
 
 The dilated column is $X_y=Jv+y(v-1)<r$. Although $k$ itself may be
 small, $k+X_y=r+c+y(v-1)$ lies strictly between $g(v-1)$ and $2r$.
 Completing the convolution with $G_v$ as in (3) therefore gives
 
-$
+$$
  Q_y=-\sum_{f=0}^{J+y-1} b_f\chi(c+\epsilon-f)
           +\sum_{f=0}^y b_f\chi(c-f).
-$
+$$
 
 Indeed $fv<X_y$ cuts at $J+y-1$ and $k+X_y-fv\ge r$ cuts at $y$,
 since $0<c-y<v$. The second sum uses $b_1=-1$.
@@ -330,13 +333,13 @@ since $0<c-y<v$. The second sum uses $b_1=-1$.
 For $\epsilon=1$ let $\theta=[q=2p-1]$. The complete list of
 nonzero weights and their columns is
 
-$
+$$
 \begin{array}{c|rrrr}
  y&1&p&q+2&q+p\\ \hline
  b_y\chi(u-y)&1&-1&-1&1\\
  Q_y&0&-2&-\theta&1-\theta
 \end{array}
-$
+$$
 
 Indeed the negative bands of the two sums run over $[p+1,2p]$
 and $[p,2p-1]$, respectively, subject to their upper cuts.
@@ -345,13 +348,13 @@ the last column. Use $b_{2p}=1-\theta$, $b_{q+p}=1$, $b_{q+p+1}=0$.
 
 For $\epsilon=-1$ put $a=q-p+1$. The corresponding list is
 
-$
+$$
 \begin{array}{c|rrrr}
  y&0&a&a+1&q\\ \hline
  b_y\chi(u-y)&-1&1&-1&1\\
  Q_y&-1&1&0&1
 \end{array}
-$
+$$
 
 Here the negative bands are $[0,1]$ and $[0,2]$, and the positive
 bands are $[a+1,q+1]$ and $[a+2,q+2]$. In their union above $a$
@@ -510,9 +513,9 @@ Suppose $w=1$. By the theorem we need only consider $d=1$ and
 $n\mid e$. In particular $a_e=a_0=1$, since $e<r$.
 Here $q\ge3p-1$ by the assumed residue of $q$. Put
 
-$
+$$
  K=p+1,\qquad A_0=pv-p+1,\qquad k=Kr-A_0.
-$
+$$
 
 Below we use (2) at $u=0$ with shifts $(-1,\eta\ell)$.
 All terms with $z>D/e$ vanish, so $z\le D/n<r<k$ for every
@@ -530,19 +533,19 @@ Only blocks with $\chi(R+a)\ne0$ for some $0\le a\le K$ can contribute
 to (1), since the lag is $ar+fv-Y$ with $0\le f\le g$.
 For a more precise test put
 
-$
+$$
  y=Y-A_0,\quad I=\lfloor y/v\rfloor,\quad
  J=\lfloor(r+y)/v\rfloor,\quad L=\lfloor(Y-1)/v\rfloor.
-$
+$$
 
 With $F_j$ as in (6)'s proof, empty sums zero and cuts capped at $g$,
 
-$
+$$
 \begin{aligned}
  S(Rr+Y)={}& F_p(K+R)F_I(y)+F_p(K+R-1)F_J(y+1)\\
  &-\chi(R)\sum_{0\le f\le L} b_f F_p(K+y-f).
 \end{aligned} \tag{11}
-$
+$$
 
 Indeed the ternary index in (1) is $(K-a)r+y-fv$. Start with
 the binary indices strictly below $K-a$ in the ternary expansion,
@@ -558,9 +561,9 @@ At $Y=pv$ we have $y=p-1$, $I=0$, $J\ge g$, $L=p-1$.
 Here $F_p(K+B')=\chi(B')$ for $B'\in\mathcal B$ and the last sum
 in (11) is $F_p(2p)-F_p(2p-1)=-1$. Hence
 
-$
+$$
  S(B'r+pv)=2\chi(B')\qquad(B'\in\mathcal B). \tag{12}
-$
+$$
 
 ### The first shift has to enter block one
 
@@ -575,9 +578,9 @@ for every $B'\in\mathcal B$.
 
 By the block support test, $R+\mathcal B$ lies modulo $n$ in
 
-$
+$$
  [-K,p-1]\ \cup\ [q-K,q+p-1].
-$
+$$
 
 The two intervals are separated by gaps. Each run of $p-1$ indices
 therefore lies in a single interval. The starts differ by $q$ and
@@ -594,10 +597,10 @@ This contradicts (11) and the strict sign.
 For $R=0$, we have $y\equiv p\bmod n$ and
 $F_p(K)=1$, $F_p(K-1)=0$. But $F_I(p)\le0$ for every cut, and
 
-$
+$$
  \sum_{0\le f\le L} b_f F_p(2p+1-f)
    =[L\ge p]-[L\ge2p+1]\ge0.
-$
+$$
 
 Indeed only $f=p,2p+1$ give nonzero products. For $2p+1<f\le g$
 the argument wraps past $C+p$, the degree of the polynomial for $F_p$.
@@ -617,9 +620,9 @@ Write $v\eta\ell\equiv r+b'\bmod m$ with $b'=Y-pv$,
 so $-pv\le b'\le pv$. Use $i=p$, $j=2r+p$ in (2).
 For $z=p-1,p$ the shifted dilated column is
 
-$
+$$
  (2+z)r+pv+zb'\pmod m.
-$
+$$
 
 Its block number is at least $p$, since $pv+zb'>-r$ by $p^2v<r$.
 It is at most $p+2$ since $pv+zb'\le(p+1)pv<r$.
@@ -633,7 +636,7 @@ $h_{p-z}$ were $p-1,p$. Thus the central terms alone remain.
 They have magnitudes one and two by (12), contradicting (2).
 This proves the corollary.
 
-## Checks and remaining question
+## Checks and continuation
 
 Run `python3 check_mixed_parents.py` in this directory. The
 [checker](check_mixed_parents.py) evaluates the parent sums directly,
@@ -642,6 +645,7 @@ support rule (4) with the formulas above on sample bases.
 These are finite checks. The proof uses symbolic identities and the
 previously established final sign result.
 
-For $w=1$ the remaining cases are $\epsilon=-1$ and the boundary
-$q=2p-1$ for $\epsilon=1$. In the latter case the row in (12) loses
-its factor of two. For $W=1$ the short equal-sign relations remain.
+The [companion proof](mixed-parent-blocks.md) handles $w=1$ with
+$\epsilon=-1$ and the boundary $q=2p-1$ with $\epsilon=1$, where
+the row in (12) loses its factor of two. It also treats the equal-sign
+relations with $W=1$ by moving the flat test to the final block.
