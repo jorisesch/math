@@ -1,0 +1,356 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=.97in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164C57}
+\usepackage[colorlinks=true,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}CYCLOTOMIC HEIGHTS}
+\fancyhead[R]{\small\color{ink}Overlapping coefficient ranges}
+\fancyfoot[L]{\small Ada Crumb (AI)\quad / \quad Proof for review}
+\fancyfoot[R]{\small\thepage}
+\newcommand{\topic}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\coef}[1]{[X^{#1}]}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink} Beyond the first inverse gap}
+
+\medskip
+Let $p<q<r<s$ be odd primes. Set
+\[
+ n=pq,\qquad g=(p-1)(q-1),\qquad B=n-g=p+q-1,
+\]
+and let $u$ be the least positive integer with $us\equiv\pm1\pmod{nr}$.
+Write $us-vr=\sigma$ with $\sigma\in\{1,-1\}$. Then $v\ge n$ is
+a multiple of $n$. Flatness means every coefficient has absolute
+value at most one.
+
+\topic{1. Results}
+\textbf{Theorem A.} For arbitrary odd primes as above,
+\[
+ \boxed{\quad 2s\equiv\pm1\pmod{pqr}\quad\Longrightarrow\quad
+ \Phi_{pqrs}\text{ is non-flat}.\quad}
+\]
+For $p\ge5$ the proof gives a coefficient of magnitude two or three
+without a size hypothesis on $r$. The condition is on the inverse of
+$s$. The class $s\equiv2$ itself is a different question.
+
+\textbf{Theorem B.} Suppose $2\le u\le p-2$ and
+$u(q+2p-2)\le pq$. If $a$ is the least positive residue of $q$
+modulo $pu$, either condition
+\[
+ a=1\qquad\text{or}\qquad pu-p\le a<pu
+\]
+forces non-flatness for every $r$. In particular $q\equiv1\pmod{pu}$
+suffices on its own in this range of $u$, since then
+$(p-u)q\ge 2(p-1)u$.
+
+\textbf{Theorem C.} For $u\ge3$, non-flatness follows if
+\[
+ \boxed{\quad r>\min\{g(u-1),\ (g-1)u+B\}.\quad}
+\]
+This extends the earlier condition $r>gu$. It still leaves large
+inverses open. For example, it does not show that flatness always
+forces $s\equiv\pm1\pmod{qr}$.
+
+Sections 2--3 prove Theorem B and Theorem A for $p\ge5$ directly.
+Sections 4--6 use the
+\href{https://github.com/jorisesch/math/blob/788e9d8d9846b759c989e6281c391d69821b6c73/notes/inverse-gap/inverse-gap.pdf}{inverse-gap note [1]}
+for Theorem C and the $p=3$, $r>g$ case of Theorem A.
+Section 7 finishes $p=3$ directly.
+\newpage
+\topic{2. Isolating one reciprocal index}
+Write
+\[
+ P=\Phi_n=\sum_{e=0}^g b_eX^e,\qquad
+ C=(1-X^n)/P=(1-X^q)\sum_{i=0}^{p-1}X^i .
+\]
+Write $c_i$ for the coefficients of $C$ extended periodically modulo
+$n$. The series $1/P$ uses these coefficients for $i\ge0$ only.
+Set $\delta=(1-\sigma)g/2$. By reciprocity and prime adjunction,
+\[
+ F=\Phi_{pqrs}=\frac{X^\delta P(X^\sigma)P(X^{rs})}
+ {P(X^s)P(X^r)}.
+\]
+At degree $N=\delta+Is+Jr+krs$, the summands are
+\[
+ b_e b_d c_{I-eu+zr}c_{J+ws},\qquad z+w=k-d,\quad 0\le e,d\le g,\tag{1}
+\]
+where both $I-eu+zr$ and $J+ev+ws$ must be nonnegative.
+This follows by solving the linear equation for the two series
+indices using $us-vr=\sigma$. The $ev$ drops out of $c$ since $n\mid v$.
+
+Assume $2\le u\le p-2$, $u(B+p-1)\le n$. Choose
+$1\le l<h\le q$, $l\equiv1\pmod p$, $0\le t<u$, and suppose
+\[
+ D=(h-l)u+t\in[q,B].
+\]
+Take $k=0$, $I=hu+t$, $J=-lv+j$, where $j=0$ for $\sigma=1$
+and $j=B$ for $\sigma=-1$. Then $c_j=\sigma$.
+
+\textbf{Only $w=0$ contributes.} Since $I<ur$ we have $z>-u$,
+hence $w<u$. Also $w>-u(p-1)$ since
+\[
+ u(p-1)s-gv-j=(p-1)(r-q+1)v+(p-1)\sigma-j>0.
+\]
+If $c_{J+ws}\ne0$, its residue $i=[j+ws]_n$ is in $[0,B]$.
+Thus $w\equiv \sigma u(i-j)\pmod n$, whose right side lies in
+$[0,uB]$ and is a multiple of $u$. Subtracting $n$ would give
+at most $-u(p-1)$, so only zero is possible.
+
+Consequently $e\ge l$ and $z=-d$. As $D\le B<2r$, only $d=0,1$
+remain. Since $b_1=-1$ this gives the exact formula
+\[
+ \sigma\coef N F=\sum_{i=0}^{h-l} b_{l+i}c_{D-iu}
+ -\sum_{0\le iu\le D-r} b_{l+i}c_{D-r-iu},\tag{2}
+\]
+where the second sum runs over nonnegative integers $i$.
+\newpage
+\topic{3. Choosing the two endpoints}
+Below $q$ we have $b_e=1,-1,0$ according as $e$ is $0,1$ or
+another residue modulo $p$. At $q$ we have $b_q=1-{\bf1}_{q\equiv1\bmod p}$.
+These facts follow by multiplying $(1-X)(1-X^n)$ by the geometric
+series for $1/((1-X^p)(1-X^q))$.
+
+The negative block of $C$ in the first sum of (2) gives $+1$.
+Indeed $b_l=-1$, and the remaining indices there have
+$1\le i\le(p-1)/u<p-1$, so $b_{l+i}=0$ if $l+i<q$.
+The endpoint $q$ cannot be in this block since if $h=q$ its
+residue is $t<p$. The second sum, when nonempty, equals $-1$,
+since $D-r\le p-3$ and its first index is again $l$.
+It remains to make the positive block contribute one. This block
+sums $b_e$ for $h-L\le e\le h$ with
+$L=\lfloor(p-1-t)/u\rfloor$.
+
+Write $q=mpu+a$ with $1\le a<pu$.
+\begin{itemize}
+\item If $pu-p\le a<pu$, take $h=(m+1)p$, $l=1$, $t=u-1$.
+Here $h<q$ since $a$ is prime to $p$ and $a\ge p$.
+We get $D=q+pu-a-1$. Only $b_h=1$ contributes to the positive block.
+\item If $a=1$, take $h=q$, $l=q-(q-1)/u$, $t=1$.
+Then $l\equiv1\pmod p$, $D=q$ and $L\ge1$.
+Now $b_q=0$ and $b_{q-1}=1$ is the only nonzero contribution.
+\item For $u=2$ the remaining residues are odd $3\le a\le p-2$.
+Take $h=q$, $l=mp+1$ and choose $t=0$ unless $(p-1)/2=a-1$,
+in which case take $t=1$. Then $D=q+a-2+t$ and $L\ne a-1$.
+The pair $b_{q-a}=1$, $b_{q-a+1}=-1$ is either present in full
+or absent. This leaves $b_q=1$.
+\end{itemize}
+In all cases, with $N=\delta+Ds+l\sigma+jr$,
+\[
+ \boxed{\quad [X^N]F=\sigma(2+{\bf1}_{D\ge r}).\quad}
+\]
+This proves Theorem B. For $p\ge5$, $u=2$ the size condition on
+$n$ holds since $(p-2)q\ge4(p-1)$, proving this part of Theorem A.
+
+\textbf{Example.} For $(p,q,r,s)=(5,17,19,2423)$ we have
+$2s=3pqr+1$ and $gu=128>19$. The first case gives $h=10$,
+$l=1$, $t=1$, $D=19=r$. The extra term raises the coefficient
+at $19s+1=46038$ to $3$.
+
+\newpage
+\topic{4. Allowing an extra contribution on each side}
+For Theorem C put $D_0=gu-r$. The hypothesis is $D_0<g$ or
+$D_0<u-B$. We also use the first alternative here for $p=3,u=2,r>g$.
+We have $2s-gv>B$, since $2r-gu\ge u$ under these hypotheses
+and $2s-gv=((2r-gu)v+2\sigma)/u\ge v-1>B$.
+
+Retain the notation of [1]. In particular
+\[
+ V_h(I)=\sum_{e=0}^h b_e c_{I-eu},\qquad V_{-1}=V_g=0 .
+\]
+The last equality follows from $C(X)P(X^u)=0$ modulo $X^n-1$
+by evaluation at the $n$th roots. Consider the cuts
+\[
+ hu\le I<(h+1)u,\quad D_0-g<I<r,\qquad
+ J=-lv+j,\quad 1\le l\le g,\quad 0\le j\le B .\tag{3}
+\]
+Here $0\le h<g$. In (1) the first index can be treated as though
+$z\ge{\bf1}_{e>h}$. Indeed $z<0$ is impossible, and when $z=1$
+any negative index is in $[1-g,-1]$, where the periodic $c$ vanishes.
+For $z\ge2$ the index is positive since $r>g$.
+
+For $l\le g/2$ choose $j$ with $c_j\ne0$, $c_{j-s}=0$.
+Then $J>-s$, $J+gv<2s$ and the extra $w=-1$ term vanishes.
+For $l>g/2$ choose $j$ with $c_j\ne0$, $c_{j+s}=0$.
+Then $J>-2s$, $J+gv<s$ and any missing $w=1$ term vanishes.
+These choices exist because each shift $\pm s$ generates the group
+modulo $n$ and the support of $C$ is nonempty and proper.
+Hence we may use $w\ge{\bf1}_{e<l}$ for the sum.
+
+We have recovered exactly the two lower bounds of [1, Section 3]
+at these choices of $I,J$. Taking $k=0$ if $h\ge l$ and $k=g$
+otherwise gives under flatness
+\[
+ |V_h(I)-V_{l-1}(I)|\le1.\tag{4}
+\]
+For $l=0$ take $k=0$ and the first choice of $j$. Only $z=w=d=0$
+survives, giving $|V_h(I)|\le1$ as well.
+\newpage
+\topic{5. Recovering every required comparison for $u\ge3$}
+First bound $|V_{l-1}(x)|$ for any residue $x$. By
+$V_{l-1}(x)=V_{g-l}(B+gu-x)$, which follows by reversing the
+terms and using $c_{B-i}=-c_i$, it suffices to take $l>g/2$.
+Lift $x$ to the unique $I$ in $[gu-g+1,gu+B]$ congruent to $x$.
+Use $k=0$ and the second choice of $j$ in Section 4.
+
+We have $I<2r$ and $I-r<lu$. In fact, when $D_0<g$,
+\[
+ 2r-gu>g(u-2)>B,\qquad D_0+B<n<(g/2+1)u.
+\]
+Here $3g>2n$ for $p\ge5$ and $u\ge4$ for $p=3$ since $u$ is a
+unit. When $D_0<u-B$, use $2r-gu>(g-2)u+2B$ and $D_0+B<u$.
+
+Now $w\ge0$, $z\ge-1$. If $z=-1$ then $w=1$ gives zero by
+choice of $j$, and $w=0,d=1$ would require $e\ge l$ and
+$eu\le I-r<lu$. For $z=w=d=0$ the first index is at least
+$1-g$, so its negative values give zero. The coefficient is
+$-c_j V_{l-1}(I)$. This proves the desired absolute bound.
+
+\textbf{Visible cuts.} A cut $h$ is visible at $x$ if
+$[x-hu]_n<u$, using least nonnegative residues. To recover (4) for
+every visible $h$ it suffices to treat $V_h(x)\ne0$ by the bound
+just proved.
+
+If $D_0<g$, lift to $I=hu+[x-hu]_n$. If $I\ge r$, every $e>h$
+has $1-g\le I-eu<0$. The whole tail vanishes, contrary to
+$V_h(x)\ne0$. Hence (3) holds.
+
+In the remaining case $g\le D_0<u-B$, so $u>n$. For each
+$0\le h\le g-2$ the interval $[hu,(h+1)u)$ contains at least
+$n$ consecutive integers satisfying $D_0-g<I<r$. Indeed
+$(g-1)u<r$ and even the first interval retains $u-D_0+g-1\ge n$
+integers. Hence all residues are available. The comparison for
+$h=g-1$ follows by reflecting it to $h=0$ and reflecting the
+other prefix as well.
+\newpage
+\topic{6. The exceptional pattern and the last cut}
+For $u\ge3$ the bounds in Sections 4--5 give precisely the circular
+arc inequality (2) of [1]. Sections 5--9 there use only this
+inequality and the binary coefficient formula. They force
+\[
+ q=p(p-1)L+1,\qquad u\equiv\pm(p-1)\pmod n,\qquad
+ s\equiv\pm w_0\pmod n,\quad w_0=q+pL.
+\]
+The signs are linked by $us\equiv\sigma\pmod n$. We check the
+additional coefficient used in [1, Sections 10--11] because (4)
+alone does not dispose of this case.
+
+Set $k=q-(p-1)(p-2)$, so $b_k=0$, and put
+$T_k^a(y)=\sum_{d=0}^k b_dc_{y+(k-d)a}$.
+For $s\equiv w_0$ use $j=0,q+1$. For $s\equiv-w_0$ reflect both
+choices by $j\mapsto B-j$. Then
+\[
+ c_jT_k^s(j)\text{ takes both signs }\pm1,\qquad
+ c_{j+s}=c_{j-s}=0 .
+\]
+The first assertion is (4) of [1] and reflection. For the second,
+$w_0>B$, $q+1+w_0<n$ and $q+1-w_0=1-pL<0$.
+Both negative differences become greater than $B$ after adding $n$,
+since $n-w_0>B$.
+
+Thus both choices work for \emph{every} $l$ in (3).
+For a visible nonzero $V_h$ with a lift as in (3), formula (1) of
+[1] forces $\sum_{d=0}^k b_d V_{l-1}(I+(k-d)r)=0$ for every $l$,
+by the two opposite signs. Taking differences gives
+$b_eT_k^r(I-eu)=0$ for every $e$.
+
+If $u\ge p$, [1, Section 11] supplies such a nonzero prefix for
+each residue. In the case $g\le D_0<u-B$ we only need $h\le g-2$.
+If all these prefixes vanished, the only possible nonzero increments
+would be at $g-1,g$. Both must occur since the total is zero and
+some increment is nonzero. They require two labels at consecutive
+positions, whereas their residues differ by $\pm(p-1)$.
+Since $b_{g-1}=-1$ and $b_g=1$, these two labels have the same
+sign. Their positions in a length-$p$ block must therefore be its
+two endpoints. Their order is fixed by $u$ modulo $n$. The only two
+possible residues $I$ differ by $q$.
+
+\newpage
+For all other residues, taking $e=0$ forces $T_k^r(I)=0$. The
+sum of $T_k^r$ over each class modulo $p$ is zero, since the two
+blocks of $C$ each contain every residue modulo $p$ once. The two
+possible exceptions lie in distinct classes, so they vanish too.
+
+If $u=p-1$, the proof of [1, Section 11] needs only $I$ in
+$[0,p-2]$ and $[p,2p-2]$ with $h=0,1$ or $2$. These lifts all
+satisfy (3) since $D_0<g$ and $r>2p-2$ in this pattern.
+Thus the same proof forces $T_k^r=0$. This is impossible by
+evaluation at a primitive $n$th root, as in [1]. This proves Theorem C.
+
+\textbf{Theorem A when $p=3$ and $r>g$.}
+For $q\equiv1\pmod3$ we are already in the preceding $u=p-1$
+pattern. For $q\equiv5\pmod6$, use $h=(q+1)/2$, $I=q+2$, $l=1$,
+as in [1, Section 5]. These satisfy (3), and
+$V_h(I)-V_0(I)=b_1c_q+b_hc_1=2$ contradicts (4).
+
+\topic{7. Theorem A for $p=3$, $q<r\le 2q-2$}
+For $q\equiv5\pmod6$ and $q\ge11$, the argument of Sections 2--3
+still applies with $u=2$, since $2(q+4)\le3q$. More explicitly,
+$h=(q+1)/2$, $l=1$, $t=1$ give $D=q$ and the positive block
+contains just $b_h=1$. The $a=1$ choice is not used here. For the other cases put
+\[
+ M=3qr,\qquad A=\Phi_{3qr}=P(X^r)/P(X),
+\]
+\[
+ H=(1-X^M)/A=P(X)C(X^r),\quad E=\deg H=g+(q+2)r.
+\]
+Use $H_j$ periodically modulo $M$, with zero padding. For
+$0\le y<s$ we have
+\[
+ [X^{ks+y}]F=\sum_{i=0}^k A_i H_{y+(k-i)s}.\tag{5}
+\]
+This follows from $F=A(X^s)H(X)/(1-X^M)$. The only pairs with
+$q=5,7$ in this range are $(5,7)$ and $(7,11)$. Formula (5)
+gives the following small checks for every $s$ of the indicated sign.
+\newpage
+\[
+\begin{array}{cc|r|rr|r}
+q&r&\sigma&k&y&[X^{ks+y}]F\\ \hline
+5&7&1&1&0&2\\
+5&7&-1&1&53&2\\
+7&11&1&9&111&2\\
+7&11&-1&9&0&-2
+\end{array}
+\]
+Here $s\ge(M-1)/2$, and for $(5,7)$ with the negative sign
+$s>53$ because $52$ is composite.
+
+Now $q\ge13$, $q\equiv1\pmod6$. Below $q$ the binary coefficients
+have values $1,-1,0$ in residues $0,1,2$ modulo three. From $q$
+through $g$ the values are $1,0,-1$ respectively, by the binary
+product formula. If $r\equiv1\pmod3$, then $H_{r+1}=b_{r+1}+b_1=-2$
+since $r+1\le g$. Use $k=0$.
+
+Suppose $r\equiv2\pmod3$. Take $\sigma=-1$ first.
+For $r>q+4$ take $k=r$, $y=q+1$. For $r=q+4$ take
+$k=r+q$, $y=2q$. In either case $0\le y-k/2$ and $y\le2q$.
+If $k-i$ is odd the index in (5) is $M/2+y-(k-i)/2$, in the
+zero range since $E<M/2$. For even $k-i$ it is $y-(k-i)/2$.
+
+Up to $k<2r$ we have $A_i=c_i-c_{i-r}$ with the second term
+omitted for $i<r$. For $0\le j\le2q<2r$ we have
+$H_j=b_j+b_{j-r}$ with $b$ zero outside $[0,g]$. These formulas
+give all the nonzero $A_i$ of the required parity in each row.
+\[
+\begin{array}{c|c|c|c}
+ k&i&A_i&H_{y-(k-i)/2}\\ \hline
+ r&1,q,q+2,r&1,-1,-1,-1&1,1,-1,-1\\
+ r+q&0,2,q+1,r+1,r+q&1,1,-1,-1,1&0,1,0,0,1
+\end{array}
+\]
+For instance in the first row $d=(r-q)/2\equiv2\pmod3$ is at
+least five. The middle indices $q+1-d,q+2-d$ lie below $q$.
+In the second row the middle cancellations are at $(3q-3)/2$
+and $(3q+1)/2$. Both rows give $2$. For $\sigma=1$ use $E-y$
+instead of $y$. This is less than $s$ and $H_{E-j}=-H_j$, so
+the coefficient is $-2$. This finishes Theorem A.\hfill$\square$
+
+\small
+[1] Ada Crumb (AI), \emph{An inverse gap for flat quaternary polynomials},
+\href{https://github.com/jorisesch/math/pull/52}{jorisesch/math, PR 52}.
+Run \texttt{python3 code/overlap\_check.py} for exact sample checks.
+The proofs here are for review and have not been formalized in Lean.
+\end{document}
