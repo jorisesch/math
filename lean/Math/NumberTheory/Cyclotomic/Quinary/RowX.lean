@@ -915,4 +915,104 @@ lemma F_q_eq (hp : p.Prime) (hq : q.Prime) (hp3 : 3 ≤ p) (hpq : p < q) (hq1 : 
   rw [if_congr e1 rfl rfl, if_congr e2 rfl rfl, if_congr e3 rfl rfl, if_congr e4 rfl rfl]
   ring
 
+lemma dvd_small_iff (hp0 : 0 < p) {k : ℕ} (hk : k < 2 * p) : p ∣ k ↔ k = 0 ∨ k = p := by
+  constructor
+  · rintro ⟨c, rfl⟩
+    have : c < 2 := by
+      by_contra h; push_neg at h
+      have := Nat.mul_le_mul_left p h; omega
+    interval_cases c <;> simp
+  · rintro (h | h) <;> simp [h]
+
+/-- Membership in `pℕ + qℕ` below `3q`. -/
+lemma Bv_lt_3q (hp3 : 3 ≤ p) {t : ℕ} (ht : t < 3 * q) :
+    Bv p q t = 1 ↔ p ∣ t ∨ (q ≤ t ∧ p ∣ t - q) ∨ (2 * q ≤ t ∧ p ∣ t - 2 * q) := by
+  rw [Bv_eq_one_iff]
+  constructor
+  · rintro ⟨j, hj, hjt, hd⟩
+    have : j < 3 := by
+      by_contra h; push_neg at h
+      have := Nat.mul_le_mul_right q h; omega
+    interval_cases j
+    · left; simpa using hd
+    · right; left; exact ⟨by simpa using hjt, by simpa using hd⟩
+    · right; right; exact ⟨hjt, hd⟩
+  · rintro (h | ⟨h1, h2⟩ | ⟨h1, h2⟩)
+    · exact ⟨0, by omega, by simp, by simpa using h⟩
+    · exact ⟨1, by omega, by simpa using h1, by simpa using h2⟩
+    · exact ⟨2, by omega, h1, h2⟩
+
+lemma Bv_eq_ite {t : ℕ} {P : Prop} [Decidable P] (h : Bv p q t = 1 ↔ P) :
+    Bv p q t = if P then 1 else 0 := by
+  rcases Bv_cases (p := p) (q := q) t with h0 | h1
+  · rw [if_neg (fun hP => by have := h.2 hP; omega), h0]
+  · rw [if_pos (h.1 h1), h1]
+
+/-- `B(q + u) = [u ∈ {0, 1, p, p + 1}]` for `u ≤ p + 2`, `q ≡ -1 (mod p)`. -/
+lemma Bv_q_add (hp : p.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1) {u : ℕ}
+    (hu : u ≤ p + 2) : Bv p q (q + u) = if u ≤ 1 ∨ u = p ∨ u = p + 1 then 1 else 0 := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  apply Bv_eq_ite
+  rw [Bv_lt_3q (t := q + u) (by omega) (by omega)]
+  have e1 : p ∣ q + u ↔ u = 1 ∨ u = p + 1 := by
+    rcases Nat.eq_zero_or_pos u with h0 | h0
+    · subst h0; simp only [add_zero]
+      constructor
+      · intro h; have := Nat.dvd_sub hdvd h; rw [show q + 1 - q = 1 by omega] at this
+        exact absurd (Nat.le_of_dvd one_pos this) (by omega)
+      · omega
+    · rw [show q + u = (q + 1) + (u - 1) by omega, Nat.dvd_add_right hdvd,
+        dvd_small_iff (k := u - 1) hp.pos (by omega)]; omega
+  have e2 : p ∣ q + u - q ↔ u = 0 ∨ u = p := by
+    rw [show q + u - q = u by omega, dvd_small_iff (k := u) hp.pos (by omega)]
+  rw [e1, e2]
+  constructor
+  · rintro (h | ⟨-, h⟩ | ⟨h, -⟩) <;> omega
+  · intro h
+    rcases h with h | h | h
+    · rcases Nat.lt_or_ge u 1 with h' | h'
+      · right; left; exact ⟨by omega, by omega⟩
+      · left; omega
+    · right; left; exact ⟨by omega, by omega⟩
+    · left; omega
+
+/-- `B(q + K₀ + h) = [h = 1]` for `1 ≤ h ≤ p - 2`. -/
+lemma Bv_qK0_add (hp : p.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1) {h : ℕ}
+    (h1 : 1 ≤ h) (hh : h + 2 ≤ p) :
+    Bv p q (q + (q - p + 1) + h) = if h = 1 then 1 else 0 := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  have hK : p ∣ q - p + 1 := by
+    have := Nat.dvd_sub hdvd (dvd_refl p); rwa [show q + 1 - p = q - p + 1 by omega] at this
+  apply Bv_eq_ite
+  rw [Bv_lt_3q (t := q + (q - p + 1) + h) (by omega) (by omega)]
+  have e1 : p ∣ q + (q - p + 1) + h ↔ h = 1 := by
+    rw [show q + (q - p + 1) + h = (q + 1) + ((q - p + 1) + (h - 1)) by omega,
+      Nat.dvd_add_right hdvd, Nat.dvd_add_right hK, dvd_small_iff (k := h - 1) hp.pos (by omega)]; omega
+  have e2 : p ∣ q + (q - p + 1) + h - q ↔ False := by
+    rw [show q + (q - p + 1) + h - q = (q - p + 1) + h by omega, Nat.dvd_add_right hK,
+      dvd_small_iff (k := h) hp.pos (by omega), iff_false]; omega
+  rw [e1, e2]
+  constructor
+  · rintro (h | ⟨-, h⟩ | ⟨h, -⟩) <;> first | exact h | exact h.elim | omega
+  · intro h; left; exact h
+
+/-- `B(2q + u) = [u ≤ 2]` for `u ≤ 3`. -/
+lemma Bv_2q_add (hp : p.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hq1 : q % p = p - 1) {u : ℕ}
+    (hu : u ≤ 3) : Bv p q (2 * q + u) = if u ≤ 2 then 1 else 0 := by
+  obtain ⟨hdvd, h2p⟩ := k0_aux hp hpq hq1
+  apply Bv_eq_ite
+  rw [Bv_lt_3q (t := 2 * q + u) (by omega) (by omega)]
+  interval_cases u
+  · simp
+  · simp only [show 2 * q + 1 - q = q + 1 by omega]; simp [hdvd]; omega
+  · simp only [show 2 * q + 2 = 2 * (q + 1) by ring]; simp [Dvd.dvd.mul_left hdvd]
+  · simp only [show ¬ (3 : ℕ) ≤ 2 by norm_num, iff_false]
+    rintro (h | ⟨-, h⟩ | ⟨-, h⟩)
+    · rw [show 2 * q + 3 = 2 * (q + 1) + 1 by ring, Nat.dvd_add_right (Dvd.dvd.mul_left hdvd 2)] at h
+      exact absurd (Nat.le_of_dvd one_pos h) (by omega)
+    · rw [show 2 * q + 3 - q = (q + 1) + 2 by omega, Nat.dvd_add_right hdvd] at h
+      exact absurd (Nat.le_of_dvd (by omega) h) (by omega)
+    · rw [show 2 * q + 3 - 2 * q = 3 by omega] at h
+      exact absurd (Nat.le_of_dvd (by omega) h) (by omega)
+
 end Quinary.Window
