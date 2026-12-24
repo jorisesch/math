@@ -1,0 +1,7 @@
+formula (1) on (3, 5, 7, 11, 13): agrees below st
+formula (1) on (3, 5, 7, 17, 19): agrees below st
+formula (1) on (3, 7, 11, 13, 17): agrees below st
+concrete tuple: coefficient -2 from 2 of 3599554 solutions; i of the two terms [0, 140382567] = z*39 with z in [0, 3599553] (r = 1199851)
+(5,19): 26 directions of the #699 range with Z, 10 with a return, Theorem 6 predicts 8, chi-line search finds 8, same set
+(7,13): 45 directions of the #699 range with Z, 23 with a return, Theorem 6 predicts 20, chi-line search finds 20, same set
+OK
