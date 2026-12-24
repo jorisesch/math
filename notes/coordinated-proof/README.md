@@ -2200,6 +2200,13 @@ would need $w(d-1)$ in both intervals $[k_i-g(w-1),k_i]$, which are disjoint sin
 With the other offset the surviving $z\le-1$ have their $U$ and $W$ parts at $\psi_m(1-|z|l)=0$. Their $V$
 parts carry $Q_{1-|z|l}$, which gives the version with $(w',l)$. ∎
 
+**Lean (Proposition 4A.6k (b), $r\equiv1$, two positive classes).** Quinary/ShortRel.lean, standard axioms:
+`Window.not_flat_family_short_pos`. Here $k_{\min}=k_1=r-(pq-p+2)$. The hypothesis is that every relation
+$xs-yt=e$ with $1\le y\le E$, $|e|\le D$ has $w(y-1)+g(w-1)<k_1$; this is case (b) with $z^*d$ replaced by the
+largest step $y$ of a relation. The corner is `CornerShift.corner_flat_goodP` (Quinary/CornerProd.lean). It is
+`corner_flat_good` with the $U$ part of a relation term allowed to vanish through its parent coefficient
+(`GoodZP`), which here is $0$ by (6). Case (a) and $r\equiv-1$ need the row $k_0$ in Lean (not done yet).
+
 Since $gw<r$, case (a) covers every $d\le g(g-1)$, and more generally every $d<1+g(r-w)/w$. So a
 relation with one term ($D/2<|\delta|$) survives only if both $w(d-1)\ge g(r-w)$ and $w'(l-1)\ge g(r-w')$.
 Then both shifted columns wrap into the blocks $R\le q+p-1$ of formula (3).
