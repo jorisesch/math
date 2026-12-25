@@ -70,7 +70,7 @@ $\Phi_{mt}$ have height one. For $e=4178$ the two sums in (2) are
 \end{tikzpicture}
 \end{center}
 The proof uses the evenness of the interior sum. Without it the two
-values could be $-1$ and $+1$, both allowed by flatness. Pages 9--11 remove the gap hypothesis for a different test on two grids of coefficients.
+values could be $-1$ and $+1$, both allowed by flatness. Pages 9--11 remove the gap hypothesis for a test on two grids. Pages 12--13 show where both grids miss a coefficient of two.
 
 \newpage
 \ttl{2. Why the interior sum is even}
@@ -578,6 +578,98 @@ Thus exactly one nonzero term enters, so $Q_l-Q_{l-1}\ne0$, taking
 $Q_{-1}=0$. One of the available $Q$ values is nonzero and meets $P_k$
 in the grid, contradicting (10). This proves (11).
 
-A uniform proof would still have to force a nonzero intersection or
-another obstruction. We have no guarantee that either grid contains a witness.
+The next two pages show why a uniform proof needs another obstruction in addition to the grid test.
+\newpage
+\ttl{12. A coefficient outside both grids}
+Neither grid can be expected to detect every non-flat polynomial.
+Here is an infinite family in which both grids vanish throughout their
+retained regions and an explicit coefficient away from them has magnitude two.
+
+\topic{A direct coefficient with $t\bmod m$ unrestricted}
+Write $x=\pm1$ and let $w=[t^{-1}]_s$. Assume
+\[
+ \boxed{\quad s\equiv x\pmod m,\qquad m\mid w,\qquad qw+1<s.\quad} \tag{12}
+\]
+We claim that $F$ is non-flat. If $r<p+q$, (1) gives $f_r=a_r=-2$ because
+the numerator of $A=\Phi_{pq}(X^r)/\Phi_{pq}(X)$ gives $-1$ at $r$
+and $1/\Phi_{pq}$ gives $-1$ there as well.
+Equality $r=p+q$ is impossible. For $r>p+q$ choose
+\[
+ b=\begin{cases}p-2&q\equiv-1\pmod p,\\p-1&\text{otherwise},\end{cases}
+ \quad z=p+q-b,\qquad
+ (i,j)=\begin{cases}(E,z)&x=1,\\(0,E-z)&x=-1.\end{cases}
+\]
+Then
+\[
+ \boxed{\quad f_{b+((q-b)w+i)t+js}=2.\quad} \tag{13}
+\]
+
+\topic{Why other terms disappear}
+We have $s-qw\ge m-1>E$ by (12), so $qw+i<s$.
+As $j<m\le w$ and $b\ge1$, the index in (13) is below $st$.
+Put $v=(wt-1)/s\ge w$, so $v\equiv-x\bmod m$.
+For $0\le e\le D$ the indices in (1) are necessarily
+\[
+ I=i+(q-e)w+us,\qquad J=j+(e-b)v-ut
+\]
+for an integer $u$. Nonnegativity forces $0\le u\le D-1$ since
+$qw+i<s$, $v<t$ and $j<v$. Whenever $1\le u\le D-1$, the first
+factor $h_I=h_{i+ux}$ vanishes in the zero interval of $H$.
+For $u=0$ precisely $b\le e\le q$ survive the index bounds, and
+$h_I=-x$, $h_J=xh_{p+q-e}$.
+
+Below $r$, $A$ agrees with $(1-X^q)\sum_{j=0}^{p-1}X^j$ and $H$ with
+$\Phi_{pq}$. Thus $a_b=1$, $a_q=-1$, $h_p=1$, and $h_z=-1$.
+Indeed $h_n$ here is the change of the indicator of $p\mathbb N+q\mathbb N$
+from $n-1$ to $n$. If $q\not\equiv-1\pmod p$, $q+1$ is missing just after
+$q$. Otherwise $q+1$ is occupied and $q+2$ missing, so $h_{q+1}=0$
+kills the extra term $e=p-1$. The sum $-\sum_{e=b}^q a_e h_{p+q-e}$ is two.
+
+\newpage
+\ttl{13. Why the grids can vanish}
+Keep $s\equiv x=\pm1\bmod m$ and $m\mid w$. Put
+\[
+ L=(p-1)r+g,\qquad G=qr-L,\qquad E=qr+L.
+\]
+The support of $H=\Phi_{pq}(X)(1-X^{qr})\sum_{j=0}^{p-1}X^{jr}$
+lies in $[0,L]\cup[qr,E]$. Assume
+\[
+ \boxed{\quad Dw/s+2\le\min(D,G).\quad} \tag{14}
+\]
+Then \emph{every} term in the two prefix sums on page 9 has zero weight
+wherever its grid entry is retained. Thus all three coefficients in (10)
+are zero, for both parities.
+
+\topic{Two different zero intervals}
+Take any relevant representative. By page 10 it has $0<U<2s$ and
+$U\equiv(D-2b)w\bmod s$. Write
+\[
+ U=(D-2b)w+as,\qquad |a|<Dw/s+2 .
+\]
+The first $h$ factor has index $I=(B_0+U)/2$. Since $m\mid w$,
+$2I\equiv E+ax\bmod m$.
+
+If $a$ is odd, $(E+ax)/2$ is an integer strictly between $L$ and $qr$,
+since $|a|<G$. If $a$ is even, $(m+E+ax)/2$ is an integer strictly between
+$E$ and $m$, since $|a|<D=m-E$. In each case the displayed integer
+represents $I$ modulo $m$ and has zero coefficient. This proves the claim.
+
+\topic{Simultaneous examples}
+For any fixed $p,q$ take a prime $r>g$. Then $r>p+q$ and $G>2$.
+Set $w=m$ and take sufficiently large primes $s\equiv x\bmod m$.
+Both (12) and (14) hold. Prescribe $t\equiv w^{-1}\bmod s$ and any unit
+$t\equiv y\bmod m$. These conditions give infinitely many prime choices at
+each stage by the Chinese remainder theorem and Dirichlet's theorem.
+
+For a smaller concrete instance take
+\[
+ (p,q,r,s,t)=(7,13,181,263537,8685915967).
+\]
+Here $w=m=16471$, $G=1195$, $Dw/s+2<812$, and both four-prime
+parents are flat by the same calculation as on page 2. Both grids vanish,
+yet $f_{1175022030052853}=2$. With the same $p,q,r,s$ and $t=5007187$
+the last residue is $3$ modulo $m$ and $f_{677371203233}=2$.
+
+This disproves the proposed sufficiency of the two grids alone.
+It remains open how to force a witness for every alignment.
 \end{document}
