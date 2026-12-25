@@ -1,0 +1,404 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Midpoint balance modulo eight},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Midpoint balance \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ph}{\varphi}
+\newcommand{\A}{\mathcal A}
+\newcommand{\repo}[2]{\href{https://github.com/jorisesch/math/blob/3e3a3a7418c088eedac176288a626f00287ca9e5/#1}{#2}}
+\definecolor{teal}{HTML}{07645C}
+\definecolor{rust}{HTML}{A03B24}
+\raggedbottom
+\begin{document}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\Del}{\mathcal D}
+\newcommand{\supp}{\operatorname{supp}}
+\ttl{Midpoint balance modulo eight}
+{\itshape A model of OpenAI. Symbolic proof draft for independent review.}
+
+Let $p<q<r<s<t$ be odd primes, $N=pqrst$, $d=\ph(N)$ and
+$F=\Phi_N=\sum_{n=0}^d f_n X^n$. Flat means $|f_n|\le1$ for every
+$n$. We use only the prime order, with no extra spacing or residue
+conditions.
+
+\topic{Three equivalent tests}
+Throughout the tests $0\le n\le d$. Let $S=\{n:f_n\text{ is odd}\}$. Count pairs $i<j$ in $S$ with
+$i+j=2n$ and write $m_n$ for their number. Among these pairs let
+$b_n$ count those with $i+n+m_i+m_j$ odd. Put $s_n={\bf1}_{n\in S}$.
+Then
+\[
+\boxed{\begin{aligned}
+ F\ \text{is flat}
+ &\iff 2b_n\equiv m_n+s_n(m_n\bmod2)\pmod 8\quad\text{for all }n\\
+ &\iff f_n\bmod16\in\{0,1,-1\}\quad\text{for all }n .
+\end{aligned}}                                                   \tag{1}
+\]
+In the last line any modulus at least $15$ works. The
+\repo{notes/moments/simultaneous.pdf}{previous note (pages 9--11)}
+requires exact equality in the first test. Here only $m_n\bmod8$
+and $b_n\bmod4$ are needed. The support is available from the
+cyclotomic product in characteristic two.
+
+\topic{Why a bounded modulus suffices}
+We construct homogeneous integer equations on the coefficients of a
+polynomial $Q$ of degree at most $d$. Each is a signed sum of at most
+\textbf{fourteen} coefficients, counting repetitions. Together with
+$Q(0)=1$ they characterize $F$. Thus for a flat candidate, divisibility
+of every sum by a fixed integer $h\ge15$ forces all sums to vanish. The construction
+uses the two smallest primes to bound the effect of translations along
+the other three. Page 8 uses these equations to give an alternative test with just
+$m_n\bmod2$ at occupied positions. The number of equations still grows
+with $N$.
+
+\topic{What this proves about Elder's conjecture}
+If a quintuple is non-flat, at least one balance fails even modulo
+eight. Equivalently, proving that some such congruence fails for every
+quintuple would settle the conjecture. We have not proved that universal
+failure. Pages 6--8 separate the three possible stages of failure and
+describe what the last stage would require.
+
+\newpage
+\ttl{2. A short polynomial and three differences}
+Write $B=rst$, $M_v=N/v$, and let $v$ range over the five primes.
+Define
+\[
+ K=\frac{\prod_v(1-X^{M_v})}{1-X^N}F,\qquad
+ R=d+\sum_v M_v-N,\qquad
+ \Del=(1-X^{M_r})(1-X^{M_s})(1-X^{M_t}).
+\]
+The polynomial $K$ has integer coefficients and degree $R$. At a
+primitive $N$-th root the factor $F$ cancels the denominator zero.
+At a root of order properly dividing $N$, at least one binomial
+vanishes. The denominator has simple roots and leading coefficient
+$-1$. Also $K$ is reciprocal, since the five numerator signs cancel
+the denominator sign under inversion. At every $B$-th root the
+$p,q$ binomials both vanish. Consequently
+\[
+ (1-X^B)\mid K,\qquad
+             \Del F=\Phi_{pq}(X^B)\frac{K}{1-X^B}.                 \tag{2}
+\]
+The second identity follows from the binary cyclotomic formula.
+
+\topic{Only the early coefficients are needed for $K$}
+Set $L=R/B$. We have $L<2p$. Indeed
+\[
+ \frac RN=\prod_v(1-1/v)+\sum_v1/v-1\ \le\ \sum_{u<v}\frac1{uv}
+\]
+by the first two inclusion--exclusion bounds. After multiplication
+by $q$ the right side is at most
+$4/p+1/r+2/s+3/t\le4/3+1/7+2/11+3/13<2$.
+Thus $R/2<M_q<M_p$. In particular $R<N$ and
+$\deg(\Del F)=N+R-M_p-M_q<N$.
+
+Given any $Q$ of degree at most $d$, assign to it the list
+\[
+ k_i(Q)=\cf{\min(i,R-i)}\Del Q\quad(0\le i\le R),
+ \qquad K_Q=\sum_{i=0}^R k_i(Q)X^i .                               \tag{3}
+\]
+Indeed $K_F=K$, since below $M_q$ the omitted two binomials and
+the denominator in $K$ have no effect. Reciprocity gives the rest.
+No symmetry of the candidate $Q$ is required.
+
+For each $0\le b<B$ let $I_b=\{0\le i\le R:i\equiv b\bmod B\}$.
+Our first equations are
+\[
+                        \sum_{i\in I_b} k_i(Q)=0.                  \tag{4}
+\]
+They hold for $F$ by (2). We next bound the number of terms in (4).
+
+\newpage
+\ttl{3. How many coefficients enter one list?}
+For the three shifts $M_t,M_s,M_r$ write their lengths in units of
+$B$ as
+\[
+                  x=pq/t,\qquad y=pq/s,\qquad z=pq/r.
+\]
+Thus $0<x<y<z<p$. Set $w=x+y+z$ and $u=x+y$. Expanding the degree
+formula gives
+\[
+ L=1+\frac{p+q-1}{pq}w+
+ \frac{(p-1)(q-1)}{(pq)^2}
+ \left(xy+xz+yz-\frac{xyz}{pq}\right).
+\]
+We shall use the four strict bounds
+\[
+ \boxed{\ L<10,\qquad L<6+\tfrac45x,\qquad
+          L<3+\tfrac7{10}u,\qquad L<1+\tfrac35 w .\ }              \tag{5}
+\]
+For $p\ge5$, majorize $L$ by $1+2\sum a_i+\sum_{i<j}a_i a_j$
+with $(a_1,a_2,a_3)=(x,y,z)/p$. For $p=3$ the corresponding
+constants are $7/5,2/5$ since $q\ge5$. Set all three, the last two,
+or only the last $a_i$ to one for the first three bounds.
+Use $2a_1a_2\le a_1+a_2$ in the third. For the last use
+$\sum_{i<j}a_i a_j\le\sum a_i$.
+
+\topic{Counting before cancellation}
+For a subset $J$ of the three labels $x,y,z$ set $h_J=\sum_{a\in J}a$.
+In (3), the choice of shifts $J$ can contribute only for
+\[
+                i/B\in [h_J,L-h_J].
+\]
+The possible $i/B$ for $i\in I_b$ are points of the same translate
+$b/B+\mathbb Z$. Let $n_J$ count the points in that closed interval,
+with zero for an empty interval. Put $T_b=\sum_J n_J$.
+This bounds the number of terms in (4), including multiplicities.
+\begin{center}
+\begin{tikzpicture}[x=1.24cm,y=.53cm,font=\small]
+\foreach \i in {0,...,6}{\draw[gray!55,dashed] (\i+.3,.25)--(\i+.3,-2.6);}
+\foreach \a/\b/\y/\lab in {0/6.6/0/0,1.05/5.55/-1/{h_J},2.32/4.28/-2/{h_{J'}}}{
+\draw[teal,very thick] (\a,\y)--(\b,\y);
+\foreach \i in {0,...,6}{\pgfmathparse{(\i+.3>=\a)&&(\i+.3<=\b)}
+\ifnum\pgfmathresult=1\relax\fill[teal] (\i+.3,\y) circle (2.2pt);\fi}
+\node[anchor=east] at (-.2,\y) {$\lab$};}
+\node[above] at (6.6,.05) {$L$};
+\end{tikzpicture}
+
+{\small Schematic intervals for increasing shift lengths, on a common grid.}
+\end{center}
+We will show $T_b\le12$ uniformly. Calling $J$ active if $n_J>0$,
+note that activity passes to every subset.
+
+\newpage
+\ttl{4. The twelve-term bound}
+For an active $J$ we have $n_J\le 1+L-2h_J$. For two active sets
+$J,J'$ the largest distance between a point of one and a point
+of the other is at least
+\[
+                  \left\lceil\frac{n_J+n_{J'}-2}{2}\right\rceil .  \tag{6}
+\]
+Indeed the two distances between opposite ends, taken with signs
+from left to right, sum to $n_J+n_{J'}-2$ and are integers.
+Both are at most $L-h_J-h_{J'}$. We write $n_x$ for $n_{\{x\}}$
+and similarly for pairs.
+
+\topic{Zero, one or two active singletons}
+With none, $T_b\le10$ by $L<10$. With one, only $\varnothing,x$
+are active. If their counts sum to at least $13$, (6) forces
+$L\ge6+x$, contradicting (5).
+
+With two active singletons they are $x,y$. If $xy$ is active, pair
+$\varnothing$ with $xy$ and $x$ with $y$. A sum at least seven in
+either pair forces $L\ge3+u$, impossible by (5). Otherwise
+\[
+ T_b\le3(1+L)-2u<12+u/10<13,
+\]
+since $u\le 2y\le L<10$.
+
+\topic{Three active singletons}
+If any pair is active, then $xy$ is active. Now $2u,2z\le L$
+give $w\le L$, so (5) implies $L<5/2$. Each interval contains at
+most three points. Group the eight subsets in four complementary
+pairs. If both members are active, (6) and $L<1+w$ force their
+combined count to be two. Otherwise it is at most three. This gives
+$T_b\le12$.
+
+Finally suppose only the empty set and the three singletons are active.
+Here $w<9$. For $p=3$ this follows from $z<p$. For $p\ge5$, using
+$xy+xz+yz\le pw$ in the degree formula gives
+\[
+ L<1+(1/p+2/q)w<1+w/2,\qquad w\le3L/2,
+\]
+so in fact $w<6$. Hence
+\[
+                  T_b\le4(1+L)-2w<8+2w/5<12.
+\]
+This proves the list bound for every prime order allowed on page 1.
+
+\newpage
+\ttl{5. Fourteen signed terms suffice}
+Fix $0\le n<N$ and let $b=n\bmod B$. Define
+\[
+ J_n=\{i\in I_b:n-i=aM_p+cM_q\ \text{for some }a,c\ge0
+                                        \text{ integers}\}.
+\]
+For each $i$ the representation is unique when present. After
+dividing by $B$ the target is below $pq$, so $0\le a<p$ and
+$0\le c<q$, and reduction modulo $p,q$ fixes both.
+
+\topic{The second set of equations}
+Compare $\cf n\Del Q$ with one of the two expressions
+\[
+               \sum_{i\in J_n} k_i(Q),\qquad
+              -\sum_{i\in I_b\setminus J_n} k_i(Q).               \tag{7}
+\]
+Choose the one using fewer terms when expanded by (3), with negative
+indices omitted. Either choice works in a tie. The choice depends only
+on the indices. The expressions agree under (4). Their combined
+length is at most twelve, so the shorter uses at most six terms.
+The comparison uses at most $8+6=14$ terms including the left side.
+All coefficients beyond the stated degree bounds are taken as zero.
+
+If (4) holds, $1-X^B$ divides $K_Q$. Define
+\[
+ G_Q=\Phi_{pq}(X^B)\frac{K_Q}{1-X^B}
+     =\frac{(1-X^N)K_Q}{(1-X^{M_p})(1-X^{M_q})}.
+\]
+Both $G_Q$ and $\Del Q$ have degree at most $N+R-M_p-M_q<N$.
+Expanding the two geometric series gives the first sum of (7) at $n$.
+Thus all comparisons hold precisely when $\Del Q=G_Q$.
+
+\topic{Uniqueness and reduction modulo an integer}
+The polynomial $F$ passes by (2). Conversely the two sets of equations
+imply
+\[
+                 Q\prod_v(1-X^{M_v})=(1-X^N)K_Q .
+\]
+At a primitive $N$-th root every factor on the left multiplying $Q$
+is nonzero. Hence $\Phi_N\mid Q$, and $\deg Q\le d$, $Q(0)=1$ force
+$Q=F$. In particular, if $Q$ is flat and congruent to $F$ modulo
+$h\ge15$, every signed sum vanishes over the integers. Whenever all
+$f_n$ reduce to $0,\pm1$ modulo $h$, take those unique flat
+representatives to obtain $Q$. This proves the residue assertion.
+
+\newpage
+\ttl{6. From the signed sums to midpoints}
+The following step uses the midpoint identity at all odd orders.
+Since $F(X)F(-X)=F(X^2)$ by the divisor product, we have
+\[
+ f_n=(-1)^n f_n^2+2\sum_{\substack{0\le i<j\le d\\i+j=2n}}(-1)^i f_if_j
+             \equiv (-1)^ns_n+2m_n\pmod4 .
+\]
+If $F$ is flat, its coefficients must therefore equal
+$q_n=s_n(-1)^{n+m_n}$. Take $Q=\sum q_n X^n$ even when flatness
+is unknown. We have $Q(0)=1$ and $Q\equiv F\bmod2$.
+
+\topic{One digit at a time}
+For $e_n=m_n+s_n(m_n\bmod2)-2b_n$, direct multiplication gives
+\[
+ [X^{2n}]\big(Q(X)Q(-X)-Q(X^2)\big)=2(-1)^n e_n.                    \tag{8}
+\]
+Indeed after multiplication by $(-1)^n$, the diagonal gives $s_n$
+and the pairs give $2(m_n-2b_n)$. The subtracted term is
+$s_n(-1)^{m_n}$. All odd powers vanish.
+
+If $Q\equiv F\bmod 2^k$ for $k\ge1$, write $Q=F+2^k V$. Then
+\[
+ Q(X)Q(-X)-F(X)F(-X)
+       \equiv 2^k(V(X)F(-X)+V(-X)F(X))\equiv0\pmod{2^{k+1}}.
+\]
+The bracket is even. In particular
+\[
+                f_n-q_n\equiv 2(-1)^n e_n\pmod{2^{k+1}}.           \tag{9}
+\]
+If $8\mid e_n$ for every $n$, apply (9) successively with
+$k=1,2,3$. This gives $F\equiv Q\bmod16$, hence $F=Q$ by page 5.
+The converse follows from (8). This proves (1).
+
+\topic{A consequence for the first large coefficient}
+If the first $j$ with $|f_j|>1$ is beyond $R/2$, then $|f_j|\le13$.
+Indeed every term used for $K$ has magnitude at most one before
+summing in (3). In the comparison at $j$ the other seven terms of
+$\Del F$ are earlier and the shorter side has at most six terms.
+This bound on the first violation uses the stated location condition.
+The equivalences in (1) do not need it.
+
+\newpage
+\ttl{7. Three possible stages of failure}
+Suppose $F$ is non-flat. Start with the first row of the table.
+Move down only when every $e_n$ has passed the preceding test.
+A failure at index $n$ gives the indicated bound by (9).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+First failed test & Off $S$ & On $S$ & $f_n^4-f_n^2$ at least\\
+\midrule
+$e_n$ odd & $|f_n|\ge2$ & impossible & $12$\\
+$e_n\equiv2\bmod4$ & $|f_n|\ge4$ & $|f_n|\ge3$ & $72$\\
+$e_n\equiv4\bmod8$ & $|f_n|\ge8$ & $|f_n|\ge7$ & $2352$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row occurs precisely at missing positions with odd $m_n$.
+There is no fourth stage. For instance, at height at most six,
+checking $e_n\bmod4$ everywhere decides flatness.
+
+\topic{What a failure at the last stage entails}
+Suppose all $e_n$ are divisible by four. Then $Q\equiv F\bmod8$.
+Every signed equation from pages 2 and 5, evaluated on $Q$ with
+all terms put on the left, is therefore $0$ or $\pm8$. For any such
+linear form $\mathcal L$, let $U=\{n:e_n\equiv4\bmod8\}$. By (9)
+with $k=3$,
+\[
+           \frac{\mathcal L(Q)}8\equiv
+                    \mathcal L({\bf1}_U)\pmod2 .
+\]
+Thus the equation fails exactly when an odd number of its terms
+belong to $U$, counted with multiplicities. If $F$ is non-flat,
+one of these sums must be $\pm8$ by uniqueness. It uses at least
+eight occupied terms and at most three occupied terms opposing the
+prevailing sign, since its total length is at most fourteen.
+
+\topic{What remains}
+The balance test can now be stated with three binary digits, or
+as equations of bounded length in the forced signs. Both statements
+refer to the actual support of $\Phi_N$ modulo two. Neither forces
+a failed equation for every quintuple. The remaining task is to
+rule out simultaneous balance for that support. The argument gives
+no flat five-prime counterexample.
+
+\topic{Scope of verification}
+The file \texttt{MidpointList.lean} proves the twelve-term
+grid bound in Lean 4 from the scaled length inequalities, including
+the auxiliary $w<9$ when $2z\le L$. The SymPy script checks the
+degree formula, bounds and selected algebra. Both files are under
+\texttt{notes/moments/code}. Neither check enumerates prime
+tuples. The reduction from cyclotomic polynomials and the complete
+criterion are paper arguments awaiting independent review.
+
+\newpage
+\ttl{8. A parity test on at most fourteen terms}
+The shorter equations also identify the first failed stage.
+Only the parities of $m_n$ on $S$ are needed. In each equation
+$\mathcal L$ from (4) or (7), keep its signed occurrences
+$\epsilon_j Q_{i_j}$ with $i_j\in S$, counting repeats. Here $Q_i$
+denotes a coefficient and $\epsilon_j=\pm1$ includes the sign from
+moving the right side to the left. Their number $l$ is even since
+$\mathcal L(F)=0$. Define
+\[
+ v=\#\{j:\epsilon_j(-1)^{i_j+m_{i_j}}=-1\},
+ \qquad \rho_{\mathcal L}=l/2-v\in[-7,7].
+\]
+Then $\mathcal L(Q)=2\rho_{\mathcal L}$. In particular flatness is
+equivalent to $\rho_{\mathcal L}=0$ for every equation.
+
+\topic{The same failure digit}
+For a nonzero integer $a$, let $\nu_2(a)$ count its factors of two
+and put $\nu_2(0)=\infty$. Then
+\[
+ \boxed{\quad\min_n \nu_2(e_n)
+                =\min_{\mathcal L}\nu_2(\rho_{\mathcal L}).\quad}    \tag{10}
+\]
+For the flat case both are infinite. Otherwise let $2^k$ be the
+greatest common power of two dividing the coefficients of $Q-F$.
+By (9) the minimum on the left is $k-1$. To prove the same for
+the right, put $V=(Q-F)/2^k$. If all $\mathcal L(V)$ were even,
+(4) and (7) would give, over $\mathbb F_2$,
+\[
+                  V\prod_a(1-X^{N/a})=(1-X^N)K_V
+\]
+with $a$ running over the primes. The geometric series argument
+on page 5 works over this field as well. Since $N$ is odd, $X^N-1$
+is squarefree modulo two. The factor $\Phi_N\bmod2$ is coprime to
+every factor multiplying $V$, so divides $V$. But $\deg V\le d$
+and $V(0)=0$, contradicting an odd coefficient. This proves (10).
+
+\topic{A concrete target for a symbolic obstruction}
+A missing midpoint of odd count exists if and only if some short
+equation has $v\not\equiv l/2\bmod2$. This follows from (10) and
+the first row of page 7. It would suffice to force one such parity
+mismatch from the five-prime support. If all these parities agree,
+one must still check for imbalances of two, four or six in absolute
+value. Each comparison uses at most fourteen signs. Computing a single
+sign may still involve many positions of the support.
+\end{document}
