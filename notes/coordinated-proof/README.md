@@ -1214,9 +1214,43 @@ For example, at $(7,13,181,263537,8685915967)$ both parents are flat
 and both grids vanish, yet the coefficient at $1175022030052853$ is $2$.
 The same construction works along infinite families.
 
-**Open.** Find other coefficients for the remaining alignments where
-neither grid detects non-flatness. The example refutes sufficiency of
-the grids and is consistent with Elder's conjecture.
+**A wider interval (pp. 14–16).** Keep $s\equiv x=\pm1\bmod m$ and
+$m\mid w$, and put $g=(p-1)(q-1)$. If $r>g+q$, non-flatness holds
+for every last residue when $(q+p-1)w<2s$. The second numerator factor
+must now be retained. After cancellation there is one translated copy
+of a binary coefficient pattern. Its positive and negative rectangles
+cannot cover both sets of entries of magnitude two. Outside this interval
+the same formula can fail, as the example on page 18 shows.
+
+**A test for every inverse (pp. 17–20).** With $r>g+q$, put $b=p-2$
+if $q\equiv-1\bmod p$ and $b=p-1$ otherwise. Set $M=g+q-b+1$.
+Flatness requires some $1\le d\le M$ with
+
+$$
+dxt+\lfloor ds/w\rfloor\equiv a\pmod r,\qquad p-1-g\le a\le p+q-b.
+$$
+
+This leaves at most $M(M+1)$ nonzero residues modulo $r$, uniformly in
+$s,w$. All $2p$ copies of the original pair of terms must be corrected.
+In the directed graph (20) every vertex therefore needs an outgoing
+edge. When $r\ge M(M+1)$ the edges have a common rational slope.
+A cycle forces the same congruence with one of these modulus and
+denominator bounds.
+
+| Modulus | Upper bound on $d$ |
+| --- | --- |
+| $r$ | $\lfloor 2M/q\rfloor$ |
+| $qr$ | $\lfloor 2M/p\rfloor$ |
+| $pqr$ | $M$ |
+
+For $(p,q,r,s,w)=(5,7,1013,354551,283640)$ the full graph test leaves
+494 of 24,288 unit classes modulo $pqr$. This is a finite check. The
+surviving classes still need a proof or counterexample.
+
+**Open.** Outside the enlarged interval, exploit the signs and sizes
+of the contributions on the common slope. For $p+q<r\le g+q$ the
+original interval on page 12 still applies. The smaller bases may
+have overlapping copies of the binary polynomial.
 
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 

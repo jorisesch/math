@@ -70,7 +70,7 @@ $\Phi_{mt}$ have height one. For $e=4178$ the two sums in (2) are
 \end{tikzpicture}
 \end{center}
 The proof uses the evenness of the interior sum. Without it the two
-values could be $-1$ and $+1$, both allowed by flatness. Pages 9--11 remove the gap hypothesis for a test on two grids. Pages 12--13 show where both grids miss a coefficient of two.
+values could be $-1$ and $+1$, both allowed by flatness. Pages 9--11 remove the gap hypothesis for a test on two grids. Pages 12--13 show where both grids miss a coefficient of two. Pages 14--20 give a wider interval and a necessary cycle for every inverse in the same family.
 
 \newpage
 \ttl{2. Why the interior sum is even}
@@ -672,4 +672,285 @@ the last residue is $3$ modulo $m$ and $f_{677371203233}=2$.
 
 This disproves the proposed sufficiency of the two grids alone.
 It remains open how to force a witness for every alignment.
+\newpage
+\ttl{14. A wider interval for every last residue}
+Keep $5\le p<q<r<s<t$ and write
+\[
+ s\equiv x=\pm1\pmod m,\qquad w=[t^{-1}]_s,\qquad m\mid w,
+ \qquad v=(wt-1)/s,\qquad y=xt .
+\]
+Thus $m\le w\le v<t$ and $v\equiv-x\bmod m$.
+
+\topic{Theorem}
+For every residue of $t$ modulo $m$ one has
+\[
+ \boxed{\quad r>g+q,\qquad (q+p-1)w<2s\quad\Longrightarrow\quad
+ \Phi_{mst}\text{ is not flat}.\quad} \tag{15}
+\]
+Since $q+p-1<2q$, this extends the interval on page 12 when $r>g+q$.
+The earlier result still applies for smaller $r$. Pages 17--20 give a
+different test without any further restriction on $w$.
+
+\topic{An index that keeps both numerator factors}
+It suffices to consider $s\le qw+1$. Let $0\le\lambda\le g$, and put
+$i=E-\lambda$ for $x=1$, $i=\lambda$ for $x=-1$.
+For $1\le b\le q$ and $0\le j<v$ let
+\[
+ n=b+((q-b)w+i)t+js,\qquad
+ z\equiv\begin{cases}b+j&x=1,\\ b+E-j&x=-1\end{cases}\pmod m .
+\]
+Unlike (1), the following expansion works even for $n\ge st$. Use
+$0\le e,k\le D$ from $A(X),A(X^{st})$, respectively. In the equation
+$n=e+kst+It+Js$, all integral solutions are
+\[
+ I=i+(q-e)w+us,\qquad J=j+(e-b)v-(u+k)t,\qquad u\in\Z .
+\]
+Indeed $wt-vs=1$. Keep only $I,J\ge0$. By $h_{E-a}=-h_a$ their weight is
+\[
+ a_e a_k h_Ih_J=-a_e a_k h_{\lambda-u}h_{z-e-(u+k)y}. \tag{16}
+\]
+The inequality $J\ge0$ gives $u+k\le D-1$, since $j<v<t$.
+If $u>\lambda$, the index $\lambda-u$ lies in the zero interval
+$[1-D,-1]$ of the periodic sequence. Thus every nonzero term has
+$u\le\lambda$. We first use $\lambda=1$ and then $\lambda=g$.
+
+\newpage
+\ttl{15. A single translated correction}
+Assume the hypotheses of (15) and $s\le qw+1$. Take $\lambda=b=1$ and let $j$ run through
+$m$ consecutive integers in $[0,v)$ with $qv+j\ge t$.
+If $qw>s$, take $0\le j<m$. In the only other case $qw=s-1$ (equality $qw=s$ is impossible),
+$w$ is even, hence $w\ge2m$. Then
+\[
+ v-(t-qv)=((w-1)t-q-1)/s>w-2\ge m,
+\]
+so we can start at $t-qv$. In particular $z$ runs through every residue.
+
+\topic{Which terms survive?}
+Since $qw+i<3s$, we have $u\ge-2$. Both $h_2$ and $h_3$ vanish,
+so only $u=0,1$ remain. For $e\le q$ both pass the $I$ test.
+Putting $d=u+k$, one has $dt<(e-b+1)v\le qv<2t$. At $d=1$
+the two terms cancel since $a_0=a_1=1$ and $h_0=-h_1=1$.
+At $d=0$ precisely $1\le e\le q$ remain.
+
+For $e>q$ only $u=1$ is possible, with
+$e\le q+\lfloor(s+i)/w\rfloor\le2q+1<r$.
+In this interval $a_e$ is $-1$ from $q+1$ through $q+p-1$ and
+zero thereafter. All those $p-1$ terms pass the $I$ test since
+$(p-1)w<s$. They pass the $J$ test at $d=1$ by the choice of $j$.
+No $d\ge2$ occurs since $dt<ev\le(q+p-1)v<2t$.
+
+\topic{The resulting identity}
+Set $P=\Phi_{pq}$, $R=P(X)(X+\cdots+X^{p-1})$ and
+$V=(1-X^{qr})\sum_{a=0}^{p-1}X^{ar}$, so $H=VP$.
+By (16) the $m$ values of $f_n$ just obtained are the coefficients,
+indexed by $z$, of
+\[
+ \boxed{\qquad V\big(R-X^q P+X^{q+y}R\big)\pmod{X^m-1}.\qquad} \tag{17}
+\]
+Exponents may be reduced modulo $m$. The last term depends on $t$.
+We show that no translate of it can correct all the entries of magnitude two.
+
+\newpage
+\ttl{16. Two rectangles cannot both fit}
+Both $R-X^q P$ and $R$ have degree at most $g+q<r$. If the former has
+coefficient $\pm2$ at $c$, multiplication by $V$ reproduces this entry
+with signs at each $c+ar$, $a\in S=[0,p-1]\cup[q,q+p-1]$.
+At these positions there is at most one possible index $c'$ of $R$ in
+the correction, since $c'\equiv c-q-y\bmod r$.
+
+Flatness requires a correction at every copy. Thus translation by
+$(c'+q+y-c)/r$ preserves $S$ modulo $N=pq$. Its order divides both
+$2p$ and $N$, hence is $1$ or $p$. Order $p$ would make $S$ a union of
+full classes modulo $q$, whereas each occupied class contains two points.
+So the translation is zero modulo $N$, preserving the signs. In particular
+$c'\equiv c-q-y\bmod N$ and $R$ must have the opposite sign there.
+
+\topic{The binary coefficients}
+Index residues modulo $N$ by $ap+bq$, with $0\le a<q,\ 0\le b<p$.
+Let $\alpha p+\beta q=N+1$, $0<\alpha<q$, $0<\beta<p$.
+The positive and negative rectangles of $P$ are respectively
+$a<\alpha, b<\beta$ and $a\ge\alpha,b\ge\beta$.
+Indeed subtract the two rectangular sums, reducing the second exponents
+by $N$, and multiply by $(1-X^p)(1-X^q)$ to get $(1-X)(1-X^N)$.
+Since $R=\sum_{b=0}^{p-1}X^{bq}-P$, its positive rectangle has
+$a=0$ or $a\ge\alpha$, with $b\ge\beta$, and its negative rectangle
+has $1\le a<\alpha$, $b<\beta$.
+
+\topic{Count the available rows and columns}
+In coordinates for $c-q$, the following boxes force the indicated values
+of $R-X^qP$ at $c$. The last column gives the dimensions available in $R$.
+\[
+\begin{array}{ccc}
+\text{box}&\text{value}&\text{opposite sign}\\ \hline
+[1,\alpha-1]\times[0,\beta-2]&-2&(q-\alpha+1)\times(p-\beta)\\
+{}[\alpha,q-1]\times[\beta,p-2]&2&(\alpha-1)\times\beta
+\end{array}
+\]
+Translation acts separately in the two coordinates. Since $\alpha>1$,
+we need $\beta-1\le p-\beta$ and $p-\beta-1\le\beta$, even allowing an empty box. Thus $\beta=(p\pm1)/2$. For the plus sign $2\alpha=q-(q-2)/p$, so the second box is too
+wide. For the minus sign $2\alpha=q+(q+2)/p$, and $(q+2)/p$ is an odd
+integer at least three, so the first is too wide. This proves (15).
+
+\newpage
+\ttl{17. A necessary congruence for every $w$}
+Keep only the assumptions at the top of page 14. Set
+\[
+ b=\begin{cases}p-2&q\equiv-1\pmod p,\\p-1&\text{otherwise},\end{cases}
+ \qquad M=g+q-b+1.
+\]
+If $r>g+q$ and $F$ is flat, then for some integer $1\le d\le M$,
+\[
+ \boxed{\quad dxt+\lfloor ds/w\rfloor\equiv a\pmod r,\qquad
+ p-1-g\le a\le p+q-b.\quad} \tag{18}
+\]
+This necessary condition applies for every $w$. It leaves a number of possible residues modulo $r$ bounded in terms of $p,q$ alone.
+
+\topic{Move to the end of the binary block}
+Again $s\le qw+1$ by page 12. In (16) take $\lambda=g$ and choose
+$0\le j<m$ to give $z=p+q$. From $I\ge0$ we have $u\ge-q$ since
+$w<s$ and $i<s$. If $-q\le u<0$, then $g<g-u\le g+q<r$.
+Here $H$ agrees with $P$, which has degree $g$. Thus only
+$0\le u\le g$ can contribute.
+
+At $d=u+k=0$ we now have $u=k=0$, $h_g=1$, and the contributing
+range is exactly $b\le e\le q$ as $i<w$ and $j<v$.
+The contribution is the same two units as on page 12,
+\[
+ -\sum_{e=b}^{q}a_e h_{p+q-e}=2 .
+\]
+Consequently flatness requires a nonzero term with $d>0$.
+
+\topic{How large can $d$ be?}
+For every retained term the inequalities on $I,J$ imply
+\[
+ b+ds/w-1<e\le q+us/w+i/w<q+us/w+1 .
+\]
+For the strict lower bound use $t/v=s/w+1/(wv)$ and $j<v$.
+Subtracting yields $ks/w<q-b+2$. More precisely,
+$ks/w\le q-b+i/w+j/v-d/(wv)$.
+Since $w<s$, we get $k\le q-b+1$ and $d\le g+q-b+1=M$.
+This argument uses the full numerator and does not truncate at $st$.
+
+\newpage
+\ttl{18. Counting the exceptional residues}
+Write $c_d=\lfloor ds/w\rfloor$. The same inequalities give
+\[
+ b+c_d\le e\le q+c_d+1 .
+\]
+Since $H=VP$, any coefficient $h_{p+q-e-dy}\ne0$ must have
+$p+q-e-dy\equiv l\bmod r$ with $0\le l\le g$. Thus
+\[
+ dxt+c_d\equiv p+q-e+c_d-l\pmod r,\qquad
+ p-1-g\le p+q-e+c_d-l\le p+q-b.
+\]
+This proves (18).
+
+\topic{A uniform bound for fixed $p,q$}
+Fix $s,w$ and the sign $x$. Every $d$ in (18) is a unit modulo $r$.
+For each $d$ there are at most
+$g+q-b+2=M+1$ possible residues. Thus at most
+\[
+ \boxed{\qquad \min\{r-1,M(M+1)\}\qquad} \tag{19}
+\]
+nonzero classes of $t$ modulo $r$ remain. Every other class gives
+the explicit coefficient $2$ on page 17 when $s\le qw+1$.
+If $s>qw+1$, use page 12 instead.
+
+The bound need not save anything for small $r$. For fixed $p,q$ the
+fraction of nonzero classes left by this test tends to zero as $r$
+increases, uniformly over all admissible $s,w$. Each class is compatible
+with $t\equiv w^{-1}\bmod s$ and arbitrary unit residues modulo $p,q$
+by the Chinese remainder theorem and Dirichlet's theorem. The count is of
+classes, without a claim about a finite sample of primes.
+
+\topic{What remains}
+For $r>g+q$ a flat example in this family would have to satisfy both
+$(q+p-1)w\ge2s$ and (18). One difficulty is visible in (16).
+At $u=1$ and $e>q$ the term $k=1$ can now survive in addition to $k=0$,
+so the single translated rectangle argument cannot simply be repeated.
+For example, at $(5,7,37,15541,46619)$, $w=3885$ and the choices
+$\lambda=b=1$, $j=6$ give $f_{1106828307}=1$ where the right side of
+(17) gives zero. This is a failure of the extrapolated identity.
+
+The range $p+q<r\le g+q$ outside page 12 also remains to be addressed.
+The accompanying checker compares the displayed formulas with independent
+coefficient extractions on individual examples.
+\newpage
+\ttl{19. All copies must be corrected}
+There is a stronger test than (18). Retain $r>g+q$ and put
+\[
+ S=[0,p-1]\cup[q,q+p-1]\subset\Z/N\Z,\quad
+ U=xt+s/w,\quad A_0=g+1-p,\quad B_0=p+q-b+1 .
+\]
+Here $A_0+B_0=M+1$. On the $2p$ vertices of $S$, draw an arrow
+$a\longrightarrow c$ whenever there are integers $d,l$ with
+\[
+ \boxed{\quad 1\le d\le M,\qquad -A_0\le dU-lr<B_0,
+ \qquad l\equiv a-c\pmod N.\quad} \tag{20}
+\]
+Loops are allowed. Flatness requires an outgoing arrow at every vertex.
+
+\topic{Proof}
+For each $a\in S$ choose $0\le j<m$ in (16) to give
+$z=p+q+ar\bmod m$. Keep $\lambda=g$ and $b$ as on page 17.
+The calculation at $d=0$ repeats with the sign of the copy of $P$
+at $ar$ in $H=VP$, since $0\le p+q-e<r$ for $b\le e\le q$.
+A nonzero correction at $d>0$ must therefore occur at each vertex.
+For some $c\in S$ and $0\le h\le g$ it satisfies
+\[
+ p+q+ar-e-dxt\equiv cr+h\pmod m .
+\]
+Hence $dxt=(a-c+Nf)r+p+q-e-h$ for an integer $f$. Take $l=a-c+Nf$.
+The bounds on $e$ from page 18 give
+$-A_0\le dxt+\lfloor ds/w\rfloor-lr\le B_0-1$,
+equivalent to (20).
+
+\topic{Why the arrows help}
+The interval alone tests $t$ modulo $r$. The target of an arrow also
+uses $t$ modulo $pq$. A finite directed graph in which every vertex has
+an outgoing arrow contains a directed cycle. When $r$ is large enough,
+this forces short denominators even though $w$ can be anywhere in
+$[1,s-1]$ subject to $m\mid w$.
+
+\newpage
+\ttl{20. One rational direction}
+Suppose $r\ge M(M+1)$. For a modulus $L$ write $T(d,L)$ for the test
+\[
+ dxt+\lfloor ds/w\rfloor\equiv a\pmod L,\qquad -A_0\le a<B_0
+ \quad\text{for some integer }a .
+\]
+If $F$ is flat then at least one row of the table must hold.
+\[
+ \boxed{\begin{array}{ccl}
+ \text{test}&\text{denominator}&\text{modulus}\\ \hline
+ T(d,r)  &1\le d\le\lfloor2M/q\rfloor&r\\
+ T(d,qr) &1\le d\le\lfloor2M/p\rfloor&qr\\
+ T(d,m)  &1\le d\le M&m
+ \end{array}} \tag{21}
+\]
+\topic{First reduce the slope}
+For two pairs in (20), put $\eta_i=d_iU-l_i r$. Then
+\[
+ r|d_1l_2-d_2l_1|=|d_2\eta_1-d_1\eta_2|<M(A_0+B_0)\le r .
+\]
+Thus every pair is a positive multiple of one primitive pair $(d_0,l_0)$,
+$d_0>0$. Dividing by that multiple keeps the error in $[-A_0,B_0)$.
+In particular $T(d_0,r\gcd(l_0,N))$ holds.
+
+\topic{Then follow a cycle}
+Along a simple directed cycle of length $k$, each source minus its target is $h_i l_0$ modulo $N$,
+with $1\le h_i\le M/d_0$. Thus
+\[
+ N/\gcd(l_0,N)\ \mid\ \sum_i h_i\le k M/d_0 .
+\]
+If $\gcd(l_0,N)=1$, take $k\le2p$ to get $d_0\le2M/q$.
+If the gcd is $p$ or $q$, the cycle stays in a single residue modulo
+that prime. Each such class contains at most two vertices of $S$.
+Hence $k\le2$, giving $d_0\le2M/q$ or $d_0\le2M/p$, respectively.
+If the gcd is $N$, we already have $T(d_0,m)$. This proves (21).
+
+For $(p,q,r,s,w)=(5,7,1013,354551,283640)$ there are $24288$ unit
+classes modulo $m$. Condition (18) leaves $11904$, (21) leaves $3876$,
+and the full arrow test (20) leaves $494$. These are necessary tests
+only. None of the counts asserts that a surviving class is flat.
 \end{document}
