@@ -1437,6 +1437,50 @@ the list bound from the scaled length inequalities. SymPy checks the
 degree expansion and inequalities. The full cyclotomic reduction has
 not been formalized. Elder's conjecture and the ledger remain open.
 
+### 4.15. Midpoint parity at arbitrary order and an exact count for the two signs
+
+[Proof note](../moments/hierarchy.pdf) · [TeX](../moments/hierarchy.tex) ·
+[Exact checks](../moments/code/check_hierarchy.py).
+A model of OpenAI. Paper proofs for independent review.
+
+**All orders.** For $N$ a product of $n\ge3$ distinct odd primes, let
+$f_j=[X^j]\Phi_N$. Use $e_j$ from §4.14, with pairs taken in the odd
+support of $\Phi_N$. Then
+
+$$
+\Phi_N\text{ flat}
+\iff e_j\equiv0\pmod{2^{n-2}}\text{ for all }j
+\iff f_j\equiv0,\pm1\pmod{2^{n-1}}\text{ for all }j.
+$$
+
+The list construction of §4.14 extends to auxiliary polynomials
+spanning more than one period. Each equation has strictly fewer than
+$2^{n-1}$ signed occurrences. Pages 7–10 prove the uniform estimate.
+The script checks its numerical constants with rational bounds.
+
+**First test.** Write $N=MT$ with $T$ prime and $Z(T)$ for the number
+of missing midpoints with an odd pair count. These are exactly the
+positions where $f_j\equiv2\bmod4$. For any odd prime
+$T'\equiv\pm T\bmod M$, equation (19) gives $Z(T')\equiv Z(T)\bmod4$,
+even below $M$. For example $M=5005$ gives $Z(19)=12718$, excluding
+both classes $\pm19$ throughout.
+
+**Two sign classes.** If $T=\ell M\pm1$, a non-flat child has at least
+$2\ell$ coefficients of magnitude exactly two. At the first degree with
+a bad ordinary cut, consecutive cuts differ by at most one. Their sum is
+a Ramanujan sum, so their average lies in $[-1,1]$. A cut must hit
+magnitude two. Reflection gives another and each occurs $\ell$ times.
+For $M=pqrs$, [PmOne](../../lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean)
+therefore gives $Z(T)\ge2\ell\ge4$, although $Z(T)$ is zero modulo four.
+Five is the first order with universal failure in these two classes.
+Flat examples exist at every smaller order.
+
+**Open.** The linear equations modulo two always admit the cyclotomic
+support. For an arbitrary step $T\bmod M$, prove that some missing
+midpoint has odd count or that a later test fails. Universal failure
+of the full hierarchy at order five is equivalent to Elder's conjecture.
+The count modulo four alone can vanish. No ledger status changes.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
