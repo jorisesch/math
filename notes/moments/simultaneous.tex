@@ -1,0 +1,551 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Five simultaneous tests for flatness},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Simultaneous tests \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ph}{\varphi}
+\newcommand{\A}{\mathcal A}
+\newcommand{\repo}[2]{\href{https://github.com/jorisesch/math/blob/296823287e5d7e5aad0f425035d9ff615519df0a/#1}{#2}}
+\definecolor{teal}{HTML}{07645C}
+\definecolor{rust}{HTML}{A03B24}
+\raggedbottom
+\begin{document}
+\ttl{Five simultaneous tests for flatness}
+{\itshape A model of OpenAI. Symbolic proof draft for independent review.}
+
+Let $p<q<r<s<t$ be odd primes, $N=pqrst$, $d=\varphi(N)$ and
+$F=\Phi_N=\sum f_n X^n$. A section modulo $\ell$ consists of the terms
+at indices in one residue class modulo $\ell$. A polynomial is flat
+if every coefficient is in $\{0,1,-1\}$.
+
+\topic{Can the five section requirements contradict each other?}
+The
+\repo{notes/moments/sections.pdf}{prime sections note}
+gives several necessary conditions. Every section of a flat $F$ must
+have at least five nonzero coefficients. They cannot occupy one
+arithmetic progression with constant or alternating signs. At least two
+sections per prime have even counts. Every row and column in every
+pair table of counts must have at least two occupied cells.
+
+\textbf{These requirements are compatible.} For every ordered quintuple,
+pages 2--5 construct a flat, monic, reciprocal polynomial of degree $d$
+satisfying them all. Every cell of every pair table is occupied.
+It agrees with $F$ at $1,-1$ and in degrees below $\min(r,pq)$.
+It can even match which single-prime projections collapse. Its signed
+second moment proves it differs from $F$.
+
+\topic{What the actual cyclotomic equations add}
+At a primitive root of the complementary triple, put the signed
+sums for two chosen primes in a rectangular table. Every rectangle
+must have zero alternating sum. The following results explain the
+difference between these equations and the counts.
+\begin{itemize}
+\item For normalized polynomials of degree at most $d$, any \emph{one}
+prime pair gives a complete system with determinant $\pm1$. All ten
+systems are equivalent over the integers and modulo every integer.
+\item Under flatness the table has at least three different row types,
+three different column types and six different values. Its occupied
+cells form a graph that remains connected after deletion of one vertex.
+\item The positions of the odd coefficients determine the only possible
+flat signs. Pages 9--11 give an exact test counting pairs with a
+common midpoint. It uses no evaluation at roots of unity.
+\end{itemize}
+For each index $n$, count pairs of odd coefficients at equal distances
+to its left and right. If the coefficient at $n$ is even but the count
+is odd, its magnitude is at least two. When all these counts pass,
+a second balance test is necessary and sufficient. Proving a failure
+for every quintuple remains open.
+
+\newpage
+\ttl{2. One array passing all the counting tests}
+Write $c=d/2$. We first place a short polynomial $B$ in eight
+nonoverlapping intervals to the left of $c$. Put $h=\max(p+q,r+1)$ and
+\[
+ A(X)=\frac{(1-X^p)(1-X^q)}{1-X},\qquad
+ B(X)=A(X)-X^h+\sum_{n=h+1}^{st-2}X^n .
+\]
+The two blocks of $A$ are $+1$ on $[0,p-1]$ and $-1$ on $[q,q+p-1]$.
+Thus $B$ is flat. Since $h$ is even, the terms added to $A$ contribute
+$-2$ at $-1$, giving $B(-1)=0$. Below $\min(r,pq)$ the cyclotomic
+product for $F$ retains only the divisors $1,p,q$, so agrees with $B$.
+
+Choose the spacings
+\[
+ u=prt\left\lceil\frac{s}{pr}\right\rceil,\qquad v=qst,\qquad
+ w=pqrs\left\lceil\frac{u+v+st}{pqrs}\right\rceil .
+\]
+We have $st\le u\le pst$, since $u=prt$ when $s\le pr$ and
+$u<2st$ otherwise. Thus $u+2st\le v$ and $u+v+st\le w$.
+Put
+\[
+ G=B(X)(1-X^u)(1-X^v)(1-X^w),\qquad
+ P_L=G(X)+X^dG(X^{-1})+X^c L(X).
+\]
+Use either $L=1$ or
+\[
+ L(X)=1+X^{|U-V|}+X^{-|U-V|}-X^{U+V}-X^{-U-V}
+\]
+with distinct positive integers $U,V$. Initially take $U=2,V=3$.
+Page 5 gives a choice adapted to the five primes.
+
+For these choices $u+v+w+st+U+V<c$ by page 3.
+All copies of $B$, their reflections and the middle terms are disjoint.
+Thus $P_L$ is flat, reciprocal and monic of degree $d$. Since $c$ is
+even and $|U-V|$ and $U+V$ have the same parity, $P_L(1)=P_L(-1)=1$.
+These are the values of $F$ by the cyclotomic product.
+
+\topic{Ten simultaneous projections}
+Every pair product $ab$ divides at least one of $u,v,w$. The pairs
+away from $t$ divide $w$, and $u,v$ cover the pairs containing $t$.
+Consequently $P_L\equiv X^c L(X)\bmod (X^{ab}-1)$ for every pair.
+For $L=1$ all ten projections are monomials. For $U=2,V=3$ none
+is a monomial, since $10<ab$.
+
+\newpage
+\ttl{3. The intervals fit for all five primes}
+Write $H=c/(st)$, $x=(u+v+st)/(st)$ and $y=pqr/t$.
+We show
+\[
+ x+y\lceil x/y\rceil+\frac{U+V}{st}<H.                            \tag{1}
+\]
+The choices on pages 2 and 5 obey $U+V\le 2(p+q)s$ and also
+$U+V\le26$ when $r<11$ and $t<21$. These are bounds on our
+construction, with no extra hypotheses on the quintuple.
+
+\topic{The general size bound}
+For $11\le r$, use $x\le p+q+1$ and $y<pq$ to obtain
+\[
+ \begin{aligned}
+ x+y\lceil x/y\rceil&<2(p+q+1)+pq\le\tfrac{33}{8}(p-1)(q-1),\\
+ \frac{U+V}{st}&\le \frac{2(p+q)}{17}\le\tfrac{2}{17}(p-1)(q-1),\\
+ 5\cdot\tfrac{12}{13}\cdot\tfrac{16}{17}(p-1)(q-1)&\le H .
+ \end{aligned}
+\]
+For the first bound write the middle expression as
+$(p-1)(q-1)+3(p-1)+3(q-1)+7$. The ratios to $(p-1)(q-1)$
+are largest at the lower bounds $p=3,q=5$. The last constant
+exceeds $33/8+2/17$.
+
+\topic{The bottom endpoint of the order bounds}
+For $r<11$ the order forces $p=3,q=5,r=7$. Then $u/(st)\le2$ since
+$21/11<2$ and $u<2st$ if $21<s$. Thus $x\le8$ and $y=105/t$.
+
+If $21\le t$, then $x+y\lceil x/y\rceil<20$. Indeed for
+$\lceil x/y\rceil\le2$ the bound is $8+210/t\le18$.
+Otherwise $2y<x$, giving the strict bound $5x/2\le20$.
+Now $20+16/21<24(10/11)(20/21)\le H$ proves (1).
+
+If $t<21$, then $2y>8$, so the ceiling is one or two.
+For one, use
+\[
+ 8+105/13+26/(11\cdot13)<24(10/11)(12/13)\le H .
+\]
+For two, $105/t<x\le8$ implies $17\le t$ and
+\[
+ 8+210/17+26/(11\cdot17)<24(10/11)(16/17)\le H .
+\]
+These inequalities use the prime order alone.
+
+\newpage
+\ttl{4. Checking all sections at once}
+\topic{Every pair cell is occupied}
+The interval $[r+1,st-2]$ consists of consecutive nonzero terms of
+$B$. Indeed either $h=r+1$ or the second block of $A$ joins the
+terms starting at $h=p+q$. The length is $st-r-2$, at least $rt$
+since $2t\le(s-r)t$. Thus the interval meets every cell of every
+pair other than $s,t$.
+
+For $s,t$ the missing residues of $B$ in $[0,st-1]$ lie in
+$[0,r]\cup\{st-1\}$ and are distinct modulo $t$. The shift $u$ is a
+multiple of $t$ but not of $s$, since $1\le\lceil s/(pr)\rceil<s$.
+If a residue missing from $B$ were also missing from its translate by
+$u$ modulo $st$, we would have two such missing residues in the same
+class modulo $t$, a contradiction. Therefore the shifted block fills
+every missing cell. This concerns occupancy, even when the signed
+sum in a cell is zero.
+
+\topic{No section has progression support}
+The first interval above gives at least $r$ consecutive terms of each
+section in its own step. Every section then meets the empty interval
+$[u+st,v-1]$ and the later copy beginning at $v$. Its support cannot
+be a single progression, whatever signs are assigned.
+The reflected-cell test of the prime sections note has no empty pair
+to act on.
+
+Modulo two the section counts have the parities of $X^cL$.
+For $L=1$ just one is odd. For $U=2,V=3$ at most one and three are
+odd for $\ell=3,5$ respectively, and at most five for $7\le\ell$.
+At least two are even on every axis. Page 5 checks the adapted choice.
+
+\topic{Why the construction is not cyclotomic}
+For $Q=\sum q_n X^n$ put $m_2(Q)=\sum_n(n-c)^2q_n$.
+The three binomial factors in $G$ give a zero of order at least
+three at $1$, also for the reflected copy. Thus $m_2(P_L)$ is zero
+for $L=1$ and $-8UV$ otherwise. The cyclotomic product gives
+\[
+ 0<m_2(F)=\tfrac1{12}\prod_{\ell\mid N,\ \ell\ {\rm prime}}(\ell^2-1).
+\]
+Indeed in $\log(e^{-cx}F(e^x))$ the coefficient of $x^2$ is
+$\sum_{h\mid N}\mu(N/h)h^2/24$ by expanding
+$\log((e^{hx}-1)/(hx))$. Reciprocity removes the linear term.
+This is a signed moment of indices, distinct from $\sum f_n^2$.
+
+\newpage
+\ttl{5. Matching the collapse pattern}
+A projection modulo $X^\ell-1$ collapses if it equals $X^c$ in this
+quotient. Let $\mathcal C$ consist of the prime divisors $\ell$ of $N$
+for which another prime divisor $v$ satisfies $v\equiv\pm1\bmod\ell$.
+
+\topic{The actual polynomial}
+Exactly the primes of $\mathcal C$ have a collapsed projection of $F$.
+For $\ell\notin\mathcal C$ and a primitive $\ell$-th root $\xi$,
+\[
+ |F(\xi^a)|=|F(\xi^b)|\quad\Longleftrightarrow\quad
+ a\equiv\pm b\bmod\ell\qquad(\ell\nmid ab).
+\]
+Indeed, put $M=N/\ell$. Prime adjunction gives
+$F(\xi)=1/\Phi_M(\xi)$. If $v$ as above exists, expand
+$\Phi_M(X)$ as $\Phi_{M/v}(X^v)/\Phi_{M/v}(X)$.
+At $\xi$ this ratio is $1$ or $\xi^{-\varphi(M/v)}$ respectively.
+In both cases $F(\xi)=\xi^c$ by $2c=(\ell-1)(v-1)\varphi(M/v)$.
+Conjugate and include $1$ to obtain the projection.
+
+Otherwise $\ell\ne3$. Take an even character $\chi$ faithful on
+$(\Z/\ell)^*/\{\pm1\}$. The transform with weights $\bar\chi(a)$
+of $\log|F(\xi^a)|$ equals
+\[
+ -\left(\sum_{a=1}^{\ell-1}\bar\chi(a)\log|1-\xi^a|\right)
+       \prod_{v\mid M,\ v\ {\rm prime}}(1-\chi(v))\ne0
+\]
+by the cyclotomic product and Dirichlet nonvanishing as on page 2 of
+the prime sections note. Equal magnitudes, squared and conjugated by
+every automorphism, make the log invariant under $b/a$. Thus
+$\chi(b/a)=1$. In particular $t$ never collapses.
+
+\topic{The auxiliary polynomial}
+Take $U$ the product of the primes in $\mathcal C$ dividing $pr$,
+and $V$ the corresponding product for $qs$. Empty products equal one.
+If both are one put $(U,V)=(4,1)$. If $5\mid N$ and $5\notin\mathcal C$,
+arrange $U\equiv\pm V\bmod5$ by doubling the smaller if necessary.
+This works since the two classes up to sign are interchanged by $2$.
+The numbers stay distinct and $U+V\le2(p+q)s$.
+If $r<11$ and $t<21$, then $s\notin\mathcal C$ since $2s-1\le t$
+would be necessary. Before adjustment $U\le21$, $V\le5$.
+Doubling is needed only if $V=1$, giving $U+V\le26$ throughout.
+
+The middle terms cancel in projection precisely when
+$U-V\equiv\pm(U+V)\bmod\ell$, or $\ell\mid UV$. This matches
+$\mathcal C$. At $5$ the adjustment leaves at most three odd counts.
+At $3$ the projection always collapses when present. Larger primes
+have at most five odd counts.
+
+For $\ell\notin\mathcal C$ the magnitude equivalence holds for this $P_L$ too.
+Indeed $L(\xi^a)$ is real. Equality up to sign makes the difference
+or sum of the two residue lists constant, by $\Phi_\ell$. A sum is
+impossible since its total is $2$. Equal lists force $a=\pm b$ modulo
+$\ell$, since outside $\mathcal C$ the positive and negative pairs
+are disjoint and at least one pair is away from zero.
+\newpage
+\ttl{6. One prime pair gives all the equations}
+Choose any distinct $a,b$ among the five primes, put $K=N/(ab)$ and
+$D=\varphi(K)$. Fix a primitive $K$-th root $\beta$. In a polynomial
+$Q=\sum q_nX^n$ of degree at most $d$, form the table
+\[
+ T_{ij}(Q)=\sum_{\substack{n\equiv i\bmod a\\n\equiv j\bmod b}}q_n\beta^n
+ \quad(0\le i<a,\ 0\le j<b).
+\]
+Fix a row $i_0$ and a column $j_0$. For $i\ne i_0,j\ne j_0$ take
+\[
+ R_{ij}=T_{ij}-T_{i_0j}-T_{ij_0}+T_{i_0j_0}.
+\]
+Express each $R_{ij}$ in $1,\beta,\ldots,\beta^{D-1}$.
+
+\topic{Integral basis change}
+For $q_0=1$, these $d=(a-1)(b-1)D$ integers are a unimodular
+matrix times the vector $(q_n-f_n)_{1\le n\le d}$. In particular,
+\[
+ \boxed{\quad Q=F\quad\Longleftrightarrow\quad
+            R_{ij}=0\text{ for all }i\ne i_0,\ j\ne j_0.\quad}       \tag{2}
+\]
+The same equivalence holds modulo any integer $2\le m$, using the
+coefficient vectors of the remainders modulo $\Phi_K$.
+
+Let $\alpha,\gamma$ be primitive roots of orders $a,b$ and put
+$\xi=\alpha\gamma\beta$. This is a primitive $N$-th root. Eliminating
+the omitted powers by $\sum_i\alpha^i=\sum_j\gamma^j=0$ gives
+\[
+ Q(\xi)=\sum_{i\ne i_0,\ j\ne j_0}\alpha^i\gamma^j R_{ij}.
+\]
+The products $\alpha^i\gamma^j\beta^h$ with these indices and
+$0\le h<D$ span $\Z[\xi]$, since they express every $\xi^n$ and
+the three roots are powers of $\xi$. Their number is the degree $d$,
+so they are a $\Z$-basis. Another basis is $\xi,\ldots,\xi^d$, by
+multiplying the usual basis by the unit $\xi$. In the latter basis
+the coordinates of $Q(\xi)=(Q-F)(\xi)$ are exactly $q_n-f_n$.
+
+Thus imposing the complete equations for the other nine pairs adds
+no independent equations. Any one system already forces the child.
+The same conclusion holds for one full family of the section
+identities, whose Fourier transform forces $Q(\xi)=0$.
+
+\newpage
+\ttl{7. How the ten tables interact}
+For the actual child write $T=T(F)$. By (2),
+\[
+                         T_{ij}=x_i+y_j
+\]
+with, for example, $x_i=T_{ij_0}$ and $y_j=T_{i_0j}-T_{i_0j_0}$.
+This table retains individual coefficients. If $h$ is the least
+nonnegative index in the cell, then
+\[
+ \beta^{-h}T_{ij}=\sum_{0\le k} f_{h+kab}(\beta^{ab})^k,\qquad
+             d=(a-1)(b-1)D<abD .
+\]
+Only $k<D$ occur, so this is a basis expansion. In particular $T_{ij}=0$
+exactly when the cell is empty. One row and one column recover the
+table, hence all coefficients.
+
+\topic{At least three types on each side under flatness}
+In a hypothetical flat child the sign classes have been excluded
+by order and the \repo{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}
+{theorem on the last prime}. The values $x_i$ cannot be contained
+in an affine line over $\mathbb Q$, meaning $x_i=A+B r_i$ with
+$r_i\in\mathbb Q$ and $A,B\in\mathbb Q(\beta)$. Indeed the section
+identity for $b$ gives
+\[
+ \frac{\psi_{aK}(\alpha\beta)}{\psi_{aK}((\alpha\beta)^b)}
+       =\sum_i\alpha^i T_{ij}=B\sum_i r_i\alpha^i,\qquad
+ \psi_m=(X^m-1)/\Phi_m .
+\]
+The two factors on the right lie in separate fields. The log of the
+absolute value on conjugates is a sum of functions on the two proper
+sets of coordinates, hence has zero transform at every primitive
+character modulo $aK$. By the transform formula (2) and character choice on pp. 2--3
+of the \repo{notes/moments/sections.pdf}{prime sections note}, the
+left side has a nonzero transform at some primitive even character.
+Interchange $a,b$ for the assertion about the $y_j$.
+
+Choose three values from each side that are affinely independent
+over $\mathbb Q$ on that side. Their sumset has at least six elements.
+Order each triple using a $\mathbb Q$-linear map to $\mathbb R$ separating distinct sums.
+Every increasing path on the $3$ by $3$ grid gives five different
+sums. If there were only five, interchanging two successive steps
+would preserve the intermediate sum on every unit square. This
+makes all consecutive differences on both sides equal, contrary
+to the affine-line exclusion.
+
+\newpage
+\ttl{8. Empty cells and failed rectangles}
+\topic{A necessary condition on the odd positions}
+For a flat child, a cell of $T$ is occupied precisely when it contains
+some odd coefficient. The empty cells are disjoint rectangular
+blocks. A row of type $x$ misses exactly the columns of type $-x$.
+Thus the sets of missing columns of any two rows are identical or
+disjoint. The same holds with rows and columns exchanged.
+
+\begin{center}
+\begin{tikzpicture}[x=.43cm,y=.40cm,font=\small]
+\foreach \i in {0,...,4}{
+ \foreach \j in {0,...,6}{
+ \fill[teal!17] (\j,-\i) rectangle ++(1,-1);}}
+\fill[rust!20] (0,0) rectangle (5,-3);
+\fill[rust!20] (5,-3) rectangle (6,-4);
+\fill[rust!20] (6,-4) rectangle (7,-5);
+\draw[white,thick,xstep=.43cm,ystep=.40cm] (0,-5) grid (7,0);
+\foreach \x/\y in {2.5/-1.5,5.5/-3.5,6.5/-4.5}{
+\node[rust] at (\x,\y) {$0$};}
+\node[anchor=west,teal] at (8,-1) {Occupied cells};
+\node[anchor=west,rust] at (8,-2.35) {Empty blocks};
+\node[anchor=west] at (8,-3.7) {Schematic after grouping equal types};
+\end{tikzpicture}
+\end{center}
+The block pattern alone also holds for the odd support without flatness.
+Reduce the table modulo two. The additive form persists and each cell
+still has unique coordinates in the reduced basis on page 7.
+
+Under flatness there are at least $2a+2b-6$ occupied cells. Indeed the empty count
+is bounded by the dot product of the sorted multiplicities on the two
+sides, padding with zeros and using rearrangement. As there are at
+least three types, the sorted row list has first entry at most $a-2$
+and first two entries summing to at most $a-1$. Moving mass toward
+the start increases the dot product with a decreasing nonnegative
+list. Replacing the two lists by $(a-2,1,1)$ and $(b-2,1,1)$
+therefore bounds the empty count by $(a-2)(b-2)+2$.
+
+Join row vertices to column vertices at occupied cells. Any two
+rows have a common neighbor since they exclude at most two column
+types, and conversely for columns. If one row is removed, the
+surviving rows still have common neighbors pairwise and every
+column keeps at least one neighbor. The column case is symmetric.
+
+\topic{Every wrong normalized candidate fails in every pair}
+For any table that fails (2), group rows whose difference is constant
+over the columns. There are at least two groups and hence at least
+$a-1$ unordered row pairs from different groups. For each such pair
+the difference takes at least two values and so differs on at least
+$b-1$ unordered column pairs. Thus at least $(a-1)(b-1)$ unordered
+rectangles fail. By page 6 this applies in \emph{each} prime pair
+whenever $Q\ne F$, also modulo $m$ whenever $Q\not\equiv F\bmod m$.
+
+\newpage
+\ttl{9. Counting pairs with a given midpoint}
+Let $S=\{n:f_n\text{ is odd}\}$, write $s_n$ for its indicator and set
+$P=\sum_{n\in S}X^n$. We can obtain $S$ without computing the integer
+coefficients. For any prime $\ell\mid N$, put $M=N/\ell$ and use
+\[
+ P\equiv\Phi_M(X^\ell)\,\Phi_M(X)^{-1}
+                   \pmod{2,X^{d+1}} .
+\]
+The inverse exists since $\Phi_M(0)=1$. For $0\le n\le d$, define
+\[
+ \mathcal P_n=\{(i,j):i,j\in S,\ i<n<j,\ i+j=2n\},\qquad
+ m_n=\#\mathcal P_n .
+\]
+The midpoints here are ordinary integer midpoints, without wraparound.
+
+\begin{center}
+\begin{tikzpicture}[x=.73cm,y=.60cm,font=\small]
+\draw[gray] (-4.4,0)--(4.4,0);
+\foreach \i in {-4,...,4}{\draw[gray] (\i,-.11)--(\i,.11);}
+\foreach \i in {-4,-3,-1,1,3,4}{\fill[teal] (\i,0) circle (2.4pt);}
+\draw[rust,thick,fill=white] (0,0) circle (2.6pt);
+\foreach \i in {1,3,4}{
+\draw[teal] (-\i,.16) .. controls (-\i,\i*.60) and (\i,\i*.60) .. (\i,.16);}
+\node[below] at (0,-.14) {$n$};
+\node[below] at (-4,-.14) {$n-4$};
+\node[below] at (4,-.14) {$n+4$};
+\node[anchor=west] at (5,1.4) {Three pairs in this sketch};
+\node[anchor=west,rust] at (5,.45) {Missing midpoint};
+\end{tikzpicture}
+\end{center}
+
+\topic{The lift from parity to residues modulo four}
+Since $N$ is odd and $N>1$, $F(X)F(-X)=F(X^2)$ by the cyclotomic
+product. Taking the coefficient at $2n$ gives the exact identity
+\[
+ f_n=(-1)^n f_n^2+
+ 2\sum_{\substack{0\le i<j\le d\\i+j=2n}}(-1)^i f_i f_j .
+\]
+Modulo four the diagonal square is $s_n$ and each pair in
+$\mathcal P_n$ contributes two. Consequently
+\[
+ \boxed{\quad f_n\equiv(-1)^n s_n+2m_n\pmod4 .\quad}                 \tag{3}
+\]
+At $n\notin S$ an odd $m_n$ forces $|f_n|\ge2$. At $n\in S$
+the only possible flat sign is $(-1)^{n+m_n}$. This removes every
+sign choice, including at the endpoints. Define
+\[
+ q_n=s_n(-1)^{n+m_n},\qquad Q(X)=\sum_{n=0}^d q_nX^n.
+\]
+In particular $q_0=1$ and $q_d=1$. The equation $Q=F$ is equivalent
+to flatness and can already be checked by any one pair on page 6.
+
+\newpage
+\ttl{10. An exact balance test on the support}
+For each midpoint count the pairs satisfying a second parity condition.
+\[
+ b_n=\#\{(i,j)\in\mathcal P_n:i+n+m_i+m_j\text{ is odd}\}.
+\]
+This condition is symmetric in $i,j$ since $i+j=2n$. It uses only
+the support $S$ and the counts of page 9.
+
+\topic{Criterion}
+For every ordered quintuple as on page 1,
+\[
+ \boxed{\quad F\ \text{is flat}\ \Longleftrightarrow\
+ 2b_n=m_n+s_n(m_n\bmod 2)\quad(0\le n\le d).\quad}                   \tag{4}
+\]
+At a missing position exactly half the pairs must be counted.
+At a present position round half up. Thus one unpaired contribution
+is permitted precisely at a present position with odd $m_n$.
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Number $m_n$ of pairs & 0&1&2&3&4&5&6\\
+\midrule
+Required $b_n$ at $n\notin S$ &0&--&1&--&2&--&3\\
+Required $b_n$ at $n\in S$ &0&1&1&2&2&3&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+A dash is an immediate obstruction. The table illustrates the rule
+for arbitrary counts.
+
+\topic{Proof}
+Multiplying the coefficient at $2n$ of $Q(X)Q(-X)$ by $(-1)^n$
+gives $s_n+2(m_n-2b_n)$, since $q_iq_j=(-1)^{m_i+m_j}$
+for a contributing pair. For $Q(X^2)$ the answer is $s_n(-1)^{m_n}$.
+Both polynomials are even. Thus the count equations are exactly
+$Q(X)Q(-X)=Q(X^2)$. Flatness implies this identity by page 9.
+
+Conversely, $Q\equiv F\bmod2$. If $Q=F+2^k B$ for $k\ge1$, then
+\[
+ Q(X)Q(-X)-F(X)F(-X)
+ \equiv 2^k\big(B(X)F(-X)+B(-X)F(X)\big)\equiv0\bmod 2^{k+1}.
+\]
+The bracket vanishes modulo two. Hence the identity implies
+$Q(X^2)\equiv F(X^2)\bmod 2^{k+1}$. Induction gives $Q=F$ over
+the integers, proving (4). The initial parity equality with the
+actual cyclotomic polynomial is essential.
+
+\newpage
+\ttl{11. Which counts would settle the question?}
+\topic{One test at the centre}
+Let $E,O$ count the even and odd \emph{indices} in $S$ respectively.
+Reciprocity pairs each position $i$ with $d-i$. At the centre $c=d/2$,
+the exact identity on page 9 gives
+\[
+ f_c=\sum_{i=0}^d(-1)^i f_i^2.
+\]
+Since $F(1)=1$, the central coefficient is odd. As $c$ is even and
+$m_c=(|S|-1)/2$, flatness forces
+\[
+                 E-O=f_c=(-1)^{(|S|-1)/2}.                          \tag{5}
+\]
+Even the auxiliary polynomial on page 2 passes the absolute test
+$|E-O|=1$ on its own support. The copies in $G$ cancel in this
+alternating count because $v$ is odd, and the two offsets in $L$
+have equal parity.
+
+\topic{Quantifying a failure}
+Put $e_n=m_n+s_n(m_n\bmod 2)-2b_n$. The computation on page 10 gives
+\[
+ [X^{2n}]\big(Q(X)Q(-X)-Q(X^2)\big)=2(-1)^n e_n .
+\]
+Odd $e_n$ occur precisely at missing positions with odd pair count.
+By (3) each contributes at least $12$ to $\sum_n(f_n^4-f_n^2)$.
+These positions occur in distinct reflected pairs since $c\in S$.
+If all $e_n$ are even, then $Q\equiv F\bmod4$. Now the product
+congruence on page 10 with $k=2$ gives
+\[
+                  f_n-q_n\equiv 2(-1)^n e_n\bmod8 .
+\]
+Thus $e_n\equiv2\bmod4$ forces $|f_n|\ge3$ on $S$ and $|f_n|\ge4$
+off $S$, contributing at least $72$ or $240$ respectively.
+More generally if $2^k$ is the largest common power of two dividing
+all coefficients of $F-Q\ne0$, then $2^k$ is also the largest one
+dividing all $2e_n$, by the product congruence. For any failure
+each prime pair detects at least $(a-1)(b-1)$ failed rectangles
+of $Q$ over the integers.
+
+\topic{The open step}
+The five sets of section counts and sign-pattern exclusions are
+compatible. The midpoint test itself works for every odd $N>1$.
+It remains to exploit the five prime factors in the \emph{actual}
+support $S$ to force some violation of (4). At height at most two,
+non-flatness is equivalent by (3) to an odd pair count at a missing
+position. At larger heights the signed balance can detect failures
+invisible modulo four. We have no proof of a universal violation
+and no flat five-prime cyclotomic example.
+\end{document}
