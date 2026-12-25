@@ -436,9 +436,192 @@ def check_outside():
     outside_grids((5, 7, 11), s, t, 11)
 
 
+def direct_row(a, h, s, t, start, length):
+    """Extract coefficients start+j*s from both numerator factors.
+
+    Enumerate k, e and all admissible I from scratch. Collect repeated
+    translated reciprocal series before expanding the requested row.
+    """
+    m = len(h)
+    w = pow(t, -1, s)
+    stop = start + (length - 1) * s
+    groups = {}
+    for k in range(1 + stop // (s * t)):
+        if not a[k]:
+            continue
+        for e, weight in enumerate(a):
+            if not weight:
+                continue
+            offset = start - k * s * t - e
+            I = (w * offset) % s
+            J, rem = divmod(offset - I * t, s)
+            assert rem == 0
+            while J + length > 0:
+                factor = a[k] * weight * h[I % m]
+                if factor:
+                    key = (max(0, -J), J % m)
+                    groups[key] = groups.get(key, 0) + factor
+                I += s
+                J -= t
+    row = [0] * length
+    for (low, offset), weight in groups.items():
+        if weight:
+            for j in range(low, length):
+                row[j] += weight * h[(offset + j) % m]
+    return row
+
+
+def translated(P, s, t):
+    p, q, r = P
+    m = prod(P)
+    g = (p - 1) * (q - 1)
+    D = g * (r - 1)
+    E = m - D
+    w = pow(t, -1, s)
+    x = 1 if s % m == 1 else -1
+    assert 5 <= p < q < r < s < t and all(map(prime, (*P, s, t)))
+    assert r > g + q and s % m == x % m and w % m == 0
+    assert (q + p - 1) * w < 2 * s and s <= q * w + 1
+    i = E - 1 if x == 1 else 1
+    v = (w * t - 1) // s
+    first = max(0, t - q * v)
+    assert first + m <= v
+    a, h = phi(P, D), phi(P, m - 1, True)
+    start = 1 + ((q - 1) * w + i) * t + first * s
+    actual = direct_row(a, h, s, t, start, m)
+    y = x * t
+
+    def R(z):
+        return sum(h[(z - e) % m] for e in range(1, p))
+
+    for j, value in enumerate(actual, first):
+        z = 1 + j if x == 1 else 1 + E - j
+        assert value == R(z) - h[(z - q) % m] + R(z - q - y)
+    pos = max(range(m), key=lambda j: abs(actual[j]))
+    assert abs(actual[pos]) >= 2
+    print(
+        "Translated correction",
+        P,
+        s,
+        t,
+        "w",
+        w,
+        "witness",
+        start + pos * s,
+        actual[pos],
+    )
+
+
+def every_w(P, s, t, expected):
+    p, q, r = P
+    m = prod(P)
+    g = (p - 1) * (q - 1)
+    D = g * (r - 1)
+    E = m - D
+    w = pow(t, -1, s)
+    x = 1 if s % m == 1 else -1
+    assert 5 <= p < q < r < s < t and all(map(prime, (*P, s, t)))
+    assert r > g + q and s % m == x % m and w % m == 0 and (q + p - 1) * w >= 2 * s
+    b = p - 1 - (q % p == p - 1)
+    M = g + q - b + 1
+    exceptions = {
+        x * (a - d * s // w) * pow(d, -1, r) % r
+        for d in range(1, M + 1)
+        for a in range(p - 1 - g, p + q - b + 1)
+    } - {0}
+    assert len(exceptions) == expected <= M * (M + 1) and t % r not in exceptions
+    i, j = (E - g, p + q - b) if x == 1 else (g, E - (p + q - b))
+    n = b + ((q - b) * w + i) * t + j * s
+    a, h = phi(P, D), phi(P, m - 1, True)
+    assert direct_row(a, h, s, t, n, 1) == [2]
+    print("All w", P, s, t, "w", w, "residues left", len(exceptions), "witness", n, 2)
+
+
+def copy_cycles(s, w, x, expected):
+    """Exhaust the units in one example of (18), (20), (21), using integers."""
+    p, q, r = 5, 7, 1013
+    b = p - 1
+    g = (p - 1) * (q - 1)
+    N = p * q
+    m = N * r
+    M = g + q - b + 1
+    A0, B0 = g + 1 - p, p + q - b + 1
+    assert r >= M * (M + 1) and prime(s) and s % m == x % m
+    assert 0 < w < s and w % m == 0
+    S = set(range(p)) | set(range(q, q + p))
+    total = basic = short = arrows = 0
+    for t in range(1, m):
+        if gcd(t, m) != 1:
+            continue
+        total += 1
+        hits = []
+        for d in range(1, M + 1):
+            # Exact division of dU+A0 by r, with U=xt+s/w.
+            ell, rem = divmod(d * (x * t * w + s) + A0 * w, r * w)
+            if rem < (A0 + B0) * w:
+                hits.append((d, ell))
+        if not hits:
+            continue
+        basic += 1
+        assert all(d * hits[0][1] == ell * hits[0][0] for d, ell in hits)
+        table = any(
+            d * q <= 2 * M or (d * p <= 2 * M and ell % q == 0) or ell % N == 0
+            for d, ell in hits
+        )
+        cover = all(any((a - ell) % N in S for d, ell in hits) for a in S)
+        if cover:
+            assert table
+        short += table
+        arrows += cover
+    counts = (total, basic, short, arrows)
+    assert counts == expected
+    print("Unit classes, (18), (21), (20)", s, w, counts)
+
+
+def outside_interval():
+    """The single-translate identity (17) cannot be extended verbatim."""
+    P = (5, 7, 37)
+    s, t, w = 15541, 46619, 3885
+    assert all(map(prime, (*P, s, t))) and w == pow(t, -1, s)
+    m = prod(P)
+    D = prod(v - 1 for v in P)
+    assert s % m == 1 and w % m == 0 and 11 * w > 2 * s
+    a, h = phi(P, D), phi(P, m - 1, True)
+    j = 6
+    n = 1 + (6 * w + m - D - 1) * t + j * s
+    assert n == 1106828307 and direct_row(a, h, s, t, n, 1) == [1]
+    z = 1 + j
+    old = (
+        sum(h[(z - e) % m] + h[(z - 7 - t - e) % m] for e in range(1, 5))
+        - h[(z - 7) % m]
+    )
+    assert old == 0
+
+
+def extensions():
+    outside_interval()
+    copy_cycles(354551, 283640, 1, (24288, 11904, 3876, 494))
+    copy_cycles(283639, 212730, -1, (24288, 11952, 3904, 497))
+    # Include the q*w=s-1 boundary and both signs.
+    for P, s, t in [
+        ((5, 7, 37), 18131, 181303),
+        ((5, 7, 37), 15541, 77699),
+        ((5, 7, 37), 31079, 217559),
+        ((5, 11, 53), 23321, 396449),
+        ((5, 19, 97), 221159, 221171),
+        ((7, 13, 89), 80989, 728911),
+        ((7, 17, 127), 211583, 1904233),
+        ((7, 17, 127), 241807, 241823),
+    ]:
+        translated(P, s, t)
+    every_w((5, 7, 1013), 354551, 37493767, 496)
+    every_w((5, 7, 1013), 283639, 17491073, 498)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so that the exact checks are enabled.")
+    extensions()
     check_outside()
     grids()
     pair_sign_check((5, 11, 31))
