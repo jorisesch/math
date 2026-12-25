@@ -1392,6 +1392,51 @@ powers of two.
 its gaps for every five-prime product. The identity alone holds at other
 orders too. No ledger lemma changes status.
 
+### 4.14. Midpoint balance modulo eight
+
+[Proof note](../moments/midpoint-balance.pdf) · [TeX](../moments/midpoint-balance.tex) ·
+[Lean grid bound](../moments/code/MidpointList.lean) ·
+[Symbolic checks](../moments/code/check_midpoint_balance.py).
+A model of OpenAI. Paper argument for independent review.
+
+**Only ordered odd primes are assumed.** Keep $F=\Phi_{pqrst}$ and the
+midpoint counts of §4.13. For $e_n=m_n+s_n(m_n\bmod 2)-2b_n$,
+
+$$
+F\text{ is flat}
+\quad\Longleftrightarrow\quad
+e_n\equiv0\pmod8\ \text{for every }n
+\quad\Longleftrightarrow\quad
+[X^n]F\equiv0,\pm1\pmod{16}\ \text{for every }n.
+$$
+
+The last equivalence works with any fixed modulus at least 15.
+The first uses $F(X)F(-X)=F(X^2)$ and three lifts starting from parity.
+
+**Why the modulus is bounded.** Put $N=pqrst$, $B=rst$ and $M_v=N/v$.
+The reciprocal polynomial $K=F\prod_{v\mid N,\ v\ {\rm prime}}(1-X^{M_v})/(1-X^N)$
+is divisible by $1-X^B$. In each list modulo $B$, reflection lets us
+write all its entries together using at most twelve signed terms of
+$F$. The list sums to zero, so any subset sum uses at most six terms
+by taking the shorter side. Comparing these sums with the three
+differences along $r,s,t$ gives equations of length at most fourteen.
+Together with the degree bound and constant coefficient one, they
+determine $F$ uniquely. A flat candidate passing modulo 16 therefore
+passes over the integers.
+
+**Target.** Keep the occupied occurrences of each equation and insert the
+forced signs from §4.13, including the equation signs. With $l$ occurrences
+and $v$ negatives, imbalance is $l/2-v$. Equation (10) identifies the first
+failed binary digit of these imbalances with that of the midpoint defects.
+An odd imbalance somewhere is equivalent to a missing position with an odd
+pair count. If every imbalance is even, magnitudes two, four and six remain
+possible. A uniform reason for some nonzero imbalance is still missing.
+
+**Verification.** The standalone Lean theorem `MidpointList.twelve` proves
+the list bound from the scaled length inequalities. SymPy checks the
+degree expansion and inequalities. The full cyclotomic reduction has
+not been formalized. Elder's conjecture and the ledger remain open.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
