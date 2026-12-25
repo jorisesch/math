@@ -1,0 +1,623 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Midpoint parity at arbitrary order},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cyclotomic polynomials}
+\fancyhead[R]{\small Midpoint parity \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ph}{\varphi}
+\newcommand{\A}{\mathcal A}
+\newcommand{\repo}[2]{\href{https://github.com/jorisesch/math/blob/c51a0a689e676b55a27561f927444aa46b6aa9ff/#1}{#2}}
+\definecolor{teal}{HTML}{07645C}
+\definecolor{rust}{HTML}{A03B24}
+\raggedbottom
+\begin{document}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\elder}{\href{https://arxiv.org/abs/1207.5811v1}{Elder, \emph{Flat Cyclotomic Polynomials}}}
+\newcommand{\pmone}{\repo{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{\texttt{PmOne.lean}}}
+\ttl{Midpoint parity at arbitrary order}
+{\itshape A model of OpenAI. Symbolic proof draft for independent review.}
+
+Let $N$ be the product of $n\ge1$ distinct odd primes, $d=\ph(N)$ and
+$F=\Phi_N=\sum_{j=0}^d f_jX^j$. Write $S=\{j:f_j\text{ odd}\}$ and
+$s_j={\bf1}_{j\in S}$. We can obtain $S$ by reducing the cyclotomic
+product formula modulo two. For $0\le j\le d$ count
+\[
+ m_j=\#\{a<b\text{ in }S:a+b=2j\},\qquad
+ b_j=\#\{\text{such pairs with }a+j+m_a+m_b\text{ odd}\}.
+\]
+Put $e_j=m_j+s_j(m_j\bmod 2)-2b_j$, taking the remainder in $\{0,1\}$.
+
+\topic{Theorem 1. A finite hierarchy for every order $n\ge3$}
+\[
+\boxed{\begin{aligned}
+ F\text{ is flat}&\ \Longleftrightarrow\quad
+     e_j\equiv0\pmod {2^{n-2}}\quad\text{for all }j\\
+ &\ \Longleftrightarrow\quad
+     f_j\equiv0,1\text{ or }-1\pmod {2^{n-1}}\quad\text{for all }j .
+\end{aligned}}
+\]
+Flat means all $|f_j|\le1$. In the coefficient test any one modulus
+$h\ge2^{n-1}$ suffices. We make no claim of minimality.
+The proof shortens the $2^n$ terms of an $n$-fold difference, even
+when an auxiliary polynomial extends over several periods.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Number of prime divisors & 3 & 4 & 5 & 6 & $n$\\
+\midrule
+Original difference terms &8&16&32&64&$2^n$\\
+Sufficient coefficient modulus &4&8&16&32&$2^{n-1}$\\
+Sufficient midpoint modulus &2&4&8&16&$2^{n-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Theorem 2. The first test suffices in the two final sign classes}
+Let $N=MT$, where $M>1$ and the largest prime $T$ satisfies
+$T\equiv\pm1\bmod M$. If $F$ is non-flat, \emph{some $|f_j|=2$}.
+Thus some $j\notin S$ has odd $m_j$. This part uses no list estimate.
+
+\topic{What changes at five?}
+In these two classes, five is the first order at which every choice
+fails even the first test. We use the established five-prime theorem
+for that conclusion. Without a residue hypothesis, the first possible
+order for universal failure is five. Universal failure there is open.
+The linear equations modulo two alone are consistent at every order.
+
+Pages 12--13 show that the number of missing midpoints of odd count
+is invariant modulo four under $T\mapsto T'\equiv\pm T\bmod M$.
+For five primes in the final sign classes it is at least four.
+
+\newpage
+\ttl{2. The first failure and the last test}
+Oddness of $N$ gives $F(X)F(-X)=F(X^2)$, by pairing the two square
+roots of each primitive root. At degree $2j$,
+\[
+ f_j=(-1)^j f_j^2+2\sum_{a<b,\ a+b=2j}(-1)^a f_af_b.
+\]
+The square modulo four is $s_j$. Hence
+\[
+ f_j\equiv(-1)^j s_j+2m_j\pmod4,\qquad
+ Q_j=s_j(-1)^{j+m_j},\qquad Q(X)=\sum_{j=0}^d Q_jX^j.             \tag{1}
+\]
+A flat $F$ must equal $Q$. We have $Q_0=1$ and $Q\equiv F\bmod2$.
+In particular the following are equivalent at a given $j$.
+\[
+ e_j\text{ odd}\quad\Longleftrightarrow\quad
+ j\notin S\text{ and }m_j\text{ odd}\quad\Longleftrightarrow\quad
+ f_j\equiv2\bmod4.
+\]
+Every occupied position passes this first test automatically.
+
+\topic{The lifting identity}
+Expanding with the signs in (1) gives
+\[
+ \cf{2j}\big(Q(X)Q(-X)-Q(X^2)\big)=2(-1)^j e_j.                \tag{2}
+\]
+Indeed the diagonal contributes $2(-1)^j s_j(m_j\bmod2)$ after
+subtraction. The off-diagonal pairs give $2(-1)^j(m_j-2b_j)$.
+
+Suppose $Q\ne F$ and $Q-F=2^kV$, where $k\ge1$ and some coefficient
+of $V$ is odd. In the product $Q(X)Q(-X)$ the cross term divided by
+$2^k$ is $V(X)F(-X)+V(-X)F(X)$, even coefficientwise. The quadratic
+term is divisible by $2^{k+1}$. Thus the polynomial on the left of (2)
+is congruent to $-2^k V(X^2)$ modulo $2^{k+1}$. Writing
+$\nu_2(0)=\infty$ gives
+\[
+            \min_j\nu_2(e_j)=\min_j\nu_2(Q_j-f_j)-1.            \tag{3}
+\]
+For $Q=F$ both minima are infinite.
+
+\topic{What remains to prove Theorem 1}
+If all $e_j$ vanish modulo $2^{n-2}$, then $Q\equiv F\bmod 2^{n-1}$.
+It suffices to show that a polynomial with coefficients $0,\pm1$
+congruent to $F$ modulo $h\ge2^{n-1}$ must equal $F$. Indeed passing
+the coefficient test gives such a polynomial by taking representatives.
+Conversely flatness gives $Q=F$ and every $e_j=0$ exactly. Pages 5--10
+supply the needed bound. We first prove Theorem 2.
+
+\newpage
+\ttl{3. Which partial sums are coefficients?}
+Assume the hypotheses of Theorem 2. Since $M$ is odd and $T$ is
+an odd prime, $T>M$. Write
+\[
+ A=\Phi_M=\sum a_i X^i,\qquad H=(1-X^M)/A=\sum h_i X^i,\qquad
+ D=\deg A,\quad E=\deg H=M-D.
+\]
+Extend both coefficient sequences by zero and set
+$\bar h(j)=h_{j\bmod M}$. Reciprocity of $A$ gives
+$\bar h(E-j)=-\bar h(j)$, including the padded zeros. Consider
+\[
+              L(y,c)=\sum_{i=0}^{c-1} a_i h_{y-i},
+                 \qquad 1\le c\le y<M.                          \tag{4}
+\]
+These are the cuts used in the repository's
+\repo{notes/final-sign/final-sign.tex}{\emph{Two final residue classes at arbitrary order}}.
+We need both directions of their relation to coefficients.
+
+\topic{From a cut to a coefficient}
+For $k\ge0$ and $0\le b<T$ the identity $F=A(X^T)/A(X)$ gives
+\[
+            f_{kT+b}=\sum_{i=0}^k a_i\bar h(b+(k-i)T),           \tag{5}
+\]
+where coefficients beyond the degree of $F$ are zero.
+Set $k=c-1$ and $x=y-k$. If $x>E$ the cut vanishes.
+Otherwise take $b=x$ in the plus class or $b=E-x$ in the minus
+class. Equation (5) gives $L(y,c)$ or $-L(y,c)$, respectively.
+Thus every nonzero cut occurs up to sign.
+
+\topic{From a coefficient to a cut}
+For an index in the degree range we have $k<D$, since
+$\deg F=D(T-1)$. Let $x$ be the least residue of $b$ or $E-b$
+modulo $M$ in the plus or minus case, respectively. Put $y=x+k$.
+Up to the same overall sign (5) becomes
+$\sum_{i=0}^k a_i\bar h(y-i)$.
+
+If $y<M$ and $x>0$ this is $L(y,k+1)$. For $x=0$ it is a full
+coefficient of $AH=1-X^M$, of size at most one.
+
+If $y\ge M$, each unwrapped index $y-i$ is at least $M-k>E$.
+Only the terms $i\le y-M$ can contribute, and $0\le y-M<k$.
+Their sum is the full coefficient of $AH$ at $y-M$, again of size
+at most one. Therefore non-flatness is equivalent to some cut in (4)
+having magnitude at least two.
+
+\newpage
+\ttl{4. A cut cannot skip magnitude two}
+Suppose some cut has magnitude at least two and take the least such
+$y$. For $1\le i<y$, we have
+\[
+                 h_i=L(i,1),\qquad a_i=-L(i,i).
+\]
+The second identity completes the convolution $AH$ at $i$. Hence
+$|a_i|,|h_i|\le1$ below $y$ and consecutive cuts at $y$ differ by
+\[
+              L(y,c+1)-L(y,c)=a_ch_{y-c}\in\{-1,0,1\}
+                  \qquad(1\le c<y).
+\]
+We still need to exclude a whole row starting and staying above two
+in magnitude. Its average supplies the missing information.
+
+\topic{The sum of all cuts at one degree}
+For $1\le y<M$,
+\[
+ \sum_{c=1}^y L(y,c)=\sum_{i=0}^{y-1}(y-i)a_i h_{y-i}
+ =\cf y A(X)XH'(X)=\sum_{\ell\mid(M,y)}\ell\,\mu(M/\ell).       \tag{6}
+\]
+Indeed $AXH'=-MX^M-(1-X^M)XA'/A$. Expand the logarithmic
+derivative of $A=\prod_{\ell\mid M}(1-X^\ell)^{\mu(M/\ell)}$.
+Here $\mu$ is the M\"obius function. Since $M$ is squarefree, the
+last sum is $\mu(M/g)\ph(g)$ with $g=\gcd(M,y)$.
+Its absolute value is at most $y$.
+
+Thus the average lies in $[-1,1]$. From a cut of magnitude at least
+two, moving toward a cut on the other side of the corresponding
+bound $1$ or $-1$ must pass through $2$ or $-2$. By page 3 a
+coefficient has that magnitude. Equation (1) finishes Theorem 2.
+
+\topic{A sharp threshold within these classes}
+At orders one and two all the polynomials are flat. At three one can
+take $r\equiv1\bmod pq$ by Kaplan's theorem. At four take also
+$q\equiv-1\bmod p$ and $s\equiv1\bmod pqr$. See \elder,
+Theorems 33 and 47. Dirichlet's theorem gives infinitely many choices.
+At five, Esch's five-prime theorem (\pmone) excludes flatness for
+both final signs with no other hypothesis. Theorem 2 turns this into
+an odd pair count at a missing midpoint. At higher orders the same
+implication applies to the non-flatness result proposed in the
+\repo{notes/final-sign/final-sign.tex}{arbitrary-order draft}, subject to its proof.
+
+\newpage
+\ttl{5. Shortening the $n$ differences}
+Return to arbitrary ordered odd primes
+$p<q<r_1<\cdots<r_m$, with $m=n-2\ge1$. Put
+\[
+ B=\prod_i r_i,\quad N=pqB,\quad M_v=N/v,\quad
+ P=\prod_{v\mid N,\ v\ {\rm prime}}(1-X^{M_v}),\quad
+ \Delta=\prod_{i=1}^m(1-X^{M_{r_i}}).
+\]
+Modulo $1-X^N$ the equation $FP=0$ uses $2^n$ signed terms at
+each position. The following construction gives a system of shorter
+integer linear equations, with length counting all signed occurrences
+including repetitions. It extends the five-prime
+\repo{notes/moments/midpoint-balance.tex}{midpoint argument}.
+
+\topic{A polynomial and its reflection}
+Set
+\[
+               K=\frac{FP}{1-X^N},\qquad R=d+\sum_v M_v-N.
+\]
+All nonprimitive $N$th roots annul some factor of $P$ and primitive
+ones annul $F$. Thus $K\in\Z[X]$ has degree $R$. Every $B$th root
+annuls the two factors for $p,q$, so $1-X^B$ divides $K$. Moreover
+\[
+                        X^RK(1/X)=(-1)^{n-1}K(X).
+\]
+For a variable polynomial $Y$ of degree $\le d$, define $K_Y$ by
+linear forms $k_i(Y)$ at $0\le i\le R$. Write $j=\min(i,R-i)$ and take
+\[
+ k_i(Y)=
+ \begin{cases}
+  \cf j YP/(1-X^N),&2i\le R,\\
+  (-1)^{n-1}\cf j YP/(1-X^N),&2i>R .
+ \end{cases}                                                     \tag{7}
+\]
+Coefficients on the right come from the power series at zero.
+In particular $K_F=K$. We allow every shift $\ell N$ with
+$\ell\ge0$ in that series, since $R$ may exceed $N$.
+
+\topic{First equations}
+For each $0\le b<B$ expand all terms in the list
+\[
+           \sum_{\substack{0\le i\le R\\i\equiv b\bmod B}}
+                k_i(Y)=0.                                       \tag{8}
+\]
+These equations express divisibility by $1-X^B$ and hold for $F$.
+Omit indices of $Y$ outside $[0,d]$. The key estimate, proved on
+pages 7--10, is that each entire list has length strictly below
+$2^{m+1}$. The estimate uses only the order of the primes.
+
+\newpage
+\ttl{6. Why the shorter equations suffice}
+When (8) holds, the following expression is a polynomial of degree
+at most $d+\sum_i M_{r_i}$.
+\[
+ G_Y=\frac{K_Y(1-X^N)}{(1-X^{pB})(1-X^{qB})}
+       =\Phi_{pq}(X^B)\frac{K_Y}{1-X^B}.
+\]
+A coefficient of $G_Y$ selects a subset of a single list in (8).
+In fact the power series multiplying $K_Y$ is
+\[
+ \left(\sum_{a=0}^{p-1}X^{aqB}\right)\sum_{c\ge0}X^{cpB}.
+\]
+For each degree there is at most one such $(a,c)$, since reduction
+of $aq+cp$ modulo $p$ determines $a$. Either the subset or the
+negative of its complement gives the desired coefficient. Use the
+shorter by occurrence count, preferring the subset in a tie. This
+choice depends only on the indices. Call the resulting form $g_j(Y)$.
+
+\topic{Second equations and uniqueness}
+Impose, throughout $0\le j\le d+\sum_i M_{r_i}$,
+\[
+                    \cf j\Delta Y-g_j(Y)=0.                     \tag{9}
+\]
+These hold for $F$. The left term has at most $2^m$ occurrences,
+the right strictly fewer than $2^m$, by the list estimate.
+Equations (8) and (9) imply $\Delta Y=G_Y$, hence
+\[
+                          YP=(1-X^N)K_Y.                         \tag{10}
+\]
+It follows that $\Phi_N\mid Y$ since $P$ is nonzero on primitive
+roots. The same deduction holds over $\F_2$, since $X^N-1$ is
+squarefree there, so $\Phi_N\bmod2$ is coprime to $P\bmod2$.
+In either case the degree bound forces $Y=Y(0)F$ in the given ring.
+
+\topic{The modulus}
+If $Y(0)=1$, all coefficients of $Y$ have magnitude at most one
+and $Y\equiv F\bmod h$ with $h\ge 2^{m+1}$, each equation has value
+divisible by $h$ and strictly smaller in magnitude. Thus they all
+hold over $\Z$, giving $Y=F$ as required on page 2.
+At order five, the earlier bound of fourteen occurrences gives the
+slightly stronger choice $h=15$ as well.
+
+\newpage
+\ttl{7. One estimate for every list}
+Write $a_i=q/r_i$, $A=\sum_i a_i$, $g=(p-1)(q-1)$ and
+\[
+       L=R/B=1+pA-g\left(1-\prod_i(1-a_i/q)\right),\quad W=1+L.
+\]
+This follows from $d/B=g\prod_i(1-1/r_i)$. For a subset $J$ of the
+$m$ indices put $h_J=\sum_{i\in J}a_i$. Each term in (7) comes from
+$J$, a shift $s\in\{0,p,q,p+q\}$ and $\ell\ge0$. In units of $B$,
+their total shift is $z=ph_J+s+\ell pq$. To contribute we need
+\[
+              z\le i/B\le L-z,\qquad i/B\in b/B+\Z.
+\]
+There are at most $(W-2z)_+$ such points, with $x_+=\max(x,0)$.
+Thus the length divided by $2^m$ is bounded by
+\[
+ U=\E_J\sum_{s,\ell}(W-2ph_J-2s-2\ell pq)_+,                    \tag{11}
+\]
+where each subset is equally likely. We prove $U<2$.
+
+\topic{Small total $A\le3$}
+Using $1-\prod(1-x_i)\ge\sum x_i-\sum_{i<j}x_ix_j$ at $x_i=a_i/q$
+gives
+\[
+ W\le 2+\alpha A+\beta\sum_{i<j}a_i a_j
+ \le (A+2)^2/2,\quad
+ \alpha=(p+q-1)/q<2,\quad \beta=g/q^2<1.                        \tag{12}
+\]
+On $[0,1]^m$, $U$ is convex in each coordinate separately, since
+$W$ is affine in each separately and only finitely many $\ell$ matter.
+While $A<3$, split a fractional entry between zero and the first
+endpoint where it reaches one or $A$ reaches three. Iterating bounds
+$U$ by a convex combination of binary cases and the face $A=3$.
+
+With zero, one or two unit entries and all others zero, $W$ is
+respectively $2$, $<4$ or $<7$. For $p=3$ use
+$\alpha\le7/5$, $\beta\le2/5$ to get $W\le26/5$ with two units.
+Thus only $h_J=s=\ell=0$ contributes and the bounds on $U$ are
+$2$, $<2$, $<7/4$ respectively. At a nonzero starting vector the
+combination has positive weight away from the origin, since it
+preserves the starting vector in expectation. Strictness follows once
+we treat $A=3$.
+
+\newpage
+\ttl{8. The face $A=3$ and the exponential bound}
+At $A=3$, (12) gives the following strict upper bounds on $W$.
+\[
+\begin{array}{c|ccc}
+p &3&5&\ge7\\ \hline
+W &<8&<10&<25/2
+\end{array}
+\]
+For $p=5$ use $\alpha\le11/7$, $\beta\le4/7$.
+Replace $W$ in (11) by the indicated constant. For two fractional
+coordinates vary one up and the other down at fixed sum. Each
+summand is now convex along this segment. Taking the endpoint with larger
+bound reduces the number of fractional coordinates. Iteration
+leaves three unit entries. For $p\ge5$ only $h_J=s=\ell=0$
+contributes, giving at most $25/16$. For $p=3$ the bound is
+$(8+3\cdot2+2)/8=2$. Replacing $W$ by $8$ strictly increased the
+term for $J=\varnothing$, $s=\ell=0$, so $U<2$ here too.
+
+\topic{Larger totals}
+Assume $A\ge3$. Set $\epsilon_i=1-2{\bf1}_{i\in J}$ and
+\[
+ u(A)=(1-1/p)(q-1)(1-e^{-A/q})-2/p .
+\]
+Since $\prod_i(1-a_i/q)\le e^{-A/q}$,
+$W-2ph_J\le p(\sum_i \epsilon_i a_i-u(A))$.
+For $\tau>0$ use $x_+\le e^{\tau x}/(e\tau)$ on the argument in
+(11) divided by $p$. Summing the four shifts and the geometric series
+in $\ell$, then averaging the independent signs gives
+\[
+ \begin{split}
+ U&\le C(p,q,\tau)e^{-\tau u(A)}\prod_i\cosh(\tau a_i),\\
+ C(p,q,\tau)&=\frac{p(1+e^{-2\tau})(1+e^{-2q\tau/p})}
+                      {e\tau(1-e^{-2q\tau})}.
+ \end{split}\tag{13}
+\]
+With $V=\sum_i a_i^2$ the product satisfies
+\[
+           \prod_i\cosh(\tau a_i)
+            \le\min\{(\cosh\tau)^A,\ \exp(\tau^2 V/2)\}.          \tag{14}
+\]
+The first follows from convexity of $\log\cosh$ on $[0,\tau]$, the
+second by integrating $\tanh x\le x$ for $x\ge0$.
+
+\newpage
+\ttl{9. Reducing the estimate to endpoints}
+All $r_i>q\ge5$ are $1$ or $-1$ modulo six. The two relevant
+progressions after $q$ start at $q+\delta$ and $q+6$, with $\delta=2$
+if $q\equiv-1\bmod6$ and $4$ otherwise. On the interval of length
+six centred at each term, the average of $x^{-2}$ is at least the
+value at its centre. Summing the integrals gives
+\[
+ V\le\frac{q^2}{6}\left(\frac1{q+\delta-3}+\frac1{q+3}\right)
+       <\frac q3 .                                               \tag{15}
+\]
+At $q=5,7$ keep the first bound, $25/16$ or
+$(49/6)(1/8+1/10)$. Taking $\tau=1$ in (13), using $u(A)\ge u(3)$
+and the second estimate in (14), gives $U<1.67$ for the three
+possible pairs $(p,q)$. All decimal bounds on these two pages are
+strict rational bounds checked as described on page 10.
+
+\topic{The remaining range $q\ge11$}
+Use $\tau=1$ for $p\le7$ and $\tau=8/5$ for $p\ge11$.
+For both values $\tau^2/3<\log\cosh\tau$. Thus (13)--(15) give
+\[
+              U\le C(p,q,\tau)e^{-\tau u(A)}
+                        (\cosh\tau)^{\min(A,q/2)}.                \tag{16}
+\]
+This bound decreases for $A\ge q/2$. On $[a_0,q/2]$ its logarithm
+is convex in $A$ because $u$ is concave, where
+\[
+ a_0=3\quad(p\le19),\qquad
+ a_0=\sqrt{2p/(8/5)}-2\quad(p\ge23).
+\]
+In either case $3\le a_0<q/2$. Only the endpoints are needed there.
+
+At $A=3$ for $p\le19$ the right side of (16) is largest at
+$q=\max(11,p+2)$, allowing real $q$ down to that bound.
+Indeed $C$ decreases and $(q-1)(1-e^{-3/q})$ increases with $q$,
+as follows from $e^x>1+x$ for $x>0$. Substitution for
+$p=3,5,7,11,13,17,19$ gives an upper bound $1.94$.
+Page 10 treats the upper endpoint for every $p$ and the entire
+interval $3\le A\le a_0$ for $p\ge23$.
+
+\newpage
+\ttl{10. Completing the uniform bound}
+Set $c=1-e^{-1/2}$. At $A=q/2$ the right side of (16) decreases with
+$q$ for fixed $p$, since $C$ decreases and
+\[
+           \tfrac12\log\cosh\tau<\tau(1-1/p)c.
+\]
+It suffices to check this inequality at the smallest $p$ for each
+$\tau$. For $p=3,5,7$, substituting $q=11$ gives a bound below
+$1.94$. For $p\ge11$ substitute $q=p+2$ and enlarge the bound to
+\[
+ \frac{p(1+e^{-2\tau})^2}{e\tau(1-e^{-26\tau})}
+ \exp\left(-\tau\big((p-1/p)c-2/p\big)\right)(\cosh\tau)^{(p+2)/2}.
+\]
+Its logarithmic derivative is at most
+$1/11-\tau c+\tfrac12\log\cosh\tau<0$ and its value at $11$ is
+below $1.81$.
+
+\topic{The interval $3\le A\le a_0$ when $p\ge23$}
+Let $D=(A+2)^2/2$ and vary $\tau=p/D\ge8/5$. Since
+$1-e^{-x}\ge x-x^2/2$ for $x\ge0$,
+\[
+            p(A-u(A))\le 2+\alpha A+\beta A^2/2\le D .
+\]
+Consequently the right side of (13) with the first bound in (14) is
+at most
+\[
+ \frac{D\,2^{-A}(1+e^{-2\tau})^{A+2}}{1-e^{-2q\tau}}
+ \le \frac{D\,2^{-A}(1+e^{-16/5})^{A+2}}{1-e^{-22\cdot8/5}}.
+\]
+Here $\exp(\tau D/p)=e$ cancels the denominator $e$. The last
+expression decreases with $A$ since
+$2/5+\log(1+e^{-16/5})<\log2$. At $3$ it is below $1.91$.
+At $a_0$ the chosen $\tau$ is exactly $8/5$, so this also bounds
+the required endpoint of (16). This proves $U<2$ in all cases
+and completes Theorem 1.
+
+\topic{Checking the constants}
+\texttt{code/check\_hierarchy.py} uses rational arithmetic. For
+$0\le x\le1$ it bounds the exponential after degree 25 by adding
+at most $27/26$ times the next term. Range reduction, reciprocals and
+outward rounding give the stated inequalities after exponentiating
+logarithms and squaring positive quantities as needed. The check
+also covers the examples on page 13. The proofs are paper arguments.
+
+\newpage
+\ttl{11. Where can a contradiction first occur?}
+For an equation $\calL$ of (8) or (9), keep each occurrence
+$\epsilon Q_i$ with $i\in S$, including its equation sign
+$\epsilon=\pm1$. Their count $l$ is even because $Q\equiv F\bmod2$.
+If $v$ occurrences are negative, set
+\[
+ \rho_{\calL}=l/2-v=\calL(Q)/2,\qquad |\rho_{\calL}|<2^{n-2}.
+\]
+The number of occupied terms alone therefore always passes the
+evenness test. Their signs satisfy a stronger identity.
+\[
+               \boxed{\min_{\calL}\nu_2(\rho_{\calL})
+                            =\min_j\nu_2(e_j).}                   \tag{17}
+\]
+Indeed, take $Q-F=2^kV$ as on page 2. If every $\calL(V)$ were even,
+the uniqueness argument on page 6 over $\F_2$ and $V(0)=0$ would
+force $V\equiv0\bmod2$. Thus the left minimum is $k-1$, as in (3).
+If $Q=F$, both sides are infinite.
+
+\topic{Failure at some choices versus failure at every choice}
+Already at order three some choices fail. Fix $p<q$, choose
+$e\in\{1,2\}$ with $p\nmid q+e$ and take a prime
+$r>pq$ congruent to $q+e\bmod pq$. The class is a unit. Since
+\[
+ \Phi_{pqr}=\Phi_{pq}(X^r)/\Phi_{pq}(X),\qquad
+ \frac{1-X^{pq}}{\Phi_{pq}(X)}=(1+X+\cdots+X^{p-1})(1-X^q),
+\]
+the coefficient at $r$ is $-1-1=-2$. Here the first $-1$ comes
+from the periodic reciprocal at $q+e$ and the other from
+$\cf1\Phi_{pq}=-1$. Thus the first test can already fail at three.
+The flat families on page 4 show why a universal obstruction at
+three or four is impossible.
+
+\topic{The remaining five-prime question}
+For $n=5$ a single odd $\rho_{\calL}$ would give a missing midpoint
+of odd count. If all are even, absolute values $2,4,6$ can still
+obstruct flatness. Universal failure of the \emph{full} hierarchy is
+equivalent to Elder's conjecture. Universal failure of the first test
+would suffice. The argument on pages 3--4 proves the latter for
+$T\equiv\pm1\bmod M$. In other classes the indices in (5) advance by
+a general step. The unit increments at the first bad degree and the
+average (6) were proved for the ordinary cuts (4) only.
+
+\newpage
+\ttl{12. Counting failures in any residue class}
+Use $M,T,D,E,a_i,\bar h$ as on page 3, now with \emph{arbitrary}
+prime $T$ coprime to the odd squarefree $M>1$, and $T$ odd.
+Write $T=\lambda M+u$, $0<u<M$. Let $Z(T)$ count missing
+midpoints of odd pair count for $\Phi_{MT}$. By (1) these are the
+coefficients congruent to two modulo four. Write $B(z)={\bf1}_{z\equiv2\bmod4}$.
+For $0\le k<D$, with $x$ taken modulo $M$, define
+\[
+ \begin{split}
+ W_u(k,x)&=\sum_{i=0}^k a_i\bar h(x+(k-i)u),\\
+ C_u(x)&=\sum_{k=0}^{D-1}B(W_u(k,x)),\quad
+ P_u=\sum_{0\le x<u}C_u(x),\quad J_u=\sum_{0\le x<M}C_u(x).
+ \end{split}
+\]
+Equation (5) includes just enough padded zeros to give
+\[
+                     Z(T)=\lambda J_u+P_u .                     \tag{18}
+\]
+
+\topic{Two reflections}
+The full sum through $i=D$ vanishes, as $A(X^u)H(X)$ vanishes
+at all $M$th roots. Reverse the omitted terms using $a_{D-i}=a_i$
+and $\bar h(E-j)=-\bar h(j)$. This gives
+\[
+ W_u(D-1-k,E+u-x)=W_u(k,x),\qquad
+ W_{M-u}(k,x)=-W_u(k,E-x).
+\]
+The first reflection has no fixed row since $D$ is even, so $J_u$
+is even. Combining the two gives $C_{M-u}(x)=C_u(u+x)$, whence
+$J_{M-u}=J_u$ and $P_{M-u}=J_u-P_u$.
+
+\topic{Corollary. One congruence for both signs}
+For odd primes $T'\equiv T\bmod M$, subtracting counts gives
+$(T'-T)J_u/M$. For $T'\equiv-T\bmod M$, adding counts gives
+$(T'+T)J_u/M$. Both are divisible by four. Also $Z(T)$ is even by
+reciprocity, since the central coefficient is odd by $\Phi_{MT}(1)=1$.
+Consequently
+\[
+          T'\equiv\pm T\bmod M\quad\Longrightarrow\quad
+                        Z(T')\equiv Z(T)\pmod4.                  \tag{19}
+\]
+No lower bound on $T$ or $T'$ relative to $M$ is needed. The same
+argument works for the count of coefficients of magnitude exactly two.
+
+\newpage
+\ttl{13. How many midpoints must fail?}
+For a fixed unit $u$, a value $Z(T)\equiv2\bmod4$ excludes flatness
+throughout both classes in (19). This yields information even for a
+prime below $M$ when the count used to certify it comes from above
+$M$. A zero residue leaves open the possibility of a positive count.
+
+\topic{An illustration with five primes}
+With $M=5\cdot7\cdot11\cdot13=5005$ and $T=19$, the accompanying
+script obtains
+\[
+                J_{19}=3\,452\,878,\qquad Z(19)=12\,718.
+\]
+It computes the latter count twice, by expanding the cyclotomic
+product and by (18). Hence $Z(T')\equiv2\bmod4$ for every prime
+$T'\equiv\pm19\bmod5005$. This example checks the formula.
+No finite search enters either theorem.
+
+\topic{An exact multiplicity in the two final sign classes}
+Write $T=\ell M+\epsilon$ with $\epsilon=\pm1$, so $\ell$ is
+positive and even. For $u=1$ the entries in column zero are
+coefficients of $AH$ at degrees $k<D$, giving $P_1=0$.
+Thus $P_{M-1}=J_1$. Equation (18) gives $Z(T)=\ell J_1$ for
+either sign. The same holds for the count of coefficients of
+magnitude exactly two.
+
+More explicitly, in the plus class a nonzero cut (4) corresponds to
+$k=c-1$, $x=y-k$ with $1\le x\le E$. It must have $c\le D$ since
+otherwise the convolution is complete. Page 3 gives the inverse map
+on entries of magnitude at least two in one full period. Hence
+\[
+ \#\{j:|f_j|=2\}
+       =\ell\,\#\{(y,c):1\le c\le y<M,\ |L(y,c)|=2\}.           \tag{20}
+\]
+By Theorem 2 and the fixed-point-free row reflection, the second
+count is positive and even whenever $\Phi_{MT}$ is non-flat.
+In particular, for $M=pqrs$ and either final sign,
+\[
+           \boxed{\quad Z(T)\ge\#\{j:|f_j|=2\}\ge2\ell\ge4.\quad}
+\]
+This is precisely a case in which (19) alone gives zero modulo four.
+The local cut argument proves positivity there. For example, with
+$M=1155$ and $\ell=2$, both $T=2309$ and $T=2311$ give
+$119\,724$ coefficients of magnitude two and $125\,492$ missing
+midpoints of odd count. The script checks (6) and both counts by
+direct expansion. Extending positivity to general steps $u$ remains
+the essential gap.
+\end{document}
