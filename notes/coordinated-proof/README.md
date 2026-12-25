@@ -1349,6 +1349,49 @@ from $16$ to $16p$. The cyclic equality example has no degree constraint.
 unit in different sections with the actual support intervals to force a
 coefficient of magnitude at least two. No ledger lemma changes status.
 
+### 4.13. Simultaneous section tests and an exact midpoint criterion
+
+[Symbolic proof draft](../moments/simultaneous.pdf) · [TeX](../moments/simultaneous.tex).
+A model of OpenAI. Independent review and Lean pending.
+
+**Which requirements can coexist?** For every $p<q<r<s<t$ of odd primes,
+put $N=pqrst$, $d=\varphi(N)$ and $F=\Phi_N$. Pages 2–5 construct a flat,
+monic, reciprocal polynomial of degree $d$ meeting the five-term,
+progression, even-count and pair-occupancy conditions of §4.12 at once.
+It can also match which prime projections collapse. Its signed second
+moment distinguishes it from $F$. This rules out a contradiction from
+those conditions alone. Elder's conjecture remains open.
+
+**Exact tables (pp. 6–8).** For any prime pair $a,b$ and a primitive
+$N/(ab)$-th root $\beta$, enter the sum of $q_n\beta^n$ in each cell
+$(n\bmod a,n\bmod b)$ of the table for $Q=\sum q_nX^n$. For $q_0=1$
+and $\deg Q\le d$, the alternating sums on rectangles through one fixed
+cell, in integral basis coordinates, are a unimodular change of the
+coefficients of $Q-F$ in degrees $1,\ldots,d$. One complete pair system
+already forces $Q=F$. Every wrong candidate fails on at least
+$(a-1)(b-1)$ unordered rectangles in **each** pair.
+
+**A test using only the actual odd positions (pp. 9–11).** Let $S$ be
+the support of $F\bmod 2$ and $s_n$ its indicator. Count pairs $i<j$
+in $S$ with $i+j=2n$. Write $m_n$ for their number and $b_n$ for the
+number among them with $i+n+m_i+m_j$ odd. Then
+
+$$
+F\text{ is flat}\quad\Longleftrightarrow\quad
+2b_n=m_n+s_n(m_n\bmod 2)\quad(0\le n\le d).
+$$
+
+Indeed $F(X)F(-X)=F(X^2)$ forces $[X^n]F\equiv(-1)^ns_n+2m_n\bmod 4$.
+An odd count at a missing position is an immediate obstruction.
+The only possible flat coefficients are $s_n(-1)^{n+m_n}$. The count
+equations impose the same product identity on that candidate, which
+determines the integer polynomial from its parity by induction modulo
+powers of two.
+
+**Open.** Force a failure of this balance somewhere in the support or
+its gaps for every five-prime product. The identity alone holds at other
+orders too. No ledger lemma changes status.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
