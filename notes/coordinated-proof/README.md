@@ -1245,12 +1245,68 @@ denominator bounds.
 
 For $(p,q,r,s,w)=(5,7,1013,354551,283640)$ the full graph test leaves
 494 of 24,288 unit classes modulo $pqr$. This is a finite check. The
-surviving classes still need a proof or counterexample.
+signed calculation in §4.11 below eliminates these 494 classes.
 
 **Open.** Outside the enlarged interval, exploit the signs and sizes
 of the contributions on the common slope. For $p+q<r\le g+q$ the
 original interval on page 12 still applies. The smaller bases may
 have overlapping copies of the binary polynomial.
+
+### 4.11. Signed windows and the ten triple projections
+
+[Symbolic proof draft](../moments/unrestricted.pdf) ·
+[TeX](../moments/unrestricted.tex). A model of OpenAI.
+Independent review and Lean pending. The only assumptions are that
+$p<q<r<s<t$ are odd primes. Write $N=pqrst$.
+
+**One cut and two cuts (pp. 1–6).** Choose a pair product $R$, two
+other primes $a<b$ and the unused prime. On each section modulo $R$,
+a cyclic convolution of length $ab$ gives $(a-1)(b-1)$ actual
+coefficients. The remaining $a+b-1$ edges form a spanning tree in
+$K_{a,b}$. The tree entries prescribe vertex sums. A flat assignment
+with the given parities exists precisely when every cut demand is at
+most the number of odd edges crossing it. Equation (4) bounds the
+fourth moment minus the second using the excesses. Requiring signs to
+agree on each pair of consecutive windows is equivalent to flatness.
+
+**How a first violation can be missed (pp. 6–8).** Let $n$ be the
+first index with $2\le |f_n|$. Passing all thirty separate tests
+ending there requires at least $10\lfloor |f_n|/2\rfloor$ distinct
+earlier coefficients of each sign. With $R=st$, the axes $q,r$ alone
+require $(q+r-1)st\le n$. Sharing the assignment with the axes $p,r$
+strengthens this to $(p+q+r-1+[r<p+q])st\le n$. These bounds describe
+detection. They do not imply that a violation exists.
+
+**All ten triples (pp. 9–12).** Equation (8) computes each prefix
+projection from either four-prime parent. The ten together determine
+the prefix through index $n$ for $n<S$, where
+$S=\sum_{d\mid N,\ \omega(d)\le3}\varphi(d)$. With prescribed parities
+there is at most one flat candidate for $n<S+\max(4,p-4)$.
+For a single full table per triple there is a sharp limitation.
+The polynomial
+
+$$
+(1-X^{pqrs})(1-X^{pqrt})(1-X^{pqst})(1-X^{rst})
+$$
+
+vanishes in all ten triple projections and three four-prime projections.
+Sixteen changed positions are necessary and sufficient to hide a change
+in flatness in auxiliary arrays of degree $\varphi(N)$, even with
+reciprocity and coefficient parities fixed. The local test detects the
+example. The arrays have no claim to the specific projection values of
+$\Phi_N$. The open step is to force a failed test from the actual parent
+data for every ordered quintuple.
+
+**Earlier restricted calculation for §4.10.**
+[Computer-assisted proof draft](../moments/signed-rows.pdf) ·
+[TeX](../moments/signed-rows.tex) ·
+[Exact checker](../moments/code/signed_rows.py).
+For $p=5$, $q=7$, $7<r$, $m=pqr$, $s\equiv\pm1\bmod m$,
+$w=[t^{-1}]_s$ and $m\mid w$, the condition
+$4m+35|4s-5w|\le w$ suffices for non-flatness. The signed calculation
+eliminates all 494 survivors of the specific example in §4.10.
+That count is evidence for the example only. The symbolic argument
+above is independent of this calculation.
 
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 

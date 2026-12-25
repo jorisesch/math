@@ -1,0 +1,257 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,tikz,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Signed convolution on a cycle of prime-product length},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Signed convolution \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\definecolor{cold}{HTML}{006B65}\definecolor{hot}{HTML}{AC4024}
+\begin{document}
+\ttl{Signed convolution on a cycle of length $pq$}
+{\itshape A model of OpenAI. Computer-assisted proof draft for independent review.}
+
+Let $5\le p<q<r<s<t$ be primes, $m=pqr$ and $w=[t^{-1}]_s$ the least
+positive inverse. Assume throughout that
+\[
+ s\equiv x\pmod m,\qquad x\in\{1,-1\},\qquad m\mid w.
+\]
+A polynomial is flat if all its coefficients have absolute value at most one.
+
+\topic{Theorem}
+For $p=5,\ q=7$ and \emph{every} prime $r>7$,
+\[
+ \boxed{\quad w\ \ge\ 4m+35\,|4s-5w|
+ \quad\Longrightarrow\quad \Phi_{mst}\text{ is not flat}.\quad} \tag{1}
+\]
+In particular, take $s=10Lm\pm1$ prime and $w=8Lm$ with $L\ge1$.
+Every prime $t>s$ with $tw\equiv1\bmod s$ works, with any unit residue
+modulo $m$. These families are infinite by Dirichlet's theorem and the
+Chinese remainder theorem. Indeed $4s-5w=\pm4$ and $m\ge385$.
+
+\topic{Why counting possible cancellations missed this}
+For $(p,q,r,s,w)=(5,7,1013,354551,283640)$ the earlier directed graph
+asked whether each of ten signed copies had any possible correction.
+The new test adds their contributions with their actual integer weights.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Necessary test applied cumulatively & Classes of $t\bmod m$ left\\
+\midrule
+Units & 24,288\\
+Outgoing arrows at all ten copies & 494\\
+Signed convolution at residue $12\bmod r$ & 27\\
+At residues $12,17,18,23\bmod r$ & 10\\
+At all residues modulo $r$ & \textbf{0}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table is a check on one example. The proof for unbounded $r$ uses a
+separate finite calculation on page 5.
+
+\topic{Scope}
+Pages 2--3 give an identity for arbitrary $p,q$ and rational approximations
+to $s/w$. Only the last two pages specialize to $5,7$. The result does
+not resolve Elder's conjecture. The file \texttt{signed\_rows.py} checks
+the finite steps using integer arithmetic. The earlier graph appears in
+\href{https://github.com/jorisesch/math/blob/a8d80dc3e3a5a7595ae5c001796eff73c46d54dc/notes/moments/projection.pdf}{\textit{Reflection and projection}, equation (20)}.
+
+\newpage
+\ttl{2. An exact coefficient sum}
+Put $N=pq$, $g=(p-1)(q-1)$, $D=g(r-1)$, $E=m-D$, and write
+\[
+ P=\Phi_N,\qquad A=\Phi_m=\sum_{e=0}^D a_e X^e,\qquad
+ H=(1-X^m)/A,\qquad h_i=\cf{[i]_m}H.
+\]
+Here $[i]_m$ is the least nonnegative residue. The coefficients of $1/A$
+at nonnegative indices are $h_i$ since $1/A=H/(1-X^m)$. Also $\deg H=E$
+and reciprocity gives $h_{E-i}=-h_i$, including the zero padding.
+
+Let $v=(wt-1)/s$, so $w\le v<t$ and $v\equiv-x\bmod m$. Choose
+$1\le b\le q$, $0\le i<w$, $0\le j<v$ with
+\[
+ i\equiv\begin{cases}E-g&x=1,\\g&x=-1\end{cases}\pmod m,\qquad
+ z\equiv\begin{cases} b+j&x=1,\\ b+E-j&x=-1\end{cases}\pmod m .
+\]
+Set $y=xt$ and $n=b+((q-b)w+i)t+js$. We keep both numerator factors in
+\[
+ F=\Phi_{mst}=\frac{A(X)A(X^{st})}{A(X^s)A(X^t)} .
+\]
+For each $0\le e,k\le D$, the integer solutions of $n=e+kst+It+Js$ are
+\[
+ I=i+(q-e)w+us,\qquad J=j+(e-b)v-(u+k)t,\qquad u\in\Z .
+\]
+This follows from $wt-vs=1$ and coprimality. Keeping only $I,J\ge0$ and
+writing $d=u+k$, we get
+\[
+ \boxed{\quad \cf n F=-\sum_{e,k,u} a_e a_k h_{g-u}h_{z-e-dy} .\quad} \tag{2}
+\]
+In fact $h_I=-xh_{g-u}$ and $h_J=xh_{z-e-dy}$.
+
+\topic{Bounds independent of the last two primes}
+We have $u\ge-q$ from $I\ge0$ and $d\le D-1$ from $dt\le j+(e-b)v<Dt$.
+If $u>g$, then $1-D\le g-u<0$, so $h_{g-u}=0$.
+The two constraints on $e$ are exactly
+\[
+ b+dt/v-j/v\le e\le q+us/w+i/w.
+\]
+As $t/v=s/w+1/(wv)$, these give $ks/w<q-b+2+q/(wv)$.
+If $k\ge q-b+2$ then $ks/w\ge q-b+2+1/w$, impossible since $v>q$.
+Thus it suffices to take
+\[
+ -q\le u\le g,\quad 0\le k\le q-b+1,\quad
+ -q\le d\le M:=g+q-b+1 .
+\]
+
+\newpage
+\ttl{3. From a moving sum to a cyclic group}
+Fix positive integers $a,c$ and $0\le L<c$. Suppose
+\[
+ w-(M+q)|cs-aw|\ge cm . \tag{3}
+\]
+Write $\delta=s/w-a/c$ and $\delta'=t/v-a/c=\delta+1/(wv)$.
+We may choose $i$ as on page 2 and $m$ consecutive integers $j$ so that
+\[
+ 0\le i/w+u\delta<1/c,\qquad
+ 0\le j/v-L/c-d\delta'<1/c
+\]
+simultaneously for every $u,d$ in the stated bounds. Indeed the
+half-open intervals for $i,j$ after intersection have lengths
+\[
+ w(1/c-(g+q)|\delta|),\qquad v(1/c-(M+q)|\delta'|).
+\]
+The first is at least $m$. The second is at least
+$(vm-(M+q))/w\ge m$ since $v\ge w+1$ and $m>M+q$.
+The constraints with $u=0$ or $d=0$ ensure the original ranges for $i,j$.
+
+The fractional parts of multiples of $1/c$ now give exactly
+\[
+ b+\lceil(ad-L)/c\rceil\le e\le q+\lfloor au/c\rfloor .
+\]
+Use these bounds, $0\le e\le D$ and the ranges for $u,k$ on page 2 to form
+\[
+ K(X,Y)=-\sum_{e,k,u} a_e a_k h_{g-u}X^eY^{u+k}.
+\]
+As $j$ runs through the chosen interval, $z$ covers all residues once.
+Thus (2) realizes every coefficient of $H(X)K(X,X^y)$ modulo $X^m-1$
+as an actual coefficient of $F$.
+
+\topic{The group operation}
+The identity $A=P(X^r)/P(X)$ gives $H=P(X)V(X^r)$ with
+$V(T)=(1-T^q)(1+T+\cdots+T^{p-1})$.
+For fixed $0\le z_0<r$ let $C_j$ be the coefficient at $z_0+jr$ of
+$P(X)K(X,X^y)$ reduced modulo $X^m-1$. With $j$ now in $\Z/N\Z$, put
+\[
+ B_j=\sum_{h=0}^{p-1}C_{j-h},\qquad
+ \boxed{\quad |B_j-B_{j-q}|\le1\quad\text{if $F$ is flat}.\quad} \tag{4}
+\]
+Multiplication by $V$ gives this difference exactly. The $q$-step has
+order $p$, so (4) requires a change of at most one at every edge of
+each of $q$ cycles. The same $C_j$ enter all the overlapping sums.
+
+\newpage
+\ttl{4. The certificate for $5,7$}
+Take $p=5$, $q=7$, $b=4$, $g=24$, $M=28$, and $(a,c,L)=(5,4,2)$.
+Then (3) is exactly (1). The ranges are
+\[
+ -7\le u\le24,\quad 0\le k\le4,\quad d=u+k,\qquad
+ 5d-2\le4(e-4),\quad 4(e-7)\le5u,\quad 0\le e\le37 .
+\]
+For $r>37$, $A$ and $H$ through degree 37 agree with $1/P$ and $P$,
+respectively. The entire kernel, independent of $r$, is
+\begin{align*}
+ K(X,Y)={}&-X^4+X^7-X^8(Y+Y^2+Y^3)+(X^{10}+X^{11})Y^5\\
+           &+X^{35}Y^{23}-(X^{36}+X^{37})(Y^{24}+Y^{25}+Y^{26}).
+\end{align*}
+Write $P(X)K(X,Y)=\sum C_{e,d}X^eY^d$, collecting like terms.
+There are 130 nonzero pairs. At $d=0$, the coefficients at
+$e=12,17,18,23$ are respectively $2,2,-2,-2$.
+
+\topic{A cancellation the graph permits}
+In the example on page 1, the class $y\equiv 2\bmod m$ passes the graph test and all four
+listed residues. Take the representative $2$. We find
+\[
+ \cf{20}P(X)K(X,X^2)=2,\qquad\cf{29}P(X)K(X,X^2)=-3 .
+\]
+The product has
+degree $113<1013$, so the only nonzero entry of the $z_0=20$ list
+is $C_0=2$. The window ending at $0$ has sum two and its neighbor
+ending at $-7$ has sum zero. Their difference violates (4).
+\begin{center}
+\begin{tikzpicture}[x=1.64cm,y=0.69cm]
+\node[anchor=east] at (-.45,0) {$B_j$};
+\node[anchor=east] at (-.45,-.87) {$j$};
+\foreach \x/\j/\v/\col in {0/0/2/hot,1/7/0/cold,2/14/0/cold,3/21/0/cold,4/28/0/cold}{
+\node[draw=\col,fill=\col!6,minimum width=.83cm,minimum height=.55cm,text=\col] at (\x,0) {$\v$};
+\node at (\x,-.87) {\small$\j$};}
+\foreach \x in {0,1,2,3}{\draw[->] (\x+.29,0)--(\x+.71,0);}
+\draw[->,hot,thick] (4,.47)--(4,1.02)--(0,1.02)--(0,.47);
+\node[fill=white,text=hot] at (2,1.02) {\small change $+2$};
+\end{tikzpicture}
+\end{center}
+
+For $t=571963711867$ in this class, direct extraction from $F$ gives
+$[X^{574200674491494490}]F=-3$ (use $i=11143$, $j=228830044615$).
+
+\topic{The finite ranges of $r$}
+For $7<r\le37$ the checker forms $K$ anew for each of the eight primes
+and computes the full cyclic convolution at every unit $y\bmod 35r$.
+Each of the 4,128 rows has a coefficient of magnitude at least two.
+
+For $37<r\le1154$, consider a double entry at $z_0$ listed above.
+It needs at least one other term with $e+dy\equiv z_0\bmod r$,
+since $4\le e\le61$ and the other $d=0$ terms of $P(X)(X^7-X^4)$
+have $e\le31<r$. Thus $d>0$ and $d\le26<r$. Intersect the four lists of
+$(z_0-e)/d\bmod r$, then take all unit lifts modulo $35r$.
+The checker finds no flat row for any of the 179 primes in this range.
+
+\newpage
+\ttl{5. Why the calculation stops at 1154}
+For $r>1154$ suppose that the cyclic row is flat. Consider the $+2$
+at exponent 12, coming from the constant term of $V$. Another term
+must meet it modulo $35r$. Such a term has a nonzero pair $(E',D')$
+of $PK$, with $D'>0$, and a copy index $i$ in
+$S=[0,4]\cup[7,11]$. Consequently
+\[
+ D'y=12-E'+\ell r,\qquad \ell\equiv-i\pmod{35}.
+\]
+It suffices to try $\ell=-i+35k$ with $0\le k<D'$, since adding
+$35D'$ to $\ell$ changes $y$ by $35r$.
+
+\topic{Separate an ordinary coordinate and a cyclic coordinate}
+Multiply all exponents by $D'$ and work modulo $35D'r$. This embeds
+$\Z/(35r)$ into $\Z/(35D'r)$ even if $D'$ is not a unit modulo $35r$.
+A term from $(e,d)$ and copy $j\in S$ now has exponent
+\[
+ \underbrace{D'e+(12-E')d}_{A(e,d)}
+  +r\,\underbrace{(d\ell+D'j)}_{B(d,j)} .
+\]
+The maximum of $\max A-\min A$ over all choices of $(E',D')$ is
+$1154$, computed directly from the 130 pairs. Since $r$ exceeds this
+spread, two exponents coincide exactly when
+\[
+ A=A',\qquad B\equiv B'\pmod{35D'}.
+\]
+Indeed reduction modulo $r$ gives equality of the first coordinates.
+Thus the remaining calculation has no dependence on $r$.
+
+For each $(E',D',i,k)$ add the weights $C_{e,d}[T^j]V(T)$ at equal
+coordinate pairs. For all 12,930 trials some sum has magnitude at least
+two. Including trials that would give nonintegral $y$ only enlarges the
+test set. This contradiction completes the computer-assisted proof.
+
+\topic{Reproduction and limits}
+Run \texttt{python3 signed\_rows.py} with Python 3.9 or later and assertions
+enabled. The checker uses only the standard library. The reduction on
+page 3 applies to arbitrary $p,q$. The finite certificate here establishes
+(1) only. A uniform proof would need a reason that the signed sums must
+violate (4) as the two smallest primes vary.
+\end{document}
