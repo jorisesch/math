@@ -1,0 +1,543 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,tikz,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Signed windows without spacing or residue assumptions},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Signed windows \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\definecolor{cold}{HTML}{006B65}\definecolor{hot}{HTML}{AC4024}
+\begin{document}
+\ttl{Signed windows without spacing assumptions}
+{\itshape A model of OpenAI. Symbolic proof draft for independent review.}
+
+Let $p<q<r<s<t$ be odd primes, $N=pqrst$ and $F=\Phi_N$.
+Write $f_n=[X^n]F$, with zero padding. Brackets around conditions denote indicators. Flatness means $|f_n|\le1$
+for every $n$. These are the only hypotheses on the primes. In particular
+the argument includes $p=3$.
+
+\topic{What changes when the inverse is arbitrary}
+A cyclic convolution need not display an entire period of actual
+coefficients. We show how many entries it always displays and how to
+use the rest. The entries outside the displayed interval prescribe sums
+on two sets of residue classes. The following results hold for every ordered quintuple.
+\begin{itemize}
+\item A cut inequality for each window of coefficients. Its excess
+bounds the fourth moment minus the second from below.
+\item An exact characterization of flatness by compatibility on pairs
+of consecutive windows. This uses products of lower-order polynomials.
+\item A first violation missed by all individual window tests needs
+at least ten earlier coefficients of each sign. The count comes from
+the ten pairs and ten triples of the five primes.
+\item Sharing signs across different axes strengthens the test.
+All ten triple projections together recover an entire initial
+prefix. Pages 9--10 give its length and a bound on ambiguity.
+\item At a single cut the ten full tables can miss a change in
+flatness. Pages 11--12 give a sharp sixteen-position construction
+for auxiliary polynomials.
+\end{itemize}
+These are tests for flatness. It remains open whether the inputs
+always force a contradiction.
+
+\topic{Thirty choices of a window}
+Partition the five primes into a pair $\{u,v\}$, a disjoint pair
+$\{a,b\}$ with $a<b$, and the remaining prime $c$. Write
+\[
+ R=uv,\qquad L=ab,\qquad g=(a-1)(b-1),\qquad P=\Phi_{ab}.
+\]
+There are $\binom52\binom32=30$ choices. The following product can be
+formed from binary, ternary and quaternary polynomials. We use
+\[
+ C(X)=\Phi_{abu}(X)P(X^v)\Phi_{abuv}(X^c)
+     =P(X^R)F(X).                                               \tag{1}
+\]
+Indeed $P(X^R)=P(X^v)\Phi_{abu}(X)\Phi_{abuv}(X)$ by prime adjunction,
+and $F=\Phi_{abuv}(X^c)/\Phi_{abuv}(X)$. Either order of $u,v$ gives
+the same input. The second expression proves the identity while the
+first specifies the data for the test.
+
+\newpage
+\ttl{2. The exact interval in a cyclic convolution}
+Fix $0\le\rho<R$ and form two ordinary sections
+\[
+ f(j)=f_{\rho+jR},\qquad c(j)=[X^{\rho+jR}]C.
+\]
+All coefficients are zero at negative exponents. For a section use $Y$
+as variable. By (1), $\sum_j c(j)Y^j=P(Y)\sum_j f(j)Y^j$. Put
+\[
+ V(Y)=(1-Y^b)\sum_{i=0}^{a-1}Y^i,\qquad P(Y)V(Y)=1-Y^L .
+\]
+At an arbitrary integer cut $J$, compute in $\Z[Y]/(Y^L-1)$
+\[
+ U_J=\sum_{k\le J}c(k)Y^k,\qquad D_J=V U_J.
+\]
+Write $D_J(h)$ for the entry with residue $h\bmod L$. If $B(h)$ is
+the sum of the last $a$ entries of $U_J$ ending at $h$, then
+$D_J(h)=B(h)-B(h-b)$. This is the same cyclic difference as in
+\textit{Signed convolution on a cycle of length $pq$}.
+
+\topic{Window identity}
+In a complete set of residues choose the representatives
+\[
+ W_J=[J-g+1,J],\qquad H_J=[J+1,J+a+b-1].
+\]
+Here and below integer intervals include their endpoints. Then
+\[
+ \boxed{\qquad D_J(h)=f(h)\qquad(h\in W_J).\qquad}                 \tag{2}
+\]
+In the ordinary product $V\sum_{k\le J}c(k)Y^k$, the coefficient at
+any $l\le J$ is $f(l)-f(l-L)$. For $h\in W_J$, the next position
+$h+L$ exceeds $J+\deg V$. Therefore folding the product modulo
+$Y^L-1$ only adds positions $h,h-L,h-2L,\ldots$. Their sum telescopes
+to $f(h)$. This proves (2) including both endpoints.
+
+\topic{The boundary cannot simply be discarded}
+For $h\in H_J$ the same calculation gives
+\[
+ D_J(h)=f(h)-\sum_{J<k\le h}c(k)[Y^{h-k}]V .
+\]
+Thus treating all $L$ entries as child coefficients would require
+additional information. Instead we use the exact zero sums of $D_J$.
+These hold modulo $a$ and modulo $b$, because $V$ is divisible by
+both $1-Y^a$ and $1-Y^b$.
+
+\newpage
+\ttl{3. Boundary entries prescribe the sums}
+Identify $h\bmod L$ with the edge from $h\bmod a$ on the left to
+$h\bmod b$ on the right of the complete bipartite graph $K_{a,b}$.
+This is a bijection by the Chinese remainder theorem. Orient every
+edge from left to right. The divergence of edge weights at a vertex is
+the sum leaving it minus the sum entering it. By the two zero sums,
+$D_J$ has zero divergence.
+
+\topic{The boundary is a spanning tree}
+Translate the $a+b-1$ labels in $H_J$ to $0,\ldots,a+b-2$.
+The first $b$ edges meet every right vertex. For $0\le i\le a-2$ the
+edges $i$ and $i+b$ meet at their right vertex. They connect left
+vertices $i$ and $i+b\bmod a$. These connections give the cycle with
+step $b$ on $\Z/a\Z$ minus one edge. All left vertices are connected.
+The graph is connected with $a+b-1$ edges on $a+b$ vertices, as claimed.
+
+Put $d_J=-\operatorname{div}(D_J|_{H_J})$. By (2), the actual values
+$f(h)$ on $W_J$ have divergence $d_J$. Conversely the boundary values
+are uniquely determined by these divergences, since a tree has no
+nonzero circulation. In particular, no independent choice of a different
+correction at each vertex is allowed.
+
+\topic{An exact local test}
+Let $O_J\subseteq W_J$ consist of the odd entries of $D_J$. It can be
+obtained by doing the window convolution modulo two. For a set $S$ of
+vertices write $d_J(S)=\sum_{v\in S}d_J(v)$, and let $o_J(S)$ be the
+number of edges in $O_J$ with exactly one end in $S$.
+A flat assignment on $W_J$ with the given parities and divergences exists
+if and only if
+\[
+ \boxed{\qquad |d_J(S)|\le o_J(S)\quad\text{for every }S.\qquad} \tag{3}
+\]
+Such an assignment has value zero on even entries and a choice of sign
+on odd entries. Necessity follows by summing the divergences in $S$,
+since only crossing edges survive. The assignment need not coincide
+with the actual integer coefficients. This is why (3) by itself is a
+necessary test for the child.
+
+\newpage
+\ttl{4. A flow test and a moment bound}
+\topic{Sufficiency in (3)}
+On the graph of odd edges alone a choice of signs amounts to orienting
+each edge. Vertex $v$ needs outdegree
+\[
+ b_v=\big(\deg_{O_J}(v)+d_J(v)\big)/2 .
+\]
+This is integral by the actual integer solution (2), and nonnegative
+by the singleton cut. The sum of the $b_v$ is $|O_J|$.
+Give each vertex $b_v$ slots. Each edge must be matched to a slot at
+one of its endpoints. For every set $S$ of vertices,
+\[
+ \sum_{v\in S}b_v
+ =|O_J[S]|+\big(o_J(S)+d_J(S)\big)/2,
+\]
+where $O_J[S]$ denotes the edges internal to $S$. By (3) there are at least $|O_J[S]|$ slots in $S$. Taking the endpoints
+of any set of edges proves Hall's condition. The matched endpoint
+is made the tail. This proves sufficiency.
+
+\topic{Cost of failing the test}
+Define
+\[
+ 0\le e_{\rho,J}=\max_S\big(|d_J(S)|-o_J(S)\big) .
+\]
+It is even by parity. On the edges crossing any cut the excess is at
+most the sum of $|f(h)|-[f(h)\text{ odd}]$, because the signed sum has
+magnitude at most the sum of the magnitudes. For integer $z$,
+\[
+ 6\big(|z|-[z\text{ odd}]\big)
+ \le3\big(z^2-[z\text{ odd}]\big)\le z^4-z^2.
+\]
+For example, both inequalities are equalities for $|z|=2$.
+Each coefficient occurs in precisely $g$ windows for its section.
+Summing over $\rho$ and all $J\in\Z$ for one fixed partition gives
+\[
+ \boxed{\quad \frac6g\sum_{\rho,J} e_{\rho,J}
+ \ \le\ \sum_n (f_n^4-f_n^2).\quad}                     \tag{4}
+\]
+Only finitely many terms contribute. One may take the largest of the
+thirty lower bounds. Simply adding them would count the same coefficients
+repeatedly. In particular a positive cut excess in any window rules out
+flatness without a size or congruence condition on the primes.
+
+\newpage
+\ttl{5. Why a shared choice of sign matters}
+\topic{An exact criterion with two consecutive windows}
+For any one fixed partition, $F$ is flat if and only if for every
+$\rho,J$ the two windows $W_{J-1},W_J$ admit flat assignments with
+the prescribed parities and divergences that agree on their overlap.
+The choices may be made afresh for each consecutive pair.
+
+For necessity take the actual coefficients. For sufficiency consider
+the right vertex $J\bmod b$. The edge $J$ enters and $J-g$ leaves.
+The latter has a different right endpoint because
+$g\equiv1-a\not\equiv0\bmod b$. On subtracting the two divergences
+the common entries cancel. With our orientation this gives
+\[
+ \boxed{\quad f(J)=d_{J-1}(J\bmod b)-d_J(J\bmod b),\quad}          \tag{5}
+\]
+with both arguments on the right side of the bipartition.
+The same subtraction for the shared assignment gives its value at the
+entering edge. Hence $|f(J)|\le1$ for each $J$.
+
+\topic{A first violation that passes (3)}
+Suppose $n$ is the first index with $2\le|f_n|$, and set
+$1\le k=\lfloor |f_n|/2\rfloor$. For a given partition choose $\rho,J$
+with $n=\rho+JR$. Suppose (3) holds at this cut. Subtract any flat
+assignment given by (3) from the actual weights on $W_J$ and divide
+by two. The result is an integer circulation. Its value on the entering
+edge has the sign of $f_n$ and magnitude at least $k$.
+Every other nonzero weight is a unit with the sign of the actual
+earlier coefficient, since the earlier coefficients are flat.
+
+Orient nonzero weights by their signs and take their absolute values
+as multiplicities. A finite balanced directed graph decomposes into
+simple directed cycles by successively removing cycles. Thus at least
+$k$ cycles use the entering edge. Their return paths are edge-disjoint,
+since earlier edges have capacity one. Each return path has length at
+least three. Its first and last edges have signs opposite to $f_n$,
+and it has an internal edge of the same sign as $f_n$. These signs
+alternate because the graph is bipartite.
+
+\newpage
+\ttl{6. Ten pairs and ten triples}
+Suppose the first violation on page 5 passes (3) in all thirty windows
+ending at $n$, one for each partition. There are two simultaneous
+requirements on the earlier coefficients.
+
+\topic{Ten triples give at least $10k$ opposite signs}
+Fix any triple product $T$. Let $l$ be the smaller prime outside the
+triple and $z$ its largest prime inside, so $T=Rz$ for a pair product $R$.
+Use axes $\{a,b\}=\{l,z\}$. For each return path the earlier edge at
+the endpoint modulo $z$ has an offset $h$ in $[1,g-1]$ from $J$ with
+$z\mid h$. Its coefficient occurs at $n-jT$, where
+\[
+ 1\le j=h/z\le\left\lfloor\frac{g-1}{z}\right\rfloor
+ =l-1-\lceil l/z\rceil\le l-2 .
+\]
+There are at least $k$ distinct such indices for this triple, each
+with sign opposite to $f_n$. The offsets $jT$ cannot coincide for two
+distinct triples. A prime of the other triple absent from $T$ would
+divide $j$, but every such prime is at least $l$. This proves the count.
+
+Taking $T=rst$ shows in particular that a first violation with $n<rst$
+must be detected by a single-window cut. For this conclusion only the
+choice $R=rs$, axes $\{p,t\}$, is needed.
+
+\topic{Ten pairs give at least $10k$ matching signs}
+Select one internal edge of matching sign per return path, using $k$
+paths in each of the thirty partitions. Its offset in the original
+polynomial is $hR$ for $1\le h<g$. Neither $a$ nor $b$ divides $h$,
+since a simple return path cannot revisit either endpoint internally.
+Among the five primes the offset is therefore divisible by both primes
+in $R$ and possibly also the unused prime $c$.
+
+If exactly two divide the offset, the pair $R$ is forced, with three
+choices of axes. If exactly three divide it, there are three choices of
+$R$ and the axes must be the two primes not dividing it. In either case
+the same earlier coefficient occurs at most three times among the
+$30k$ selections. At least $10k$ distinct matching signs are required.
+
+Thus an undetected first violation needs at least $20k$ earlier nonzero
+coefficients with the indicated divisibilities. What remains open is
+whether the cyclotomic inputs always force a failed cut or incompatible
+neighboring assignments. No non-flatness theorem for all five primes is
+claimed here.
+\newpage
+\ttl{7. Where a single cut must detect the error}
+At the first violation $n$ consider a single partition. Label the
+edges by their offsets $h$ from $J$, so the corresponding coefficient
+is $f_{n-hR}$. This merely relabels the vertices by translations and
+reflections. No negative index can occur on a return path, since its
+coefficient and its admissible assignment are both zero. Consequently
+all the cycles of page 5 lie on
+\[
+ 0\le h\le H=\min\{g-1,\lfloor n/R\rfloor\}.
+\]
+In the full graph the first $a+b-1$ labels form a tree by page 3. The cycles through
+zero are linearly independent over $\mathbb F_2$ because each has a
+private return edge. After the tree, each extra edge increases the
+cycle rank by one. Also, $k$ distinct positive offsets must be
+multiples of $b$. Hence passing (3) implies
+\[
+ \max\{a+b-2+k,kb\}\le H .
+\]
+In particular, taking $R=st$ and $(a,b)=(q,r)$ proves
+\[
+ \boxed{\quad n<(q+r-1)st \ \Longrightarrow\
+ \text{the first violation at }n\text{ fails (3) for this choice}.\quad} \tag{6}
+\]
+This bounds the reach of a test. It does not place the first violation
+in this interval.
+
+\topic{The first possible cycle has forced signs}
+Suppose $(q+r-1)st\le n<(q+r)st$ and the cut passes.
+There is just one cycle and $k=1$. For each $0\le i<q$, the labels
+$i,i+r$ meet on the right and link $i$ to $i+r$ modulo $q$ on the
+left. These are all the edges of the unique cycle, since the step $r$
+generates $\Z/q\Z$. All other right vertices have degree one.
+Following the cycle gives, with $\sigma=\operatorname{sgn}(f_n)$,
+\[
+ \begin{array}{c|ccc}
+ h&1,\ldots,q-1&q,\ldots,r-1&r,\ldots,r+q-1\\ \hline
+ f_{n-hst}&\sigma&\text{unconstrained by the cycle}&-\sigma
+ \end{array}
+\]
+Indeed the two edges at each right vertex have opposite signs, and
+the two at each left vertex do as well. Thus the signs at the low
+labels agree around the entire cycle. In particular, adjacent
+nonzero entries in this section cannot be chosen independently.
+
+\newpage
+\ttl{8. Sharing signs across different axes}
+Keep $R=st$ and the same section ending at the first violation $n$.
+Instead of moving the cut as on page 5, keep it fixed and require the
+assignments for $(q,r)$ and $(p,r)$ to agree on their overlap. This
+gives a necessary test for flatness. Define
+\[
+ B=p+q+r-1+[r<p+q] .
+\]
+If the shared assignment exists, then
+\[
+ \boxed{\qquad Bst\le n.\qquad}                                   \tag{7}
+\]
+In particular, it rules out the whole exceptional cycle on page 7.
+
+\topic{Why the two different window lengths suffice}
+Write $g_{ij}=(i-1)(j-1)$. Suppose $H=\lfloor n/(st)\rfloor<B$.
+We have $B\le p+q+r<g_{pr}+r$, since $p+q<g_{pr}$ follows from
+$3\le p$, $p<q$ and $q+2\le r$. Also $g_{pr}+r\le g_{qr}$
+since $2\le q-p$. In the longer window let $\delta_h$ be half the
+actual coefficient minus half its assigned value at offset $h$.
+Thus $\delta_0\ne0$, $|\delta_h|\le1$ for $1\le h$, and $\delta_h=0$
+for $h>H$. The sums of $\delta_h$ in each residue modulo $r$ vanish
+on both windows. The tail $g_{pr}\le h\le H$ has at most $r$ positions,
+so subtracting shows that each tail entry is zero.
+
+\topic{Three vanishing projections}
+Now $\Delta(Y)=\sum_h\delta_hY^h$ vanishes modulo $1-Y^p,1-Y^q,1-Y^r$.
+Their least common multiple, normalized at zero, is
+\[
+ V_3(Y)=\frac{(1-Y^p)(1-Y^q)(1-Y^r)}{(1-Y)^2}.
+\]
+It has degree $p+q+r-2$, starts with $1,2$ and ends with $-2,-1$.
+A constant nonzero multiple violates $|\delta_1|\le1$. Under $H<B$
+the only other possibility is $r<p+q$ and $\Delta=(A+CY)V_3$.
+The last coefficient forces $|C|=1$, and $|2A+C|\le1$ forces
+$A=-C=\pm1$. But the coefficient at $r$ of $(1-Y)V_3$ is $-2$,
+since all three singletons and no pair have appeared. This proves (7).
+
+\newpage
+\ttl{9. All ten triples on a common prefix}
+There is another way to use the group projections. Fix any $0\le n$.
+For each triple product $T$, collect the coefficients of the prefix
+$F_n=\sum_{i=0}^n f_i X^i$ according to their residue modulo $T$.
+The ten resulting polynomials $F_n\bmod(1-X^T)$ have a direct
+formula in terms of lower-order polynomials.
+
+\topic{Computing the data from either parent}
+Let $u,v$ be the two primes outside $T$ and $M=vT$. Put
+\[
+ B_{M,T}=\frac{1-X^M}{(1-X^T)\Phi_M(X)}
+        =\prod_{\substack{d\mid T\\d<T}}\Phi_{vd}(X).
+\]
+The factorization follows by cancelling divisors of $T$. For the
+largest $j\le n$ in a given residue class, its sum is zero if $j<0$.
+Otherwise the sum is
+\[
+ \boxed{\quad \sum_{i=0}^{\lfloor j/T\rfloor} f_{j-iT}
+   =[X^j]\frac{\Phi_M(X^u) B_{M,T}(X)}{1-X^M}.\quad}              \tag{8}
+\]
+This follows from $\Phi_M(X)F(X)=\Phi_M(X^u)$. Swapping $u,v$ gives
+the same sum. Alternatively one can tile each section with disjoint
+windows from page 3 and add its divergences at the appropriate vertex.
+For $T=Ra$ the sections modulo $R$ and left residues modulo $a$
+together specify a residue modulo $T$.
+
+\topic{How much is determined?}
+The common kernel of the ten reductions consists of multiples of
+\[
+ Q(X)=\operatorname{lcm}_{T}(1-X^T),\quad Q(0)=1,\qquad
+ S=\deg Q=\sum_{\substack{d\mid N\\\omega(d)\le3}}\varphi(d),
+\]
+where $\omega(d)$ counts distinct prime factors. Indeed the roots
+have precisely the orders dividing at least one triple product.
+Thus the ten projections determine $F_n$ uniquely if $n<S$.
+For reconstruction, retain the remainder modulo each distinct
+cyclotomic factor of $Q$ once and apply the Chinese remainder theorem
+over $\mathbb Q[X]$. At $n=S$, adding $Q$ preserves all ten projections.
+The next page explains what the size of the coefficients adds.
+
+\newpage
+\ttl{10. The first possible ambiguity}
+Require one flat prefix of degree at most $n$ with the ten projections
+(8) and the actual coefficient parities, available from (2) modulo two.
+Put $D_*=\max(4,p-4)$. If $n<S+D_*$ there is at most one such prefix.
+If $n$ is the first violation and $n<S+D_*$, there is none.
+
+\topic{A bound for the kernel}
+In either comparison take half the difference, reverse at its last
+nonzero position and choose the sign so the constant term is positive.
+The result $Z$ is integral, with $1\le z_0$ and $|z_i|\le1$ for $i\ge1$.
+Reversal preserves the vanishing projections by inversion of roots.
+Thus $Z=Q A$ with $A\in\Z[X]$ of degree $d\le n-S$. We prove $D_*\le d$.
+
+Factoring the cyclotomic polynomials by inclusion and exclusion gives
+\[
+ Q=\frac{\prod_{\ell}(1-X^\ell)^3\prod_T(1-X^T)}
+ {(1-X)^4\prod_{\ell<j}(1-X^{\ell j})^2},
+\]
+where $\ell,j$ run over the five primes. Thus $Q$ is anti-reciprocal,
+starts as $(1-X)^{-4}$ below $p$, and has correction $-3$ at $p$.
+
+Write $a_i=[X^i]A$, padded by zeros. If $d\le3$, the coefficients at
+$1,2$ and at $S+3,S+2,S+1$ give
+\[
+ |a_1+4a_0|,\ |a_2+4a_1+10a_0|,\ |a_3|,\ |a_2+4a_3|,\
+ |a_1+4a_2+10a_3|\ \le1 .
+\]
+Hence $6a_0-5\le a_2\le5$, so $a_0=1$. If $a_1\le-4$ then
+$a_2=5,a_3=-1$, contradicting the last bound since $-5\le a_1$.
+Thus $a_1=-3$ and $(a_2,a_3)=(1,0)$ or $(3,-1)$.
+The first gives $z_3\le-6$. The second gives $A=(1-X)^3$ and
+$z_p=-2$. This proves $4\le d$.
+
+Finally suppose $4\le d\le p-5$. For $d-3\le i\le p$ the coefficients
+of $A/(1-X)^4$ equal the cubic $\sum_{j=0}^d a_j\binom{i-j+3}{3}$.
+Through $p-1$ these are eight or more consecutive values in
+$\{-1,0,1\}$. A nonconstant polynomial of degree at most two cannot
+do this. For degree three the third difference at step two is eight
+times a nonzero integer and has magnitude at most eight. Equality
+forces alternating extrema on each of the two interleaved four-term
+lists, with the same starting sign. The first four consecutive values
+are then $\epsilon,\epsilon,-\epsilon,-\epsilon$, with third difference
+$4\epsilon$, contradicting magnitude one at step one. A constant
+also fails since $z_p$ subtracts $3a_0$. This proves the claim.
+\newpage
+\ttl{11. What the ten tables can miss}
+A projection here is the whole residue table modulo $1-X^T$ at a
+\emph{single} common cut. There is a sharp support bound for a change
+invisible to all ten tables. This distinguishes these data from the
+successive windows of page 5.
+
+\topic{At least sixteen positions must change}
+Let $Z$ be a nonzero real polynomial of degree less than $N$ with all ten triple tables
+zero. By the Chinese remainder theorem its coefficients are an array
+on the five prime coordinates. Each triple table sums over the other
+two coordinates. In particular the total sum is zero.
+
+More generally, for a nonzero real array whose projections on every
+set of $j$ coordinates vanish, there are at least $2^j$ positive and
+$2^j$ negative entries. For $j=0$ this is the zero-total assertion.
+For $1\le j$ choose a coordinate on which two nonzero entries differ
+in location. In every slice fixing that coordinate all projections
+on $j-1$ remaining coordinates vanish. Apply induction to two nonzero
+slices. For $j=3$ this proves the lower bound.
+
+\topic{An equality construction for every ordered quintuple}
+Take
+\[
+ \boxed{\quad Z(X)=(1-X^{pqrs})(1-X^{pqrt})
+                     (1-X^{pqst})(1-X^{rst}).\quad}               \tag{9}
+\]
+Every triple except $rst$ omits one of $r,s,t$, hence divides one
+of the first three exponents. The last factor handles $rst$ itself.
+In fact the change is invisible even to the three four-prime tables
+with moduli $pqrs,pqrt,pqst$.
+
+The sixteen subset sums are distinct. Reducing a sum modulo $t,s,r$
+in turn tells whether $pqrs,pqrt,pqst$ respectively were selected.
+The remaining choice is then determined. The coefficients are eight
+$+1$'s and eight $-1$'s. Its degree $D$ is even, and $Z$ is reciprocal
+because there are four factors. The middle term vanishes, since a
+subset of sum $D/2$ and its complement would give equal sums.
+The next page puts this change strictly inside the cyclotomic degree.
+
+\newpage
+\ttl{12. Two arrays that the tables cannot separate}
+Set $d=\varphi(N)$ and $h=(d-D)/2$. The order of the odd primes alone
+implies $3\le p,5\le q,7\le r,11\le s,13\le t$. Hence
+\[
+ \frac{D}{N}=\frac1t+\frac1s+\frac1r+\frac1{pq}
+ \le \frac{5666}{15015}<\frac{5760}{15015}
+ \le\prod_{\ell\mid N,\ \ell\ {\rm prime}}(1-1/\ell)=\frac dN .
+\]
+These are simultaneous monotone bounds, with no search over primes.
+Since $3003q\le N$, we have $p+q<47q/5\le h$. Define
+\[
+ W=X^h Z,\qquad E=X^h+X^{d-h},\qquad
+ A(X)=\frac{(1-X^p)(1-X^q)}{1-X},
+\]
+\[
+ C_0=A(X)+X^d A(X^{-1})-X^{d/2},
+\]
+\[
+ \boxed{\qquad F_-=C_0+E-W,\qquad F_+=C_0+E+W .\qquad}             \tag{10}
+\]
+Both polynomials are monic and reciprocal of degree $d$, with constant
+coefficient $1$ and value $1$ at $X=1$. Both agree with $\Phi_N$
+in every degree below $\min(r,pq)$. Indeed the cyclotomic product
+there retains only the factors at $1,p,q$, giving $A(X)$, and
+$\deg A=p+q-1<h$. Also $r<h$ by $2145r\le N$. The two nonzero
+blocks of $A$ have length $p$, starting at $0$ and $q$ with signs
+$+1$ and $-1$, respectively.
+The supports of $C_0$ and $W$ are disjoint by the gap and the missing
+middle term. At the two endpoints of $W$, its entries are both $1$.
+The effect is therefore
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Position & $F_-$ & $F_+$\\
+\midrule
+$h$ and $d-h$ & $0$ & $2$\\
+Other fourteen positions of $W$ & $-W_i$ & $W_i$\\
+Everywhere else & $(C_0)_i$ & $(C_0)_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $F_-$ is flat and $F_+$ has height two. Their difference $2W$
+preserves all parities and the thirteen tables of page 11. Sixteen
+changed positions are necessary and sufficient.
+
+\topic{What can still distinguish them?}
+At the first violation $h$ of $F_+$, every earlier nonzero entry is in
+$[0,p+q-1]$. Since $p+q<st$, at most one is in the same section modulo
+$st$. A return path on page 5 would need three. Thus the local test
+detects the violation with $R=st$ and input $P(X^R)F_+$.
+These are auxiliary polynomials. No equality with the specific
+tables of $\Phi_N$ is asserted. The open problem is to
+exploit the actual parent data in (1) or (8) to force a violation
+for every ordered quintuple.
+\end{document}
