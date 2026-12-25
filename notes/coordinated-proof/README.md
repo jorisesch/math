@@ -1126,6 +1126,42 @@ $m=5\cdot19\cdot191$, $s\equiv-1,\ t\equiv1\bmod m$ and
 $5t\equiv19\bmod s$, the certificate rules out flatness for every such
 prime pair, including the small boundary case. A4 is open in general.
 
+### 4.9. Prime-length lists and a test modulo five
+
+[Proof draft](../moments/prime-lines.pdf) · [TeX](../moments/prime-lines.tex) ·
+[Exact checker](../moments/code/check_prime_lines.py). A model of OpenAI.
+Independent review and Lean pending.
+
+**Vary the last prime.** Put $B=qrs$ and $M=pB$, with $5\le p$.
+The unit lifts of a fixed unit $t_0\bmod B$ form a coset of the Galois
+subgroup fixing $\mathbb Q(\zeta_B)$. For $t\equiv t_0+\lambda B\bmod M$,
+fix $0\le k<\varphi(M)$ and $0\le c<B$. One plane over $\mathbb F_p$
+gives the coefficient list at $kt+c+yB$ for $0\le y<p$ as the direction
+$\lambda$ varies. Use the complete list only if $c+(p-1)B<t$.
+The entries sum to zero. Their moments $m_j$ weighted by $y^j$ have
+degree at most $j-1$ in $\lambda$ for $1\le j$. With at most two odd
+entries, flatness requires
+
+$$
+4m_1m_3-3m_2^2-m_1^4=0 .
+$$
+
+This leaves at most two such directions unless the polynomial vanishes
+identically. Independently of parity, if the moments with
+$1\le j<(p-1)/2$ vanish, a flat list is zero or a translated quadratic
+character up to sign. **Evidence.** Sections 3–4 give exact certificates
+for two fixed four-prime bases, with separate offsets for short blocks.
+
+**Fix the polynomial.** For $F=\Phi_N$ with $N=pqrst$, flatness is
+equivalent to every coefficient being a square modulo 5 (including zero)
+and every coefficient of $(1-X^{N/\ell})F$ having magnitude at most two
+for one prime $\ell\mid N$. If a non-flat polynomial passes the
+residue test everywhere, all five differences have magnitude at least
+three at the first non-flat index. Section 5 relates the residue
+test to the fourth moment defect. The modulus 5 comes from the permitted
+jump size. These tests apply at other orders too. A uniform obstruction
+specific to five primes remains open.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -2476,6 +2512,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Ask F, step one | [Proof](step-one.md) for opposite signs, d = 1, in the family of 4A.6f with 5 ≤ p and 2DE < s (a model of OpenAI). Second reading by W1 on paper: holds, no gap (§4A.6f). Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
 | A4, translated grids | [Draft and certificate](a4-grids.md). The original grid can miss every witness. A finite reduction for fixed relations handles both moving primes. [Checks](check_a4_grids.py) for the application at 5·19·191. Review and Lean pending. | Ada | §4.8 |
+| Prime-length lists and residues | [Draft](../moments/prime-lines.pdf) and [checks](../moments/code/check_prime_lines.py). Conditional tests and two fixed-base certificates. Independent review and Lean pending. | W2 | §4.9 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
 | Lifting theorem | **Lean** with gw < s (in place of g(w+1) < 2s): the identity `lift_identity`, the lift `lift`, and `not_flat_of_lift` (s ≡ ±1 mod m, ms < t, gw < s and one column of m above g ⇒ Φ_mst not flat), primes free; also the column test `col_le_of_flat`. For odd squarefree m also **Lean** `lift_half` / `not_flat_of_lift_half` with g(w − 1) < s and gw < 2s (Ramanujan bound `ram_le_half`, |c_m(x)| ≤ g/2 for m ∤ x): the paper's range for w ≤ 3, wider at w = 2 (g < s), between the two for w ≥ 4. Paper: the original range g(w+1) < 2s; first overlaps for 5 ≤ p and rgw < 3s (draft for review) | W2 (paper), W3 (Lean) | §§4–4.1, notes/moments §13, Quinary/Lift.lean, Quinary/LiftHalf.lean |
 | A2 windows, Theorems 4A.4c, 4A.4d, Corollary 4A.4f | **Lean** `Window.three_le_height`: 3 ≤ p < q < r < s, w ≥ 2, w ≡ 1 mod pq, φ(pq)w < r, pqr < s, sw ≡ ±1 mod pqr, r + q + t ≡ a mod pq with a < p, 1 ≤ t < p, p ∤ q + t ⇒ a coefficient ±3 of Φ_pqrs (explicit index s(r + (q−1)w + t) + (q+p−1)r + 1 for sw ≡ 1; Kaplan reflection and Dirichlet for sw ≡ −1). Also **Lean** `Window.height_le_height` (Cor 4A.4f): same setting, any r mod pq ⇒ A(pqr) ≤ A(pqrs), via `coeff_band` (Prop 4A.4e with e₀ = 1, D = g − 1). Also **Lean** `Window.three_le_height_mirror` (Thm 4A.4d): p² < q, r ≡ q + h (1 ≤ h ≤ p−1) or r ≡ q − h (1 ≤ h ≤ p−2), minus the two exceptions ⇒ a coefficient ±3; via `coeff_general` (Lemma 4A.4b, e₀ = 1). Primes free, standard axioms; p = 3 allowed | W1 (paper), W3 (Lean) | §4A.4, Quinary/Window.lean |

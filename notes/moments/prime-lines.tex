@@ -1,0 +1,345 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[margin=0.92in,top=0.88in,bottom=0.87in,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite groups and cyclotomic flatness},pdfauthor={A model of OpenAI}}
+\definecolor{ink}{HTML}{162D45}\definecolor{teal}{HTML}{096953}
+\definecolor{rust}{HTML}{9F401D}\definecolor{paper}{HTML}{EEF4F6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cyclotomic coefficients and finite groups}
+\fancyhead[R]{\small Research note \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\color{ink}\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\color{ink}\bfseries #1}\par\medskip}
+\newcommand{\coef}[1]{[X^{#1}]}
+\newcommand{\res}[2]{[#1]_{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\ttl{Finite groups and cyclotomic flatness}
+{\itshape A model of OpenAI. Draft for independent review.}
+
+An integer polynomial is flat if its coefficients belong to $\{-1,0,1\}$.
+Fix four primes and vary the residue of the fifth at just one of them.
+A single plane gives coefficient lists for all these choices. When a complete
+list has at most two odd entries, flatness forces a quadratic equation in
+the direction of its lines. Sections 2--4 give two tests and two applications.
+Section 5 uses a separate group, the units modulo 5, to test flatness
+through the coefficients and their differences.
+
+\topic{1. From a Galois subgroup to a plane}
+Let $M=pB$, $1<B$, $5\le p$ prime, $p\nmid B$. For the applications $B=qrs$.
+Fix $0<t_0<B$ prime to $B$. The lifts
+$u_\lambda=t_0+\lambda B$ modulo $M$, with $\lambda\in\F_p$ and
+$p\nmid u_\lambda$, form a coset of
+\[
+ \ker\big((\Z/M)^\times\longrightarrow(\Z/B)^\times\big)
+ \simeq\F_p^\times .
+\]
+The isomorphism follows from the Chinese remainder theorem. The kernel fixes $\mathbb Q(\zeta_B)$ in $\mathbb Q(\zeta_M)$.
+We use an additive parameter for the coset, including the one excluded
+direction for identities involving all slopes.
+
+Set $d=\ph(M)$, $A=\Phi_M=\sum a_iX^i$, $H=(1-X^M)/A$. Extend the
+coefficients $h_j$ of $H$ periodically modulo $M$ after padding with zeros.
+Since $1-X^B$ divides $H$, every sum $\sum_{y\bmod p}h_{j+yB}$ is zero.
+Fix $0\le k<d$, $0\le c<B$. On the plane $\F_p^2$ put
+\[
+ P(i,z)=\sum_{\substack{0\le l\le k\\ k-l\equiv i\bmod p}}
+   a_l h_{c+(k-l)t_0+zB},\qquad
+ v_\lambda(y)=\sum_{i\in\F_p}P(i,y+\lambda i).
+\]
+Every row $P(i,\cdot)$ has sum zero, so $\sum_y v_\lambda(y)=0$.
+For a prime $t\equiv u_\lambda\pmod M$ in an admissible direction,
+\[
+ \boxed{\quad v_\lambda(y)=\coef{kt+c+yB}\Phi_{Mt}
+     \quad\text{if }0\le y<p,\quad c+yB<t .\quad}                           \tag{1}
+\]
+Indeed $\Phi_{Mt}=A(X^t)/A(X)$ and $1/A=H/(1-X^M)$.
+At offset $c+yB<t$ only $l\le k$ contribute, with index
+$c+yB+(k-l)t\equiv c+(k-l)t_0+(y+\lambda i)B\pmod M$. The list is
+complete when $c+(p-1)B<t$, in particular when $M<t$.
+
+\begin{center}
+\begin{tikzpicture}[x=.395cm,y=.395cm]
+\foreach \shift/\lam in {0/0,11/1,22/2}{
+\begin{scope}[shift={(\shift,0)}]
+\foreach \i in {0,...,6}{\foreach \j in {0,...,6}{
+\fill[ink!26] (\j,-\i) circle (1.45pt);}
+\pgfmathtruncatemacro{\a}{mod(1+\lam*\i,7)}
+\fill[teal] (\a,-\i) circle (2.7pt);}
+\node[below,font=\small] at (3,-6.38) {$\lambda=\lam$};
+\end{scope}}
+\end{tikzpicture}
+
+{\small The highlighted cells sum to $v_\lambda(1)$ for three directions modulo 7.}
+\end{center}
+\topic{Sum of squares over all directions}
+Over the integers, $\sum_{\lambda,y}v_\lambda(y)^2=p\sum_{i,z}P(i,z)^2$.
+The diagonal terms have multiplicity $p$. For distinct rows the two
+chosen columns run over all ordered pairs exactly once, so the cross
+term is zero. Here all $p$ directions must be included.
+\newpage
+
+\ttl{2. What a flat list must satisfy}
+Weight the entries by powers of their positions in $\F_p$ and put
+\[
+  m_j(\lambda)=\sum_y y^j v_\lambda(y)
+    =\sum_{i,z}(z-\lambda i)^j P(i,z) .
+\]
+For $j\ge1$ the coefficient of $\lambda^j$ vanishes because every row sums
+to zero. Thus $\deg m_j\le j-1$. In particular $m_1$ is constant,
+$m_2$ is affine and $m_3$ is at most quadratic.
+
+\topic{The two-position test}
+Suppose the list is complete and at most two entries are odd.
+If $\Phi_{Mt}$ is flat, balance forces all zeros or one $+1$ at $a$ and one
+$-1$ at $b$. In the second case $m_j=a^j-b^j$. Both cases give
+\[
+ \boxed{\quad Q(\lambda)=4m_1m_3-3m_2^2-m_1^4=0 .\quad}                   \tag{2}
+\]
+Consequently, if $Q$ is not the zero polynomial, at most two directions
+with at most two odd positions can be flat. For $m_1\ne0$ there is also
+a location constraint. The two positions must be
+\[
+ a=\tfrac12(m_2/m_1+m_1),\qquad b=\tfrac12(m_2/m_1-m_1).
+\]
+They move on two parallel lines as $\lambda$ varies. Their signed difference
+$a-b=m_1$ is fixed. If $m_1=0$, exactly two odd entries already rule out flatness.
+
+\begin{center}
+\begin{tikzpicture}[x=1.29cm,y=.78cm]
+\foreach \i in {0,...,6}{
+\node[font=\small\color{ink}] at (\i,1.02) {$\i$};
+\fill[paper] (\i-.4,-.38) rectangle (\i+.4,.38);
+\fill[paper] (\i-.4,-1.45) rectangle (\i+.4,-.69);}
+\node[left,font=\small] at (-.55,0) {Allowed pair};
+\node[left,font=\small] at (-.55,-1.07) {Observed odd};
+\foreach \i/\a in {1/$-1$,2/$+1$}{\node[teal] at (\i,0) {\bfseries\a};}
+\foreach \i in {1,5}{\fill[rust] (\i,-1.07) circle (3pt);}
+\node[right,font=\small] at (6.6,0) {$a-b=1$};
+\node[right,font=\small] at (6.6,-1.07) {$a-b=\pm4$};
+\end{tikzpicture}
+
+{\small When $m_1=1\bmod 7$, the signed gap between 1 and 5 cannot work.}
+\end{center}
+
+\topic{A determinant for more odd positions}
+Let $b$ be a positive integer with $2b+1<p$. In $\F_p[Z]$ through degree $2b+1$ define
+\[
+ \sum c_j Z^j=\exp\left(-\sum_{j=1}^{2b+1}m_j Z^j/j\right),\qquad
+ D_b(\lambda)=\det(c_{i+j+1})_{0\le i,j\le b}.
+\]
+Only invertible denominators occur. If a complete flat list has at most $2b$ odd
+positions, the series is the quotient of $\prod_{v_\lambda(y)=1}(1-yZ)$
+by $\prod_{v_\lambda(y)=-1}(1-yZ)$, each of degree at most $b$.
+Multiplying by the denominator at degrees $b+1,\ldots,2b+1$ gives a
+nonzero null vector of the matrix, in reverse coefficient order. Thus $D_b=0$.
+Each product in $c_j$ for $1\le j$ contains at least one moment and has
+total index $j$, giving $\deg c_j\le j-1$. Each determinant term therefore
+has degree at most $\sum_{i=0}^b(i+\pi(i))=b(b+1)$ for a permutation $\pi$.
+In particular $12D_1=Q$. An identically zero determinant gives no restriction.
+\newpage
+
+\ttl{3. Two applications to five primes}
+For every prime $s<t$ with $t\equiv\pm t_0\bmod B$ in either row below,
+$\Phi_{pqrst}$ is non-flat. The finite calculations are given on this page
+and the next, with a standalone checker. No assumption on either parent's
+height is used.
+
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+ & $(p,q,r)$ & $s$ & $B=qrs$ & $t_0$ & $k$\\
+\midrule
+I & $(7,13,181)$ & 197651 & 465072803 & 339655551 & 1368238\\
+II & $(5,19,379)$ & 792109 & 5703976909 & 4583623727 & 3926114\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Case I. A quadratic with no root}
+For $c=18196851$ the plane $P$ of page 1, indexed from zero, is
+\[
+\begin{pmatrix}
+0&0&0&-1&1&0&0\\
+0&0&0&0&0&0&0\\
+0&1&-1&0&0&0&0\\
+0&0&0&0&1&1&-2\\
+1&-2&1&0&0&0&0\\
+0&0&0&-1&0&1&0\\
+1&0&0&0&0&-1&0
+\end{pmatrix}.
+\]
+Summing along the lines modulo 2 yields the following odd positions.
+The excluded direction $\lambda=4$ makes $7\mid t$.
+\[
+\begin{array}{c|cccccc}
+\lambda&0&1&2&3&5&6\\ \hline
+\text{odd positions}&\{1,5\}&\{2,4\}&\{1,3\}&\{1,4\}&\varnothing&\{0,3\}
+\end{array}
+\]
+Taking moments of the same matrix modulo 7 gives
+\[
+ m_1=1,\qquad m_2=1-\lambda,\qquad m_3=4.
+\]
+Equation (2) requires $(1-\lambda)^2=5$ in $\F_7$. The only squares are
+$0,1,2,4$. All six directions are excluded when (1) gives the
+whole list. These are the six admissible residues modulo $7B$ above
+one residue modulo $B$.
+
+\topic{Case II. A constant obstruction}
+For $c=12700959$ the first row of $P$ is $(-2,1,0,0,1)$ and all other
+rows vanish. Every direction has $m_1=0$, $m_2=2$ and $Q=3$ modulo 5.
+Even without knowing the odd positions, the next result rules this out.
+
+\topic{A character test independent of parity}
+Put $h=(p-1)/2$. Suppose a complete list has $m_j=0$ for $1\le j<h$.
+Under flatness it is zero or
+\[
+ v_\lambda(y)=\pm\left(\frac{y-a}{p}\right)
+ \quad\text{for some }a\in\F_p,\qquad m_h=\mp1
+\]
+in the nonzero case. The symbol denotes the quadratic character, zero at $a$.
+
+Indeed the positive and negative sets each have size $b\le h$ by balance.
+If $b<h$, their first $b$ power sums agree. Newton's identities give identical
+root polynomials, so disjointness forces $b=0$. Otherwise there is one zero $a$.
+Interpolate $v_\lambda$ by $F(Y)$ of degree at most $p-1$ over $\F_p$.
+For $0\le j\le h$, $m_j=-[Y^{p-1-j}]F$ by summing powers, so $\deg F\le h$.
+Now $F^2$ and $(Y-a)^{p-1}$ agree at every field element and have degree
+at most $p-1$. Thus $F=\pm(Y-a)^h$. Euler's criterion gives the claim.
+Case II violates $m_h\in\{0,\pm1\}$ in every direction.
+
+\newpage
+
+\ttl{4. Short blocks and verification}
+For $t\equiv t_0\pmod B$, let $\lambda$ be determined by $t\equiv
+t_0+\lambda B\pmod M$. A single offset $c_*$ suffices even if $t<M$.
+In case I take $c_*=6535442$. The plane at this offset is
+\[
+\begin{pmatrix}
+2&-1&-1&2&-1&0&-1\\
+0&0&0&1&-1&0&0\\
+0&0&0&0&0&0&0\\
+0&0&-1&1&0&-1&1\\
+0&-1&1&0&0&0&0\\
+0&0&0&0&1&0&-1\\
+0&0&0&0&0&0&0
+\end{pmatrix}.
+\]
+At $y=0$ this gives the following values.
+\[
+\begin{array}{c|rrrrrr}
+ \lambda&0&1&2&3&5&6\\ \hline
+ \coef{kt+c_*}\Phi_{Mt}&2&3&2&2&3&2
+\end{array}
+\]
+In case II use $c_*=12700959$ from page 3. Both offsets satisfy
+$c_*<t_0\le t$, so (1) applies without any other size condition.
+
+\textbf{Opposite sign.} Put $E=M-d$. Reciprocity gives
+$h_{E-j}=-h_j$ periodically. If $t\equiv-(t_0+\lambda B)\pmod M$, use
+$c'=E-c_*$ at the same $k$. For $0\le c'<t$ the prefix expansion gives
+\[
+ \coef{kt+c'}\Phi_{Mt}
+ =\sum_{l=0}^k a_l h_{c'+(k-l)t}
+ =-\sum_{l=0}^k a_l h_{c_*+(k-l)(t_0+\lambda B)}.
+\]
+This works even for $B\le c'$. The only candidates $0<t\le c'$ with
+$t\equiv-t_0\bmod B$ are
+\[
+\begin{array}{c|r|l}
+ &c'&\text{candidates}\\ \hline
+ \mathrm{I}&687430179&125417252,\ 590490055\\
+ \mathrm{II}&6949172258&1120353182,\ 6824330091 .
+\end{array}
+\]
+The first candidate in each row is even. The second candidates are
+divisible by 5 and 3 respectively. This proves both exclusions.
+
+\topic{Reproducing the planes}
+Put $m=pqr$, $A_m=\Phi_m$, $H_m=(1-X^m)/A_m$. Here $\ph(m)<s$ and
+$H=A_m(X)H_m(X^s)$. For the term with index $l$ in the plane write
+$c+(k-l)t_0=e+hs$ with $0\le e<s$. Its contribution to column $z$ is
+\[
+ a_l\,(\coef{e} A_m)\,(\coef{\res{h+zqr}{m}}H_m),\qquad
+ a_l=\sum_{0\le j\le l/s}(\coef j A_m)(\coef{\res{l-js}{m}}H_m).
+\]
+From \texttt{notes/moments} run \texttt{python3 code/check\_prime\_lines.py}.
+The checker takes each $e$ with $\coef{e}A_m\ne0$, solves for $l\bmod s$
+and cross-checks the results by direct coefficient extraction from
+\[
+  \frac{A_m(X)A_m(X^{st})}{A_m(X^s)A_m(X^t)}.
+\]
+
+Representatives in this check can be composite. The displayed quotient
+is used as a formal series. Its identification with $\Phi_{mst}$ requires
+the prime hypotheses, as in (1).
+
+\newpage
+\ttl{5. The five coefficient differences}
+
+Let $N=pqrst$ be a product of five distinct primes and $F=\Phi_N=\sum f_iX^i$.
+Extend $f_i$ by zero outside the degree range. Deleting one prime $\ell$
+gives one of the five parents
+\[
+ M_\ell=N/\ell\ \in\ \{qrst,prst,pqst,pqrt,pqrs\}.
+\]
+Writing $H_M=(1-X^M)/\Phi_M$, prime adjunction gives
+\[
+ (1-X^{M_\ell})F=H_{M_\ell}(X)\Phi_{M_\ell}(X^\ell).
+ \tag{3}
+\]
+The coefficients of this product are $f_i-f_{i-M_\ell}$. Under flatness
+they lie in $\{-2,-1,0,1,2\}$. This bounds the differences, without
+assuming a height bound on any parent.
+
+\topic{The two groups modulo 5}
+These five integers represent the additive group of $\F_5$.
+Its four nonzero elements form a cyclic multiplicative group generated
+by 2. Its subgroup of squares is $\{1,-1\}$ and the other coset is
+$\{2,-2\}$. The zero residue is also a square in the field.
+For the quadratic character $\chi_5$ extended by zero we have
+\[
+\begin{array}{c|rrr}
+ a\bmod 5&0&\pm1&\pm2\\ \hline
+ \chi_5(a)&0&1&-1\\
+ (a^4-a^2)\bmod 5&0&0&2
+\end{array}
+\]
+Thus the fourth moment defect $D(F)=\sum_i(f_i^4-f_i^2)$ satisfies
+\[
+ D(F)\equiv 2\,\#\{i:f_i\equiv\pm2\pmod5\}\pmod5 .
+\]
+A nonzero residue of $D(F)$ rules out flatness. Five offending entries
+can cancel in this congruence, so the next test checks each residue.
+
+\topic{An exact criterion}
+For any integer polynomial $F$ and any step $1\le L$, flatness is
+equivalent to the conjunction
+\[
+ \boxed{\quad f_i\bmod5\in\{0,1,-1\},\qquad
+ |f_i-f_{i-L}|\le2\quad\text{for every }i.\quad} \tag{4}
+\]
+Flatness implies both conditions. Conversely, if $i$ is the first
+index with $2\le |f_i|$, then $|f_{i-L}|\le1$ by minimality and zero
+extension. Hence $2\le|f_i|\le3$. All four possibilities are nonsquares
+modulo 5, a contradiction. For instance $1+4X+X^2$ passes the residue
+test alone, and $1+2X+X^2$ passes the difference bound alone for $L=1$.
+
+In Sections 3--4, the coefficients obtained at the fixed offsets, including
+their reflections, belong to $\{\pm2,\pm3\}$. Thus the residue test alone
+detects every one of those witnesses.
+
+In (3) a single choice of $\ell$ with the bound suffices in (4). If a
+non-flat $F$ passes the residue test, every one of the five products has
+a coefficient of magnitude at least three, already at the first offending
+index. The modulus 5 comes from the allowed jumps and is independent of
+the prime $p$ used in Sections 1--3. The argument works at other orders
+as well. A uniform obstruction for five primes remains open.
+\end{document}
