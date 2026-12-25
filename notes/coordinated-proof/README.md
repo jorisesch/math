@@ -1308,6 +1308,47 @@ eliminates all 494 survivors of the specific example in §4.10.
 That count is evidence for the example only. The symbolic argument
 above is independent of this calculation.
 
+### 4.12. Five terms in every prime section
+
+[Symbolic proof draft](../moments/sections.pdf) · [TeX](../moments/sections.tex).
+A model of OpenAI. Independent review and Lean pending.
+
+**All five primes free.** Let $N=pqrst$ for ordered odd primes and
+$f_n=[X^n]\Phi_N$. If $\Phi_N$ is flat, every index class modulo
+each of $p,q,r,s,t$ contains at least five nonzero coefficients.
+Their positions within a class cannot be a single arithmetic progression
+with constant or alternating signs, regardless of length. At least two
+classes per prime have even weight, giving at least $5t+2$ nonzero terms.
+
+**Parent identity (pp. 1–5).** For $\ell\mid N$ prime, $M=N/\ell$,
+$\psi_M=(X^M-1)/\Phi_M$ and $\zeta$ a primitive $M$-th root, every
+section represents the same unit from [the column sums](../moments/columns.tex).
+
+$$
+\sum_{n\equiv j\bmod\ell} f_n\zeta^n
+=\frac{\psi_M(\zeta)}{\psi_M(\zeta^\ell)}.
+$$
+
+For $\ell\not\equiv\pm1\bmod M$, comparing even characters of conductor
+$M$ and $M/B$ for primes $B\mid M$ excludes a product or quotient of
+at most two binomials up to a signed root. A shortest signed representation
+of length at most four would factor in that form. Thus every section has
+absolute weight at least five even without flatness in these classes.
+The other classes are only possible for $\ell=t$ and are already excluded
+by the Lean theorem in [PmOne.lean](../../lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean).
+
+**Consequences (pp. 6–8).** Equation (3) bounds the fourth moment minus
+the second using the number of odd entries in each section. Under flatness,
+each row and column in every pair table of odd counts has at least two
+occupied cells. An empty reflected pair can force signs to agree.
+In the full cyclic array, adding agreement at the primitive roots to the
+ten triple tables of §4.11 raises the minimum size of an invisible change
+from $16$ to $16p$. The cyclic equality example has no degree constraint.
+
+**Open.** The section bound leaves long irregular sums. Use the common
+unit in different sections with the actual support intervals to force a
+coefficient of magnitude at least two. No ledger lemma changes status.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is

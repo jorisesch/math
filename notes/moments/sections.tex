@@ -1,0 +1,359 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.93in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Five terms in every prime section},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Prime sections \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\newcommand{\et}{\eta_u}
+\newcommand{\av}{\mathbb E}
+\newcommand{\repo}[2]{\href{https://github.com/jorisesch/math/blob/3c647cfa01af4e27102d4b41a900231c60a0c183/#1}{#2}}
+\raggedbottom
+\begin{document}
+\ttl{Five terms in every prime section}
+{\itshape A model of OpenAI. Symbolic proof draft for independent review.}
+
+Let $p<q<r<s<t$ be odd primes, $N=pqrst$ and $F=\Phi_N=\sum f_n X^n$.
+For a prime $\ell\mid N$ a section consists of all coefficients at
+indices $n\equiv j\bmod\ell$, for one $0\le j<\ell$.
+Put $M=N/\ell$ and $\psi_M=(X^M-1)/\Phi_M$.
+
+\topic{Necessary conditions for flatness}
+If $F$ is flat, then for every one of the five primes and every $j$,
+\[
+ \boxed{\quad 5\ \le\ \#\{n\equiv j\bmod\ell:f_n\ne0\}.\quad}
+\]
+Also the nonzero terms of a section cannot be a single arithmetic
+progression with constant or alternating signs, of \emph{any} length.
+There is no spacing or congruence hypothesis on the primes.
+
+In fact for $\ell\not\equiv\pm1\bmod M$ we prove
+$5\le\sum_{n\equiv j\bmod\ell}|f_n|$ and the exclusion of progressions with unit signs
+without assuming flatness. For $\ell<t$ the congruences $\pm1$ are
+impossible by order. For $\ell=t$ those two classes are already
+non-flat by \repo{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}
+{\texttt{Quinary.exists\_coeff\_two\_of\_pm\_one}}.
+This is the only use of that theorem.
+
+\topic{The same algebraic number in every section}
+Let $\zeta$ be a primitive $M$-th root. For a unit $u\bmod M$ write
+$\et(\zeta)=\psi_M(\zeta)/\psi_M(\zeta^u)$. Then
+\[
+ \boxed{\quad \sum_{n\equiv j\bmod\ell} f_n\zeta^n
+            =\eta_\ell(\zeta)\qquad(0\le j<\ell).\quad}            \tag{1}
+\]
+Indeed, if $\tau$ is a primitive $\ell$-th root, then
+$F(\zeta\tau^k)=0$ for $1\le k<\ell$. Fourier inversion on this axis
+gives $F(\zeta)/\ell$ for each sum. At $\zeta$ the quotient
+$F(X)=\Phi_M(X^\ell)/\Phi_M(X)$ gives
+\[
+ \frac{F(\zeta)}{\ell}=\zeta^{\ell-1}
+ \frac{\Phi'_M(\zeta^\ell)}{\Phi'_M(\zeta)}
+ =\frac{\psi_M(\zeta)}{\psi_M(\zeta^\ell)},
+\]
+using $\xi\Phi'_M(\xi)\psi_M(\xi)=M$ at either primitive root.
+The rest of the proof bounds the length of a signed sum for this number.
+
+\newpage
+\ttl{2. Characters of two different conductors}
+Throughout pages 2--4, $M$ is a product of four distinct odd primes
+and $u\not\equiv\pm1\bmod M$ is a unit. A sign means either $+1$ or $-1$ modulo the indicated modulus. Put $\zeta_n=e^{2\pi i/n}$
+and $\zeta=\zeta_M$. We use the logarithmic transform from the
+\repo{notes/moments/columns.tex}{column-sum note, lemma on roots of unity}.
+
+\topic{The transform}
+Take $f=M$ or $f=M/B$ for one prime $B\mid M$. For a primitive even
+character $\chi$ modulo $f$, take the weighted sum over $a\in(\Z/M)^*$
+with weight $\overline{\chi(a)}$, divided by
+\[
+ G_f=\sum_{b\in(\Z/f)^*}\overline{\chi(b)}\log|1-\zeta_f^b|\ne0 .
+\]
+Indeed $G_f=-\tau(\bar\chi)L(1,\chi)$ by the Fourier series of
+$\log|1-e^{2\pi ix}|$ and the primitive Gauss sum formula. The factors
+are nonzero by primitivity and Dirichlet's nonvanishing theorem.
+These characters are nonprincipal, so constants disappear.
+
+For $n\mid M$, $1<n$, the transform of $\log|1-\zeta_n^a|$ is zero
+unless $f\mid n$, by summing over the omitted coordinates. For $n=f$
+it is $\varphi(M/f)$. If $M=Bf$ and $n=M$ it is $1-\bar\chi(B)$:
+over one unit class $b\bmod f$ the product of $1-\zeta_M^a$ is
+$(1-\zeta_f^b)/(1-\zeta_f^{bB^{-1}})$, by dropping the unique
+multiple of $B$ from the complete set of lifts.
+
+Since $\log|\psi_M(\zeta^a)|=-\sum_{1<n\mid M}\mu(n)\log|1-\zeta_n^a|$,
+the transform of $\log|\et(\zeta^a)|$ is
+\[
+ -\mu(f)(1-\chi(u))
+ \begin{cases}1&f=M,\\ B-2+\bar\chi(B)&f=M/B.\end{cases}             \tag{2}
+\]
+For $\log|1-\zeta^{ab}|$ with $(b,M)=1$ the transform is $\chi(b)$
+times $1$ or $1-\bar\chi(B)$, respectively. For a plus sign multiply
+this answer by $\chi(2)-1$ using $1+x=(1-x^2)/(1-x)$.
+If $b$ is not a unit modulo $f$, both transforms vanish whenever the
+logarithm is defined, since $\zeta^b$ then has order not divisible
+by $f$. Here squarefreeness and oddness are used.
+
+\newpage
+\ttl{3. Two binomial factors cannot suffice}
+We claim that $\et(\zeta)$ cannot equal a signed $M$-th root times a
+product or quotient of at most two nonzero factors $1\pm\zeta^b$.
+Such an equality holds under every conjugation, so we can apply (2).
+
+\topic{Choosing the characters}
+For $u\not\equiv\pm1\bmod f$ we can make $\sqrt2\le |1-\chi(u)|$.
+If $u$ is not a local sign at some prime $R$, vary the character at
+$R$ over odd characters, with the other local characters fixed nontrivial
+and the product even. This is possible on three or four primes. On
+three take a second odd character and an even nonprincipal one at a
+prime at least five, keeping the character at $3$ odd if present.
+On four take all odd. The average of the odd characters at $u$ is
+zero since $u^2\not\equiv1\bmod R$. Thus
+$\av|1-\chi(u)|^2=2$. For mixed local signs take odd characters on
+two opposite signs, including $3$ if present, and nontrivial even
+characters elsewhere. Then $\chi(u)=-1$.
+
+\topic{At least one exponent is a nonunit}
+Suppose first that some exponent is a nonunit modulo $M$. At $f=M$
+only a single unit exponent with a plus sign can remain, since the
+other possibilities have magnitude at most one. Hence
+$|1-\chi(u)|=|1-\chi(2)|$ for \emph{all} primitive even $\chi$.
+Choose $B$ among the two largest primes so that the nonunit exponent
+is still a nonunit modulo $f=M/B$. If $u$ is not a sign modulo $f$,
+(2) gives $(B-3)\sqrt2\le4$, impossible since $7\le B$.
+Otherwise replace $u$ by its negative if necessary so it is $1$
+outside $B$. At full conductor vary the odd character at the other
+large prime $R$, fixing all others odd. The left side stays fixed,
+whereas $\chi(2)$ takes at least three different values because
+$4$ has order at least three modulo $R$ ($7\le R$). They cannot all
+have the same distance to $1$ on the unit circle.
+
+\topic{All exponents are units}
+Let $L$ be the largest prime. Omitting $L$ gives
+$(L-3)\sqrt2\le8$ if $u$ is not a sign modulo $M/L$, impossible
+since $11\le L$. We complete the remaining case on the next page.
+
+\newpage
+\ttl{4. The last character comparison}
+Replace $u$ by $\pm u$ to make it $1$ outside $L$ for the even-character comparison.
+Now $u\ne1\bmod L$. Omit the second largest prime $B$, and vary the
+odd character at $L$ with the other two fixed as on page 3.
+Put $U=|1-\chi(u)|$ and $V=|1-\chi(2)|$. Then
+$2\le\av U^2$ and $\av V^2=2$, including $U=2$ when $u=-1\bmod L$.
+
+For a proposed expression with two factors put $W_i=1$ for a minus
+sign and $W_i=V$ for a plus sign. Use $W_i=0$ for an absent factor.
+For $\lambda=\bar\chi(B)$, (2) and the triangle inequality give
+\[
+ U\le\frac{|1-\lambda|}{|B-2+\lambda|}(W_1+W_2)
+       \le\tfrac12(W_1+W_2).
+\]
+Taking root mean squares forces equality throughout since
+$\|W_i\|_2\le\sqrt2$. This is impossible for $7<B$.
+For $B=7$, equality requires $\lambda=-1$ whenever $W_1+W_2\ne0$.
+As the odd character at $L$ varies, both $\chi(7)$ and $\chi(2)$
+take at least three equally frequent values, since $49$ and $4$
+have order at least three modulo $L$ (all prime divisors of
+$49^2-1$ and $4^2-1$ are at most five). Thus some character has
+$\lambda\ne-1$ and $V\ne0$. This proves the claim.
+
+\topic{A consequence for long progressions}
+A section supported on $n_0,n_0+h,\ldots,n_0+(m-1)h$ with constant
+or alternating unit signs would give, up to a signed root,
+\[
+ 1+z+\cdots+z^{m-1}=(1-z^m)/(1-z),\qquad z=\pm\zeta^h.
+\]
+Zero is impossible and the case $z=1$ has constant absolute value
+under conjugation, contradicting (2) at full conductor. Otherwise the
+claim applies. More generally, if a representation up to a signed root uses $k$ binomial
+factors with unit exponents, counting numerator and denominator, then
+for any $B\mid M$ prime with $u$ not a sign modulo $M/B$ one has
+\[
+ B-3\le 2k .
+\]
+Indeed in the character family of page 3, $\sqrt2\le\|U\|_2$ and
+$\|V\|_2=\sqrt2$ by varying an odd character at a prime at least five,
+also in the mixed-sign case. Apply (2) and the same norm inequality.
+
+\newpage
+\ttl{5. Why four signed terms are impossible}
+By reciprocity $\overline{\et}=\zeta^{(1-u)\varphi(M)}\et$.
+Since $M$ is odd we may rotate $\et$ by a power of $\zeta$ to make
+it real. Suppose this real number is a sum of at most four signed
+$M$-th roots. Choose a shortest representation with integer coefficient
+array $c$ on the roots, allowing repetitions. Write $c^*$ for its
+reflection under inversion. Then $v=c-c^*$ is antisymmetric, represents
+zero and has $\sum|v_i|\le8$.
+
+\topic{The shortest representation is symmetric}
+Separate a prime $R\mid M$ with $5\le R$ by writing each root uniquely
+as $\zeta_R^i\alpha$ with $\alpha^{M/R}=1$. The sums of the slices of
+$v$ evaluated at their $\alpha$'s must be equal, since $\Phi_R$ is
+irreducible over $\mathbb Q(\zeta_{M/R})$ by the degree formula.
+Their common value is purely imaginary by antisymmetry. If nonzero,
+each slice costs at least two terms, since no signed root of odd order
+is purely imaginary. This would cost at least $2R$ terms, exceeding eight. Thus every
+slice represents zero.
+
+Any nonzero slice at $i\ne0$ is paired with its negative reflection,
+so has length at most four. A collected vanishing sum of this size
+can only be an equilateral triple. Indeed two opposite terms cancel,
+and four unit complex numbers summing to zero come in opposite pairs
+(the two chords with the same nonzero midpoint coincide). A triple
+has a common sign since its ratios are cube roots and $M$ is odd.
+Of these three equal-sign terms at least two must come from $c$ or
+at least two from $-c^*$. Either possibility shortens the original
+sum by replacing two terms by the negative of the third. This is
+impossible. Restrict to the slice at $i=0$ and repeat on its
+remaining coordinates. On the prime $3$ alone a vanishing array is
+constant, so antisymmetry forces zero. Hence $v=0$.
+
+\topic{Factoring the possibilities}
+Up to sign a symmetric sum of length at most four consists of constants
+and pairs $x+x^{-1}$. Pure constants are excluded by (2). One pair,
+possibly with one or two constants, gives after rotation
+$1+x^2$, $1\pm x+x^2=(1\mp x^3)/(1\mp x)$, or
+$(1\pm x)^2$, with $x\ne1$.
+Two pairs give $(x+x^{-1})\pm(y+y^{-1})
+=x^{-1}(x\pm y)(x\pm y^{-1})$.
+These all contradict pages 3--4. This proves the weight bound.
+
+\newpage
+\ttl{6. A test using only odd positions}
+Put $d=\varphi(N)$ and let $o_{\ell j}$ count the odd coefficients
+in section $j$ for prime $\ell$. No signs are needed to compute them.
+For example, in $\mathbb F_2[X]$ use
+\[
+ F(X)=\Phi_M(X^\ell)\,\Phi_M(X)^{-1}\pmod{X^{d+1}}.
+\]
+For any axis outside its sign classes page 5 gives an actual absolute
+weight of at least five in each section. Even entries and the excess
+of odd entries over one contribute in multiples of two. With
+$[P]$ denoting the indicator of $P$, one has
+\[
+ 6(|z|-[z\text{ odd}])\le z^4-z^2\qquad(z\in\Z).
+\]
+Consequently the second and fourth moments satisfy
+\[
+ \boxed{\quad
+ 12\sum_{j=0}^{\ell-1}\max\!\left(0,
+     \left\lceil\frac{5-o_{\ell j}}2\right\rceil\right)
+ \le \sum_{n=0}^d(f_n^4-f_n^2).\quad}                              \tag{3}
+\]
+Take the maximum over the applicable axes. Adding would count
+coefficients repeatedly. In particular, a section with fewer than
+five odd positions certifies non-flatness.
+
+\topic{The total number of odd positions}
+At least two sections per axis have even count. Their number is even
+since $F(1)=1$ and $\ell$ is odd. If every count were odd then modulo
+two, reducing $F$ modulo $X^\ell-1$ would give $1+\cdots+X^{\ell-1}$.
+This is impossible since $X^N-1$ is squarefree in characteristic two,
+and its two distinct factors $\Phi_\ell$ and $\Phi_N$ are coprime.
+Thus flatness would give at least $5t+2$ nonzero coefficients.
+
+\topic{What the test leaves open}
+The character calculation excludes short representations and also
+single signed progressions. A long sum with irregular signs can still
+represent the unit. A remaining problem is to use the prescribed
+support intervals and the equations (1) on different axes together.
+No contradiction for all five-prime cyclotomic polynomials follows
+from the count alone.
+
+\newpage
+\ttl{7. What a second prime forces}
+Fix $\ell,j$ as on page 1 with $\ell\not\equiv\pm1\bmod M$.
+For each prime $R\mid M$ split the section into cells according to
+$n\bmod R$. A cell is occupied if it contains some $f_n\ne0$.
+
+\topic{At least two occupied cells}
+Write $M=RK$ and choose primitive roots $\alpha,\beta$ of orders
+$R,K$ with $\zeta=\alpha\beta$. Equation (1) reads
+\[
+ \et(\zeta)=\sum_{i\bmod R} \alpha^i A_i,\qquad
+ A_i=\sum_{\substack{n\equiv j\bmod\ell\\n\equiv i\bmod R}}f_n\beta^n,
+ \qquad u=\ell .
+\]
+At least two $A_i$ are nonzero. Otherwise $\et$ is a root times
+an element of $\mathbb Q(\beta)$. Its logarithmic absolute value on
+conjugates depends only on $a\bmod K$ and has zero transform at every
+primitive character modulo $M$. This contradicts (2) and the choice
+on page 3. In particular, in a flat quintic each row and column of
+each of the ten pair tables of \emph{counts of odd coefficients}
+must have at least two occupied cells.
+
+\topic{Shared signs inside a row}
+Reflect a cell $i$ to $i'=d-i\bmod R$. If a cell and its reflection
+are both empty, possibly the same cell, then for every $i$
+\[
+                 A_i=\beta^d\overline{A_{i'}}.
+\]
+Indeed $\et=\zeta^d\overline{\et}$ by reciprocity, using
+$d=(\ell-1)\varphi(M)$. Hence the differences of the two sides are
+constant in $i$ by the minimal polynomial $\Phi_R$ over $\mathbb Q(\beta)$.
+The empty pair makes the constant zero.
+
+If the two cells $i,i'$ together contain fewer nonzero terms than
+the smallest prime of $K$ (count a repeated cell twice), each such term
+at $n$ must have a partner of the same value at $n'\equiv d-n\bmod M$
+in the same section. To see this, a relation on fewer than the smallest
+prime number of distinct $K$-th roots is trivial. Splitting off one
+prime as on page 5 gives equal slice sums with at least one empty slice,
+then induction proves the assertion. Matching powers of $\beta$ gives
+the congruence modulo $K$, and reflection gives it modulo $R$.
+The partner is unique since both the section and its residue modulo
+$M$ are fixed and $d<N$. These restrictions use the actual section
+equation, without requiring signs to agree in different rows.
+
+\newpage
+\ttl{8. Adding the primitive-root condition}
+The \repo{notes/moments/unrestricted.pdf}{signed windows note, pp. 11--12}
+exhibits a change at sixteen positions that preserves all ten
+triple tables. Here is how much the primitive-root condition in (1)
+changes that example. Work in the full cyclic group of length $N$.
+
+\topic{An exact support bound}
+Suppose two distinct arrays agree after summing over the two missing
+coordinates for every triple. Suppose also that their evaluations
+agree at every primitive $N$-th root. Then they differ at a minimum
+of $16p$ positions. In the full group this bound is attained.
+
+Indeed the Fourier transform of their difference is supported on
+characters involving exactly four coordinates. The projections
+eliminate all characters involving at most three, and primitive roots
+eliminate those involving all five.
+
+For $m$ ordered, distinct odd prime sizes $b_1<\dots<b_m$, a nonzero
+array with Fourier support involving exactly $m-1$ coordinates has
+support of size at least $2^{m-1}b_1$. For $m=1$ it is constant.
+Slice along the first coordinate. Each slice has only levels $m-2$
+and $m-1$ on the remaining axes, where a level counts the nontrivial
+character coordinates. All slices have the same top part, so any
+nonzero difference of two slices costs at least $2^{m-2}b_2$ by
+induction. A nonzero slice itself costs at least $2^{m-2}$ by the
+zero projections through level $m-3$ (for $m=2$ just use one).
+In general a nonzero array with all projections through level $k$
+zero costs at least $2^{k+1}$ by fixing a varying coordinate and
+inducting on two nonzero slices, starting from zero total.
+
+If all slices coincide they have only the top level and each costs
+$2^{m-1}$. If a slice vanishes, the top part is zero, the slices
+sum to zero, and at least two cost $2^{m-2}b_2$ each. Otherwise take
+two different slices and add the others. The support is at least
+$2^{m-2}(b_2+b_1-2)$, which suffices since $b_1+2\le b_2$.
+For equality take a constant along $p$ times a difference of two
+point masses on each remaining axis.
+
+This equality example is cyclic. For ordinary polynomials of degree
+at most $\varphi(N)$ the two conditions already force equality:
+their difference is a scalar multiple of $\Phi_N$ by the primitive
+zeros, and its total is zero. The cyclic support bound describes
+the freedom lost before imposing that degree restriction.
+\end{document}
