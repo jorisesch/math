@@ -1202,9 +1202,21 @@ is at least $1/m$ if $r>\varphi(pq)$ or if one of $x,y$ is $\pm1$ modulo
 one of $pq,pr,qr$. A separate support condition gives a weaker positive
 bound for arbitrary $x,y$, in particular when $4r>3p(q-1)+2$.
 
-**Open.** Force a nonzero intersection on one of the grids, or identify the
-remaining alignments and handle them with other coefficients. These tests
-do not settle Elder's conjecture.
+**The two grids alone are insufficient (pp. 12–13).** Put $w=[t^{-1}]_s$.
+For $s\equiv\pm1\bmod m$, $m\mid w$ and $qw+1<s$, the polynomial is
+non-flat for every $t\bmod m$. For $r>p+q$ equation (13) gives an
+explicit coefficient $+2$. For $r<p+q$ the coefficient at $r$ is $-2$.
+The proof uses the long zero interval of $H$ to discard the other terms.
+
+Both grids and their shifted coefficients vanish throughout the retained
+region when in addition $Dw/s+2\le\min(D,(q-p+1)r-(p-1)(q-1))$.
+For example, at $(7,13,181,263537,8685915967)$ both parents are flat
+and both grids vanish, yet the coefficient at $1175022030052853$ is $2$.
+The same construction works along infinite families.
+
+**Open.** Find other coefficients for the remaining alignments where
+neither grid detects non-flatness. The example refutes sufficiency of
+the grids and is consistent with Elder's conjecture.
 
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 

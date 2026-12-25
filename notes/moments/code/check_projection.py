@@ -368,9 +368,78 @@ def grids():
     assert grid_check((5, 7, 11), 5009, 14281, 0, [4], [11]) == [[(0, 2, 0)]]
 
 
+def outside_grids(P, s, t, expected_n, vanish=False):
+    """Test (12)-(14) independently of the formula for the two surviving terms."""
+    p, q, r = P
+    assert 5 <= p < q < r < s < t and all(prime(v) for v in (*P, s, t))
+    m, D = prod(P), prod(v - 1 for v in P)
+    E = m - D
+    w = pow(t, -1, s)
+    assert w % m == 0 and s % m in (1, m - 1) and q * w + 1 < s
+    a, h = phi(P, D), phi(P, m - 1, True)
+    if r < p + q:
+        assert expected_n == r and phi((*P, s, t), r)[r] == -2
+        return
+    b = p - 2 if q % p == p - 1 else p - 1
+    z = p + q - b
+    i, j = (E, z) if s % m == 1 else (0, E - z)
+    n = b + ((q - b) * w + i) * t + j * s
+    assert n == expected_n < s * t
+    hits = []
+    for e in range(D + 1):
+        I = (n - e) * w % s
+        J, rem = divmod(n - e - I * t, s)
+        assert not rem
+        weight = a[e] * h[I % m] * h[J % m]
+        if J >= 0 and weight:
+            hits.append((e, weight))
+    assert hits == [(b, 1), (q, 1)]
+    if vanish:
+        G = (q - p + 1) * r - (p - 1) * (q - 1)
+        assert D * w + 2 * s <= min(D, G) * s
+        for parity in (0, 1):
+            # No nonzero representative at all, even before prefix cancellation.
+            assert first_entries(a, h, s, t, parity) == ({}, {})
+        if s % m == t % m == 1:
+            # Check each four-prime parent by the complete cyclic prefix test.
+            prefix = [0] * m
+            support = [j for j, val in enumerate(h) if val]
+            for k, val in enumerate(a):
+                if val:
+                    for pos in support:
+                        idx = (k + pos) % m
+                        prefix[idx] += val * h[pos]
+                        assert abs(prefix[idx]) <= 1
+            assert not any(prefix)
+    print(
+        "Outside grids",
+        P,
+        s,
+        t,
+        "index:",
+        n,
+        "terms:",
+        hits,
+        "vanishing tested:",
+        vanish,
+    )
+
+
+def check_outside():
+    outside_grids((7, 13, 181), 263537, 8685915967, 1175022030052853, True)
+    outside_grids((7, 13, 181), 263537, 5007187, 677371203233, True)
+    outside_grids((7, 13, 181), 296477, 5040127, 665163938133, True)
+    outside_grids((5, 11, 109), 71941, 2086277, 91045991576, True)
+    outside_grids((7, 17, 71), 152081, 760423, 70933163794, True)
+    s = next_in_class(7 * 385 + 1, 1, 385)
+    t = next_in_class(s, pow(385, -1, s), s)
+    outside_grids((5, 7, 11), s, t, 11)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so that the exact checks are enabled.")
+    check_outside()
     grids()
     pair_sign_check((5, 11, 31))
     pair_sign_check((7, 13, 181))
