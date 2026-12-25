@@ -1162,6 +1162,50 @@ test to the fourth moment defect. The modulus 5 comes from the permitted
 jump size. These tests apply at other orders too. A uniform obstruction
 specific to five primes remains open.
 
+### 4.10. Reflection and two grids of coefficients
+
+[Proof draft](../moments/projection.pdf) · [TeX](../moments/projection.tex) ·
+[Exact checker](../moments/code/check_projection.py). A model of OpenAI.
+Independent review and Lean pending.
+
+**Fixed primes, without a spacing condition (pp. 9–11).** Let $5\le p<q<r<s<t$,
+$m=pqr$, $D=\varphi(m)$, $E=m-D$, and $f_n=[X^n]\Phi_{mst}$, zero for $n<0$.
+Fix $\epsilon=0$ or $1$, set $B_k=E+(\epsilon+2k)m$, and retain
+
+$
+n_{kl}=(D+B_k t+B_l s)/2<st,\qquad k,l\ge0 .
+$
+
+Reflection pairs the terms of the three-factor convolution. Two integer prefix
+sums $P_k,Q_l$ give $f_n=P_k+Q_l$ and
+
+$
+\max\{|f_n|,|f_{n-(B_l+D)s}|,|f_{n-(B_k+D)t}|\}=|P_k|+|Q_l|
+$
+
+at $n=n_{kl}$. Under flatness every rectangle of retained entries has identical
+rows or identical columns. A nonzero row sum $P_k$ and a nonzero column sum
+$Q_l$ cannot meet. Find their first nonzero values by processing at most one
+point per nonzero coefficient of $\Phi_m$ per grid. For $s>D,\ t>Es+D$,
+flatness also forces $P_k=0$ for $B_k\le s-m-1$.
+
+**Evidence.** For $(7,13,181,263537,955319)$ both four-prime parents are flat.
+At $\epsilon=1$, rows $3,4$ and columns $15,16$ give
+$\left(\begin{smallmatrix}0&-1\\-1&-2\end{smallmatrix}\right)$.
+The checker verifies the coefficient $-2$ at index $144569320604$ directly.
+No gap in the ordered support reaches $m$ here.
+
+**Varying the last primes (pp. 3–8).** Fix units $x,y\bmod m$. For primes
+$s\equiv x\bmod m$ tending to infinity, among the $s-1$ reduced classes
+of $t\bmod ms$ above $y$, the lower limiting fraction certified non-flat
+is at least $1/m$ if $r>\varphi(pq)$ or if one of $x,y$ is $\pm1$ modulo
+one of $pq,pr,qr$. A separate support condition gives a weaker positive
+bound for arbitrary $x,y$, in particular when $4r>3p(q-1)+2$.
+
+**Open.** Force a nonzero intersection on one of the grids, or identify the
+remaining alignments and handle them with other coefficients. These tests
+do not settle Elder's conjecture.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is

@@ -1,0 +1,583 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,tikz,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reflection and projection in a three-dimensional convolution},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Two terms of the same sign \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\ph}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\definecolor{cold}{HTML}{006B65}\definecolor{hot}{HTML}{AC4024}
+\begin{document}
+\ttl{When a zero hides a coefficient of two}
+{\itshape A model of OpenAI. Proof draft for independent review.}
+
+Let $5\le p<q<r<s<t$ be primes. Put $N=pq$, $m=Nr$, $g=\ph(N)$,
+$D=\ph(m)$, $E=m-D$, and write
+\[
+ F=\Phi_{mst},\quad A=\Phi_m=\sum_{e=0}^D a_e X^e,\quad H=(1-X^m)/A,
+ \quad h_i=\cf{[i]_m}H.
+\]
+Here $[i]_m$ is the least nonnegative residue. Flatness means all coefficients
+are in $\{-1,0,1\}$. Write $f_n=\cf nF$, with $f_n=0$ for $n<0$.
+Adjoining the two primes gives
+\[
+ F=\frac{A(X)A(X^{st})}{A(X^s)A(X^t)},\quad
+ \boxed{\quad f_n=\sum_{e+It+Js=n} a_e h_I h_J \quad (n<st).\quad} \tag{1}
+\]
+Here $0\le e\le D$ and $I,J\ge0$. Indeed $1/A=H/(1-X^m)$.
+Each coefficient in this range is the sum on a plane in three coordinates.
+
+\topic{The reflection test for fixed primes}
+Assume $s>D$. Order all integer points $(R,L)$ with $Rt-Ls\in\supp A$
+by increasing $R$. The list repeats with translation $(s,t)$.
+Choose a point labelled $e$ and its reflected label $D-e\ne e$ in the
+next $s-1$ steps of the $R$ coordinate. Their displacement is
+\[
+ d=[(D-2e)t^{-1}]_s,\qquad \ell=(dt-D+2e)/s.
+\]
+Use the unique $0\le i,j<m$ satisfying $2i+d\equiv 2j+\ell\equiv E\pmod m$.
+Put $n=e+(d+i)t+js$. Suppose $n<st$ and $h_i h_j\ne0$.
+If both adjacent $R$ gaps at the chosen point are at least $m$, then
+\[
+ \boxed{\quad f_n,\ f_{n-m(s+t)}\ \text{are even},\qquad
+ f_n-f_{n-m(s+t)}=-2a_e h_i h_j\ne0.\quad} \tag{2}
+\]
+Consequently at least one of these two coefficients has magnitude at least two.
+No further lower bound is required on the other gaps.
+
+\topic{A cancellation with two flat parents}
+Take $(p,q,r,s,t)=(7,13,181,8400211,1147666339)$. Both $\Phi_{ms}$ and
+$\Phi_{mt}$ have height one. For $e=4178$ the two sums in (2) are
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.57cm]
+\foreach \x/\v/\col in {0/-1/hot,1/+1/cold,2/+1/cold,3/-1/hot}{
+\node[draw=\col,fill=\col!6,minimum width=.78cm,minimum height=.51cm,text=\col] at (\x,1.25) {$\v$};}
+\foreach \x in {1,2}{
+\node[draw=cold,fill=cold!6,minimum width=.78cm,minimum height=.51cm,text=cold] at (\x,0) {$+1$};}
+\node[anchor=east] at (-.6,1.25) {$f_{4\,238\,309\,100\,373\,329}$};
+\node[anchor=east] at (-.6,0) {$f_{4\,219\,267\,528\,228\,279}$};
+\node[anchor=west] at (3.7,1.25) {$=0$};
+\node[anchor=west] at (3.7,0) {$=2$};
+\end{tikzpicture}
+\end{center}
+The proof uses the evenness of the interior sum. Without it the two
+values could be $-1$ and $+1$, both allowed by flatness. Pages 9--11 remove the gap hypothesis for a different test on two grids of coefficients.
+
+\newpage
+\ttl{2. Why the interior sum is even}
+Write the chosen point as the origin in relative coordinates. The points
+now have labels $b=e+ut-vs\in\supp A$ for integers $u,v$, with endpoints
+$(0,0)$ and $(d,\ell)$. The $v$ gap between successive points is at least
+the $u$ gap, since $D<s<t$ and $v$ is integral. By reciprocity of $A$,
+\[
+ (u,v)\longmapsto(d-u,\ell-v),\qquad b\longmapsto D-b
+\]
+reverses the ordered list. In particular the gap just after the second endpoint
+equals the gap just before the first, and the inside gaps agree as well.
+
+\topic{The outer coefficient}
+The indices in (1) are $I=d+i-u$ and $J=j+v$.
+Nonnegativity selects exactly the closed segment between the endpoints.
+Indeed the previous point has $v\le-m$ and the next after the segment has
+$u\ge d+m$. Reflection sends $I$ to $2i+d-I$ and $J$ to $2j+\ell-J$.
+The identities
+\[
+ a_{D-b}=a_b,\qquad h_{E-z}=-h_z
+\]
+follow from reciprocity and the definition of $H$, including its zero padding.
+Each reflected pair therefore has equal weight. Any fixed point has
+$2I\equiv E\pmod m$ and hence $h_I=0$. The sum is even, and the two
+ends each contribute $-a_e h_i h_j$ since $h_{i+d}=-h_i$ and $h_{j+\ell}=-h_j$.
+
+\topic{The inner coefficient}
+Reducing $n$ by $m(s+t)$ reduces both $I,J$ by $m$, leaving their weights
+unchanged wherever they remain nonnegative. This deletes the endpoints.
+Every strictly interior point satisfies $v\ge m$, $u\le d-m$, so all of
+them survive. The interior sum is even by the same reflection. This proves (2).
+In fact it suffices for the preceding gap at the chosen point to exceed
+$\max(i,j)$ and the following gap to be at least $m-\min(i,j)$.
+
+\topic{Checking the example}
+Here $m=16471$, $D=12960$, $d=3692911$, $\ell=504538475$, $i=52$, $j=2354$.
+The smaller adjacent gap at $e$ is $16731$, while the minimum gap anywhere
+is only $672$. The four nonzero terms in (1), in the order used on page 1, are
+\[
+\begin{array}{r r r r}
+\toprule b&I&J&a_b h_I h_J\\\midrule
+4178&3692963&2354&-1\\
+6893&2505965&162174191&1\\
+6067&1187050&342368992&1\\
+8782&52&504540829&-1\\\bottomrule
+\end{array}
+\]
+The companion script checks both coefficients independently. It checks the
+parents by summing all cyclic prefixes $\sum_{b\le k}a_b h_{z-b}$.
+Indeed $s,t\equiv1\bmod m$ and both exceed $m$, so for either prime $v$
+the coefficient of $X^{kv+j}$, $0\le j<v$, in $\Phi_{mv}=A(X^v)/A(X)$
+uses $z=j+k\bmod m$. Every residue occurs.
+\newpage
+\ttl{3. Prescribing both residues modulo the base}
+Now allow the last prime to vary. Project the support of $H$ onto the
+first two primes. We keep occupied positions even if their signs cancel.
+\[
+ T=\{i\bmod N:h_i\ne0\}\subseteq\Z/N\Z.
+\]
+
+\topic{Theorem}
+Suppose that $T-T$ contains every unit modulo $N$. Fix \emph{any} units
+$x,y$ modulo $m$. For each prime $s\equiv x\pmod m$ with
+$s>mD(2D+3)$, infinitely many primes $t>s$ with $t\equiv y\pmod m$
+give a coefficient of $\Phi_{mst}$ of magnitude at least two below degree $st$.
+If $A,H$ are flat, the magnitude constructed is exactly two.
+
+It suffices that $|T|>N/2$, since then any two translates intersect. In particular
+the theorem holds without computing $T$ whenever
+\[
+ \boxed{\qquad 4r>3p(q-1)+2.\qquad} \tag{3a}
+\]
+For fixed $s$, among the $s-1$ reduced classes modulo $ms$ above $y$, let
+$P_s$ denote the fraction certified non-flat. We obtain
+\[
+ \liminf_{s\to\infty,\ s\equiv x\ (m)}P_s
+ \ \ge\ \frac{1}{2mD(1+\lfloor\log_2 D\rfloor)}.
+\]
+The limit runs through primes. The construction selects $t\bmod s$.
+It leaves open whether \emph{every} choice of $t$ gives a non-flat polynomial.
+
+\topic{How the construction works}
+In (1), first find two equally signed points on the same plane modulo $m$.
+Then choose a lift on which exactly those two terms occur. The argument
+uses the zero sums along the three axes of the grid modulo $p,q,r$.
+It does not require the reflection test, or any prior bound on the heights
+of the four-prime parents.
+
+Pages 7--8 use reflection to raise the lower bound to $1/m$ when $r>g$
+or when one of $x,y$ is $\pm1$ modulo $pq$, $pr$ or $qr$. The latter case allows every $r>q$.
+
+{\small The starting point is the two-term lemma in \texttt{notes/quinary-not-flat/returns.tex}
+in \texttt{jorisesch/math}. Its arbitrary-residue construction uses $r>g$.
+The projection argument below allows overlapping blocks. The cut description
+on page 6 uses the coordinates of \texttt{cells.tex} in the same directory.}
+\newpage
+
+\ttl{4. Choosing the signs before choosing the primes}
+For each $u\bmod r$, let $H_u$ consist of the terms of $H$ with exponent
+congruent to $u\bmod r$. Work modulo $X^m-1$ and define
+\[
+ B_u(X)=A(X)H_u(X^x), \qquad B_u(z)=\cf{[z]_m}B_u(X),
+\]
+using the representative of degree below $m$ and a positive representative of $x$.
+
+\topic{Three zero sums}
+The array $h$ on the grid modulo $p,q,r$ sums to zero along every coordinate
+line. In fact $H$ vanishes at all nonprimitive $m$th roots, so its reduction
+modulo $X^{m/v}-1$ is zero for each $v=p,q,r$.
+Slicing at $u$ preserves the $p$ and $q$ line sums. Thus among $m$th roots,
+$H_u(X^x)$ can be nonzero only at orders $N,m$. Multiplying by $A$ removes
+order $m$. Consequently
+\[
+ B_u(z+N)=B_u(z),\qquad \sum_{u\bmod r} B_u(z)=0 .
+\]
+The first identity follows from $(X^N-1)B_u=0$ in the cyclic ring.
+The second follows from $A(X)H(X^x)=0$ there.
+
+The $p$ and $q$ line sums of the $N$-periodic array $B_u$ are zero as well,
+by its frequency support at order $N$. Also $B_0$ is nonzero. Indeed the
+exponents of $H_0$ are multiples of $r$ with distinct residues modulo $N$,
+and the constant term is one. Thus $H_0(X^x)$ is nonzero at some $N$th root,
+necessarily primitive, where $A$ does not vanish.
+
+\topic{Two positions, then two signs}
+Choose $z,z'$ in the support of $B_0$ differing in both coordinates modulo
+$p,q$. This is possible by starting at a nonzero entry and choosing a second
+entry in its row and a third in its column, then taking the latter two.
+Since $y$ is a unit, the hypothesis on $T-T$ gives $c,c'\in T$ with
+\[
+ W\equiv z+yc\equiv z'+yc'\pmod N.
+\]
+For $(c,z)$ select $i_+,i_-\equiv c\pmod N$ with $h_{i_+}>0>h_{i_-}$
+in $[0,m)$, and $u_+,u_-$ with $B_{u_+}(z)>0>B_{u_-}(z)$. Both
+choices follow from the zero sums along $r$. Do the same for $(c',z')$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=.54cm]
+\foreach \x/\y/\v/\col in {0/1/+/cold,1/1/-/hot,0/0/-/hot,1/0/+/cold}{
+\node[draw=\col,fill=\col!6,minimum width=1.24cm,minimum height=.50cm,text=\col] at (\x,\y) {$\mathbf{\v}$};}
+\node at (-.84,1) {$i_+$};\node at (-.84,0) {$i_-$};
+\node at (0,2.06) {$u_+$};\node at (1,2.06) {$u_-$};
+\node[anchor=west,align=left,text width=9.5cm] at (1.9,.8) {Each cell has sign $\operatorname{sgn}(h_i B_u(z))$ and value $yi+xu\bmod r$. At least one diagonal has two distinct values.};
+\end{tikzpicture}
+\end{center}
+Indeed equality on both diagonals would imply $2y(i_+-i_-)=0\bmod r$,
+impossible. Take a sign with two distinct values in the first grid, any cell
+of that sign in the second, and a first cell with different value. This yields
+$(i,u),(i',u')$ of matching sign with $yi+xu\ne yi'+xu'\bmod r$.
+\newpage
+
+\ttl{5. Lifting the two terms}
+Use any integer representative of $W$. By periodicity $B_u(W-yi)=B_u(z)$.
+Choose one summand of that sign in $B_u(W-yi)$, say $a_e h_j$ with
+$j\equiv u\bmod r$ and $0\le j<m$. Do likewise on the primed side. We have
+\[
+ e+yi+xj\equiv e'+yi'+xj'\equiv W\pmod m,\qquad
+ (a_e h_i h_j)(a_{e'}h_{i'}h_{j'})>0 .
+\]
+Write $\delta=e'-e$ and $v=[i-i']_m$. The distinct grid values imply
+$r\nmid\delta$. Also $v$ is a unit modulo $N$ since $z-z'$ is. Hence
+\[
+ 0<|\delta|\le D,\qquad \gcd(v,m,\delta)=1. \tag{3b}
+\]
+
+\topic{An exact two-term coefficient}
+Choose $d\ge m$ congruent to $v\bmod m$, coprime to $\delta$. Require
+\[
+ s>dD+(d+i')|\delta|,\qquad dt=\ell s+\delta. \tag{4}
+\]
+The latter specifies a nonzero residue modulo $s$. With $t\equiv y\bmod m$
+it gives a reduced class modulo $ms$, hence infinitely many primes $t>s$
+by Dirichlet's theorem. Then $\ell>0$ and $\ell\equiv j'-j\bmod m$.
+Set $n=e+(d+i')t+js$. We have $n<st$ since $d+i'+j+1\le3d<s$
+and $e<t$. We claim that
+\[
+ \boxed{\quad \cf n F=a_e h_i h_j+a_{e'} h_{i'} h_{j'}.\quad} \tag{5}
+\]
+For any contribution $b+It+Js=n$, put $w=d+i'-I$. Since $js+e<(j+1)t$,
+we get $-j\le w\le d+i'$. Equation (4) implies
+\[
+ w\delta-d(b-e)\equiv0\pmod s,\qquad
+ |w\delta-d(b-e)|\le(d+i')|\delta|+dD<s .
+\]
+Thus $d\mid w$ and only $0,d$ are possible. Both occur, with
+$(b,I,J)=(e,d+i',j)$ and $(e',i',j+\ell)$. Periodicity proves (5).
+
+\topic{Counting choices of $d$}
+Let $L$ be the product of the distinct primes dividing $|\delta|$ but not $m$.
+For $d=v+km$ with $k\ge1$, (3b) handles primes shared with $m$, and exactly
+$\ph(L)$ of each $L$ consecutive $k$ work. This includes $L=1$. Thus one
+choice satisfies $d\le m(D+1)$, giving (4) under the stated bound on $s$.
+
+For fixed $\delta,i'$ each admissible $d<(s-i'|\delta|)/(D+|\delta|)$
+gives a distinct class, since $0<d<s$ and $s\nmid\delta$. The limiting
+fraction from these choices is
+$\ph(L)/(mL(D+|\delta|))$. If $L$ has $b$ prime factors, the $j$th
+smallest is at least $j+1$, so $\ph(L)/L\ge1/(1+b)$ and
+$b\le\lfloor\log_2 D\rfloor$. This proves the stated lower bound.
+\newpage
+\ttl{6. A bound and a test for fixed primes}
+\topic{Why (3a) suffices}
+Put $P=\Phi_{pq}$. Let $1\le a<q$, $1\le b<p$ solve $ap+bq=pq+1$.
+Expanding the two geometric products gives
+\[
+ P=\sum_{0\le i<a,\ 0\le j<b} X^{ip+jq}
+ - X\!\sum_{0\le i<q-a,\ 0\le j<p-b} X^{ip+jq}.
+\]
+Multiplication by $(1-X^p)(1-X^q)$ verifies the identity. The two
+rectangles have disjoint residues modulo $pq$, since the second starts
+at $1\equiv ap+bq\bmod pq$. Each rectangle has extreme exponents
+summing to $g$. Use the rectangle with row length $\max(a,q-a)\ge(q+1)/2$
+in steps of $p$. A middle row has midpoint offset $0$ or $\pm q/2$ from
+$g/2$. Take its middle $(q+1)/2$ consecutive entries, rounding the midpoint
+toward $g/2$ if needed. The rounding moves it by at most $p/2$, so the
+resulting midpoint is still within $q/2$ of $g/2$. Each chosen exponent $e$ has
+\[
+ |e-g/2|\le q/2+p(q-1)/4<r-g/2
+\]
+by (3a). Hence $g-r<e<r$ and no other exponent in $[0,g]$ agrees modulo $r$.
+As $H=P(X)(1-X^{qr})\sum_{j=0}^{p-1}X^{jr}$, all $e+jr$, $0\le j<p$,
+occur. They are distinct modulo $pq$ as $e,j$ vary, since
+reduction modulo $p$ fixes $j$, then modulo $q$ fixes the chosen entry.
+Thus $|T|\ge p(q+1)/2>N/2$.
+
+\topic{What flatness would require at a fixed $t$}
+Let $s>D$. Order the integer points $(R,L)$ with $e=Rt-Ls\in\supp A$
+by increasing $R$. Then $L$ strictly increases as well since $D<s<t$.
+Consider a consecutive segment with first and last points indexed by $a,b$.
+Assume its span $R_b-R_a\le s-2m$, its preceding $R$ gap is at least $m$,
+and its following $R$ gap is at least $m$. For any phases $\alpha,\beta\bmod m$,
+form the list
+\[
+ a_e h_{\alpha-R} h_{\beta+L}.
+\]
+Its sum occurs in (1). Indeed choose $U\in[R_b,R_b+m-1]$, $V\in[L_a-m+1,L_a]$
+with $U\equiv\alpha$, $-V\equiv\beta\pmod m$. At $n=Ut-Vs$ the constraints
+are exactly $R\le U$, $L\ge V$, via $I=U-R$, $J=L-V$. Each $L$ gap is
+at least its $R$ gap, and $0\le n\le D+(s-m-1)t+(m-1)s<st$.
+
+If the internal gaps are also at least $m$, every subsegment works.
+Under flatness, singletons then force nonzero entries to be $\pm1$,
+and they must alternate after zeros are removed. This local test needs no
+choice of a new prime. It can miss a failure of flatness at higher degrees.
+
+\topic{An exact check below the cutoff}
+For $(p,q,r)=(5,71,79)$, both $A,H$ are flat and $|T|=205$ out of $355$.
+With $s=1\,961\,158\,807$, $t=1\,735\,747\,096\,522\,343$, the residues are
+$2,3$ modulo $m$. At $n=146\,038\,828\,713\,143\,615\,946$ the triples
+$(e,I,J)$ in (1) with nonzero weight are $(16835,84136,5609)$ and
+$(15339,119,74360257970)$. Each contributes $+1$.
+The companion script \texttt{check\_projection.py} checks every $e$ independently.
+\newpage
+\ttl{7. A larger fraction from reflection}
+Here is a second way to prescribe $x=s\bmod m$, $y=t\bmod m$.
+It gives a stronger count when $r>g$ and removes the cutoff on $r$ whenever
+one of $s,t$ has either sign modulo any two of the first three primes together.
+
+\topic{Theorem}
+For arbitrary units $x,y\bmod m$, assume at least one of the following conditions.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item $r>g$, or more generally $T=\Z/N\Z$,
+\item one of $x,y$ is $\pm1$ modulo at least one of $pq,pr,qr$.
+\end{itemize}
+Put $S=\supp A$. For every prime $s>D$ in the class $x$, the number of
+reduced classes modulo $ms$ above $y$ for which (2) proves non-flatness
+for every prime $t>s$ in the class is at least
+\[
+ \boxed{\quad \left\lfloor\frac{s-1}{m}\right\rfloor
+ -2(|S|-1)(m-1)-2.\quad} \tag{6}
+\]
+In particular $\liminf P_s\ge 1/m$. The finite bound can be vacuous for
+smaller $s$. The conclusion still concerns a subset of classes.
+
+\topic{A single congruence suffices}
+All we need is one $e\in S$ with $2e\ne D$ and indices $i,j\bmod m$ with
+$h_i h_j\ne0$ such that
+\[
+ \boxed{\quad e-yi+xj\equiv W:=\frac{D-E(y-x)}2\pmod m .\quad} \tag{7}
+\]
+Division by two is in the odd residue ring. Swapping $x,y$ preserves
+solvability by taking $(D-e,j,i)$, since $A$ is reciprocal.
+
+Indeed, as $t$ varies through the reduced classes above $y$, the displacement
+$d=[(D-2e)t^{-1}]_s$ visits $1,\ldots,s-1$ once each, by the Chinese
+remainder theorem. Retain $d\equiv E-2i\bmod m$. Then
+$\ell=(dt-D+2e)/s\equiv E-2j\bmod m$ by (7).
+Discard $d>s-2m$, which loses at most two of the retained values.
+Now $n=e+(d+i)t+js<st$ for the least residues $i,j$, since
+$n\le D+(s-m-1)t+(m-1)s$.
+
+For each $b\in S\setminus\{e\}$ the distance $[(b-e)t^{-1}]_s$ also
+visits $1,\ldots,s-1$ once. At most $2(m-1)$ classes put it less than $m$
+from zero in either direction. Discarding these classes leaves both
+adjacent gaps at least $m$, as required for (2). This proves (6) given (7).
+\newpage
+
+\ttl{8. Finding the congruence}
+Retain the arrays $B_u$ of page 4 and let
+\[
+ Z_x=\{z\bmod N:B_u(z)\ne0\text{ for some }u\bmod r\}.
+\]
+The subscript records the power $x$ in $H_u(X^x)$. Suppose
+$Z_x\cap(W+yT)\ne\varnothing$. Choose $c\in T$ and $u$ with
+$B_u(W+yc)\ne0$. At least two distinct $i\in[0,m)$ with $i\equiv c\bmod N$
+have $h_i\ne0$, by the zero sum along $r$. For each such $i$,
+$B_u(W+yi)\ne0$ by periodicity, so a term gives
+\[
+ e+xj\equiv W+yi\pmod m,\qquad j\equiv u\pmod r,\qquad a_e h_j\ne0 .
+\]
+The two $i$ differ modulo $r$, so the two values of $e$ differ modulo $r$.
+At least one avoids $D/2$, proving (7). The intersection holds automatically
+when $T$ or $Z_x$ is full, since neither is empty.
+
+\topic{Why $r>g$ makes $T$ full}
+Use the two rectangles of page 6. In coordinates $z=ip+jq\bmod N$,
+$0\le i<q$, $0\le j<p$, the coefficient of $P=\Phi_{pq}$ at the least
+residue of $z$ is
+$[i<a]+[j<b]-1$, with brackets denoting indicators.
+If $z\notin T$, all coefficients of $P$ at
+\[
+ z-rk,\quad z-r(k+q)\pmod N \qquad(0\le k<p)
+\]
+must be zero, since the copies of $P$ in $H$ do not overlap.
+For each pair the $i$ coordinates agree and the $j$ coordinates differ by
+$-r\bmod p$. Thus $\mathbf{1}_{j<b}=\mathbf{1}_{[j-r]_p<b}$. As $k$ varies the first $j$
+visits every residue modulo $p$, forcing this nonconstant indicator to be invariant under a generator, a contradiction.
+
+\topic{Why a sign on any pair suffices}
+The slicing argument works with any $v\in\{p,q,r\}$ in place of $r$,
+using $M=m/v$ in place of $N$. Write $B_u^{(x)}$ for these slices after
+multiplication by $A$. Only frequencies of order $M$ survive, so
+$x\bmod M$ suffices. For $x=1$, weighting each slice by its index gives in the cyclic ring
+\[
+ \sum_{u=0}^{v-1}u B_u^{(1)}(X)\equiv A(X)XH'(X)\pmod v .
+\]
+At an $m$th root the right hand side is zero at primitive roots and $-m$
+at all others, by differentiating $AH=1-X^m$. Its cyclic coefficient at $z$
+is therefore
+\[
+ c_m(z)-m[z\equiv0\pmod m],\qquad
+ c_m(z)=\prod_{w\in\{p,q,r\}}\big(w[w\mid z]-1\big).
+\]
+Indeed Fourier inversion sums over primitive roots, which factor into
+independent nontrivial $p,q,r$ roots. Only factors for $w>v$ can vanish modulo $v$. Thus some $B_u^{(1)}(z)\ne0$ if $w\nmid z$ for each such $w$.
+For $x=-1$ the identity $H_u(X^{-1})=-X^{-E}H_{E-u}(X)$ gives the same
+conclusion if $w\nmid z+E$ for each such $w$, with slice indices modulo $v$.
+
+Take $z=W+yc$ with $c\in\{0,1,p\}$. All three are occupied since
+$H$ agrees with $\Phi_{pq}$ through degree $p$. Each of the at most two primes $w>v$ rules out at most one choice of $c$,
+since $0,1,p$ are distinct modulo $w$. Some choice works for the required
+sign, and the first paragraph applies. The case of $y$ follows by (7).
+\newpage
+\ttl{9. Reflection without a spacing assumption}
+The following test uses the same three coordinates as (1). It works at fixed
+$s,t$ with no hypothesis on the gaps, on $s$ relative to $D$, or on the
+residues of the five primes. It tests a subset of the coefficients.
+
+\topic{Two grids of coefficients}
+Fix $\epsilon\in\{0,1\}$. For $k,l\ge0$ put
+\[
+ B_0=E+\epsilon m,\quad B=B_k=B_0+2km,\quad C=B_l,\quad
+ n=n_{kl}=\frac{D+Bt+Cs}{2}.
+\]
+The entries are integers. Keep $n<st$ and set $G_{kl}=f_n$.
+
+\textbf{Theorem.} If $F$ is flat, every rectangle of retained entries in
+either grid has identical rows or identical columns. In particular, when
+$k,l\ge1$ and $n_{kl}<st$,
+\[
+ \boxed{\qquad (f_n-f_{n-mt})(f_n-f_{n-ms})=0. \qquad} \tag{8}
+\]
+This says more than the vanishing of the mixed difference. For example
+$\left(\begin{smallmatrix}-1&0\\0&1\end{smallmatrix}\right)$ has zero mixed
+difference and all entries of magnitude at most one, yet it violates (8).
+
+\topic{The two sums that decide the test}
+Consider all triples of integers $(b,U,V)$ satisfying
+\[
+ b\in\supp A,\quad 2b+Ut+Vs=D,\quad
+ U\equiv V\equiv B_0\pmod 2,\quad U>0.
+\]
+Give each triple the weight
+$w=a_b h_{(B_0+U)/2} h_{(B_0+V)/2}$. Define the finite sums
+\[
+ P_k=\sum_{U\le B_k} w,\qquad Q_l=\sum_{V\ge-B_l}w .
+\]
+The first depends only on the row index, the second only on the column
+index. At every retained entry,
+\[
+ \begin{aligned}
+ f_n &= P_k+Q_l,\\
+ f_{n-(C+D)s}-f_{n-(B+D)t} &= P_k-Q_l .
+ \end{aligned} \tag{9}
+\]
+The two shifted indices sum to $D(1-s-t)<0$, so at most one shifted
+coefficient is nonzero. Hence
+\[
+ \boxed{\quad
+ \max\{|f_n|,|f_{n-(C+D)s}|,|f_{n-(B+D)t}|\}=|P_k|+|Q_l|.\quad} \tag{10}
+\]
+If $F$ is flat, no row with nonzero $P_k$ can meet a column with nonzero
+$Q_l$ inside the retained region. On a rectangle either all its $P_k$ vanish
+or all its $Q_l$ vanish, proving the theorem subject to (9).
+
+\newpage
+\ttl{10. Proof of the two identities}
+On the full plane $b+It+Js=n$, allowing signed indices, take
+$U=2I-B$ and $V=2J-C$. The change
+\[
+ (b,U,V)\longleftrightarrow (D-b,-U,-V)
+\]
+preserves weights. Indeed $a_{D-b}=a_b$, and each $h$ factor changes
+sign since $B\equiv C\equiv E\bmod m$. Points with $U=0$ have
+$h_I=0$. Thus each contributing pair has one representative with $U>0$.
+
+\topic{Which member lies in the quadrant?}
+For $U>0$ we have $I>0$ and
+$Vs=D-2b-Ut<D<Es\le Cs$. Here $E\ge m/p$ and $s>p$.
+In particular $V<C$. The representative therefore lies in $I,J\ge0$
+exactly when $V\ge-C$. Its reflection lies there exactly when $U\le B$.
+Periodicity makes the common weight independent of $k,l$.
+This proves the first line of (9).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$U\le B$ & $V\ge-C$ & weight in $f_n$ & $J>C$ part & $I>B$ part\\\midrule
+yes & yes & $2w$ & 0 & 0\\
+yes & no  & $w$ & $w$ & 0\\
+no  & yes & $w$ & 0 & $w$\\
+no  & no  & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{The two parts are actual coefficients}
+Within the nonnegative quadrant, any term with $I>B$ and nonzero
+weight has $I\ge B+D$. Indeed $B\equiv E\bmod m$, $D=m-E$ and
+$H$ vanishes at all indices from $E+1$ through $m-1$.
+Subtracting $B+D$, a multiple of $m$, from $I$ preserves the weight and
+gives exactly the sum for $f_{n-(B+D)t}$. The same argument applies to
+$J>C$ and $f_{n-(C+D)s}$. This proves the second line of (9).
+
+\topic{Finding the first nonzero values}
+For a retained entry only $0<U<2s$ matters. This follows from $U\le B$
+for $P_k$, and from $Ut\le D+Cs<2st$ for $Q_l$.
+For each $b$ there is at most one such $U$, determined by its parity and
+$Ut\equiv D-2b\pmod s$. The parity of $V$ follows automatically.
+Add the weight once at the first $k$ with $B_k\ge U$ and once at the
+first $l$ with $B_l\ge -V$ in separate lists. The first nonzero totals
+give the first nonzero prefix sums. If their indices meet below $st$,
+(10) proves non-flatness. The lists require at most $|\supp A|$ entries
+each, even for large $s,t$.
+
+\newpage
+\ttl{11. An example and a further restriction}
+Take
+\[
+ (p,q,r,s,t)=(7,13,181,263537,955319).
+\]
+Here $m=16471$, $D=12960$, $E=3511$. Both four-prime parents have
+height one by the prefix calculation on page 2. The largest gap among
+the ordered $R$ positions on page 1 is $7685<m$, so (2) cannot apply
+at any label. With $\epsilon=1$ the four entries are
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}crr@{}}\toprule
+$n_{kl}$ & $l=15$ & $l=16$\\\midrule
+$k=3$ & $124493543428$ & $128834261355$\\
+$k=4$ & $140228602677$ & $144569320604$\\\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}crr@{}}\toprule
+$G_{kl}$ & $l=15$ & $l=16$\\\midrule
+$k=3$ & $0$ & $-1$\\
+$k=4$ & $-1$ & $\textcolor{hot}{-2}$\\\bottomrule
+\end{tabular}
+\end{center}
+For the last entry the positive-$U$ representative is
+$(b,U,V)=(6894,150908,-547040)$ of weight $-1$.
+The two sums $P_4,Q_{16}$ receive this weight.
+The exact contributions to $f_{144569320604}$ have
+$(b,I,J)=(6066,421,547047)$ and $(6894,151329,7)$.
+The checker also enumerates the plane separately for all four entries.
+
+\topic{When one prime is much larger}
+Assume $s>D$ and $t>Es+D$. If $F$ is flat, then for both parities
+\[
+ \boxed{\quad P_k=0\quad\text{whenever } B_k\le s-m-1.\quad} \tag{11}
+\]
+Suppose instead that such a $P_k$ is nonzero. Choose any contributing
+triple of nonzero weight. Here $V<0$. Let $l$ be the first index with
+$C=B_l\ge -V$. Then $C<-V+2m$ since $B_0<2m$. Hence
+\[
+ n_{kl}<B_k t+D+ms<st.
+\]
+Indeed $-Vs=Ut+2b-D\le B_k t+D$ and $t>D$.
+
+All nonzero terms first entering $Q$ at $l$ satisfy
+$0\le C+V\le 2E$, by the support of $H$ and the minimality of $l$.
+Two distinct triples have distinct $U$ since $s>D$. The equal parity
+then gives $|\Delta V|\ge(2t-2D)/s>2E$.
+Thus exactly one nonzero term enters, so $Q_l-Q_{l-1}\ne0$, taking
+$Q_{-1}=0$. One of the available $Q$ values is nonzero and meets $P_k$
+in the grid, contradicting (10). This proves (11).
+
+A uniform proof would still have to force a nonzero intersection or
+another obstruction. We have no guarantee that either grid contains a witness.
+\end{document}

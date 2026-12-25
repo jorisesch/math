@@ -1,0 +1,380 @@
+"""Exact checks for reflection, projection, and the two coefficient grids. Python 3.9+, no packages.
+Run python3 check_projection.py with assertions enabled.
+The general proof is in projection.tex. This script tests individual constructions.
+"""
+
+from itertools import combinations, product
+from math import gcd, prod
+
+
+def prime(n):
+    # Trial division for a fully elementary check, including the large example.
+    if n < 2 or n % 2 == 0:
+        return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 2
+    return True
+
+
+def next_in_class(bound, value, step):
+    z = bound + 1 + (value - bound - 1) % step
+    assert gcd(z, step) == 1
+    while not prime(z):
+        z += step
+    return z
+
+
+def phi(P, n, inverse=False):
+    """Full Mobius product truncated at n. Inverse uses the reciprocal series."""
+    a = [1] + [0] * n
+    for size in range(len(P) + 1):
+        for sub in combinations(P, size):
+            d = prod(sub)
+            if ((len(P) - size) % 2 == 0) != inverse:
+                for j in range(n, d - 1, -1):
+                    a[j] -= a[j - d]
+            else:
+                for j in range(d, n + 1):
+                    a[j] += a[j - d]
+    return a
+
+
+def check(P, x, y, make_primes=True):
+    p, q, r = P
+    assert 5 <= p < q < r and all(map(prime, P))
+    N, m = p * q, p * q * r
+    assert gcd(x * y, m) == 1
+    D = (p - 1) * (q - 1) * (r - 1)
+    a, h = phi(P, D), phi(P, m - 1, True)
+    # Verify A H = 1-X^m without computing the quinary polynomial.
+    S = [e for e, v in enumerate(a) if v]
+    T = [j for j, v in enumerate(h) if v]
+    out = [0] * (m + 1)
+    for e in S:
+        for j in T:
+            out[e + j] += a[e] * h[j]
+    assert out == [1] + [0] * (m - 1) + [-1]
+
+    by_r = [[j for j in T if j % r == u] for u in range(r)]
+    by_N = [[i for i in T if i % N == c] for c in range(N)]
+    C = [c for c in range(N) if by_N[c]]
+    assert all(sum(h[i] for i in row) == 0 for row in by_N)
+    diff = {(u - v) % N for u in C for v in C}
+    assert all(d in diff for d in range(N) if gcd(d, N) == 1)
+
+    # Only the N initial values are needed per slice, by periodicity.
+    def av(e):
+        return a[e] if e <= D else 0
+
+    def B(u, z):
+        return sum(h[j] * av((z - x * j) % m) for j in by_r[u])
+
+    rows = [[B(u, z) for z in range(N)] for u in range(r)]
+    assert all(sum(col) == 0 for col in zip(*rows))
+    row = rows[0]
+    assert any(row)
+    for w in (p, q):
+        assert all(sum(row[v::w]) == 0 for v in range(w))
+    z, zz = next(
+        (i, j)
+        for i, j in combinations(range(N), 2)
+        if row[i] * row[j] and gcd(i - j, N) == 1
+    )
+    c, cc = next((i, j) for i in C for j in C if (z + y * i - zz - y * j) % N == 0)
+    W = (z + y * c) % N
+
+    def choices(c, z):
+        for i in by_N[c]:
+            for u in range(r):
+                bval = rows[u][z]
+                if not bval:
+                    continue
+                target = (W - y * i) % m
+                assert B(u, target) == bval
+                j = next(
+                    j for j in by_r[u] if h[j] * av((target - x * j) % m) * bval > 0
+                )
+                e = (target - x * j) % m
+                yield (e, i, j, a[e] * h[i] * h[j])
+
+    L, R = list(choices(c, z)), list(choices(cc, zz))
+    l, rr = next(
+        (l, b) for l, b in product(L, R) if l[3] * b[3] > 0 and (l[0] - b[0]) % r
+    )
+    e, i, j, term = l
+    ee, ii, jj, term2 = rr
+    delta, v = ee - e, (i - ii) % m
+    assert (delta - y * v + x * (jj - j)) % m == 0
+    assert gcd(gcd(v, m), delta) == 1
+    d = m + v
+    while gcd(d, delta) != 1:
+        d += m
+    assert d <= m * (D + 1)
+    print(
+        "P, x, y:",
+        P,
+        x,
+        y,
+        "projected support:",
+        len(C),
+        "/",
+        N,
+        "heights:",
+        max(map(abs, a)),
+        max(map(abs, h)),
+    )
+    print("triples (e,i,j,value):", l, rr, "d:", d, "delta:", delta)
+    if not make_primes:
+        return
+    s = next_in_class(d * D + (d + ii) * abs(delta), x, m)
+    tclass = y + m * ((delta * pow(d, -1, s) - y) * pow(m, -1, s) % s)
+    t = next_in_class(s, tclass, m * s)
+    assert (s % m, t % m) == (x % m, y % m)
+    ell, rem = divmod(d * t - delta, s)
+    assert not rem and (j + ell) % m == jj
+    n = (d + ii) * t + j * s + e
+    assert n == ii * t + (j + ell) * s + ee and 0 <= n < s * t
+
+    # Independent enumeration, using no short-return or projection criterion.
+    # In the range n < st the possible coefficient of t is unique for each b.
+    hits = []
+    w = pow(t, -1, s)
+    for b in range(D + 1):
+        I = (n - b) * w % s
+        J, rem = divmod(n - b - I * t, s)
+        assert not rem
+        if J >= 0 and a[b] * h[I % m] * h[J % m]:
+            hits.append((b, I, J, a[b] * h[I % m] * h[J % m]))
+    assert sorted(hits) == sorted([(e, d + ii, j, term), (ee, ii, j + ell, term2)])
+    assert abs(sum(hh[-1] for hh in hits)) >= 2
+    print("s, t, n:", s, t, n, "coefficient:", term + term2)
+    print("all nonzero terms (b,I,J,value):", hits)
+
+
+def reflection_check():
+    p, q, r, s, t = 7, 13, 181, 8400211, 1147666339
+    assert all(prime(v) for v in (p, q, r, s, t))
+    P = (p, q, r)
+    m, D = p * q * r, (p - 1) * (q - 1) * (r - 1)
+    E = m - D
+    a, h = phi(P, D), phi(P, m - 1, True)
+    assert s % m == t % m == 1
+    # For v = s or t, these are the coefficients at kv + j as j varies.
+    # Every residue z = (j+k) mod m occurs. Each nonzero update is tested.
+    parent = [0] * m
+    supp = [b for b, val in enumerate(h) if val]
+    for k, value in enumerate(a):
+        if value:
+            for b in supp:
+                z = (b + k) % m
+                parent[z] += value * h[b]
+                assert abs(parent[z]) <= 1
+    assert not any(parent) and a[0] * h[0] == 1
+    e = 4178
+    w = pow(t, -1, s)
+    d = (D - 2 * e) * w % s
+    ell, rem = divmod(d * t - D + 2 * e, s)
+    assert rem == 0
+    i, j = ((E - offset) * pow(2, -1, m) % m for offset in (d, ell))
+    assert (d, ell, i, j) == (3692911, 504538475, 52, 2354)
+    pts = sorted(((b - e) * w % s, b) for b, val in enumerate(a) if val)
+    assert pts[0] == (0, e)
+    gaps = [y[0] - x[0] for x, y in zip(pts, pts[1:] + [(s, e)])]
+    assert min(gaps) == 672 and min(gaps[0], gaps[-1]) == 16731 >= m
+    n = (d + i) * t + j * s + e
+    nn = n - m * (s + t)
+    assert 0 <= nn < n < s * t
+    assert n == 4238309100373329 and nn == 4219267528228279
+
+    def enumerate_plane(z):
+        terms = []
+        for b, a_b in enumerate(a):
+            I = (z - b) * w % s
+            J, rem = divmod(z - b - I * t, s)
+            assert rem == 0
+            val = a_b * h[I % m] * h[J % m]
+            if J >= 0 and val:
+                terms.append((b, I, J, val))
+        return sorted(terms, key=lambda rec: -rec[1])
+
+    outer, inner = enumerate_plane(n), enumerate_plane(nn)
+    assert [tup[-1] for tup in outer] == [-1, 1, 1, -1]
+    assert inner == [(b, I - m, J - m, val) for b, I, J, val in outer[1:-1]]
+    assert (
+        sum(k[-1] for k in outer) - sum(k[-1] for k in inner) == -2 * a[e] * h[i] * h[j]
+    )
+    print(
+        "Both parent heights = 1. Smallest local and global gaps:",
+        min(gaps[0], gaps[-1]),
+        min(gaps),
+    )
+    for z, terms in [(n, outer), (nn, inner)]:
+        print(z, "coefficient:", sum(k[-1] for k in terms), "terms:", terms)
+
+
+def pair_sign_check(P):
+    """Check the weighted-slice identity and construct (7) on each of the three axes."""
+    m, D = prod(P), prod(w - 1 for w in P)
+    E = m - D
+    a, h = phi(P, D), phi(P, m - 1, True)
+    S = [e for e in range(D + 1) if a[e]]
+    T = [j for j in range(m) if h[j]]
+    deriv = [0] * m
+    for j in T:
+        for e in S:
+            deriv[(e + j) % m] += j * h[j] * a[e]
+    assert all(
+        d == prod(w * (z % w == 0) - 1 for w in P) - m * (z == 0)
+        for z, d in enumerate(deriv)
+    )
+
+    for v in P:
+        M = m // v
+        for sigma in (1, -1):
+            # Ensure x is a sign modulo M but not modulo the full base.
+            x = next(
+                (k * M + sigma) % m
+                for k in range(1, v)
+                if (k * M + sigma) % v not in (0, 1, v - 1)
+            )
+            y = 2
+            W = ((D - E * (y - x)) * pow(2, -1, m)) % m
+            c = next(
+                c
+                for c in (0, 1, P[0])
+                if all((W + y * c + (E if sigma < 0 else 0)) % w for w in P if w > v)
+            )
+            assert h[c]
+            Z = (W + y * c) % m
+            b = [0] * v
+            for j in T:
+                e = (Z - x * j) % m
+                if e <= D:
+                    b[j % v] += h[j] * a[e]
+            ref = deriv[(Z + (E if sigma < 0 else 0)) % m]
+            # Reflection negates the coefficients and reverses the slice labels.
+            assert (
+                sum(b) == 0
+                and sum(i * val for i, val in enumerate(b)) % v == ref % v != 0
+            )
+            u = next(idx for idx, val in enumerate(b) if val)
+            found = False
+            for i in range(c, m, M):
+                if not h[i]:
+                    continue
+                for j in range(u, m, v):
+                    e = (W + y * i - x * j) % m
+                    if e <= D and a[e] * h[j] and 2 * e != D:
+                        assert (2 * (e - y * i + x * j) - D + E * (y - x)) % m == 0
+                        assert (2 * (D - e - x * j + y * i) - D + E * (x - y)) % m == 0
+                        found = True
+                        break
+            assert found
+    print("Weighted slices and both signs on all three prime pairs verified for", P)
+
+
+def first_entries(a, h, s, t, parity):
+    """Signed increments of the two prefix sums on page 10. No primality assumption here."""
+    D, m = len(a) - 1, len(h)
+    B0 = m - D + parity * m
+    inv = pow(t, -1, s)
+    left, right = {}, {}
+    for b, val in enumerate(a):
+        if not val:
+            continue
+        U = ((D - 2 * b) * inv) % s
+        if U % 2 != B0 % 2:
+            U += s
+        if not U:
+            continue
+        V, rem = divmod(D - 2 * b - U * t, s)
+        assert not rem and (B0 + V) % 2 == 0
+        wt = val * h[((B0 + U) // 2) % m] * h[((B0 + V) // 2) % m]
+        if not wt:
+            continue
+        k = max(0, -((B0 - U) // (2 * m)))
+        l_idx = max(0, -((B0 + V) // (2 * m)))
+        left[k] = left.get(k, 0) + wt
+        right[l_idx] = right.get(l_idx, 0) + wt
+    return left, right
+
+
+def grid_check(P, s, t, parity, rows, cols, direct=False):
+    """Compare the orbit formula with independent enumeration on the original plane."""
+    assert all(prime(v) for v in (*P, s, t)) and P[-1] < s < t
+    m = prod(P)
+    D = prod(v - 1 for v in P)
+    B0 = m - D + parity * m
+    a, h = phi(P, D), phi(P, m - 1, True)
+    left, right = first_entries(a, h, s, t, parity)
+    inv = pow(t, -1, s)
+
+    def plane(n):
+        if n < 0:
+            return 0
+        assert n < s * t
+        total = 0
+        for b, val in enumerate(a):
+            I = (n - b) * inv % s
+            J, rem = divmod(n - b - I * t, s)
+            assert not rem
+            if J >= 0:
+                total += val * h[I % m] * h[J % m]
+        return total
+
+    if s % m == t % m == 1 and s > m:
+        pts = sorted(b * inv % s for b, val in enumerate(a) if val)
+        gaps = [v - u for u, v in zip(pts, pts[1:] + [s])]
+        assert max(gaps) == 7685 < m
+        parent = [0] * m
+        nonzero = [j for j, value in enumerate(h) if value]
+        for b, val in enumerate(a):
+            if val:
+                for j in nonzero:
+                    pos = (j + b) % m
+                    parent[pos] += val * h[j]
+                    assert abs(parent[pos]) <= 1
+        assert not any(parent)
+
+    table = []
+    for k in rows:
+        B = B0 + 2 * m * k
+        pk = sum(v for idx, v in left.items() if idx <= k)
+        row = []
+        for col in cols:
+            C = B0 + 2 * m * col
+            n = (D + B * t + C * s) // 2
+            assert n < s * t
+            ql = sum(v for idx, v in right.items() if idx <= col)
+            f, fs, ft = map(plane, (n, n - (C + D) * s, n - (B + D) * t))
+            assert f == pk + ql and fs - ft == pk - ql
+            assert max(abs(f), abs(ft), abs(fs)) == abs(pk) + abs(ql)
+            if direct:
+                # Third method for the short boundary case s <= D.
+                assert phi((*P, s, t), n)[n] == f
+            row.append((f, fs, ft))
+        table.append(row)
+    print("Grid", P, s, t, "parity", parity, "(f, shifted s, shifted t):", table)
+    return table
+
+
+def grids():
+    table = grid_check((7, 13, 181), 263537, 955319, 1, [3, 4], [15, 16])
+    assert [[v[0] for v in row] for row in table] == [[0, -1], [-1, -2]]
+    assert grid_check((5, 7, 11), 109, 223, 0, [0], [0], True) == [[(4, 0, 0)]]
+    assert grid_check((5, 7, 11), 5009, 14281, 0, [4], [11]) == [[(0, 2, 0)]]
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O so that the exact checks are enabled.")
+    grids()
+    pair_sign_check((5, 11, 31))
+    pair_sign_check((7, 13, 181))
+    reflection_check()
+    check((5, 71, 79), 2, 3)
+    check((7, 43, 251), 1, -1, False)
+    check((5, 59, 61), 7, 13, False)
