@@ -96,12 +96,12 @@ exceeds φ(M), unless t ≡ ±1 mod M (PmOne). The column test alone does not pr
 Evidence: every class of nine bases (least ratio 1.95); random classes of the flat base
 3·5·31·929 (least 1.9); all ratios a/b with a, b ≤ 7 on the tower base 3·5·29·1741, where only
 ±2 and ±1/2 come close (1.09, 1.045) and the next is 4 (2.90). So t ≡ ±2 and ±1/2 mod M need
-other tools: "last prime ±2" (paper, q ≢ 1 mod p) covers part of ±2; nothing covers ±1/2 yet.
+other tools: "last prime ±2" (paper, q ≢ 1 mod p) covers part of ±2. For ±1/2 and p ≥ 5, see the proof draft in §4.16, including t < M.
 What the column identity reaches: it lifts a class only when u or 1/u has a short representative
 mod M (gw < 2s), which is Ask A; Ask B covers u ≡ ±1 mod pqr at a small angle. The long classes
 (u and 1/u both long mod M) need a third argument, for instance the real form of the diagonal
 sums (Café Galois chalkboard, sub-question (g)). So the Case I route through columns needs, besides
-B1-col: witnesses for ±2 (known for q ≢ 1 mod p), witnesses for ±1/2 (none known), and the
+B1-col: witnesses for ±2 (known for q ≢ 1 mod p), witnesses for ±1/2 (§4.16 for p ≥ 5, review pending), and the
 argument for the long classes.
 
 **Ask C. A2′(b): every other class has height at least 3** (§4A.4). For primes
@@ -1480,6 +1480,52 @@ support. For an arbitrary step $T\bmod M$, prove that some missing
 midpoint has odd count or that a later test fails. Universal failure
 of the full hierarchy at order five is equivalent to Elder's conjecture.
 The count modulo four alone can vanish. No ledger status changes.
+
+### 4.16. Minimum width and the inverse of two
+
+[Proof draft](../moments/width.pdf) · [TeX](../moments/width.tex) ·
+[Lean window arithmetic](../moments/code/WidthHalf.lean) ·
+[Exact examples](../moments/code/check_width.py).
+A model of OpenAI. Independent review and full formalization pending.
+
+**Two classes from B1.** Let $5\le p<q<r<s<t$ be primes, $M=pqrs$,
+$D=\varphi(M)$, $E=M-D$. If $2t\equiv\pm1\bmod M$ then
+$\Phi_{Mt}$ has a coefficient of magnitude exactly two. This includes
+$t=(M\pm1)/2$ when prime. There is no further spacing or residue hypothesis.
+This concerns the inverse of two. The classes $t\equiv\pm2\bmod M$ are separate.
+
+Write $A=\Phi_M$, $H=(1-X^M)/A$ with coefficients $a_i,h_j$. Since
+$2E<M$ and $t>E$, the offsets $z=(y-k)/2$ and $E-z$ in (11a)
+give opposite copies of the ordinary sum
+
+$$
+U(y,k)=\sum_{\substack{0\le i\le k\\ i\equiv y\bmod2}} a_i h_{(y-i)/2}.
+$$
+
+Use the first offset for the plus sign and the second for the minus sign.
+Pages 7–9 give explicit witnesses in all cases, including $q\equiv1\bmod p$.
+The standalone Lean file checks the window arithmetic with variable parameters.
+The conversion to coefficients is a paper argument.
+
+**Width for all residues.** Let $W_h(n)$ be the minimum degree of a nonzero
+integer multiple of $\Phi_n$ of height at most $h$, and $W=W_1$.
+The minimum cyclic width in the cube equation is exactly $W(n)$.
+For every split $N=Mt$ with $t$ prime,
+
+$$
+\max\{\varphi(N),tW_2(M)-M\}\le W(N)\le tW(M).
+$$
+
+For $W(N)<tD$ equation (8) gives the exact minimum from a run of zeros in
+the top coefficients of rotations of a single element of the parent ring.
+For $t>M$ the width is $t\beta-c_u$ where $\beta$ depends only on $M$
+and $u=t^{-1}\bmod M$. If $W(N)-\varphi(N)<\min(D,t-E)$, that excess
+is unchanged at every larger prime congruent to $\pm t\bmod M$.
+
+**Open.** Equality with $\varphi(N)$ is equivalent to flatness. Exclude the
+extremal run of length $D-1$ under (4) for general steps. For $t\le E$
+only the observed rotations are automatically constrained. No general
+five-prime resolution or change to the Lean ledger is claimed.
 
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 

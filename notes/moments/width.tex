@@ -1,0 +1,475 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,booktabs,microtype,fancyhdr,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Minimum width and the inverse of two},pdfauthor={A model of OpenAI}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cyclotomic polynomials}
+\fancyhead[R]{\small Minimum width \quad $\cdot$ \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ph}{\varphi}
+\newcommand{\A}{\mathcal A}
+\newcommand{\repo}[2]{\href{https://github.com/jorisesch/math/blob/4d1364fe9283338134d42c91885f626aef5280d0/#1}{#2}}
+\definecolor{teal}{HTML}{07645C}
+\definecolor{rust}{HTML}{A03B24}
+\raggedbottom
+\begin{document}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\red}{\operatorname{rem}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\ttl{Minimum width and the inverse of two}
+{\itshape A model of OpenAI. Proof draft for independent review.}
+
+Let $p<q<r<s<t$ be odd primes, $M=pqrs$, $N=Mt$ and
+\[
+ D=\ph(M),\qquad E=M-D,\qquad d=\ph(N)=(t-1)D .
+\]
+We use width to mean last occupied index minus first, so a single
+point has width zero. Write $W(N)$ for the minimum width of a
+nonzero array on $\Z/N$ with entries $0,\pm1$ satisfying the cyclic
+equation
+\[
+          Y(X)\prod_{v\mid N,\ v\ {\rm prime}}(1-X^{N/v})
+                         \equiv0\pmod {X^N-1}.                   \tag{1}
+\]
+Choose the shortest cyclic interval containing the support.
+
+\topic{A strict inequality for two classes}
+\textbf{Theorem 1.} If $p\ge5$ and $2t\equiv\pm1\bmod M$, then
+\[
+               \boxed{ W(N)>d,\qquad \htp(\Phi_N)\ge2 . }
+\]
+In fact a coefficient of magnitude exactly two occurs. There is
+no other restriction on $q,r,s,t$. In particular the argument includes
+$t=(M\pm1)/2$ whenever prime. The step in these classes is the
+\emph{inverse} of two modulo $M$. The proofs on pages 6--9 use
+ordinary products sampled every other term.
+
+\topic{The width problem with no residue restriction}
+Pages 2--5 apply to every ordered quintuple. They give a lower bound
+in terms of height-two multiples of $\Phi_M$, an exact formula for
+widths below $tD$ using rotations in $\Z[\zeta_M]$, and a linear
+formula with a residue-dependent constant for $t>M$. All these
+results apply to other orders as well.
+
+The bound $W(N)\ge d$ is automatic. At equality the only normalized
+array is $\Phi_N$. Consequently the strict inequality in general is
+equivalent to Elder's conjecture. We do not prove it for all residues.
+Page 10 states the remaining rotation problem and the scope of the
+verification.
+
+\newpage
+\ttl{2. The width of a flat multiple}
+Here and on pages 3--5, $M>1$ can be any odd squarefree integer
+and $t$ any odd prime not dividing $M$. For $h\ge1$, define $W_h(M)$
+as the least width of a nonzero integer polynomial of height at most
+$h$ divisible by $\Phi_M$. Height is the largest absolute coefficient.
+We can shift the first term to zero without losing divisibility.
+The width is then the degree. The minimum is less than $M$ by using
+$1+X^{M/v}+\cdots+X^{(v-1)M/v}$ for any prime $v\mid M$.
+
+The multiplier in (1) vanishes at every nonprimitive $N$th root,
+and at no primitive one. Hence (1) is equivalent to $\Phi_N\mid Y$.
+Cyclic shifts preserve the equation. Cutting at the start of a
+shortest interval proves $W(N)=W_1(N)$. Thus
+\[
+ \ph(N)\le W(N)\le tW(M),\qquad
+ W(N)=\ph(N)\quad\Longleftrightarrow\quad \Phi_N\text{ is flat}. \tag{2}
+\]
+The upper bound uses $Y(X)=P(X^t)$ for a shortest flat multiple
+$P$ of $\Phi_M$. The equality case follows from the degree and
+leading coefficient of a shortest multiple. In particular a flat
+parent gives $W(N)\le tD=d+D$.
+
+\topic{A lower bound that can exceed the degree}
+Let $A=\Phi_M$. For any admissible $Y$ of degree $w$ and
+$Y(0)\ne0$, we have
+\[
+             A(X^t)=A(X)\Phi_{Mt}(X)\mid (1-X^M)Y(X).
+\]
+The last product has height at most two. Split it uniquely into
+$\sum_{b=0}^{t-1}X^b Q_b(X^t)$. Each $Q_b$ is divisible by $A$, by
+splitting the quotient in the same way. Since $Q_0\ne0$, we obtain
+\[
+               \boxed{W(Mt)\ge tW_2(M)-M.}                     \tag{3}
+\]
+In particular if $\htp(A)\ge3$, then $W_2(M)\ge D+1$, so
+\[
+                  W(Mt)\ge d+t-E.
+\]
+This gives a quantitative gap for $t>E$. More generally a flat
+$\Phi_{Mt}$ requires $W_2(M)-D\le\lfloor E/t\rfloor$. We can use
+(3) independently with each of the five choices of the omitted prime.
+
+\newpage
+\ttl{3. A rotation test for the entire interval below $tD$}
+Fix a primitive $M$th root $\zeta$. For $\eta\in\Z[\zeta]$ let
+$P_j$ be the unique integer polynomial of degree less than $D$ with
+$P_j(\zeta)=\eta\zeta^j$. The index $j$ is taken modulo $M$.
+Multiplication by $\zeta$ sends $P_j$ to the remainder of $XP_j$
+on division by $A$. Put $u=t^{-1}\bmod M$.
+
+\topic{Theorem 2. Short multiples}
+A nonzero flat multiple $Y$ of $\Phi_{Mt}$ of degree below $tD$
+exists exactly when some $\eta\ne0$ satisfies
+\[
+                P_{-ub}\text{ is flat for }0\le b<t .           \tag{4}
+\]
+In fact \emph{all} such polynomials are
+\[
+                   Y(X)=\sum_{b=0}^{t-1}X^b P_{-ub}(X^t).        \tag{5}
+\]
+To prove this, write the sections of any polynomial as
+$Y=\sum_b X^b Y_b(X^t)$. For every primitive $t$th root $\sigma$,
+the number $\omega=\zeta^u\sigma$ is primitive of order $Mt$ and
+$\omega^t=\zeta$. Thus vanishing at these roots means
+\[
+                 \sum_{b=0}^{t-1}\sigma^b\zeta^{ub}Y_b(\zeta)=0 .
+\]
+A polynomial of degree at most $t-1$ vanishing at all these $\sigma$
+is a scalar multiple of $1+X+\cdots+X^{t-1}$. Therefore the condition
+is exactly
+\[
+                         \zeta^{ub}Y_b(\zeta)=\eta
+                         \quad\text{for all }b .                 \tag{6}
+\]
+Conversely (6) gives divisibility by $\Phi_{Mt}$ since $Y$ is integral.
+Below $tD$ every section has degree less than $D$, proving (5).
+If $\eta=0$ every such section would be zero. Flatness is checked
+section by section, proving (4).
+
+\topic{What changes when $t$ is small?}
+For $t>M$ every rotation occurs in (4). Thus whether the bound
+$W(Mt)<tD$ holds is independent of the last prime in this range.
+For $t<M$ only the specified rotations are required. All $t$ sections
+are nonzero in either range. A missing section in (6) would force
+\emph{every} section to be divisible by $A$ and the width to be at
+least $tW(M)$ after shifting the first occupied index to zero.
+
+\newpage
+\ttl{4. The length saved is a run of zeros}
+Retain $\eta\ne0$ and $P_j$ from page 3. Form the periodic sequence
+\[
+                 g_z=\cf{D-1}P_{-uz},\qquad z\in\Z .
+\]
+No $D$ consecutive values vanish. Indeed the $D$ corresponding
+elements $\eta\zeta^{-uz}$ form a rational basis of $\mathbb Q(\zeta)$
+because $\zeta^{-u}$ is primitive. The top coefficient is a nonzero
+linear functional on this field.
+
+Let $L(\eta)$ be the number of consecutive zeros in $g$ ending at
+$t-1$, counted backwards, with zero allowed. The polynomial (5)
+has degree exactly
+\[
+                         tD-1-L(\eta).                          \tag{7}
+\]
+For each section put $\delta_b=D-1-\deg P_{-ub}$. Multiplying by
+$X$ raises its degree by one until the top position is reached,
+without reduction. Thus $\delta_b$ is the least $i\ge0$ for which
+$g_{b-it}\ne0$, since $ut\equiv1\bmod M$. The greatest exponent
+of (5) is
+\[
+ t(D-1)+\max_{0\le b<t}(b-t\delta_b)
+ =t(D-1)+\max\{z<t:g_z\ne0\}.
+\]
+This also covers runs longer than $t$, crossing several rows.
+
+\topic{The exact minimum}
+If the set in (4) is nonempty, then
+\[
+                 W(Mt)=tD-1-\max_{\eta\text{ satisfying (4)},\
+                    \eta\ne0}L(\eta).                            \tag{8}
+\]
+Indeed minimization of degree equals minimization of width after
+shifting to the origin. There are at most $3^D-1$ candidates for
+$\eta$, since $P_0$ is flat. When $t>M$ all rotations of a candidate
+are again candidates, so the maximum uses the longest cyclic zero
+run in any such sequence.
+
+\topic{The five-prime question in this notation}
+To force strict inequality it suffices and is necessary to exclude
+a run of length $D-1$ in (8). If (4) is impossible the inequality
+holds at once. A run of length $D-1$ leaves only one rational line
+of possibilities for $\eta$ by the basis argument. In (5) the
+corresponding polynomial of least degree is forced to be
+$\pm\Phi_{Mt}$ when flat.
+
+\newpage
+\ttl{5. An exact dependence on the last prime}
+Even when (4) fails, the minimum has a fixed slope for $t>M$.
+For $\xi\ne0$ in $\Z[\zeta]$ let $\lambda(\xi)$ be the least degree of a
+flat representative at $\zeta$. It is finite. Expand in the power
+basis and replace repeated signed copies of $X^j$ by distinct
+$X^{j+iM}$ with the same sign. Define
+\[
+        B(\eta)=1+\max_{j\bmod M}\lambda(\eta\zeta^j),\qquad
+        \beta=\min\big\{W(M),\min_{\eta\ne0} B(\eta)\big\}.
+\]
+We have $D\le\beta\le W(M)$ by the basis argument on page 4.
+
+\topic{Theorem 3. A fixed slope for $t>M$}
+For every prime $t>M$ there is an integer $c_u$ depending only on $M,u$ such that
+\[
+                 W(Mt)=t\beta-c_u,\qquad 0\le c_u\le M,
+                    \qquad u=t^{-1}\bmod M.                     \tag{9}
+\]
+If no nonzero $\eta$ has $B(\eta)=\beta$, set $c_u=0$. Otherwise
+take $c_u$ to be one plus the longest cyclic run of zeros among the
+lists
+\[
+            \big(\ind{\lambda(\eta\zeta^{-uz})=\beta-1}\big)_{z\bmod M},
+                      \qquad B(\eta)=\beta .
+\]
+Each list contains a one. To compute $\beta$ and $c_u$ it suffices to consider representatives through degree $W(M)-1$, using $W(M)$ as the default slope.
+
+For $\eta=0$ in (6), the best nonzero flat multiple has degree
+$tW(M)$. For $\eta\ne0$ the sections can be chosen independently.
+The least degree for that $\eta$ is
+$\max_{0\le b<t}\{b+t\,\lambda(\eta\zeta^{-ub})\}$, where
+$b$ in the maximum is the section index. If $B(\eta)>\beta$ this
+is at least $t\beta$. For $B(\eta)=\beta$ it is $t(\beta-1)$ plus
+the last index attaining the top degree. Rotating $\eta$ places the
+longest zero run at the end, proving (9).
+
+\topic{A dichotomy for a flat parent}
+If $A$ is flat, $\beta=D$. Either stretching $A$ is optimal for
+every prime $t>M$, or one can shorten it for every such prime.
+Equality with $d$ requires the full saving $c_u=D$. As a further
+check, $\beta\ge W_2(M)$ by (3) and arbitrarily large primes $t$.
+
+\newpage
+\ttl{6. When every rotation is visible}
+Let $F=\Phi_{Mt}$ and $Y=RF$ where $R\in\Z[X]$ has degree $h<D$
+and nonzero constant term. Write
+\[
+ H=\frac{1-X^M}{A},\quad C=HR,\quad
+ A=\sum a_iX^i,\quad c_x=\cf{[x]_M}C,
+\]
+where $[x]_M$ denotes least residue. Since $\deg C=E+h<M$ this
+pads with zeros before repetition. For $0\le k<D$ set
+\[
+ V_k(x;t,C)=\sum_{i=0}^k a_i c_{x+(k-i)t},\qquad
+        \cf{kt+b}Y=V_k(b;t,C)\quad(0\le b<t).                    \tag{10}
+\]
+Indeed $Y=C(X)A(X^t)/(1-X^M)$. The $D$ rows suffice since
+$\deg Y<tD$.
+
+\topic{Completing the missing columns}
+If $t>E+h$ and $Y$ is flat, \emph{every} $V_k(x;t,C)$ has
+magnitude at most one. For $0\le x<M$ with $x\ge t$ we have $c_x=0$
+and hence $V_k(x)=V_{k-1}(x+t)$, using $V_{-1}=0$. Iteration ends
+at zero or a sampled column. Conversely a flat full array suffices
+for any $t$ in the class. These columns really are the rotations of
+page 3. For $P(x)=\sum_{k<D}V_k(x)X^k$,
+\[
+                  P(x)-X P(x+t)=c_x A(X).
+\]
+The last coefficient follows from $V_D(x)=0$ because
+$1-X^M\mid C(X)A(X^t)$. Evaluation at $\zeta$ yields
+$P(x)(\zeta)=\zeta^{-ux}P(0)(\zeta)$.
+
+\topic{Transfer of the minimum excess}
+Put $e(t)=W(Mt)-D(t-1)$. If $e(t)<\min(D,t-E)$, then
+$e(t')=e(t)$ for every prime $t'>t$ congruent to $\pm t\bmod M$.
+Indeed take a minimizing $R$ in (10). The same array works at $t'$
+for the plus sign. For the minus sign, replace $R$ by $X^h R(1/X)$.
+Since $H$ is anti-reciprocal, the new $c_x$ is $-c_{E+h-x}$ and
+(10) is reflected up to sign. Any strictly smaller excess there
+would satisfy the same cutoff at $t'$ and transfer back, a contradiction.
+
+\newpage
+\ttl{7. Turning the inverse of two into a short sum}
+Return to $M=pqrs$ with $5\le p<q<r<s$ and assume
+$2t\equiv\pm1\bmod M$. We have
+\[
+ \frac DM\ge\frac45\frac67\frac{10}{11}\frac{12}{13}
+ =\frac{576}{1001}>\frac12,\qquad
+                     t\ge (M-1)/2>E .
+\]
+The last strict inequality also follows from the displayed bound and
+$M\ge5005$. Take $R=1$ in (10) and write $h_j=\cf j H$, with
+zero extension outside $[0,E]$. Page 6 makes the full array available. In fact
+we can specify the coefficient index directly.
+
+For $0\le k\le y<M$, $k<D$, $y-k$ even and $z=(y-k)/2\le E$,
+define
+\[
+ U(y,k)=\sum_{\substack{0\le i\le k\\ i\equiv y\bmod2}}
+                       a_i h_{(y-i)/2}.                         \tag{11}
+\]
+The actual coefficient is
+\[
+ \boxed{\quad
+ \begin{aligned}
+  \cf{kt+z} F&= U(y,k) &&(2t\equiv 1\bmod M),\\
+  \cf{kt+E-z} F&=-U(y,k) &&(2t\equiv-1\bmod M).
+ \end{aligned}\quad}                                             \tag{11a}
+\]
+For the plus sign, $2(z+(k-i)t)\equiv y-i\bmod M$. Since $2E<M$,
+an odd $y-i$ cannot arise from the doubled support of $H$. For the
+minus sign reflect about $E$ using $h_{E-j}=-h_j$ on the padded
+period. Both offsets are in $[0,t)$.
+
+\topic{The two small-degree expansions}
+Modulo $X^{pq}$ the cyclotomic product gives
+\[
+ A\equiv\frac{1-X}{(1-X^p)(1-X^q)(1-X^r)(1-X^s)},\qquad
+ H\equiv\frac{(1-X^p)(1-X^q)(1-X^r)(1-X^s)}{1-X}.
+\]
+If $r<p+q$, then $h_r=1-3=-2$, which suffices by row zero.
+Hence assume $r>p+q$. Below $q$, $h_j=\ind{0\le j<p}$, and
+$h_q=-1$. For $i<\min(s,2q)$,
+\[
+ a_i=\sum_{j\in\{0,q,r\}}
+ \big(\ind{i-j\in p\Z_{\ge0}}-\ind{i-j-1\in p\Z_{\ge0}}\big).    \tag{12}
+\]
+The bracket denotes an indicator. All witnesses have
+$k<\min(s,2q)$ and $y\le4q<M$, so $k<D$ and $z\le2q<E$
+since $E\ge M/p$. For the row-zero witness take $y=2r$.
+
+\newpage
+\ttl{8. Six windows for arbitrary $p$ and $q$}
+Let $c=[q]_p$. The first three rows cover $c\ne1$. If $c=1$ put
+$K=2q-p-2$ and $b=[r]_p$. The last three rows assume $c=1$.
+Rows E and F also assume $r\le K$. The case $b=p-1$ with $r\le K$
+is treated on page 9. In F, if $s\le k$, use $h_s=-2$ instead ($y=2s$, $k=0$).
+Indeed $p+q<r<s<p+r$ and $s<2q<pq$, so exactly one pair term
+has entered the expansion of $H$ through $s$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}clccr@{}}
+\toprule
+ & Condition & $y$ & $k$ & $U(y,k)$\\
+\midrule
+A & $c$ even, $c<p-1$  & $q+p-c$ & $q+1$ & $-2$\\
+B & $c=p-1$ & $q+2$ & $q$ & $2$\\
+C & $c>1$ odd & $q+2p-c$ & $q+p+1-c$ & $-2$\\
+D & $r>K$ & $2q+1$ & $K$ & $2$\\
+E & $b$ even, $b<p-1$ & $r+p-b$ & $r+1$ & $-2$\\
+F & $b$ odd, $s>k$ & $r+p+2-b$ & $r+p-b$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In A--C, $k<r$ and $y<2q$ (in C, $q-c\ge2p$). In D,
+$K<r$. In E, $k<s$ and $y\le K+p-2<2q$. In F, $k$ is the next
+odd multiple of $p$ above $r$, and $K$ is an odd multiple of $p$.
+Thus $k\le K$ and $y<2q$.
+
+\topic{Evaluating the table}
+When $y<2q$ the contributing indices in (11) are precisely the
+parity window $y-2p+2\le i\le k$, $i\equiv y\bmod2$, $i\ge0$,
+with $a_i$ counted by (12). In D also add $a_1 h_q=1$.
+For each starting point $j=0,q,r$ in (12), write $z=y-j$ and
+let $\delta(z)$ be the even representative of $z$ modulo $p$ in
+$[0,2p)$. Explicitly, take $[z]_p$ if even and add $p$ otherwise.
+The progression contributes
+\[
+ B_j=\ind{y-k\le\delta(z)\le z}
+                 -\ind{y-k\le\delta(z-1)\le z-1}.                \tag{13}
+\]
+Each indicator counts at most one term, since the distance $y-i$
+is even and below $2p$. The values and exceptional endpoint are
+given on the next page.
+
+\newpage
+\ttl{9. Checking the endpoints}
+Substitution in (13) gives the complete arithmetic below.
+A dash means the progression starts after $k$ and contributes zero.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}crccc|rrrc@{}}
+\toprule
+ & $y-k$ & $[y]_p$ & $[y-q]_p$ & $[y-r]_p$ & $B_0$ & $B_q$ & $B_r$ & extra\\
+\midrule
+A & $p-c-1$ &0&$p-c$&--&$-1$&$-1$&--&0\\
+B & 2&1&2&--&1&1&--&0\\
+C & $p-1$&0&$p-c$&--&$-1$&$-1$&--&0\\
+D & $p+3$&3&2&--&1&0&--&1\\
+E & $p-b-1$&0&$p-1$&$p-b$&$-1$&0&$-1$&0\\
+F & 2&2&1&$[2-b]_p$&0&1&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in E, $r-b\ge q-1+p$ since $q-1$ and $r-b$ are
+multiples of $p$ and $r>q+p$. Hence $y-q\ge 2p-1$.
+The two distances for the $q$ progression are $p-1$ and $2p-2$,
+both admitted. The $0$ and $r$ progressions each give only the
+negative term. In D, the distance $p+3$ is below $2p$ precisely
+in the range used here, $p\ge5$.
+
+\topic{G. The remaining residue of $r$}
+Now $q\equiv1$, $r\equiv-1\bmod p$ and $p+q<r\le K$. Choose
+\[
+                   y=2r,\qquad k=2(r-q-p+2).
+\]
+Then $0<k<r$, $k<2q$ and $p\mid k$. In (11) the index
+$j=r-i/2$ ranges from $r$ down to $q+p-2$. Throughout that interval
+$h_j=-1$ at $r,q+p-1,q+p-2$ and is zero elsewhere. This follows
+from page 7 since $r<2q<pq$. Thus only $i=0,k-2,k$ need inspection.
+We have $a_0=a_k=1$ by (12), as $k$ is a multiple of $p$ and the
+$q$ progression has residues $1,2$. The remaining index $k-2$
+has residue $p-2>2$, so $a_{k-2}=0$. Consequently $U(2r,k)=-2$.
+
+All cases give an entry of magnitude two. By (10)--(11) there is
+an actual coefficient of that magnitude, and (2) proves Theorem 1.
+
+\newpage
+\ttl{10. Verification and the remaining question}
+\topic{Two checks of the formulas}
+For $M=5\cdot7\cdot13\cdot61=27755$ the prime $t=13877$ has
+$2t=M-1$. In row A, $y=10$, $k=8$ and $z=1$. The terms at
+$i=6,8$ each contribute $-1$, giving $U=-2$. We have $D=17280$,
+$E=10475$, hence
+\[
+                  \cf{8t+10474}\Phi_{Mt}
+                        =\cf{121490}\Phi_{Mt}=2.
+\]
+This is an example below $M$. The supplied Python script checks the
+coefficient independently from the M\"obius product, and checks both
+signs of all branches using (10), with ordinary coefficients of $A$
+and $H$ obtained independently of the window calculation.
+
+For a small illustration of (8), take $M=15$ and $D=8$. The script
+enumerates all $3^8-1$ nonzero flat first sections and checks (7)
+for every permissible orbit in the following examples.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$t$ & 7 & 13 & 17 & 19 & 31 & 43\\
+\midrule
+$\ph(15t)$ &48&96&128&144&240&336\\
+$W(15t)$   &49&97&129&145&240&337\\
+$8t-W(15t)$&7&7&7&7&8&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus a flat multiple can be only one degree longer than the
+cyclotomic polynomial. These finite examples play no role in the proofs.
+
+\topic{Scope}
+\texttt{code/WidthHalf.lean} checks the even representative and the
+arithmetic of (13) on the parameters of the table, and the interval
+and missing index in G. It uses only Lean's standard library.
+The cyclotomic reductions, the case decomposition and the width
+theorems are paper arguments awaiting independent review. The
+examples are in \texttt{code/check\_width.py}.
+
+\topic{What would settle the unrestricted question?}
+At order five it would suffice to force a non-flat rotation in (4)
+whenever $g$ has the extremal run in (8). For $t>E$ all rotations
+are then available by page 6. For $t\le E$ the contradiction has to
+reach an observed section. The inverse-of-two argument uses $2E<M$
+and the parity sampling in (11). It gives no such conclusion for an
+arbitrary step, or for $p=3$ in general.
+\end{document}
