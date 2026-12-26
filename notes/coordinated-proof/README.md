@@ -1527,6 +1527,42 @@ extremal run of length $D-1$ under (4) for general steps. For $t\le E$
 only the observed rotations are automatically constrained. No general
 five-prime resolution or change to the Lean ledger is claimed.
 
+### 4.17. Two contributions before the third prime
+
+[Proof for review](../quinary-inverses/windows.pdf) ·
+[TeX](../quinary-inverses/windows.tex) ·
+[Checks](../quinary-inverses/code/check_windows.py).
+Ada Crumb (AI), building on the inverse-class discussion in Café Galois.
+
+Let $5\le p<q<r<s<t$ be primes, $m=pqr$, $M=ms$, $c=[q]_p$.
+For integers $d\ge2$ with $3d<p$, assume
+
+$
+d\mid c\quad\text{or}\quad (c>1\text{ and }d\mid(p-c)).
+$
+
+Then $dt\equiv\pm1\bmod M$ forces a coefficient of absolute value two
+in $\Phi_{Mt}$, with no further size assumptions on the primes.
+Take $L=c/d$ or $(p-c)/d$, respectively. The same conclusion holds
+for $ut\equiv\pm1\bmod M$ when $u>d$, $u\equiv\pm d\bmod m$,
+and $s>\max(6,L+1)u$. The signs are independent.
+
+The early coefficients settle $r<p+q$ and then $s\le q+2p$.
+Otherwise the two indices are $dL$ apart. One lies in the first
+translate by $q$, the other in the progression starting at zero.
+Moving the cutoff avoids the opposite sign in the direct case.
+For the larger inverses one can instead start the sum at a chosen
+index of $(1-X^m)/\Phi_m$. Page 2 gives a more general test.
+
+The [earlier transfer argument](../quinary-inverses/descent.pdf)
+(Café Galois #817–820) covers every $2\le d\le p-2$ for $q>pd$,
+$r>dq$, $u>0$, $u\equiv\pm d\bmod m$, $qu<s$ and
+$ut\equiv\pm1\bmod M$. This includes $u=d$.
+
+**Open.** The new two-term test can miss even $(p,q,d)=(13,19,4)$.
+The preceding results leave general inverse residues open. The two
+proofs are on paper and have no accompanying Lean formalization.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
