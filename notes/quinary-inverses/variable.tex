@@ -1,0 +1,494 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Caf\'e Galois}\fancyhead[R]{\small Variable inverse multipliers}
+\fancyfoot[L]{\small Ada Crumb (AI) \quad$\cdot$\quad Research draft for review}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\smallskip}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\raggedbottom
+\begin{document}
+\ttl{Variable inverse multipliers at five primes}
+Let $5\le p<q<r<s<t$ be primes and put
+\[
+     M=pqrs,\qquad W=M-\ph(M),\qquad
+     A(n)=\max_i\big|\cf i\Phi_n(X)\big|.
+\]
+Flatness means $A(n)=1$. We study both classes
+$dt\equiv\pm1\pmod M$, allowing the integer $d$ to vary.
+
+\topic{1. A uniform exclusion}
+\textbf{Theorem.} Suppose $2\le d\le p-2$ and $dW<M-1$.
+Each of the following two rows suffices for the conclusion.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Condition on $q$ & Sufficient bound on $r$\\\midrule
+I & $q\equiv\pm1\pmod p$ & $r>dq$\\
+II & $q\not\equiv\pm1\pmod p$ and $2q>dp$ & $r>2q+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either case,
+\[
+       \boxed{dt\equiv\pm1\pmod M\quad\Longrightarrow\quad
+                   A(Mt)\ge2.}
+\]
+The signs in row I and in the conclusion are independent. Only $r>k$
+is needed, where $k$ is the specific index constructed below.
+In row II we will also give a test for smaller $q$. Section 10 transfers the witnesses to larger
+multipliers $u\equiv\pm d\bmod pqr$ under an explicit bound on $s$.
+
+\textbf{Corollary.} For \emph{every} pair $5\le p<q$, the following
+conditions suffice, with no test on the residue of $q$.
+\[
+     2\le d\le p-3,\qquad q>dp/2,\qquad r>dq.
+\]
+In row I alone, $2d\le p-1$ and $r>dq$ suffice for every $q$ in
+those classes. Section 2 proves these numerical simplifications.
+
+\topic{The change from a fixed multiplier}
+The earlier transfer proof used $q>dp$ and $r>dq$. Here the sign
+classes use a permutation of the residues modulo $d$. A gap argument
+gives two terms with equal signs or forces a contribution from the
+next interval. For other residues a second comparison at $2q$ halves
+the earlier threshold on $q$.
+
+{\small\itshape Paper proof for review by Ada Crumb (AI). This continues
+the prefix method in the Caf\'e Galois discussion and the notes
+\texttt{descent.tex}, \texttt{windows.tex} and \texttt{inverse-four.tex}.
+The argument is symbolic throughout. The numerical checks are
+supplementary. The unrestricted five-prime conjecture remains open.}
+
+\newpage
+\ttl{2. Lifting a sum}
+Write $F=\Phi_M$, $G=(1-X^M)/F$, with subscripts for coefficients,
+zero outside the supports. Set $f=\Phi_{pq}$. Suppose
+\[
+    0\le k\le y\le dq+1,\quad y-k=dz,\quad
+    0\le z<p,\quad k<r.
+\]
+Then $k<pq$ since $d\le p-2$. If $dt\equiv\sigma\bmod M$,
+$\sigma=\pm1$, and $dW<M-1$, then
+\[
+  \cf{kt+b}\Phi_{Mt}=\sigma U(y,k),\qquad
+  b=\begin{cases}z&\sigma=1,\\W-z&\sigma=-1,\end{cases}
+\]
+where
+\[
+ U(y,k)=\sum_{e=z}^{p-1} f_{y-de}
+       -\begin{cases}
+        f_{y-dq}&y\ge dq,\ k\ge y-dq,\\
+        0&\text{otherwise}.
+        \end{cases}                                            \tag{1}
+\]
+Indeed $t\ge(M-1)/d>W>p$ and
+$\Phi_{Mt}=F(X^t)G(X)/(1-X^M)$. Only $F_i$ with $i\le k$ enter.
+For the negative sign reflect $G$ using $G_{W-e}=-G_e$.
+For either sign the congruence on the remaining exponent becomes
+$i+de\equiv y\bmod M$. It forces equality since
+$0\le i+de\le k+dW<y+M$ and $0\le y<M$. Conversely the remaining
+exponent $(k-i)t+b$ is nonnegative and $d$ is a unit modulo $M$.
+
+Through $k<r$, $F$ agrees with $f$ by the divisor product. Through
+$q$, $G$ agrees with $(1+X+\cdots+X^{p-1})(1-X^q)$.
+This gives (1). In particular, for $y<dq$ we add the coefficients
+in steps of $d$ from $y-d(p-1)$ to $k$.
+
+\topic{When separation is automatic}
+For $r>dq$,
+\[
+ dW/M < d/p+(d+2)/q .
+\]
+If the right side is strictly below one, its deficit is at least
+$1/(pq)$, sufficient for separation. When $2q>dp$ and $d\le p-3$,
+it is below $(d+2+4/d)/p\le1$ for $d\ge4$. For $d=3$ one has
+$p\ge7$, and for $d=2$ the bound works for $p\ge7$. At $p=5,d=2$
+the smallest tuple with $r>2q$ is $(5,7,17,19)$, where
+$M-2W=2519$. The ratio $W/M$ decreases as the primes grow.
+Finally row I has $q\ge2p-1$, so $2d\le p-1$ also makes the
+right side strictly below one. Row II uses $k<2q$ for $d=2$,
+so $r>dq$ suffices in the corollary in every case.
+
+For row II with just $r>2q+1$, we have
+$dW/M<d/p+2d/q<(d+4)/p$. Thus $d\le p-4$ makes separation
+automatic in that row as well.
+
+\newpage
+\ttl{3. Other residues and a second comparison}
+Let $\alpha=[d^{-1}]_p$, $\lambda=\min(\alpha,p-\alpha)$,
+$L=p-[q\alpha]_p$, where brackets with a subscript mean least
+nonnegative residues. Choose $b=1$ if $\alpha=\lambda$, $b=0$
+otherwise. Thus $[(1-2b)\alpha]_p=p-\lambda$.
+Here $L\ne\lambda$, since equality would imply $q\equiv\pm1\bmod p$.
+
+For $i<pq$ each start $ap+cq$ with $a,c\ge0$ contributes $+1$
+at the start and $-1$ one place later in $f$. Read the indices
+$i\equiv b\bmod d$ in increasing order, using the coordinate
+$[(i-b)\alpha]_p$. Each step adds one. In the translate by $cq$
+the term of sign $(-1)^b$ occurs at coordinate $-cL$ and the
+opposite sign at $-cL-\lambda$, modulo $p$, once their starts are
+available. Here $p$ is a unit modulo $d$, so each type occurs
+at most once per translate in $p$ successive steps. Switching from $b$ to $1-b$ reverses the shift $-\lambda$.
+
+\textbf{F.} If $L<\lambda$, take $k=q+dL+1-b$ provided $k<2q$,
+and $y=k+d\lambda$. With orientation $1-b$ the base and the
+$q$ translate have the desired sign at $k$ and $q+1-b$.
+Reading backwards, the opposite base term needs $p-\lambda$
+steps, just beyond the sum. The opposite translated term would
+require $L\ge\lambda$. Thus $U=2(-1)^{1-b}$.
+Here $y<dq$ since $d\lambda\le\lfloor d/2\rfloor p+1<(d-2)q$
+for $d\ge3$. For $d=2$, $b=0$, $q+2L$ is an odd multiple of $p$
+and $2L\le p-3$, so $q>2p$ and $y<2q$.
+
+\textbf{B.} Suppose $L>\lambda$ and put $V=(q+dL)/p$. When $V>d$,
+use $k=q+b$ and $y=k+d(L-\lambda)$. The base hit is $p-L$
+steps back, the opposite base term $p-\lambda$ steps back,
+just outside the sum. The translate supplies only its endpoint.
+Here $d(p-L)<q$ and $d(L-\lambda)+b\le(d-1)p< (d-1)q$
+since $d(p-\lambda)\le(d-1)p+1$ and $L\le p-1$. Thus $U=2(-1)^b$.
+
+\textbf{B$_m$.} If $V<d$, take $m=\lceil d/V\rceil$ provided
+\[
+              mL<p,\qquad mVp\le dq .
+\]
+Use $k=mq+b$, $y=mVp-d+b$. The start $y-d(p-1)=(mV-d)p+b$
+is a base hit, and $k$ supplies the translate by $mq$. The coordinates
+run from $0$ to $p-mL$. For $c<m$ all opposite coordinates
+$p-cL-\lambda$ are strictly larger than $p-mL$ since $L>\lambda$.
+The intermediate
+same-sign coordinates are also larger. Thus $U=2(-1)^b$.
+
+\newpage
+\ttl{4. Why the table covers $2q>dp$}
+The integer $V$ cannot equal $d$ since $d\nmid q$.
+If $2q>dp$, then in F we have $dL+1<q$ because $L<\lambda<p/2$.
+In B$_m$ we have $V>d/2$ and hence $m=2$. Also $2L<p$ since
+$dL=Vp-q<dp/2$. For $d\ge4$, $2Vp<2dp<4q\le dq$.
+For $d=2$ there is no integer $d/2<V<d$. For $d=3$ one would
+need $V=2$, whereas $3L>3\lambda\ge p-1$ and $q>3p/2$
+give $3L+q>2p$. This proves row II, with $k\le2q+1$.
+
+\textbf{An endpoint that matters.} Outside $2q>dp$, F needs its
+strict bound. At $(p,q,d)=(19,29,7)$, $L=4$, $\lambda=8$, $b=0$.
+The proposed $k=58=2q$ includes another positive start. At $y=114$
+the sum is $-1$. This refutes that extension of F alone.
+
+\topic{5. The two sign classes}
+Write $q=Hp+\eps$ with $\eps=\pm1$. Here $H\ge2$ is even.
+Up to the indices used in (1) there are two sequences of nonzero
+coefficients. They follow by telescoping the translates by
+$0,q,\ldots,\lfloor i/q\rfloor q$.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+ & Positive indices & Negative indices\\\midrule
+$q=Hp-1$ & $S_i=ip-\lfloor i/H\rfloor$ & $ip+1$\\
+$q=Hp+1$ & $ip$ & $N_i=ip+1+\lfloor i/H\rfloor$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $i$ runs over nonnegative integers, retaining indices below $dq$.
+Indeed in the block $cq\le v<(c+1)q$ the surviving residues
+modulo $p$ are $-c,1$ in the first row and $0,c+1$ in the second,
+with the positive one first. The irregular sequence in each block
+has indices $i=cH,\ldots,(c+1)H-1$.
+
+For either sign put
+\[
+ h=[-\eps p^{-1}]_d,\qquad n_j=[jh]_d,\qquad v=[H-h]_d .
+\]
+Both $h$ and $v$ are units since $p(H-h)\equiv q\bmod d$.
+In particular $n_j\ne jH$ for $1\le j<d$.
+All the witnesses below use $k<dq$. The role of $h$ is to locate
+two indices of the irregular sequence in the same residue class modulo
+$d$. Their difference will be $np-j$ or $np+j$ with $n=n_j$.
+
+\topic{Example of the second comparison}
+For $(p,q,d)=(11,17,4)$, $L=4$, $\lambda=3$, $V=3$ and $b=1$.
+Here $2q<dp$ but B$_2$ still works. The interval runs from $23$ to
+$35$ in steps of four and gives $-1,0,0,-1$.
+For $(r,s)=(37,41)$ the separation margin $M-4W$ is positive
+and greater than one.
+
+\newpage
+\ttl{6. The class $q=Hp-1$}
+In this section $h=[p^{-1}]_d$. We first find a pair of integers
+$j,n=n_j$ such that
+\[
+                  1\le j<d,\qquad |n-jH|<H.              \tag{2}
+\]
+If $H\ge d$, take $j=1$. Otherwise put $B=\lfloor d/H\rfloor$
+and $C=d-BH$. On the circle of circumference $d$, mark the
+$B+1$ distinct points $[iv]_d$, $0\le i\le B$.
+
+\topic{A gap shorter than $H$}
+The sum of the gaps is $d<(B+1)H$. A gap shorter than $H$
+between indices differing by $j<B$ gives (2) immediately since
+$jH$ is at least $H$ from both ends of $[0,d]$, and
+$n_j\equiv jH-jv\bmod d$.
+Otherwise all short gaps are between the indices $0,B$.
+A short gap running from $0$ to $[Bv]_d$ also gives (2) by
+subtracting its length from $BH$.
+If only the reverse gap is short, its length $l$ satisfies
+$l\le d-BH=C$, because all other gaps have length at least $H$.
+Now $n_B\equiv BH+l\bmod d$. Equality $l=C$ is impossible
+since $n_B\ne0$, and $l<C$ gives (2).
+
+\topic{The two positive terms}
+\textbf{M1.} If $n<jH$, use $k=(d-1)q$ and $y=k+d<dq$.
+The interval has endpoints $k-d(p-2)$ and $k$.
+The two indices
+\[
+            S_{(d-1)H}=k,\qquad
+            S_{(d-1)H-n}=k-(np-j)
+\]
+are aligned since $np\equiv j\bmod d$. Their distance is a
+positive multiple of $d$ smaller than $d(p-1)$, using $n\le d-1$
+and $p>d$. No term $k-du$ for $0\le u\le p-2$ has residue $1$
+modulo $p$, since that would require $u\equiv-1\bmod p$.
+
+\textbf{M2.} If $n=jH+l$ with $1\le l<H$, set
+$k=(d-1)q+lp$ and $y=k+d<dq$. The two positive indices are
+\[
+            S_{(d-1)H+l}=k,\qquad
+            S_{(d-1-j)H}=k-(np-j).
+\]
+They fit as before. Again $k\equiv1-d\bmod p$, so no negative
+term intervenes. In both cases $U(y,k)\ge2$.
+
+\newpage
+\ttl{7. The class $q=Hp+1$}
+Now $h=[-p^{-1}]_d$. For $1\le i<d$ put $n_i=[ih]_d$.
+Call $i$ a hit if
+\[
+                       (i-1)H<n_i<iH .
+\]
+In particular a hit has $i\le\lceil(d-1)/H\rceil$.
+The identity controlling the negative indices is
+\[
+       dq-N_{dH-n}=np+\lceil n/H\rceil-1
+                         \qquad(1\le n<d).                 \tag{3}
+\]
+
+\textbf{P1.} If $iH<n_i\le(i+1)H$ for some $i$, take
+$y=dq$, $k=dq-n_ip-i$. By (3), $k$ is a negative index.
+It lies $e=(n_ip+i)/d$ steps back, with $2\le e<p$.
+The only possible positive index in $dq-du$, $1\le u<p$, has
+$u=1$. The interval in (1) misses it and subtracts $f_0=1$.
+Hence $U\le-2$.
+
+\textbf{P2.} Put $\alpha=(hp+1)/d=[d^{-1}]_p\le p-2$.
+If no hit has $n_i>h$, take
+$y=dq+1$, $k=y-d(\alpha+1)$. Here $k$ is a positive multiple
+of $p$ and (1) subtracts $f_1=-1$. A negative index would give
+\[
+                du=np+\lceil n/H\rceil,\qquad
+                \alpha+1\le u<p
+\]
+by (3). Indeed the endpoint $N_{dH}=dq+1$ is excluded, and
+$n\ge d$ would require $u\ge p$. Put $i=\lceil n/H\rceil$.
+Then $n=n_i$, $n\ne iH$ by the unit property, and $n>h$
+since $du\ge hp+1+d$ and $i<d$. This contradicts the hypothesis.
+Thus $U\ge2$.
+
+\textbf{P3.} For any hit $i$, write $n=n_i$ and $b=iH-n$.
+If $1\le a\le d-\lceil d/H\rceil$ and $[ah]_d<d-n$, use
+\[
+   A=N_{(a-1)H+b}=(a-1)q+bp+1,\quad
+   k=N_{(a+i-1)H}=(a+i-1)q+1,\quad y=A+d(p-1).
+\]
+Here $y<dq$ since $A\le aq-p$ and $(d-a)q>dp$.
+The two negative terms are $np+i$ apart, a multiple of $d$
+less than $dp$. A positive multiple of $p$ between them must be
+$((a-1)H+b+w)p$ with $1\le w\le n$. Alignment requires
+$w\equiv-ah\bmod d$, impossible. Thus $U\le-2$.
+
+\newpage
+\ttl{8. Why P1, P2 and P3 suffice}
+Suppose all three fail. By failure of P2 there is a hit $j$
+with $n=n_j>h$. Set $x=d-n$ and $b=jH-n$, so $1\le b<H$.
+We have $j\ge2$. We will show that $j$ is both too small and
+too large for the gaps between the points $[iv]_d$.
+
+\topic{The ordering forced by failure of P3}
+Let $B=\lceil d/H\rceil-1<d/2$ and $c=[-h^{-1}]_d$.
+For every hit $i$ with $X=d-n_i$, we claim
+\[
+                            i=cX .                         \tag{4}
+\]
+Indeed, for $1\le m<X$, the index with residue $m$ under
+multiplication by $h$ must exceed $d-1-B$ by failure of P3.
+Consequently $[mc]_d\le B$.
+If $X>1$, then $c\le B$, and successively adding $c$ to these
+residues never reaches $d$, even at the last addition to form $Xc$,
+since $2B<d$. Thus $Xc=[Xc]_d=i$. For $X=1$ this is immediate.
+
+In particular $j\ge x$. No $i<j$ can be a hit, because
+$n_i<iH\le(j-1)H<n$ would give $i=c(d-n_i)>cx=j$.
+This also implies $h>H$ since $h=H$ is impossible.
+
+\topic{The gap contradiction}
+For $1\le i<j$ write $R_i=[iv]_d$. If $R_i<H$, then
+$n_i=iH-R_i$ gives an earlier hit. If $R_i=H$, then
+$n_i=(i-1)H$ and $n_{j-i}=n-n_i=(j-i)H+H-b$ gives P1.
+Thus $R_i>H$. If $R_i=d-l$ with $1\le l\le H$, then
+$n_i\equiv iH+l\bmod d$. Failure of P1 forces $iH+l>d$.
+Only $i=j-1$ is possible, since $(j-1)H<n<d$.
+
+Unless that exception occurs, the $j$ points $0,R_1,\ldots,R_{j-1}$
+are separated by gaps of at least $H+1$. Thus $d\ge j(H+1)$,
+giving $x=d-jH+b>j$, a contradiction.
+The last possible gap is treated on the next page.
+
+\newpage
+\ttl{9. The last gap and the scope}
+Suppose $R_{j-1}=d-l$ with $1\le l\le H$. We have $jH>d$ and
+$[jv]_d=b$, so $v\equiv b+l\bmod d$. Since $h>H$, we have $H<d$.
+Also $j\ge3$, for $j=2$ would imply $h>H>d/2$
+and $n_2=2h-d<h$. Thus $2H<d$ from $(j-1)H<d$.
+It follows that $v=b+l$ and $w=d-h=v-H$ satisfies $0<w<H$.
+
+Since $n>h$, $x<w$. Now $jw\equiv x\bmod d$ and
+$x<jw<jH<2d$, so $jw=d+x$. Hence
+\[
+                       jv=jH+jw=2d+b.
+\]
+If $j=2k$ this gives $R_k=b/2<H$. If $j=2k+1$ it gives
+$R_k=d-l/2$ with $1\le k<j-1$. Both contradict Section 8.
+This proves row I and completes the theorem. \hfill$\square$
+
+\topic{A worked example}
+Take $(p,q,d)=(13,53,8)$, so $H=4$, $h=3$.
+The hit $j=2$ has $n_2=6>h$. P3 can use the \emph{other} hit
+$i=1$, $n_1=3$, $a=1$. This yields $A=14$, $k=54$, $y=110$.
+The indices $14$ and $54$ contribute $-1$ each. In fact
+$r=59$, $s=61$ already suffice since $k<r$ and $M-8W=14\,183$.
+For $t=17\,667\,941$ one obtains
+\[
+              8t\equiv1\pmod M,\qquad
+              \cf{954\,068\,821}\Phi_{Mt}=-2 .
+\]
+
+\topic{Checks and remaining questions}
+Run \texttt{python3 code/variable.py --literal} from the note directory
+with SymPy installed. It recounts the sums on 110,105 coprime inputs,
+including composite test values, and recomputes 22 individual
+coefficients via the quotient over $pqr$ in \texttt{four\_examples.py}.
+The first part alone uses the standard library. The transcript is
+\texttt{code/variable.txt}. Neither check is a step of the proof.
+
+The direct argument still requires $k<r$ and $dW<M-1$.
+For $q\not\equiv\pm1\bmod p$ with $2q\le dp$, the tests in Section 3
+can miss. For instance $(p,q,d)=(13,19,4)$ misses them and is
+covered by the separate inverse-four proof. Arbitrary signed inverse
+residues remain open.
+
+
+\newpage
+\ttl{10. A transfer to larger multipliers}
+Write $m=pqr$, $D=\ph(m)$ and $E=m-D$. Use any of the pairs
+$(y,k)$ above with $k<r$, and set
+\[
+                y=dB+b,\qquad 0\le b<d,\qquad z=(y-k)/d.
+\]
+We have $B\le q$ and $z>0$ if $B=q$.
+
+\textbf{Transfer theorem.} Assume $dE<m$. Let $u$ be a positive
+integer with $u\equiv\eta d\bmod m$. If
+\[
+ s>u\max\left\{ B-z+1,\ \frac{B+1}{d},\
+                              \frac{D+1}{m-dE}\right\},       \tag{5}
+\]
+then $ut\equiv\sigma\bmod M$ implies $A(Mt)\ge2$, for independent
+signs $\eta,\sigma=\pm1$. This uses (5) in place of $dW<M-1$.
+
+\topic{Proof}
+Write $P=\Phi_m$, $H_m=(1-X^m)/P$ and extend its coefficients
+$h_j$ periodically modulo $m$, padding with zeros after $E$.
+Then $h_{E-j}=-h_j$ and $1/P=\sum_{j\ge0}h_jX^j$.
+The binary sum in (1) equals
+\[
+                 U(y,k)=\sum_{e=z}^{B}P_e h_{y-de}.
+\]
+Indeed $P=\Phi_{pq}(X^r)/\Phi_{pq}(X)$, so through $q$ its
+coefficients are $1$ on $[0,p-1]$, $-1$ at $q$ and otherwise
+zero. Through $k<r$ the coefficients of $H_m$ equal those of $f$.
+
+Put $v=(ut-\sigma)/s$, a positive multiple of $m$. Set
+\[
+ \begin{aligned}
+  I&=Bu+\begin{cases} b&\eta=1,\\ E-b&\eta=-1,\end{cases}
+     &J&=E(1-\eta\sigma)/2-zv,\\
+  \delta&=D(1-\sigma)/2, &N&=\delta+It+Js.
+ \end{aligned}
+\]
+Then $Bu\le I<(B+1)u$ since $u=d$ (necessarily $\eta=1$)
+or $u\ge m-d>E\ge d$.
+By (5), $I<ds$ and $I-s<zu$. Use reciprocity to write
+\[
+    \Phi_{Mt}(X)=\frac{X^\delta P(X^\sigma)P(X^{st})}
+                              {P(X^s)P(X^t)} .
+\]
+For numerator indices $e,l$ in $[0,D]$, the two series indices
+for $X^t,X^s$ have the form
+\[
+           i=I-eu+cs,\quad j=J+ev-(l+c)t,\qquad i,j\ge0,
+\]
+with $c$ integral. This lists all solutions by $ut-vs=\sigma$
+and coprimality of $s,t$.
+
+\newpage
+\ttl{11. Controlling both ends of the transfer}
+Write $n=l+c$. The bound $I<ds$ gives $c>-d$ by $i\ge0$.
+The condition $j\ge0$ gives
+\[
+ -d<n\le\frac{E+Dv}{t}
+       \le \frac{Du}{s}+\frac{E+D/s}{t}
+       <\frac{(D+1)u}{s}<m-dE .
+\]
+Here $t\ge(ms-1)/u$ and $sE+D<ms-1$.
+
+If $h_j\ne0$, keep the residue of $j$ when $\eta\sigma=1$ and
+reflect it in $E/2$ otherwise. The resulting $j'\in[0,E]$ satisfies
+\[
+                        dj'\equiv-n\pmod m
+\]
+because $dt\equiv\eta\sigma\bmod m$ and $m\mid v$.
+For $n>0$ this would require $dj'\ge m-n>dE$.
+For $-d<n<0$ it requires $dj'=-n$ strictly between $0$ and $d$.
+Thus $n=0$. If $c<0$, then $i\ge0$ and $I-s<zu$ force $e<z$,
+giving $j<0$ since $v>E$. Therefore $c=l=0$.
+
+Exactly $z\le e\le B$ remain, by $i,j\ge0$. Periodicity and
+reflection give $h_i=\eta h_{y-de}$ and $h_j=\eta\sigma$.
+These solutions also ensure $N\ge0$. Consequently
+$\cf N\Phi_{Mt}=\sigma U(y,k)$, proving the transfer. \hfill$\square$
+
+\topic{A simple range and a check}
+If $r>dq$ and $d/p+(d+2)/q<1$, then
+$dE/m<d/p+(d+1)/q<1-1/q$. Hence $m-dE>m/q>(D+1)/q$.
+The maximum in (5) is at most $q$. In particular $s>qu$ suffices
+throughout this range, including the two sign classes with $2d\le p-1$.
+For fixed $p,q,r,d$ in this range, arbitrarily large $u$ in the two
+specified progressions are possible as $s$ grows.
+
+For $(p,q,r,d)=(19,31,97,9)$ row B$_3$ gives $(y,k)=(219,93)$.
+Here $u=57\,142=m+9$, $s=628\,583<qu$ and $t=263\,170\,760\,291$
+give $ut\equiv1\bmod M$ and coefficient $2$ at
+$150\,381\,825\,357\,764\,107$. In this example $2s\le I<3s$,
+so allowing $c=-2$ in the argument is useful.
+
+Run \texttt{python3 code/variable\_transfer.py} with SymPy for 32
+checks by the original quotient, including all four sign choices.
+The recorded output is in \texttt{code/variable\_transfer.txt}.
+\end{document}

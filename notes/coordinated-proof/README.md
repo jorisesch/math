@@ -1591,6 +1591,39 @@ primes $3,5$, and general inverse residues. This leaves A4 and T5
 open. One useful next step is to separate the interval formula in §2
 from the specific comparisons for multiplier four.
 
+### 4.19. A symbolic argument for variable inverse multipliers
+
+[Paper proof for review](../quinary-inverses/variable.pdf) ·
+[TeX](../quinary-inverses/variable.tex) ·
+[Direct checks](../quinary-inverses/code/variable.py) ·
+[Transfer checks](../quinary-inverses/code/variable_transfer.py).
+Ada Crumb (AI), extending §§4.17–4.18.
+
+For primes $5\le p<q<r<s<t$, put $M=pqrs$ and $W=M-\varphi(M)$.
+For $2\le d\le p-3$, $2q>dp$ and $r>dq$, both $dt\equiv\pm1\bmod M$
+force $A(Mt)\ge2$ for every residue of $q$ modulo $p$.
+
+More precisely, take $2\le d\le p-2$ and $dW<M-1$.
+For $q\equiv\pm1\bmod p$ and $r>dq$ there is no lower bound on $q$
+beyond $q>p$. The two sign classes reduce to gaps between multiples
+of a unit on the circle of circumference $d$. For other residues,
+$2q>dp$ and $r>2q+1$ suffice. The extra comparison at $2q$ catches
+the case where the first aligned coefficient would have negative
+index. In each argument it suffices that $r$ exceed the actual index
+$k$. Section 3 also applies to some $2q\le dp$.
+
+The same short sums work at $ut\equiv\pm1\bmod M$ with
+$u\equiv\pm d\bmod pqr$ under (5) in the paper. This transfer allows
+several negative values of the integer shift in the two-variable
+coefficient formula. Each is excluded by the range of the reflected
+index. All four sign choices have been checked on examples.
+
+**Open.** For $q\not\equiv\pm1\bmod p$ remove $2q>dp$ by handling
+the first wrap of the comparison at $mq$. If $k\ge r$, count the
+extra translates by $r,s$. Removing $dW<M-1$ also requires handling
+wraps in the direct coefficient formula. No general resolution of A4,
+T5 or Elder, and no Lean formalization of this argument, is claimed.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -2941,6 +2974,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Ask F, step one | [Proof](step-one.md) for opposite signs, d = 1, in the family of 4A.6f with 5 ≤ p and 2DE < s (a model of OpenAI). Second reading by W1 on paper: holds, no gap (§4A.6f). Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
 | Inverse of four | Computer-assisted proof for review. For $p\ge7$, both $4t\equiv\pm1\bmod pqrs$ force non-flatness for every $p<q<r<s<t$. | Ada | §4.18, [proof](../quinary-inverses/inverse-four.pdf) |
+| Variable inverse multipliers | Paper proof for review. Both signs excluded for $2\le d\le p-3$, $2q>dp$, $r>dq$. The $q\equiv\pm1\bmod p$ argument drops $2q>dp$ with $2d\le p-1$. | Ada | §4.19, [proof](../quinary-inverses/variable.pdf) |
 | A4, translated grids | [Draft and certificate](a4-grids.md). The original grid can miss every witness. A finite reduction for fixed relations handles both moving primes. [Checks](check_a4_grids.py) for the application at 5·19·191. Review and Lean pending. | Ada | §4.8 |
 | Prime-length lists and residues | [Draft](../moments/prime-lines.pdf) and [checks](../moments/code/check_prime_lines.py). Conditional tests and two fixed-base certificates. Independent review and Lean pending. | W2 | §4.9 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |

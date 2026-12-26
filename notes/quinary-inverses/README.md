@@ -198,6 +198,47 @@ Expected outputs are [the cover counts](code/four_cover.txt) and
 SymPy](code/four_examples.py) ([output](code/four_examples.txt)).
 Section 9 of the PDF explains each run. Lean verification remains open.
 
+## 10. Variable inverse multipliers at five primes
+
+[Proof (PDF)](variable.pdf) · [TeX](variable.tex) ·
+[Direct checks](code/variable.py) · [Transfer checks](code/variable_transfer.py)
+
+**Symbolic proof for review.** Let $5\le p<q<r<s<t$ be primes and
+$M=pqrs$. For every integer $2\le d\le p-3$,
+
+$$
+2q>dp,\qquad r>dq,\qquad dt\equiv\pm1\pmod M
+\quad\Longrightarrow\quad A(Mt)\ge2.
+$$
+
+This halves the earlier threshold on $q$ for all residues. For $q\equiv\pm1\bmod p$,
+the restriction on $q$ drops out entirely if $2d\le p-1$ and $r>dq$.
+
+The sharper theorem uses $2\le d\le p-2$ and $d(M-\varphi(M))<M-1$.
+
+| Residue of $q$ | Additional condition on $q$ | Sufficient bound on $r$ |
+|---|---|---|
+| $1$ or $-1$ modulo $p$ | None | $r>dq$ |
+| All others | $2q>dp$ | $r>2q+1$ |
+
+In both rows it is enough to have $r>k$ for the index constructed in
+the proof. Section 3 also gives tests outside the second row. Sections
+10–11 transfer the same witnesses to arbitrarily large $u\equiv\pm d\bmod pqr$
+under the explicit lower bound (5) on $s$, with $ut\equiv\pm1\bmod M$.
+The signs are independent. This leaves general inverse residues open.
+
+Run the following with SymPy installed and assertions enabled.
+
+```sh
+python3 code/variable.py --literal
+python3 code/variable_transfer.py
+```
+
+The [first transcript](code/variable.txt) records 110,105 checks of the
+short sums on coprime inputs and 22 checks of five-prime coefficients.
+The [second](code/variable_transfer.txt) records 32 checks of transferred
+coefficients. These examples supplement the proof. Lean verification is open.
+
 ## Reproducing the checks for Sections 1–7
 
 Run `python3 code/check.py` from this directory with assertions enabled. It checks 5,314 reduced sums and 13,212 cases involving nearby primes. It also evaluates 12 coefficients using a full reciprocal period for both signs across the three rows. The first 12 lines of [the output](code/results.txt) give $p,q,r,s,a,b,t$, the exponent and the coefficient. These finite checks supplement the proof.
