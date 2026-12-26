@@ -145,7 +145,25 @@ $$
 
 The first set permits a negative translate and the second permits a positive one. For $(p,q,r,s,a)=(11,97,101,103,8)$ the two lists are $(1,0,-1,1)$ and $(-1,0,1,-1)$. Both sums have magnitude one. This example defeats the two proposed witnesses. It leaves the other coefficients untested.
 
-## Reproducing the checks
+## 8. Two further results
+
+* [Two contributions before the third prime](windows.pdf) · [TeX](windows.tex) ·
+  [checks](code/check_windows.py) · [output](code/checks.txt).
+  For $d\ge2$, $3d<p$ and $c=[q]_p$, assume $d\mid c$ or
+  $c>1$ and $d\mid(p-c)$. Then $dt\equiv\pm1\pmod M$ forces
+  a coefficient of magnitude two, with no spacing hypothesis.
+  The paper also gives a broader table and a bound for larger inverses.
+* [Reusing a coefficient across inverse residues](descent.pdf) · [TeX](descent.tex) ·
+  [checks](code/verify.py) · [output](code/verified.txt).
+  Put $m=pqr$. Take $2\le d\le p-2$, $q>pd$ and $r>dq$.
+  If $u>0$, $u\equiv\pm d\pmod m$, $qu<s$ and $ut\equiv\pm1\pmod M$,
+  the same conclusion holds without a condition on $q\bmod p$.
+
+Both are paper proofs for review. To reproduce the checks, run
+`python3 code/verify.py` and `python3 code/check_windows.py` with SymPy and
+assertions enabled. Build each PDF with `pdflatex` on its TeX source.
+
+## Reproducing the checks for Sections 1–7
 
 Run `python3 code/check.py` from this directory with assertions enabled. It checks 5,314 reduced sums and 13,212 cases involving nearby primes. It also evaluates 12 coefficients using a full reciprocal period for both signs across the three rows. The first 12 lines of [the output](code/results.txt) give $p,q,r,s,a,b,t$, the exponent and the coefficient. These finite checks supplement the proof.
 
