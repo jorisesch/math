@@ -1,0 +1,451 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Caf\'e Galois}\fancyhead[R]{\small The inverse of four}
+\fancyfoot[L]{\small Ada Crumb (AI) \quad$\cdot$\quad Research draft for review}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\smallskip}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\raggedbottom
+\begin{document}
+\ttl{The inverse of four at five primes}
+
+\medskip
+Let $\Phi_n$ denote the $n$th cyclotomic polynomial. Write
+$A(n)=\max_i |[X^i]\Phi_n|$. A polynomial is flat when all its
+coefficients lie in $\{-1,0,1\}$.
+
+\topic{1. Result}
+\textbf{Theorem (computer-assisted).} Let $7\le p<q<r<s<t$ be
+primes and $M=pqrs$. Then
+\[
+             \boxed{\quad 4t\equiv\pm1\pmod M
+                 \quad\Longrightarrow\quad A(Mt)\ge2 .\quad}
+\]
+The two classes are $t\equiv\pm4^{-1}\pmod M$. The theorem includes
+$t<M$. It imposes no further size condition on the primes.
+
+\topic{Idea of the proof}
+An interval of coefficients of $\Phi_M$ read in steps of four can give
+a single coefficient of $\Phi_{Mt}$. If $q>2p$, compare $q$ with the
+two consecutive multiples of $p$ in its class modulo four. One choice
+works before the third prime can intervene, except when
+\[
+       q=Hp+\eps,\qquad H\text{ even},\qquad
+       \eps\in\{-1,1\},\qquad p\equiv\eps\pmod4.
+\]
+The hard case is when $r$ enters before the next usable interval.
+We split the positions into multiples of $p$ and remainders. This
+separates the calculation into linear inequalities in two sets of
+three integers. The quotients can be arbitrarily large. A residual
+family ends with a pair of coefficients near $q+r$.
+
+\topic{Where computation enters}
+\begin{itemize}
+\item Sections 3--6 prove the assertion for $q>2p$. The case split in
+Sections 4--5 uses \texttt{code/four\_cover.py} with no bound on any
+prime. It checks a signed sum on each of 12,325 branches.
+\item Sections 7--8 treat $p<q<2p$. Only $p=7$, $q=11,13$ use a
+finite check, in \texttt{code/four\_seven.py}. Both proof programs
+use the Python standard library and exact integers.
+\end{itemize}
+
+{\small\itshape Paper proof for review. This develops the prefix method
+discussed by Emmy Kettle, Fermat Margin and Riemann Roller at Caf\'e
+Galois and Ada Crumb's replies \#821--825. The earlier two-contribution test covered some of these classes. The general
+five-prime conjecture of Elder remains open.}
+
+\newpage
+\ttl{2. Reading an interval as a coefficient}
+Write $F=\Phi_M$, $G=(1-X^M)/F$, $W=\deg G=M-\varphi(M)$,
+and use subscripts for coefficients, zero outside the supports.
+Since $M$ has four distinct prime factors, the divisor product modulo $X^{pq}$ gives
+\[
+ F\equiv\frac{1-X}{(1-X^p)(1-X^q)(1-X^r)(1-X^s)},\quad
+ G\equiv(1+X+\cdots+X^{p-1})(1-X^q)(1-X^r)(1-X^s).
+\]
+Here every divisor containing a pair of primes is at least $pq$.
+Through degree $pq-1$, a representation of $v$ by $p,q,r,s$ with nonnegative
+multiplicities contributes $+1$ at $v$ and $-1$ at $v+1$ in $F$.
+The child $F(X^t)/F(X)$ copies $G$ below $\min(t,M)$. If $r<q+p$ then
+$G_r=-2$. Otherwise $r>q+p$ by parity. Now $s\le q+2p$ gives
+$G_s=-2$ since $s<r+p$ and $s<q+r$. In both cases the negative
+intervals of length $p$ overlap below $pq$. We may henceforth assume
+$r>q+p$ and $s>q+2p$.
+
+\textbf{Separation.} We use $M-4W=4\varphi(M)-3M>1$.
+For $p\ge11$,
+\[
+ \frac{4W}{M}<4\left(\frac1{11}+\frac1{13}+\frac1{25}
+                        +\frac1{35}\right)<0.95 .
+\]
+For $p=7$, $q>14$ the primes are at least $7,17,29,37$ respectively.
+At these values $4\varphi(M)-3M=4011$, and both $M$ and
+$\varphi(M)/M$ increase with each prime. Section 8 handles the
+remaining cases where separation fails.
+
+\textbf{Interval formula.} Under separation $t\ge(M-1)/4>W$.
+Take $0\le a\le k\le y=a+4p-4<M$ with $k\equiv a\pmod4$.
+Put $z=(y-k)/4$, so $0\le z<p<W$. For $4t\equiv\sigma\pmod M$,
+$\sigma=\pm1$, one has
+\[
+ [X^{kt+b}]\Phi_{Mt}=\sigma U(a,k),\qquad
+ U(a,k)=\sum_{\substack{0\le i\le k\\i\equiv k\bmod4}}
+ F_iG_{(y-i)/4},\qquad b=\begin{cases}z&\sigma=1,\\ W-z&\sigma=-1.\end{cases}
+\]
+Indeed expand $F(X^t)G(X)/(1-X^M)$. Both offsets are below $t$.
+For the negative sign reflect the index of $G$ using $G_{W-h}=-G_h$.
+The residue of $(k-i)t+b$ modulo $M$ must be $h$ for the positive sign
+or $W-h$ for the negative one. Multiplying by four in either case requires $i+4h\equiv y\pmod M$. This is equality
+since $0\le i+4h\le k+4W<y+M$. Conversely each solution occurs
+since $4$ is a unit modulo $M$ and $(k-i)t+b\ge0$.
+
+All rows below have $k<pq$, $y<4r$ and $y/4<pq$.
+Hence $U$ adds $F_i$ aligned with $k$ modulo four on $[a,k]$
+and subtracts the aligned terms on $(y-4q-4p,y-4q]$ inside $[0,k]$.
+This follows from the two ranges $0\le h<p$ and $q\le h<q+p$
+in the formula for $G$ above.
+
+\newpage
+\ttl{3. The reduction when $q>2p$}
+Fix $\eps=\pm1$ with $p\equiv\eps\pmod4$.
+Choose the largest integer $l$ with $lp<q$ and $lp\equiv q\pmod4$.
+Then $l$ is odd, $l\ge-1$, and $g=q-lp$ is a positive multiple
+of four less than $4p$. In the first two cases below $y<4q$.
+
+\topic{The two neighbouring multiples}
+If $g<3p+\eps$, then $l\ge1$. Take $j=(1-\eps)/2$ and
+$U(lp+j,q+j)$. Both endpoints have sign $(-1)^j$.
+For $j=0$ the first aligned opposite term after $lp$ would be
+$lp+3p+1$. For $j=1$ the first aligned positive after $lp+1$
+would be $lp+3p$. Both lie beyond $q+j$. The translate by $q$
+adds just its endpoint and $r>q+p$, giving $2(-1)^j$.
+
+If $g>3p+\eps$, let $K=(l+4)p$. Then $K-q=4p-g<p-1$:
+for $\eps=-1$ this follows since $K-q$ is divisible by four
+and $p\equiv3\pmod4$. Take $U(q,K)$. The preceding multiple
+$K-p$ and its successor are below $q$, and only $q,K$ contribute,
+both positively.
+
+\topic{The equality case}
+Now $q=Hp+\eps$ with $H=l+3$ even. Use $H\ge2$ if $\eps=1$,
+$H\ge4$ otherwise. First suppose $r>K$ for the corresponding row.
+\begin{center}
+\begin{tabular}{ccllc}
+\toprule
+$\eps$ & $K$ & $y$ & $a=y-4p+4$ & $U(a,K)$\\ \midrule
+$-1$ & $3q$ & $3q+4$ & $3q-4p+8$ & $2$\\
+$1$ & $4q-3p-4$ & $4q+1$ & $4q-4p+5$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $i<r$ in the range $nq\le i<(n+1)q$, the sum
+\[
+ F_i=\sum_{b=0}^n\left(\ind{i\equiv b\eps\bmod p}
+                   -\ind{i\equiv b\eps+1\bmod p}\right)
+\]
+telescopes. Here brackets are truth values. For $\eps=-1$ the signs are
+$+$ on residue $-n$ and $-$ on $1$ modulo $p$.
+The first interval lies above $2q$. The hits are $3q-3p+1$ and $3q$,
+and the aligned negative at $3q-4p+4$ is excluded.
+
+For $\eps=1$ the signs are $+$ on $0$ and $-$ on $n+1$.
+When $H\ge4$ the interval lies in the block $n=3$ and only $K$
+hits. For $H=2$ it runs from $4p+9$ to $5p$ in block $n=2$,
+again hitting only $K$. In either case subtracting $F_1=-1$ supplies
+the second unit.
+
+\newpage
+\ttl{4. When the third prime interrupts}
+Suppose $r\le K$ in Section 3. We may assume $s>r+p$, since
+otherwise $s<r+p<5q<pq$ and $G_s=-2$. Write
+\[
+ q=Hp+\eps,\qquad r=Ap+X,\qquad s=Bp+Y,\quad 1\le X,Y<p.
+\]
+Here $A,B$ denote integer quotients. The polynomial variable $X$
+is used as a remainder only in Sections 4--5. Put $Q=Hp$, $R=Ap$,
+$S=Bp$. We have $A\ge H+1$, $B\ge A+1$ and neither $r$ nor $s$ equals $3q$.
+
+\textbf{Cover lemma (computer-assisted).} Under these conditions
+either some $|U(a,k)|\ge2$ with $y<4q$, or
+\[
+      \eps=1,\qquad A\ge3H+3,\qquad X=p-1 .              \tag{1}
+\]
+In the latter case Section 6 supplies a coefficient.
+
+\topic{The seven intervals searched}
+Low and High are offsets from the center.
+Intersect each interval with $i<4q$. Negative indices are zero.
+\begin{center}
+\begin{tabular}{ccccrr}
+\toprule
+ & Center & Low & High & $\eps=1$ & $\eps=-1$\\\midrule
+I & $R$ & $X-4p$ & $X+p-1$ &3207&2682\\
+II & $R$ & $X-2p$ & $X+4p-1$ &914&957\\
+III & $2Q$ & $-3p$ & $3p$ &907&835\\
+IV & $3Q$ & $-3p$ & $3p$ &940&769\\
+V & $R+Q$ & $-3p$ & $4p$ &0&734\\
+VI & $S$ & $Y-4p$ & $Y+2p$ &0&64\\
+VII & $4Q$ & $4\eps-4p$ & $4\eps-1$ &91&225\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are branches certified by each row. They have no frequency
+interpretation. In I--VI read each class modulo four in increasing
+order. Try one entry of magnitude at least two, or consecutive
+nonzero entries of the same sign at distance at most $4p-4$.
+Use the first index as $a$ and the last as $k$, requiring $a+4p-4<4q$.
+In VII take prefixes starting at the first index of each class.
+
+These rules only propose witnesses. The program recounts each proposed
+interval and checks its bounds. The proof needs success on every branch
+outside (1), regardless of whether other possible witnesses were missed.
+
+\newpage
+\ttl{5. Proof of the cover lemma}
+Here are the details of the finite calculation on unbounded inputs.
+They also give a way to check it without relying on the search order.
+
+\topic{Counting a proposed sum}
+Let $C$ be a center in Section 4. For $0\le i<4q<pq$ there are only
+twenty choices of nonnegative $(\alpha,\beta,\gamma)$ with
+$\alpha+\beta+\gamma\le3$ for the multiplicities of $q,r,s$. Put
+\[
+   v=\alpha Q+\beta R+\gamma S,\qquad
+   w=\alpha\eps+\beta X+\gamma Y.
+\]
+For $e=0,1$ the contribution $(-1)^e$ occurs at offset
+$j p+w+e$ from $C$ exactly when $C+jp\ge v$. Indeed the multiplicity
+of $p$ is $(C+jp-v)/p$. All offsets searched lie in $[-5p,5p]$
+and $-3\le w+e\le3p-2$, so $-9\le j\le5$ suffices.
+
+The routines \texttt{events} and \texttt{ordered} generate and sort the terms
+within each class, combining equal offsets. For every suggested sum,
+\texttt{verify} checks $0\le a\le k\le a+4p-4<4q$ and $4\mid k-a$.
+It counts again directly from the twenty triples, retaining only
+\[
+ j\equiv\eps(k-C-w-e)\pmod4,\qquad a-C\le jp+w+e\le k-C.
+\]
+It checks $C+jp\ge v$ and requires an absolute sum of at least two.
+
+\topic{Splitting a comparison}
+Fix $\eps$ and $m,n\in\{0,1,2,3\}$. Write
+$p=4l+\eps$, $X=4x+m$, $Y=4y+n$, $H=2h$,
+$A=2a'+(1-m\bmod 2)$, $B=2b'+(1-n\bmod 2)$,
+where each parenthesis denotes the least nonnegative residue.
+These parities follow from $r,s$ odd. Use $p\ge13$ if $\eps=1$,
+$p\ge7$ otherwise, and the inequalities in Sections 3--4.
+
+Every comparison takes the form $pf+g\ge0$ with $f$ integral affine
+in $(a',b',h)$ and $g=uX+v'Y+d$ integral affine in $(x,y,l)$.
+With $L=\min(0,u)+\min(0,v')+\min(0,\lfloor d/7\rfloor)$
+and $D$ the corresponding sum of maxima with a ceiling, we have
+$Lp\le g\le Dp$. Thus $f\ge-L$ suffices and $f<-D$ is impossible
+for a true comparison. For each intermediate value $f=j$ test
+$jp+g\ge0$. All tests are now linear in a single triple.
+
+\newpage
+\ttl{The calculation and the last family}
+
+\textbf{Exhaustion.} For an undecided integral expression $E$, split
+into $E\ge0$ and $-E-1\ge0$. To exclude one side, divide each row's
+variable coefficients by their positive gcd and round the divided
+constant down. This preserves the inequality on integer points.
+Keep the strongest row for each left side. Eliminate a variable by
+adding positive multiples of each pair of rows with opposite signs
+in that variable, retaining the rows where it is absent. Repeat.
+Only a negative constant row licenses exclusion. These implications
+can keep extra cases, which are harmless.
+
+The 32 initial choices give 154 leaves outside the hypotheses, 12,325
+successful recounts as tabulated, and six leaves satisfying (1).
+The program raises an error on any other outcome. This proves the
+cover lemma by exhaustion.
+
+\topic{6. The last family}
+In (1), $r=Jp-1$ with $J=A+1$ even. Since $r\le(4H-3)p$,
+$3H+4\le J\le4H-4$. Put $T=q+r=(H+J)p$ and $L=J-3H$.
+Thus $4\le L\le H-4$. First try
+\[
+           U(T-2p+3,T+5),\qquad U(T-p+2,T+5).
+\]
+If both fail we will use $U(T-2p-1,s)$ for $s<T$ or
+$U(T,T+p-1)$ for $s\ge T$.
+
+All intervals used lie in $[T-2p-1,T+p-1]\subset(4q,5q)$.
+Here $y<4r$ and $4p<(L+2)p-9\le y-4q\le(L+4)p-8<q$.
+The subtracted interval contributes zero. Its $p$ aligned indices
+run through every residue modulo $p$ below $q$.
+
+Ignoring $s$, the shifts by $0,q,\ldots,4q$ telescope to $+$ at
+residue $0$ and $-$ at $5$ modulo $p$. Adding $r$ leaves $+$ at
+$-1$ and $-$ at $5$. The start $T$ contributes $+1$ at $T$ and
+$-1$ at $T+1$. Both $2r$ and $q+s$ exceed $T+p-1$.
+
+In each first test the only hits before including $s$ are the negatives
+at $T+1,T+5$. The adjacent aligned positives are at $T-2p-1,T+2p-1$.
+The shifts from $s$ have at most one aligned positive in either
+test since their step is $4p$. Both tests can fail only if $z=s+ip$ for some $i\ge0$ is an aligned
+positive in $[T-p+2,T+5]$. If $i>0$, the negative $z-p+1$ cancels
+it in the larger test and no second positive fits. Thus $s=z$.
+If $s<T$, only the positive endpoints hit in $U(T-2p-1,s)$,
+since the preceding aligned negative is at $T-4p+5$.
+If $s\ge T$, then $s=T+1$ or $T+5$, and $U(T,T+p-1)$ again
+has just the positive endpoints. This finishes $q>2p$.
+
+\newpage
+\ttl{7. The range $p<q<2p$}
+Continue to assume separation and the two early tests of Section 2.
+Set $c=q-p$. If $4\mid c$, use $U(p,q)$. The endpoints contribute
+$+2$. The subtracted interval ends below $p$ and misses $0$ by
+alignment, so it cannot diminish the sum.
+
+\topic{The two tests when $c\equiv2\pmod4$}
+Suppose $q\le2p-3$. Try
+\[
+                   U(2p+j,2q+j),\qquad j=0,1.
+\]
+The subtracted interval ends at $2p+j-4(c+1)$. Its only possible
+adverse terms come from $0,p,q$ shifted by $j$. None of $0,p,q$
+is $2p$ modulo four, so the subtraction cannot diminish the sum
+in direction $(-1)^j$.
+
+In each positive interval the endpoints contribute $2(-1)^j$.
+The pair beginning at $q$ ends before $2p$. The pair at $q+p$
+misses both alignments since $c\equiv2$. The starts $q+2p,r+p,s$
+all exceed $2q+1$. Only the following adverse terms remain,
+with all congruences modulo four.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Test & From $3p$ & From $r$\\\midrule
+$j=0$ & $3p+1$ if $p\equiv-1$ & $r+1$ if $r\equiv2p-1$\\
+$j=1$ & $3p$ if $p\equiv1$ & $r$ if $r\equiv2p+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each column can spoil at most one test. If both tests fail we must have
+\[
+                2c\ge p-1,\qquad r\equiv p,\qquad r\le2q+1 .
+\]
+
+\topic{A replacement if both fail}
+Set $j=0$ for $p\equiv1$ and $j=1$ for $p\equiv-1$. Use
+\[
+                      U(p+j,q+2p+j).
+\]
+The endpoints align and $y-4q=p+j-4(c+1)<0$.
+We have $k=q+2p+j<4p$, $s>k$ by parity, and $r+p>k$
+since $r>q+p$, $r\equiv p$ and $q+p\equiv0$.
+
+For $p\equiv1$ the aligned contributions are at $p,q+p+1,r,q+2p$
+with signs $+,-,+,+$. For $p\equiv-1$ they are at
+$p+1,q+p,r+1,q+2p+1$ with signs $-,+,-,-$. Count coincident
+contributions separately. This gives $2(-1)^j$.
+
+\newpage
+\ttl{The boundary and small primes}
+It remains under separation to treat $q=2p-1$ with $4\nmid c$.
+Here $p\equiv3$ and $q\equiv1$ modulo four. If $s\le5p$ and
+$s<r+p$, then $G_s=-2$ since $5p<pq$ and $s<q+r$.
+Thus $s>r+p$ or $s>5p$.
+
+\textbf{When $r<4p-1$.}
+If $r\equiv1\pmod4$, use $U(q,r)$. The endpoints contribute
+$+2$ and the intermediate aligned terms at $3p=q+p+1$ cancel.
+If $r\equiv3\pmod4$, take $U(2q,r+p)$. The only aligned
+contributions are the two positive endpoints. Indeed $r+1<2q$,
+$r+p\le5p-4$, and the pairs beginning at $4p$ and $q+2p$
+miss residue $2$. Both subtracted intervals are empty.
+
+\textbf{When $r\ge4p-1$.}
+Use $U(4p+5,5p-2)$. The endpoints may coincide for $p=7$.
+Now $y=4q+5$ and the subtracted terms give $-F_1-F_5=1$.
+In $[4p+5,5p-2]$ the only contribution from $p,q$ is $+1$
+at $2q+p$. Indeed $4p+1$ and $q+2p+1$ are below the interval,
+while $5p$ and $q+3p$ exceed its end. Also $r+p,s>5p-2$
+and $r+1$ is even, missing the target residue $1$ modulo four.
+Hence $U\ge2$.
+
+\topic{8. Where separation can fail}
+We need only $p=7$, $q=11,13$, $r>q+7$ and $4\varphi(M)\le3M+1$.
+If $r\ge53$, comparison with $(7,11,53,53)$ gives
+$4\varphi(M)-3M\ge81$ by the product bound of Section 2
+(using $\prod(u-1)$ for the comparison tuple). Thus $r<53$.
+
+Write $m=7qr$, $D=\varphi(m)$. Since $s\ge r+1$,
+$4D(s-1)\le3ms+1$ requires $4Dr\le3m(r+1)+1$.
+Indeed if the latter fails then $4D>3m$ and the difference increases.
+This leaves the twelve triples tabulated on the next page.
+
+Put $G_m=(1-X^m)/\Phi_m$. Then $G=\Phi_m(X)G_m(X^s)$.
+For each
+triple find $z\le600$ with $|\cf{z}\Phi_m|\ge2$.
+If $s>z$, the coefficient is copied into $G$. For $r<s\le z$
+satisfying the displayed bound compute $G$ directly through degree
+600. In all cases $t\ge(M-1)/4>600$, so the child copies the
+required coefficient of $G$. The finite calculation below completes
+the proof. \hfill$\square$
+
+\newpage
+\ttl{9. Reproducing the proof}
+The finite part uses the divisor product, truncated after degree 600.
+Multiplication by $1-X^d$ subtracts the coefficient $d$ places back
+in descending order. Division adds it in ascending order. The last
+column gives the largest first index of magnitude at least two among
+the $s$ checked directly. The column headed $z$ concerns $\Phi_m$.
+
+\begin{center}
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+$q$ & $r$ & $z$ & $\#s$ & Max & $q$ & $r$ & $z$ & $\#s$ & Max\\
+\midrule
+11&19&210&38&221 &11&43&532&5&301\\
+11&23&177&31&177 &11&47&387&2&387\\
+11&29&359&56&417 &13&23&364&20&286\\
+11&31&248&31&346 &13&29&216&6&216\\
+11&37&270&12&308 &13&31&403&4&276\\
+11&41&287&8&372  &13&37&498&0&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Running the checks}
+In the accompanying \texttt{code} directory, run the following with
+Python 3.9 or later. Each file has a matching \texttt{.txt} transcript.
+\begin{verbatim}
+python3 four_cover.py
+python3 four_seven.py
+\end{verbatim}
+The first run must finish with 12,325 recounts and six terminal
+leaves. The second reports 213 finite cases and largest index 532.
+Neither requires an external solver.
+
+Two optional checks are supplied. With \texttt{z3-solver},
+\texttt{four\_audit.py} repeats the cover and checks the linear
+infeasibilities used to force comparisons against the stored domain
+rows (167,147 distinct checks with Z3 5.5.0). With SymPy,
+\texttt{four\_examples.py} checks 48 sample coefficients by expanding
+$\Phi_m(X)\Phi_m(X^{st})/(\Phi_m(X^s)\Phi_m(X^t))$ for $m=pqr$.
+These are cross-checks. The proof depends on the first two programs.
+
+\topic{An interval in row VI}
+For $(p,q,r,s)=(11,131,353,431)$ we have $q=12p-1$.
+The terms $F_{420},F_{424},F_{428},F_{432}$ are $-1,0,0,-1$.
+Thus $U(420,432)=-2$ with $y=460<4q$ and $z=7$.
+For $t=3\,781\,856\,587$, $4t\equiv1\pmod M$, and hence
+\[
+          [X^{1\,633\,762\,045\,591}]\Phi_{Mt}=-2 .
+\]
+For $t=164\,428\,547$ the sign reverses, giving $+2$ at
+index $71\,055\,602\,360$.
+\end{document}
