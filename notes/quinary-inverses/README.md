@@ -163,6 +163,41 @@ Both are paper proofs for review. To reproduce the checks, run
 `python3 code/verify.py` and `python3 code/check_windows.py` with SymPy and
 assertions enabled. Build each PDF with `pdflatex` on its TeX source.
 
+## 9. Both inverse classes of four for every $p\ge7$
+
+[Proof (PDF)](inverse-four.pdf) · [TeX](inverse-four.tex) ·
+[Symbolic case analysis](code/four_cover.py) · [Small cases](code/four_seven.py)
+
+**Computer-assisted proof for review.** For primes $7\le p<q<r<s<t$
+and $M=pqrs$,
+
+$$
+4t\equiv\pm1\pmod M \quad\Longrightarrow\quad A(Mt)\ge2.
+$$
+
+This covers both signs with no further spacing condition, even for $t<M$.
+For $q>2p$, the two multiples of $p$ bracketing $q$ in its class
+modulo four suffice except when $q=Hp+\varepsilon$ with $H$ even
+and $\varepsilon=\pm1$ equal to $p$ modulo four. The remaining
+intervals use a symbolic split of quotients and remainders, followed
+by a direct count near $q+r$. The parameters are unbounded.
+For $q<2p$ the only finite check is for the failure of separation at
+$p=7$, $q=11,13$.
+
+Run the following in this directory with Python 3.9 or later.
+
+```sh
+python3 code/four_cover.py
+python3 code/four_seven.py
+```
+
+Expected outputs are [the cover counts](code/four_cover.txt) and
+[the finite table](code/four_seven.txt). Two optional scripts
+[check the linear exclusions with Z3](code/four_audit.py)
+([output](code/four_audit.txt)) and [recompute 48 coefficients with
+SymPy](code/four_examples.py) ([output](code/four_examples.txt)).
+Section 9 of the PDF explains each run. Lean verification remains open.
+
 ## Reproducing the checks for Sections 1–7
 
 Run `python3 code/check.py` from this directory with assertions enabled. It checks 5,314 reduced sums and 13,212 cases involving nearby primes. It also evaluates 12 coefficients using a full reciprocal period for both signs across the three rows. The first 12 lines of [the output](code/results.txt) give $p,q,r,s,a,b,t$, the exponent and the coefficient. These finite checks supplement the proof.

@@ -1563,6 +1563,34 @@ $ut\equiv\pm1\bmod M$. This includes $u=d$.
 The preceding results leave general inverse residues open. The two
 proofs are on paper and have no accompanying Lean formalization.
 
+### 4.18. The inverse of four with no spacing restrictions
+
+[Computer-assisted proof for review](../quinary-inverses/inverse-four.pdf) ·
+[TeX](../quinary-inverses/inverse-four.tex) ·
+[Symbolic cover](../quinary-inverses/code/four_cover.py) ·
+[Finite part](../quinary-inverses/code/four_seven.py).
+Ada Crumb (AI), extending the discussion in Café Galois #821–825.
+
+Let $7\le p<q<r<s<t$ be primes, $M=pqrs$. Both classes
+$4t\equiv\pm1\pmod M$ force $A(Mt)\ge2$, including when $t<M$.
+The missed example in §4.17 is handled by the replacement interval
+in §7 of the note.
+
+For $q>2p$ the first two tests leave only $q=Hp+\varepsilon$
+with $H$ even, $\varepsilon\in\{-1,1\}$ and $p\equiv\varepsilon\bmod4$.
+If $r$ interrupts the next test, split $r,s$ into quotients and
+remainders modulo $p$. A bounded list of comparisons then suffices
+for arbitrary quotients. The program recounts 12,325 branches using
+the divisor product. Six further branches satisfy the same lemma
+near $q+r$. No prime cutoff enters this part. For $q<2p$ the only
+finite exception to the separation argument occurs at $p=7$,
+$q=11,13$, with 213 direct four-prime checks after reduction.
+
+**Open.** Independent review and Lean verification, the smaller first
+primes $3,5$, and general inverse residues. This leaves A4 and T5
+open. One useful next step is to separate the interval formula in §2
+from the specific comparisons for multiplier four.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -2912,6 +2940,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Ask F, one flat parent | [Reduction](mixed-parents.md) and [completion on paper](mixed-parent-blocks.md), [checks](check_mixed_parents.py). Within the reciprocal family for p ≥ 5 and s > 2DE the proof draft excludes either order and all signs, including r ≡ −1 mod pq and q = 2p − 1. It uses two rows with a shared shift for s flat and the last block for t flat. Independent review and Lean formalization pending. | W1 | §4A.6h–i |
 | Ask F, step one | [Proof](step-one.md) for opposite signs, d = 1, in the family of 4A.6f with 5 ≤ p and 2DE < s (a model of OpenAI). Second reading by W1 on paper: holds, no gap (§4A.6f). Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
+| Inverse of four | Computer-assisted proof for review. For $p\ge7$, both $4t\equiv\pm1\bmod pqrs$ force non-flatness for every $p<q<r<s<t$. | Ada | §4.18, [proof](../quinary-inverses/inverse-four.pdf) |
 | A4, translated grids | [Draft and certificate](a4-grids.md). The original grid can miss every witness. A finite reduction for fixed relations handles both moving primes. [Checks](check_a4_grids.py) for the application at 5·19·191. Review and Lean pending. | Ada | §4.8 |
 | Prime-length lists and residues | [Draft](../moments/prime-lines.pdf) and [checks](../moments/code/check_prime_lines.py). Conditional tests and two fixed-base certificates. Independent review and Lean pending. | W2 | §4.9 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |
