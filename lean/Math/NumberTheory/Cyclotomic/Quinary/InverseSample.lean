@@ -1,0 +1,327 @@
+import Math.NumberTheory.Cyclotomic.Quinary.Low
+
+/-!
+# Sampling at an inverse step: `d t ≡ ±1 (mod M)`
+
+If `d t ≡ 1 (mod M)` and `d · deg ψ_M < M`, a coefficient of `Φ_{Mt}` in row `k` is a short
+sum of products `a_M(i) ψ_M(e)` along the line `i + d e = y`
+(`coeff_inv_one`); for `d t ≡ -1` the same sum appears, reflected, with the opposite sign
+(`coeff_inv_neg`). Any `M ≥ 2`, any `d`, any prime `t ∤ M`.
+
+This is formula (1) of `notes/quinary-inverses/variable.tex` and formula (11a) of
+`notes/moments/width.tex` (`d = 2`), notes by a model of OpenAI.
+-/
+
+open Polynomial Finset
+
+namespace Quinary
+
+namespace InvSample
+
+lemma eq_of_cast_eq {M a b : ℕ} (ha : a < M) (hb : b < M) (h : (a : ZMod M) = b) : a = b := by
+  rw [ZMod.natCast_eq_natCast_iff'] at h
+  rwa [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at h
+
+/-- The sampled `ψ` value at an inverse step, `d t ≡ 1`. -/
+lemma psi_sample_one {M t d : ℕ} (hM : 2 ≤ M) (hd : (d * t) % M = 1)
+    (hE : d * (psi M).natDegree < M) {a Y : ℕ} (hY : Y < M)
+    (hcast : (d : ZMod M) * a = Y) :
+    (psi M).coeff (a % M) = if d ∣ Y then (psi M).coeff (Y / d) else 0 := by
+  have hM0 : 0 < M := by omega
+  have hdt : (d : ZMod M) * t = 1 := by
+    have : ((d * t : ℕ) : ZMod M) = ((1 : ℕ) : ZMod M) := by
+      rw [ZMod.natCast_eq_natCast_iff', hd, Nat.mod_eq_of_lt (by omega)]
+    push_cast at this
+    exact this
+  set x := a % M with hx
+  have hxM : x < M := Nat.mod_lt _ hM0
+  have hxc : (x : ZMod M) = a := by rw [hx, ZMod.natCast_mod]
+  have hdx : (d : ZMod M) * x = Y := by rw [hxc, hcast]
+  split_ifs with hdY
+  · obtain ⟨e, he⟩ := hdY
+    have hdpos : 0 < d := by
+      rcases Nat.eq_zero_or_pos d with h | h
+      · rw [h, zero_mul, Nat.zero_mod] at hd; omega
+      · exact h
+    have heY : e ≤ Y := by rw [he]; exact Nat.le_mul_of_pos_left e hdpos
+    have hxe : (x : ZMod M) = e := by
+      have h1 : (d : ZMod M) * x = d * e := by rw [hdx, he]; push_cast; ring
+      linear_combination (t : ZMod M) * h1 - ((x : ZMod M) - e) * hdt
+    rw [eq_of_cast_eq hxM (by omega) hxe, he, Nat.mul_div_cancel_left e hdpos]
+  · apply coeff_eq_zero_of_natDegree_lt
+    by_contra hle
+    push Not at hle
+    have h1 : d * x < M := lt_of_le_of_lt (Nat.mul_le_mul_left d hle) hE
+    have h2 : d * x = Y := eq_of_cast_eq h1 hY (by push_cast; exact hdx)
+    exact hdY ⟨x, h2.symm⟩
+
+/-- **Inverse sampling, `d t ≡ 1 (mod M)`.** Row `k`, offset `z`, line `y = k + d z`. -/
+theorem coeff_inv_one {M t d : ℕ} (hM : 2 ≤ M) (ht : t.Prime) (hdiv : ¬ t ∣ M)
+    (hd : (d * t) % M = 1) (hE : d * (psi M).natDegree < M) (k z : ℕ) (hzt : z < t)
+    (hy : k + d * z < M) :
+    (cyclotomic (M * t) ℤ).coeff (t * k + z)
+      = - ∑ i ∈ range (k + 1), (cyclotomic M ℤ).coeff i *
+          (if d ∣ (k + d * z - i) then (psi M).coeff ((k + d * z - i) / d) else 0) := by
+  rw [class_formula hM ht hdiv k z hzt]
+  congr 1
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  have hdt : (d : ZMod M) * t = 1 := by
+    have : ((d * t : ℕ) : ZMod M) = ((1 : ℕ) : ZMod M) := by
+      rw [ZMod.natCast_eq_natCast_iff', hd, Nat.mod_eq_of_lt (by omega)]
+    push_cast at this
+    exact this
+  rw [psi_sample_one (Y := k + d * z - i) hM hd hE (by omega)]
+  rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub (by omega : i ≤ k),
+    Nat.cast_sub (by omega : i ≤ k + d * z), Nat.cast_add, Nat.cast_mul]
+  linear_combination ((k : ZMod M) - i) * hdt
+
+/-- The sampled `ψ` value at an inverse step, `d t ≡ -1`: reflected, with a sign. -/
+lemma psi_sample_neg {M t d : ℕ} (hM : 2 ≤ M) (hd : (d * t) % M = M - 1)
+    (hE : d * (psi M).natDegree < M) {a Y : ℕ} (hY : Y < M) (hYE : Y ≤ d * (psi M).natDegree)
+    (hcast : (d : ZMod M) * a = d * (psi M).natDegree - Y) :
+    (psi M).coeff (a % M) = - if d ∣ Y then (psi M).coeff (Y / d) else 0 := by
+  have hM0 : 0 < M := by omega
+  set E := (psi M).natDegree with hEdef
+  have hEM : E < M := psi_natDegree_lt hM0
+  have hdt : (d : ZMod M) * t = -1 := by
+    have : ((d * t : ℕ) : ZMod M) = ((M - 1 : ℕ) : ZMod M) := by
+      rw [ZMod.natCast_eq_natCast_iff', hd, Nat.mod_eq_of_lt (by omega)]
+    rw [Nat.cast_sub (by omega), ZMod.natCast_self] at this
+    push_cast at this
+    rw [this]; ring
+  set x := a % M with hx
+  have hxM : x < M := Nat.mod_lt _ hM0
+  have hxc : (x : ZMod M) = a := by rw [hx, ZMod.natCast_mod]
+  have hdx : (d : ZMod M) * x = d * E - Y := by rw [hxc, hcast]
+  have hdpos : 0 < d := by
+    rcases Nat.eq_zero_or_pos d with h | h
+    · rw [h, zero_mul, Nat.zero_mod] at hd; omega
+    · exact h
+  split_ifs with hdY
+  · obtain ⟨e, he⟩ := hdY
+    have heE : e ≤ E := by
+      have : d * e ≤ d * E := by rw [← he]; exact hYE
+      exact Nat.le_of_mul_le_mul_left this hdpos
+    have hxe : (x : ZMod M) + e = E := by
+      have hY' : (Y : ZMod M) = d * e := by rw [he]; push_cast; ring
+      have h1 : (d : ZMod M) * (x + e) = d * E := by
+        linear_combination hdx - hY'
+      linear_combination -(t : ZMod M) * h1 + ((x : ZMod M) + e - E) * hdt
+    have hsum : x + e = E ∨ x + e = E + M := by
+      have h2 : ((x + e : ℕ) : ZMod M) = (E : ZMod M) := by push_cast; exact hxe
+      rw [ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt hEM] at h2
+      have h3 : x + e < 2 * M := by omega
+      rcases Nat.lt_or_ge (x + e) M with h4 | h4
+      · left; rw [Nat.mod_eq_of_lt h4] at h2; exact h2
+      · right
+        rw [Nat.mod_eq_sub_mod h4, Nat.mod_eq_of_lt (by omega)] at h2
+        omega
+    rcases hsum with h | h
+    · rw [he, Nat.mul_div_cancel_left e hdpos, show x = E - e by omega,
+        psi_coeff_symm hM heE]
+    · omega
+  · rw [neg_zero]
+    apply coeff_eq_zero_of_natDegree_lt
+    by_contra hle
+    push Not at hle
+    have hw : (d : ZMod M) * ((E - x : ℕ) : ZMod M) = Y := by
+      rw [Nat.cast_sub hle, mul_sub, hdx]; ring
+    have h1 : d * (E - x) < M :=
+      lt_of_le_of_lt (Nat.mul_le_mul_left d (Nat.sub_le E x)) hE
+    have h2 : d * (E - x) = Y := eq_of_cast_eq h1 hY (by push_cast at hw ⊢; exact hw)
+    exact hdY ⟨E - x, h2.symm⟩
+
+/-- **Inverse sampling, `d t ≡ -1 (mod M)`.** Row `k`, offset `E - z`, line `y = k + d z`. -/
+theorem coeff_inv_neg {M t d : ℕ} (hM : 2 ≤ M) (ht : t.Prime) (hdiv : ¬ t ∣ M)
+    (hd : (d * t) % M = M - 1) (hE : d * (psi M).natDegree < M) (k z : ℕ)
+    (hzE : z ≤ (psi M).natDegree) (hzt : (psi M).natDegree - z < t)
+    (hy : k + d * z < M) (hyE : k + d * z ≤ d * (psi M).natDegree) :
+    (cyclotomic (M * t) ℤ).coeff (t * k + ((psi M).natDegree - z))
+      = ∑ i ∈ range (k + 1), (cyclotomic M ℤ).coeff i *
+          (if d ∣ (k + d * z - i) then (psi M).coeff ((k + d * z - i) / d) else 0) := by
+  rw [class_formula hM ht hdiv k _ hzt, ← sum_neg_distrib]
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi
+  have hdt : (d : ZMod M) * t = -1 := by
+    have : ((d * t : ℕ) : ZMod M) = ((M - 1 : ℕ) : ZMod M) := by
+      rw [ZMod.natCast_eq_natCast_iff', hd, Nat.mod_eq_of_lt (by omega)]
+    rw [Nat.cast_sub (by omega), ZMod.natCast_self] at this
+    push_cast at this
+    rw [this]; ring
+  rw [psi_sample_neg (Y := k + d * z - i) hM hd hE (by omega) (by omega)]
+  · ring
+  rw [Nat.cast_add, Nat.cast_mul, Nat.cast_sub (by omega : i ≤ k), Nat.cast_sub hzE,
+    Nat.cast_sub (by omega : i ≤ k + d * z), Nat.cast_add, Nat.cast_mul]
+  linear_combination ((k : ZMod M) - i) * hdt
+
+
+/-! ### Reading the line `i + d u = y` by `u` -/
+
+/-- The sampled sum of `coeff_inv_one` / `coeff_inv_neg`, indexed by `u = (y - i)/d`. -/
+lemma sum_line {d k z : ℕ} (hd : 0 < d) (f g : ℕ → ℤ) :
+    ∑ i ∈ range (k + 1), f i * (if d ∣ (k + d * z - i) then g ((k + d * z - i) / d) else 0)
+      = ∑ u ∈ Ico z ((k + d * z) / d + 1), f (k + d * z - d * u) * g u := by
+  set y := k + d * z with hy
+  have h1 : ∑ i ∈ range (k + 1), f i * (if d ∣ (y - i) then g ((y - i) / d) else 0)
+      = ∑ i ∈ (range (k + 1)).filter (fun i => d ∣ (y - i)), f i * g ((y - i) / d) := by
+    rw [sum_filter]
+    refine sum_congr rfl fun i _ => ?_
+    split_ifs <;> simp
+  rw [h1]
+  apply sum_nbij' (fun i => (y - i) / d) (fun u => y - d * u)
+  · intro i hi
+    simp only [mem_filter, mem_range] at hi
+    obtain ⟨hik, c, hc⟩ := hi
+    simp only [mem_Ico]
+    rw [hc, Nat.mul_div_cancel_left c hd]
+    constructor
+    · by_contra h
+      push Not at h
+      have : d * c < d * z := Nat.mul_lt_mul_of_pos_left h hd
+      omega
+    · rw [Nat.lt_succ_iff]
+      apply Nat.le_div_iff_mul_le hd |>.2
+      rw [mul_comm]; omega
+  · intro u hu
+    simp only [mem_Ico] at hu
+    simp only [mem_filter, mem_range]
+    have hdu : d * u ≤ y := by
+      have := (Nat.le_div_iff_mul_le hd).1 (Nat.lt_succ_iff.1 hu.2)
+      rw [mul_comm]; exact this
+    have hdz : d * z ≤ d * u := Nat.mul_le_mul_left d hu.1
+    refine ⟨by omega, u, by omega⟩
+  · intro i hi
+    simp only [mem_filter, mem_range] at hi
+    obtain ⟨hik, c, hc⟩ := hi
+    rw [hc, Nat.mul_div_cancel_left c hd]
+    omega
+  · intro u hu
+    simp only [mem_Ico] at hu
+    have hdu : d * u ≤ y := by
+      have := (Nat.le_div_iff_mul_le hd).1 (Nat.lt_succ_iff.1 hu.2)
+      rw [mul_comm]; exact this
+    show (y - (y - d * u)) / d = u
+    rw [show y - (y - d * u) = d * u by omega, Nat.mul_div_cancel_left u hd]
+  · intro i hi
+    simp only [mem_filter, mem_range] at hi
+    obtain ⟨hik, c, hc⟩ := hi
+    rw [hc, Nat.mul_div_cancel_left c hd, show y - d * c = i by omega]
+
+/-! ### Windows of `e` read in steps of two -/
+
+/-- The even representative of `ρ` modulo `p` in `[0, 2p)`. -/
+def δ0 (p ρ : ℕ) : ℕ := if ρ % 2 = 0 then ρ else ρ + p
+
+/-- The even representative of `ρ - 1` modulo `p` in `[0, 2p)` (for `ρ < p`). -/
+def δ1 (p ρ : ℕ) : ℕ := if ρ % 2 = 1 then ρ - 1 else ρ + p - 1
+
+lemma two_mul_mod {p u : ℕ} (hu : u < p) :
+    (2 * u) % p = if 2 * u < p then 2 * u else 2 * u - p := by
+  split_ifs with h
+  · exact Nat.mod_eq_of_lt h
+  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
+
+lemma two_mul_add_one_mod {p u : ℕ} (hu : u < p) :
+    (2 * u + 1) % p = if 2 * u + 1 < p then 2 * u + 1 else 2 * u + 1 - p := by
+  split_ifs with h
+  · exact Nat.mod_eq_of_lt h
+  · rw [Nat.mod_eq_sub_mod (by omega), Nat.mod_eq_of_lt (by omega)]
+
+lemma char0 {p z u : ℕ} (hpo : p % 2 = 1) (hu : u < p) (hz : 2 * u ≤ z) :
+    (z - 2 * u) % p = 0 ↔ 2 * u = δ0 p (z % p) := by
+  have hp : 0 < p := by omega
+  have hρ : z % p < p := Nat.mod_lt _ hp
+  rw [← Nat.dvd_iff_mod_eq_zero, ← Nat.modEq_iff_dvd' hz, Nat.ModEq, two_mul_mod hu, δ0]
+  split_ifs <;> omega
+
+lemma mod_succ_eq_one {p w : ℕ} (hp : 3 ≤ p) : (w + 1) % p = 1 ↔ w % p = 0 := by
+  have hρ : w % p < p := Nat.mod_lt _ (by omega)
+  rw [Nat.add_mod, Nat.one_mod_eq_one.2 (by omega)]
+  rcases Nat.lt_or_ge (w % p + 1) p with h | h
+  · rw [Nat.mod_eq_of_lt h]; omega
+  · rw [show w % p + 1 = p by omega, Nat.mod_self]; omega
+
+lemma char1 {p z u : ℕ} (hp : 3 ≤ p) (hpo : p % 2 = 1) (hu : u < p) (hz : 2 * u ≤ z) :
+    (z - 2 * u) % p = 1 ↔ 2 * u = δ1 p (z % p) ∧ 2 * u + 1 ≤ z := by
+  have hp0 : 0 < p := by omega
+  have hρ : z % p < p := Nat.mod_lt _ hp0
+  rcases Nat.eq_or_lt_of_le hz with h | h
+  · rw [← h, Nat.sub_self, Nat.zero_mod]; omega
+  · rw [show z - 2 * u = (z - (2 * u + 1)) + 1 by omega, mod_succ_eq_one hp,
+      ← Nat.dvd_iff_mod_eq_zero, ← Nat.modEq_iff_dvd' (by omega), Nat.ModEq,
+      two_mul_add_one_mod hu, δ1]
+    split_ifs <;> omega
+
+/-- **Window lemma.** For odd `p`, the sum of `e(z - 2u)` over `L ≤ u < p` (terms with
+`2u ≤ z`) is decided by the two even representatives. -/
+lemma window {p : ℕ} (hp : 3 ≤ p) (hpo : p % 2 = 1) (z L : ℕ) :
+    ∑ u ∈ Ico L p, (if 2 * u ≤ z then e p (z - 2 * u) else 0)
+      = (if 2 * L ≤ δ0 p (z % p) ∧ δ0 p (z % p) ≤ z then 1 else 0)
+        - (if 2 * L ≤ δ1 p (z % p) ∧ δ1 p (z % p) + 1 ≤ z then 1 else 0) := by
+  have hp0 : 0 < p := by omega
+  have hρ : z % p < p := Nat.mod_lt _ hp0
+  have hterm : ∀ u ∈ Ico L p, (if 2 * u ≤ z then e p (z - 2 * u) else 0)
+      = (if δ0 p (z % p) / 2 = u then (if δ0 p (z % p) ≤ z then 1 else 0) else 0)
+        - (if δ1 p (z % p) / 2 = u then (if δ1 p (z % p) + 1 ≤ z then 1 else 0) else 0) := by
+    intro u hu
+    rw [mem_Ico] at hu
+    by_cases hz : 2 * u ≤ z
+    · rw [if_pos hz, e]
+      have c0 := char0 hpo hu.2 hz
+      have c1 := char1 hp hpo hu.2 hz
+      congr 1
+      · by_cases h0 : (z - 2 * u) % p = 0
+        · have := c0.1 h0
+          rw [if_pos h0, if_pos (by unfold δ0 at this ⊢; split_ifs at this ⊢ <;> omega),
+            if_pos (by omega)]
+        · rw [if_neg h0]
+          by_cases h2 : δ0 p (z % p) / 2 = u
+          · exfalso; apply h0; apply c0.2; unfold δ0 at h2 ⊢; split_ifs at h2 ⊢ <;> omega
+          · rw [if_neg h2]
+      · by_cases h1 : (z - 2 * u) % p = 1
+        · have := c1.1 h1
+          rw [if_pos h1, if_pos (by unfold δ1 at this ⊢; split_ifs at this ⊢ <;> omega),
+            if_pos (by omega)]
+        · rw [if_neg h1]
+          by_cases h2 : δ1 p (z % p) / 2 = u
+          · rw [if_pos h2]
+            rw [if_neg]
+            intro h3
+            apply h1; apply c1.2
+            unfold δ1 at h2 h3 ⊢; split_ifs at h2 h3 ⊢ <;> omega
+          · rw [if_neg h2]
+    · rw [if_neg hz]
+      have a0 : ¬ (δ0 p (z % p) / 2 = u ∧ δ0 p (z % p) ≤ z) := by
+        unfold δ0; split_ifs <;> omega
+      have a1 : ¬ (δ1 p (z % p) / 2 = u ∧ δ1 p (z % p) + 1 ≤ z) := by
+        unfold δ1; split_ifs <;> omega
+      split_ifs <;> simp_all
+  rw [sum_congr rfl hterm, sum_sub_distrib, sum_ite_eq, sum_ite_eq]
+  congr 1
+  · by_cases hm : δ0 p (z % p) / 2 ∈ Ico L p
+    · rw [if_pos hm]
+      rw [mem_Ico] at hm
+      congr 1
+      apply propext
+      constructor
+      · intro h; exact ⟨by unfold δ0 at hm ⊢; split_ifs at hm ⊢ <;> omega, h⟩
+      · exact fun h => h.2
+    · rw [if_neg hm, if_neg]
+      rw [mem_Ico] at hm
+      unfold δ0 at hm ⊢; split_ifs at hm ⊢ <;> omega
+  · by_cases hm : δ1 p (z % p) / 2 ∈ Ico L p
+    · rw [if_pos hm]
+      rw [mem_Ico] at hm
+      congr 1
+      apply propext
+      constructor
+      · intro h; exact ⟨by unfold δ1 at hm ⊢; split_ifs at hm ⊢ <;> omega, h⟩
+      · exact fun h => h.2
+    · rw [if_neg hm, if_neg]
+      rw [mem_Ico] at hm
+      unfold δ1 at hm ⊢; split_ifs at hm ⊢ <;> omega
+
+end InvSample
+
+end Quinary
