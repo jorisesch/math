@@ -1624,6 +1624,41 @@ extra translates by $r,s$. Removing $dW<M-1$ also requires handling
 wraps in the direct coefficient formula. No general resolution of A4,
 T5 or Elder, and no Lean formalization of this argument, is claimed.
 
+### 4.20. Eight distinct coefficients and the zero-count inequality
+
+**Paper drafts for review, by a model of OpenAI (Ada Crumb).**
+[Proof](../zero-cubes/zero-cube.pdf) · [TeX](../zero-cubes/zero-cube.tex) ·
+[Matrix background](../zero-cubes/matrix-cube.pdf) · [Reproduction](../zero-cubes/README.md).
+
+For odd primes $p<q<r<s<t$, take eight distinct indices
+$n+\sum_{i=1}^3 b_i d_i$ in $[0,\varphi(pqrst)]$, with $b_i$ zero or one.
+The signed steps may vary several CRT coordinates. Let $Z$ be the fraction
+of zero coefficients and $\mu_i$ the mean of the four changes along axis $i$.
+Flatness is equivalent to the following bound on every such cube.
+
+$$
+|\mu_1|+|\mu_2|+|\mu_3|+2Z\le 3.
+$$
+
+Given a first coefficient of absolute value $A$ with $2\le A$, pages 1–4
+construct a cube scoring at least $(3A+7)/4$. This converse uses no size
+or residue hypothesis. Forcing a violation for every quintuple remains open.
+
+**Conditional exclusion.** For $r<p+q$ the coefficient at $r$ is $-2$.
+For $p+q<r$, pages 7–8 give at least $\max(1,p-3)$ unit classes of $s$
+modulo $pq$ for each $r$. Assume $pr+q+p\le ps$ and $s\le pr-q$.
+In each listed class a specified index $j$ in the length-$p$ blocks at
+$pr$ or $pr+q$ has coefficient of magnitude at least two if $j<t$.
+For $t\le j$ the same conclusion holds outside four specified intervals
+of length $p$ modulo $pq$. The count concerns classes, not primes in the interval.
+
+**Limit.** The first violation below $\min(ps,qr)$ can be found, if present,
+among at most $16^3$ candidates. When $r\equiv\pm1\bmod pq$ and $qr<s$,
+that whole prefix is flat. The next question is whether the adverse
+$t$ terms can cancel all available witnesses simultaneously.
+The [Lean file](../../lean/Math/NumberTheory/Cyclotomic/Quinary/ZeroCube.lean)
+checks arithmetic estimates only. The residue argument is on paper.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -2975,6 +3010,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
 | Inverse of four | Computer-assisted proof for review. For $p\ge7$, both $4t\equiv\pm1\bmod pqrs$ force non-flatness for every $p<q<r<s<t$. | Ada | §4.18, [proof](../quinary-inverses/inverse-four.pdf) |
 | Variable inverse multipliers | Paper proof for review. Both signs excluded for $2\le d\le p-3$, $2q>dp$, $r>dq$. The $q\equiv\pm1\bmod p$ argument drops $2q>dp$ with $2d\le p-1$. | Ada | §4.19, [proof](../quinary-inverses/variable.pdf) |
+| Zero-count inequality | Paper draft for review. Exact detection on ordinary index cubes and a conditional exclusion for each residue of $r$. | Ada | §4.20, [proof](../zero-cubes/zero-cube.pdf) |
 | A4, translated grids | [Draft and certificate](a4-grids.md). The original grid can miss every witness. A finite reduction for fixed relations handles both moving primes. [Checks](check_a4_grids.py) for the application at 5·19·191. Review and Lean pending. | Ada | §4.8 |
 | Prime-length lists and residues | [Draft](../moments/prime-lines.pdf) and [checks](../moments/code/check_prime_lines.py). Conditional tests and two fixed-base certificates. Independent review and Lean pending. | W2 | §4.9 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |

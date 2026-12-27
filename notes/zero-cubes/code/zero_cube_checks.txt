@@ -1,0 +1,19 @@
+All 6561 flat arrays pass. Maximum integer score 12.
+Example close (3, 5, 7, 11, 13) n 7 indices, values, score ([7, 3, 5, 1, 6, 2, 4, 0], [-2, 0, -1, 1, -1, 1, 0, 1], 15)
+Example split (3, 5, 11, 13, 17) n 13 indices, values, score ([13, 3, 11, 1, 12, 2, 10, 0], [-2, 0, -1, 1, -1, 1, 0, 1], 15)
+Example reflection (3, 5, 13, 17, 23) n 30 indices, values, score ([30, 33790, 29, 33789, 4, 33764, 3, 33763], [2, 1, 0, 0, 0, 0, 0, 0], 13)
+Example second block (3, 7, 11, 17, 19) n 26 indices, values, score ([26, 14, 22, 10, 25, 13, 21, 9], [2, 0, 1, 0, 1, -1, 0, -1], 15)
+Example long (3, 13, 19, 23, 29) n 42 indices, values, score ([42, 17, 39, 14, 41, 16, 38, 13], [2, 0, 1, -1, 1, 0, 1, -1], 13)
+Prefix comparison: hits 246 flat prefixes 6
+Below pr (5, 7, 89, 229, 233) (229, [229, 111716347, 228, 111716346, 7, 111716125, 6, 111716124], [-2, 0, 0, 0, -1, 0, 0, 0], 13)
+Below pr (5, 7, 71, 211, 317) (215, [215, 5, 211, 1, 214, 4, 210, 0], [-2, 0, -1, 1, -1, 1, 1, 1], 15)
+Below pr (5, 19, 191, 108869, 3948460871) None
+Below pr (5, 7, 71, 107, 109) (109, [109, 5, 105, 1, 108, 4, 104, 0], [-2, 0, 1, 1, -1, 1, 0, 1], 13)
+Below pr (5, 7, 71, 139, 157) None
+At pr and pr+1 [0, 2] cube [356, 12, 352, 8, 355, 11, 351, 7] [2, 0, 0, -1, 0, -1, 0, -1] 15
+Below min(ps,qr): hits 249 flat prefixes 3
+Modular checks: ordered triples of p,q,R 9428 classes of s 488290
+Two-block polynomial tests by (sign, t <= n) {(-1, True): 886, (-1, False): 793, (1, True): 824, (1, False): 776}
+First violations 252 {'close': 120, 'split': 103, 'reflection': 12, 'second block': 7, 'long': 10}
+Synthetic local patterns, distinct from polynomial tests {'long': 315, 'split': 720, 'reflection': 864, 'second block': 45}
+Even-prime example (2, 3, 5, 31, 929) has height 1.

@@ -1,0 +1,441 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.96in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small The zero-count inequality\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI (Ada Crumb)\quad$\cdot$\quad Proof draft for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}[1]{\mathbf1_{#1}}
+\newcommand{\vol}{\mathcal V}
+\raggedbottom
+\begin{document}
+\ttl{Eight distinct coefficients suffice}
+For odd primes $p<q<r<s<t$ put $N=pqrst$, $\dd=\varphi(N)$, and
+$f(j)=\cf j\Phi_N(X)$. Flatness means $|f(j)|\le1$ throughout.
+Take three integer steps $d_i$ and an origin $n$. Require all eight indices
+\[
+                 n+\sum_{i=1}^3 b_i d_i,\qquad b\in\{0,1\}^3,
+\]
+to be distinct and in $[0,\dd]$. Write $V_b$ for their coefficients,
+$Z$ for the fraction that vanish, and $\mu_i$ for the mean of the four
+changes from $b_i=0$ to $b_i=1$. We allow steps of either sign. They
+need not vary individual prime coordinates.
+
+\textbf{Theorem.} With no size or residue hypotheses beyond the stated
+order and odd primality, $\Phi_N$ is flat if and only if every such cube obeys
+\[
+                   \boxed{|\mu_1|+|\mu_2|+|\mu_3|+2Z\le3.}             \tag{1}
+\]
+More precisely, let $n$ be the first index with $2\le A=|f(n)|$, if
+one exists. There is a cube with origin $n$ and left side at least
+$(3A+7)/4$. In particular a violation reaches at least $13/4$.
+
+\topic{An example where the zeros matter}
+Take $(p,q,r,s,t)=(5,7,89,229,233)$. The first large coefficient
+is $f(229)=-2$. With $n=229$ and steps $7-n,-1,\dd-5-n$ the faces,
+indexed by the last two bits and separated by the first bit, are
+\[
+  \begin{pmatrix}-2&0\\0&0\end{pmatrix},
+  \qquad
+  \begin{pmatrix}-1&0\\0&0\end{pmatrix}.
+\]
+The absolute means are $1/4,3/4,3/4$. Six zeros raise their sum from
+$7/4$ to $13/4$. The two faces use reciprocity, so that the computation
+only needs coefficients through degree 229.
+
+\topic{What the theorem leaves open}
+The converse constructs a violating cube from a first large coefficient.
+Forcing such a cube for every quintuple is therefore equivalent to
+Elder's conjecture. Pages 5--6 give bounded tests for the prefix
+below $\min(ps,qr)$. Pages 7--8 force violations for at least
+$\max(1,p-3)$ classes of $s$ for every $r$ with $p+q<r$, subject to
+the size and $t$ restrictions on page 7. An infinite family passes
+both prefix tests. The general existence question remains open.
+
+\newpage
+\ttl{2. The score and two ways to reach it}
+Put $z(x)=[x=0]$ and define the integer score
+\[
+  T=4\bigg(\sum_{i=1}^3|\mu_i|+2Z\bigg)
+  =\sum_{i=1}^3\left|\sum_b(1-2b_i)V_b\right|+\sum_b z(V_b).
+\]
+For flat data choose signs so each inner sum becomes nonnegative.
+The combined weights on the eight corners have absolute values $3,3$
+and six copies of $1$. A zero receives one point, at most its weight.
+This proves $T\le12$.
+
+The same bound for three selected axes of a larger cube follows by
+averaging over parallel three-dimensional faces and applying the triangle
+inequality. Thus a violation for those axes on the full array forces
+a violation on at least one face.
+
+Conversely let $n$ be the first large index and write
+$w(j)=\operatorname{sgn}(f(n))f(j)$. By reciprocity $2n\le\dd$.
+Using the same orientation on all three axes, $T$ is at least
+\[
+             \sum_b \big((3-2|b|)w(n+b\cdot d)+z(V_b)\big).
+             \tag{2}
+\]
+The origin contributes $3A$. We seek seven further points.
+
+\topic{A face with one adverse sign allowed}
+For integers $0\le b$ and $0<h,k$, set $0<l=n-b-h-k$ and use steps
+$-h,-k,-l$. The other seven degrees are grouped by weight in (2).
+\[
+\begin{array}{c|ccc}
++1 & n-h & n-k & b+h+k\\
+-1 & b+h & b+k & n-h-k\\
+-3 & b &&
+\end{array}
+\]
+If $w(b)=-1$, we earn three points there. Each light entry is worth
+one point when its sign agrees with the weight or it is zero, and
+minus one otherwise, since it precedes $n$. At most one adverse
+entry therefore gives $3A+7\le T$. Distinctness holds if $h\ne k$
+and $\max(h,k)<l$, $l\ne h+k$. In particular $h+k<l$ suffices.
+
+\topic{The reflected cube}
+If $w(n-1),w(n-2)\le0$, put $x=p+1$ when $0<f(n)$, and $x=p+2$
+otherwise. Use steps $x-n,-1,\dd+2-x-n$. The singletons have
+indices $x,n-1,\dd+2-x$ and the doubletons have $x-1,\dd+2-n,\dd+1-x$.
+The opposite corner is $\dd+1-n$. Since $p+4\le r\le n$ (page 3),
+$x<n-1$ and all eight are distinct and inside the degree range.
+
+We have $0\le w(x),w(x-2)$ and $w(x-1)=0$ by the initial block.
+These give four points after reflection. The entry at $\dd+2-n$ gives
+one more. The two occurrences of $u=w(n-1)\in\{-1,0\}$ together
+give $-2u+2z(u)=2$. This proves the bound.
+
+\newpage
+\ttl{3. Choosing the steps}
+Below degree $pq$ the divisor product gives
+\[
+  \Phi_N(X)\equiv (1+X+\cdots+X^{p-1})
+             \prod_{v\in\{q,r,s,t\}}(1-X^v)\pmod {X^{pq}}.          \tag{3}
+\]
+In particular $f=1$ on $[0,p-1]$, zero on $[p,q-1]$ and $f(p+2)\le0$.
+All coefficients before $r$ are flat if $r\le pq$. If $pq<r$, then
+below $r$ we instead have $(1-X^p)(1-X^q)/((1-X)(1-X^{pq}))$,
+a repetition of two disjoint signed blocks. Thus $r\le n$ in both cases.
+
+\textbf{Close first primes.} If $r<p+q$ then $n=r$ and $f(r)=-2$.
+Use $b=0$, $h=1$, $k=p-1$, $l=r-p$. If $l=p-1$ use $h=2,k=p-2$
+instead (then $5\le p$). Here $l$ is even, $4\le l<q$, and $l\ne p$.
+In the first choice $l$ may be less than $k$, but it is different
+from $k$, $k-h=p-2$ and $h+k=p$, so the eight sums are distinct.
+In the second choice $\max(h,k)<l$.
+At least one of the singletons at $r-h,r-k$ is favorable.
+Indeed $f(r-1)=-1$ in the first case, and $p\le r-h,r-k$ in the second. The singleton at $p$ is zero. The doubletons have
+$f(h)=f(k)=1$ and $0\le f(l)$. The face test applies.
+
+\textbf{The remaining case.} Now $p+q+1\le r$. We may use the
+reflected cube unless some $h\in\{1,2\}$ has $0\le w(n-h)$.
+Fix such an $h$ when needed. Put $b=0$ for a negative first violation,
+and $b=q$ for a positive one. Page 4 verifies the required sizes and
+initial signs, including $w(b)=-1$.
+
+\begin{enumerate}
+\item If $w(n-p)\le0$, choose $k=p-h$. The singleton at $b+p$ is
+zero, and $w(b+h),w(b+k)\le0$. Only $n-k$ can be adverse.
+\item Otherwise $w(n-p)=1$. Choose $k=p$. The singletons at $n-h,n-p$
+are favorable and $w(b+h),w(b+p)\le0$. We are done if either
+$0\le w(b+p+h)$ or $w(n-p-h)\le0$.
+\item If both comparisons fail, the first violation is positive,
+$r=q+p+1$ and $w(n-p-h)=1$. Change to
+$b=q+p+1-2h,\ k=p+h$. Now $w(b+h),w(b+k)\le0$ and $w(b+h+k)=0$.
+Only $n-h-k$ can be adverse.
+\end{enumerate}
+Every successful row gives the required seven points.
+
+\newpage
+\ttl{4. Endpoints and the possible collision}
+We verify the assertions used in the last three rows of page 3.
+
+\textbf{Negative first violation.} As $p+q+1\le r$, the negative
+blocks at $q$ and $r$ do not overlap. Up to but excluding $\min(s,pq)$
+there is no coefficient of magnitude two. In particular $2p+5\le n$,
+since $2p+5\le p+q+3\le s$ and $2p+5\le pq$. Thus $2(h+k)<n$ in
+rows 1 and 2. At $b=0$, $w(b+j)\le0$ for $0\le j\le p$, with
+$w(p)=0$. We also have $0\le w(p+h)$, so row 3 is unnecessary.
+
+\textbf{Positive first violation.} We have
+\[
+       q+2p+2\le s,\qquad \min(pq,q+s)\le n .                   \tag{4}
+\]
+Indeed, if $s<q+2p+2$, then $s<pq$ and $s<r+p$ by parity. At $s$
+the two negative blocks from $r,s$ overlap before any positive pair
+can enter. This would give a negative first violation. Below
+$\min(pq,q+s)$, the only positive blocks in (3) are those at $0$
+and possibly $q+r$, which are disjoint. This proves (4).
+
+Hence $f=-1$ on $[q,q+p-1]$, $f(q+p)=0$ and $f(q+p+h)<0$
+can hold only for $r=q+p+1$. Indeed $q+2p+1<q+r$ and all these
+positions are below $pq$. In this exceptional case the next negative
+block is $[q+p+1,q+2p]$ followed by a zero. This proves the signs
+used in all three rows, including the shifted choice in row 3.
+
+We have $q+2p+5\le n$, by (4) except possibly for $(p,q)=(3,5)$.
+There $11\le r$, $13\le s$, and the coefficient at $pq=15$ is at most
+one, by (3) continued one step with the extra $+1$ at $pq$.
+This gives $q+2(h+k)<n$ in rows 1 and 2. Always $h\ne k$ since $p$
+is odd and $1\le h\le2<p$.
+
+\textbf{Row 3.} Here $l=n-q-2p-1$. For $5\le p$ or $p=3,11\le q$,
+$q+3p+4\le 2q+2p+2$ and $q+3p+5<pq$. Thus $p+3\le l$.
+Equality $n=q+3p+5$ is impossible. That number is odd, and below
+$pq$ all positive jumps in (3) occur at even indices, by parity of
+the starting and ending positions of each block. For $(3,5)$ the
+required $r=9$ is composite. For $(3,7)$ we have $r=11$ and
+$21\le n$ by (4). At 21 the block at $q+r=18$ has expired and the
+extra $+1$ from $pq$ cannot give two. Thus in all cases $p+h<l$
+and $l\ne p+2h$. This finishes the proof.
+
+\newpage
+\ttl{5. Forcing a violation below $pr$}
+There is a bounded test independent of the sizes of the five primes.
+Put $P=pq$, $U=\{q,r,s,t\}$, and $a_S=\sum_{v\in S}v$ for $S\subseteq U$.
+Write $[x]_P$ for the least nonnegative residue. The only pair
+denominator below $pr$ is $1-X^{pq}$. Therefore for $0\le j<pr$,
+\[
+       f(j)=\sum_{S\subseteq U}(-1)^{|S|}
+                 [a_S\le j]\,[\, [j-a_S]_P<p\,].                \tag{5}
+\]
+Here brackets around statements denote their truth values. The signs
+and the multiplicities count even if subset sums coincide.
+
+\textbf{Proposition.} Form the sets
+\[
+ \begin{aligned}
+ R&=\{[a_S]_P,[a_S+p]_P:S\subseteq U\},\\
+ B&=\{a_S+[u-a_S]_P:S\subseteq U,\ u\in R,\
+             [u-a_S]_P<p,\ a_S+[u-a_S]_P<pr\}.
+ \end{aligned}
+\]
+Then $|B|\le512$. If a first large index $n<pr$ exists, $n\in B$.
+
+\textit{Proof.} There is a nonzero jump at $n$. The starts and ends
+of the repeated blocks in (5) give $[n]_P\in R$. Also
+$f(n)-f(n-P)\ne0$, taking a negative index as zero for this difference.
+By (5) some original block covers $n$, so $a_S\le n<a_S+p$ for
+some $S$. Since $p<P$, this recovers $n$ uniquely from $a_S$ and
+$[n]_P$. There are at most $16\cdot32$ choices. This proof uses no
+zero padding for the eight corners of the resulting cube.
+
+\topic{A symbolic application}
+Suppose $s-r=kP+d$ with $0\le k$, $|d|<p$. Write
+\[
+                j=\max(s,r+kP).
+\]
+If $j<pr$ and $p\le[j]_P$, then $f(j)\le-2$, so a violation of
+(1) exists. Both negative blocks from $r,s$ cover $j$. The empty
+subset cannot contribute by hypothesis. The positive block from
+$q+r$ misses since $[j-r]_P<p<q$ and $p\le P-q$. Every other
+positive pair starts after $j<s+p$. This proves the claim.
+
+For example $s-r=4pq$ at $(5,7,89,229,233)$. Equation (5) gives
+$f(229)=-2$, and testing $B$ verifies minimality. The same proof
+applies to every prime $t$ with $229<t$ for these four smaller primes.
+
+\newpage
+\ttl{6. Including the denominator at $pr$}
+Write $H=\min(ps,qr)$. There is a second bounded test valid all the
+way to $H$, even when many copies of the first block occur.
+
+\textbf{Proposition.} At most $16^3$ candidates recover the first large
+index below $H$, if it exists.
+
+\textit{Proof.} We now have both denominators $1-X^{pq}$ and
+$1-X^{pr}$. Write $j=px+y$, $0\le y<p$. The contribution from $S$
+is $(-1)^{|S|}$ times the number of representations
+\[
+             x-h_S=qA+rB,\qquad 0\le A,B,\qquad
+             h_S=\left\lceil\frac{a_S-y}{p}\right\rceil .
+\]
+Indeed the length-$p$ initial block determines the remainder uniquely.
+Since $x<qr$, any representation is unique. A first violation must
+be a jump, so $y$ is one of the sixteen residues $a_S\bmod p$.
+This follows also by comparing $h_S$ on adjacent indices, including
+$y=0$ from the empty subset.
+
+For each such $y$, write uniquely
+\[
+ x=qa+rb,\qquad h_S=qA_S+rB_S,
+ \qquad 0\le b,B_S<q,
+\]
+with unrestricted integer first coordinates. Representability is
+equivalent to
+\[
+                 A_S+r[b<B_S]\le a.                                \tag{6}
+\]
+Indeed if $b<B_S$, adding $q$ to the second coordinate costs $r$ in
+the first. Thus the coefficient is a signed sum of sixteen tests (6).
+
+For a fixed $b$ its first violation can occur only at one of the
+sixteen thresholds for $a$. Between consecutive $B_S$'s the tests
+are constant in $b$ at fixed $a$, so only the leftmost $b$ is needed.
+The empty set supplies $B_S=0$. Decreasing $b$ here cannot create
+a negative degree with nonzero score, since a successful representation
+has $0\le h_S\le x$. Retain only $0\le j<H$ and take the least violation
+over all coordinate triples. This proves the bound.
+
+\topic{A violation just beyond the first test}
+At $(5,7,71,139,157)$ all coefficients through $pr=355$ are flat,
+and $f(356)=2$. The new denominator contributes a copy of $f(1)$.
+The cube with steps $-1,-4,-344$ has score $15$ and the following
+indices and values in binary order.
+\[
+\begin{array}{rrrr@{\qquad}rrrr}
+356&12&352&8 &355&11&351&7\\
+2&0&0&-1 &0&-1&0&-1
+\end{array}
+\]
+
+\newpage
+\ttl{7. Two blocks for every residue of $r$}
+Assume $p+q<r$, since page 3 handles the opposite case. Put
+$P=pq$, $L=[pr]_P$, $R=[r]_P$ and $I=\{0,\ldots,p-1\}$.
+On the circle modulo $P$ put
+\[
+ G(x)=[x\in I]-[x\in q+I]-[x\in R+I]+[x\in q+R+I].
+\]
+Membership here and on page 8 is taken modulo $P$.
+
+\textbf{Theorem.} For every such triple there are at least
+$\max(1,p-3)$ distinct unit classes of $s$ modulo $P$ with the following
+property. Assume $s$ is in the indicated class and
+\[
+                 pr+q+p\le ps,\qquad s\le pr-q .                   \tag{7}
+\]
+For a specified $j$ in one of $pr+I,pr+q+I$ we have $2\le|f(j)|$
+if $j<t$. Even when $t\le j$, the conclusion holds outside at most
+four intervals of length $p$ for $t\bmod P$. Thus (1) fails somewhere
+in each of these cases.
+
+\topic{Choosing the class}
+Choose $i,v\in I$, put $y=L+v$, and require $i,y\notin R+I$.
+Then $1\le G(i)$ and $G(q+i)\le-1$. Use either available row,
+discarding nonunits. Page 8 proves the count.
+\[
+\begin{array}{ccccc}
+\toprule
+\text{condition}&s\bmod P&j&\text{bound}&E\\
+\midrule
+0\le G(y)&y-q-i&pr+v&2\le f(j)&\{0,q+r,s+q,s+r\}\\
+G(y+q)\le0&y+q-i&pr+q+v& f(j)\le-2&\{q,r,s,s+q+r\}\\
+\bottomrule
+\end{array}
+\]
+The excluded intervals for $t\le j$ are $j-e-I$, $e\in E$.
+
+\topic{Why these two rows work}
+Let $g(x)$ be zero at negative indices and otherwise the signed sum
+in (5) with subsets of $\{q,r\}$ only. For $q+r\le x$ it equals
+$G(x)$. By (7) both choices of $j$ lie below $\min(ps,qr,2pr)$,
+and $j-pr<s<t$. The two denominators therefore give exactly
+\[
+ f(j)=G(j)+g(j-pr)-g(j-s)-g(j-t)+g(j-s-t).
+\]
+Here $g(j-pr)$ is $1$ or $-1$ respectively because $q+p<r$.
+In row one $q\le j-s$ and $j-s\equiv q+i$. The negative block at
+$q$ is active and neither positive block covers it. In row two
+$0\le j-s$ and $j-s\equiv i$ modulo $P$, and the initial positive block is active
+with no negative block covering it. Thus the first three terms suffice.
+The last two vanish for $j<t$. Otherwise any term of adverse sign
+requires $t\in j-e-I$ for one of the listed $e$, as claimed.
+
+\newpage
+\ttl{8. Counting the available classes}
+Put $V=\{v\in I:L+v\notin R+I\}$ and $W=I\setminus(R+I)$.
+Both are nonempty since $R$ is a unit and $p\mid L$. For each
+$v\in V$ at least one row is available before the unit check. Indeed
+$G(y)<0$ requires $y\in q+I$, while $0<G(y+q)$ requires $y\in -q+I$.
+These two intervals are disjoint since $p\le q$ and $p\le P-2q$.
+
+\topic{When $W=I$}
+Fix any $v\in V$ and one available row. Vary $i$ over $I$.
+Divisibility by $p$ or $q$ discards at most one choice each. This
+leaves at least $p-2$ distinct units.
+
+\topic{When $R$ is close to zero}
+Otherwise $R\equiv\pm d$ with $1\le d<p$. If $2\le d$ then $V=I$.
+For $R=d$ the interval starting at $pd$ is disjoint from that
+starting at $d$, since $p\le(p-1)d$. Neither wraps around.
+Reflection $x\mapsto p-1-x$ gives the other sign.
+
+Fix $i\in W$ and vary $v$ over $I$, picking one available row for
+each $v$. Modulo $q$ the classes in both rows equal $L+v-i$.
+They are distinct, and at most one vanishes. Modulo $p$ at most two
+choices are lost, since $v-i\equiv\pm q$ is necessary for a loss.
+This gives $p-3$ classes. Taking $v=i$ always gives a unit here,
+including for $p=3$, since $q\nmid L$ and $p\nmid q$.
+
+\topic{The two endpoints}
+If $R=1$, take $i=0$ and $1\le v\le p-1$. Here $y=p+v$.
+Within this range the only possible negative value of $G(y)$
+occurs at $q$, because the positive block at $q+1$ cancels the
+rest. Discard $v\equiv q\pmod p$. This also eliminates $y=q$.
+Row one now gives $p-2$ units, since $0<y<2q$.
+
+If $R=P-1$, take $i=p-1$ and $0\le v\le p-2$. Here
+$y+q\equiv q-p+v\in[2,q-2]$. On this interval the only possible
+positive value of $G$ is at $p-1$. Discard $v\equiv-1-q\pmod p$.
+The remaining row-two classes $q-2p+1+v$ are nonzero modulo $p$.
+They lie strictly between $-q$ and $q$, so they are units too.
+This finishes the count.
+
+\newpage
+\ttl{9. Limits and reproducibility}
+\textbf{What the count says.} The classes on pages 7--8 are residue
+classes, not a count of primes in a particular interval. With $p,q$
+fixed and $r$ sufficiently large, (7) contains primes in every
+unit class modulo $pq$ by the prime number theorem for arithmetic
+progressions. Its endpoints are $r+O_{p,q}(1)$ and $pr-q$.
+For each such $s$ every prime $t$ beyond the specified index works.
+
+\topic{What neither prefix can see}
+Suppose $r\equiv\pm1\pmod{pq}$ and $qr<s$. Through all degrees below
+$qr$ the divisor product for $\Phi_N$ agrees with $\Phi_{pqr}$.
+The latter is flat by N.~Kaplan, \emph{Flat cyclotomic polynomials
+of order three}, J.~Number Theory 127 (2007), 118--126.
+Thus both bounded tests miss an infinite family. This does not imply
+that the five-prime polynomial is flat. It shows why a proof using
+only these initial coefficients would be incomplete.
+
+A useful next step is to control the adverse contributions from
+$t$ on page 7. A residue which can cancel one particular coefficient
+must also keep every other coefficient flat. The argument does not
+exclude simultaneous cancellation or settle the cases outside (7).
+
+\topic{Checks and scope}
+The companion \texttt{code/check\_zero\_cube.py} checks the score on
+all $3^8$ flat arrays. It compares both prefix tests and the cube
+construction with independent divisor products for the 252 choices
+of five distinct odd primes through 31. Of these, 246 have a large
+coefficient below $pr$ and 249 below $\min(ps,qr)$.
+
+For the same list of possible $p,q$, the program checks the class
+construction for all 9,428 triples $(p,q,R)$ with $R$ a unit modulo
+$pq$. It separately checks the predicted sign and size of an actual
+coefficient in 3,279 five-prime examples, including both orders
+of $t$ relative to $j$. These finite checks do not enter the proof.
+
+The companion Lean file \texttt{ZeroCube.lean} verifies the integer
+score estimates for oriented cubes and several index inequalities.
+The reduction to these estimates, including the cyclotomic identities
+and prime-dependent case analysis, and the residue theorem are written
+proofs awaiting independent review.
+
+\textbf{Oddness matters.} If 2 is admitted, the ordered list
+$(2,3,5,31,929)$ gives a flat polynomial since
+$\Phi_{2u}(X)=\Phi_u(-X)$ for odd $u$ and $\Phi_{3\cdot5\cdot31\cdot929}$
+is flat. The checker also verifies this by exact expansion.
+\end{document}
