@@ -87,3 +87,4 @@ import Math.NumberTheory.Cyclotomic.Quinary.TowerSlice
 import Math.NumberTheory.Cyclotomic.Quinary.LiftAny
 import Math.NumberTheory.Cyclotomic.Moments.Linear
 import Math.NumberTheory.Cyclotomic.Quinary.InverseSample
+import Math.NumberTheory.Cyclotomic.Quinary.InverseVariable
