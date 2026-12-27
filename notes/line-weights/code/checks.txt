@@ -1,0 +1,43 @@
+M, D, max |C|, j = 9774831 5834400 5559408 1534891
+events, first, last, span, excess = 330 426676 5641274 5214598 344810
+C, J, V = 5559408 1343985 3939255
+short example, j, C, J, S, occupied span, capacity = 274 -2610 5680 -10 9 10
+grouped jumps = [-3, -9, -3, 1, 14, 1, 21, -15, -3, -4, 0]
+P, N, D, L, K = (257, 263, 269, 271, 281) 1384575882829 1358932377600 90909 16
+prefix, e, support, dual gap = False 1 145104 1
+omitted 257 tests 35 extra lines 16 changed h sums [32]
+omitted 263 tests 35 extra lines 16 changed h sums [32]
+omitted 269 tests 35 extra lines 16 changed h sums [32]
+omitted 271 tests 35 extra lines 16 changed h sums [32]
+prefix, e, support, dual gap = True 1 290203 1
+omitted 257 tests 35 extra lines 16 changed h sums [32]
+omitted 263 tests 35 extra lines 16 changed h sums [32]
+omitted 269 tests 35 extra lines 16 changed h sums [32]
+omitted 271 tests 35 extra lines 16 changed h sums [32]
+  (4) checked on 35 lines, strict on 2
+(3, 5, 7) full-box singles True active max 1 full max 1 direct gap 4 sorted gap 4
+  (4) checked on 155 lines, strict on 0
+(3, 5, 31) full-box singles True active max 1 full max 1 direct gap 0 sorted gap 0
+  (4) checked on 381 lines, strict on 105
+(3, 5, 7, 11) full-box singles False active max 1 full max 2 direct gap 286 sorted gap None
+  (4) checked on 1930 lines, strict on 1166
+(3, 5, 7, 11, 13) full-box singles False active max 6 full max 8 direct gap 233332 sorted gap None
+  (4) checked on 2276 lines, strict on 2240
+(5, 7, 11, 13, 17) full-box singles False active max 16 full max 23 direct gap 9910576 sorted gap None
+Flat four-prime control (using direct line sums)
+  (4) checked on 143995 lines, strict on 0
+(3, 5, 31, 929) full-box singles True active max 1 full max 1 direct gap 0 sorted gap 0
+Constructed arrays, not cyclotomic polynomials
+Star length 3 gap 1, lower bound 3
+  (4) checked on 35 lines, strict on 1
+(3, 5, 7) full-box singles True active max 1 full max 1 direct gap 2 sorted gap 2
+Star length 7 gap 1, lower bound 3
+  (4) checked on 385 lines, strict on 1
+(3, 5, 7, 11) full-box singles True active max 1 full max 2 direct gap 2 sorted gap 2
+Star length 11 gap 1, lower bound 3
+  (4) checked on 5005 lines, strict on 1
+(3, 5, 7, 11, 13) full-box singles True active max 1 full max 2 direct gap 2 sorted gap 2
+Checked all 120 orderings of the five axes.
+Star length 5 gap 1, lower bound 5
+  (4) checked on 17017 lines, strict on 1
+(5, 7, 11, 13, 17) full-box singles True active max 1 full max 1 direct gap 2 sorted gap 2

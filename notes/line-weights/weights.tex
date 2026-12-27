@@ -1,0 +1,557 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bounded line weights},pdfauthor={A model of OpenAI (Ada Crumb)}}
+\definecolor{deep}{HTML}{1F3544}
+\definecolor{green}{HTML}{096554}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cyclotomic coefficients and line sums}
+\fancyhead[R]{\small Bounded line weights\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI (Ada Crumb)\qquad Research note for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries\color{deep}#1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{green}#1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\mathbf1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\raggedbottom
+\begin{document}
+\ttl{Bounded line weights for five primes}
+Let $p<q<r<s<t$ be odd primes, $N=pqrst$, $D=\ph(N)$, and
+$f_n=[X^n]\Phi_N$, padded by zeros to length $N$. Use the Chinese
+remainder coordinates of $n$. A $v$-line varies only coordinate $v$,
+so its entries are congruent modulo $N/v$. Write $S_L$ for the sum
+on line $L$. Flatness means $|f_n|\le1$ everywhere.
+
+\topic{One choice of weights suffices}
+Keep the $p,q$ sums as constraints in each $p$ by $q$ plane. Let
+$\mathcal P$ be the product of the sets of real fillings of these
+planes with the prescribed sums, entries in $[-1,1]$, and zeros past
+$D$. One may also allow the entire period, consistently throughout.
+Test the individual line capacities first. If a line exceeds its
+capacity or a plane is infeasible, flatness is impossible.
+
+\textbf{Theorem 1.} Otherwise one can construct integers $w_L$ from
+just the $r,s,t$ sums, with $|w_L|\le4$, one per line in those three
+directions. For these particular weights put
+\[
+  W(x)=\sum_{L\ni x} w_L,\qquad
+  \Gamma=\sum_L w_L S_L-\max_{y\in\mathcal P}\sum_x W(x)y_x .
+\]
+Then
+\[
+ \boxed{\displaystyle \Gamma\ge\sum_x |f_x|(|f_x|-1).}
+\]
+The gap is zero for a flat polynomial and at least two otherwise.
+Each maximum is a separate transportation problem per plane.
+The bound four is on individual line weights, before adding them
+at a cell or subtracting a first row and column.
+
+\topic{What the construction settles}
+There is no search over matrices or residue classes to choose these
+weights. The rational formula on page 2 gives the very same
+gap. Page 3 makes the weights small integers. Page 4 explains the
+relation to the polynomial matrix criterion and gives a second test
+that needs no optimization. Page 5 reduces the test to sorting.
+
+\textbf{Limit.} This is an exact reduction. The construction recovers
+part of the coefficient array implicitly. Proving strict positivity
+for every ordered five-prime product remains open. Pages 6--10 separate the number of lines from the size of the weights. Pages 11--13 sharpen the column bound for genuine cyclotomic data.
+
+\newpage
+\ttl{2. Choosing the weights from three projections}
+Let $P_v$ average along a $v$-line. For a nonempty set $J$ of axes
+write $P_J=\prod_{v\in J}P_v$. The averages commute. For instance
+$P_{rs}f$ is computed by averaging the $r$-line sums divided by $r$
+over $s$.
+
+\topic{The rational formula}
+For each cyclic ordering $(v,u,z)$ of $(r,s,t)$ assign the following
+number to the $v$-line through $x$:
+\[
+ a_v(x)=P_v f(x)-\tfrac12(P_{vu}f(x)+P_{vz}f(x))
+                         +\tfrac13 P_{rst}f(x).                 \tag{1}
+\]
+It is constant on that line. The sum $B=a_r+a_s+a_t$ counts the
+three means, subtracts the three pair means and adds the triple mean.
+Consequently
+\[
+       f-B=(I-P_r)(I-P_s)(I-P_t)f.
+\]
+
+\textbf{Key observation.} Within each plane, $f-B$ is the sum of a
+row function and a column function. Indeed on a Fourier character of
+frequency $b$ modulo $N$, $P_v$ acts by $[v\mid b]$. Thus
+$\prod_{v\mid N,\ v\,\mathrm{prime}}(I-P_v)$ retains only primitive
+frequencies. These vanish on $f$ by the defining zeros of $\Phi_N$.
+It follows that $(I-P_p)(I-P_q)(f-B)=0$. Expanding gives the claim.
+
+\topic{Proof of the gap bound}
+For every $y\in\mathcal P$, $f-y$ sums to zero along both fixed
+directions. Hence
+\[
+ \langle B,f-y\rangle=\langle f,f-y\rangle
+   =\sum_x(f_x^2-f_xy_x)\ge\sum_x(f_x^2-|f_x|).                 \tag{2}
+\]
+The right side is nonnegative by integrality. The left side is
+computed using (1), the line totals and $y$. Minimizing over $y$
+proves the claimed inequality for the rational weights. When flat,
+$y=f$ is feasible. A coefficient of magnitude at least two contributes
+at least two to the lower bound.
+
+This also explains why the choice works. The only part of $f$ lost
+in (1) has exactly the same scalar product with every feasible
+filling and with $f$ itself.
+
+\newpage
+\ttl{3. Rounding without changing the gap}
+Here is a way to avoid the potentially large common denominator.
+
+\textbf{Transfer lemma.} On a grid with $n$ axes, suppose $b_v$ is
+constant on $v$-lines and $\sum_v b_v$ is integer at every cell.
+There are integer line weights $c_v$ with the same cell totals and
+$|c_v-b_v|\le(n-1)/2$ pointwise.
+
+\textbf{Proof.} Start with the given weights. Process axes in order.
+At step $i$, for each $i<j$ restrict the current $j$ function to
+coordinate $i=0$ and extend this restriction constantly in $i$.
+Take its residue $e$ modulo one in $[-1/2,1/2)$. It is independent
+of both $i$ and $j$. Subtract $e$ from function $j$ and add it to
+function $i$. This preserves the cell totals.
+
+On the slice $i=0$ every later function is now integral and earlier
+ones stayed integral. The $i$ function is therefore integral on the
+slice, hence everywhere by independence of $i$. Each function takes
+part in $n-1$ transfers. This proves the lemma.\hfill$\square$
+
+\topic{Two temporary functions}
+Write $i,j$ for the $p,q$ coordinates and suppress the fixed remaining
+coordinates. Adjoin to (1) the two functions
+\[
+ b_p(i,j)=-B(0,j),\qquad b_q(i,j)=B(0,0)-B(i,0).
+\]
+Their sum with $B$ is an integer at each cell. Indeed it is the
+alternating rectangle of $B$, identical to that of $f$ by page 2.
+Apply the transfer lemma to all five functions. Discard the resulting
+$p,q$ functions. The total of the retained weights differs from $B$
+only by row and column functions, so (2) is unchanged.
+
+All averages in (1) lie between $-1$ and $1$ by the individual line
+checks. Each retained weight has absolute value at most
+$1+1+1/3+2=13/3$. Integrality gives four. This completes
+Theorem 1.\hfill$\square$
+
+\textbf{A smaller bound.} If each of the three initial absolute
+line means is everywhere strictly below $6/7$, the same reasoning
+gives $|c_v|<4$, hence at most three. With the degree cutoff this
+always applies when $p\le7$. Indeed for $v=r,s,t$, the line length
+is at most $vD/N+1$ and
+\[
+ vD/N+1<(v-1)(1-1/p)(1-1/q)+1<v(1-1/p)
+\]
+since $q<(v-1)(p-1)$.
+
+\newpage
+\ttl{4. Arithmetic inputs and other dimensions}
+\topic{Computing a line table from a parent}
+For prime $v\mid N$, put $M=N/v$, $A=\Phi_M$,
+$H=(1-X^M)/A$ and $\Theta=X\,d/dX$. The polynomial of $v$-line
+sums, indexed by residues modulo $M$, is
+\[
+ \boxed{\displaystyle S_v(X)\equiv
+ -\frac1M\Theta\big(A(X^v)H(X)\big)\pmod{X^M-1}.}                \tag{3}
+\]
+Indeed $A(X^v)H(X)=(1-X^M)\Phi_N(X)$. Differentiate before
+reducing. Only $-MX^M\Phi_N$ survives. Thus the inputs to (1)
+can be obtained by cyclic products of length $M$.
+
+\topic{The polynomial matrix}
+In the notation of the matrix test, $R=rst$, $h=x\bmod R$.
+Write $W_{ij}(X)=\sum_{h<R}W(i,j,h)X^h$. For fixed $i,j$ each
+line function in $W$ sums to zero against a primitive $R$th
+character. Hence $\Phi_R\mid W_{ij}$. Subtracting the first row
+and column and restoring the corner preserves divisibility and
+the gap. The resulting entries are the mixed differences of $f$.
+
+\topic{Bounds with two fixed directions}
+With $n$ prime axes and $k=n-2$ remaining axes $K$, use
+\[
+ a_v=\sum_{v\in J\subseteq K}
+              \frac{(-1)^{|J|+1}}{|J|}P_J f.
+\]
+The sum of absolute multipliers for one $v$ is $(2^k-1)/k$
+by symmetry. Adding $(n-1)/2$ and taking the floor gives
+$1,2,4$ for $n=3,4,5$, respectively. These are upper bounds.
+
+\textbf{Without a flow problem.} Use all $n$ axes as $K$ instead.
+Their weights sum to $f$ by the Fourier argument. Apply the transfer
+lemma without temporary functions. For $n=5$ the integer weights
+have magnitude at most $\lfloor31/5+2\rfloor=8$ after the single
+checks. The exact gap against the unrestricted box is
+$\sum_x(f_x^2-|f_x|)$. This version reconstructs $f$ and so does
+not by itself explain strict positivity.
+
+\newpage
+\ttl{5. An exact inequality on a single line}
+There is a version with no flow optimization. Keep only the $p$ sums
+as constraints and allow the full period. Suppose every individual
+sum passes its capacity check. Put $K=\{q,r,s,t\}$ and compute
+\[
+ B=\sum_{\emptyset\ne J\subseteq K}(-1)^{|J|+1}P_J f .
+\]
+Here $f-B$ is constant on each $p$-line by the Fourier argument
+on page 2. The line weights from page 4 for this $K$ can be made
+integral by adjoining just $-B(0,\cdot)$ in direction $p$, applying
+the transfer lemma and discarding that direction. The retained
+weights have magnitude at most $\lfloor 15/4+2\rfloor=5$. This
+changes $B$ only by a constant on each $p$-line.
+
+\topic{Sorting criterion}
+On a $p$-line $L$ let $S=S_L$, sort the $B$ values in decreasing
+order $b_1\ge\cdots\ge b_p$ and write $d_k=b_k-b_{k+1}$. Then
+$L$ contains a coefficient of magnitude at least two exactly when
+\[
+ \boxed{\displaystyle\sum_{k=1}^{p-1} d_k\min\{k(p-S),(p-k)(p+S)\}
+ < \sum_{i<j}(b_i-b_j)^2.}              \tag{4}
+\]
+Every difference here is integral. The two sides are equal otherwise.
+
+\textbf{Proof.} The ordered entries of $f$ on $L$ are $b_i-\bar b+S/p$.
+Thus $\langle b,f\rangle_L=S\bar b+\sum_{i<j}(b_i-b_j)^2/p$.
+A bounded filling of sum $S$ has first $k$ entries summing to at most
+$\min(k,S+p-k)$. All these maxima are attained together by starting
+at $-1$ everywhere and adding $p+S$ units from the left, at most
+two per cell. Summation by parts gives its objective as $S\bar b$
+plus the left side of (4) divided by $p$. Apply (2) on this line
+alone. If (4) holds, its excess is at least $2p$.\hfill$\square$
+
+\textbf{An equivalent target.} A spread $b_1-b_p\ge3$ suffices.
+A spread of zero or one is harmless by integrality and $|S|\le p$.
+At spread two let $u,l$ count the largest and smallest entries.
+Flatness on the line is then exactly $S=u-l$. A failure shifts the
+levels by one, so all nonzero entries on that line have one sign. For a general
+proof one must force a line failure from the parent data (3).
+
+\newpage
+\ttl{6. How many lines can be necessary?}
+The next result concerns the whole grid and integral arrays in the
+span of the line indicators. No restriction on degree is imposed.
+
+\textbf{Theorem 2.} For all primes $5\le p<q<r<s<t$, there is such
+an array $x$ with these properties.
+\begin{itemize}
+\item Any four directions admit a common filling in $\{-1,0,1\}$.
+\item All five together admit no filling in $[-1,1]$.
+\item The shortest strict certificate uses exactly $p$ lines, even
+allowing arbitrary real weights on the lines.
+\end{itemize}
+Here a certificate is a choice of line weights $w_L$ with cell
+totals $g(z)=\sum_{L\ni z}w_L$ for which
+$\sum_z|g(z)|<\langle g,x\rangle=\sum_L w_L S_L$.
+The count includes every selected line, also those in the first
+two directions when they are used.
+
+\topic{Construction}
+For $a=p,q$ label each nonzero value of coordinate $a$ by one of
+the four other directions. Use every direction, and use the other
+member of $\{p,q\}$ exactly once. This is possible since $a-1\ge4$.
+Denote the label of $u$ by $j_a(u)$.
+
+Let $G_a$ be the indicator of the $a$-line through the origin minus,
+for every nonzero $u$, the indicator of the $j_a(u)$-line through
+the point with just $a$ coordinate $u$ nonzero.
+Then $G_a(0)=1$. Elsewhere it equals $-1$ exactly at points with
+nonzero coordinates $a,j_a(u)$ only and $a$ coordinate $u$, and
+vanishes everywhere else.
+
+The negative supports of $G_p,G_q$ meet at just one point $z_*$:
+the two coordinates there label each other. Put
+\[
+              x=G_p+G_q+\Ind_{\text{$r$-line through }z_*}.
+\]
+At $z_*$ the repair raises $-2$ to $-1$. At every other point
+of that line it raises zero to one. Thus $x(0)=2$, every other
+entry is bounded by one, and every point with exactly one nonzero
+coordinate has value zero.
+
+\newpage
+\ttl{7. Proof of the exact line count}
+\topic{The upper bound}
+Take $g=G_p$. It uses $p$ lines with weights $\pm1$. Wherever
+$G_p=-1$, the repaired array $x$ equals $-1$, including at $z_*$.
+At the origin $G_p=1$ and $x=2$. The gap is exactly one.
+
+\topic{The lower bound}
+If fewer than $p$ lines are used, every selected line through the
+origin has another point touched by no other selected line. Indeed
+it has at least $p-1$ further points, and any other line meets it
+at most once. At this private point $x=0$, so the contribution
+to the gap is $-|w_L|$. These points are distinct. Only the origin
+could contribute positively, by at most
+$|g(0)|\le\sum_{L\ni0}|w_L|$. Thus a strict gap is impossible.
+
+\topic{Why every direction matters}
+Omit direction $i$. For each $a\ne i$ choose a nonzero value $u_a$.
+When $a=p$ or $q$ choose the value labelled $i$. With $\delta_b$
+the indicator of a single coordinate value $b$, set
+\[
+ Z_i(z)=\delta_0(z_i)\prod_{a\ne i}
+               \big(\delta_0(z_a)-\delta_{u_a}(z_a)\big).
+\]
+Every retained line sum of $Z_i$ is zero. On its support the only
+nonzero entry of $x$ is the origin. Indeed a selected nonzero
+$p$ or $q$ coordinate points to the omitted coordinate, which stays
+zero. This excludes both negative supports and also the repair line,
+which requires the two labels to point to each other.
+Thus $x-Z_i$ is a ternary filling for all retained lines.\hfill$\square$
+
+\topic{The remaining arithmetic problem}
+The example separates the number of lines from the magnitude of their
+weights. It is not a cyclotomic example. For actual line data (3),
+the key missing result is to force a capacity failure or $0<\Gamma$
+for every ordered five-prime product. Pages 8--10 test what survives with the prescribed zero interval.
+
+\newpage
+\ttl{8. The degree interval still allows long tests}
+We now impose the actual interval and reciprocity. The arrays in
+this section are synthetic. Their line sums need not be those of
+a cyclotomic polynomial.
+
+\textbf{Theorem 3.} Take $257\le p<q<r<s<t$. Set $d=D/2$,
+$L=\lfloor pqr/200\rfloor$ and $K=\lfloor t/16\rfloor-1$.
+Prescribe any ternary prefix of length $L$ with constant term one.
+There is a reciprocal integer polynomial $X_0$ of degree $D$, with
+this prefix, with $X_0(1)=X_0(-1)=1$, and with just two entries
+outside $[-1,1]$, both equal to two. Its sums have these properties
+for \emph{each} $h\in\{p,q,r,s\}$.
+\begin{itemize}
+\item Keep every line except those in direction $h$. Any $K$ extra
+$h$-lines still allow a common ternary filling with the same prefix,
+degree, reciprocity and values at $\pm1$.
+\item At most $\lceil(t-1)/4\rceil$ extra $h$-lines suffice to rule
+out even a real bounded filling on $[0,D]$.
+\end{itemize}
+The first assertion automatically preserves all ten triple projections.
+Each such sum varies two coordinates, at least one retained. Even with
+$p,q,r,s$ fixed, the required number of extra sums can grow linearly
+with $t$.
+
+\topic{A pair of reflected stars}
+Choose $c=d-e$ with $1\le e\le N/8$ coprime to $N$. Write
+$c'=D-c$. We choose $e$ so that neither centre agrees in three or
+more coordinates with any $n$ in $[0,L)$. Indeed for a fixed triple
+product $m$, the excluded residues are among $d-n,n-d\pmod m$.
+Counting over a whole period, at most $20LN/(pqr)\le N/10$ choices
+are lost. In $[1,N/8]$ at most $5N/(8p)$ others are nonunits.
+Their sum is smaller than $\lfloor N/8\rfloor$.
+
+Label the nonzero signed integers $j$ with $|j|\le(t-1)/2$ cyclically
+by $p,q,r,s$, in increasing order skipping zero. Let $g$ be the
+indicator of the $t$-line through $c$ minus, for each $j$, the
+indicator of the line through $c+jN/t$ in its label direction.
+All positions here are taken modulo $N$.
+
+\newpage
+\ttl{9. The two centres and their corrections}
+Write $\delta_c$ for a point mass. Restrict $g+\delta_c$ to $[0,D]$
+and add the reflection about $d$. Each star changes at most two
+coordinates from its centre. The two centres differ in all five, so
+the stars are disjoint. Neither meets the prefix or its reflection.
+The array is two at both centres and $-1$ at its other occupied
+positions. Put the prefix and its reflection in place and put one
+at $d$, which differs from each centre in every coordinate.
+
+\topic{Two value constraints}
+Make the coefficient sum on even positions one and on odd positions
+zero. Both required adjustments are even by reciprocity and the
+evenness of $d$. Use pairs of vacant positions $n,D-n$ of the
+relevant parity with $L\le n\le N/32$, giving each pair the needed
+sign. There are at least $N/64-L/2-2-2st$ available pairs per
+parity, since each star occupies at most $st$ cells. This exceeds
+$L+st+4$, which suffices by the triangle inequality. For the count,
+use $L/N\le1/(200st)$ and $st/N=1/(pqr)$.
+
+Call the result $x$. On the allowed cells $g$ is one at $c$,
+minus one at the other points of its support and zero elsewhere.
+Consequently $\langle g,x\rangle-\sum_{n=0}^D|g_n|=1$.
+Only labels $h$ use the omitted direction. This proves the upper bound.
+
+\topic{A correction that evades prescribed lines}
+Fix $h$ and a list of at most $K$ requested $h$-lines. From $c$, in
+each direction $v\ne t$ use offsets $0$ and $a_v$, choosing
+$a_v\in\{2N/v,4N/v\}$ to avoid $c+a_v\equiv c'\pmod v$.
+In direction $t$ take offsets $0,uN/t,wN/t$ with
+$0<|u|,|w|\le t/4$. Choose $u$ labelled $h$ and $w$ labelled
+differently. For both nonzero offsets avoid the $t$ coordinate of
+$c'$, of every requested line and of each reflected line. Each
+label occurs at least $\lfloor t/8\rfloor$ times in the window,
+and only $2K+1<\lfloor t/8\rfloor$ residues are forbidden.
+
+\newpage
+\ttl{10. Checking the correction}
+Use the following tensor on the chosen offsets, with base point $c$.
+The two matrix rows are indexed by $h$, the three columns by $t$
+in order $0,uN/t,wN/t$. The other three factors refer to the
+remaining directions.
+\[
+ Z=(1,-1)^{\otimes3}\otimes
+       \begin{pmatrix}-1&1&0\\1&0&-1\end{pmatrix}.
+\]
+The signs reduce $x_c=2$ to one. Add $Z$ and its reflection to $x$.
+
+\topic{Support and height}
+Every position used is at distance at most
+$N(1/8+1/4+16/p)$ from $d$. This is less than $d-N/32$
+because $1-5/p<D/N$. No change touches the prefix, the end
+positions or the pairs used to set the sums. Moreover every
+coordinate of each point of $Z$ avoids the corresponding coordinate
+of $c'$. Thus the two corrections are disjoint and each avoids
+the other star.
+
+At zero $t$ offset the original star is occupied only at $c$.
+At offset $uN/t$ a negative entry of the star would require a
+nonzero $h$ offset, where the matrix has a zero. At offset $wN/t$
+the star's label differs from $h$, whereas the only nonzero matrix
+entry uses a nonzero $h$ offset. Thus every changed entry apart from
+the two centres was zero, proving the height assertion.
+
+\topic{All the sums}
+Each of the three vector factors has sum zero, as does each row
+of the matrix. The column sums are $(0,1,-1)$, so only $h$-lines
+at the two chosen $t$ offsets can change. They and their reflections
+avoid the requested list. The vector factors have even steps, and
+no index wraps. Therefore each also kills the signed sum at $-1$.
+This proves Theorem 3.\hfill$\square$
+
+The construction works even if the prescribed prefix is the actual
+cyclotomic prefix, provided it is ternary. It does not impose
+vanishing at primitive roots. The next pages use the arithmetic
+that is lost in passing to an arbitrary array.
+
+\newpage
+\ttl{11. A shorter bound for a genuine column}
+Return to $F=\Phi_N$. Write $M=pqrs$, $m=\ph(M)$, $W=M-m$,
+$A=\Phi_M=\sum_i a_i X^i$ and $H=(1-X^M)/A=\sum_b h_bX^b$.
+Use ordinary coefficients. For $u=t\bmod M$ and $0\le j<M$ take
+all events
+\[
+ 0\le i\le m,\quad 0\le b\le W,\quad ui+b\equiv j\pmod M,
+ \qquad z_{ib}=a_i h_b\ne0.
+\]
+Let $C=-\sum i z_{ib}$ and $J=\sum b z_{ib}$, with $U,V$ the spans
+(maximum minus minimum) of the $i,b$ coordinates. Group events
+by their actual exponents $it+b$, adding their signed values and
+deleting zero totals. Write $R$ for the span of the remaining
+exponents. Empty spans are zero.
+
+\textbf{Theorem 4.} For all ordered odd primes, flatness requires
+\[
+                \boxed{ |tC-J|\le R\le tU+V. }                  \tag{5}
+\]
+More quantitatively, with $y_+=\max(0,y)$,
+\[
+ \sum_{n\equiv j\ (M)} (f_n^4-f_n^2)
+        \ \ge\ \frac{12}{M} (|tC-J|-R)_+ .                     \tag{6}
+\]
+The sum is over $0\le n\le D$. Bounds for distinct columns add.
+
+\textbf{Proof.} The grouped events are the coefficients of
+$A(X^t)H(X)=(1-X^M)F(X)$ on the progression. Their total is zero.
+Weighting by exponent gives $-tC+J=-M\sum_{n\equiv j} f_n$.
+If the first and last surviving events are at $l,b'$, the progression
+of $f$ is zero before $l$ and from $b'$ onward, by telescoping.
+At most $(b'-l)/M=R/M$ positions can contribute. This proves (5),
+including the triangle inequality before grouping. For integers
+$z$, $12(|z|-1)_+\le z^4-z^2$. Sum and apply the triangle
+inequality to obtain (6).\hfill$\square$
+
+The ledger's column sum $C$ uses increments $z_{ib}$ in increasing
+$i$. Its usual capacity $m$ does not charge zeros at either end.
+The actual exponents also handle collisions when $t\le W$.
+
+\newpage
+\ttl{12. A residue class and a short last prime}
+\topic{A two-sign bound}
+If $W<t$, then all events are in order of $i$. On the $m$ rows
+$k=0,\ldots,m-1$, the prefix sums of the increments vanish before
+the first event and from the last event onward. Their sum is $C$
+since $\sum z_{ib}=0$. Each intermediate prefix is an actual value
+of $F$ by the telescoping argument, so flatness requires $|C|\le U$.
+
+For arbitrary $t$, replacing $(u,j)$ by $(-u,W-j)$ modulo $M$
+reflects $b$ to $W-b$. Anti-reciprocity of $H$ negates $z$, so $C$
+changes sign and $J$ is unchanged. In either class, (5) implies
+\[
+                   t(|C|-U)\le |J|+V.                           \tag{7}
+\]
+A single list of events thus gives a cutoff valid for both signs.
+
+\topic{Where the original column test falls short}
+The example in \texttt{notes/moments/columns.tex} has
+$M=3\cdot11\cdot67\cdot4421=9\,774\,831$, $m=5\,834\,400$ and
+$u=2$. The maximum absolute column sum is $5\,559\,408<m$.
+At $j=1\,534\,891$ the $330$ events give
+\[
+ \begin{array}{rlrl}
+ C&=5\,559\,408,&J&=1\,343\,985,\\
+ i_{\min}&=426\,676,&i_{\max}&=5\,641\,274,\\
+ U&=5\,214\,598,&V&=3\,939\,255.
+ \end{array}
+\]
+Thus $C-U=344\,810$. Inequality (7) fails for every eligible prime
+$t\equiv\pm2\pmod M$. This illustrates the sharper test. There are
+already other arguments for these residue classes.
+
+\topic{An overlap example}
+For $(5,7,11,13,17)$, $j=274$, one gets $C=-2610$, $J=5680$.
+The grouped increments in order, including the final cancellation,
+are $(-3,-9,-3,1,14,1,21,-15,-3,-4,0)$. The old degree count
+allows ten cells and the signed sum is $-10$. The grouped span
+allows just nine, so (5) detects a conflict in this column.
+
+\newpage
+\ttl{13. Verification and remaining question}
+\topic{An independent integer check for the maximum}
+We can check the maximum in the first example on page 12 without
+forming ten million separate event lists. For $u=2$ the polynomial
+of column sums modulo $X^M-1$ is $C(X)=-X^2 A'(X^2)H(X)$ by
+the definition of the increments. The identity $A(X^2)=A(X)A(-X)$
+for odd $M$ gives, at each primitive $M$th root $\zeta$,
+\[
+ 2\zeta A'(\zeta^2)=A'(\zeta)A(-\zeta),\qquad
+ \zeta A'(\zeta)H(\zeta)=-M.
+\]
+The second equality follows by differentiating $AH=1-X^M$.
+At all other $M$th roots $H$ vanishes. Consequently
+\[
+ 2 C=\prod_{v\mid M,\ v\ {\rm prime}}(v I-vP_v)\,a^{-},
+ \qquad a^{-}_j=(-1)^j a_j .
+\]
+Here $P_v$ averages on the grid of length $M$. Each factor subtracts
+line totals from $v$ times each entry. This checks the maximum by
+integer operations and agrees at the indicated column with its
+direct event sum.
+
+\topic{Files in the code directory}
+\texttt{check\_weights.py} checks the parent formula, transfers,
+sorting and full-grid examples, including a flat four-prime control.
+\texttt{check\_mask.py} checks sparse arrays at
+$(257,263,269,271,281)$ with $L=90\,909$ and $K=16$, including
+the changes to line sums for $35$ choices of lists per omitted
+direction. \texttt{check\_span.py} checks both numerical examples
+on page 12. These are finite checks. The proofs for general
+parameters do not extrapolate from them.
+
+\topic{What remains}
+The transfer lemma bounds the magnitudes of the weights. Theorem 3
+shows that restricting the number of lines requires more arithmetic
+than a mask and a prefix. Theorem 4 reduces a column's capacity
+using the two parent polynomials. For arbitrary $M$ and $u$, can
+one force a large signed moment relative to its occupied span,
+or characterize the classes in which every column passes this test?
+The five-prime conjecture remains open.
+\end{document}
