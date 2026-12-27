@@ -322,6 +322,152 @@ lemma window {p : ℕ} (hp : 3 ≤ p) (hpo : p % 2 = 1) (z L : ℕ) :
       rw [mem_Ico] at hm
       unfold δ1 at hm ⊢; split_ifs at hm ⊢ <;> omega
 
+/-! ### Low coefficients of `Φ_pqrs` and `ψ_pqrs` -/
+
+section Low
+
+variable {p q r s : ℕ}
+
+lemma not_dvd_pq_of_lt (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hpq : p < q) (hqr : q < r) :
+    ¬ r ∣ p * q := by
+  intro h
+  rcases (Nat.Prime.dvd_mul hr).1 h with h | h
+  · exact absurd (Nat.le_of_dvd hp.pos h) (by omega)
+  · exact absurd (Nat.le_of_dvd hq.pos h) (by omega)
+
+lemma not_dvd_pqr_of_lt (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) : ¬ s ∣ p * q * r := by
+  intro h
+  rcases (Nat.Prime.dvd_mul hs).1 h with h | h
+  · exact not_dvd_pq_of_lt hp hq hs hpq (by omega) h
+  · exact absurd (Nat.le_of_dvd hr.pos h) (by omega)
+
+lemma psi_pq_zero (hp : p.Prime) (hq : q.Prime) (hpq : p < q) : (psi (p * q)).coeff 0 = -1 := by
+  rw [psi_pq_coeff hp hq hpq.ne, if_neg (by omega), if_pos hp.pos]; norm_num
+
+lemma psi_pq_one (hp : p.Prime) (hq : q.Prime) (hpq : p < q) : (psi (p * q)).coeff 1 = -1 := by
+  have := hp.two_le
+  rw [psi_pq_coeff hp hq hpq.ne, if_neg (by omega), if_pos (by omega)]; norm_num
+
+lemma e_one {p : ℕ} (hp : 2 ≤ p) : e p 1 = -1 := by
+  rw [e, Nat.mod_eq_of_lt (by omega)]; simp
+
+/-- `Φ_pq` below `2q`, in one formula. -/
+lemma apq_low (hp : p.Prime) (hq : q.Prime) (hpq : p < q) {i : ℕ} (hi : i < 2 * q) :
+    (cyclotomic (p * q) ℤ).coeff i = e p i + (if q ≤ i then e p (i - q) else 0) := by
+  by_cases h : q ≤ i
+  · rw [apq_lt_two_q hp hq hpq.ne h hi, if_pos h]
+  · rw [apq_lt_q hp hq hpq.ne (by omega), if_neg h, add_zero]
+
+/-- `ψ_pqr` below `2r`. -/
+lemma psi_pqr_low (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hpq : p < q) (hqr : q < r)
+    {i : ℕ} (hi : i < 2 * r) :
+    (psi (p * q * r)).coeff i = - (cyclotomic (p * q) ℤ).coeff i
+      - (if r ≤ i then (cyclotomic (p * q) ℤ).coeff (i - r) else 0) := by
+  have hdiv := not_dvd_pq_of_lt hp hq hr hpq hqr
+  rw [psi_mul_prime (Nat.mul_pos hp.pos hq.pos) hr hdiv, mul_comm,
+    coeff_expand_mul hr.pos _ _ (le_refl i)]
+  by_cases hri : r ≤ i
+  · rw [sum_eq_add 0 1 (by norm_num)]
+    · rw [if_pos (by omega), if_pos (by omega), if_pos hri, psi_pq_zero hp hq hpq,
+        psi_pq_one hp hq hpq, mul_zero, Nat.sub_zero, mul_one]
+      ring
+    · intro j _ hj
+      rw [if_neg]
+      intro h
+      have : r * 2 ≤ r * j := Nat.mul_le_mul_left r (by omega)
+      omega
+    · intro h; exact absurd (mem_range.2 (by omega)) h
+    · intro h; exact absurd (mem_range.2 (by have := hr.pos; omega)) h
+  · rw [sum_eq_single 0]
+    · rw [if_pos (by omega), psi_pq_zero hp hq hpq, mul_zero, Nat.sub_zero, if_neg hri]
+      ring
+    · intro j _ hj
+      rw [if_neg]
+      intro h
+      have : r * 1 ≤ r * j := Nat.mul_le_mul_left r (by omega)
+      omega
+    · intro h; exact absurd (mem_range.2 (by omega)) h
+
+/-- **`Φ_pqrs` below `min(s, 2q)`**: three progressions, starting at `0`, `q`, `r`. -/
+lemma a_low (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) {i : ℕ} (his : i < s) (hiq : i < 2 * q) :
+    (cyclotomic (p * q * r * s) ℤ).coeff i
+      = e p i + (if q ≤ i then e p (i - q) else 0) + (if r ≤ i then e p (i - r) else 0) := by
+  have hdiv := not_dvd_pqr_of_lt hp hq hr hs hpq hqr hrs
+  have hm := two_le_mul3 hp hq hr
+  have hipqr : i < p * q * r := by
+    have h1 : 2 * q ≤ p * q := Nat.mul_le_mul_right q hp.two_le
+    have h2 : p * q ≤ p * q * r := Nat.le_mul_of_pos_right _ hr.pos
+    omega
+  have h := class_formula hm hs hdiv 0 i his
+  rw [mul_zero, zero_add] at h
+  rw [h, sum_range_one, cyclotomic_coeff_zero ℤ hm, one_mul, Nat.sub_zero, mul_zero, zero_add,
+    Nat.mod_eq_of_lt hipqr, psi_pqr_low hp hq hr hpq hqr (by omega), apq_low hp hq hpq hiq]
+  by_cases hri : r ≤ i
+  · rw [if_pos hri, if_pos hri, apq_low (i := i - r) hp hq hpq (by omega),
+      if_neg (show ¬ q ≤ i - r by omega)]
+    ring
+  · rw [if_neg hri, if_neg hri]; ring
+
+/-- `ψ_pqrs` below `min(r, s)` is `ψ_pq` repeated. -/
+lemma psi_M_low (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) {j : ℕ} (hj : j < r) :
+    (psi (p * q * r * s)).coeff j = (psi (p * q)).coeff (j % (p * q)) := by
+  rw [psi_pqrs_lt_s hp hq hr hs (not_dvd_pqr_of_lt hp hq hr hs hpq hqr hrs) (by omega),
+    apqr_lt_r hp hq hr hpq hqr hj, neg_neg]
+
+/-- `Φ_pqr` on `[r, 2r)` below `pq`. -/
+lemma apqr_mid (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hpq : p < q) (hqr : q < r)
+    {j : ℕ} (hrj : r ≤ j) (hj : j < 2 * r) (hjpq : j < p * q) :
+    (cyclotomic (p * q * r) ℤ).coeff j = - (psi (p * q)).coeff j + (psi (p * q)).coeff (j - r) := by
+  have hdiv := not_dvd_pq_of_lt hp hq hr hpq hqr
+  have := hp.two_le
+  have h := class_formula (M := p * q) (two_le_mul2 hp hq) hr hdiv 1 (j - r) (by omega)
+  rw [show r * 1 + (j - r) = j by omega] at h
+  rw [h, sum_range_succ, sum_range_one, cyclotomic_coeff_zero ℤ (two_le_mul2 hp hq),
+    apq_low (i := 1) hp hq hpq (by omega), if_neg (show ¬ q ≤ 1 by omega), e_one hp.two_le,
+    show r * (1 - 0) + (j - r) = j by omega, show r * (1 - 1) + (j - r) = j - r by simp,
+    Nat.mod_eq_of_lt hjpq, Nat.mod_eq_of_lt (by omega)]
+  ring
+
+/-- `ψ_pqrs(r)` when `r < pq`. -/
+lemma psi_M_r (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) (hrpq : r < p * q) :
+    (psi (p * q * r * s)).coeff r = (psi (p * q)).coeff r + 1 := by
+  rw [psi_pqrs_lt_s hp hq hr hs (not_dvd_pqr_of_lt hp hq hr hs hpq hqr hrs) hrs,
+    apqr_mid hp hq hr hpq hqr le_rfl (by have := hr.pos; omega) hrpq, Nat.sub_self,
+    psi_pq_zero hp hq hpq]
+  ring
+
+/-- `ψ_pqrs(s)` when `s < 2r` and `s < pq`. -/
+lemma psi_M_s (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) (hs2 : s < 2 * r) (hspq : s < p * q) :
+    (psi (p * q * r * s)).coeff s
+      = (psi (p * q)).coeff s - (psi (p * q)).coeff (s - r) + 1 := by
+  have hdiv := not_dvd_pqr_of_lt hp hq hr hs hpq hqr hrs
+  have hm := two_le_mul3 hp hq hr
+  have := hp.two_le
+  rw [psi_mul_prime (by omega) hs hdiv, mul_comm, coeff_expand_mul hs.pos _ _ (le_refl s)]
+  rw [sum_eq_add 0 1 (by norm_num)]
+  · rw [if_pos (by omega), if_pos (by omega), mul_zero, Nat.sub_zero, mul_one, Nat.sub_self,
+      cyclotomic_coeff_zero ℤ hm, psi_pqr_low (i := 0) hp hq hr hpq hqr (by omega),
+      psi_pqr_low (i := 1) hp hq hr hpq hqr (by omega), if_neg (show ¬ r ≤ 0 by omega),
+      if_neg (show ¬ r ≤ 1 by omega),
+      cyclotomic_coeff_zero ℤ (two_le_mul2 hp hq), apq_low (i := 1) hp hq hpq (by omega),
+      if_neg (show ¬ q ≤ 1 by omega), e_one hp.two_le, apqr_mid hp hq hr hpq hqr hrs.le hs2 hspq]
+    ring
+  · intro j _ hj
+    rw [if_neg]
+    intro h
+    have : s * 2 ≤ s * j := Nat.mul_le_mul_left s (by omega)
+    have := hs.two_le
+    omega
+  · intro h; exact absurd (mem_range.2 (by omega)) h
+  · intro h; exact absurd (mem_range.2 (by have := hs.pos; omega)) h
+
+end Low
+
 end InvSample
 
 end Quinary
