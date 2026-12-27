@@ -1,0 +1,485 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,graphicx,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cyclotomic coefficients}
+\fancyhead[R]{\small The matrix inequality\quad $\cdot$\quad\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cube}{\{0,1\}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\begin{document}
+\ttl{From a rectangle to a cube}
+{\itshape A model of OpenAI (Ada Crumb). Proof draft for independent review.}
+
+Write $f(n)=\cf n\Phi_N$, and call $\Phi_N$ flat if all $|f(n)|\le1$.
+An index cube has corners $n+\sum_i b_i h_i$ for $b_i\in\cube$.
+The steps $h_i$ can have either sign. Call the cube additive when toggling
+bit $i$ from zero to one always changes the value by the same $a_i$.
+This concerns shifts of the ordinary coefficient index. It does not require
+each shift to change only one residue modulo a prime factor of $N$.
+
+\textbf{Width lemma.} On an additive cube the largest minus the smallest
+corner value is $\sum_i|a_i|$. Indeed, add the positive changes for the
+maximum and the negative ones for the minimum. Hence flatness requires
+\[
+                      \boxed{\sum_i |a_i|\le 2.}
+\]
+Checking that the change is constant matters. Equivalently, every
+two-dimensional face has alternating sum zero.
+
+\topic{Three unit changes suffice}
+The two faces below occur for five primes even when both four-prime
+parents are flat. Each face has width two. The full cube has width three.
+\begin{center}\includegraphics[width=.94\linewidth]{two-faces.pdf}\end{center}
+Take $(p,q,r,s,t)=(5,19,191,108869,3948460871)$. The two arrays of
+actual coefficient indices, in the displayed order, are
+\[
+\begin{pmatrix}86550855&3810415\\479571555&396831115\end{pmatrix},
+\qquad
+\begin{pmatrix}4037406865&3954666425\\4430427565&4347687125\end{pmatrix}.
+\]
+The three steps are $-82740440$, $393020700$ and $3950856010$.
+At the last index the two contributions to the coefficient $2$ are
+given by $n=e+It+Js$ with $(e,I,J)=(3610,0,39935),(3631,1,3667)$.
+Here $n<st$, so page 3 gives the weight $F_eH_{I\bmod m}H_{J\bmod m}$
+for each such term, with $H$ padded to length $m$.
+
+\topic{Scope}
+Page 2 compares orders three through five. Pages 3--6 construct three
+families symbolically. The first allows arbitrary primes $5\le p<q$.
+The second proves the pictured pattern with both parents flat. The third
+drops the sign condition on $r$. Pages 7--8 treat interactions. Page 9 counts excluded residue classes. We do not prove that every
+quintuple admits a cube of width three.
+
+\newpage
+\ttl{2. How much can dimension explain?}
+\textbf{Flat examples reaching equality.}
+Take $5\le p<q<r<s$ prime with $q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$
+and $s\equiv\pm1\pmod{pqr}$. The ternary polynomial is flat by Kaplan's
+sign theorem, and the quaternary one by
+\href{https://arxiv.org/abs/1207.5811}{Elder, \emph{Flat Cyclotomic Polynomials}, Theorem 47}.
+Both realize the additive rectangle
+\[
+                   \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Indeed, below $r$, $\Phi_{pqr}$ starts with $+1$ on $[0,p-1]$, then
+zeros until $-1$ on $[q,q+p-1]$. Start at zero and take steps
+$p,q-p$ if $2p<q$, and $p,p+1$ otherwise. In $\Phi_{pqrs}$ take
+steps $2,p-1$ from zero. Through $p+1$ this polynomial agrees with
+$\Phi_{pq}$, which there equals $(1-X)/(1-X^p)$ as a truncated series.
+In both cases a third independent nonzero change is impossible.
+
+\topic{Explicit cubes with as many axes as primes}
+The following examples have $2^d$ distinct indices. The width is $d$
+in each row. Thus even a non-flat polynomial of order three can
+exhibit the obstruction.
+\begin{center}\small
+\begin{tabular}{@{}clrl@{}}\toprule
+$d$&Primes&Origin&Steps\\\midrule
+3&$571,631,691$&540&$61,62,64$\\
+4&$227,233,239,7039$&908&$2^i\cdot227+12$, $0\le i<4$\\
+5&$571,631,691,751,811$&540&$61,62,64,68,76$\\\bottomrule
+\end{tabular}
+\end{center}
+
+For the odd orders, through these indices the divisor product is
+$\prod_{v\mid N,\ v\ \mathrm{prime}}(1-X^v)/(1-X)$. All indices are below
+the sum of the two least primes. A subset of $j$ steps crosses exactly
+$j$ of the primes, so the value is $1-j$. The offsets from $60j+540$
+are distinct binary sums between $0$ and $31$.
+
+For order four, put $p=227$. A subset of $j$ steps gives $kp+12j$
+with $k=4+\sum 2^i\le19$. Below $7039$ the divisor product is
+$(1-X)/\prod_{a=0}^2(1-X^{p+6a})$. To represent the index or its
+predecessor requires exactly $k$ summands, since $18\cdot12<p$
+and $12j<p$. The predecessor has the wrong residue modulo six
+after subtracting $kp$. The multiplicities of the last two
+generators satisfy $u+2v=2j$, with $u+v\le k$ automatic.
+This gives $j+1$.
+
+\textbf{What remains.} A third active direction is a sufficient
+obstruction. The number of prime factors by itself does not establish
+that such a direction exists. The next construction uses a specific
+change in the last prime to produce it.
+
+\topic{The distinction in the example}
+The cube on page 1 lives inside a five-prime polynomial. Its vertical
+step between layers is $2M$ with $M=pqrs$, so that step changes only
+the residue modulo $t$. Its other two steps need not preserve the
+remaining prime coordinates individually. Searching only for a cube
+aligned with three single-prime coordinates can therefore miss the
+construction.
+
+\newpage
+\ttl{3. Getting the third direction}
+Take primes $5\le p<q<r<s<t$. Write
+\[
+ m=pqr,\quad D=\ph(m),\quad E=m-D,\quad M=ms,\quad W=M-\ph(M)=D+sE.
+\]
+Put $F=\Phi_m$, $H=(1-X^m)/F$, $A=\Phi_M$, $G=(1-X^M)/A$.
+Use $F_e,H_j,G_b$ for ordinary coefficients. On pages 3--6 assume $D<s$ and $W<t$.
+\[
+ G=F(X)H(X^s),\qquad
+ \Phi_{Mt}=\frac{A(X^t)G(X)}{1-X^M}
+ =\frac{F(X)F(X^{st})}{F(X^s)F(X^t)}.
+\]
+Thus $G_{e+sj}=F_eH_j$ for $0\le e\le D,\ 0\le j\le E$.
+Since $A_0=1$ and $A_1=-1$, if $X_0,Y_0\in[0,W]$ are integers and
+$t\equiv X_0-Y_0\pmod M$, then
+\[
+           f(X_0)=G_{X_0},\qquad f(t+Y_0)=G_{X_0}-G_{Y_0}.       \tag{1}
+\]
+In the second equality $t+Y_0-X_0$ is a positive multiple of $M$.
+So two translated index rectangles in $G$, one additive of width two
+and the other constant $\pm1$, give a cube of width three in $\Phi_{Mt}$.
+
+\topic{Four entries of the ternary base}
+Suppose $r\equiv z\pmod{pq}$ with $z=\pm1$. Set
+\[
+ L=p+q-1,\quad g=(p-1)(q-1),\quad d=q(r-z),\quad
+ e_0=(1-z)L/2,\quad e_1=e_0+z(q+c),
+\]
+where $1\le c<p$ and $p\nmid q+c$. Then
+\[
+ \boxed{(F_{e_0},F_{e_1},F_{e_0+d},F_{e_1+d})=(z,-z,z,z).}      \tag{2}
+\]
+To check it put $B=\Phi_{pq}$ and $C=(1-X^q)\sum_{j=0}^{p-1}X^j$.
+Then $F=B(X^r)C(X)/(1-X^{pq})$ and $H=B(X)C(X^r)$.
+Extend $C_j$ periodically modulo $pq$ here. We have $C_{L-j}=-C_j$
+and $2pq-1\le r$. The first two entries follow from $C$ directly.
+For the last two, summing the copies indexed from $0$ to $q$ gives
+\[
+ F_{e_0+d}=z\sum_{i=0}^q B_i C_{-i}=z,\qquad
+ F_{e_1+d}=z\sum_{i=0}^q B_i C_{q+c-i}.
+\]
+The extra index $q$ in the first sum when $z=1$ has zero weight.
+In the second sum use $BC=1-X^{pq}$ to get
+$-z\sum_{i=q+1}^{q+c} B_i=z$. Indeed, below $pq$,
+$B_i=\sum_{j=0}^{\lfloor i/q\rfloor}\chi(i-jq)$, where
+$\chi(i)=[i\equiv0]-[i\equiv1]$ modulo $p$. The removed sum
+is $[p\mid q+c]-1=-1$.
+
+\topic{Checking the cutoff in (2)}
+For $z=1$, $\lfloor(e_0+d)/r\rfloor=q-1$ and
+$\lfloor(e_1+d)/r\rfloor=q$. For $z=-1$ both floors are $q$,
+since $L+q<r$. Also $e_i+d\le qr+L+q<(q+1)r\le D$.
+This justifies truncating the $B(X^r)$ sums at the stated places.
+
+\newpage
+\ttl{4. A family for arbitrary $p$ and $q$}
+\textbf{Theorem A.} Keep page 3's hypotheses, including $r\equiv z\pmod{pq}$.
+No congruence on $q$ or $s$ is needed. Set
+\[
+ \eps=[q=2p-1],\qquad 1\le a\le p-2,\qquad
+ U=((q-a)r-p-\eps)s-q(r-z).
+\]
+If $t\equiv U\pmod M$, then $\Phi_{Mt}$ contains an additive cube
+with three unit changes. In particular it is non-flat.
+
+\topic{The two rectangles}
+Choose any $c$ allowed in (2). Write $l=ar+p+\eps$ and $v=r-p$.
+For $i,j\in\cube$ set
+\[
+ X_{ij}=e_i+s(qr+(i-j)v),\qquad
+ Y_{ij}=e_i+d+s(l+(i-j)v).
+\]
+All indices lie in $[0,W]$, since the low coordinates lie in $[0,D]$
+and the high ones in $[0,E]$. Here $E=(p+q-1)r+g$.
+The two nonzero index steps $z(q+c)+sv$ and $-sv$ have nonzero
+sum and difference. Also $X_{ij}-Y_{ij}=U$.
+
+Since $H=B(X)C(X^r)$ with $\deg B=g<r-p$, we have
+\[
+ H_{qr}=-1,\qquad H_{qr+v}=H_{qr-v}=0.
+\]
+At $qr+v$ the low index $r-p$ exceeds $g$. At $qr-v$ the high
+index $q-1$ has zero weight in $C$. At $l-v,l,l+v$ the high indices
+are $a-1,a,a+1$, all in $[0,p-1]$. The low indices are
+$2p+\eps,p+\eps,\eps$. By the formula for $B_i$ on page 3 the
+three values are all $(-1)^\eps$. Indeed $B_{2p}=1$ unless $q=2p-1$,
+when $B_{2p+1}=-1$. Equation (2) gives
+\[
+ (G_{X_{ij}})=z\begin{pmatrix}-1&0\\0&1\end{pmatrix},\qquad
+ (G_{Y_{ij}})=z(-1)^\eps\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\]
+Now use (1). The change between the layers has magnitude one.
+
+\topic{Existence of prime classes}
+Take $s\equiv1\pmod m$. At most two $a$ are lost. Indeed $d$ is a multiple
+of $pq$, so modulo $p$ and $q$ the two exclusions are each a single
+residue of $a$. Modulo $r$ we have $U\equiv qz-p-\eps\ne0$. Modulo $s$, $U\equiv-d\ne0$ since
+$0<d<D<s$. Thus for this choice of $s$ at least $p-4$ distinct
+classes are units, each containing infinitely many primes by Dirichlet's theorem.
+
+\topic{Why the boundary $q=2p-1$ gets a shift}
+The first copy in $B_{2p}$ contributes $+1$. When $p<q<2p$ the
+only other possible contribution is $\chi(2p-q)$, which equals $-1$
+exactly at $q=2p-1$. In that case the three shifted entries
+$B_1,B_{p+1},B_{2p+1}$ all equal $-1$. The same construction therefore
+covers this boundary without a separate hypothesis.
+
+\newpage
+\ttl{5. Two flat parents}
+\textbf{Theorem B.} Under the size assumptions on page 3, take
+$q\equiv-1\pmod p$, $r\equiv z\pmod{pq}$, $s\equiv x\pmod m$ and
+\[
+ t\equiv y\big(1+(q+b+1)(xs-1)\big)\pmod M,\qquad 2\le b\le p-3,
+\]
+where $x,y,z$ are independent signs. Then both $\Phi_{ms}$ and $\Phi_{mt}$
+are flat, but $\Phi_{mst}$ has a coefficient $-2xy$.
+
+Indeed $t\equiv y\pmod m$, so Elder's Theorem 47 applies to both parents.
+Modulo $s$, the displayed class is $-y(q+b)$, nonzero and different from
+$\pm1$. For each $y$ this gives $p-4$ distinct unit classes and hence
+infinitely many primes $t$.
+
+\topic{Producing the two faces}
+Take $c=b$ in (2), valid since $p\nmid q+b$. For $i,j\in\cube$ let
+\[
+ u_{ij}(w)=qr+(1-z)g/2+zw-id+j(p-1)(r-z),\qquad
+ w_0=bq+b+1,\quad w_1=(b-1)q .
+\]
+In $H=B(X)C(X^r)$ the high index is $q-iq+j(p-1)$. The low index
+is $v=w+iq-j(p-1)$ for $z=1$ or $g-v$ for $z=-1$.
+Here $0\le v\le (p-2)q+p-2\le g$, since $2p-1\le q$.
+Use reciprocity $B_{g-v}=B_v$. For $0\le h<q$, $kq+h<pq$,
+the sum of $\chi$ on page 3 telescopes to
+\[
+ B_{kq+h}=[h\equiv0\pmod p]-[h\equiv k+1\pmod p].
+\]
+The high factors are $-1$ on the top row and $+1$ on the bottom.
+Substituting $w_0,w_1$ gives
+\[
+ (H_{u_{ij}(w_0)})=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad (H_{u_{ij}(w_1)})=\begin{pmatrix}-1&-1\\1&1\end{pmatrix}.
+\]
+Set $X_{ij}=e_0+id+s u_{ij}(w_0)$ and $Y_{ij}=e_1+id+s u_{ij}(w_1)$.
+If $x=-1$ replace both $u$ indices by $E-u$. Then, if $y\ne z$,
+replace both full indices by $W-X_{ij},W-Y_{ij}$. Each reflection
+negates both arrays of values, by anti-reciprocity of $H$ and $G$.
+Now $X_{ij}-Y_{ij}=y\big(xs(q+b+1)-(q+b)\big)$. Equations (1)--(2)
+give the two faces in order,
+\[
+ xy\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad xy\begin{pmatrix}0&-1\\-1&-2\end{pmatrix}.
+\]
+Their index steps have distinct nonzero magnitudes $d|1-xs|$ and
+$s(p-1)(r-z)$. The layers are disjoint since $W<t$. Page 1 uses
+$(b,x,y,z)=(2,-1,1,1)$.
+
+\newpage
+\ttl{6. Removing the residue condition on $r$}
+\textbf{Theorem C.} Keep only $5\le p<q<r<s<t$, $D<s$, $W<t$ from page 3.
+Let $1\le k<p$ satisfy $kq\equiv-1\pmod p$, and put $\delta=[q\equiv1\pmod p]$.
+Assume
+\[
+ \max\{p+q+\delta,\ \min(kq+1,(p-k)q)\}<r.
+ \tag{3}
+\]
+In particular $(p-1)q/2+1<r$ suffices. Define
+\[
+ J=\begin{cases} q& k=1,\\ 0& 1<k,\ kq+1<r,\\ p-1&\text{otherwise},\end{cases}
+ \qquad a=Jr+kq+1-p,\quad b=q+\delta .
+\]
+Then each class
+\[
+ \boxed{t\equiv (a-b)s+h\pmod M,\qquad 1\le |h|\le p-1}
+\]
+forces an additive cube of width three. At least $2p-7$ of these classes
+are units for every such $p,q,r,s$.
+
+\topic{Proof}
+In the order of offsets $0,p,-q,p-q$, the four $B$ coefficients at
+$kq+1-p$ are $(1,0,0,-1)$, by the $\chi$ formula on page 3, taking
+negative indices as zero. Indeed only the terms at $kq+1$ and $1$
+cancel in $B_{kq+1}$. At $kq+1-p$ the term at a multiple of $p$
+remains, and at $(k-1)q+1$ only the term at $1$ remains. At $b$ all
+four coefficients equal $(-1)^\delta$.
+
+In $H=B(X)C(X^r)$ the four entries at $b$ are unchanged by (3).
+At $a$ they equal $\sigma(1,0,0,-1)$, with $\sigma=-1$ for $J=q$
+and $+1$ otherwise. To see that no other copy interferes, use the
+following three cases.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{1pt}
+\item $J=0$. The low indices lie in $[0,r-1]$.
+\item $J=q$. Here $2p-1\le q$. The earliest index $qr+1-p$ exceeds
+$(p-1)r+g$, the end of the preceding copies. The last is $qr+q+1<(q+1)r$.
+\item $J=p-1$. The smallest low index plus $r$ exceeds $g$ since
+$(p-k)q<r$. Also $(q-p)(p-k)\equiv1\pmod p$ and this product exceeds
+one, so $kq+1<(q-p+1)r$. The next copy starts too late.
+\end{itemize}
+Take $X=\max(h,0)+s(a+u)$ and $Y=\max(-h,0)+s(b+u)$ for each
+offset $u$. Both low factors equal one since $F_e=1$ for $0\le e<p$.
+Apply (1). Finally, modulo $p,q,r$ respectively at most $2,2,1$ values
+of $h$ are excluded, and modulo $s$ none are. This proves the count.
+
+\newpage
+\ttl{7. What if parallel changes differ?}
+Let $V(\epsilon)$ be the values at $2^d$ corners, using signs
+$\epsilon_i=2b_i-1$. Write $\mu_i$ for the average of the $2^{d-1}$
+changes along axis $i$, always from $-1$ to $+1$. We now allow arbitrary
+interactions.
+
+\topic{A sharp bound on the average changes}
+For flat data, $\mu_i=2\mathbb E[V\epsilon_i]$ under the uniform distribution.
+Choose signs $\eta_i$ agreeing with $\mu_i$, either sign at zero. Then
+\[
+ \sum_i|\mu_i|=2\mathbb E\Big[V\sum_i\eta_i\epsilon_i\Big]
+ \le 2\mathbb E\Big|\sum_i\epsilon_i\Big|
+ =2^{1-d}\sum_{j=0}^d \binom{d}{j}|d-2j|.
+\]
+Equality occurs for the majority rule
+$V=\sgn(\sum_i\eta_i\epsilon_i)$, with arbitrary flat values at ties.
+Conversely, equality forces this rule away from ties.
+\begin{center}
+\begin{tabular}{@{}crcc@{}}\toprule
+Axes & Corners & Additive bound & General mean bound\\\midrule
+2&4&2&2\\
+3&8&2&3\\
+4&16&2&3\\
+5&32&2&$15/4$\\\bottomrule
+\end{tabular}
+\end{center}
+For instance, three average changes of $+1$ are possible for a flat
+three-dimensional array. Its values must be $-1,-1,1,1$ at Hamming
+weights $0,1,2,3$ respectively. Four or five average changes of
+magnitude at least one are impossible.
+
+\textbf{A stronger test for any three directions.} Let $Z$ be the
+fraction of zero corners of the entire array. For any three axes $I$
+put $S=\sum_{i\in I}\eta_i\epsilon_i$. Since $1\le|S|$,
+\[
+  2Z\le 2\mathbb E\big[|S|\cdot|V-\sgn S|\big]=3-\sum_{i\in I}|\mu_i| .
+\]
+Thus three unit means force every corner to follow the same majority
+rule, independently of all other axes. Even one zero rules this out.
+For $d=5$ the same proof gives $\sum_{i=1}^5|\mu_i|+2Z\le15/4$.
+
+\topic{An exact test using opposite corners}
+Define $\widehat V(S)=\mathbb E[V\prod_{i\in S}\epsilon_i]$.
+Expansion in the orthogonal sign functions gives
+\[
+ V(\epsilon)-V(-\epsilon)=
+ 2\sum_{|S|\ {\rm odd}}\widehat V(S)\prod_{i\in S}\epsilon_i .
+\]
+Flatness bounds the absolute value by two. In three and four dimensions
+only the linear and cubic terms enter. In five the degree-five term
+also enters. The cubic term cancels part of the linear sum in the
+three-dimensional majority example.
+
+For a matrix $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$
+the two means are $U=(b-a+d-c)/2$ and $V'=(c-a+d-b)/2$. Thus
+\[
+             |U|+|V'|=\max\{|d-a|,|b-c|\}\le2.
+ \tag{4}
+\]
+This identity holds without assuming that the two row changes coincide.
+The next page shows when the converse for a collection of matrices holds.
+
+\newpage
+\ttl{8. When the matrix test is exact}
+Here take $N=Mt$ with any squarefree odd $M$ having at least two prime
+factors and $t$ a larger prime than each of them. Set $W=M-\ph(M)$.
+Extend $f(n)=\cf n\Phi_N$ by zero on both sides. Choose a prime $v\mid M$
+and put $B=M/v$ and $C=W-B$. Let $L$ be the length of the shortest
+circular interval covering $0,B,\ldots,(v-1)B$ modulo $t$, measured
+as $t$ minus the largest cyclic gap.
+
+\textbf{Proposition.} If $C<L$, then
+\[
+  \boxed{\ \Phi_N\text{ is flat}\quad\Longleftrightarrow\quad
+  |f(n)-f(n+jB)|\le 2\quad(n\in\Z,\ 1\le j<v).\ }
+\]
+Equivalently, impose (4) on all two-by-two rectangles varying the
+residues modulo $v,t$ while the other residues are fixed. For this
+form, evaluate the coefficients at representatives in $[0,N-1]$.
+
+\topic{Proof by a zero sum through each coefficient}
+Since $\Phi_M$ divides $(1-X^M)/(1-X^B)$, the polynomial
+$P=(1-X^M)/((1-X^B)\Phi_M)$ has degree $C$. Multiplication gives
+\[
+ (1+X^B+\cdots+X^{(v-1)B})\Phi_N(X)=P(X)\Phi_M(X^t).
+\]
+Thus $S(n)=\sum_{j=0}^{v-1} f(n-jB)$ can be nonzero only if
+$n\bmod t\in[0,C]$. For every $n$ at least one of
+$S(n),S(n+B),\ldots,S(n+(v-1)B)$ vanishes by $C<L$.
+Each sum includes $f(n)$. If $2\le A=|f(n)|$, one of the other
+$v-1$ terms in a vanishing sum has opposite sign and magnitude at least
+$\lceil A/(v-1)\rceil$. This violates the bound. The two nonzero
+entries differ by $jB$ up to sign, so they differ in both the $v$
+and $t$ coordinates and can be opposite corners by the Chinese
+remainder theorem. Flatness gives the converse immediately.
+
+\topic{Scope of the hypothesis}
+If $W<t$, then $C<L$ for every $v$. Indeed $B<t$, and the largest
+gap is at most $\max(B,t-(v-1)B)$, using just the first run before
+wraparound if needed. Hence $C<\min(t-B,(v-1)B)\le L$.
+
+For $N=pqt$ with $p<q<t$, take $v=p$. Then $B=q$, $C=p-1$. If
+$L\le p-1$, the $p$ distinct residues are consecutive. Translation
+by $q$ overlaps them in $p-1$ points. For a consecutive set the
+overlap is $\max(0,p-q)+\max(0,p+q-t)\le p-2$, impossible.
+
+\textbf{Remaining gap.} The test detects an existing large coefficient.
+For five primes it remains to force a violating pair uniformly, or to
+find another obstruction where the interval hypothesis fails.
+
+\newpage
+\ttl{9. Counting many classes at once}
+\textbf{Corollary.} Take $5\le p<q<r<s$ prime with $g=(p-1)(q-1)<r$
+and $D=\ph(pqr)<s$. Write $\alpha,\beta$ for the least positive
+inverses of $p\bmod q$ and $q\bmod p$. Set
+\[
+ K=(\alpha-1)(\beta-1)+(q-\alpha-1)(p-\beta-1),\qquad
+ L=\left\lfloor\frac{r-p}{pq}\right\rfloor.
+\]
+At least
+\[
+ \boxed{2pK(2L+1)(2p-7)}
+\]
+distinct unit classes modulo $M=pqrs$ force non-flatness for every
+prime $t$ in the class with $W=M-\ph(M)<t$. This count uses no sign assumption
+on $q,r,s$. In particular $p-2\le K$, since $2\le\alpha$ and
+$2\le q-\alpha=(\beta q-1)/p$ (if $\beta=1$, use $2p+1\le q$).
+
+\topic{Proof}
+Keep $a$ and the offsets on page 6. Condition (3) holds. We can vary
+the location $b$ of the constant rectangle throughout $H$.
+The identity $\alpha p+\beta q=1+pq$ gives
+\[
+ B(X)=
+ \sum_{i=0}^{\alpha-1}\sum_{j=0}^{\beta-1}X^{ip+jq}
+ -X\sum_{i=0}^{q-\alpha-1}\sum_{j=0}^{p-\beta-1}X^{ip+jq}.
+\]
+Multiply by $(1-X^p)(1-X^q)$ to check it. The two grids are disjoint
+since each index $1+ip+jq$ from the second has $p$-multiplier
+$\alpha+i\bmod q$ outside the first grid. Use the corners at offsets
+$0,p,-q,p-q$ inside each grid. This gives $K$ choices. Each of the
+$2p$ nonzero terms of $C(X^r)$ places a separate copy of $B$ in $H$,
+since $g<r$. Thus there are $2pK$ choices of $b$.
+
+For $-L\le l\le L$ and $1\le|h|<p$, put
+$e=\max(l,0)pq+\max(h,0)$ and $e'=\max(-l,0)pq+\max(-h,0)$.
+Both are below $r$, so $F_e=F_{e'}=1$. Equation (1) now applies to
+$X=e+s(a+u)$ and $Y=e'+s(b+u)$ for the four offsets $u$ whenever
+\[
+                t\equiv (a-b)s+lpq+h\pmod M.
+\]
+For each $b,l$ at most five $h$ are lost as on page 6. There are no
+duplicates. Reduction modulo $s$ recovers $lpq+h$ since $2r<s$,
+hence recovers $l,h$. Then $b$ is determined modulo $m$ and $0\le b<m$.
+
+\textbf{Numerical check.} At $(5,19,191,108869)$ the lower bound is
+$810$. The construction yields $1649$ distinct unit classes by direct
+enumeration. This is a count for this construction alone.
+\end{document}

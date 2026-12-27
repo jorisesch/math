@@ -1,0 +1,14 @@
+Contributing terms at 4347687125 (e,I,J,weight) [(3610, 0, 39935, 1), (3631, 1, 3667, 1)]
+Both parents flat: (5, 19, 191, 108869, 3948460871) indices then coefficients: [86550855, 3810415, 479571555, 396831115, 4037406865, 3954666425, 4430427565, 4347687125] [-1, 0, 0, 1, 0, 1, 1, 2]
+Family A cubes: 93 Family B cubes: 32
+Family C cubes: 60
+Class count (5, 7, 29, 673) bound 210 actual units 378
+Class count (5, 11, 41, 1601) bound 90 actual units 173
+Class count (5, 19, 191, 108869) bound 810 actual units 1649
+Class count (7, 13, 73, 5189) bound 490 actual units 660
+Class count (7, 17, 101, 9601) bound 2646 actual units 3668
+(571, 631, 691) 8 distinct vertices. Width 3
+(227, 233, 239, 7039) 16 distinct vertices. Width 4
+(571, 631, 691, 751, 811) 32 distinct vertices. Width 5
+Three-axis zero bound: all 6561 flat arrays checked
+Checks passed
