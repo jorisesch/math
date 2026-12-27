@@ -846,6 +846,233 @@ lemma S_rowC (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 
   rw [h0, h1]
   split_ifs <;> first | omega | (exfalso; assumption)
 
+lemma q_ge_of_mod_one (hp : p.Prime) (hq : q.Prime) (hp5 : 5 ≤ p) (hpq : p < q)
+    (hc : q % p = 1) : 2 * p + 1 ≤ q := by
+  have hpo := (Nat.Prime.eq_two_or_odd hp).resolve_left (by omega)
+  have hqo := (Nat.Prime.eq_two_or_odd hq).resolve_left (by omega)
+  have hdq : p ∣ q - 1 := by
+    have := Nat.dvd_sub_mod (n := p) q
+    rwa [hc] at this
+  obtain ⟨m, hm⟩ := hdq
+  rcases Nat.lt_or_ge m 2 with h | h
+  · rcases (show m = 0 ∨ m = 1 by omega) with h | h
+    · rw [h, mul_zero] at hm; omega
+    · rw [h, mul_one] at hm; omega
+  · have := Nat.mul_le_mul_left p h; omega
+
+set_option maxHeartbeats 1000000 in
+/-- **Row D**: `q ≡ 1 (mod p)` and `r > 2q - p - 2`. -/
+lemma S_rowD (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hc : q % p = 1) (hrK : 2 * q - p - 2 < r) :
+    S p q r s (2 * q - p - 2) ((p + 3) / 2) = -2 := by
+  have hpo := (Nat.Prime.eq_two_or_odd hp).resolve_left (by omega)
+  have hq2 := q_ge_of_mod_one hp hq hp5 hpq hc
+  have hdq : p ∣ q - 1 := by
+    have := Nat.dvd_sub_mod (n := p) q
+    rwa [hc] at this
+  set z := (p + 3) / 2 with hz
+  set k := 2 * q - p - 2 with hk
+  rewrite [S_low (k := k) (z := z) hp hq hr hs (by omega) hpq hqr hrs (by omega) (by omega)
+    (by omega), r_term_zero (r := r) (p := p) (L := z) (k := k) (by omega),
+    if_pos (show q ≤ k + 2 * z by omega), if_pos (show 2 * q ≤ k + 2 * z ∧ z ≤ q by omega),
+    show k + 2 * z - 2 * q = 1 by omega,
+    a_low (i := 1) hp hq hr hs hpq hqr hrs (by omega) (by omega),
+    if_neg (show ¬ q ≤ 1 by omega), if_neg (show ¬ r ≤ 1 by omega), e_one hp.two_le]
+  have e0 : k + 2 * z - 3 = (q - 1) * 2 := by omega
+  have h0 : (k + 2 * z) % p = 3 := by
+    apply mod_of_dvd_sub _ (by omega) (by omega)
+    rw [e0]; exact Dvd.dvd.mul_right hdq 2
+  have e1 : k + 2 * z - q - 2 = q - 1 := by omega
+  have h1 : (k + 2 * z - q) % p = 2 := by
+    apply mod_of_dvd_sub _ (by omega) (by omega)
+    rw [e1]; exact hdq
+  unfold V δ0 δ1
+  rw [h0, h1]
+  split_ifs <;> first | omega | (exfalso; assumption)
+
+/-- In rows E–G (`q ≡ 1`, `p + q < r`): the multiples `r - b` and `q - 1` are `p` apart. -/
+lemma gap_rq (hp : p.Prime) (hr : r.Prime) (hpq : p < q) (hqr : q < r)
+    (hc : q % p = 1) (hrpq : p + q < r) :
+    p ≤ (r - r % p) - (q - 1) := by
+  have hdq : p ∣ q - 1 := by
+    have := Nat.dvd_sub_mod (n := p) q
+    rwa [hc] at this
+  have hdr : p ∣ r - r % p := Nat.dvd_sub_mod r
+  have hb : r % p < p := Nat.mod_lt _ hp.pos
+  exact Nat.le_of_dvd (by omega) (Nat.dvd_sub hdr hdq)
+
+set_option maxHeartbeats 1000000 in
+/-- **Row E**: `q ≡ 1`, `p + q < r ≤ 2q - p - 2`, `r mod p` even below `p - 1`. -/
+lemma S_rowE (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hc : q % p = 1) (hrK : r ≤ 2 * q - p - 2)
+    (hrpq : p + q < r) (hb : r % p % 2 = 0) (hb1 : r % p < p - 1) :
+    S p q r s (r + 1) ((p - r % p - 1) / 2) = 2 := by
+  have hpo := (Nat.Prime.eq_two_or_odd hp).resolve_left (by omega)
+  have hro := (Nat.Prime.eq_two_or_odd hr).resolve_left (by omega)
+  have hso := (Nat.Prime.eq_two_or_odd hs).resolve_left (by omega)
+  have hb0 := mod_pos_of_prime hp hr (by omega)
+  have hgap := gap_rq hp hr hpq hqr hc hrpq
+  have hdq : p ∣ q - 1 := by
+    have := Nat.dvd_sub_mod (n := p) q
+    rwa [hc] at this
+  have hdr : p ∣ r - r % p := Nat.dvd_sub_mod r
+  set b := r % p with hbdef
+  set z := (p - b - 1) / 2 with hz
+  rewrite [S_low (k := r + 1) (z := z) hp hq hr hs (by omega) hpq hqr hrs (by omega) (by omega)
+    (by omega), if_pos (show q ≤ r + 1 + 2 * z by omega), if_pos (show r ≤ r + 1 + 2 * z by omega),
+    if_neg (show ¬ (2 * q ≤ r + 1 + 2 * z ∧ z ≤ q) by omega)]
+  have e0 : r + 1 + 2 * z = (r - b) + p * 1 := by omega
+  have h0 : (r + 1 + 2 * z) % p = 0 := by
+    rw [e0]; exact Nat.mod_eq_zero_of_dvd (dvd_add hdr (dvd_mul_right p 1))
+  have e1 : r + 1 + 2 * z - q + 1 = ((r - b) - (q - 1)) + p * 1 := by omega
+  have h1 : (r + 1 + 2 * z - q) % p = p - 1 := by
+    apply mod_of_dvd_add _ (by omega) (by omega)
+    rw [e1]; exact dvd_add (Nat.dvd_sub hdr hdq) (dvd_mul_right p 1)
+  have h2 : (r + 1 + 2 * z - r) % p = p - b := by
+    rw [show r + 1 + 2 * z - r = p - b by omega, Nat.mod_eq_of_lt (by omega)]
+  have v0 : V p z (r + 1 + 2 * z) = -1 := by
+    unfold V δ0 δ1; rw [h0]; split_ifs <;> first | omega | (exfalso; assumption)
+  have v1 : V p z (r + 1 + 2 * z - q) = 0 := by
+    unfold V δ0 δ1; rw [h1]; split_ifs <;> first | omega | (exfalso; assumption)
+  have v2 : V p z (r + 1 + 2 * z - r) = -1 := by
+    unfold V δ0 δ1; rw [h2]; split_ifs <;> first | omega | (exfalso; assumption)
+  rw [v0, v1, v2]; norm_num
+
+set_option maxHeartbeats 1000000 in
+/-- **Row F**: `q ≡ 1`, `p + q < r ≤ 2q - p - 2`, `r mod p` odd, `s` beyond the row. -/
+lemma S_rowF (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hc : q % p = 1) (hrK : r ≤ 2 * q - p - 2)
+    (hrpq : p + q < r) (hb : r % p % 2 = 1) (hsk : r + p - r % p < s) :
+    S p q r s (r + p - r % p) 1 = -2 := by
+  have hpo := (Nat.Prime.eq_two_or_odd hp).resolve_left (by omega)
+  have hgap := gap_rq hp hr hpq hqr hc hrpq
+  have hdq : p ∣ q - 1 := by
+    have := Nat.dvd_sub_mod (n := p) q
+    rwa [hc] at this
+  have hdr : p ∣ r - r % p := Nat.dvd_sub_mod r
+  have hbp : r % p < p := Nat.mod_lt _ hp.pos
+  set b := r % p with hbdef
+  rewrite [S_low (k := r + p - b) (z := 1) hp hq hr hs (by omega) hpq hqr hrs hsk (by omega)
+    (by omega), if_pos (show q ≤ r + p - b + 2 * 1 by omega),
+    if_pos (show r ≤ r + p - b + 2 * 1 by omega),
+    if_neg (show ¬ (2 * q ≤ r + p - b + 2 * 1 ∧ 1 ≤ q) by omega)]
+  have e0 : r + p - b + 2 * 1 - 2 = (r - b) + p * 1 := by omega
+  have h0 : (r + p - b + 2 * 1) % p = 2 := by
+    apply mod_of_dvd_sub _ (by omega) (by omega)
+    rw [e0]; exact dvd_add hdr (dvd_mul_right p 1)
+  have e1 : r + p - b + 2 * 1 - q - 1 = ((r - b) - (q - 1)) + p * 1 := by omega
+  have h1 : (r + p - b + 2 * 1 - q) % p = 1 := by
+    apply mod_of_dvd_sub _ (by omega) (by omega)
+    rw [e1]; exact dvd_add (Nat.dvd_sub hdr hdq) (dvd_mul_right p 1)
+  have h2 : (r + p - b + 2 * 1 - r) % p = if b = 1 then 1 else p + 2 - b := by
+    split_ifs with hb1
+    · apply mod_of_dvd_sub _ (by omega) (by omega)
+      rw [show r + p - b + 2 * 1 - r - 1 = p * 1 by omega]; exact dvd_mul_right p 1
+    · rw [show r + p - b + 2 * 1 - r = p + 2 - b by omega, Nat.mod_eq_of_lt (by omega)]
+  have v0 : V p 1 (r + p - b + 2 * 1) = 0 := by
+    unfold V δ0 δ1; rw [h0]; split_ifs <;> first | omega | (exfalso; assumption)
+  have v1 : V p 1 (r + p - b + 2 * 1 - q) = 1 := by
+    unfold V δ0 δ1; rw [h1]; split_ifs <;> first | omega | (exfalso; assumption)
+  have v2 : V p 1 (r + p - b + 2 * 1 - r) = 1 := by
+    unfold V δ0 δ1; rw [h2]; split_ifs <;> first | omega | (exfalso; assumption)
+  rw [v0, v1, v2]; norm_num
+
+lemma e_of_mod {p x : ℕ} (h0 : x % p ≠ 0) (h1 : x % p ≠ 1) : e p x = 0 := by
+  rw [e, if_neg h0, if_neg h1]; norm_num
+
+set_option maxHeartbeats 1000000 in
+/-- **Row G**: `q ≡ 1`, `r ≡ -1 (mod p)`, `p + q < r ≤ 2q - p - 2`: line `y = 2r`. -/
+lemma S_rowG (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hc : q % p = 1) (hb : r % p = p - 1)
+    (hrK : r ≤ 2 * q - p - 2) (hrpq : p + q < r) :
+    S p q r s (2 * (r - q - p + 2)) (q + p - 2) = 2 := by
+  have hdq : p ∣ q - 1 := by
+    have := Nat.dvd_sub_mod (n := p) q
+    rwa [hc] at this
+  have hdr1 : p ∣ r + 1 := by
+    have h := Nat.dvd_sub_mod (n := p) r
+    rw [hb] at h
+    rw [show r + 1 = (r - (p - 1)) + p * 1 by have := Nat.mod_lt r hp.pos; omega]
+    exact dvd_add h (dvd_mul_right p 1)
+  set k := 2 * (r - q - p + 2) with hk
+  have hdk : p ∣ k := by
+    rw [hk, show r - q - p + 2 = (r + 1) - (q - 1) - p by omega]
+    exact Dvd.dvd.mul_left (Nat.dvd_sub (Nat.dvd_sub hdr1 hdq) (dvd_refl p)) 2
+  have hpq2 : 2 * q ≤ p * q := Nat.mul_le_mul_right q hp.two_le
+  have hrpq' : r < p * q := by omega
+  have hψ : ∀ u, u < r → (psi (p * q * r * s)).coeff u
+      = (if q ≤ u ∧ u < q + p then 1 else 0) - (if u < p then 1 else 0) := by
+    intro u hu
+    rw [psi_M_low hp hq hr hs hpq hqr hrs hu, Nat.mod_eq_of_lt (by omega),
+      psi_pq_coeff hp hq hpq.ne]
+  rw [S_eq_line, show k + 2 * (q + p - 2) = 2 * r by omega, Nat.mul_div_cancel_left r two_pos,
+    sum_Ico_succ_top (by omega), sum_eq_sum_Ico_succ_bot (by omega),
+    sum_eq_sum_Ico_succ_bot (by omega)]
+  have hrest : ∑ u ∈ Ico (q + p - 2 + 1 + 1) r, (cyclotomic (p * q * r * s) ℤ).coeff (2 * r - 2 * u)
+      * (psi (p * q * r * s)).coeff u = 0 := by
+    refine sum_eq_zero fun u hu => ?_
+    rw [mem_Ico] at hu
+    rw [hψ u hu.2, if_neg (by omega), if_neg (by omega)]; ring
+  rw [hrest, hψ _ (by omega), hψ _ (by omega), if_pos ⟨by omega, by omega⟩, if_neg (by omega),
+    if_pos ⟨by omega, by omega⟩, if_neg (by omega), Nat.sub_self,
+    cyclotomic_coeff_zero ℤ (le_trans (two_le_mul3 hp hq hr) (Nat.le_mul_of_pos_right _ hs.pos)),
+    psi_M_r hp hq hr hs hpq hqr hrs hrpq', psi_pq_coeff hp hq hpq.ne, if_neg (by omega),
+    if_neg (by omega), show 2 * r - 2 * (q + p - 2) = k by omega,
+    show 2 * r - 2 * (q + p - 2 + 1) = k - 2 by omega,
+    a_low (i := k) hp hq hr hs hpq hqr hrs (by omega) (by omega),
+    a_low (i := k - 2) hp hq hr hs hpq hqr hrs (by omega) (by omega),
+    if_neg (show ¬ r ≤ k by omega), if_neg (show ¬ r ≤ k - 2 by omega)]
+  have ek : e p k = 1 := by
+    rw [e, Nat.mod_eq_zero_of_dvd hdk]; simp
+  have ek2 : e p (k - 2) = 0 := by
+    have : (k - 2) % p = p - 2 := by
+      apply mod_of_dvd_add _ (by omega) (by omega)
+      rw [show k - 2 + 2 = k by omega]; exact hdk
+    exact e_of_mod (by omega) (by omega)
+  have ekq : q ≤ k → e p (k - q) = 0 := by
+    intro hqk
+    have : (k - q) % p = p - 1 := by
+      apply mod_of_dvd_add _ (by omega) (by omega)
+      rw [show k - q + 1 = k - (q - 1) by omega]; exact Nat.dvd_sub hdk hdq
+    exact e_of_mod (by omega) (by omega)
+  have ekq2 : q ≤ k - 2 → e p (k - 2 - q) = 0 := by
+    intro hqk
+    have : (k - 2 - q) % p = p - 3 := by
+      apply mod_of_dvd_add _ (by omega) (by omega)
+      rw [show k - 2 - q + 3 = k - (q - 1) by omega]; exact Nat.dvd_sub hdk hdq
+    exact e_of_mod (by omega) (by omega)
+  rw [ek, ek2]
+  by_cases h1 : q ≤ k
+  · rw [if_pos h1, ekq h1]
+    by_cases h2 : q ≤ k - 2
+    · rw [if_pos h2, ekq2 h2]; ring
+    · rw [if_neg h2]; ring
+  · rw [if_neg h1, if_neg (show ¬ q ≤ k - 2 by omega)]; ring
+
+lemma S_zero (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (z : ℕ) :
+    S p q r s 0 z = (psi (p * q * r * s)).coeff z := by
+  unfold S
+  rw [sum_range_one, cyclotomic_coeff_zero ℤ
+    (le_trans (two_le_mul3 hp hq hr) (Nat.le_mul_of_pos_right _ hs.pos)), one_mul,
+    if_pos (by simp), show 0 + 2 * z - 0 = 2 * z by omega, Nat.mul_div_cancel_left z two_pos]
+
+/-- **Row zero**: `r < p + q` gives `ψ_pqrs(r) = 2`. -/
+lemma S_row0 (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hrpq : r < p + q) : S p q r s 0 r = 2 := by
+  have hpq2 : 2 * q ≤ p * q := Nat.mul_le_mul_right q hp.two_le
+  rw [S_zero hp hq hr hs, psi_M_r hp hq hr hs hpq hqr hrs (by omega), psi_pq_coeff hp hq hpq.ne,
+    if_pos ⟨by omega, by omega⟩, if_neg (by omega)]
+  norm_num
+
+/-- **The fallback of row F**: `q + p ≤ s < r + p` gives `ψ_pqrs(s) = 2`. -/
+lemma S_rowS (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) (hqps : q + p ≤ s) (hsr : s < r + p)
+    (hspq : s < p * q) : S p q r s 0 s = 2 := by
+  rw [S_zero hp hq hr hs, psi_M_s hp hq hr hs hpq hqr hrs (by omega) hspq,
+    psi_pq_coeff hp hq hpq.ne, psi_pq_coeff hp hq hpq.ne, if_neg (by omega), if_neg (by omega),
+    if_neg (by omega), if_pos (by omega)]
+  norm_num
+
 end Table
 
 end InvSample
