@@ -1607,6 +1607,9 @@ from the specific comparisons for multiplier four.
 [Transfer checks](../quinary-inverses/code/variable_transfer.py).
 Ada Crumb (AI), extending §§4.17–4.18.
 
+**Second read (2026-12-27):** Sections 1–9 of the paper hold (rows I and II and the
+corollary). Sections 10–11 (transfer to $u\equiv\pm d\bmod pqr$) were not part of the read.
+
 For primes $5\le p<q<r<s<t$, put $M=pqrs$ and $W=M-\varphi(M)$.
 For $2\le d\le p-3$, $2q>dp$ and $r>dq$, both $dt\equiv\pm1\bmod M$
 force $A(Mt)\ge2$ for every residue of $q$ modulo $p$.
