@@ -1073,6 +1073,50 @@ lemma S_rowS (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime)
     if_neg (by omega), if_pos (by omega)]
   norm_num
 
+/-! ### Theorem 1 of `notes/moments/width.tex` -/
+
+/-- **The inverse of two is never flat.** Let `5 ≤ p < q < r < s` be primes and `t` a prime with
+`2t ≡ ±1 (mod pqrs)`. Then `Φ_pqrst` has a coefficient `±2`; no other condition on `q, r, s, t`
+(Theorem 1 of `notes/moments/width.tex`, a note by a model of OpenAI). -/
+theorem not_flat_inv_two {p q r s t : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hp5 : 5 ≤ p) (hpq : p < q) (hqr : q < r) (hrs : r < s)
+    (h2t : (2 * t) % (p * q * r * s) = 1 ∨ (2 * t) % (p * q * r * s) = p * q * r * s - 1) :
+    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
+  have hpo := (Nat.Prime.eq_two_or_odd hp).resolve_left (by omega)
+  have hqo := (Nat.Prime.eq_two_or_odd hq).resolve_left (by omega)
+  have hro := (Nat.Prime.eq_two_or_odd hr).resolve_left (by omega)
+  have hso := (Nat.Prime.eq_two_or_odd hs).resolve_left (by omega)
+  have hpq2 : 2 * q ≤ p * q := Nat.mul_le_mul_right q hp.two_le
+  have go := fun {k z : ℕ} (hy : k + 2 * z ≤ 4 * s)
+      (hS : S p q r s k z = 2 ∨ S p q r s k z = -2) =>
+    not_flat_of_S hp hq hr hs hp5 hpq hqr hrs ht h2t hy hS
+  -- row zero
+  rcases Nat.lt_or_ge r (p + q) with hrpq | hrpq
+  · exact go (by omega) (Or.inl (S_row0 hp hq hr hs hpq hqr hrs hrpq))
+  replace hrpq : p + q < r := by omega
+  have hc0 := mod_pos_of_prime hp hq hpq
+  have hcp : q % p < p := Nat.mod_lt _ hp.pos
+  have hbp : r % p < p := Nat.mod_lt _ hp.pos
+  by_cases hc1 : q % p = 1
+  · -- rows D–G and the fallback
+    rcases Nat.lt_or_ge (2 * q - p - 2) r with hrK | hrK
+    · exact go (by omega) (Or.inr (S_rowD hp hq hr hs hp5 hpq hqr hrs hc1 hrK))
+    have hb0 := mod_pos_of_prime hp hr (by omega)
+    by_cases hbe : r % p = p - 1
+    · exact go (by omega) (Or.inl (S_rowG hp hq hr hs hp5 hpq hqr hrs hc1 hbe hrK hrpq))
+    rcases Nat.mod_two_eq_zero_or_one (r % p) with hb2 | hb2
+    · exact go (by omega) (Or.inl (S_rowE hp hq hr hs hp5 hpq hqr hrs hc1 hrK hrpq hb2 (by omega)))
+    · rcases Nat.lt_or_ge (r + p - r % p) s with hsk | hsk
+      · exact go (by omega) (Or.inr (S_rowF hp hq hr hs hp5 hpq hqr hrs hc1 hrK hrpq hb2 hsk))
+      · exact go (by omega) (Or.inl (S_rowS hp hq hr hs hpq hqr hrs (by omega) (by omega)
+          (by omega)))
+  · -- rows A–C
+    by_cases hce : q % p = p - 1
+    · exact go (by omega) (Or.inr (S_rowB hp hq hr hs hp5 hpq hqr hrs hce hrpq))
+    rcases Nat.mod_two_eq_zero_or_one (q % p) with hc2 | hc2
+    · exact go (by omega) (Or.inl (S_rowA hp hq hr hs hp5 hpq hqr hrs hc2 (by omega) hrpq))
+    · exact go (by omega) (Or.inl (S_rowC hp hq hr hs hp5 hpq hqr hrs hc2 (by omega) hrpq))
+
 end Table
 
 end InvSample
