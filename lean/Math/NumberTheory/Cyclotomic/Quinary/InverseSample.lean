@@ -468,6 +468,137 @@ lemma psi_M_s (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq :
 
 end Low
 
+/-! ### The inverse of two: setting -/
+
+section Two
+
+variable {p q r s : ℕ}
+
+/-- The sampled sum at row `k`, offset `z`, step two. -/
+noncomputable def S (p q r s k z : ℕ) : ℤ :=
+  ∑ i ∈ range (k + 1), (cyclotomic (p * q * r * s) ℤ).coeff i *
+    (if 2 ∣ (k + 2 * z - i) then (psi (p * q * r * s)).coeff ((k + 2 * z - i) / 2) else 0)
+
+lemma totient_pqrs (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) :
+    (p * q * r * s).totient = (p - 1) * (q - 1) * (r - 1) * (s - 1) := by
+  have c1 : Nat.Coprime p q := (Nat.coprime_primes hp hq).2 hpq.ne
+  have c2 : Nat.Coprime (p * q) r :=
+    ((Nat.Prime.coprime_iff_not_dvd hr).2 (not_dvd_pq_of_lt hp hq hr hpq hqr)).symm
+  have c3 : Nat.Coprime (p * q * r) s :=
+    ((Nat.Prime.coprime_iff_not_dvd hs).2 (not_dvd_pqr_of_lt hp hq hr hs hpq hqr hrs)).symm
+  rw [Nat.totient_mul c3, Nat.totient_mul c2, Nat.totient_mul c1, Nat.totient_prime hp,
+    Nat.totient_prime hq, Nat.totient_prime hr, Nat.totient_prime hs]
+
+/-- Size of `E = deg ψ_pqrs` for `5 ≤ p`: `qrs ≤ E` and `2E + 2 < M`. -/
+lemma E_bounds (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) :
+    q * r * s ≤ (psi (p * q * r * s)).natDegree
+      ∧ 2 * (psi (p * q * r * s)).natDegree + 2 < p * q * r * s := by
+  have hM0 : 0 < p * q * r * s :=
+    Nat.mul_pos (Nat.mul_pos (Nat.mul_pos hp.pos hq.pos) hr.pos) hs.pos
+  have hdeg := psi_natDegree hM0
+  rw [totient_pqrs hp hq hr hs hpq hqr hrs] at hdeg
+  have oq := (Nat.Prime.eq_two_or_odd hq).resolve_left (by omega)
+  have or' := (Nat.Prime.eq_two_or_odd hr).resolve_left (by omega)
+  have os := (Nat.Prime.eq_two_or_odd hs).resolve_left (by omega)
+  have hq7 : 7 ≤ q := by omega
+  have hr9 : 9 ≤ r := by omega
+  have hs11 : 11 ≤ s := by omega
+  set φ := (p - 1) * (q - 1) * (r - 1) * (s - 1) with hφ
+  set M := p * q * r * s with hMdef
+  have hprod : 1920 * M ≤ 3465 * φ := by
+    have h1 : 4 * p ≤ 5 * (p - 1) := by omega
+    have h2 : 6 * q ≤ 7 * (q - 1) := by omega
+    have h3 : 8 * r ≤ 9 * (r - 1) := by omega
+    have h4 : 10 * s ≤ 11 * (s - 1) := by omega
+    calc 1920 * M = 4 * p * (6 * q) * (8 * r) * (10 * s) := by rw [hMdef]; ring
+      _ ≤ 5 * (p - 1) * (7 * (q - 1)) * (9 * (r - 1)) * (11 * (s - 1)) :=
+          Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul h1 h2) h3) h4
+      _ = 3465 * φ := by rw [hφ]; ring
+  have hMbig : 3465 ≤ M := by
+    calc 3465 = 5 * 7 * 9 * 11 := by norm_num
+      _ ≤ M := Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hp5 hq7) hr9) hs11
+  have hφle : φ ≤ (p - 1) * (q * r * s) := by
+    calc φ = (p - 1) * ((q - 1) * (r - 1) * (s - 1)) := by rw [hφ]; ring
+      _ ≤ (p - 1) * (q * r * s) :=
+          Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul (Nat.sub_le q 1)
+            (Nat.sub_le r 1)) (Nat.sub_le s 1))
+  have hsplit : (p - 1) * (q * r * s) + q * r * s = M := by
+    rw [← add_one_mul, Nat.sub_add_cancel (by omega), hMdef]; ring
+  constructor <;> omega
+
+lemma two_t_ge (hM : 2 ≤ M) {t : ℕ} (ht : t.Prime)
+    (h2t : (2 * t) % M = 1 ∨ (2 * t) % M = M - 1) : M - 1 ≤ 2 * t := by
+  rcases h2t with h | h
+  · by_contra hlt
+    push Not at hlt
+    rw [Nat.mod_eq_of_lt (by omega)] at h
+    have := ht.two_le
+    omega
+  · rw [← h]; exact Nat.mod_le _ _
+
+lemma t_not_dvd (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) {t : ℕ} (ht : t.Prime)
+    (h2t : (2 * t) % (p * q * r * s) = 1 ∨ (2 * t) % (p * q * r * s) = p * q * r * s - 1) :
+    ¬ t ∣ p * q * r * s := by
+  intro hdvd
+  have hts : t ≤ s := by
+    rcases (Nat.Prime.dvd_mul ht).1 hdvd with h | h
+    · rcases (Nat.Prime.dvd_mul ht).1 h with h | h
+      · rcases (Nat.Prime.dvd_mul ht).1 h with h | h
+        · rw [(Nat.prime_dvd_prime_iff_eq ht hp).1 h]; omega
+        · rw [(Nat.prime_dvd_prime_iff_eq ht hq).1 h]; omega
+      · rw [(Nat.prime_dvd_prime_iff_eq ht hr).1 h]; omega
+    · rw [(Nat.prime_dvd_prime_iff_eq ht hs).1 h]
+  have hbig : 4 * s ≤ p * q * r * s := by
+    apply Nat.mul_le_mul_right
+    have h1 : 5 ≤ p * q := le_trans hp5 (Nat.le_mul_of_pos_right _ hq.pos)
+    have h2 : p * q ≤ p * q * r := Nat.le_mul_of_pos_right _ hr.pos
+    omega
+  have hs2 := hs.two_le
+  have ht2 := ht.two_le
+  rw [Nat.mod_eq_of_lt (by omega)] at h2t
+  omega
+
+/-- **A sampled sum `±2` gives a coefficient `±2`.** For `5 ≤ p < q < r < s` primes and a prime
+`t` with `2t ≡ ±1 (mod pqrs)`, if `S(k, z) = ±2` with `k + 2z ≤ 4s`, then `Φ_pqrst` is not flat. -/
+theorem not_flat_of_S (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp5 : 5 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) {t : ℕ} (ht : t.Prime)
+    (h2t : (2 * t) % (p * q * r * s) = 1 ∨ (2 * t) % (p * q * r * s) = p * q * r * s - 1)
+    {k z : ℕ} (hy : k + 2 * z ≤ 4 * s) (hS : S p q r s k z = 2 ∨ S p q r s k z = -2) :
+    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
+  intro hflat
+  have hM : 2 ≤ p * q * r * s :=
+    le_trans (two_le_mul3 hp hq hr) (Nat.le_mul_of_pos_right _ hs.pos)
+  obtain ⟨hEq, hE2⟩ := E_bounds hp hq hr hs hp5 hpq hqr hrs
+  have htM := two_t_ge hM ht h2t
+  have hdiv := t_not_dvd hp hq hr hs hp5 hpq hqr hrs ht h2t
+  have hsE : 4 * s ≤ (psi (p * q * r * s)).natDegree := by
+    have : 4 * s ≤ q * r * s := by
+      apply Nat.mul_le_mul_right
+      have h1 : 6 ≤ q := by omega
+      have h2 : q ≤ q * r := Nat.le_mul_of_pos_right _ (by omega)
+      omega
+    omega
+  have hSabs : |S p q r s k z| = 2 := by rcases hS with h | h <;> rw [h] <;> norm_num
+  rcases h2t with h1 | h1
+  · have hc := coeff_inv_one hM ht hdiv h1 (by omega) k z (by omega) (by omega)
+    have := hflat (t * k + z)
+    rw [hc, abs_neg] at this
+    unfold S at hSabs
+    rw [hSabs] at this
+    norm_num at this
+  · have hc := coeff_inv_neg hM ht hdiv h1 (by omega) k z (by omega) (by omega) (by omega)
+      (by omega)
+    have := hflat (t * k + ((psi (p * q * r * s)).natDegree - z))
+    rw [hc] at this
+    unfold S at hSabs
+    rw [hSabs] at this
+    norm_num at this
+
+end Two
+
 end InvSample
 
 end Quinary
