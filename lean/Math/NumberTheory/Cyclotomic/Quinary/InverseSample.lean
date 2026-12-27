@@ -599,6 +599,101 @@ theorem not_flat_of_S (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime
 
 end Two
 
+/-! ### Evaluating the sampled sum below `2q` -/
+
+section Eval
+
+variable {p q r s : ℕ}
+
+/-- The value of a window (`window`), as a function of the start `L` and the end `w`. -/
+def V (p L w : ℕ) : ℤ :=
+  (if 2 * L ≤ δ0 p (w % p) ∧ δ0 p (w % p) ≤ w then 1 else 0)
+    - (if 2 * L ≤ δ1 p (w % p) ∧ δ1 p (w % p) + 1 ≤ w then 1 else 0)
+
+lemma S_eq_line (k z : ℕ) :
+    S p q r s k z = ∑ u ∈ Ico z ((k + 2 * z) / 2 + 1),
+      (cyclotomic (p * q * r * s) ℤ).coeff (k + 2 * z - 2 * u) * (psi (p * q * r * s)).coeff u :=
+  sum_line (d := 2) (by norm_num) _ _
+
+/-- `ψ_pqrs(u)` below `q`. -/
+lemma psi_M_lt_q (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) {u : ℕ} (hu : u < q) :
+    (psi (p * q * r * s)).coeff u = if u < p then -1 else 0 := by
+  have hupq : u < p * q := lt_of_lt_of_le hu (Nat.le_mul_of_pos_left q hp.pos)
+  rw [psi_M_low hp hq hr hs hpq hqr hrs (by omega), Nat.mod_eq_of_lt hupq,
+    psi_pq_coeff hp hq hpq.ne, if_neg (by omega)]
+  split_ifs <;> simp
+
+/-- A window sum guarded by a start `j`. -/
+lemma window_shift {p : ℕ} (hp : 3 ≤ p) (hpo : p % 2 = 1) (y j L : ℕ) :
+    ∑ u ∈ Ico L p, (if 2 * u ≤ y ∧ j ≤ y - 2 * u then e p (y - 2 * u - j) else 0)
+      = if j ≤ y then V p L (y - j) else 0 := by
+  split_ifs with hj
+  · rw [V, ← window hp hpo (y - j) L]
+    refine sum_congr rfl fun u _ => ?_
+    by_cases h : 2 * u ≤ y - j
+    · rw [if_pos ⟨by omega, by omega⟩, if_pos h, show y - 2 * u - j = y - j - 2 * u by omega]
+    · rw [if_neg (by omega), if_neg h]
+  · refine sum_eq_zero fun u _ => ?_
+    rw [if_neg (by omega)]
+
+/-- **The sampled sum below `2q`.** For `y = k + 2z < 2q` with `k < s`. -/
+lemma S_low (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hp3 : 3 ≤ p)
+    (hpq : p < q) (hqr : q < r) (hrs : r < s) {k z : ℕ} (hks : k < s)
+    (hy : k + 2 * z < 2 * q) :
+    S p q r s k z = - (V p z (k + 2 * z) + (if q ≤ k + 2 * z then V p z (k + 2 * z - q) else 0)
+      + (if r ≤ k + 2 * z then V p z (k + 2 * z - r) else 0)) := by
+  have hpo := (Nat.Prime.eq_two_or_odd hp).resolve_left (by omega)
+  set y := k + 2 * z with hydef
+  rw [S_eq_line]
+  -- both sides as sums over `Ico z (p + y + 1)`
+  have hL : ∑ u ∈ Ico z (y / 2 + 1), (cyclotomic (p * q * r * s) ℤ).coeff (y - 2 * u)
+        * (psi (p * q * r * s)).coeff u
+      = ∑ u ∈ Ico z (p + y + 1), if 2 * u ≤ y ∧ u < p then
+          - (cyclotomic (p * q * r * s) ℤ).coeff (y - 2 * u) else 0 := by
+    rw [← sum_subset (Ico_subset_Ico_right (show y / 2 + 1 ≤ p + y + 1 by omega))]
+    · refine sum_congr rfl fun u hu => ?_
+      rw [mem_Ico] at hu
+      rw [psi_M_lt_q hp hq hr hs hpq hqr hrs (by omega)]
+      by_cases hup : u < p
+      · rw [if_pos hup, if_pos ⟨by omega, hup⟩]; ring
+      · rw [if_neg hup, if_neg (by omega)]; ring
+    · intro u hu hu'
+      rw [mem_Ico] at hu hu'
+      rw [if_neg (by omega)]
+  have hR : ∑ u ∈ Ico z p, -((if 2 * u ≤ y ∧ 0 ≤ y - 2 * u then e p (y - 2 * u - 0) else 0)
+        + (if 2 * u ≤ y ∧ q ≤ y - 2 * u then e p (y - 2 * u - q) else 0)
+        + (if 2 * u ≤ y ∧ r ≤ y - 2 * u then e p (y - 2 * u - r) else 0))
+      = ∑ u ∈ Ico z (p + y + 1), if 2 * u ≤ y ∧ u < p then
+          - (cyclotomic (p * q * r * s) ℤ).coeff (y - 2 * u) else 0 := by
+    rw [← sum_subset (Ico_subset_Ico_right (show p ≤ p + y + 1 by omega))]
+    · refine sum_congr rfl fun u hu => ?_
+      rw [mem_Ico] at hu
+      by_cases h2 : 2 * u ≤ y
+      · rw [if_pos (show 2 * u ≤ y ∧ u < p from ⟨h2, hu.2⟩),
+          a_low hp hq hr hs hpq hqr hrs (by omega) (by omega),
+          if_pos (show 2 * u ≤ y ∧ 0 ≤ y - 2 * u from ⟨h2, Nat.zero_le _⟩), Nat.sub_zero]
+        by_cases hq' : q ≤ y - 2 * u
+        · rw [if_pos (show 2 * u ≤ y ∧ q ≤ y - 2 * u from ⟨h2, hq'⟩), if_pos hq']
+          by_cases hr' : r ≤ y - 2 * u
+          · rw [if_pos (show 2 * u ≤ y ∧ r ≤ y - 2 * u from ⟨h2, hr'⟩), if_pos hr']
+          · rw [if_neg (show ¬ (2 * u ≤ y ∧ r ≤ y - 2 * u) from fun h => hr' h.2), if_neg hr']
+        · rw [if_neg (show ¬ (2 * u ≤ y ∧ q ≤ y - 2 * u) from fun h => hq' h.2), if_neg hq',
+            if_neg (show ¬ (2 * u ≤ y ∧ r ≤ y - 2 * u) from fun h => hq' (by omega)),
+            if_neg (show ¬ r ≤ y - 2 * u by omega)]
+      · rw [if_neg (show ¬ (2 * u ≤ y ∧ u < p) from fun h => h2 h.1),
+          if_neg (show ¬ (2 * u ≤ y ∧ 0 ≤ y - 2 * u) from fun h => h2 h.1),
+          if_neg (show ¬ (2 * u ≤ y ∧ q ≤ y - 2 * u) from fun h => h2 h.1),
+          if_neg (show ¬ (2 * u ≤ y ∧ r ≤ y - 2 * u) from fun h => h2 h.1)]
+        simp
+    · intro u hu hu'
+      rw [mem_Ico] at hu hu'
+      rw [if_neg (by omega)]
+  rw [hL, ← hR, sum_neg_distrib, sum_add_distrib, sum_add_distrib, window_shift hp3 hpo y 0 z,
+    window_shift hp3 hpo y q z, window_shift hp3 hpo y r z, if_pos (Nat.zero_le y), Nat.sub_zero]
+
+end Eval
+
 end InvSample
 
 end Quinary
