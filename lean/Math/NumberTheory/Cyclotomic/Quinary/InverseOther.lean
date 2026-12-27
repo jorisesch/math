@@ -675,6 +675,76 @@ theorem not_flat_inv_step {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prim
       have : 3 * q ≤ d * q := Nat.mul_le_mul_right q h
       omega
 
+/-- **Separation from sizes** (Section 2): for `2 ≤ d ≤ p - 3`, `d p < 2 q` and `d q < r`,
+`d · deg ψ_pqrs + 1 < pqrs`. -/
+lemma sep_of_sizes (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hs : s.Prime) (hpq : p < q)
+    (hqr : q < r) (hrs : r < s) {d : ℕ} (hd2 : 2 ≤ d) (hdp : d + 3 ≤ p) (hdq : d * p < 2 * q)
+    (hdr : d * q < r) : d * (psi (p * q * r * s)).natDegree + 1 < p * q * r * s := by
+  have hp5 : 5 ≤ p := by omega
+  rcases (show d = 2 ∨ 3 ≤ d by omega) with h2 | h3
+  · rw [h2]; have := (E_bounds hp hq hr hs hp5 hpq hqr hrs).2; omega
+  have hM0 : 0 < p * q * r * s :=
+    Nat.mul_pos (Nat.mul_pos (Nat.mul_pos hp.pos hq.pos) hr.pos) hs.pos
+  have hdeg := psi_natDegree hM0
+  rw [totient_pqrs hp hq hr hs hpq hqr hrs] at hdeg
+  -- `M - φ(M) ≤ qrs + prs + pqs + pqr`
+  have hbon : p * q * r * s ≤ (p - 1) * (q - 1) * (r - 1) * (s - 1)
+      + (q * r * s + p * r * s + p * q * s + p * q * r) := by
+    have h1 : 1 ≤ p := by omega
+    have h2 : 1 ≤ q := by omega
+    have h3 : 1 ≤ r := by omega
+    have h4 : 1 ≤ s := by omega
+    zify [h1, h2, h3, h4]
+    have e : ((p : ℤ) - 1) * ((q : ℤ) - 1) * ((r : ℤ) - 1) * ((s : ℤ) - 1)
+        + (q * r * s + p * r * s + p * q * s + p * q * r) - p * q * r * s
+        = (p * q - p) + (p * r - q) + (p * s - r) + (q * s - s) + q * r + r * s + 1 := by ring
+    have a1 : p ≤ p * q := Nat.le_mul_of_pos_right _ (by omega)
+    have a2 : q ≤ p * r := le_trans hqr.le (Nat.le_mul_of_pos_left _ (by omega))
+    have a3 : r ≤ p * s := le_trans hrs.le (Nat.le_mul_of_pos_left _ (by omega))
+    have a4 : s ≤ q * s := Nat.le_mul_of_pos_left _ (by omega)
+    have b1 : (p : ℤ) ≤ p * q := by exact_mod_cast a1
+    have b2 : (q : ℤ) ≤ p * r := by exact_mod_cast a2
+    have b3 : (r : ℤ) ≤ p * s := by exact_mod_cast a3
+    have b4 : (s : ℤ) ≤ q * s := by exact_mod_cast a4
+    have b5 : (0 : ℤ) ≤ q * r := by positivity
+    have b6 : (0 : ℤ) ≤ r * s := by positivity
+    linarith
+  obtain ⟨W, hW⟩ : ∃ W, W = (psi (p * q * r * s)).natDegree := ⟨_, rfl⟩
+  rw [← hW] at hdeg ⊢
+  have hWle : W ≤ q * r * s + p * r * s + p * q * s + p * q * r := by omega
+  -- `(p - d) q > (d + 2) p`
+  have hkey : d * q + (d + 2) * p + 1 ≤ p * q := by
+    have h1 : 2 * (d + 2) ≤ d * (p - d) := by
+      rcases (show d = 3 ∨ 4 ≤ d by omega) with h | h
+      · subst h
+        have : p ≠ 6 := by intro h6; rw [h6] at hp; norm_num at hp
+        omega
+      · have : d * 3 ≤ d * (p - d) := Nat.mul_le_mul_left d (by omega)
+        omega
+    have h2 : (p - d) * (d * p) < (p - d) * (2 * q) := Nat.mul_lt_mul_of_pos_left hdq (by omega)
+    have h3 : 2 * (d + 2) * p ≤ d * (p - d) * p := Nat.mul_le_mul_right p h1
+    have h4 : (p - d) * q + d * q = p * q := by
+      rw [← add_mul, Nat.sub_add_cancel (by omega)]
+    nlinarith
+  have hA : d * W ≤ r * s * (d * q) + r * s * (d * p) + p * s * (d * q) + p * r * (d * q) := by
+    have := Nat.mul_le_mul_left d hWle
+    nlinarith
+  have hB : p * s * (d * q) ≤ p * s * r := Nat.mul_le_mul_left _ hdr.le
+  have hC : p * r * (d * q) ≤ p * r * s := Nat.mul_le_mul_left _ (by omega)
+  have hD : r * s * (d * q + (d + 2) * p + 1) ≤ r * s * (p * q) := Nat.mul_le_mul_left _ hkey
+  have hrs2 : 2 ≤ r * s := le_trans (by omega : 2 ≤ r) (Nat.le_mul_of_pos_right _ hs.pos)
+  nlinarith
+
+/-- **Variable inverse steps, sizes only.** For primes `p < q < r < s` and `t`, a step
+`2 ≤ d ≤ p - 3` with `d p < 2 q` and `d q < r`: if `d t ≡ ±1 (mod pqrs)`, `Φ_pqrst` is not flat. -/
+theorem not_flat_inv_sizes {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (hd2 : 2 ≤ d)
+    (hdp : d + 3 ≤ p) (hdq : d * p < 2 * q) (hdr : d * q < r)
+    (hdt : (d * t) % (p * q * r * s) = 1 ∨ (d * t) % (p * q * r * s) = p * q * r * s - 1) :
+    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 :=
+  not_flat_inv_step hp hq hr hs ht hpq hqr hrs hd2 (by omega) hdq hdr
+    (sep_of_sizes hp hq hr hs hpq hqr hrs hd2 hdp hdq hdr) hdt
+
 end RowTwo
 
 end InvVar
