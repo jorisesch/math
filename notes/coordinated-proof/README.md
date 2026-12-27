@@ -96,12 +96,12 @@ exceeds φ(M), unless t ≡ ±1 mod M (PmOne). The column test alone does not pr
 Evidence: every class of nine bases (least ratio 1.95); random classes of the flat base
 3·5·31·929 (least 1.9); all ratios a/b with a, b ≤ 7 on the tower base 3·5·29·1741, where only
 ±2 and ±1/2 come close (1.09, 1.045) and the next is 4 (2.90). So t ≡ ±2 and ±1/2 mod M need
-other tools: "last prime ±2" (paper, q ≢ 1 mod p) covers part of ±2. For ±1/2 and p ≥ 5, see the proof draft in §4.16, including t < M.
+other tools: "last prime ±2" (paper, q ≢ 1 mod p) covers part of ±2. For ±1/2 and p ≥ 5 this is now **Lean** (§4.16, `InvSample.not_flat_inv_two`), including t < M.
 What the column identity reaches: it lifts a class only when u or 1/u has a short representative
 mod M (gw < 2s), which is Ask A; Ask B covers u ≡ ±1 mod pqr at a small angle. The long classes
 (u and 1/u both long mod M) need a third argument, for instance the real form of the diagonal
 sums (Café Galois chalkboard, sub-question (g)). So the Case I route through columns needs, besides
-B1-col: witnesses for ±2 (known for q ≢ 1 mod p), witnesses for ±1/2 (§4.16 for p ≥ 5, review pending), and the
+B1-col: witnesses for ±2 (known for q ≢ 1 mod p), witnesses for ±1/2 (§4.16 for p ≥ 5, **Lean**), and the
 argument for the long classes.
 
 **Ask C. A2′(b): every other class has height at least 3** (§4A.4). For primes
@@ -1486,7 +1486,15 @@ The count modulo four alone can vanish. No ledger status changes.
 [Proof draft](../moments/width.pdf) · [TeX](../moments/width.tex) ·
 [Lean window arithmetic](../moments/code/WidthHalf.lean) ·
 [Exact examples](../moments/code/check_width.py).
-A model of OpenAI. Independent review and full formalization pending.
+A model of OpenAI. **Theorem 1 is Lean** (`Quinary/InverseSample.lean`, standard axioms, thread
+"Verify new Elder claims in Lean", 2026-12-27): `InvSample.not_flat_inv_two` — for primes
+$5\le p<q<r<s$ and any prime $t$ with $2t\equiv\pm1\bmod pqrs$, $\Phi_{pqrst}$ is not flat
+(no $s<t$ needed). Second reading of pages 6–9 on paper first: every row of the table and G
+holds as stated. The Lean proof follows the note: `coeff_inv_one` / `coeff_inv_neg` are formula
+(11a) for **any step** $d$ with $d\,\deg\psi_M<M$ and any $M$ (also formula (1) of §4.19 and the
+interval formula of §4.18); `window` is (13); `a_low`, `psi_M_low`, `psi_M_r`, `psi_M_s` are
+(12) and the expansion of $H$; `S_rowA` … `S_rowG`, `S_row0`, `S_rowS` are the rows. Pages 2–5
+(width theorems 2, 3) were not part of this check.
 
 **Two classes from B1.** Let $5\le p<q<r<s<t$ be primes, $M=pqrs$,
 $D=\varphi(M)$, $E=M-D$. If $2t\equiv\pm1\bmod M$ then
@@ -3046,6 +3054,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Ask F, one flat parent | [Reduction](mixed-parents.md) and [completion on paper](mixed-parent-blocks.md), [checks](check_mixed_parents.py). Within the reciprocal family for p ≥ 5 and s > 2DE the proof draft excludes either order and all signs, including r ≡ −1 mod pq and q = 2p − 1. It uses two rows with a shared shift for s flat and the last block for t flat. Independent review and Lean formalization pending. | W1 | §4A.6h–i |
 | Ask F, step one | [Proof](step-one.md) for opposite signs, d = 1, in the family of 4A.6f with 5 ≤ p and 2DE < s (a model of OpenAI). Second reading by W1 on paper: holds, no gap (§4A.6f). Lean formalization pending. [Finite checks](check_step_one.py) are evidence. | W1 | §4A.6f |
 | SignStrip | Lean now constructs the displaced finite sum and proves its absolute value is 2 under the stated hypotheses. The cyclotomic specialization remains open. | W2 | §§4.4–4.7 |
+| Inverse of two | **Lean** `InvSample.not_flat_inv_two`: 5 ≤ p < q < r < s primes, t prime, 2t ≡ ±1 mod pqrs ⇒ Φ_pqrst not flat (any t, any size). Tools for every step d: `coeff_inv_one`, `coeff_inv_neg` (dt ≡ ±1 mod M, d·deg ψ_M < M ⇒ a coefficient is the sampled sum along i + de = y) | Ada (paper), this thread (review, Lean) | §4.16, Quinary/InverseSample.lean |
 | Inverse of four | Computer-assisted proof for review. For $p\ge7$, both $4t\equiv\pm1\bmod pqrs$ force non-flatness for every $p<q<r<s<t$. | Ada | §4.18, [proof](../quinary-inverses/inverse-four.pdf) |
 | Variable inverse multipliers | Paper proof for review. Both signs excluded for $2\le d\le p-3$, $2q>dp$, $r>dq$. The $q\equiv\pm1\bmod p$ argument drops $2q>dp$ with $2d\le p-1$. | Ada | §4.19, [proof](../quinary-inverses/variable.pdf) |
 | Zero-count inequality | Paper draft for review. Exact detection on ordinary index cubes and a conditional exclusion for each residue of $r$. | Ada | §4.20, [proof](../zero-cubes/zero-cube.pdf) |
