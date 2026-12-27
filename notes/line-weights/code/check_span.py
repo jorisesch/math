@@ -37,6 +37,17 @@ def column(a,h,j,u):
     return i,b,z,C,J
 
 
+def signed(i,z,sign=1):
+    widths = np.diff(i)
+    jumps = sign*z
+    loss = int(widths@np.maximum(0,np.maximum(-jumps[:-1],jumps[1:])))
+    T = int(widths@jumps.cumsum()[:-1])
+    assert T == -int(i@jumps)
+    if (abs(jumps)==1).all():
+        assert widths.sum()-loss == widths@((jumps[:-1]==1)&(jumps[1:]==-1))
+    return T,loss
+
+
 def class_two():
     P = (3,11,67,4421)
     M,D = prod(P),prod(v-1 for v in P)
@@ -60,9 +71,27 @@ def class_two():
     ir,br,zr,Cr,Jr = column(a,h,M-D-j,-2)
     assert np.array_equal(ir,i) and np.array_equal(br,M-D-b)
     assert np.array_equal(zr,-z) and Cr==-C and Jr==J
+    assert signed(i,z) == signed(ir,zr,-1) == (C,4923858)
+    assert C+4923858-2*U == 54070
+    walk = z.cumsum()
+    hits = np.flatnonzero(walk==5)
+    assert np.diff(i)[hits].sum()==255 and abs(walk).max()==5
+    a0 = hits[0]
+    assert (i[a0], b[a0], br[a0])==(3835295,3639132,301299)
+    assert zr.cumsum()[a0]==-5
+    print('rows at five, first index, two offsets =',255,i[a0],b[a0],br[a0])
+    print('positive capacity, excess over twice the span after loss =',U-4923858,54070)
     print('M, D, max |C|, j =',M,D,top,j)
     print('events, first, last, span, excess =',len(i),i.min(),i.max(),U,C-U)
     print('C, J, V =',C,J,V)
+
+
+def signs_only():
+    P = (5,7,13,37)
+    a,h = parents(P)
+    i,b,z,C,J = column(a,h,65,1)
+    assert np.ptp(i)==65 and signed(i,z)==(48,46) and abs(z).max()==1
+    print('sign example, C, span, signed capacity =',C,65,65-46)
 
 
 def short():
@@ -88,3 +117,4 @@ def short():
 if __name__ == '__main__':
     class_two()
     short()
+    signs_only()

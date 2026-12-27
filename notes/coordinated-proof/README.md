@@ -1704,7 +1704,7 @@ to treat general residues of $s$. This does not resolve Elder.
 [Reproduction instructions](../line-weights/README.md) ·
 [Check output](../line-weights/code/checks.txt). Related discussion at Café Galois 845–851.
 
-**Actual cyclotomic columns (pp. 11–13).** In the notation of the
+**Actual cyclotomic columns (pp. 11–14).** In the notation of the
 [column test](../moments/columns.tex), put $M=pqrs$, $A=\Phi_M$,
 $H=(1-X^M)/A$, $W=\deg H$. For column $j$ take the nonzero
 $z_{ib}=a_i h_b$ with $it+b\equiv j\pmod M$. Let
@@ -1722,7 +1722,10 @@ $\varphi(M)$ by the occupied span. For $M=3\cdot11\cdot67\cdot4421$
 and step $2$ the maximum $|C|$ is $5\,559\,408<5\,834\,400$.
 At column $1\,534\,891$ the span is $5\,214\,598$. The sharper test
 therefore detects the example missed by the old column bound. The
-two signs of this class have other non-flatness proofs.
+two signs of this class have other non-flatness proofs. Page 13
+charges the signs of adjacent jumps to bound the height. Direct
+summation in the same column gives at least $255\lfloor t/M\rfloor$
+coefficients of magnitude five for $t\equiv\pm2\bmod M$ on this base.
 
 **Weights and their limits (pp. 1–10).** After individual checks,
 one explicit choice of integer weights in $[-4,4]$ on the $r,s,t$

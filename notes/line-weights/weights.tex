@@ -60,7 +60,7 @@ that needs no optimization. Page 5 reduces the test to sorting.
 
 \textbf{Limit.} This is an exact reduction. The construction recovers
 part of the coefficient array implicitly. Proving strict positivity
-for every ordered five-prime product remains open. Pages 6--10 separate the number of lines from the size of the weights. Pages 11--13 sharpen the column bound for genuine cyclotomic data.
+for every ordered five-prime product remains open. Pages 6--10 separate the number of lines from the size of the weights. Pages 11--14 sharpen the column bound for genuine cyclotomic data.
 
 \newpage
 \ttl{2. Choosing the weights from three projections}
@@ -514,7 +514,64 @@ allows ten cells and the signed sum is $-10$. The grouped span
 allows just nine, so (5) detects a conflict in this column.
 
 \newpage
-\ttl{13. Verification and remaining question}
+\ttl{13. Charging the signs of consecutive jumps}
+There is a further saving using only adjacent increments. It also
+gives a height bound. In a column let $z_1,\ldots,z_k$ be the
+nonzero jumps in order, with sum zero. Write $w_i$ for the number
+of cells between jumps $i$ and $i+1$, including the cell of jump
+$i$. For grouped exponents this is their distance divided by $M$.
+For the walk with $W<t$ one may instead use the difference of their
+parent indices. Each such walk plateau occurs among the actual
+coefficients, even if these two lengths differ.
+
+Let $B=\sum_{i<k} w_i$, $v_i=\sum_{a\le i} z_a$,
+$T=\sum_{i<k}w_iv_i$ and $A_*=\max_n|f_n|$. For either sign
+$\epsilon=\pm1$ put
+\[
+ L_\epsilon=\sum_{i<k}w_i\max(0,-\epsilon z_i,\epsilon z_{i+1}).
+\]
+\textbf{Proposition.} For both choices of lengths,
+\[
+               \boxed{\epsilon T+L_\epsilon\le A_* B.}             \tag{8}
+\]
+Use $T=(tC-J)/M$, $B=R/M$ for grouped exponents, or $T=C$,
+$B=U$ for the walk.
+
+\textbf{Proof.} Each of $\epsilon v_i$, $\epsilon(v_i-z_i)$ and
+$\epsilon(v_i+z_{i+1})$ is at most $A_*$, since the two neighbours
+are also plateau values or the zero boundary. Multiply the most
+restrictive bound by $w_i$ and sum.\hfill$\square$
+
+For unit jumps, a positive column sum under flatness is therefore
+bounded by the total length of the intervals with adjacent signs
+$(+,-)$. All other intervals have value at most zero.
+
+\topic{A stronger conclusion for the example on page 12}
+At step two the indicated column has only unit jumps. The $(+,-)$
+intervals have total length $290\,740$. Thus
+\[
+ 2U=10\,429\,196 < C+L_+=5\,559\,408+4\,923\,858=10\,483\,266.
+\]
+This proves $3\le A_*$ for every prime $t$ in either class $\pm2$
+over that base. Indeed $W<t$ there, and reflection changes all signs
+together.
+
+\textbf{Direct check of the height.} Summing the same jumps gives
+a stronger numerical witness. There are $255$ walk rows with
+value five, starting at $i=3\,835\,295$. For $t\equiv2$ the
+coefficient at $it+3\,639\,132$ is five. For $t\equiv-2$ the
+one at $it+301\,299$ is minus five. Each row accounts for at least
+$\lfloor t/M\rfloor$ distinct coefficients, since consecutive events
+with index difference $w$ are separated by a multiple of $M$
+strictly larger than $tw-M$. Thus at least $255\lfloor t/M\rfloor$
+coefficients have magnitude five.
+
+At $M=5\cdot7\cdot13\cdot37$, $u=1$, $j=65$, the bare
+span allows $C=48\le65$ but $L_+=46$ leaves only $19$ under
+flatness. This last example illustrates the test on one column.
+
+\newpage
+\ttl{14. Verification and remaining question}
 \topic{An independent integer check for the maximum}
 We can check the maximum in the first example on page 12 without
 forming ten million separate event lists. For $u=2$ the polynomial
@@ -542,8 +599,8 @@ sorting and full-grid examples, including a flat four-prime control.
 \texttt{check\_mask.py} checks sparse arrays at
 $(257,263,269,271,281)$ with $L=90\,909$ and $K=16$, including
 the changes to line sums for $35$ choices of lists per omitted
-direction. \texttt{check\_span.py} checks both numerical examples
-on page 12. These are finite checks. The proofs for general
+direction. \texttt{check\_span.py} checks the numerical examples
+on pages 12--13. These are finite checks. The proofs for general
 parameters do not extrapolate from them.
 
 \topic{What remains}

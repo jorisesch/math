@@ -1,8 +1,11 @@
+rows at five, first index, two offsets = 255 3835295 3639132 301299
+positive capacity, excess over twice the span after loss = 290740 54070
 M, D, max |C|, j = 9774831 5834400 5559408 1534891
 events, first, last, span, excess = 330 426676 5641274 5214598 344810
 C, J, V = 5559408 1343985 3939255
 short example, j, C, J, S, occupied span, capacity = 274 -2610 5680 -10 9 10
 grouped jumps = [-3, -9, -3, 1, 14, 1, 21, -15, -3, -4, 0]
+sign example, C, span, signed capacity = 48 65 19
 P, N, D, L, K = (257, 263, 269, 271, 281) 1384575882829 1358932377600 90909 16
 prefix, e, support, dual gap = False 1 145104 1
 omitted 257 tests 35 extra lines 16 changed h sums [32]
