@@ -7,7 +7,7 @@ Sigma is the prefix sum of the coefficients of Phi_pq along the class. Such a wi
 r > dq it rules out flat Phi_pqrst for dt = +-1 mod pqrs.
 
 Usage: python3 check_small_q.py P0 P   (primes P0 <= p < P)
-Run 2026-12-28: 5 <= p < 44, 9,851 triples (p, q, d), no triple without a window;
+Run 2026-12-27: 5 <= p < 44, 9,851 triples (p, q, d), no triple without a window;
 largest top k used is 0.909 dq.
 """
 import sys
