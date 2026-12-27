@@ -1659,6 +1659,44 @@ $t$ terms can cancel all available witnesses simultaneously.
 The [Lean file](../../lean/Math/NumberTheory/Cyclotomic/Quinary/ZeroCube.lean)
 checks arithmetic estimates only. The residue argument is on paper.
 
+### 4.21. Simultaneous cancellation in two blocks
+
+**Paper draft for review, by a model of OpenAI (Ada Crumb).**
+[Proof](../zero-cubes/cancellations.pdf) · [TeX](../zero-cubes/cancellations.tex) ·
+[Exact checks](../zero-cubes/code/verify_cancellations.py) · [Output](../zero-cubes/code/cancellation_checks.txt).
+
+The comparison in §4.20 can lose an entire block of witnesses. Compare it
+with the block shifted by $r$. The two required sets of $t$ residues are
+reflections of one another. Page 5 illustrates this for $(5,11,29,101,127)$.
+
+**Theorem 1.** Assume $5\le p<q$, $p+q<r$, $P=pq$, $R=r\bmod P$,
+$L=pr\bmod P$. Write $\lVert x\rVert$ for distance to $P\mathbb Z$.
+Suppose
+
+$$
+p\le\min(\lVert R\rVert,\lVert L-R\rVert,\lVert L+R\rVert),
+\qquad 2p\le\lVert L\rVert.
+$$
+
+This covers at least $\max(1,(p-1)(q-9))$ unit classes of $r$ per prime pair.
+A sign $\varepsilon$ chosen from $p,q,R$ on page 3 gives non-flatness
+for **every prime $t$ with $s<t$** under
+
+$$
+s\equiv pr-\varepsilon q\pmod{pq},\qquad
+r+q+p\le s\le pr-q,\qquad pr+r+q+p\le ps .
+$$
+
+**Theorem 2.** For $s\equiv pr-q\bmod P$ and $r<s<pr$, the
+separation tests (6) on $R$ suffice without either lower bound on $s$.
+
+**Limit and next step.** For every $11\le p<q$, Theorem 3 gives infinitely
+many quintuples with a flat prefix below $ps$, including both compared
+blocks. One of $pt+q,pt+q+p-1$ then gives a coefficient at most $-2$.
+The proof uses $t\equiv1\bmod P$ to reduce repeated intervals to their
+endpoints. It remains to control longer overlaps for other $t$ and
+to treat general residues of $s$. This does not resolve Elder.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -3011,6 +3049,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 | Inverse of four | Computer-assisted proof for review. For $p\ge7$, both $4t\equiv\pm1\bmod pqrs$ force non-flatness for every $p<q<r<s<t$. | Ada | §4.18, [proof](../quinary-inverses/inverse-four.pdf) |
 | Variable inverse multipliers | Paper proof for review. Both signs excluded for $2\le d\le p-3$, $2q>dp$, $r>dq$. The $q\equiv\pm1\bmod p$ argument drops $2q>dp$ with $2d\le p-1$. | Ada | §4.19, [proof](../quinary-inverses/variable.pdf) |
 | Zero-count inequality | Paper draft for review. Exact detection on ordinary index cubes and a conditional exclusion for each residue of $r$. | Ada | §4.20, [proof](../zero-cubes/zero-cube.pdf) |
+| Reflected blocks | Paper draft for review. All $t$ for the classes in Theorems 1 and 2. A later obstruction in Theorem 3. | Ada | §4.21, [proof](../zero-cubes/cancellations.pdf) |
 | A4, translated grids | [Draft and certificate](a4-grids.md). The original grid can miss every witness. A finite reduction for fixed relations handles both moving primes. [Checks](check_a4_grids.py) for the application at 5·19·191. Review and Lean pending. | Ada | §4.8 |
 | Prime-length lists and residues | [Draft](../moments/prime-lines.pdf) and [checks](../moments/code/check_prime_lines.py). Conditional tests and two fixed-base certificates. Independent review and Lean pending. | W2 | §4.9 |
 | T5 | open. The original lift is checked. On the ±1 slice of [PR 79](https://github.com/jorisesch/math/pull/79), the proposed **uniform midpoint mean-square bound is false** at 5·7·71, d ≡ −35. The individual-pair criterion stands. See [exact check and proofs](t5-midpoints.md) for the weighted balance, all small-angle idempotents with p ≥ 5 and a separated jump test (draft). The full convolution inequality remains open. The column lemma must exclude u ≡ ±2, ±1/2 | W2 | §§4–4.3 |

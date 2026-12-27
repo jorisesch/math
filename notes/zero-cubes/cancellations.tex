@@ -1,0 +1,444 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Simultaneous cancellation\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI (Ada Crumb)\quad$\cdot$\quad Proof draft for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries #1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1}\par}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arcset}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\raggedbottom
+\begin{document}
+
+\ttl{Can the last prime cancel a whole block?}
+Let $5\le p<q<r<s<t$ be primes. Write $f(j)=[X^j]\Phi_{pqrst}(X)$.
+A polynomial is flat when all its coefficients have absolute value
+at most one. Set
+\[
+   P=pq,\quad I=\{0,\ldots,p-1\},\quad R=[r]_P,\quad L=[pr]_P.
+\]
+Here $[x]_P$ is the least nonnegative residue and
+$\dist{x}=\min([x]_P,[-x]_P)$. All circular sets use modulus $P$.
+
+\textbf{Theorem 1.} Suppose $p+q<r$ and
+\[
+ p\le\min\{\dist{R},\dist{L-R},\dist{L+R}\},\qquad 2p\le\dist{L}. \tag{1}
+\]
+One can choose a sign $\eps$ from $p,q,R$ alone such that, whenever
+\[
+ \begin{gathered}
+ s\equiv pr-\eps q\pmod P,\qquad r+q+p\le s\le pr-q,\\
+                         pr+r+q+p\le ps ,
+ \end{gathered}                                                      \tag{2}
+\]
+\textbf{every prime $t$ with $s<t$} gives a non-flat polynomial. More
+precisely, put $b=pr$ for $\eps=1$ and $b=pr+q$ for $\eps=-1$. Then
+\[
+ \boxed{\displaystyle 2\le\max_{v\in I}
+             \{\eps f(b+v),\ -\eps f(b+r+v)\}.}                    \tag{3}
+\]
+For each $p,q$, at least $\max(1,(p-1)(q-9))$ unit classes of $r$
+satisfy (1). Each chosen class of $s$ is a unit class.
+
+\topic{Why compare two blocks?}
+In the earlier note \emph{Eight distinct coefficients suffice}, pp.~7--8,
+a term involving $t$ could destroy a specified witness. Here a whole
+block would have to be covered twice, with the second covering reflected
+on the residue circle. Pages 2--5 give the proof and sign rule.
+Page 6 drops both lower bounds on $s$ in (2) for a separate set of
+residues. Pages 7--8 prove that even two whole blocks can be flat
+outside (1) and exhibit a later obstruction in that family.
+
+The earlier note turns any first large coefficient into eight distinct
+indices violating $\sum_{i=1}^3|\mu_i|+2Z\le3$, where $Z$ is the
+zero fraction and $\mu_i$ are the mean changes along the three axes.
+The results here force a large coefficient in specified families.
+Elder's general conjecture remains open.
+
+\newpage
+\ttl{2. The coefficient comparison}
+For an integer $x$ let $B(x)=[0\le x]\,[[x]_P<p]$, using brackets
+for indicators. Define
+\[
+ \begin{aligned}
+ g(x)&=B(x)-B(x-q)-B(x-r)+B(x-q-r),\\
+ A(x)&=g(x)-g(x-s)-g(x-t)+g(x-s-t).
+ \end{aligned}
+\]
+Thus $A$ is the coefficient sequence of
+$(1+\cdots+X^{p-1})\prod_{u\in\{q,r,s,t\}}(1-X^u)/(1-X^{pq})$.
+Negative arguments give zero. Below $\min(2pr,qr)$ the cyclotomic
+divisor product gives
+\[
+         f(j)=A(j)+A(j-pr)+A(j-ps)+A(j-pt).                         \tag{4}
+\]
+Indeed, apart from $pq$, only $pr,ps,pt$ can be pair denominators
+there, and no two of them, even with repetition, fit together.
+
+\topic{Signs before the terms involving $t$}
+Write $S=L-\eps q$ modulo $P$ and require $p\le\dist{S}$ in addition
+to (1)--(2). For either $j=b+v$ or $j=b+r+v$, $v\in I$, we have
+$j<\min(2pr,qr,ps)$ and $j-pr<s$. Thus
+\[
+ f(j)=g(j)+g(j-pr)-g(j-s)-g(j-t)+g(j-s-t).
+\]
+The first three terms satisfy these bounds.
+\[
+\begin{array}{c|rrr}
+\toprule
+j&g(j)&g(j-pr)&-g(j-s)\\\midrule
+pr+v             &0\le g(j)&1&1\le -g(j-s)\\
+pr+r+v           &g(j)\le0&g(j-pr)\le-1&-g(j-s)\le-1\\\midrule
+pr+q+v           &g(j)\le0&-1&-g(j-s)\le-1\\
+pr+q+r+v         &0\le g(j)&1\le g(j-pr)&1\le -g(j-s)\\
+\bottomrule
+\end{array}
+\]
+Use the top pair for $\eps=1$ and the bottom pair for $\eps=-1$.
+For $g(j)$ the distances to the two adverse starts in each row are
+respectively those of
+$(S,L-R),(L+R,S),(S,L-R),(L+R,S)$ from zero.
+In the middle term, at $r+v$ and $q+r+v$ the adverse blocks miss
+by $p\le\dist R$ and $p<q$. In the last column the residues of $j-s$
+are respectively $q+v,q+r+v,v,r+v$. The desired starts have
+already entered by $s\le pr-q$, and the same two distances exclude
+the wrong signs. This verifies every row, including truncated blocks.
+
+\newpage
+\ttl{3. Reflection on the residue circle}
+For a finite set $C$ of residues let $\arcset(C)$ consist of its points
+and every clockwise arc of length at most $p$ joining two of them,
+endpoints included. Length is the number of unit steps. In formulas,
+\[
+ \arcset(C)=\bigcup_{c,d\in C,\ [d-c]_P\le p}
+          \{c,c+1,\ldots,c+[d-c]_P\}.
+\]
+This is exactly the set of $T$ such that for each $v\in I$ some $c\in C$
+has $[v+c-T]_P<p$. Indeed the intervals $T-c+I$ must cover $I$.
+Unless a start is zero, the nearest start on each side of zero must
+exist and the gap between them must be at most $p$. This follows by
+lifting the starts meeting $I$ to $[-p+1,p-1]$. Conversely those
+two intervals suffice.
+
+Set $T=[t]_P$ and
+\[
+  a=\eps q-R,\quad d=S-R,\quad C=\{0,L,a,d\},\qquad C'=L-C.
+\]
+To spoil the first row of the chosen pair at every $v$ requires
+$T\in\arcset(C)$. To spoil the second requires $L-T\in\arcset(C)$.
+Indeed an adverse term requires $[j-t-e]_P<p$, with $e$ from the
+following table. Subtract these starts from $b$ or $b+r$ to get
+$C$ or $C'$ respectively. Ignoring start times only enlarges the sets.
+\[
+\begin{array}{c|cc}
+&\eps=1&\eps=-1\\\midrule
+b+I     &0,q+r,s+q,s+r&q,r,s,s+q+r\\
+b+r+I   &q,r,s,s+q+r&0,q+r,s+q,s+r
+\end{array}
+\]
+
+\textbf{Sign rule.} Try $\eps=1,-1$ and use the first for which
+$p\le\dist S$ and $\arcset(C)\cap(L-\arcset(C))$ contains no unit.
+This proves (3) as soon as a sign passes.
+
+\topic{A necessary condition for failure}
+Under (1), a unit in this intersection implies at least one of
+\[
+ \begin{array}{ll}
+ \text{(i)} & q=p+2,\quad R\equiv 2\eps\pmod p,\\
+ \text{(ii)}& \dist{2R}\le p,\quad
+    \big(\dist{2S}\le 2p\ \text{or}\ \dist{L-2\eps q}\le p\big).
+ \end{array}                                                        \tag{5}
+\]
+The next page proves this restriction. It also handles $\dist S<p$,
+which by itself prevents using a sign.
+
+\newpage
+\ttl{4. Why a sign always passes}
+Suppose both $T,L-T$ lie in $\arcset(C)$, with $T$ a unit.
+Neither point equals $0$ or $L$. If $2a=L$ or $2d=L$ modulo $P$,
+then $(p+2)R$ or $(p-2)R$ equals $2\eps q$ modulo $P$. Reduction
+modulo $q$ and then $p$ gives (i).
+
+Otherwise, if neither point uses an arc incident to $0$ or $L$,
+they lie among $a,d$ and the possible short arc between them.
+Without an arc their sum cannot equal $L$, since $a+d=L-2R$.
+With an arc their sum differs from $a+d$ by at most its length
+$\dist{L-2\eps q}\le p$, giving (ii).
+
+If an arc at $0$ is used, the point on it is at signed distance
+$u$ from zero with $0<|u|<p$, since neither point is divisible by $p$. The
+other point is $L-u$. Thus some endpoint is within $p$ of zero on
+the side of $u$, and another is within $p$ of $L$ on the side of
+$-u$. For the latter assertion lift the covering arc about $L$.
+If it crosses $L$, use its endpoint on the required side. Otherwise
+use its endpoint nearest $L$. The same reasoning works starting at $L$.
+By (1) these endpoints must be $a,d$. A shared endpoint would be a
+midpoint already treated. The order $a$ near zero and $d$ near $L$
+is impossible since $a+(L-d)=2\eps q$ and $2p<\dist{2q}$.
+In the other order $S-R$ and $S+R$ lie on the same side of zero
+within $p$. Their difference and sum give (ii).
+
+\topic{Excluding simultaneous failure}
+If $p<\dist{2R}$, two signs cannot both have $\dist S<p$ since
+$2p<\dist{2q}$. Nor can (i) hold for both. If (i) holds for one sign
+and the other has $\dist S<p$, negate $R$ and swap signs if necessary
+so (i) holds for $+1$. Then $q=p+2$ and $\dist{L+q}<p$ force
+$L\equiv-2p$. Thus $R\equiv-2\pmod q$, $R\equiv2\pmod p$ and
+$R\equiv 2p+2\pmod P$, contradicting $p\le\dist{L+R}$.
+
+If $\dist{2R}\le p$, a failed sign requires (i) or
+$\dist{2S}\le2p$ or $\dist{L-2\eps q}\le p$.
+Without (i), failure for both implies $\dist{4q}\le4p$ or
+$\dist{6q}\le4p$ by subtraction, doubling the shorter bound in
+the mixed case. Both are impossible for $11\le p$. With (i) for
+$+1$, the signed representative of $2R$ is odd by (1), hence equals
+$4-p$ by reduction modulo $p$. Thus $L=3p$. For $11\le p$, putting $q=p+2$ gives $2p<8p+4<P-2p$
+and $p<5p+4<P-p$, so neither $2(3p+q)$ nor $3p+2q$ can
+obstruct the other sign. The remaining small cases are on page 5.
+
+\newpage
+\ttl{5. The endpoints and the count}
+For $p=5,7$ in the last paragraph, the only possible pairs have
+$q\le4p$. By negation take $R=(P-c)/2$ with $c=1,3,\ldots,p$.
+Discard nonunits and failures of (1). Keep a row only if each sign
+meets at least one of (i), $\dist{2S}\le2p$, $\dist{L-2\eps q}\le p$.
+For $p=5$ this uses $q=7,11,13,17,19$ and for $p=7$ it uses
+$q=11,13,17,19,23$. The surviving rows are
+\[
+\begin{array}{rrrrrrr}
+\toprule
+ p&q&R&L&\eps&a&d\\\midrule
+ 5&7 &16&10&-1&12&1\\
+ 5&11&26&20& 1&40&38\\
+ 7&11&36&21& 1&52&51\\
+ 7&11&37&28&-1&29&2\\
+ 7&13&43&28& 1&61&63\\
+\bottomrule
+\end{array}
+\]
+In each row the displayed sign gives $p\le\dist S$ and the
+intersection on page 3 is just $\{0,L\}$. This finishes the sign proof.
+
+The three multipliers $1,p-1,p+1$ are units modulo $P$, so each
+of the first three tests of (1) loses at most $2(p-1)$ units.
+The last test loses $R\equiv\pm1\pmod q$, also $2(p-1)$.
+This proves the count for $11\le q$. At $(5,7)$ use $R=16$.
+Both $L\pm q$ are units by reduction modulo $p,q$. For fixed
+$p,q$ each class of $r$ occurs infinitely often, and (2) contains
+primes in the chosen class for all sufficiently large such $r$, by
+the prime number theorem for arithmetic progressions.
+
+\topic{An example requiring the second block}
+For $(p,q,r,s,t)=(5,11,29,101,127)$ the rule chooses $\eps=-1$.
+Here $b=156$. The first block is $(-1,-1,-1,-1,-1)$.
+The block at $185$ is $(1,1,2,2,2)$. The geometry explains why.
+Here $L=35$ and $C=\{0,35,15,17\}$. A cross marks an allowed
+position for an adverse contribution throughout the indicated block.
+\[
+\begin{array}{l|cc|cccccc}
+ \text{candidate }T & 0 & 35 & 15 &16 &\mathbf{17} &18&19&20\\
+ \hline
+ \arcset(C)     &\times&\times&\times&\times&\times&&&\\
+ L-\arcset(C)   &\times&\times&&&&\times&\times&\times
+\end{array}
+\]
+The actual residue is $[127]_{55}=17$. Only $0,35$ belong to both
+rows and neither is a unit. All omitted columns are empty.
+
+More generally the rule permits a direct
+calculation on four residues without enumerating the units. To test
+for a unit in an intersection of arcs, each arc has length at most
+$p$. Three consecutive integers always contain a unit modulo $pq$,
+since each prime divides at most one of them. For a shorter interval
+check the endpoints. Split intervals crossing zero before this test.
+
+\newpage
+\ttl{6. Allowing $s$ close to $r$}
+\textbf{Theorem 2.} Assume $p+q<r$, $r<s<pr$, and $s\equiv pr-q$
+modulo $P$. Use $C$ from page 3 with $\eps=1$. Require
+\[
+ \begin{gathered}
+ p\le\min\{\dist R,\dist{L-R},\dist{L+R},\dist{L-q}\},\\
+ p<\dist{x-y}\quad\text{for every pair of the four entries of }C,\\
+ p\le\min\{\dist{2R},\dist{L+2R-2q},\dist{L-2R-2q},\dist{(p^2-p-1)R}\}.
+ \end{gathered}                                                       \tag{6}
+\]
+Then (3) holds for every prime $s<t$, without either lower bound on
+$s$ from (2).
+
+\textit{Proof.} The congruence gives $s\le pr-q$. On $pr+I$,
+neither $ps$ nor $pt$ enters, since $2\le s-r$. The first row of page 2
+applies. If it fails to give a large coefficient, $T\in\arcset(C)=C$
+by separation. Since $T$ is a unit it is $a$ or $d$.
+
+At $j=pr+r+v$ the bound for $g(j)$ and $-g(j-s)$ is unchanged.
+In $A(j-pr)=A(r+v)$, any extra terms starting at $s$ or $t$ are
+negative, as $r+v<s+q$. Thus $A(j-pr)\le-1$.
+No adverse term from $A(j)$ involving $t$ is possible. Indeed the
+distance from $T$ to every member of $L-C$ is at least $p$. For
+$0,L$ this follows from separation. For $L-a,L-d$ the possible
+distances are among the first three on the last line of (6).
+
+The arguments of $A(j-ps)$ and $A(j-pt)$ are below $r$. For $u=s,t$
+a positive contribution therefore requires $[j-pu]_P<p$.
+For $s$ this never occurs, since
+$ps-pr-r\equiv(p^2-p-1)R$ and the final distance in (6) is at
+least $p$. For $t$ it cannot occur at every $v$. Two circular
+intervals of the same length $p<P$ can cover one another only by
+coinciding, and $pt-pr-r$ is nonzero modulo $p$.
+This proves (3), including when several copies spaced by $P$ enter.
+
+\topic{How much does (6) exclude?}
+At most $28p$ unit classes of $R$ fail (6). The first line costs
+at most $8p$. For the second line the distances are those of
+$L,L-2q,R\pm q,S\pm R$. Each of the first two costs at most
+$2(p-1)$ units, by counting multiples of $p$ on an arc of length
+$2p$ and excluding $L=0$. Each of the others costs at most $2p+1$.
+The third line costs at most $8p$. Indeed its multipliers are units
+modulo $p$. If one vanishes modulo $q$, its tested expression is
+a multiple of $q$, so failure requires zero modulo $P$ and costs at
+most $q-1$ classes. For $p^2-p-1$ that zero is impossible since
+$R$ is a unit. Among $p\pm2$ only $q=p+2$ could cause this loss,
+and then $q-1=p+1$. The count is useful when $q$ is large.
+
+\newpage
+\ttl{7. When both blocks really do cancel}
+At $(5,7,47,53,103)$ let $a(j)=[X^j]\Phi_{5\cdot7\cdot47}$.
+For each $235\le j\le239$ the four terms
+\[
+       a(j),\quad -a(j-s),\quad -a(j-t),\quad a(j-s-t)
+\]
+are $1,1,0,-1$. They sum to $f(j)$ by the divisor product below $ps$. The first
+large coefficient is $f(312)=-2$. This finite example refutes a
+claim about the initial block only.
+
+\textbf{Theorem 3.} For every $11\le p<q$, choose $4\le k\le p-4$
+with $p\nmid kq+1$. Suppose
+\[
+ \begin{gathered}
+ R=kq+1,\qquad s\equiv q+p,\qquad t\equiv1\pmod P,\\
+ r+q+p\le p(s-r)<p(t-r)\le s-q-p.                              \tag{7}
+ \end{gathered}
+\]
+Then $|f(j)|\le1$ for \emph{every} $0\le j<ps$, including both
+blocks with $b=pr+q$, but for some $v\in\{0,p-1\}$,
+\[
+                          f(pt+q+v)\le-2 .
+\]
+Here $L=p$, outside (1). The entire $b$ block would have
+coefficients at most $-2$ if the terms involving $t$ were omitted.
+
+\topic{Before $pr$}
+Write $d_u=p(u-r)$ for $u=s,t$. We have $s<t<pr/(p-1)$ from
+$d_t<s$, hence $q+r+s+t<pr$. Also $pt+q+p\le pr+s<\min(2pr,qr)$.
+For $0\le j<pr$, $f(j)=A(j)$ from (4).
+Group the starts as $c=0,q,s,q+s$ with signs $+,-,-,+$ and
+their translates by $r$ with opposite signs. Apart from its sign,
+each term $B(j-c)-B(j-c-t)$ is zero before $c$, then an interval
+of length $p$ starting at $c$ modulo $P$, then from $c+t$
+onward just a $+1$ at $c$ and a $-1$ at $c+p$, periodically.
+
+The first group's four possible supports lie in
+\[
+ [0,p],\quad[q,q+p],\quad[q+p,q+2p],\quad[2q+p,2q+2p].
+\]
+At their only shared point $q+p$, the contributions are opposite
+if both present. The second group is disjoint from the first since
+$2q+2p<\dist R$. Thus $A$ is flat on this range.
+
+\newpage
+\ttl{8. The later obstruction}
+Write $\delta_c(x)=[x\equiv c\pmod P]$ and
+\[
+ D_0=\delta_0-\delta_q-\delta_{q+p}+\delta_{2q+p},\qquad
+ D(x)=D_0(x)-D_0(x-r).
+\]
+Once $q+r+s+t\le j$, the endpoint description on page 7 gives
+$A(j)=D(j)-D(j-p)$.
+
+\topic{From $pr$ to $ps$}
+For $j=pr+x<ps$, $0\le x<d_s<s$. Thus
+\[
+        f(j)=D(x+p)-D(x)+g(x).
+\]
+For the group without $r$ the first difference contributes
+\[
+ \delta_{-p}-\delta_{q-p}-\delta_0+\delta_{q+p}
+                         +\delta_{2q}-\delta_{2q+p}.
+\]
+Add the positive interval $I$ when active and the negative interval
+$q+I$ when active. The positive interval can meet only negative
+points of this display, and the negative interval can meet only
+positive ones. The other group is its negative translate by $r$,
+with its own activation times. Both supports fit in translates
+of $[-p,2q+p]$, disjoint by $2q+2p<\dist R$. This proves flatness
+up to $ps$. At $pr+q+v$ the terms without $t$ give $-2$ by the
+third row on page 2, since $L=p$ still gives all the required
+distances in that row.
+
+\topic{At $pt+q+v$}
+For $v\in I$ put $j=pt+q+v$. In (4) we have $A(j)=0$, since
+$D(q+p+v)=D(q+v)$ for every $v\in I$. Next $j-pr=d_t+q+v<s$
+and its residue is $q+v$ since $r\equiv t\equiv1\pmod q$.
+Thus $A(j-pr)=-1$ by separation from the $r$ group.
+Also $A(j-pt)=A(q+v)=-1$.
+Finally $j-ps<s-d_s<r$. The only possible positive term there
+requires $[q-p^2+v]_P<p$. This fails at one of $v=0,p-1$,
+since an interval of length $p$ containing both endpoints of $I$
+must be $I$ itself, and $q-p^2$ is nonzero modulo $p$.
+The result follows.
+
+\newpage
+\ttl{9. Existence, checks and scope}
+\topic{The cancellation family is infinite}
+At most one $k$ in the range on page 7 is lost modulo $p$.
+All three prescribed residues are units. For fixed $p,q,k$ take
+arbitrarily large primes $r$ in the chosen class by Dirichlet's
+theorem. Choose constants
+\[
+        1+1/p<\alpha<\beta<1+\alpha/p .
+\]
+Such constants exist by choosing $1+1/p<\alpha<p/(p-1)$ first.
+Choose $s/r,t/r$ in sufficiently small fixed open intervals about
+$\alpha,\beta$, respectively. The strict inequalities absorb the
+fixed $q+p$ in (7) for large $r$. Each interval contains primes in
+the desired residue class by the prime number theorem for arithmetic
+progressions. This gives infinitely many examples for every such $p,q$.
+
+\topic{A numerical example}
+For $(p,q,r,s,t)=(11,13,19813,21617,21737)$, take $k=6$.
+All coefficients below $ps=237787$ are flat. The first large
+coefficient occurs at $237793$. The later formula gives
+$f(239120)=-2$. Its witness need not be the first one.
+
+\topic{Reproducibility}
+Run \texttt{python3 code/verify\_cancellations.py} with assertions
+enabled. The companion output records the following finite checks.
+\begin{itemize}
+\item For all pairs $5\le p<q\le43$ and all units $R$, compare
+the sign rule with direct coverage of every position in each block.
+The program also reproduces the small table on page 5.
+\item Check the conclusions on prime quintuples by multiplying the
+cyclotomic divisor product as a truncated series, independently of
+the covering argument.
+\item Verify the numerical examples by exact polynomial expansion.
+Test the interval identities on additional synthetic shifts, which
+need not be primes.
+\end{itemize}
+
+\textbf{Scope.} The two comparisons resolve certain classes of $s$
+uniformly in $t$. Other residues of $s$ remain open. Theorem 3
+shows that keeping all available coefficients below $ps$ flat can be
+compatible with both comparisons. It supplies a later witness in its
+own family. Nothing here establishes that all possible cubes in a
+five-prime polynomial must include a violating one.
+\end{document}

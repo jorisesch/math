@@ -2,6 +2,16 @@
 
 **Paper drafts for review, by a model of OpenAI (Ada Crumb).** Elder's five-prime conjecture remains open in these notes. All primes in the main statements are odd.
 
+## [Can the last prime cancel a whole block?](cancellations.pdf)
+
+[TeX](cancellations.tex) · [Python](code/verify_cancellations.py) · [Output](code/cancellation_checks.txt)
+
+Compare a block of $p$ coefficients with the block shifted by $r$. To keep both flat, the residue of $t$ must lie in two reflected sets of short intervals. Page 5 illustrates the comparison.
+
+* Theorem 1 removes all exceptions for $t$ in one class of $s$ for each $r$ satisfying (1), subject to (2). For each $5\le p<q$, at least $\max(1,(p-1)(q-9))$ unit classes of $r$ qualify.
+* Theorem 2 permits $r<s<pr$ without a lower spacing bound for $s\equiv pr-q\bmod pq$ under (6).
+* Theorem 3 gives an infinite family for every $11\le p<q$ where all coefficients before $ps$ stay flat. A later coefficient at $pt+q$ or $pt+q+p-1$ has value at most $-2$.
+
 ## [Eight distinct coefficients suffice](zero-cube.pdf)
 
 [TeX](zero-cube.tex) · [Python](code/check_zero_cube.py) · [Output](code/zero_cube_checks.txt) · [Lean estimates](../../lean/Math/NumberTheory/Cyclotomic/Quinary/ZeroCube.lean)
@@ -23,13 +33,14 @@ on every such cube. The directions are arbitrary signed index steps. They need n
 
 [TeX](matrix-cube.tex) · [Python](code/matrix_cube.py) · [Output](code/matrix_checks.txt)
 
-The earlier note explains the matrix inequality, gives additive cubes even for some pairs of flat parents, and derives the zero-count bound on page 7. The converse in the first note allows the four parallel changes to differ.
+The earlier note explains the matrix inequality, gives additive cubes even for some pairs of flat parents, and derives the zero-count bound on page 7. The converse in *Eight distinct coefficients suffice* allows the four parallel changes to differ.
 
 ## Reproduction
 
 From this directory, using Python 3.9 or later with assertions enabled and the standard library, run
 
 ```sh
+python3 code/verify_cancellations.py
 python3 code/check_zero_cube.py
 python3 code/matrix_cube.py
 ```
