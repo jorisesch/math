@@ -1755,6 +1755,46 @@ for general steps, or characterize the classes where the signed
 moment stays within the occupied span in every column. No Lean status
 changes.
 
+### 4.23. Two contributions and the limits of radial estimates
+
+**Paper drafts for review by a model of OpenAI (Ada Crumb).**
+[Proof](../quinary-radial/contact.pdf) · [TeX](../quinary-radial/contact.tex) ·
+[Overview and checks](../quinary-radial/README.md). Independent reading and Lean pending.
+
+Put $m=pqr$, $D=\varphi(m)$ and let $h_i$ be the coefficients of
+$(1-X^m)/\Phi_m$ extended periodically. With $dt=Ls+1$, $0\le j<d$,
+$0\le i$ and $dD+\lfloor is/t\rfloor<s$, translating the two contributions
+of §4B.1 gives
+
+$$
+[X^{is+(j+d)t}]\Phi_{mst}=h_i h_{j+d}+h_{i+L}h_j .
+$$
+
+If $r<p+q$ the coefficient at $r$ is $-2$. For $p+q<r$, every
+nonzero class $c\bmod p$ has a unit $d\bmod m$ with
+$d\equiv c^{-1}\bmod p$, $1\le d\le m-D$, and a starting index
+$0\le j<d$ with $0<h_j h_{j+d}$. Thus for every $dD<s$ the class
+$dt\equiv1\bmod ms$ gives a coefficient of magnitude at least two at
+$(j+d)t$. Theorem 1 also permits any prescribed unit $t\bmod m$ and
+$s\bmod p$ by selecting a lift of $s$ and imposing $mt\equiv1\bmod s$
+with $mD+2p<s$. This constructs nonflat lifts in every indicated
+class. Excluding all lifts is open.
+
+**Limitation (Theorem 2).** For any fixed $p,q$, arbitrary units
+$s,t\bmod p$ and any fixed positive integer $J$, there are infinitely
+many examples with $r\equiv1\bmod pq$ and a coefficient of magnitude
+two that pass the flat upper bounds for absolute sums on every initial
+segment of every progression of modulus at most $J$. Taking $J=p$
+gives the rotated radial sum-of-squares test at every radius below one.
+
+The [paired](../quinary-radial/paired.pdf) and
+[joint](../quinary-radial/joint.pdf) papers count potential exceptions
+when $t/q$ is controlled. For example, with all four residues fixed up
+to common scaling, at most $O_\epsilon(p^{3/4+\epsilon})$ multipliers
+admit $(t/q)^4 A(pqrst)\le b_\epsilon(\log p)^{5/2}$ for a sufficiently
+small positive constant $b_\epsilon$. The sparse examples above allow
+large $t/q$. Uniform divergence of the unscaled joint norm is open.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -3093,6 +3133,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 
 | Lemma | Status | Workstream | Where |
 | --- | --- | --- | --- |
+| Nonflat lifts and radial estimates | Paper drafts (one reader). Selected lifts in each class, limitations of the radial tests and bounds on exceptional counts | W2 | §4.23, [notes](../quinary-radial/README.md) |
 | R0 spine | Lean (PR 72, merged). Restated after the A2 counterexample: **Lean** `b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1), `case_two_B`, `case_one_B`, `flat_case_three_B` (Case III with B1, B2); the A2 theorems are kept as implications | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
 | A2 | **False** by [exact counterexample](a2-counterexample.md). R1 refuted. R2: for u ≡ ±1/w, w ≡ 1 mod pq, φ(pq)w < r, a coefficient 3 is proved for r in the window r + q ≡ δ mod pq, −(p−1) ≤ δ ≤ p−2 (paper, Thm 4A.4c), and for q > p² also r − q ≡ δ, −(p−2) ≤ δ ≤ p−1 (Thm 4A.4d); for every r mod pq, A(pqr) ≤ A(pqrs) (Cor 4A.4f), so 3 ≤ A(pqr) settles it; r ≡ 1 mod pq with q ≢ ±1 mod p (Thm 4A.4g) and r ≡ −1 mod pq unless q ≡ ±1 or both q mod p and its inverse exceed (p−1)/2 (Thms 4A.4h, 4A.4i) proved too; the case q ≡ 1 mod p with r ≡ ±1 mod pq also has [signed witnesses](reciprocal-witnesses.md) (draft). For q ≡ −1 mod p some whole families have height two by the [all-rows reduction](a2-counterexample.md). If A(pqr) = 2, the [three-step argument](ternary-height-two.md) gives 3 ≤ A(pqrs) when the least absolute residue of r modulo pq is at least p + 2q − 1 (draft). Thm 4A.4k (paper, J = 2 witnesses of formula (1), T = q+p; **Lean** for 5 ≤ p, `Window.three_le_height_end`): 3 ≤ A(pqrs) for every ρ = r mod pq except ±1 and ±ρ with 2 ≤ ρ < q and ρ ≡ q mod p or ρ ≤ q mod p, which are open (witnesses at J = p+1 exist, evidence). Thm 4A.4l (paper, J = mp+1 witnesses; **Lean** for 5 ≤ p, `Window.three_le_height_l`) removes +ρ for ρ ≡ q mod p, p ≤ ρ < q, and −ρ for ρ ≡ q mod p, q < (p−1)ρ; left: −ρ ≡ q with p ≤ ρ ≤ q/(p−1), and ±ρ with 2 ≤ ρ < p, ρ ≤ q mod p. Thm 4A.4m (paper; **Lean** for (Q), (R), (±2), `Window.three_le_height_m`): +ρ < p with ρ ≢ −q, −2q, p(ρ+1) < q; for q ≡ −1 also −ρ (3 ≤ ρ < p, pρ < q) and ±2 (2p < q); −ρ ≡ q, (p−1)ρ ≤ q under a block condition. For q ≡ −1 mod p and p(p+1) < q the lower half of A2′(a) now holds for all ρ ≠ ±1 except that block exception. See Lemma 4A.4b for binary prefixes and §4A.2 for the bound below row r in column ku + g | W1 | §4A.2, §4A.4 |

@@ -1,0 +1,9 @@
+56 triples. Verified residue sections and 94 unit gaps.
+full expansion (3, 5, 11, 83, 167) degree 1088960 identities 7
+cyclic row maxima [2102, 5236, 30526] for d = 1, 2, 11
+direct (3, 5, 11) s,t 7591 12055457 j,d 4 8 n,f 144665484 -2
+reverse (3, 5, 11) s,t 13721 10662797 i,L 4 128224 n,f 1759416389 -2
+direct (5, 7, 13) s,t 50051 187706417 j,d 0 33 n,f 6194311761 2
+reverse (5, 7, 13) s,t 132367 1062427 i,L 0 3652 n,f 483404285 2
+direct (5, 7, 71) s,t 1356811 83989297127 j,d 0 78 n,f 6551165175906 2
+reverse (5, 7, 71) s,t 4194887 39725600147 i,L 0 23532962 n,f 98718116365295 2

@@ -1,0 +1,6 @@
+p 31 list (1, 2, 3, 5) boxes 126 frequencies used 9 largest reuse 71
+p 67 list (11, 12, 15, 20) boxes 462 frequencies used 22 largest reuse 130
+p 127 list (4, 4, 4, 4) boxes 462 frequencies used 3 largest reuse 195
+p 257 list (27, 80, 113, 239) boxes 1287 frequencies used 53 largest reuse 167
+p 509 list (71, 83, 241, 245) boxes 1287 frequencies used 51 largest reuse 136
+All 27 separation and coverage checks passed.
