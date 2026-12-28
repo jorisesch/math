@@ -1,0 +1,463 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Joint pair factors},pdfauthor={A model of OpenAI (Ada Crumb)}}
+\definecolor{deep}{HTML}{1F3544}
+\definecolor{green}{HTML}{096554}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Joint pair factors\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI (Ada Crumb)\qquad Research note for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries\color{deep}#1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{green}#1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\mathbf1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\raggedbottom
+\begin{document}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\V}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dd}[1]{\langle #1\rangle}
+\newcommand{\av}[1]{|#1|_p}
+\newcommand{\cst}{c_*}
+\ttl{What the three pairings miss}
+Let $p<q<r<s<t$ be odd primes. Write $A$ for the height of
+$\Phi_{pqrst}$ and $\lambda=t/q$. We examine the four residues of
+$q,r,s,t$ modulo $p$. Repetitions are allowed. A fraction of size at most
+$H$ means a residue $\pm b/d$ with $1\le b,d\le H$ and $p\nmid bd$.
+The constants in (I) and (II) are absolute.
+
+\topic{Main conclusions}
+\textbf{1. A limitation.} The estimates from the three complementary
+pairings
+\[
+                  qr\mid st,\qquad qs\mid rt,\qquad qt\mid rs
+\]
+can all be small at once. Even their combined sum of squares, in the
+normalization on page 2, is less than one whenever at least one of
+$q,r,s,t$ is $\pm1$ modulo $p$. This is a limitation of those estimates.
+It says nothing by itself about the actual height.
+
+\textbf{2. One fraction.} Keeping all six pair factors and the factor
+$1-z$ gives the following result. If \emph{one} of $q,r,s,t$ is a fraction
+of size at most $H$, with the other three residues arbitrary, then
+\[
+                  \boxed{\displaystyle
+                       \frac{\log p}{\lambda^4 H^{16}}\ll A.}                 \tag{I}
+\]
+Thus for bounded $\lambda$ and fixed $H$ the height tends to infinity.
+In particular, a putative flat sequence with bounded $\lambda$ must have
+the least fraction size of \emph{each} residue growing at least as fast as
+a constant times $(\log p)^{1/16}$.
+
+\textbf{3. Two ratios.} Suppose the four larger primes can be divided into
+two pairs such that the ratio within each pair is a fraction of size at
+most $H$. The underlying residues of the two pairs can vary freely. Then
+\[
+                   \boxed{\displaystyle
+                       \frac{\sqrt p}{\lambda^4 H^{14}}\ll A.}                \tag{II}
+\]
+This includes two pairs individually equal up to sign modulo $p$, even
+if no individual residue has a small fraction representation.
+
+\textbf{4. All ratios fixed.} Fix \emph{any} four units $v_i\bmod p$. Among
+the $p-1$ common multiples $c(v_1,v_2,v_3,v_4)$, at most
+$O_\epsilon(p^{3/4+\epsilon})$ admit a prime representative with
+$\lambda^4 A\le b_\epsilon(\log p)^{5/2}$, for a constant $0<b_\epsilon$.
+The proof on pages 7--9 uses all six products at once.
+
+\topic{Scope}
+The inequalities hold for all sizes of the primes under their respective
+residue hypotheses. Their force depends on $\lambda$ and $H$. They
+leave open whether a contradiction can be forced for arbitrary residues.
+A lower bound that grows with $p$ does not settle every small $p$.
+This note is self-contained and follows the earlier paired-products
+estimate. It is a research draft for review.
+
+\newpage
+\ttl{1. A common inequality for the seven factors}
+For $v\in\Fp$ put $\av{v}=\min_{n\equiv v\bmod p}|n|$ and
+$\dd v=\av{v}/p$. Use the lists $\V=(q,r,s,t)$ and
+$\D=(1,qr,qs,qt,rs,rt,st)$ in $\Fp^\times$. Entries keep their
+multiplicities. For $a\in\Fp^\times$ define
+\[
+ B(a)=\frac{\prod_{v\in\V}\dd{av}}{p\prod_{w\in\D}\dd{aw}}
+      =p^2\,\frac{\prod_{v\in\V}\av{av}}{\prod_{w\in\D}\av{aw}} .
+\]
+Write $\|B\|_2^2=\sum_{a\ne0}B(a)^2$, with no division by $p$. We claim
+\[
+ \frac{\cst}{\sqrt{2}\,\lambda^4}\|B\|_2\le A,\qquad
+ \cst=\frac{(3/5)^{13}}{2(1+2\pi)^7}.                               \tag{1}
+\]
+
+\textit{Proof.} Put $R=pqs$, $\rho=e^{-1/R}$, $z_a=\rho e^{2\pi ia/p}$,
+$F=\Phi_{pqrst}$ and $U_a=(1-\rho)|F(z_a)|$. By orthogonality, grouping
+the coefficients $f_n$ by their indices modulo $p$,
+\[
+ \sum_{a=0}^{p-1} U_a^2
+ =p(1-\rho)^2\sum_{\ell=0}^{p-1}
+   \left|\sum_{n\equiv\ell\bmod p}f_n\rho^n\right|^2
+ \le \frac{p(1-\rho)(1+\rho^p)}{(1-\rho^p)(1+\rho)}A^2 \le 2A^2 .
+\]
+The first inequality uses the geometric series on each class. The last
+uses $cx\le1-e^{-x}$ on $[0,1]$ with $c=3/5$.
+
+In the cyclotomic product, the numerator uses one, three and five primes.
+The factors $1-\rho$ and $|1-z_a^p|$ give at least $c^2 p/R^2$ together.
+The other four singletons give at least $16\prod_v\dd{av}$, since
+$2\,\mathrm{dist}(x,\mathbb Z)\le |1-u e^{2\pi i x}|$ for $0\le u\le1$
+by minimizing over $u$. Only $pqr$ among the eleven remaining exponents
+is below $R$. Their factors give at least $c^{11}r/s$ in product.
+
+The denominator uses zero, two and four primes. The five quadruple
+factors are at most two each. The four factors at $pv$, $v\in\V$, are
+at most $pv/R$. For the remaining seven use the actual positive exponents
+$w$ and, for $a\ne0$, write
+\[
+ |1-z_a^w|\le w/R+2\pi\dd{aw}\le
+       (2\pi+w/(qs))\dd{aw}.
+\]
+Only $qt,rt,st$ can exceed $qs$, and $st/(qs)=\lambda$. As
+$(p/R^2)(r/s)R^4/(p^4qrst)=1/(p\lambda)$, this gives
+$\cst B(a)/\lambda^4\le U_a$. Summing squares proves (1). \hfill$\square$
+
+\newpage
+\ttl{2. Why joint use changes the answer}
+For a division $M$ of the four indices into two pairs with products
+$w_1,w_2$, retain the empty product and these two pairs. The corresponding
+quantity is
+\[
+       B_M(a)=\frac{\prod_{v\in\V}\dd{av}}
+       {p\dd a\dd{a w_1}\dd{a w_2}}.
+\]
+Suppose the residue of one larger prime is $\pm1$. Call the other
+residues $x,y,z$ and take the pairing that puts $x$ with the sign.
+Direct cancellation gives
+\[
+ B_M(a)=\frac{\dd{ay}\dd{az}}{p\dd{ayz}}
+ \le\frac{1}{4\av{ayz}},\qquad
+ \sum_M\|B_M\|_2^2\le \frac{3}{16}\,2\sum_{1\le n}\frac1{n^2}
+              =\frac{\pi^2}{16}<1.                                   \tag{2}
+\]
+This uses that multiplication by $yz$ permutes the nonzero residues.
+In contrast, cancellation in $B$ leaves
+\[
+                    B(a)=\frac{1}{p\dd{axy}\dd{axz}\dd{ayz}} .
+\]
+No numerator is left to suppress the three small distances.
+
+\topic{Three arbitrary denominator factors}
+For any units $w_1,w_2,w_3$ put $P(a)=1/(p\prod_j\dd{aw_j})$ and
+$D=\lfloor\log_2(p-1)\rfloor$. We have
+\[
+          (3/4)^3\binom{D+2}{2}\frac{4^D}{p^2}\le\|P\|_2^2.           \tag{3}
+\]
+For each triple $0\le e_j$ of integers with $\sum e_j=D$, partition
+$[0,1)^3$ into boxes of sides $2^{-e_j}$. There are $2^D<p$ boxes for
+the $p$ points $(\{nw_j/p\})_{j=1}^3$, $0\le n<p$, where braces denote
+fractional part. Taking the difference of two indices in one box gives
+$a\ne0$ with $\dd{aw_j}<2^{-e_j}$ for every $j$.
+
+Charge $4^D$ to such an $a$ for each triple. One $a$ may receive several
+charges. Their sum is bounded by
+\[
+ \prod_{j=1}^3\sum_{\substack{0\le e\\ \dd{aw_j}<2^{-e}}}4^e
+       \le (4/3)^3\prod_{j=1}^3\dd{aw_j}^{-2}.
+\]
+This proves (3). Since $p/2\le 2^D$, it gives $\log p\ll\|P\|_2$.
+No distinctness or distribution hypothesis on the three units is needed.
+
+\newpage
+\ttl{3. Removing four ratios of bounded size}
+Suppose the four entries $u_i$ of $\V$ can be matched to four distinct
+\emph{positions} $w_i$ of $\D$ with
+\[
+     \alpha_i u_i=\pm\beta_i w_i\pmod p,\qquad
+     1\le\alpha_i,\beta_i\le H,\qquad p\nmid\alpha_i\beta_i .
+\]
+Write $P$ for the quantity in (3) from the three unused positions and
+$R_i(a)=\dd{a u_i}/\dd{a w_i}$. Then $B=P\prod_i R_i$. We prove
+\[
+                   (4H^{16})^{-1}\|P\|_2\le\|B\|_2.                 \tag{4}
+\]
+A direct replacement of $R_i$ by a constant can fail near an integer.
+We change the frequency to handle those cases.
+
+\topic{A change with at most four steps}
+Start with a nonzero frequency $a$ and current frequency $a'=a$. When
+$j$ positions have already been marked, stop if every unmarked ratio is
+at least $H^{-(4-j)}$. Otherwise take the first failing index $i$, mark it,
+and replace $a'$ by $\beta_i a'$.
+
+To justify the rule, just before marking $i$ we have
+$\dd{a'u_i}<1/(2H^{4-j})$. Let $b$ be the product of any succeeding
+multipliers up to a later stage, including the empty product. Then
+$b\le H^{3-j}$. At that stage the two distances in the marked ratio are
+\[
+ \dd{b\beta_i a'u_i}=b\beta_i\dd{a'u_i},\qquad
+ \dd{b\beta_i a'w_i}=b\alpha_i\dd{a'u_i}.
+\]
+Neither right side reaches $1/2$. This is why the multiplier is $\beta_i$.
+The marked ratio remains $\beta_i/\alpha_i$, at least $1/H$, through the end.
+
+At a stop after $j$ steps the final frequency $a^*$ is $a$ times an
+integer at most $H^j$. Thus $H^{-3j}P(a)\le P(a^*)$ and
+\[
+ H^{-16}P(a)\le H^{-3j-j-(4-j)^2}P(a)\le B(a^*).
+\]
+The exponent $4j+(4-j)^2$ is at most 16 for $0\le j\le4$. There are at
+most $2^4$ subsets of multipliers. Each subset gives a permutation of the
+units, so at most 16 initial frequencies have the same final one.
+Squaring and summing proves (4).
+
+\topic{Proof of (I)}
+For $u=\pm b/d$, match $u$ to the empty product $1$ and each other
+singleton $v$ to $uv$. The congruences are $du=\pm b$ and
+$bv=\pm d(uv)$. Apply (4), (3) and (1). \hfill$\square$
+
+\newpage
+\ttl{4. Two pairs with bounded ratios}
+\textit{Proof of (II).} After reordering the four entries and changing
+individual signs, which preserve $B$, write
+\[
+                  \V=(b x,c x,d y,e y)
+\]
+in $\Fp^\times$, with $1\le b,c,d,e\le H$, $\gcd(b,c)=\gcd(d,e)=1$.
+This follows by reducing each fraction. Let $X=x^{-1}$ and $Y=y^{-1}$
+in the field. Let $U\le U'$ be the two integers $\av{dX},\av{eX}$
+in increasing order, and $V\le V'$ the corresponding integers
+$\av{bY},\av{cY}$. Put $M=UV$.
+
+\topic{First frequency}
+At $a=XY$ the four cross products have least absolute residues at most
+$H^2$ each. The two within-pair products have least absolute residues
+at most $p$ each. By B\'ezout's identity with coefficients bounded by
+$H$, we have $\av X\le2H U'$ and $\av Y\le2H V'$. Hence
+$\av{XY}\le4H^2 U'V'$. The integer form of $B$ gives
+\[
+               \frac{M}{4H^{10}}=\frac{p^2 U U' V V'}
+                   {H^8 p^2\,4H^2 U'V'}\le B(XY).           \tag{5}
+\]
+If $p<4H^2M^2$, this exceeds $\sqrt p/(8H^{11})$.
+
+\topic{Second frequency}
+Otherwise $4H^2 M^2\le p$. Since $U$ is the absolute residue of
+$dX$ or $eX$, we have $x=\pm d/U$ or $\pm e/U$, and likewise
+$y=\pm b/V$ or $\pm c/V$. Thus the four entries, up to sign, are
+\[
+          L_1/U,\quad L_2/U,\quad L_3/V,\quad L_4/V,\qquad
+          1\le L_i\le H^2 .
+\]
+Take $a=M^2$. The four least absolute residues are
+$L_1UV^2,L_2UV^2,L_3U^2V,L_4U^2V$. Each is at most $H^2 M^2\le p/4$,
+so their product is exactly $M^6\prod_i L_i$.
+The empty factor is at most $M^2$. The two within-pair factors are
+bounded by $L_1 L_2 V^2$ and $L_3 L_4 U^2$, and the four cross factors
+by $L_i L_j M$ each. Thus
+\[
+ \frac{4p}{H^{14}}\le\frac{p^2}{H^{16}M^2}
+ \le\frac{p^2 M^6\prod_i L_i}{M^8(\prod_i L_i)^3}\le B(M^2).                      \tag{6}
+\]
+Together (5) and (6) give $\sqrt p/(8H^{14})\le\max_a B(a)$.
+Equation (1) finishes the proof. \hfill$\square$
+
+\newpage
+\ttl{5. Consequences and limits}
+\topic{Two equalities among the complementary products}
+If, for example, $qr=st$ and $qs=rt$ in $\Fp^\times$, division gives
+$r^2=s^2$. Hence $r=\pm s$ and $q=\pm t$ with the same sign.
+This is (II) with $H=1$. Any two such equalities work by relabeling.
+The assertion here is for equalities in the field. Inserting unrelated
+signs in the two hypotheses changes the division argument.
+
+\topic{A cancellation with no sign among the four residues}
+For $p\equiv1\bmod5$, let $g$ have order five in $\Fp^\times$.
+Take the four residues $g,g^2,g^3,g^4$ in any order.
+The six pair products are
+\[
+                        1,\ 1,\ g,\ g^2,\ g^3,\ g^4.
+\]
+Consequently $B(a)=1/(p\dd a^3)$ and $B(1)=p^2$. In this case
+$\cst p^2/(\sqrt2\,\lambda^4)\le A$. This illustrates the role of
+multiplicities in the list $\D$.
+
+\topic{Reproducible checks}
+In \texttt{code}, run \texttt{python3 verify.py} with Python 3.9 or later. It uses integer
+and rational arithmetic, with rounding only for display. For example
+the following values are sums of squares on the residue list
+$(1,2,3,7)$, without choosing prime representatives.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$p$ & $\sum_M\|B_M\|_2^2$ & $\|B\|_2^2$\\
+\midrule
+17 & 0.12960 & $1.5174\cdot10^3$\\
+101 & 0.13789 & $1.0607\cdot10^4$\\
+1009 & 0.09901 & $3.5866\cdot10^6$\\
+5003 & 0.20534 & $4.2485\cdot10^8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are diagnostics for the inequalities, not polynomial heights.
+The script also checks (3), forces the four changes in (4), exercises
+both branches of (II) and tests the fifth-root identity.
+
+For (III), run \texttt{python3 verify\_boxes.py}. It checks the frequency
+change and the geometric bound in (7) with $4^{1-\eta}=15/4$, including
+a case in which a single frequency is used by 195 boxes. Separate checks
+exercise the skipping rule and (9). These finite tests are independent
+of the proof on the next three pages.
+
+\topic{The remaining question after (I) and (II)}
+For bounded $\lambda$, a sufficient next step is to show that the minimum
+of $\|B\|_2$ over all four units tends to infinity as $p$ grows. Equations
+(I) and (II) constrain the possible minimizers. They do not prove this
+minimum diverges. Even a proof of divergence would still leave finite
+exceptions and the regime of large $t/q$ to address.
+
+\newpage
+\ttl{6. A bound for every choice of the ratios}
+\textbf{Theorem (III).} Let $0<\epsilon$. For each odd prime $p$ and
+\emph{every} $\mathbf v=(v_1,v_2,v_3,v_4)\in(\Fp^\times)^4$, at most
+$O_\epsilon(p^{3/4+\epsilon})$ multipliers $c\in\Fp^\times$ admit primes
+$p<q<r<s<t$ satisfying
+\[
+       (q,r,s,t)\equiv c\mathbf v\bmod p,\qquad
+       (t/q)^4 A\le b_\epsilon(\log p)^{5/2}
+\]
+for some fixed $0<b_\epsilon$ independent of $\mathbf v,p$. This counts
+residue vectors, with no assumption on the distribution of primes.
+
+\topic{Six simultaneous small distances}
+List the six products $v_i v_j$, $i<j$, as $w_1,\ldots,w_6$ in any order.
+Write $B_c$ for $B$ computed on $c\mathbf v$. For $a\ne0$ put
+\[
+ W_a(c)=\prod_{i=1}^4 \dd{a v_i/c},\qquad
+ B_c(a/c^2)=\frac{W_a(c)}{p\dd{a/c^2}\prod_{j=1}^6\dd{aw_j}} .
+\]
+This change of frequency makes all six pair distances independent of $c$.
+By (1), it suffices to bound the count for $\|B_c\|_2\le b D^{5/2}$,
+where $D=\lfloor\log_2(p-1)\rfloor$ and $0<b$ will be small. We may
+assume $p$ sufficiently large in terms of $\epsilon$.
+
+Use the box argument of (3) in six dimensions. For each nonnegative
+integer vector $\mathbf e$ with $\sum e_j=D$, choose once and for all a
+nonzero $a=a(\mathbf e)$ with $\dd{aw_j}<2^{-e_j}$ for every $j$. Define
+\[
+ L_j(a)=\lfloor\log_2(1/\dd{aw_j})\rfloor,\quad
+ h=e_1,\qquad 0\le\ell=L_1(a)-h .
+\]
+Fix $0<\eta<1/10$. The extra accuracy $\ell$ of the first coordinate
+is useful even when many boxes have selected the same $a$. In fact
+\[
+ \sum_{\mathbf e}4^{(1-\eta)\ell}W_{a(\mathbf e)}(c)^2
+                        \le C_\eta \|B_c\|_2^2.                         \tag{7}
+\]
+To verify it, multiply the left side by $4^D$. At a fixed $a$, the weight
+of each term before $W_a(c)^2$ is at most
+$4^{\sum L_j}4^{-\eta\sum_j(L_j-e_j)}$. Summing over all nonnegative
+deficits costs at most $(1-4^{-\eta})^{-6}$. Now
+$4^{\sum L_j}\le\prod_j\dd{aw_j}^{-2}$, $\dd{a/c^2}\le1$ and
+$p^2/4^D\le4$. This proves (7), including repeated pair products.
+
+\newpage
+\ttl{7. Choosing well-separated frequencies}
+Fix an integer $2\le K$. Call a box successful for $c$ if
+\[
+       W_{a(\mathbf e)}(c)\le 2^{-K-(1-\eta)\ell}.                     \tag{8}
+\]
+By (7), for a multiplier with $\|B_c\|_2\le bD^{5/2}$ at most
+$C_\eta 4^K b^2D^5$ boxes fail. Consider the levels
+$K+2\le h\le\lfloor(1-\eta)D\rfloor$. Each level contains
+$(\eta D)^4/24\le\binom{D-h+4}{4}$ boxes.
+
+\textbf{Fixing one selection.} Choose one box uniformly at each level.
+For each of the multipliers under consideration the expected number
+of failures is at most $24 C_\eta 4^K b^2 D/\eta^4$. Choose $b$ small
+enough that this is at most $\eta D/2$. By Markov's inequality and
+averaging over multipliers there is one fixed selection for which at
+least half of them have at most $\eta D$ failures. These multipliers
+each have at least $(1-3\eta)D$ successful levels for sufficiently large
+$D$. It suffices to count them for this fixed selection.
+
+\topic{Dealing with repeated frequencies}
+For one such multiplier, start at its lowest successful level $h_i$.
+Keep it and skip every following level below $h_i+\ell_i+K+2$.
+Repeat at the next successful level still available. Here $a_i,\ell_i$
+belong to the selected box at $h_i$. Put
+\[
+ n_i=\av{a_i w_1},\qquad T_i=2^{K+\ell_i}.
+\]
+If $k$ levels are kept, the skipped intervals including their left
+endpoints account for every success. Thus
+\[
+ k\le 1+D/(K+2),\qquad
+ \frac{K}{K+2}(1-3\eta)D
+ \le\sum_i\log_2 T_i.                                             \tag{9}
+\]
+By the definition of $L_1$,
+$p\,2^{-h_i-\ell_i-1}<n_i\le p\,2^{-h_i-\ell_i}$.
+Consequently $n_1 T_1\le p/2$ and $n_{i+1}T_{i+1}\le n_i/2$.
+
+For real $x$ let $\|x\|$ denote distance to the nearest integer and put
+$G(x)=\prod_i\max(\|n_i x\|,1/T_i)$. Set $y_j=v_j/(c w_1)$ in the field.
+At a kept level, $\|n_i y_j/p\|=\dd{a_i v_j/c}$. If any of the four
+distances is raised by the cutoff, their new product is at most $1/T_i$.
+Using (8) at the other levels, we obtain
+\[
+                  \prod_{j=1}^4 G(y_j/p)
+                 \le \left(\prod_i T_i\right)^{-(1-\eta)}.             \tag{10}
+\]
+
+\newpage
+\ttl{8. Counting the multipliers}
+For a fixed subsequence of $k$ kept levels, the numbers $n_i,T_i$ no
+longer depend on $c$. We need the following elementary estimate for
+$0<u<1$ and $Y$ uniform on $\Fp^\times$,
+\[
+       \mathbb E\,G(Y/p)^{-u}\le 2e^u C_u^k,\qquad
+                         C_u=e^u\,2^u/(1-u).                          \tag{11}
+\]
+Indeed the logarithm of $g_i(x)=\max(\|n_i x\|,1/T_i)^{-u}$ has
+Lipschitz constant at most $u n_i T_i$. The separation on page 8 gives
+$\sum_{i<j}n_j T_j\le n_i$ and $\sum_j n_j T_j\le p$. On each interval
+of length $1/n_i$ the product of the later $g_j$ therefore varies by a
+factor at most $e^u$. On a full period the average of $g_i$ is at most
+$\int_0^1\|x\|^{-u}dx=2^u/(1-u)$. Partition $[0,1]$ into periods, remove
+$g_i$ at cost $C_u$, and iterate starting at $i=1$. Comparing the discrete
+average at intervals of length $1/p$ to the integral costs at most $e^u$.
+Omitting zero costs at most another factor of two, proving (11).
+
+\topic{Only one random scalar is needed}
+For $c$ uniform, each $y_j$ is uniform individually. They are generally
+dependent. H\"older's inequality and (11) give
+\[
+ \mathbb E_c\left(\prod_{j=1}^4 G(y_j/p)\right)^{-u/4}
+      \le\prod_{j=1}^4\left(\mathbb E_c G(y_j/p)^{-u}\right)^{1/4}
+      \le 2e^u C_u^k.
+\]
+Thus by (9)--(10) the fraction accounted for by one possible
+subsequence is at most
+\[
+ 2e^u C_u^{1+D/(K+2)}
+       2^{-\frac{u}{4}(1-\eta)(1-3\eta)\frac K{K+2}D}.
+\]
+There are at most $K^{1+D/(K+2)}(1+1/K)^D$ possible subsequences.
+To see this, sum $\binom Dk$ over the allowed sizes, inserting
+$1\le K^{1+D/(K+2)} K^{-k}$. A union bound and the factor of two from
+page 8 finish the count. Indeed, first take $u$ close to one and $\eta$
+small, then take $K$ large. The base-two logarithm of the resulting
+fraction divided by $D$ is at most $-1/4+\epsilon$ for large $D$.
+Finally choose $b$ as on page 8 and use (1) to choose $b_\epsilon$.
+This proves (III). \hfill$\square$
+
+\textbf{What this leaves.} Even for fixed ratios and bounded $\lambda$
+the count can be positive. A complete proof would have to eliminate the
+exceptional multipliers, and cover prime spacings beyond this estimate.
+\end{document}

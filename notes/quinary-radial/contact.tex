@@ -1,0 +1,305 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two contributions and sparse rows},pdfauthor={A model of OpenAI}}
+\definecolor{deep}{HTML}{1F3544}
+\definecolor{green}{HTML}{096554}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Two contributions and sparse rows\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI\qquad Research note for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries\color{deep}#1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{green}#1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\mathbf1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\raggedbottom
+\begin{document}
+\newcommand{\cf}[1]{[X^{#1}]}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\res}[2]{[#1]_{#2}}
+\ttl{Two contributions and sparse rows}
+Let $p<q<r<s<t$ be odd primes. Write $m=pqr$, $D=\varphi(m)$,
+$E=m-D$, $M=ms$ and $F=\Phi_{Mt}=\sum f_n X^n$. A polynomial is flat if every
+coefficient has absolute value at most one. We ask what a residue test
+modulo $p$ can tell us about flatness.
+
+\topic{1. A result for every starting triple}
+\textbf{Theorem 1.} Let $c$ be any nonzero residue modulo $p$.
+If $r<p+q$ then $f_r=-2$. Otherwise $p+q<r$, and both statements below
+hold. Write $A=\Phi_m$, $H=(1-X^m)/A$ and $h_j=\cf j H$ on $0\le j<m$,
+extending $h$ periodically.
+\begin{enumerate}
+\item One can choose a unit $d$ modulo $m$, $1\le d\le E$, and
+$0\le j\le2p+1$ such that for every prime $s$ with $dD<s$,
+\[
+ d\equiv c^{-1}\pmod p,\qquad
+ dt\equiv1\pmod{ms}\quad\Longrightarrow\quad
+ 2\le |f_{(j+d)t}|=|h_j+h_{j+d}|.
+\]
+This excludes a full class of primes $t\equiv c\bmod p$ for that $s$.
+Any lift $d+bm$ with $0\le b$ and $(d+bm)D<s$ works as well,
+using the lifted index and congruence.
+\item Fix \emph{any} unit $T$ modulo $m$. There are $0\le i<m$ and a
+unit $\ell$ modulo $m$ with $-\ell^{-1}\equiv c\bmod p$. Take primes
+$s,t$ with $mD+2p<s$ and
+\[
+ s\equiv-\ell^{-1}\pmod m,\qquad t\equiv T\pmod m,\qquad
+ mt\equiv1\pmod s .
+\]
+Then $2\le |f_{is+mt}|=|h_i+h_{i+\ell}|$.
+\end{enumerate}
+The classes in both parts contain infinitely many primes by Dirichlet's
+theorem, using the Chinese remainder theorem in the second part. The
+construction allows the full residue modulo $m$ on one side to be fixed
+and any residue modulo $p$ on the other. It does not cover all lifts of
+these residues.
+
+\topic{2. Why a different test is needed}
+For every $p,q$, Theorem 2 gives non-flat examples with arbitrary prescribed
+nonzero residues of $s,t$ modulo $p$ that satisfy the flat upper bounds
+for radial evaluations at \emph{every} radius and angle. The assertion
+includes the sum of squares on a rotated set of $p$ equally spaced points.
+The two-term coefficient in Theorem 1 still detects them.
+
+\newpage
+\ttl{Every section contains both signs}
+\textbf{Lemma 1.} For every residue $a$ modulo $p$, the list
+$(h_j:0\le j<m,\ j\equiv a\bmod p)$ contains a positive and a negative
+entry. No lower bound on $r$ beyond $q<r$ is needed.
+
+\textit{Proof.} The sum of the entries in each section is zero, since
+$1-X^p$ divides $H$. To show that the section is nonzero, write
+\[
+ (1-X^p)H=(1-X^{qr})U,\qquad
+ U=(1-X)\sum_{0\le k,b<p}X^{kr+bq}.
+\]
+In section $a$ of $U$ there are $p$ positive and $p$ negative terms
+before cancellation. For the positive terms $kr+bq\equiv a\bmod p$,
+as $k$ runs through its range, $b$ does too. The same holds for the
+negative terms $kr+bq+1\equiv a\bmod p$. The sum of positive exponents
+minus the sum of negative exponents is therefore $-p$. They cannot
+all cancel, and some positive term remains.
+
+The numbers $kr+bq$ are distinct modulo $qr$. Indeed reducing first
+modulo $q$ and then modulo $r$ recovers $k,b$. A surviving positive
+term thus cannot be canceled by a translated positive term of $U$
+in $U-X^{qr}U$. This proves the section of $(1-X^p)H$ is nonzero, and
+therefore the section of $H$ is nonzero. Its zero sum proves the lemma.
+\hfill$\square$
+
+\topic{A unit gap in any prescribed residue}
+\textbf{Lemma 2.} Suppose $p+q<r$. For each nonzero $u\bmod p$ there
+are $0\le j\le 2p+1$ and $1\le d$ with $j+d\le E$ and
+\[
+          (d,m)=1,\quad d\equiv u\bmod p,\quad j<d,\quad 0<h_j h_{j+d}.
+\]
+\textit{Proof.} Below $r$, $H$ agrees with
+$P=\Phi_{pq}$ by the identity $H=P(X)(1-X^{qr})\sum_{k=0}^{p-1}X^{kr}$.
+If $q\ne2p-1$, indices $0,p,2p$ have coefficient $+1$. If $q=2p-1$,
+indices $1,p+1,2p+1$ have coefficient $-1$. Indeed, below $pq$ the
+coefficient at $n$ is the indicator of representability of $n$ by
+$p,q$ minus that of $n-1$, by the binary product formula.
+
+Call the three indices $j_0,j_0+p,j_0+2p$. Lemma 1 supplies $b\le E$ of
+the same sign with $b\equiv j_0+u\bmod p$. Put $B=b-j_0$. Then $j_0<B$,
+since $h_0=1$ and $h_2=0$. Choose the first $j$ with $d=b-j$ a unit.
+At most one index is forbidden by each of $q,r$ and none by $p$.
+If $j<d$ we are done. Otherwise there are two possibilities.
+
+At the second choice $B\le 2p+j_0$ and $q$ or $r$ divides $B$, so $B=q$.
+For $j_0=1$ this gives $b=2p$ with $h_b=0$, impossible. For $j_0=0$
+take $j=0$, $d=q+p$. This is a unit and $h_{q+p}=1$ since $q+p<r$,
+$q<2p$ and $q+p-1$ is not representable.
+
+At the third choice $B\le4p+1$ and $B,B-p$ are divisible by $q,r$ in
+some order. Since $4p+1<2r$, the multiple of $r$ equals $r$.
+If $B-p=r$ then $2p+q<B\le4p+1$ forces $q<2p$. Thus $B=p+r$ is even and $2q<B<4q$, impossible.
+Thus $B=r=p+2q$, as $B-p$ is an even multiple of $q$ below $4q$.
+Take $j=j_0$, $d=r+p$, a unit. At $j+d$ the copy $X^rP$ has the
+desired sign, and $P$ cannot oppose it since $r+p=2p+2q$ is
+representable (beyond degree $\deg P$ its coefficients vanish).
+No other copy reaches this index. \hfill$\square$
+
+\newpage
+\ttl{A coefficient with exactly two possible terms}
+\textbf{Lemma 3.} Suppose $dt=Ls+1$ for positive integers $d,L$ with
+$dD<s$. If $0\le i,j$, $dD+\lfloor is/t\rfloor<s$ and $j<d$ then
+\[
+ \boxed{\displaystyle f_{is+(j+d)t}=h_i h_{j+d}+h_{i+L} h_j .}       \tag{1}
+\]
+This is a translated version of the minimal-relation calculation in
+\S4B.1 of the coordinated proof. It allows both starting indices to
+vary, even if the original two terms vanish.
+
+\textit{Proof.} Prime adjunction gives
+\[
+ F=\frac{A(X)A(X^{st})}{A(X^s)A(X^t)},\qquad
+ 1/A=\sum_{0\le v}h_vX^v .
+\]
+Write $N=is+(j+d)t$. Put $v=\lfloor is/t\rfloor$. Since
+$\lfloor N/t\rfloor=v+j+d<v+2d\le v+dD<s$, we have $N<st$. Below $st$
+the contributing triples have
+\[
+           b+xs+yt=N,\qquad 0\le b\le D,\quad 0\le x,y.
+\]
+Multiplication by $d$ modulo $s$ gives $db\equiv j+d-y\bmod s$.
+The right side is between $-v$ and $j+d<2d<s$, since
+$y\le\lfloor N/t\rfloor$. Also $0\le db\le dD<s-v$. Consequently
+the congruence is an equality. Only $b=0,1$ are possible. They give
+$(x,y)=(i,j+d)$ and $(i+L,j)$ respectively. The constant and linear
+coefficients of $A$ are both one. This proves (1). \hfill$\square$
+
+\topic{Proof of Theorem 1}
+If $r<p+q$, through degree $r$ the five-prime product agrees with
+$(1-X^p)(1-X^q)(1-X^r)/(1-X)$, giving $f_r=-2$. Equality $r=p+q$
+is impossible by parity. In the other case apply Lemma 2.
+
+For part 1 take $u=c^{-1}$. Then $L=(dt-1)/s$ is a multiple of $m$.
+Use $i=0$ in (1) and $h_L=h_0=1$. Adding $bm$ to $d$ preserves the
+required signs, and each allowed $d$ is a unit modulo $ms$.
+
+For part 2 take $u=-c^{-1}$ and name the output of Lemma 2 $(i,\ell)$.
+Set $d=m$, $j=0$, $L=(mt-1)/s$. Then $\lfloor is/t\rfloor\le2p$ since $i\le2p+1$ and $s<t$. Also
+$L\equiv-s^{-1}\equiv\ell\bmod m$. Equation (1) gives the assertion.
+In both cases the two nonzero integers have the same sign. \hfill$\square$
+
+\textbf{Example.} At $(5,7,13,50051,187706417)$ one can take
+$j=0,d=33$. The coefficient at $6194311761$ is $2$.
+
+\newpage
+\ttl{A limitation of radial estimates}
+\textbf{Theorem 2.} Fix any odd primes $p<q$, any nonzero residues
+$\sigma,\tau\bmod p$ and a positive integer $J$. There are infinitely
+many triples $q<r<s<t$ of primes with
+\[
+        r\equiv1\bmod pq,\qquad s\equiv\sigma\bmod p,\qquad
+        t\equiv\tau\bmod p
+\]
+for which some $|f_n|=2$, yet for every $1\le l\le J$, every residue
+$b\bmod l$ and every $0\le x$,
+\[
+  \sum_{\substack{0\le n\le x\\ n\equiv b\bmod l}} |f_n|
+       \ \le\ \#\{0\le n\le x:n\equiv b\bmod l\}.                       \tag{2}
+\]
+This is a simultaneous assertion for all initial segments.
+
+\topic{Consequence for the exceptional set}
+By summation by parts, (2) holds with any nonnegative decreasing
+weights on both sides. In particular, for $0\le\rho<1$ and any real
+$\theta$, put $z=\rho e^{i\theta}$. With $l=1$ this gives
+$(1-\rho)|F(z)|\le1$. For any $l\le J$ the triangle inequality on each
+residue followed by orthogonality gives
+\[
+ \sum_{a=0}^{l-1}(1-\rho)^2 |F(z e^{2\pi ia/l})|^2
+ \ \le\ l(1-\rho)^2\sum_{b=0}^{l-1}
+               \frac{\rho^{2b}}{(1-\rho^l)^2}.                         \tag{3}
+\]
+The right side is the flat coefficient bound used in the joint-pair
+argument. We can take $J=p$, or any larger bound fixed before $s,t$.
+
+Given \emph{any} four units $(v_1,v_2,v_3,v_4)$ modulo $p$, take
+$c=v_2^{-1}$ and a prime $q$ above $p$ in the class $cv_1$. Apply
+the theorem with $(\sigma,\tau)=(cv_3,cv_4)$. Thus every pattern up to
+a common multiplier has a non-flat realization passing (3). For $q$
+already fixed the theorem applies with the given $q$.
+
+\textbf{Distinction.} Passing (3) is a necessary test only. The examples
+are non-flat, and their spacing is unrestricted above. They do not
+disprove a divergence conjecture for the unscaled joint norm, or show
+that any actual flat example exists. They show that these radial upper
+bounds alone cannot settle all prime spacings.
+
+\newpage
+\ttl{Why the rows are sparse}
+Write $B=\Phi_{ms}=A(X^s)/A(X)$ and $G=(1-X^{ms})/B=A(X)H(X^s)$.
+Assume $D<s$ and $dt\equiv1\bmod M$, with $M=ms$.
+Let $\|P\|_1$ denote the sum of the absolute coefficients of $P$, and set
+\[
+ U=\|A\|_1,\quad V=\max_j|h_j|,\quad
+ C=D U V\,(U+D U^2 V)\,\|H\|_1.
+\]
+For each $0\le k$ we claim
+\[
+         \sum_{0\le y<t}|f_{kt+y}|\le (1+t/M) C d .                   \tag{4}
+\]
+Let $P_k$ be the prefix of $B$ through index $k$. From
+$F=B(X^t)G(X)/(1-X^M)$, row $k$ is read at residues $kt+y\bmod M$
+of $P_k(X^t)G(X)$ reduced modulo $X^M-1$. Each residue is used at most
+$1+t/M$ times. Substituting $X^d$ permutes these residues and gives
+$P_k(X)G(X^d)$. Reduction cannot increase the coefficient norm.
+
+Now $A(X)$ divides $A(X^d)$ because $(d,m)=1$. The quotient has degree
+$(d-1)D$, and every coefficient has magnitude at most $UV$ by expanding
+$1/A$. Also every coefficient of $B$ is bounded by $UV$. Through index
+$k$, $P_kA$ agrees with $A(X^s)$ and there are at most $D$ further
+coefficients, each bounded by $U^2V$. Hence
+\[
+ \|P_k(X)G(X^d)\|_1\le
+ \|P_k A\|_1\,\|A(X^d)/A(X)\|_1\,\|H\|_1\le C d.
+\]
+This proves (4) uniformly in $k$.
+
+\topic{Proof of Theorem 2}
+Choose $r\equiv1\bmod pq$ prime. Both $A,H$ are flat by the next page.
+Choose $d,j$ by Lemma 2 for $u=\tau^{-1}$ and take any prime $s$ in
+the prescribed class with $\max(dD,8JCd)<s$. Take a prime $t$
+above $s$ with $dt\equiv1\bmod M$. Theorem 1 gives absolute value two.
+
+Below $t$ the coefficients are copied from periodic $G$, which is flat
+since the copies of $A$ in $A(X)H(X^s)$ are disjoint. For
+$kt\le x<(k+1)t$, $1\le k$, the total absolute mass through $x$ is at
+most $(k+1)(1+t/M)Cd\le4ktCd/s<kt/(2J)$ by (4).
+Each class modulo $l\le J$ contains at least
+$kt/(2J)\le\lfloor kt/l\rfloor$ indices through $x$, proving (2).
+Dirichlet's theorem gives infinitely many choices. \hfill$\square$
+
+\newpage
+\ttl{The flat initial row and verification}
+Here is an elementary verification of the flat ternary input for the
+chosen class $r\equiv1\bmod pq$. Put $w=pq$, $g=(p-1)(q-1)$,
+$P=\Phi_{pq}$ and $B_0=p+q-1=w-g$. Then
+\[
+ A=P(X^r)/P(X),\qquad
+ H=P(X)(1-X^{qr})\sum_{j=0}^{p-1}X^{jr}.
+\]
+The partial sums $U_j=\sum_{i=0}^j\cf i P$ for $0\le j<w$ indicate
+representability by $p,q$, because a representation is unique below
+$w$. Put $U_j=0$ for $j<0$. Thus $P$ is flat, and $H$ is flat by
+disjointness, since $g<r$ and $p<q$.
+
+The coefficients of $1/P$ are periodic modulo $w$, with first period
+$C(z)={\bf1}_{[0,p-1]}(z)-{\bf1}_{[q,B_0]}(z)$.
+For $0\le n\le D=g(r-1)$ put $l=\lfloor n/r\rfloor<g$ and
+$z=\res{n}{w}$. Then
+\[
+ \cf n A=\sum_{i=0}^l (\cf i P) C(z-i),
+\]
+with $C$ read periodically. For $z<i\le l$ there is no contribution
+because $B_0<w-l$. If $z\le l$, full convolution gives the indicator
+of $z=0$. If $l<z$, the result is
+\[
+ U_l-U_{\min(l,z-p)}-U_{\min(l,z-q)}+U_{\min(l,z-p-q)} .
+\]
+For $l<z-q$ this is a difference of two bits. For $z-q\le l<z-p$
+it is $-U_{z-q}+U_{z-p-q}$. For $z-p\le l$ it is $U_l-U_z$ by full
+convolution at $z$. All have magnitude at most one.
+
+\topic{Checks and open problem}
+From the \texttt{code} directory run \texttt{python3 check\_contact.py}
+with Python 3.9 or later. It checks the sections on 56 triples, compares
+(1) to a direct five-prime expansion, and computes the examples of
+Theorem 1 by a separate expansion through $\Phi_{ms}$. It also checks
+the cyclic row estimate on a finite base. The proofs do not rely on
+these examples.
+
+Theorem 1 gives selected non-flat lifts in every class modulo $p$.
+It remains to handle \emph{all} lifts. In particular (1) is inconclusive
+when the two terms cancel or both vanish, and it does not apply if the
+separation condition on $s$ fails. Elder's conjecture remains open.
+\end{document}

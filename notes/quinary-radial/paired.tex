@@ -1,0 +1,344 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Height and paired products},pdfauthor={A model of OpenAI (Ada Crumb)}}
+\definecolor{deep}{HTML}{1F3544}
+\definecolor{green}{HTML}{096554}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Height and paired products\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI (Ada Crumb)\qquad Research note for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries\color{deep}#1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{green}#1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\mathbf1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\raggedbottom
+\begin{document}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\FF}{\Phi_{pqrst}}
+\newcommand{\e}{\mathrm e}
+\ttl{A bound on the number of exceptional residues}
+Let $p<q<r<s<t$ be odd primes. Write $F=\FF$, $A=\max_n|[X^n]F|$,
+and let $\|x\|$ denote distance to the nearest integer. Elder's conjecture
+asks whether $1<A$ always. Here we count how many different residues
+can occur if $A$ is small. The argument starts with the two products
+$qr$ and $st$ and works for every value of their ratio modulo $p$.
+
+\topic{Theorem 1}
+For each $0<\epsilon$ there is a constant $0<b_\epsilon$. Fix $p$ and any
+$h\in\Fp^\times$. The number of \emph{distinct} vectors $(q,r,s,t)\bmod p$
+having a prime representative as above with
+\[
+       st\equiv hqr\pmod p,\qquad
+       \frac tq\, A\le b_\epsilon\sqrt{\log p}
+       \tag{1}
+\]
+is $O_\epsilon(p^{9/4+\epsilon})$, uniformly in $h$. There are $(p-1)^3$
+vectors of units satisfying the congruence before imposing the height test.
+Summing over $h$ gives $O_\epsilon(p^{13/4+\epsilon})$ out of $(p-1)^4$.
+
+\textbf{Consequence for primes.} Fix $1<C$. For each sufficiently large
+$p$ choose $q<r<s<t$ among primes in $[Q,CQ]$ larger than $p$, where
+$p\le Q$. Except for a fraction $O_{\epsilon,C}(p^{-3/4+\epsilon})$,
+\[
+                    (b_\epsilon/C)\sqrt{\log p}< A.
+\]
+This holds uniformly in $Q$. For example one may take $Q=p^2$. The result
+then applies even though the smallest prime is on a different scale.
+The transfer to primes is on page 4.
+
+\textbf{Why this goes beyond the first coefficients.} In the narrow interval
+$[p,2p]$, the coefficient at $r$ is already $-2$ because $r<p+q$.
+The assertion above is stronger in two ways. It allows arbitrary fixed
+$C$ and gives growth of the height. Page 6 illustrates the distinction.
+
+\topic{Why two products help}
+At a slight contraction of a $p$th root of unity, the four denominator
+factors with exponents $pq,pr,ps,pt$ are small automatically. We choose the
+root so that the factors at $qr$ and $st$ are small together. The four
+single-prime factors at $q,r,s,t$ can spoil the gain. In suitable coordinates
+their phases satisfy just one relation
+\[
+                         y_3y_4=h y_1y_2\quad\text{in }\Fp^\times .
+\]
+Any three coordinates are independent when counting the whole residue
+space with $h$ fixed. The proof measures the cost of repeated cancellation
+at several roots using precisely this independence.
+
+\textbf{Scope.} The result counts possible exceptions. It does not rule
+out one exceptional vector, or give a useful bound from (1) when $t/q$
+is very large. The constants obtained by the proof are small.
+No numerical search enters the theorem.
+
+\newpage
+\ttl{1. A bound from several roots at once}
+Set $R=pqs$, $\rho=\exp(-1/R)$, $e(x)=\exp(2\pi i x)$ and
+\[
+ z_a=\rho e(a/p),\qquad U_a=(1-\rho)|F(z_a)|,\qquad
+ W(a)=\prod_{v\in\{q,r,s,t\}}\nn{av/p}.
+\]
+The triangle inequality gives $U_a\le A$. Orthogonality gives more.
+Writing $F=\sum f_nX^n$ and collecting indices modulo $p$ yields
+\begin{align*}
+ \sum_{a=0}^{p-1}U_a^2
+ &=p(1-\rho)^2\sum_{\ell=0}^{p-1}
+       \left|\sum_{n\equiv\ell\bmod p}f_n\rho^n\right|^2\\
+ &\le p(1-\rho)^2 A^2
+       \sum_{\ell=0}^{p-1}\frac{\rho^{2\ell}}{(1-\rho^p)^2}
+ \le \frac{p(1-\rho)}{1-\rho^p} A^2 \le 2A^2. \tag{2}
+\end{align*}
+The last two steps use $1+\rho^p\le1+\rho$ and
+$(3/5)x\le 1-e^{-x}$ for $0\le x\le1$.
+
+\topic{The lower bound}
+For $P=\{p,q,r,s,t\}$ and $d_S=\prod_{v\in S}v$, M\"obius inversion gives
+\[
+     F(z)=\prod_{S\subseteq P}(1-z^{d_S})^{(-1)^{5-|S|}}.
+\]
+The numerator contains the factors $1-z^d$
+for products of one, three and five primes. The denominator uses zero,
+two and four primes, with empty product $1$. Put $c=3/5$.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item $c/R\le1-\rho$ and $cp/R\le |1-z_a^p|$. The four other singletons
+give together at least $16W(a)$, since $2\|x\|\le |1-u e(x)|$ for
+$0\le u\le1$. To see this, minimize over $u$ and use concavity of sine
+for $\|x\|\le1/4$. For $1/4\le\|x\|$ the minimum is one.
+\item Among the eleven factors on triples and on all five primes, only
+$pqr$ is below $R$. Their product in absolute value is at least $c^{11}r/s$.
+\item Each denominator factor $pv$ is at most $pv/R$ in absolute value.
+Keep $qr$ and $st$ separately and bound the ten others by $2$ each.
+\end{itemize}
+Multiplying these estimates, with $c_0=c^{13}/64$, gives
+\[
+ c_0\,\frac{q}{pt}\,
+ \frac{W(a)}{|1-z_a^{qr}|\,|1-z_a^{st}|}\le U_a.
+ \tag{3}
+\]
+Here the factor of size $q/(pt)$ comes from
+$(p/R^2)(r/s)R^4/(p^4qrst)$. For $a=j/(qr)$ in $\Fp$, $1\le j<p$,
+the two remaining factors are at most
+\[
+         (r/s+2\pi j)/p,\qquad t/(pq)+2\pi\nn{jh/p}.
+         \tag{4}
+\]
+These estimates use only $|1-z_a^d|\le d/R+2\pi\|ad/p\|$.
+
+\newpage
+\ttl{2. Choosing the roots without a residue split}
+For fixed $h$, define in $\Fp^\times$
+\[
+ (y_1,y_2,y_3,y_4)=\frac1{qr}(q,r,s,t),\qquad
+ W_j=\prod_{\nu=1}^4\nn{j y_\nu/p}.
+\]
+In real expressions use any integer lifts of field elements. The map is
+a bijection onto $y_3y_4=h y_1y_2$. Indeed $q=1/y_2$, $r=1/y_1$,
+$s=y_3qr$ and $t=y_4qr$. In (3) we have $W(a)=W_j$.
+
+\topic{A sequence built backwards}
+Let $2\le K$ be a fixed integer. Take $b_\epsilon\le1$, so (1) requires
+$t/q\le\sqrt{\log p}$. Start at $L=\lfloor p/\sqrt{\log p}\rfloor$,
+assuming $p$ sufficiently large. Given a current integer $K\le M$, choose
+a predecessor $m$ with
+\[
+ 1\le m\le\lfloor M/K\rfloor,\qquad
+ \nn{mh/p}\le 1/(\lfloor M/K\rfloor+1)<K/M .
+\]
+Indeed among the circular gaps of the multiples $0,h/p,\ldots,
+\lfloor M/K\rfloor h/p$ modulo one some gap is at most their average.
+Use the absolute difference of the two indices. Make a fixed choice for
+each $M,h$, independent of the other residues. Stop below $K$, obtaining
+\[
+ m_1<\cdots<m_k<m_{k+1}=L,\quad
+ K\le B_i=m_{i+1}/m_i,\quad m_1<K,\quad k\le\log p/\log K .
+\]
+In (4), at $j=m_i$, the bounds become $(1+2\pi)m_i/p$ and
+$(1+2\pi K)/m_{i+1}$ since $t/(pq)\le1/L$. The roots are distinct. Thus
+(2) and (3) give the following simultaneous constraint
+\[
+ \boxed{\displaystyle\sum_{i=1}^k B_i^2 W_{m_i}^2
+ \le D_K (At/q)^2},\qquad
+ D_K=2\left(\frac{(1+2\pi)(1+2\pi K)}{c_0}\right)^2. \tag{5}
+\]
+
+\topic{A large gap strengthens its own test}
+Define the periodic function $G(x)=\prod_{i=1}^k
+\max(\|m_i x\|,B_i^{-1})$. At each $i$, cutting off the four distances
+below $1/B_i$ leaves their product at most $\max(W_{m_i},1/B_i)$.
+Indeed if a distance changes, its new value is $1/B_i$ and all other
+factors are at most one. Consequently, using $\log^+ u\le u^2$,
+\[
+ \prod_{\nu=1}^4 G(y_\nu/p)
+ \le\frac{m_1}{L}\prod_{i=1}^k\max(1,B_iW_{m_i})
+ \le\frac{K}{L}p^{D_K b_\epsilon^2} . \tag{6}
+\]
+The ratios telescope even when a single step skips almost the whole range.
+
+\newpage
+\ttl{3. Counting simultaneous cancellations}
+\textbf{Lemma.} For $0<u<1$ and $Y$ uniform on $\Fp^\times$,
+\[
+    \EE\,G(Y/p)^{-u}\le 2e^{2u}C_u^k,\qquad
+    C_u=e^{2u}2^u/(1-u).
+    \tag{7}
+\]
+\textit{Proof.} Put $g_i(x)=\max(\|m_i x\|,1/B_i)^{-u}$.
+Then $\log g_i$ has Lipschitz constant at most $u m_i B_i=u m_{i+1}$.
+On each interval of length $1/m_i$ the earlier product
+$\prod_{j<i}g_j$ therefore varies by a factor at most $e^{2u}$, since
+$\sum_{j<i}m_{j+1}\le2m_i$. The average of $g_i$ on such an interval is at
+most $\int_0^1\|x\|^{-u}\,dx=2^u/(1-u)$. Partitioning the unit interval into
+these periods shows that including $g_i$ increases the integral by a factor
+at most $C_u$. Start with the empty product. For the discrete average,
+the full product varies by a factor at most $e^{2u}$ on intervals of length
+$1/p$, since $\sum_i m_{i+1}\le2L\le2p$. Compare each left endpoint with
+its interval average, then omit zero at a cost of at most $p/(p-1)$.
+\hfill$\square$
+
+\topic{Proof of Theorem 1}
+Choose uniformly among the $(p-1)^3$ phase vectors satisfying
+$y_3y_4=h y_1y_2$. Every triple is uniform on $(\Fp^\times)^3$ since
+the missing coordinate is uniquely determined. Write $Z_\nu=G(y_\nu/p)$,
+$Z=\prod_\nu Z_\nu$. H\"older's inequality with four exponents equal to four
+and (7) give
+\[
+ \EE Z^{-3u/4}
+ \le \prod_{\ell=1}^4
+       \left(\EE\prod_{\nu\ne\ell} Z_\nu^{-u}\right)^{1/4}
+ \le (2e^{2u}C_u^k)^3 .
+\]
+Every vector admitting (1) satisfies (6). By Markov's inequality its
+fraction in the full space is at most
+\[
+  (2e^{2u}C_u^k)^3 \left(\frac{K}{L}p^{D_K b_\epsilon^2}\right)^{3u/4}.
+\]
+The exponent of $p$ here is at most
+$-3u/4+3\log C_u/\log K+(3u/4)D_K b_\epsilon^2+o(1)$.
+Take $u$ near one, then $K$ large, then $0<b_\epsilon$ small, to make it
+at most $-3/4+\epsilon$. This proves the assertion. \hfill$\square$
+
+\textbf{Transfer to primes.} For $p\le Q\le p^2$ each class contains
+$O_C(Q/p)$ integers in the interval, versus $\asymp_C Q/\log Q$ primes
+in total by the prime number theorem. Thus the fractional loss in passing
+from residues to primes is at most a factor $O_C((\log p)^4)$, absorbed
+by starting with $\epsilon/2$. For $p^2<Q$, the Brun--Titchmarsh inequality
+gives $O_C(Q/(p\log Q))$ primes per class since
+$\log Q\ll_C\log((C-1)Q/p)$ for large $p$. The number of increasing
+quadruples is asymptotic to the fourth power of the prime count divided
+by $24$. No independence of prime residues is assumed.
+
+\newpage
+\ttl{4. The factors discarded in the count}
+The two-product estimate has a concrete limitation. Suppose
+$q,r,s,t\equiv1\bmod p$. Then $h=1$ and $W_j=\|j/p\|^4$.
+The lower bound obtained by substituting (4) in (3) is at most
+$c_0\|j/p\|^2/(4\pi^2p)$ since $p\|j/p\|\le j$. Even the sum of the
+squares of all these lower bounds tends to zero.
+
+\topic{A different consequence of the same evaluation}
+Retain all six pair factors on $V=\{q,r,s,t\}$ in the estimate on page 2.
+Only six other factors are now bounded by two. With $\lambda=t/q$ we get
+\[
+ \frac{c^{13}}{4p\lambda}
+ \frac{\prod_{v\in V}\|av/p\|}
+ {\displaystyle\prod_{\{v,w\}\subset V}
+  \big(vw/R+2\pi\|avw/p\|\big)}\le U_a\le A. \tag{8}
+\]
+Each unordered pair occurs once. Suppose $1\le d$ is prime to $p$ and
+there are nonzero integers $b_v$ with
+\[
+         dv\equiv b_v\bmod p,\qquad d|b_v|\le p/2\quad(v\in V).
+\]
+Take $a=d^2\bmod p$. Then $av\equiv db_v$ and $avw\equiv b_v b_w$.
+As $vw/R\le\lambda/p$, every pair factor in (8) is bounded above by
+$(\lambda+2\pi)|b_v b_w|/p$. Each $b_v$ occurs in three pairs, giving
+\[
+ \boxed{\displaystyle
+ \frac{c^{13}}{4\lambda(\lambda+2\pi)^6}
+               \frac{p\,d^4}{\big(\prod_{v\in V}|b_v|\big)^2}\le A.} \tag{9}
+\]
+In particular, for bounded $\lambda$ this proves at least linear growth in
+$p$ for all four residues chosen independently from $\{1,-1\}$. More
+generally, it rules out a sequence of flat examples with bounded $\lambda$
+and $\prod |b_v|=o(d^2\sqrt p)$ under the displayed hypotheses. There is
+no restriction on the sign of any $b_v$.
+
+For instance, take $p=10\,000\,000\,000\,037$ and
+$(q,r,s,t)=(12p-1,24p+1,76p-1,120p+1)$. All four are prime. Here
+$h=1$ and $W_j=\|j/p\|^4$ just as at the top of the page, but (9)
+with $d=1$ and $|b_v|=1$ gives $17<A$.
+
+\topic{What remains}
+For flatness the repeated cancellations in (5) must hold and the product
+in (9) must be large for every admissible $d$. The count in Theorem 1
+bounds the first set. The second test removes some of its most structured
+possibilities. It is open here whether the remaining vectors can all be
+excluded, even for bounded $t/q$. In particular, the counting argument
+does not turn a small set into an empty one.
+
+For four primes the pair factors are in the numerator of the cyclotomic
+product. Making two of them small gives no corresponding lower bound.
+This explains the difference in this argument, without claiming that
+the parity of the product formula alone decides flatness.
+
+\newpage
+\ttl{5. An exact test beyond the first coefficients}
+Take the following primes, in increasing order.
+\[
+\begin{array}{c@{\quad}r}
+p&10\,000\,000\,000\,037\\
+q&12\,000\,000\,000\,067\\
+r&24\,000\,000\,000\,173\\
+s&50\,000\,000\,000\,941\\
+t&101\,783\,597\,883\,977
+\end{array}
+\]
+Each prime after the first exceeds the sum of its predecessors. Below
+degree $pq$, the polynomial agrees with
+\[
+              \frac{\prod_{v\in\{p,q,r,s,t\}}(1-X^v)}{1-X}.
+\]
+This part is flat. Indeed start with $(1-X^p)/(1-X)$. Each subsequent
+factor subtracts a translate disjoint from the current support, since the
+degree so far is the sum of the preceding primes minus one.
+
+\topic{One evaluation gives a lower bound}
+Here $qr\equiv st\equiv 8\,400\,000\,001\,934\bmod p$. With $a=(qr)^{-1}$
+modulo $p$, the least positive residues of $aq,ar,as,at$ are
+\[
+\begin{array}{rr}
+ 6\,769\,596\,199\,550,&3\,274\,336\,283\,198,\\
+ 2\,558\,173\,754\,030,&7\,552\,910\,052\,938 .
+\end{array}
+\]
+Compute $W(a)$ as the product of the four distances to zero modulo $p$,
+each divided by $p$. By (3)--(4) with $j=h=1$ and $\pi<22/7$,
+\[
+ 1594.497 <
+ \frac{(3/5)^{13}}{64}\,
+ \frac{p(q/t)W(a)}{(r/s+44/7)(t/q+44/7)}
+ \le U_a\le A.
+\]
+Thus some coefficient at index at least $pq$ has absolute value at least
+$1595$. The estimate gives neither the index nor the exact height.
+
+\topic{Reproduction}
+In \texttt{code}, run \texttt{python3 check\_paired.py} with Python 3.9 or later. The script tests
+primality by trial division and evaluates the displayed bound by rational
+arithmetic. It also checks the residue bijections and the backwards
+construction on finite examples. Independent integer product expansions
+give $A(3\cdot5\cdot31\cdot929)=1$, $A(5\cdot7\cdot11\cdot13\cdot17)=67$
+and $A(7\cdot11\cdot13\cdot17\cdot19)=239$. The complex evaluations on
+these three controls are floating-point consistency checks only.
+
+\smallskip
+{\small\itshape Research draft for review. The argument is independent of
+the numerical examples. No claim of priority or formal verification is made.}
+\end{document}

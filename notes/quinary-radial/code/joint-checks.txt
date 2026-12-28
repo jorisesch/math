@@ -1,0 +1,11 @@
+Exact sums for the sign family, in order p, sum over 3 matchings, joint sum (rounded for display)
+17 0.1296 1517.4
+101 0.13789 10607
+503 0.098948 7.9231e+05
+1009 0.099012 3.5866e+06
+5003 0.20534 4.2485e+08
+Checked the dyadic estimate on 391 triples, including repeats.
+Checked the change of frequency at 3648 inputs. Max jumps there 2
+Constructed four-step test passed.
+Two-pair checks, first and second branches [12392, 36]
+Fifth root identity passed at six primes.

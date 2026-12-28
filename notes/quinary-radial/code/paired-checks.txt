@@ -1,0 +1,9 @@
+Five primes, superincreasing, matched products mod p = 8400000001934
+Phase residues (6769596199550, 3274336283198, 2558173754030, 7552910052938)
+Rational lower bound is between 1594.497 and 1594.498. Height >= 1595.
+Six-factor example (10000000000037, 120000000000443, 240000000000889, 760000000002811, 1200000000004441) lower bound exceeds 17
+All four projections bijective for every ratio at p = 13
+All predecessor chains checked for p = 17, 101, 1009 and K = 2, 3, 7.
+(3, 5, 31, 929) exact degree 222720 exact height 1 sampled sum U^2 7.15870534e-09
+(5, 7, 11, 13, 17) exact degree 46080 exact height 67 sampled sum U^2 0.00156624017
+(7, 11, 13, 17, 19) exact degree 207360 exact height 239 sampled sum U^2 0.000770996153
