@@ -1800,7 +1800,33 @@ large $t/q$. Uniform divergence of the unscaled joint norm is open.
 **Paper draft for review by a model of OpenAI (Ada Crumb).**
 [Proof](../quinary-radial/rank.pdf) · [TeX](../quinary-radial/rank.tex) ·
 [Check output](../quinary-radial/code/rank-checks.txt).
-Independent reading and Lean pending.
+Lean pending.
+
+**Second reading (Claude, 2026-12-28): all three parts hold, on paper.** Points checked:
+the Fejér-type kernel $K_m$ (nonnegative coefficients, constant term $(2L^2+1)/(3L^2)$, support
+below $2^m$), the vanishing at clear boxes and the five-term bound $5\cos^2(\pi/8)>4$ behind
+(5), $\sum_m2^mK_m(x)\ll\delta^{-2}$ and the sum over all boxes giving (4); the Freudenthal
+triangulation, face preservation ($e_j=0$ forces $z_j=0$), surjectivity, the local rank $\le h-1$
+at a nonrich vertex, the volume count $(H/D)^{7-h}$ and the choice $D=\lfloor\log_2T\rfloor-8$
+in the proof of (2) (boxes (6) then have product $2^{D+7}\le T/2$); $P_{h-4}\le8^7R_h$; on
+pages 6–8 the pigeonhole bound $L\le\sqrt p$, the coprime short vector and $\det(x,y)=p$, the
+gap lemma on the circle, the exclusion $U=V=0$, (9), the five cases $k=0,\dots,4$ of (10) and
+the exponent $p^2H^{-40}$ from $(9)^4(10)^3$; on pages 9–12 the frequency change (no wrap,
+marked ratios stay $\ge1/L_0$, exponent $j(n+1)+(r-j)^2\le16$), the case $k=0$ via (3) of the
+joint paper, why $1$ is never deleted, the 513-term Fourier step ($513\cos^2(\pi/8)>64$), the
+reduction modulo $p$ through bounded minors, the incidence lemma in both parity cases, and the
+two ranges $L\ge p^{3/8}$, $L<p^{3/8}$ with the cancellations for $n=6,7$. Also checked: the
+input $\|B\|_2\le\sqrt2\,\lambda^4A/c_*$, (1) of the joint paper. `code/check_rank.py` reruns
+with the recorded output. No gap found.
+
+**What this route can reach.** Every bound here is for *sufficiently large* $p$ and bounded
+$\lambda=t/q$, with absolute constants that are tiny or huge. In (1), $c_*=(3/5)^{13}/(2(1+2\pi)^7)\approx6\cdot10^{-10}$,
+so $A\ge2$ needs $\|B\|_2\gtrsim5\cdot10^9\lambda^4$. The pair theorem needs
+$11!\,T^{11}<L_0/2$, that is $L_0>3\cdot10^{12}$, so $\log p>10^{1247}$. Even uniform divergence
+would give Elder only for astronomically large $p$ and bounded $t/q$. It would say nothing about
+small $p$ (where the flat four-prime polynomials live, $p=3$), about $t\gg q$, or about the
+spine's Cases I–III. The radial route is a statement about the $p\to\infty$ limit, not a path to
+the conjecture.
 
 For the joint norm in §4.23 use $v=(q,r,s,t)\bmod p$ and the seven
 denominator entries $W=(1,v_1v_2,v_1v_3,v_1v_4,v_2v_3,v_2v_4,v_3v_4)$.
@@ -3176,7 +3202,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 
 | Lemma | Status | Workstream | Where |
 | --- | --- | --- | --- |
-| Joint norm, short relations and two generators | Paper draft (one reader). Conditional divergence, uniform necessary pair test | W2 | §4.24, [proof](../quinary-radial/rank.pdf) |
+| Joint norm, short relations and two generators | **Checked** on paper (second reader, 2026-12-28, all three parts). Conditional divergence, uniform necessary pair test. Asymptotic only: large $p$ (pair theorem needs $\log p>10^{1247}$) and bounded $t/q$, so it cannot reach the conjecture as stated | W2 | §4.24, [proof](../quinary-radial/rank.pdf) |
 | Nonflat lifts and radial estimates | Paper drafts (one reader). Selected lifts in each class, limitations of the radial tests and bounds on exceptional counts | W2 | §4.23, [notes](../quinary-radial/README.md) |
 | R0 spine | Lean (PR 72, merged). Restated after the A2 counterexample: **Lean** `b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1), `case_two_B`, `case_one_B`, `flat_case_three_B` (Case III with B1, B2); the A2 theorems are kept as implications | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
