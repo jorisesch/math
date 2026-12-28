@@ -1,0 +1,672 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Seven denominator factors},pdfauthor={A model of OpenAI}}
+\definecolor{deep}{HTML}{1F3544}
+\definecolor{green}{HTML}{096554}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Five-prime cyclotomic polynomials}
+\fancyhead[R]{\small Seven denominator factors\quad$\cdot$\quad\thepage}
+\fancyfoot[L]{\small A model of OpenAI\qquad Research note for review}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\ttl}[1]{\par{\LARGE\bfseries\color{deep}#1}\par\medskip}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries\color{green}#1}\par}
+\newcommand{\ph}{\varphi}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ind}{\mathbf1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\raggedbottom
+\newcommand{\dist}[1]{\langle #1\rangle}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\norm}{\lVert B\rVert_2}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\ttl{A rank condition for the joint norm}
+Take a prime $5\le p$ and any four units $\V=(v_1,v_2,v_3,v_4)$ modulo
+$p$. Put $\dist x=\min_{n\equiv x\bmod p}|n|/p$. We study the following
+lists with the unnormalised norm from \emph{What the three pairings miss}.
+\[
+ \W=(w_1,\ldots,w_7)=(1,v_1v_2,v_1v_3,v_1v_4,v_2v_3,v_2v_4,v_3v_4),
+\]
+\[
+ B(a)=\frac{\prod_{i=1}^4\dist{a v_i}}
+ {p\prod_{j=1}^7\dist{a w_j}},\qquad
+ \norm^2=\sum_{a\in\Fp^\times}B(a)^2 .
+\]
+Repeated entries count separately. All constants below are absolute.
+We ask whether the minimum of $\norm$ tends to infinity with $p$.
+
+\topic{1. A necessary condition for bounded norm}
+Call $z\in\Z^7$ a \emph{representation} if for some $1\le i,b\le4$,
+\[
+                         z\cdot\W\equiv b v_i\pmod p .                  \tag{1}
+\]
+Its pivot is its first nonzero coordinate position in a chosen ordering
+of the seven columns. Fix \emph{any} such order. For $1\le h\le6$ let
+$R_h$ be the minimum, over $h$ representations with distinct pivots, of
+\[
+         \prod_{j=1}^7\max(1,|z^{(1)}_j|,\ldots,|z^{(h)}_j|).
+\]
+The minimum exists since each column alone can represent $v_1$.
+Distinct pivots imply linear independence over $\mathbb Q$.
+
+\textbf{Theorem.} For every order and $1\le h\le6$,
+\[
+ \boxed{\displaystyle
+       \frac{\min(R_h,p)}{p}\,(1+\log p)^{7-h}
+                 \ \ll\ 1+\norm^2 .}                                  \tag{2}
+\]
+The proof works for \emph{arbitrary} lists of seven and four units.
+It uses no independence assumption on the residues.
+
+Consequently a sequence with bounded norm must have
+$R_6\ll p/\log p$, $R_5\ll p/(\log p)^2$, down to
+$R_1\ll p/(\log p)^6$, with constants depending on the norm bound.
+The six vectors must occur in a \emph{common} box. For any prescribed
+last two columns at least one of the six rows uses only those columns.
+
+\topic{What this settles}
+If $(R_6/p)\log p$ tends to infinity, the norm diverges. Page 2 gives
+a condition using just the denominators. Pages 3--5 prove a stronger
+statement about the number of different boxes. Pages 6--8 prove
+$p^{2/7}\ll\norm$ when the seven denominators are bounded linear
+combinations of two common residues. Pages 9--12 combine the two
+arguments. For the norm to stay small, some pair must admit a
+representation in the range (13) while avoiding the smaller box (12). Page 13 exhibits a family on which the two-generator argument
+succeeds even though all rank requirements hold.
+Uniform divergence is unresolved.
+
+\newpage
+\ttl{Two independent relations in one box}
+For each $1\le h\le6$, rows satisfying (1) can use different $b$ and $i$.
+Nevertheless, a group of $h$ such rows with distinct pivots forces at
+least $h-4$ independent \emph{homogeneous} relations.
+
+\topic{2. A criterion involving only the denominators}
+Let $P_k$ be the minimum box product, defined as for $R_h$, containing
+$k$ rationally independent integer rows $y$ with
+\[
+                         y\cdot\W\equiv0\bmod p .
+\]
+There is no pivot requirement in $P_k$. For each numerator index $i$
+used in the $h$ rows, retain one reference row $z_0$ with multiplier $b_0$.
+For every other row $z$ with this index use $y=b_0z-bz_0$.
+Each such row is homogeneous. In a linear combination of them the
+coefficient at each non-reference row is its own multiplier in the
+combination times $b_0$, so they are independent. The widths increase
+by at most a factor of eight. Thus $P_{h-4}\le 8^7 R_h$ for $h=5,6$.
+
+In particular, (2) gives
+\[
+ \boxed{\displaystyle
+  \frac{\min(P_1,p)}p(1+\log p)^2+
+  \frac{\min(P_2,p)}p(1+\log p)\ \ll\ 1+\norm^2 .}                     \tag{3}
+\]
+Even one very short relation, for example a repeated denominator,
+cannot account for bounded norm unless there is also a second independent
+relation in a sufficiently small common box. The particular pair in
+$P_2$ need not include a minimiser of $P_1$.
+
+\topic{The meaning for five primes}
+For $p<q<r<s<t$ take $\V=(q,r,s,t)$ modulo $p$, $\lambda=t/q$ and
+$A$ the largest absolute coefficient of $\Phi_{pqrst}$. The radial
+estimate in the joint paper, page 2, gives $\norm\ll\lambda^4 A$.
+In (2) and (3) the right side can therefore be replaced by a constant
+times $\lambda^8 A^2$. For example, along a sequence with bounded
+$\lambda$ and $(P_2/p)\log p$ tending to infinity, $A$ tends to infinity.
+
+\topic{Why the rank arises}
+A box without a representation contributes to the norm by Fourier
+orthogonality. At boxes with a representation we mark one of seven
+coordinate positions. If five marks suffice locally, a continuous map
+of a six-dimensional simplex cannot cover its interior using just
+those marks. This forces many contributing boxes. The next three
+pages quantify both steps.
+
+\newpage
+\ttl{The cost of a box without a representation}
+Let $e=(e_1,\ldots,e_7)$ have nonnegative integer entries. Write
+$D=\sum_j e_j$ and $V_e=2^D$. Call $e$ \emph{clear} if there is no
+representation (1) with $|z_j|<2^{e_j}$ for every $j$.
+
+\textbf{Fourier lemma.} Simultaneously over all sizes,
+\[
+                   \sum_{e\ {\rm clear}}\frac{V_e}{p}\ll \norm^2 .    \tag{4}
+\]
+
+Put $\ee(x)=\exp(2\pi i x)$ and, for $0\le m$, put
+$L_m=2^{\max(m-1,0)}$. On the circle use the nonnegative polynomial
+\[
+     K_m(x)= L_m^{-3}
+             \left|\sum_{\nu=0}^{L_m-1}\ee(\nu x)\right|^4 .
+\]
+Its frequencies satisfy $|k|\le 2L_m-2<2^m$. Its Fourier coefficients
+are nonnegative, with constant coefficient
+$(2L_m^2+1)/(3L_m^2)$ by summing the squares of the triangular counts.
+Thus for $K_e(a)=\prod_j K_{e_j}(a w_j/p)$,
+\[
+       (2/3)^7 p\le \sum_{a\in\Fp} K_e(a).
+\]
+When $e$ is clear, orthogonality gives
+$\sum_a K_e(a)\ee(b a v_i/p)=0$ for $1\le b\le4$ and every $i$,
+since a contributing frequency would give (1) after changing signs.
+
+\topic{Keeping all four numerator factors}
+Choose $a$ with probabilities proportional to $K_e(a)$. For each $i$,
+the preceding vanishing gives
+\[
+ \mathbb E\left[\frac15\left|\sum_{n=0}^4\ee(n a v_i/p)\right|^2\right]=1.
+\]
+If $\dist{a v_i}\le1/32$, rotate the five terms by the inverse of the
+middle term. Each real part is at least $\cos(\pi/8)$. The expression
+in brackets is therefore at least $c=5\cos^2(\pi/8)$, with $4<c$.
+By the union bound all four distances exceed $1/32$ with probability
+at least $1-4/c$. This excludes $a=0$ and proves
+\[
+             p\ll\sum_{a\ne0}K_e(a)\prod_i\dist{a v_i}^2 .             \tag{5}
+\]
+No joint distribution assumption is needed.
+
+\topic{Summing the costs}
+Let $0<\delta$ be the distance of $x$ to the nearest integer. Then
+the geometric sum gives
+\[
+       K_m(x)\le L_m\min(1,(2L_m\delta)^{-4}).
+\]
+Splitting at $L_m=1/\delta$ gives
+\[
+              \sum_{0\le m}2^mK_m(x)\ll\delta^{-2}
+\]
+by two geometric series. Now multiply (5) by $V_e/p^2$, sum over clear
+boxes, then include all boxes on the right. Apply the last bound
+separately to all seven coordinates to obtain (4). \hfill$\square$
+
+\newpage
+\ttl{A covering argument on the simplex}
+Fix an integer $1\le D$ and an order of the seven columns. Work with
+all $e$ having $\sum e_j=D$. Call a vertex \emph{rich} if the larger box
+\[
+              |z_j|<2^{e_j+1}\quad(1\le j\le7)                         \tag{6}
+\]
+contains $h$ representations with distinct pivots. Mark a vertex
+\emph{free} if it is clear or rich, allowing both.
+
+\textbf{Covering lemma.} For $1\le H\le D$, every cover of the free
+vertices by sup-norm balls of radius $H$ in the $e$ coordinates
+needs at least $c_1(D/H)^{7-h}$ balls, for an absolute $0<c_1$.
+
+\topic{Triangulation and labels}
+Use the simplex $\Delta=\{x\in\mathbb R^7:0\le x_j,\ \sum x_j=1\}$,
+with grid vertices $x=e/D$. Triangulate so that vertices in a common
+simplex differ by at most one in each $e_j$. Indeed, in coordinates
+$y_j=D\sum_{i=1}^j x_i$ for $1\le j\le6$ the region is
+$0\le y_1\le\cdots\le y_6\le D$. Split each unit cube by ordering the
+fractional parts. The region is a union of the resulting simplices
+since the bounding hyperplanes respect this subdivision.
+Along the chain of vertices of each simplex, each $y_j$ increases by
+one just once. Differences $y_j-y_{j-1}$ thus vary by at most one,
+using $y_0=0$ and $y_7=D$.
+
+At a free vertex set $f(x)=x$. At any other vertex choose one
+representation in the original box and let $f(x)$ be the unit vector
+at its pivot. Extend affinely over each simplex. The map $f$ preserves
+each face since a coordinate with $e_j=0$ forces $|z_j|<1$, hence $z_j=0$.
+It follows that $f$ is onto. Indeed if an interior point were missed,
+radial projection away from it composed with $f$ would extend a
+boundary map to the whole simplex. The boundary map is homotopic to
+the identity by straight segments in each face. This contradicts
+the no-retraction theorem, since such an extension would make the
+boundary identity null-homotopic.
+
+\topic{Why the local rank is bounded}
+In a small simplex with a nonfree vertex $x_0=e^0/D$, all the
+representations used in the simplex fit the larger box (6) at $e^0$.
+Since $e^0$ is not rich, the number of distinct unit vectors used
+is at most $h-1$. This also holds if every vertex is free.
+A simplex with no free vertex therefore maps into a proper face.
+
+\newpage
+\ttl{How many different scales are forced?}
+\textit{Completion of the covering lemma.}
+For each ball in the proposed cover, consider all small simplices with
+a free vertex in that ball. Their free vertices lie within $(H+1)/D$
+in sup norm of its scaled centre. The centre may be chosen in the
+affine hull of $\Delta$ at the cost of doubling the radius, by taking
+a covered vertex as centre.
+
+For each possible set of at most $h-1$ unit vectors, all images from
+these simplices using this set lie within $O(H/D)$ of the affine
+span of those vectors and the scaled centre. Indeed, replace every
+free vertex by the centre in a convex combination. This span has
+dimension at most $h-1$. Its neighbourhood in the bounded
+six-dimensional simplex has volume $O((H/D)^{7-h})$, by orthogonal
+coordinates along and perpendicular to the span. There are at most
+$2^7$ choices of the set of unit vectors. Since the entire interior
+is covered, the claimed lower bound on the number of balls follows.
+\hfill$\square$
+
+\topic{A consequence at every scale}
+Let $N_h(D,H)$ be the minimum number of radius-$H$ balls covering just
+the rich vertices. Each clear vertex may be covered by one extra ball.
+By (4) and the covering lemma,
+\[
+  \boxed{\displaystyle
+  (D/H)^{7-h}\ll N_h(D,H)+\frac p{2^D}\norm^2 .}                       \tag{7}
+\]
+If $\norm$ is bounded along a sequence and $D=\lfloor\log_2 p\rfloor$,
+at most a bounded number of vertices are clear. For $h=6$, $H=1$,
+at least a constant times $\log p$ vertices must then be rich for
+large $p$. Even for $H=\sqrt D$ at least a constant times $\sqrt D$
+balls are needed. This concerns a spread of scales, not necessarily
+different sets of representing vectors.
+
+\topic{Proof of (2)}
+Put $T=\min(R_h,p)$. For $T\le\sqrt p$ the left side of (2) is bounded
+by $p^{-1/2}(1+\log p)^6$, uniformly bounded. Otherwise take
+$D=\lfloor\log_2 T\rfloor-8$. We may suppose $p$ sufficiently large,
+so $1\le D$ and $\log p\ll D$. Every box (6) has product of half-widths
+$2^{D+7}<R_h$. Thus $N_h(D,1)=0$. Apply (7) and use $T/512\le2^D$
+to obtain (2). \hfill$\square$
+
+\textbf{Ordering.} The argument may be run in all $7!$ orders. For any
+chosen nested sequence of column suffixes, the six pivots omit at most
+one position, so a suffix of length $j$ supports at least $j-1$ of the
+six representations. The witnesses may depend on the order.
+
+\newpage
+\ttl{When two residues generate all seven entries}
+\newcommand{\leastr}[1]{|#1|_p}
+We now use the actual products in $\W$, without a rank hypothesis.
+For $x\in\Fp$ write $\leastr{x}=p\dist x$.
+
+\textbf{Two-generator theorem.} Suppose two residues $b,c$ and a real
+$1\le H$ suffice to write all seven entries in the form
+\[
+           w_j=\alpha_j b+\beta_j c\pmod p,\qquad
+           |\alpha_j|+|\beta_j|\le H,\qquad \alpha_j,\beta_j\in\Z .
+\]
+Then for $H\le p^{1/20}$ we have
+\[
+              \boxed{\displaystyle p^{2/7}H^{-40/7}\ll\max_{a\ne0} B(a).} \tag{8}
+\]
+In particular $H=o(p^{1/20})$ suffices for divergence. The two
+generators and the four numerator residues may vary with $p$.
+
+\topic{A short frequency and a determinant}
+Let $L=\min_{a\ne0}\max(\leastr{ab},\leastr{ac})$. Then
+$1\le L\le\lfloor\sqrt p\rfloor$. Indeed two points of
+$\{0,\ldots,\lfloor\sqrt p\rfloor\}^2$ have the same value of
+$cx_1-bx_2$ modulo $p$. Their nonzero difference is on the line
+spanned by $(b,c)$, which is nonzero since $1$ belongs to $\W$.
+
+Take a minimising $a$ and let $x$ be the signed least lifts of
+$a(b,c)$. Its two coordinates are coprime, since dividing by any common
+factor between $2$ and $L$ would shorten it on the same line.
+Choose $y\in\Z^2$ with $\det(x,y)=p$. Adding a multiple of $x$, reduce
+the entry of $y$ in a position of size $L$ in $x$ to magnitude at most
+$L/2$. The determinant then gives
+\[
+   \|y\|_\infty\le p/L+L/2\le 2p/L,\qquad
+   y\equiv a'(b,c)\bmod p
+\]
+for some $a'\in\Fp$, possibly zero.
+
+\topic{Two bounds to combine}
+On the next pages we prove
+\[
+ \begin{aligned}
+   \frac{L^3}{pH^7}&\ll \max_{z\ne0}B(z) &&\text{always},                 &&\text{(9)}\\
+   \frac{p^2}{H^4L^4}&\le B(a) &&\text{if }2H^2L^2<p.                     &&\text{(10)}
+ \end{aligned}
+\]
+In the second range multiply the fourth power of (9) by the cube of
+(10) and take seventh roots. Otherwise (9) gives a constant times
+$\sqrt p/H^{10}$, at least as strong as (8) for $H\le p^{1/20}$.
+This proves (8) once the two bounds are established.
+
+\newpage
+\ttl{Keeping the four distances large together}
+The frequencies used for (9) are $z=ma+na'$ with $0\le m<M$,
+$0\le n<N$, where $M=\lceil 2^{20}p/L^2\rceil$, $N=2^{20}$.
+For every such choice and every $j$,
+\[
+             \leastr{zw_j}\le H(ML+2Np/L)\le 2^{22}Hp/L.                \tag{11}
+\]
+
+\topic{A counting fact on the circle}
+Write $\|t\|$ for distance to the nearest integer. Suppose $2^{20}\le K$,
+$0<\delta\le 2^{-30}$ and a fraction of at least $1/128$ of the integers
+$0\le k<K$ have $\|k\theta+\gamma\|\le\delta$. Then for some
+$1\le h\le256$,
+\[
+                             \|h\theta\|\le 2^{18}\delta/K .
+\]
+Indeed two of these integers differ by $h$ in the given range, by
+averaging the successive gaps. Set $u=\|h\theta\|\le2\delta$ and
+suppose $u\ne0$. Split into classes modulo $h$. In a class of length
+$k_0$ the lifted progression of step $\pm u$ meets at most $k_0u+2$
+intervals of radius $\delta$ about integers. Each contains at most
+$2\delta/u+1$ terms. Summing gives
+\[
+  K/128\le (Ku+2h)(2\delta/u+1)
+        \le 4K\delta+2h+4h\delta/u\le K/256+1024\delta/u ,
+\]
+which proves the claim.
+
+\topic{The determinant rules out high density}
+Take $\epsilon=2^{-30}$ and $\delta=\epsilon/L$. Fix one $v_i=v$.
+If $\dist{zv}\le\delta$ on at least $1/128$ of the rectangle, some
+row and some column each have at least this density. Apply the counting
+fact to each, and multiply the two resulting integers $h$ to get
+$1\le h_*\le 2^{16}$. The signed least residues $U,V$ of $h_*av,h_*a'v$
+then satisfy
+\[
+              |U|\le 64\epsilon L,\qquad |V|\le 64\epsilon p/L .
+\]
+Now $U y - V x$ vanishes modulo $p$ in both coordinates. Its sup norm
+is at most $192\epsilon p<p$, so it vanishes over the integers.
+Since $\det(x,y)=p$, this forces $U=V=0$, impossible for $2^{16}<p$.
+We may assume this last inequality, as the finitely many smaller
+primes in (8)--(9) are absorbed into the absolute constants.
+
+Each of the four bad sets has density strictly below $1/128$.
+There is therefore a common $z$ with $\epsilon p/L<\leastr{zv_i}$
+for all four $i$. In particular $z\ne0$. Using (11) in the integer
+formula $B(z)=p^2\prod_i\leastr{zv_i}/\prod_j\leastr{zw_j}$
+gives (9). \hfill$\square$
+
+\newpage
+\ttl{Using the product identities}
+\textit{Proof of (10).} Put $S=HL$, $A_0=\leastr a$,
+$Y_i=\leastr{av_i}$ and $Z_{ij}=\leastr{av_i v_j}$. All seven
+denominator sizes $A_0,Z_{ij}$ are at most $S$. If $Y_i,Y_j\le S$
+and $2S^2<p$, the congruence
+\[
+       (av_i)(av_j)\equiv a(av_i v_j)\pmod p
+\]
+is an equality of products of signed least residues, since both sides
+have magnitude at most $S^2$. Thus $Y_iY_j=A_0 Z_{ij}$.
+
+Reorder so the first $k$ of the $Y_i$ are at most $S$. We claim
+\[
+              \frac{1}{S^4}\le\frac{\prod_iY_i}{A_0\prod_{i<j} Z_{ij}} .
+\]
+For $k=0,1$ this follows by bounding the denominator by $S^7$ and
+the numerator below by $S^3$. For $k=2$ cancel $Y_1Y_2=A_0 Z_{12}$
+to get at least $S^2/S^5$. For $k=3$ the three equalities give
+$Y_1Y_2Y_3\le(A_0S)^{3/2}$ and the lower bound follows from
+\[
+       \frac{\sqrt{A_0}}{S^{7/2}}\le
+       \frac{A_0^2Y_4}{Y_1Y_2Y_3 S^3} .
+\]
+For $k=4$, $\prod_iY_i\le(A_0 S)^2$ by two disjoint pairs. Using all
+six equalities, the quotient is $A_0^5/(\prod_iY_i)^2$, at least
+$A_0/S^4$. Multiplying by $p^2$ proves (10). \hfill$\square$
+
+\topic{An infinite family beyond bounded fractions}
+For primes $p\equiv1\bmod4$ choose $g^2=-1$ in $\Fp$ and take
+$v_i=g+i$ for $1\le i\le4$, omitting small primes where an entry
+vanishes. Here $v_iv_j=(ij-1)+(i+j)g$, so (8) applies with
+$(b,c)=(1,g)$ and $H=18$ for sufficiently large $p$.
+In fact $p\le |a|_p^2+|ag|_p^2$ for $a\ne0$, since this positive
+integer vanishes modulo $p$. Thus (9) gives $\sqrt p\ll\max B$.
+
+No $v_i$ or ratio $v_i/v_j$ with $i\ne j$ has a bounded fraction
+representation along this family. Such a representation would give
+$\alpha+\beta g=0$ with bounded integers not both zero, forcing
+$p\mid\alpha^2+\beta^2$. For ratios the two coefficients cannot both
+vanish since $i\ne j$. The bounded-fraction results of the joint
+paper do not explain this family.
+
+\newpage
+\ttl{A necessary gap for some pair}
+We combine the two theorems. The tests below are uniform over all four
+residues. Set
+\[
+                 L_0=(\log p)^{1/100},\qquad T=L_0^{1/30}.
+\]
+The exponents are convenient choices. A match between $v,w$ means
+$\alpha v=\beta w$ in $\Fp$ with $1\le|\alpha|,|\beta|\le L_0$.
+Repeatedly delete a matched numerator and denominator until no match
+remains. Any order is allowed. Write $k$ for the remaining numerator
+count, $n=k+3$ for the denominator count, and $B_*$ for the reduced
+quotient, keeping the factor $1/p$. All matches and representations
+refer to positions, so coincident residues cause no ambiguity.
+
+\textbf{Pair theorem.} For sufficiently large $p$, suppose $\norm\le L_0$.
+Then $1\le k$ and there are two remaining denominator positions $w,w'$
+with the following properties.
+\begin{enumerate}
+\item For every remaining numerator $v$ there is no relation
+\[
+                  a w+b w'=h v,\quad
+       |a|,|b|\le T,\quad 1\le |h|\le T                              \tag{12}
+\]
+in the field, with integer coefficients.
+\item For every pair of remaining denominator positions, including this
+one, there is a relation $a w+b w'=h v$ for some remaining $v$ with
+\[
+       1\le h\le512 L_0^4,\qquad
+       \max(1,|a|)\max(1,|b|)\le p/(\log p)^{1/2}.                     \tag{13}
+\]
+\end{enumerate}
+Thus one pair must admit a representation outside the small range yet
+inside the larger bounds. The interval is still wide.
+
+\topic{A change of frequency}
+Let $r=4-k$. The $r$ matches use disjoint positions. Starting at $a\ne0$,
+after $j$ changes mark an unused match with current ratio
+$\dist{av}/\dist{aw}< L_0^{-(r-j)}$, using the current frequency in
+this comparison. Multiply the frequency by $|\beta|$ and continue.
+Stop when there is no failing match. Write $\mathcal M$ for all subset
+products of the $|\beta|$, including $1$. There are at most $16$.
+The final frequency is $d a$ for some $d\in\mathcal M$, with $d\le L_0^j$
+if $j$ changes were made.
+
+At marking the numerator distance is less than $1/(2L_0^{r-j})$.
+For any later product $b$ of multipliers after that change,
+$b\le L_0^{r-j-1}$. The two distances become the old numerator
+distance times $b|\beta|,b|\alpha|$ respectively, with no wrap.
+Thus the marked ratio stays at least $1/L_0$.
+
+\newpage
+\ttl{Protecting unmatched numerators}
+At the stop the product of deleted ratios is at least
+$L_0^{-j-(r-j)^2}$. Each remaining denominator distance has increased
+by at most $L_0^j$. Since $j(n+1)+(r-j)^2\le16$ by convexity on $[0,r]$,
+using stars for remaining lists we have
+\[
+ \frac{\prod_{v\in\V_*}\dist{dav}}
+ {p\prod_{w\in\W_*}\dist{aw}}\ \le\ L_0^{16} B(da).                    \tag{14}
+\]
+The numerator on the left is evaluated at the \emph{changed} frequency.
+
+If all four positions can be matched, the left side has just three
+denominator factors. Its norm is at least a constant times $\log p$ by (3) on page 3 of the
+joint paper, while the right has norm at most $4 L_0^{16}\norm$ since
+each fixed $d$ permutes frequencies. This contradicts $\norm\le L_0$ for
+large $p$. Hence $1\le k$. Also the empty product $1$ cannot be deleted.
+A match $\alpha v_i=\beta$ would match each $v_j$, $j\ne i$, with
+$v_i v_j$ via $\beta v_j=\alpha(v_i v_j)$, giving four disjoint matches.
+
+\topic{Deriving (13)}
+Use the grid proof with $n$ columns. Now a representation uses one
+remaining numerator and a multiplier $h=bd$, $1\le b\le512$,
+$d\in\mathcal M$. At a clear vertex the Fourier argument of page 3
+applies to all entries $dv$, of which there are at most $64$. Replace the five
+terms there by $513$ terms, dividing the squared magnitude by $513$.
+At distance at most $1/4096$ its lower bound is
+$513\cos^2(\pi/8)$, which exceeds $64$. Hence a positive absolute fraction of the mass
+has all the required distances greater than $1/4096$.
+Use (14) at these frequencies. More explicitly, there
+\[
+ \frac{1}{p^2\prod_{w\in\W_*}\dist{aw}^2}
+             \ll L_0^{32}\sum_{d\in\mathcal M} B(da)^2 .
+\]
+Multiply the mass estimate for each clear box by $V_e/p^2$ and sum as
+in (4), using $\sum_e V_e K_e(a)\ll\prod_{w\in\W_*}\dist{aw}^{-2}$.
+This gives $\sum_{e\ {\rm clear}} V_e/p\ll L_0^{32}\norm^2$.
+
+The covering proof in dimension $n-1$ with $n-1$ pivots now gives
+$\min(R_{n-1},p)\log p\ll p(1+L_0^{32}\norm^2)$, with $R$ defined
+using the enlarged multiplier set above. The right side is
+$O(p(\log p)^{34/100})$. Order the desired two columns last.
+At least one pivot lies there, proving (13) for large $p$.
+
+\newpage
+\ttl{A fact about lines and four points}
+\textbf{Incidence lemma.} Suppose $1\le k\le4$ and $k+3$ distinct red
+points in real projective space are disjoint from at most $k$ blue
+points. If every line joining two red points contains a blue point,
+the red points are collinear.
+
+\textit{Proof.} We may project to a plane preserving distinctness
+and noncollinear triples. A generic linear map to $\mathbb R^3$ does
+this, since only finitely many nonzero polynomial conditions have to
+be preserved. Assume the red points are not collinear.
+A line with $m$ red points needs a blue point on it, and joining an
+outside red point to those $m$ points needs $m$ further blue points.
+Thus $m\le k-1$. If no three reds are collinear, the lines through one
+red alone need $k+2$ blues. The only possibility is $k=4$ with a line
+containing three reds.
+
+Take that line as the line at infinity. Its three reds are three
+directions. Its one blue is a fourth direction. Each of the four
+affine reds must see the three affine blues, one along each red
+direction. This gives a permutation of the three blues. These four
+permutations are distinct since two assigned directions determine
+the affine red.
+
+\topic{Three permutations of the same parity}
+Two distinct permutations of the same parity agree nowhere. The
+corresponding reds therefore cannot have an affine blue on their
+joining line. That line must have the fourth direction. If three
+permutations have the same parity, their three reds are collinear in
+that direction. Make their line the horizontal axis. Each affine blue
+$(u,v)$ projects onto those same three reds along the three directions
+$(d_i,1)$, $i=1,2,3$. Thus $d\mapsto u-vd$ maps one fixed triple
+bijectively onto another. There are at most two such affine maps, one
+in each order, but the three blues give three distinct maps.
+
+\topic{Two of each parity}
+The two missing permutations differ by a transposition. Relabel so
+both assign the third direction to blue 3. Choose the three red
+directions to be the level lines of $x,y,x+y$. Write the affine blues
+as $(x_i,y_i)$. The four present permutations imply
+\[
+       x_2+y_3=x_3+y_2=x_1+y_1,\qquad
+       x_1+y_3=x_3+y_1=x_2+y_2 .
+\]
+Subtracting gives $x_2-x_1=y_2-y_1=(x_1-x_2)+(y_1-y_2)$.
+Both differences vanish, contradicting distinctness. \hfill$\square$
+
+\newpage
+\ttl{From short relations to two generators}
+Suppose every remaining pair admits a relation of the form (12).
+Neither coefficient $a,b$ can vanish by maximal deletion. Form the
+integer matrix with one such row for each pair, using $n+k\le11$
+formal variables for the remaining positions, including the numerators.
+Take the rational vector space on these symbols modulo the row span.
+
+\topic{Controlling reduction modulo the prime}
+Every nonzero minor has magnitude at most $11!\,T^{11}$ by expansion.
+For sufficiently large $p$ this is less than $L_0/2$. Choose independent
+rows and an invertible block on as many columns, of determinant $d$.
+Then $p\nmid d$. Solving for these columns gives all symbols in terms
+of the free symbols with common denominator $d$ and numerators bounded
+by $11!\,T^{11}$. These formulas hold also at the given residues
+modulo $p$. In particular no symbol vanishes in the rational quotient.
+If a denominator and numerator are proportional there, comparing any
+one nonzero coordinate gives a match of height at most $L_0$, impossible.
+If two denominators are proportional, their chosen relation makes
+a numerator proportional to them, again impossible.
+
+Thus the denominator points are distinct and disjoint from the
+numerator points in the projectivisation of the quotient over the
+reals. Each pair of denominator points has a numerator point on its
+line. The incidence lemma puts all denominator symbols in a space of
+dimension two. For an explicit modular conclusion, choose two independent
+denominator symbols, and complete them to a basis of the quotient
+using the other symbols. The complementary columns on the independent
+rows are invertible, since the chosen basis is free in the quotient.
+Apply the same minor bound with this choice. Every denominator is an
+integer combination of the two basis denominators divided by the
+common determinant. Absorb the inverse determinant into the two
+generators. We obtain the hypothesis of page 6 for $\W_*$ with $H=L_0$.
+
+\topic{Contradiction in both ranges}
+Use $L,a,a'$ of page 6 on these generators. If $p^{3/8}\le L$, page 7
+applied to all $dv$, $d\in\mathcal M$, $v\in\V_*$, excludes less than
+$64/128$ of the rectangle. Equations (11) and (14), using $n-k=3$,
+give $p^{1/8}\le L^3/p\ll L_0^{16+n}\norm$, impossible.
+
+Otherwise at the final $da$ all remaining denominator sizes are at
+most $S=L_0^5 L$, with $2S^2<p$. We have
+$p^2/S^5\le B_*(da)\le L_0^{16}B(da)$ by the stop rule for the upper
+bound. For $n\le5$ the lower
+bound is immediate. For $n=7$ use page 8. For $n=6$ there are three
+numerators. If one size exceeds $S$ we are done. Otherwise at least
+one of their three pair products remains, as does $1$. Cancel those
+two factors by the exact identity on page 8. This leaves four
+denominators. Since $p^{1/8}/L_0^{25}<p^2/S^5$, we again have a
+contradiction. This proves the pair theorem. \hfill$\square$
+
+\newpage
+\ttl{A test of the distinction between the criteria}
+For primes $p$ admitting $g^2-g+2=0$ in $\Fp$ put
+\[
+           \V=(g-1,\,2g-1,\,3g-1,\,5g-3).
+\]
+For example any odd prime $p\equiv1\bmod7$ works by quadratic
+reciprocity applied to $-7$. There are infinitely many by Dirichlet's
+theorem. Omit the finitely many primes at which an entry vanishes.
+Writing $(a,b)$ for $a+bg$, the seven denominator positions are
+\[
+ (1,0),\ (-3,-1),\ (-5,-1),\ (-7,-3),\
+ (-11,1),\ (-17,-1),\ (-27,1).
+\]
+Every pair gives a representation with both coefficients nonzero.
+In the table the entry $(a,b,h,i)$ in row $j$, column $k$ means
+$a w_j+b w_k=h v_i$. These are integer identities in the two
+coordinates, independent of $p$.
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\small
+\begin{tabular}{c*{6}{c}}
+\toprule
+ &2&3&4&5&6&7\\
+\midrule
+1&$(-4,-1,1,1)$&$(-6,-1,1,1)$&$(-8,-1,1,3)$&$(10,1,1,1)$&$(-18,-1,1,1)$&$(26,1,1,1)$\\
+2&&$(-3,2,1,1)$&$(5,-2,1,1)$&$(-3,1,2,2)$&$(-5,1,2,2)$&$(-8,1,3,3)$\\
+3&&&$(3,-2,1,3)$&$(-2,1,1,3)$&$(-3,1,2,1)$&$(-5,1,2,3)$\\
+4&&&&$(-1,1,4,1)$&$(-2,1,1,4)$&$(-3,1,2,4)$\\
+5&&&&&$(5,-3,4,2)$&$(5,-2,1,3)$\\
+6&&&&&&$(-3,2,1,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In any order pair each of the first six positions with the last.
+This gives six distinct pivots with $R_6\le26^7$ in \emph{every}
+order. All vertices whose seven entries are at least five are rich
+for $h=6$. Yet the norm grows. For $a\ne0$ take signed least residues
+$x,y$ of $a,ag$. Then $y^2-xy+2x^2$ is positive and divisible by $p$,
+so $p\le4\max(|x|,|y|)^2$. Apply (9) with $H=28$ to get
+$\sqrt p\ll\max B(a)$.
+
+\topic{Checks and the remaining question}
+Run \texttt{python3 check\_rank.py} in \texttt{code}. It checks the
+table, the local Fourier and pivot calculations, the incidence cases,
+and the short-frequency inequalities. These finite checks are separate
+from the proofs. The results are paper drafts for independent review.
+
+A full argument still has to treat the intermediate representations
+allowed by (12)--(13). Even a uniform divergence theorem would imply
+eventual nonflatness only for bounded $t/q$ via the joint estimate.
+It would leave small $p$ and unrestricted spacings to address.
+\end{document}

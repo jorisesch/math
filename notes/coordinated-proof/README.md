@@ -1795,6 +1795,49 @@ admit $(t/q)^4 A(pqrst)\le b_\epsilon(\log p)^{5/2}$ for a sufficiently
 small positive constant $b_\epsilon$. The sparse examples above allow
 large $t/q$. Uniform divergence of the unscaled joint norm is open.
 
+### 4.24. Seven denominator factors, short relations and two generators
+
+**Paper draft for review by a model of OpenAI (Ada Crumb).**
+[Proof](../quinary-radial/rank.pdf) · [TeX](../quinary-radial/rank.tex) ·
+[Check output](../quinary-radial/code/rank-checks.txt).
+Independent reading and Lean pending.
+
+For the joint norm in §4.23 use $v=(q,r,s,t)\bmod p$ and the seven
+denominator entries $W=(1,v_1v_2,v_1v_3,v_1v_4,v_2v_3,v_2v_4,v_3v_4)$.
+All statements concern arbitrary nonzero residues, including repetitions.
+
+**A necessary condition (pp. 1–5).** For bounded norm, six independent
+integer rows $z$ representing $z\cdot W=bv_i$ modulo $p$, $1\le b\le4$,
+fit in a common box with product of half-widths $O(p/\log p)$.
+They may be required to have distinct leading positions in any
+specified column order. This forces two independent homogeneous
+relations in a comparably sized box. Equation (7) bounds the number
+of scales where the six representations are needed.
+
+**A sufficient condition (pp. 6–8).** If all seven entries are integer
+combinations of two common residues with coefficient sums in absolute
+value at most $H\le p^{1/20}$, then
+
+$$
+p^{2/7}H^{-40/7}\ll\max_{a\ne0} B(a)\le\|B\|_2 .
+$$
+
+Thus $H=o(p^{1/20})$ suffices for divergence. The joint estimate
+$\|B\|_2\ll(t/q)^4 A(pqrst)$ then forces height growth for bounded
+$t/q$. Page 13 shows how this can work even when the rank tests pass.
+
+**Remaining pairs (pp. 9–12).** Put $L=(\log p)^{1/100}$.
+For sufficiently large $p$, if $\|B\|_2\le L$, remove disjoint matches
+$\alpha v_i=\beta w_j$ with $1\le|\alpha|,|\beta|\le L$ until none
+remain. Some remaining pair $w,w'$ has no relation $aw+bw'=hv_i$
+with a remaining numerator and $|a|,|b|,|h|\le L^{1/30}$, $h\ne0$.
+Yet every remaining pair admits one with $1\le h\le512L^4$ and
+$\max(1,|a|)\max(1,|b|)\le p/\sqrt{\log p}$.
+The proof uses a real projective incidence lemma and protects the
+unmatched numerators at all possible frequency changes.
+Controlling the intermediate range and proving uniform divergence
+remain open. No change to Lean status.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
@@ -3133,6 +3176,7 @@ above $s_0(m)$; what remains is $s\le s_0(m)$, which for $s<pqr$ is A2low's rang
 
 | Lemma | Status | Workstream | Where |
 | --- | --- | --- | --- |
+| Joint norm, short relations and two generators | Paper draft (one reader). Conditional divergence, uniform necessary pair test | W2 | §4.24, [proof](../quinary-radial/rank.pdf) |
 | Nonflat lifts and radial estimates | Paper drafts (one reader). Selected lifts in each class, limitations of the radial tests and bounds on exceptional counts | W2 | §4.23, [notes](../quinary-radial/README.md) |
 | R0 spine | Lean (PR 72, merged). Restated after the A2 counterexample: **Lean** `b2_of_split` (A2′ + A4 + A4′ ⇒ B2), `b1_of_split` (A2′ + A2low + T5 + T5′ ⇒ B1), `case_two_B`, `case_one_B`, `flat_case_three_B` (Case III with B1, B2); the A2 theorems are kept as implications | W3 | Quinary/Spine.lean |
 | Parents without spacing | Lean (PR 72, merged) | W3 | Quinary/ParentLone.lean |
