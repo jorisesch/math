@@ -12,6 +12,39 @@ Elder's conjecture asks whether $1<A$ always.
 that pass the radial tests at every radius. This identifies a limitation
 of the tests. The existence of a flat polynomial remains open.
 
+## Can the joint norm stay bounded?
+
+[Seven denominator factors](rank.pdf) (13 pages, [TeX](rank.tex),
+[finite checks](code/rank-checks.txt)) gives three symbolic tests.
+Uniform divergence over all four residues remains open.
+
+Write the four nonzero residues as $v_i$ and take the seven positions
+$W=(1,v_1v_2,v_1v_3,v_1v_4,v_2v_3,v_2v_4,v_3v_4)$, retaining repetitions.
+The joint norm is the square root of the **sum** of $B(a)^2$ over all
+nonzero frequencies, with $B$ defined on page 1.
+
+* **Pages 1–5.** If the norm stays bounded, six independent integer
+  rows must each represent one of $v_i,2v_i,3v_i,4v_i$ as a combination
+  of the seven entries. They fit in a common box with product of
+  half-widths $O(p/\log p)$. Two independent combinations of the seven
+  entries must vanish modulo $p$ in a comparably sized box.
+* **Pages 6–8.** Suppose all seven entries can be written as
+  $\alpha b+\beta c$ for the same two residues $b,c$, with
+  $|\alpha|+|\beta|\le H$. For $H\le p^{1/20}$ the norm is at least an
+  absolute constant times $p^{2/7}/H^{40/7}$. This proves divergence
+  whenever $H=o(p^{1/20})$. For instance, the four entries $g+i$,
+  $1\le i\le4$, with $g^2=-1$ have a lower bound of order $\sqrt p$.
+* **Pages 9–13.** Remove short proportional matches as on page 9.
+  A small norm forces some remaining pair to avoid all the short
+  relations (12), although every remaining pair must have a relation
+  within (13). A projective incidence argument gives the lower cutoff.
+  Page 13 exhibits a family that satisfies all the rank requirements
+  but has a growing norm.
+
+These are paper drafts. The height implication also depends on $t/q$.
+The unresolved step is to control intermediate representations, where
+a pair avoids the small box yet admits a relation within the larger bound.
+
 ## What the coefficient calculation proves
 
 Put $m=pqr$, $D=\varphi(m)$, $E=m-D$ and
@@ -82,7 +115,7 @@ of the joint paper. This would still leave other spacings and small $p$.
 ## Reproduction
 
 From this directory use Python 3.9 or later with assertions enabled.
-All four scripts use the standard library.
+All five scripts use the standard library.
 
 ```sh
 cd code
@@ -90,10 +123,11 @@ python3 check_contact.py
 python3 check_paired.py
 python3 verify.py
 python3 verify_boxes.py
+python3 check_rank.py
 ```
 
 Recorded outputs cover the [coefficient identities](code/contact-checks.txt),
-[paired estimates](code/paired-checks.txt), [joint estimates](code/joint-checks.txt)
-and [box counts](code/boxes.txt). The scripts check examples and intermediate
+[paired estimates](code/paired-checks.txt), [joint estimates](code/joint-checks.txt),
+[box counts](code/boxes.txt) and [rank and incidence checks](code/rank-checks.txt). The scripts check examples and intermediate
 steps. The general arguments are in the papers.
 Each PDF builds with two passes of pdfLaTeX on its source.

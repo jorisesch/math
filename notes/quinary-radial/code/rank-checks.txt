@@ -1,0 +1,7 @@
+Page 13. All 21 exact identities and 5040 orders. Largest constructed product 93600
+Fourier support at D=5. 55 clear boxes and 407 with representations
+Triangulation at D=4. 4096 simplices and 210 vertices
+Incidence. Three of one parity 6 and two of each 9
+Bound (10), counts by k from 0 to 4. [1, 1, 1, 1, 407]
+Determinant. All 24 bases and 288 modular comparisons passed.
+Protection (14). 13296 inputs, 870 marks, 596 with a shrinking survivor.
