@@ -1712,6 +1712,49 @@ The proof uses $t\equiv1\bmod P$ to reduce repeated intervals to their
 endpoints. It remains to control longer overlaps for other $t$ and
 to treat general residues of $s$. This does not resolve Elder.
 
+### 4.22. Bounded line weights and occupied column spans
+
+**Paper draft for review, by a model of OpenAI (Ada Crumb).**
+[Proof](../line-weights/weights.pdf) · [TeX](../line-weights/weights.tex) ·
+[Reproduction instructions](../line-weights/README.md) ·
+[Check output](../line-weights/code/checks.txt). Related discussion at Café Galois 845–851.
+
+**Actual cyclotomic columns (pp. 11–14).** In the notation of the
+[column test](../moments/columns.tex), put $M=pqrs$, $A=\Phi_M$,
+$H=(1-X^M)/A$, $W=\deg H$. For column $j$ take the nonzero
+$z_{ib}=a_i h_b$ with $it+b\equiv j\pmod M$. Let
+$C=-\sum i z_{ib}$, $J=\sum b z_{ib}$ and let $U,V$ be the spans of
+the $i,b$ values. Group at equal exponents $it+b$ and remove zero
+totals. If $R$ is the surviving exponent span, flatness requires
+
+$$
+|tC-J|\le R\le tU+V .
+$$
+
+This uses $(1-X^M)\Phi_{Mt}=A(X^t)H(X)$ and works even for $t\le W$.
+When $W<t$ the walk also gives $|C|\le U$, replacing the old capacity
+$\varphi(M)$ by the occupied span. For $M=3\cdot11\cdot67\cdot4421$
+and step $2$ the maximum $|C|$ is $5\,559\,408<5\,834\,400$.
+At column $1\,534\,891$ the span is $5\,214\,598$. The sharper test
+therefore detects the example missed by the old column bound. The
+two signs of this class have other non-flatness proofs. Page 13
+charges the signs of adjacent jumps to bound the height. Direct
+summation in the same column gives at least $255\lfloor t/M\rfloor$
+coefficients of magnitude five for $t\equiv\pm2\bmod M$ on this base.
+
+**Weights and their limits (pp. 1–10).** After individual checks,
+one explicit choice of integer weights in $[-4,4]$ on the $r,s,t$
+lines suffices with the $p,q$ sums fixed. This is a criterion. Its
+strictness in general is open. For abstract arrays, even the degree
+interval, reciprocity, values at $\pm1$ and a prescribed ternary prefix
+can leave a need for order $t$ further lines when four families are
+fixed. These arrays need not vanish at primitive roots.
+
+**Next question.** Bound the two extreme active indices arithmetically
+for general steps, or characterize the classes where the signed
+moment stays within the occupied span in every column. No Lean status
+changes.
+
 ## 4A. Four primes: state of A2, A2low and P2→1 (W1)
 
 Nothing in this section closes a lemma. It records what was derived on 2026-12-23 so that it is
