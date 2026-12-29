@@ -1,5 +1,7 @@
 # A negative mean cyclotomic coefficient at degree 3076
 
+By [@jorisesch](https://github.com/jorisesch)
+
 *First published 29 December 2026.*
 
 **The first negative term of [OEIS A086811](https://oeis.org/A086811) is at index 3076.**
