@@ -91,3 +91,4 @@ import Math.NumberTheory.Cyclotomic.Quinary.InverseVariable
 import Math.NumberTheory.Cyclotomic.Quinary.InversePlus
 import Math.NumberTheory.Cyclotomic.Quinary.InverseOther
 import Math.NumberTheory.Cyclotomic.Quinary.InverseThree
+import Math.NumberTheory.Cyclotomic.TernaryFlat.KaplanPmOne
