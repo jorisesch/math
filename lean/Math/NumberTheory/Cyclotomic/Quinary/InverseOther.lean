@@ -483,16 +483,15 @@ lemma not_flat_of_Wn {t d k z : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime
   rw [hW]
   rcases hw with h | h <;> rw [h] <;> norm_num
 
-/-- **Variable inverse steps, `q ≢ ±1 (mod p)`** (row II). For primes `p < q < r < s` with
-`q ≢ ±1 (mod p)`, a step `2 ≤ d ≤ p - 2` with `d p < 2 q`, `r > 2q + 1` (or `d = 2`, `r > 2q`),
-`d · deg ψ_pqrs + 1 < pqrs`, and a prime `t` with `d t ≡ ±1 (mod pqrs)`, `Φ_pqrst` is not flat. -/
-theorem not_flat_inv_other {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
-    (hs : s.Prime) (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (hd2 : 2 ≤ d)
+/-- **The window of row II.** For a prime `p < q` with `q ≢ ±1 (mod p)` and a step
+`2 ≤ d ≤ p - 2` with `d p < 2 q`, one of the rows F, B, B₂ gives a short window
+`Wn p q d k (p - z) = ±2` with `y = k + d z < d q` and `k ≤ 2q + 1` (`k ≤ 2q` when `d = 2`). The
+bound on `k` is passed as `k < R`. -/
+lemma exists_window_other {d R : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p < q) (hd2 : 2 ≤ d)
     (hdp : d + 2 ≤ p) (hq1 : q % p ≠ 1) (hqm : q % p ≠ p - 1) (hdq : d * p < 2 * q)
-    (hr2 : 2 * q + 1 < r ∨ (d = 2 ∧ 2 * q < r))
-    (hE : d * (psi (p * q * r * s)).natDegree + 1 < p * q * r * s)
-    (hdt : (d * t) % (p * q * r * s) = 1 ∨ (d * t) % (p * q * r * s) = p * q * r * s - 1) :
-    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
+    (hR : 2 * q + 1 < R ∨ (d = 2 ∧ 2 * q < R)) :
+    ∃ k z : ℕ, z < p ∧ k + d * z < d * q ∧ k < R ∧
+      (Wn p q d k (p - z) = 2 ∨ Wn p q d k (p - z) = -2) := by
   haveI := Fact.mk hp
   have hp2 := hp.two_le
   have hp3 : 3 ≤ p := by omega
@@ -501,9 +500,11 @@ theorem not_flat_inv_other {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Pri
   have hd : ((d : ℕ) : ZMod p) ≠ 0 := by
     rw [Ne, ZMod.natCast_eq_zero_iff]
     intro h; have := Nat.le_of_dvd (by omega) h; omega
-  have hW : ∀ k z : ℕ, z < p → k + d * z < d * q → k < r → ∀ w : ℤ, (w = 2 ∨ w = -2) →
-      Wn p q d k (p - z) = w → ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 :=
-    fun k z h1 h2 h3 w hw hWn => not_flat_of_Wn hp hq hr hs ht hpq hqr hrs hd2 hdp hE hdt h1 h2 h3 hw hWn
+  have hW : ∀ k z : ℕ, z < p → k + d * z < d * q → k < R → ∀ w : ℤ, (w = 2 ∨ w = -2) →
+      Wn p q d k (p - z) = w → ∃ k z : ℕ, z < p ∧ k + d * z < d * q ∧ k < R ∧
+        (Wn p q d k (p - z) = 2 ∨ Wn p q d k (p - z) = -2) := by
+    rintro k z h1 h2 h3 w (rfl | rfl) hWn
+    exacts [⟨k, z, h1, h2, h3, Or.inl hWn⟩, ⟨k, z, h1, h2, h3, Or.inr hWn⟩]
   -- `λ` with `d λ ≡ ±1`, `1 ≤ λ < p / 2`
   obtain ⟨lam, hl1, h2l, hsign⟩ : ∃ lam, 1 ≤ lam ∧ 2 * lam < p ∧
       (((d : ℕ) : ZMod p) * (lam : ℕ) = 1 ∨ ((d : ℕ) : ZMod p) * (lam : ℕ) = -1) := by
@@ -646,8 +647,8 @@ theorem not_flat_inv_other {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Pri
         rw [← Nat.mul_succ, show (2 * L - 1).succ = 2 * L by omega]; ring
       have h2B : d * (p - 2 * L) + 2 * (d * L) = d * p := by
         rw [show 2 * (d * L) = d * (2 * L) by ring, ← mul_add]; congr 1; omega
-      have hr' : 2 * q + 1 < r := by
-        rcases hr2 with h | h
+      have hr' : 2 * q + 1 < R := by
+        rcases hR with h | h
         · exact h
         · omega
       rcases hsign with h | h
@@ -655,6 +656,19 @@ theorem not_flat_inv_other {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Pri
         rw [hz]; exact rowB2_plus hp hq hpq hp3 hd2 hd h hL hgt h2L hl1 (by omega)
       · refine hW (2 * q) (2 * L - 1) (by omega) (by omega) (by omega) _ (Or.inl rfl) ?_
         rw [hz]; exact rowB2_minus hp hq hpq hp3 hd2 hd h hL hgt h2L hl1 (by omega)
+
+/-- **Variable inverse steps, `q ≢ ±1 (mod p)`** (row II). For primes `p < q < r < s` with
+`q ≢ ±1 (mod p)`, a step `2 ≤ d ≤ p - 2` with `d p < 2 q`, `r > 2q + 1` (or `d = 2`, `r > 2q`),
+`d · deg ψ_pqrs + 1 < pqrs`, and a prime `t` with `d t ≡ ±1 (mod pqrs)`, `Φ_pqrst` is not flat. -/
+theorem not_flat_inv_other {t d : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (ht : t.Prime) (hpq : p < q) (hqr : q < r) (hrs : r < s) (hd2 : 2 ≤ d)
+    (hdp : d + 2 ≤ p) (hq1 : q % p ≠ 1) (hqm : q % p ≠ p - 1) (hdq : d * p < 2 * q)
+    (hr2 : 2 * q + 1 < r ∨ (d = 2 ∧ 2 * q < r))
+    (hE : d * (psi (p * q * r * s)).natDegree + 1 < p * q * r * s)
+    (hdt : (d * t) % (p * q * r * s) = 1 ∨ (d * t) % (p * q * r * s) = p * q * r * s - 1) :
+    ¬ ∀ x, |(cyclotomic (p * q * r * s * t) ℤ).coeff x| ≤ 1 := by
+  obtain ⟨k, z, hz, hy, hk, hw⟩ := exists_window_other hp hq hpq hd2 hdp hq1 hqm hdq hr2
+  exact not_flat_of_Wn hp hq hr hs ht hpq hqr hrs hd2 hdp hE hdt hz hy hk hw rfl
 
 /-- **Variable inverse steps, every residue of `q`.** For primes `p < q < r < s` and `t`, a step
 `2 ≤ d ≤ p - 2` with `d p < 2 q < d q < r` and `d · deg ψ_pqrs + 1 < pqrs`: if
