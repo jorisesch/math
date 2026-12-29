@@ -1,5 +1,7 @@
 # A negative mean cyclotomic coefficient at degree 3076
 
+*First published 29 December 2026.*
+
 **The first negative term of [OEIS A086811](https://oeis.org/A086811) is at index 3076.**
 This is a computer-assisted counterexample to the lower bound in
 [Gallot, Moree and Hommersom, Conjecture 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=8).
@@ -35,11 +37,11 @@ Trial division confirms that 769 and 3079 are prime.
 
 ## Reducing the divisor sum
 
-Let $P$ be the set of primes up to $n$. Write $d_S=\prod_{p\in S}p$.
-Every divisor $d$ of $M_n$ is uniquely $d_S t$ with $t\mid n$ and
-$\operatorname{supp}(t)\subseteq S\subseteq P$, where support means the set of
-prime factors. Indeed, take $S$ to be the support of $d$ and remove one copy
-of each prime. The remaining exponents are bounded by those of $n$.
+Let $P$ be the set of primes up to $n$ and let $R(t)$ be the set of distinct prime
+divisors of $t$. Write $d_S=\prod_{p\in S}p$.
+Every divisor $d$ of $M_n$ has a unique expression $d=d_S t$ with $t\mid n$
+and $R(t)\subseteq S\subseteq P$. Indeed, take $S=R(d)$ and remove one copy
+of each prime from $d$. The remaining exponents are bounded by those of $n$.
 Consequently $M_n/d=(n/t)\prod_{p\in P\setminus S}p$.
 
 Set $C_1=1-X$ and $C_d=\Phi_d$ for $d>1$. These series have constant coefficient one.
@@ -67,7 +69,7 @@ Adding the two orientations removes that choice and gives, with $L=n/t$ in each 
 
 $$
 2b(n,q)=\sum_{t\mid n} L
-\sum_{\operatorname{supp}(t)\subseteq S\subseteq P}
+\sum_{R(t)\subseteq S\subseteq P}
 \left(\prod_{p\in P\setminus S}p\right)
 [X^L](F_S+F_S^{-1}).
 $$
