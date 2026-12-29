@@ -1,0 +1,20 @@
+Lean 4.33.1, formal-conjectures 9097e2f90e66
+SHA-256 of checks/A086811.lean  94418ff62dcc9c681bbba79aa1046f6dbf64bfefdbbb2888ea5a01f7f470309f
+
+The placeholder warning comes from the upstream statement. The conditional theorem and its helpers have no placeholders.
+
+⚠ [8706/8707] Replayed OMAStatements.S_oeis_a086811_c2
+warning: OMAStatements/S_oeis_a086811_c2.lean:45:8: declaration uses `sorry`
+✔ [8707/8707] Built OMAReductions.Moeller (41s)
+Build completed successfully (8707 jobs).
+'Moeller.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moeller.twice_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moeller.twice_b_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moeller.refute_of_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moeller.refute_of_scan (h : Moeller.scan 3076 < 0) :
+  ¬∀ (n q : ℕ), 2 ≤ n → Nat.Prime q → n < q → 0 ≤ OMA.S_oeis_a086811_c2.b n q
+Moeller.twice_b_scan {n q : ℕ} (hn : 2 ≤ n) (hq : Nat.Prime q) (h : n < q) :
+  2 * OMA.S_oeis_a086811_c2.b n q = Moeller.scan n
+'Moeller.refute_of_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moeller.refute_of_negative (h : Moeller.total 3076 < 0) :
+  ¬∀ (n q : ℕ), 2 ≤ n → Nat.Prime q → n < q → 0 ≤ OMA.S_oeis_a086811_c2.b n q

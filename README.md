@@ -42,6 +42,11 @@ The proof here removes both restrictions. Elder’s conjecture for arbitrary $t$
 
 ## Further results and notes
 
+[**A negative mean cyclotomic coefficient at degree 3076**](notes/a086811/README.md).
+The first negative term of [OEIS A086811](https://oeis.org/A086811) occurs at 3076.
+Two exact computations agree. Lean verifies the reduction to a finite sum,
+and the numerical sign is checked externally.
+
 <details>
 <summary><strong>Full index of results, Lean declarations and papers</strong></summary>
 
