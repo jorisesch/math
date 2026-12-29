@@ -1,7 +1,7 @@
 # Cyclotomic coefficients in Lean 4
 
 The *height* $A(n)$ is the largest absolute value of a coefficient of $\Phi_n$.
-We call $\Phi_n$ *flat* when $A(n)=1$. Both proofs below use
+We call $\Phi_n$ *flat* when $A(n)=1$. The proofs in sections 1 and 2 use
 [Lean 4](https://lean-lang.org) and [Mathlib](https://github.com/leanprover-community/mathlib4)
 with only Lean’s three standard axioms.
 
@@ -36,16 +36,28 @@ The proof here removes both restrictions. Elder’s conjecture for arbitrary $t$
 · [Short proof (PDF)](notes/quinary-pm-one/quinary-pm-one-short.pdf)
 · [Full proof and Lean guide (PDF)](notes/quinary-pm-one/quinary-pm-one.pdf)
 
+## 3. A negative mean cyclotomic coefficient at degree 3076
+
+The first negative term of [OEIS A086811](https://oeis.org/A086811) occurs at $n=3076$.
+This refutes the lower bound in Conjecture 1 of Gallot, Moree and Hommersom.
+The mean coefficient at this degree satisfies
+
+$$
+\lim_{K\to\infty}\frac{1}{K}\sum_{k=1}^{K}[X^{3076}]\Phi_k(X) < 0.
+$$
+
+Lean proves the reduction to a finite sum. Two exact integer computations
+establish its sign outside Lean and agree on all 1,307 digits of the scaled value.
+
+[Derivation and reproduction instructions](notes/a086811/README.md)
+· [Exact value](notes/a086811/checks/A086811-3076.txt)
+· [Lean reduction](notes/a086811/checks/A086811.lean)
+
 ---
 
 <a name="results"></a>
 
 ## Further results and notes
-
-[**A negative mean cyclotomic coefficient at degree 3076**](notes/a086811/README.md).
-The first negative term of [OEIS A086811](https://oeis.org/A086811) occurs at 3076.
-Two exact computations agree. Lean verifies the reduction to a finite sum,
-and the numerical sign is checked externally.
 
 <details>
 <summary><strong>Full index of results, Lean declarations and papers</strong></summary>
