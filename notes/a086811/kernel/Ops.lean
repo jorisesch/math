@@ -468,4 +468,219 @@ theorem rangeOK_spec {L t W r : ℕ} (hr : r < W) {u : ℕ → ℕ} (hu : ∀ i 
       have : 2 ^ r * 2 ^ (W - r - 1) = 2 ^ (W - r - 1) * 2 ^ r := mul_comm _ _
       omega
 
+/-! ## Spreading for the large-prime multiplication -/
+
+theorem onesSq_eq (sq : ℕ) : ∀ f n, n < 2 ^ f → onesSq sq f n = ofDig (2 ^ sq) (fun _ => 1) n := by
+  intro f
+  induction f with
+  | zero => intro n hn; simp at hn; subst hn; rfl
+  | succ f ih =>
+    intro n hn
+    by_cases h0 : n = 0
+    · subst h0; rfl
+    have hb : Nat.beq n 0 = false := Bool.eq_false_iff.mpr (fun h => h0 (Nat.eq_of_beq_eq_true h))
+    have hh : n / 2 < 2 ^ f := by rw [pow_succ] at hn; omega
+    have IH := ih (n / 2) hh
+    have hsum : ∀ h, ofDig (2 ^ sq) (fun _ => 1) (2 * h)
+        = ofDig (2 ^ sq) (fun _ => 1) h + ofDig (2 ^ sq) (fun _ => 1) h * 2 ^ (sq * h) := by
+      intro h
+      unfold ofDig
+      rw [two_mul, sum_range_add, sum_mul]
+      congr 1
+      refine sum_congr rfl fun i _ => ?_
+      simp only [one_mul]
+      rw [← pow_mul, ← pow_mul, ← pow_add]; congr 1; ring
+    unfold onesSq
+    simp only [hb, cond_false]
+    show (bif Nat.beq (n % 2) 1 then _ else _) = _
+    rcases Nat.mod_two_eq_zero_or_one n with hm | hm
+    · have hbm : Nat.beq (n % 2) 1 = false := by rw [hm]; rfl
+      rw [hbm]
+      show onesSq sq f (n / 2) + onesSq sq f (n / 2) <<< (sq * (n / 2)) = _
+      rw [IH, Nat.shiftLeft_eq, ← hsum]
+      congr 1; omega
+    · have hbm : Nat.beq (n % 2) 1 = true := by rw [hm]; rfl
+      rw [hbm]
+      show onesSq sq f (n / 2) + onesSq sq f (n / 2) <<< (sq * (n / 2)) + 1 <<< (sq * (2 * (n / 2))) = _
+      rw [IH, Nat.shiftLeft_eq, Nat.shiftLeft_eq, ← hsum, one_mul]
+      have : n = 2 * (n / 2) + 1 := by omega
+      conv_rhs => rw [this]
+      unfold ofDig
+      rw [sum_range_succ, one_mul, pow_mul]
+
+theorem window_of_split {X A s u C : ℕ} (hX : X = A + 2 ^ s * (u + 2 ^ 16 * C))
+    (hA : A < 2 ^ s) (hu : u < 2 ^ 16) : X / 2 ^ s % 2 ^ 16 = u := by
+  subst hX
+  rw [Nat.add_mul_div_left _ _ (by positivity), Nat.div_eq_of_lt hA, zero_add,
+    Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hu]
+
+theorem ones_split (b : ℕ) {j m : ℕ} (hj : j < m) :
+    ofDig b (fun _ => 1) m = ofDig b (fun _ => 1) j + b ^ j + b ^ j * b * ofDig b (fun _ => 1) (m - (j + 1)) := by
+  obtain ⟨r, rfl⟩ : ∃ r, m = j + 1 + r := ⟨m - (j + 1), by omega⟩
+  simp only [Nat.add_sub_cancel_left]
+  unfold ofDig
+  rw [sum_range_add, sum_range_succ, mul_sum]
+  simp only [one_mul]
+  congr 1
+  refine sum_congr rfl fun i _ => ?_
+  rw [← pow_succ, ← pow_add]
+
+theorem geom_ones_lt {e j : ℕ} (he : 1 ≤ e) (hj : 1 ≤ j) :
+    ofDig (2 ^ e) (fun _ => 1) j < 2 ^ (e * (j - 1) + 1) := by
+  obtain ⟨k, rfl⟩ : ∃ k, j = k + 1 := ⟨j - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  induction k with
+  | zero => unfold ofDig; simp
+  | succ k ih =>
+    unfold ofDig at ih ⊢
+    rw [sum_range_succ]
+    simp only [one_mul] at ih ⊢
+    have h1 : 2 ^ (e * k + 1) ≤ 2 ^ (e * (k + 1)) := Nat.pow_le_pow_right (by norm_num) (by
+      rw [mul_add, mul_one]; omega)
+    have h2 : (2 ^ e) ^ (k + 1) = 2 ^ (e * (k + 1)) := by rw [← pow_mul]
+    have h3 : 2 ^ (e * (k + 1) + 1) = 2 ^ (e * (k + 1)) + 2 ^ (e * (k + 1)) := by
+      rw [pow_succ]; ring
+    omega
+
+/-- one window of the spreading product: with `g = ∑_{i<m} u_i 2^{16 i}` and
+`X = g ∑_{j<m} 2^{(sq-16) j}`, bits `[sq j, sq j + 16)` of `X` hold `u_j` -/
+theorem spread_window {sq m : ℕ} (hsq : 16 * (m + 2) ≤ sq) {u : ℕ → ℕ} (hu : ∀ i < m, u i < 2 ^ 16)
+    {j : ℕ} (hj : j < m) :
+    ofDig (2 ^ 16) u m * ofDig (2 ^ (sq - 16)) (fun _ => 1) m / 2 ^ (sq * j) % 2 ^ 16 = u j := by
+  set g := ofDig (2 ^ 16) u m with hg
+  have hglt : g < 2 ^ (16 * m) := by rw [pow_mul]; exact ofDig_lt hu
+  set e := sq - 16 * (j + 2) with he
+  -- the powers of two involved, as products of four atoms
+  set P := 2 ^ (16 * j) with hP
+  set Q := 2 ^ ((sq - 16) * j) with hQ
+  set T : ℕ := 2 ^ 16 with hT
+  set E := 2 ^ e with hE
+  have hPQ : 2 ^ (sq * j) = P * Q := by
+    rw [hP, hQ, ← pow_add]; congr 1
+    rw [← Nat.add_mul, Nat.add_sub_cancel' (by omega)]
+  have hPT : 2 ^ (16 * (j + 1)) = P * T := by rw [hP, hT, ← pow_add]; ring_nf
+  have hS16 : 2 ^ (sq - 16) = T * P * E := by
+    rw [hT, hP, hE, ← pow_add, ← pow_add]; congr 1; omega
+  -- split g around digit j
+  set glo := g % P with hglo
+  set gh := g / (P * T) with hgh
+  have hgsplit : g = glo + P * (u j + T * gh) := by
+    have h1 := Nat.mod_add_div g P
+    have h2 := Nat.mod_add_div (g / P) T
+    have h3 : g / P % T = u j := by
+      rw [hP, hT, pow_mul]; exact ofDig_digit hu hj
+    have h4 : g / P / T = gh := by rw [Nat.div_div_eq_div_mul]
+    rw [h3, h4] at h2
+    nth_rewrite 1 [← h1]; rw [← h2]
+  -- split the multiplier sum around j
+  set Sj := ofDig (2 ^ (sq - 16)) (fun _ => 1) j with hSj
+  set R := ofDig (2 ^ (sq - 16)) (fun _ => 1) (m - (j + 1)) with hR
+  have hsum : ofDig (2 ^ (sq - 16)) (fun _ => 1) m = Sj + Q + Q * (T * P * E) * R := by
+    rw [ones_split _ hj, hSj, hR, hQ, ← hS16, pow_mul]
+  -- the low part, below 2^(sq j)
+  have hAlt : g * Sj + glo * Q < P * Q := by
+    have hlo : glo < P := Nat.mod_lt _ (by positivity)
+    rcases Nat.eq_zero_or_pos j with h0 | hpos
+    · have : Sj = 0 := by rw [hSj, h0]; rfl
+      have hP1 : P = 1 := by rw [hP, h0]; rfl
+      have h0' : glo = 0 := by rw [hP1] at hlo; omega
+      rw [this, hP1, h0']; simp only [mul_zero, zero_mul, add_zero, one_mul]; positivity
+    · have hS := geom_ones_lt (e := sq - 16) (j := j) (by omega) hpos
+      rw [← hSj] at hS
+      have e1 : g * Sj < Q := by
+        calc g * Sj ≤ 2 ^ (16 * m) * 2 ^ ((sq - 16) * (j - 1) + 1) :=
+              Nat.mul_le_mul hglt.le hS.le
+          _ = 2 ^ (16 * m + (sq - 16) * (j - 1) + 1) := by rw [← pow_add]; ring_nf
+          _ < Q := by
+            rw [hQ]; apply Nat.pow_lt_pow_right (by norm_num)
+            have : (sq - 16) * (j - 1) + (sq - 16) = (sq - 16) * j := by
+              rw [← mul_add_one, Nat.sub_add_cancel (show 1 ≤ j from hpos)]
+            omega
+      have e2 : glo * Q + Q ≤ P * Q := by
+        rw [← add_one_mul]; exact Nat.mul_le_mul_right _ hlo
+      omega
+  have hu' := hu j hj
+  apply window_of_split (A := g * Sj + glo * Q) (C := gh + g * E * R) _ (by rw [hPQ]; exact hAlt) hu'
+  rw [hsum, hPQ, ← hT]
+  clear_value glo gh
+  rw [hgsplit]
+  ring
+
+/-- keeping the low 16 bits of every `sq`-bit slot -/
+theorem land_window {sq m : ℕ} (hsq : 16 ≤ sq) (X : ℕ) :
+    X &&& ofDig (2 ^ sq) (fun _ => 2 ^ 16 - 1) m
+      = ofDig (2 ^ sq) (fun j => X / 2 ^ (sq * j) % 2 ^ 16) m := by
+  have hpos : 0 < sq := by omega
+  have h16 : 2 ^ 16 ≤ 2 ^ sq := Nat.pow_le_pow_right (by norm_num) hsq
+  have hd1 : ∀ i < m, (fun _ => 2 ^ 16 - 1) i < 2 ^ sq := fun i _ => by simp only; omega
+  have hd2 : ∀ i < m, (fun j => X / 2 ^ (sq * j) % 2 ^ 16) i < 2 ^ sq := fun i _ => by
+    simp only; exact lt_of_lt_of_le (Nat.mod_lt _ (by positivity)) h16
+  apply Nat.eq_of_testBit_eq
+  intro b
+  rw [Nat.testBit_land, testBit_ofDig hpos hd1, testBit_ofDig hpos hd2]
+  simp only [Nat.testBit_two_pow_sub_one, Nat.testBit_mod_two_pow, Nat.testBit_div_two_pow]
+  have hb : b % sq + sq * (b / sq) = b := Nat.mod_add_div b sq
+  rw [hb]
+  cases decide (b < sq * m) <;> cases decide (b % sq < 16) <;> simp
+
+theorem ones_lt_pow {e m : ℕ} (he : 1 ≤ e) (hm : 1 ≤ m) :
+    ofDig (2 ^ e) (fun _ => 1) m < 2 ^ (e * (m - 1) + 1) := geom_ones_lt he hm
+
+theorem mulP_repE {L t W N q k0 m1 len : ℕ} (hW : 16 ≤ W) (hq : 0 < q) (hm : m1 < 2 ^ 40)
+    (hsq : 16 * (m1 + 2) ≤ W * q) (hmL : (m1 - 1) * q ≤ L) {u : ℕ → ℕ} (hu : ∀ i < m1, u i < 2 ^ 16)
+    {x : ZMod ((2 ^ W) ^ (L + 1))} (h : RepE L t W N x) :
+    RepE L t W ((mkCtx L t W).mulP N q ⟨ofDig (2 ^ 16) u m1, len⟩ k0 m1)
+      (x * ((k0 : ZMod _) + ∑ j ∈ range m1,
+        (((u j : ℤ) - 2 ^ 15 : ℤ) : ZMod ((2 ^ W) ^ (L + 1))) * ((2 ^ W : ℕ) : ZMod _) ^ (q * j))) := by
+  obtain ⟨hN, hc⟩ := h
+  have hW0 : 0 < W := by omega
+  set M := (2 ^ W) ^ (L + 1) with hM
+  have hMpos : 0 < M := by positivity
+  have hOn : onesSq (W * q) 40 m1 = ofDig (2 ^ (W * q)) (fun _ => 1) m1 :=
+    onesSq_eq _ _ _ (by omega)
+  have hOn2 : onesSq (W * q - 16) 40 m1 = ofDig (2 ^ (W * q - 16)) (fun _ => 1) m1 :=
+    onesSq_eq _ _ _ (by omega)
+  have hSp : (ofDig (2 ^ 16) u m1 * onesSq (W * q - 16) 40 m1) &&&
+      (65535 * onesSq (W * q) 40 m1) = ofDig (2 ^ (W * q)) u m1 := by
+    rw [hOn, hOn2]
+    have h65 : 65535 * ofDig (2 ^ (W * q)) (fun _ => 1) m1
+        = ofDig (2 ^ (W * q)) (fun _ => 2 ^ 16 - 1) m1 := by
+      rw [ofDig_smul]; exact ofDig_congr fun _ _ => by norm_num
+    rw [h65, land_window (by omega)]
+    exact ofDig_congr fun j hj => spread_window hsq hu hj
+  -- 2^15 * On fits below M
+  have hOnle : 32768 * ofDig (2 ^ (W * q)) (fun _ => 1) m1 ≤ M := by
+    rcases Nat.eq_zero_or_pos m1 with h0 | h1
+    · subst h0; simp [ofDig]
+    · have := ones_lt_pow (e := W * q) (m := m1) (by nlinarith) h1
+      have h2 : 32768 * 2 ^ (W * q * (m1 - 1) + 1) ≤ M := by
+        rw [hM, ← pow_mul, show (32768 : ℕ) = 2 ^ 15 by norm_num, ← pow_add]
+        apply Nat.pow_le_pow_right (by norm_num)
+        have : W * q * (m1 - 1) ≤ W * L := by
+          rw [mul_assoc]; apply Nat.mul_le_mul_left; rw [mul_comm]; exact hmL
+        nlinarith
+      nlinarith
+  have hT : (mkCtx L t W).MASK + 1 = M := by
+    rw [mkCtx_MASK, hM, ← pow_mul]
+    have : 0 < 2 ^ (W * (L + 1)) := by positivity
+    omega
+  have hB := BIAS_lt (L := L) (t := t) hW0
+  unfold Ctx.mulP
+  simp only [mkCtx_W, show ∀ a b, Nat.add a b = a + b from fun _ _ => rfl,
+    show ∀ a b, Nat.sub a b = a - b from fun _ _ => rfl,
+    show ∀ a b, Nat.mul a b = a * b from fun _ _ => rfl,
+    show ∀ a b, Nat.land a b = a &&& b from fun _ _ => rfl]
+  have hmask : ∀ y, y &&& (mkCtx L t W).MASK = y % M := fun y => mask_eq L t W y
+  rw [hSp, hOn, hT, hmask, hmask, hmask]
+  refine ⟨Nat.mod_lt _ hMpos, ?_⟩
+  rw [ZMod.natCast_mod, Nat.cast_add, Nat.cast_mul, ZMod.natCast_mod, ZMod.natCast_mod]
+  rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]
+  push_cast
+  rw [hc]
+  simp only [ZMod.natCast_self, add_zero, add_sub_cancel_left]
+  unfold ofDig
+  push_cast
+  simp only [sub_mul, sum_sub_distrib, one_mul, ← pow_mul, ← mul_assoc, ← Finset.mul_sum]
+  ring
+
 end MolProof

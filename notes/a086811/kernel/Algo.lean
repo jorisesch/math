@@ -137,10 +137,11 @@ def spread (sq : Nat) : Nat → Nat → Nat → Nat
 def onesSq (sq : Nat) : Nat → Nat → Nat
   | 0, _ => 0
   | f+1, n => bif Nat.beq n 0 then 0 else
-      bif Nat.beq (Nat.mod n 2) 1 then Nat.add 1 (Nat.shiftLeft (onesSq sq f (Nat.sub n 1)) sq)
-      else let r := onesSq sq f (Nat.div n 2); Nat.add r (Nat.shiftLeft r (Nat.mul sq (Nat.div n 2)))
+      let h := Nat.div n 2
+      let r := onesSq sq f h
+      let r2 := Nat.add r (Nat.shiftLeft r (Nat.mul sq h))
+      bif Nat.beq (Nat.mod n 2) 1 then Nat.add r2 (Nat.shiftLeft 1 (Nat.mul sq (Nat.mul 2 h))) else r2
 
-/-- `a ↦ a · (k0 + G(x^q))` truncated, by one multiplication -/
 def Ctx.mulP (c : Ctx) (N q : Nat) (g : PG) (k0 m1 : Nat) : Nat :=
   let sq := Nat.mul c.W q
   -- `On` and the spreading constant depend only on `q` and `m1 = len g` (checked by the caller),
