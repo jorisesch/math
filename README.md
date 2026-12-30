@@ -39,8 +39,9 @@ The proof here removes both restrictions. Elder’s conjecture for arbitrary $t$
 ## 3. A negative mean for the coefficient of degree 3076 in cyclotomic polynomials
 
 Lean proves that the divisor sum defining [OEIS A086811](https://oeis.org/A086811)
-is negative at $n=3076$, with auxiliary prime $q=3079$. By the mean formula
-of [Gallot, Moree and Hommersom](https://arxiv.org/abs/0803.2483), this gives
+is negative at $n=3076$, with auxiliary prime $q=3079$. By [Theorem 4](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=16)
+and [Lemma 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=3)
+of Gallot, Moree and Hommersom, this gives
 
 $$
 \lim_{K\to\infty}\frac{1}{K}\sum_{k=1}^{K}[X^{3076}]\Phi_k(X) < 0.

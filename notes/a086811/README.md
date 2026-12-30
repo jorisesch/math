@@ -4,13 +4,20 @@
 
 By [@jorisesch](https://github.com/jorisesch)
 
-*First published 29 December 2026. Paper revised 2026-12-30 15:59:48 UTC.*
+*First published 29 December 2026. Paper revised 2026-12-30 16:20:16 UTC.*
 
 [Paper (PDF)](a086811.pdf) · [LaTeX](a086811.tex) · [Lean proof](proofs/oeis-a086811-c2.lean) · [Local verdict](checks/verdict.json) · [Remote verdict](checks/remote-verdict.json)
 
 **Lean proves that [OEIS A086811](https://oeis.org/A086811) has a negative
-term at index 3076.** This refutes [Möller’s 1970 lower bound](https://doi.org/10.1007/BF01435412),
-restated by [Gallot, Moree and Hommersom in Conjecture 1](https://arxiv.org/pdf/0803.2483#page=9).
+term at index 3076.** Write $e_n$ for the limiting mean multiplied by $\pi^2/6$.
+The negative term refutes [Möller’s 1970 lower bound](https://doi.org/10.1007/BF01435412)
+$e_n\ge 0$, restated by [Gallot, Moree and Hommersom in Conjecture 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=8).
+To our knowledge, the upper bound $e_n\le 1/2$ remains open.
+
+Möller also proposed the see-saw rule $(-1)^n(e_n-e_{n+1})>0$.
+[Moree and Hommersom](https://arxiv.org/pdf/math/0307352#page=29)
+disproved it in 2003 at $n=34$, where $e_{34}-e_{35}=-18059/4626720$.
+
 The [original computational note](https://github.com/jorisesch/math/blob/940958ff4229b0fb49835e140957198d3942bebe/notes/a086811/README.md)
 predates the complete Lean proof.
 
@@ -31,8 +38,16 @@ $$
 b(n,q)=\frac{M_n}{2}\sum_{d\mid M_n}\frac{a_d(n)+a_{dq}(n)}{d}.
 $$
 
-By [Gallot, Moree and Hommersom, Theorem 4](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=16),
-the mean of $a_k(n)$ over positive integers $k$ is $b(n,q)/(\zeta(2)D_n)$.
+[Theorem 4 of Gallot, Moree and Hommersom](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=16)
+pairs coefficients of $C_d$ and $1/C_d$, where $C_1=1-X$ and $C_d=\Phi_d$
+for $d>1$. At $n\ge 2$ the coefficient in row 1 is zero with either sign.
+Their [Lemma 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=3)
+identifies the coefficient of $X^n$ in $1/C_d$ with $a_{dq}(n)$.
+Indeed, $q$ cannot divide $d$, so $C_{dq}(X)C_d(X)=C_d(X^q)$,
+which equals 1 through degree $n$. The product
+$\prod_{p\le n}\frac{p}{p+1}$ in Theorem 4 equals $M_n/D_n$. Thus $e_n=b(n,q)/D_n$ and the
+mean of $a_k(n)$ over positive integers $k$ is $6e_n/\pi^2$.
+
 For $n=3076=4\cdot769$ and $q=3079$ the exact outputs give
 
 $$
@@ -52,8 +67,7 @@ and $R(t)\subseteq S\subseteq P$. Indeed, take $S=R(d)$ and remove one copy
 of each prime from $d$. The remaining exponents are bounded by those of $n$.
 Consequently $M_n/d=(n/t)\prod_{p\in P\setminus S}p$.
 
-Set $C_1=1-X$ and $C_d=\Phi_d$ for $d>1$. These series have constant coefficient one.
-For prime $p$ we have
+For any prime $p$ the polynomials $C_d$ satisfy
 
 $$
 C_{dp}(X) C_d(X)=C_d(X^p) \quad (p\nmid d),\qquad
@@ -104,7 +118,7 @@ of large primes. The zero omission weights enforce the support condition.
 The same argument lets the code process a prime early when its product with
 every other unassigned prime exceeds $L$.
 
-The largest branch has 16 small primes and 423 large ones. It enumerates
+In the full C++ scan the largest branch has 16 small primes and 423 large ones. It enumerates
 65,536 small subsets. All polynomial arithmetic in the full scan uses
 integers truncated through degree 3076 or less.
 
@@ -129,8 +143,8 @@ arithmetic throughout.
 The [timing log](checks/galileo-0.7.11.txt) records three runs per command
 of the native release build on a 10-core Apple M4 with 16 GiB of memory
 running macOS 27.0.1. Each run starts a fresh process and includes input
-and output. Compilation and Python checks are excluded. All three exact
-runs finished in under 28 seconds. Browser performance may differ.
+and output. Compilation and Python checks are excluded. The exact runs took
+26.003, 27.139 and 26.701 seconds. Browser performance may differ.
 
 To reproduce the comparison, run the [Python script](check_galileo.py)
 from this directory with the path to the native Galileo executable.
@@ -223,7 +237,25 @@ $$
 | 769 | $H_{769}\ge 406W$ | 8 |
 
 Thus $2b(3076,q)\le -7658W<0$. The Lean kernel checks each block and the
-recombination. The [final declaration](proofs/oeis-a086811-c2.lean#L12922-L12923)
+recombination.
+
+The [Lean proof](proofs/oeis-a086811-c2.lean#L1751-L1755) treats 2 separately
+and splits odd primes up to $L$ at $\sqrt L$. Each block fixes the
+starting series and some choices of small primes. If $u$ is the smallest
+undecided prime, the factor for a large prime $p$ can be shared across the
+block whenever $up>L$. The first change would occur above degree $L$.
+
+| Degree $L$ | Next prime $u$ | Large primes with $up\le L$ | Large primes with $up>L$ |
+|---:|---:|---:|---:|
+| [3076](proofs/oeis-a086811-c2.lean#L2792-L2795) | 19 | 59–157 | 163–3067 |
+| [1538](proofs/oeis-a086811-c2.lean#L2577-L2580) | 19 | 41–79 | 83–1531 |
+| [769](proofs/oeis-a086811-c2.lean#L4944-L4946) | 7 | 29–109 | 113–769 |
+
+At 3076 and 1538 these ranges correspond to `inner3076`, `outer3076`,
+`inner1538` and `outer1538`. At 769 the calculation starts with `allLarge769`.
+[`zzTree`](proofs/oeis-a086811-c2.lean#L3533-L3541) repeats the test with each new choice.
+
+The [final declaration](proofs/oeis-a086811-c2.lean#L12922-L12923)
 has no hypotheses. The [local checker verdict](checks/verdict.json) is
 `accepted`. The [audit](checks/A086811Disproof-lean.txt) reports only
 `propext`, `Classical.choice` and `Quot.sound`. The [remote checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/52653357486/job/162943750187)
@@ -255,11 +287,16 @@ To rebuild the paper, run `pdflatex a086811.tex` twice in this directory.
 ## Sources and computational assistance
 
 H. Möller proposed the bounds in [*Über die i-ten Koeffizienten der Kreisteilungspolynome*](https://doi.org/10.1007/BF01435412),
-*Mathematische Annalen* **188** (1970), 26–38. The finite mean formula comes from
-[Gallot, Moree and Hommersom, Theorem 4](https://arxiv.org/pdf/0803.2483#page=16)
-in the normalization of [OEIS A086811](https://oeis.org/A086811).
-The nonnegativity question is distinct from the conjecture about consecutive terms
-and from [Gong's integrality theorem](https://doi.org/10.1016/j.jnt.2009.04.008).
+*Mathematische Annalen* **188** (1970), 26–38.
+P. Moree and H. Hommersom discuss both conjectures in
+[*Value distribution of Ramanujan sums and of cyclotomic polynomial coefficients*](https://arxiv.org/abs/math/0307352),
+arXiv:math/0307352 (2003), p. 29.
+
+For the finite mean formula see Y. Gallot, P. Moree and H. Hommersom,
+[*Value distribution of cyclotomic polynomial coefficients*](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf),
+*Uniform Distribution Theory* **6** (2011), no. 2, 177–206, Lemma 1 and Theorem 4
+([preprint](https://arxiv.org/abs/0803.2483)).
+[Gong's theorem](https://doi.org/10.1016/j.jnt.2009.04.008) establishes integrality.
 The reference values at indices 1–35 in the Python check come from
 [OEIS A086811](https://oeis.org/A086811), OEIS Foundation Inc.,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -25,7 +25,7 @@
 \vspace{13pt}
 \href{https://github.com/jorisesch}{\texttt{@jorisesch}}\par
 \vspace{5pt}
-\texttt{2026-12-30 15:59:48 UTC}
+\texttt{2026-12-30 16:20:16 UTC}
 \end{center}
 \medskip
 \noindent\begin{minipage}{\linewidth}\small
@@ -37,10 +37,10 @@ identities used in the proof.
 
 \begin{abstract}
 For each positive integer $n$, take the coefficient of $x^n$ in each
-cyclotomic polynomial and average over all orders. M\"oller conjectured
-that this mean is always nonnegative. For $x^{3076}$ we find a mean of about $-0.00190753$.
-We show how a finite calculation gives the limiting average and why
-its sign depends on three terms. A Lean 4 proof verifies the sign.
+cyclotomic polynomial and average over all orders. At degree 3076 the
+mean is about $-0.00190753$, disproving M\"oller's conjectured lower
+bound of zero. We show how a finite calculation gives the limiting
+average and why its sign depends on three terms. A Lean 4 proof verifies the sign.
 Two integer programs agree on all 1,307 digits of the corresponding
 term of OEIS A086811.
 \end{abstract}
@@ -79,32 +79,40 @@ grow. The running average tends to the mean
 \[
  \mean_n=\lim_{K\to\infty}\frac{a_1(n)+a_2(n)+\cdots+a_K(n)}{K}.
 \]
-For the column above, the first six rows average to $2/3$. The limiting
-average is $3/\pi^2\approx 0.304$. We can find it exactly using just
-three pairs of coefficients.
+For $x^2$, the first six rows average to $2/3$. Section 2 uses three
+pairs of coefficients to find the exact limit $\mean_2=3/\pi^2\approx 0.304$.
 
 \newpage
 \section{A finite formula for the limiting average}
-In 1970, M\"oller~\cite{moller} wrote the mean as $\mean_n=(6/\pi^2)e_n$
-with $e_n$ rational and conjectured that $0\le e_n\le 1/2$ for every
-$n\ge1$. Gallot, Moree and Hommersom restate these bounds
-in~\cite[Conjecture 1]{gmh}. Since $6/\pi^2>0$, the mean has the same
-sign as $e_n$.
+In 1970, M\"oller~\cite{moller} wrote $\mean_n=(6/\pi^2)e_n$ with $e_n$
+rational. For $n\ge1$ he proposed both the bounds $0\le e_n\le1/2$
+and a see-saw rule for consecutive degrees, $(-1)^n(e_n-e_{n+1})>0$.
+
+In 2003, Moree and Hommersom~\cite{mh} disproved the see-saw rule at
+$n=34$. It predicts $e_{34}>e_{35}$, yet $e_{34}-e_{35}=-18059/4626720$.
+Here we disprove the lower bound $e_n\ge0$ at $n=3076$.
+To our knowledge, the upper bound $e_n\le1/2$ remains open.
 
 \lead{Which rows do we need?}
-Fix $n\ge2$ and choose a prime $q>n$. For each prime $p$ up to $n$,
-multiply $n$ by $p$ in the first calculation and by $p+1$ in the second.
+Fix $n\ge2$ and a prime $q>n$. Define two products over primes,
 \[
  M_n=n\prod_{p\le n}p,\qquad D_n=n\prod_{p\le n}(p+1).
 \]
-The first number selects the rows. The second scales the answer.
-For each positive divisor $d$ of $M_n$, add the coefficients in rows
-$d$ and $dq$ and multiply by the integer $M_n/d$. Half the total is
-the $n$th term of OEIS A086811~\cite{oeis}, denoted by $b(n,q)$.
+For each divisor $d$ of $M_n$, add the entries in rows $d$ and $dq$
+and multiply by $M_n/d$. Half the total is the $n$th term of
+OEIS A086811~\cite{oeis}, denoted by $b(n,q)$.
 
-By Theorem 4 of Gallot, Moree and Hommersom~\cite{gmh}, dividing this
-term by $D_n$ gives $e_n$. In the sum below, $d\mid M_n$ means that
-$d$ divides $M_n$ exactly.
+\lead{Why row \boldmath$dq$?}
+Theorem 4 of Gallot, Moree and Hommersom~\cite{gmh} pairs the coefficients
+of $C_d$ and $1/C_d$. Here $C_d=\Phi_d$ except that $C_1=1-x$, so every
+$C_d$ has constant term 1. For $n\ge2$ the entry in row 1 is still zero.
+
+Their Lemma 1 identifies the coefficient of $x^n$ in $1/C_d$ with $a_{dq}(n)$.
+Indeed, all primes dividing $d$ are at most $n$, so $q$ does not divide
+$d$. The identity $C_{dq}(x)C_d(x)=C_d(x^q)$ then applies. Since $q>n$,
+the right side is 1 through degree $n$, so $C_{dq}$ agrees with $1/C_d$
+through that degree. Using $\prod_{p\le n}\frac{p}{p+1}=M_n/D_n$
+in Theorem 4 gives
 \begin{equation}\label{eq:mean}
  b(n,q)=\frac12\sum_{d\mid M_n}\frac{M_n}{d}
  \bigl(a_d(n)+a_{dq}(n)\bigr),\qquad
@@ -142,12 +150,10 @@ An odd number gives the entry in row $dq$, for any prime $q>n$.
 For instance, in the $x^2$ column, rows 5 and 7 each give 1 like row 3,
 while row $35=5\cdot7$ gives 0 like row 1.
 
-Among the first $K$ rows, $r$ can run only up to $K/d$. The restrictions
-on $r$ are the same for each $d$, which explains the weight $1/d$.
-The counting argument in~\cite[Theorem 4]{gmh} gives the even and odd cases
-the same limiting frequency, $(3/\pi^2)M_n/(dD_n)$ each.
-Multiplying the two entries by this frequency and adding over $d$
-gives the mean in~\eqref{eq:mean}.
+Among the first $K$ rows, $r$ can run only up to $K/d$. This accounts
+for the weight $1/d$. The counting argument in~\cite[Theorem 4]{gmh}
+gives the even and odd cases the same limiting frequency,
+$(3/\pi^2)M_n/(dD_n)$ each.
 
 \newpage
 \section{Where the sign changes at degree 3076}
@@ -182,11 +188,9 @@ $n$, including every prime dividing $t$. Each divisor $d=st$ occurs
 exactly once.
 
 \lead{The two coefficients.}
-Write $C_s=\Phi_s$ except that $C_1=1-x$. This gives every polynomial
-constant term 1 without changing the entry at degree 3076 in row 1.
-Since $q>L$, the right side of $C_{sq}(x)C_s(x)=C_s(x^q)$ has only
-its constant term through degree $L$. Hence $C_{sq}$ agrees with the
-power series of $1/C_s$ to that degree. The paired entries add up to
+Apply the identity from Section 2 to $s$ and $q$. Since $q>L$,
+row $sq$ agrees with $1/C_s$ through degree $L$. The paired entries
+therefore add up to
 \[
  R_L(s)=[x^L]\bigl(C_s(x)+1/C_s(x)\bigr),
 \]
@@ -292,7 +296,7 @@ new prime $p$ to $s$, replace each series by
 \[
  \frac{A(x)}{A(x^p)} .
 \]
-The identity in Section 3 shows that this gives the two series for $sp$
+The identity in Section 2 shows that this gives the two series for $sp$
 in reverse order. Since we add their coefficients, the order is immaterial.
 
 \lead{When choices can be combined.}
@@ -300,11 +304,9 @@ Adding two primes $p$ and $r$ in succession gives
 \[
  \frac{A(x)\,A(x^{pr})}{A(x^p)\,A(x^r)} .
 \]
-If $pr>L$, the only term of $A(x^{pr})$ that survives is its constant
-term 1. The choices at $p$ and $r$ then act independently. At degree
-3076 the first two primes above $\sqrt{3076}$ are 59 and 61, and
-$59\cdot61=3599$. Any factor involving two or more of these larger primes has its
-first possible nonconstant term above degree $L$.
+For any two primes $p,r>\sqrt L$ we have $pr>L$, so $A(x^{pr})$
+contributes only its constant term 1. The same holds for any product
+of more than two such primes.
 
 Fix the choices of odd primes up to $\sqrt L$ and let $s$ be their
 selected product. For each larger prime $p$, omitting it gives weight
@@ -320,9 +322,10 @@ The result is $H_L$. For $p>L$ the factor is simply $p+1$.
 
 \lead{Dividing the work.}
 At $L=3076$ this leaves 15 small odd primes, or $2^{15}=32{,}768$
-sets. Lean groups the sets by the choices at $3,5,7,11,13,17$ and by
-the choice of $A$. Each group, called a block, contains $2^9=512$ sets.
-We fix the same primes at 1538 and only 3 and 5 at 769.
+sets. Lean groups them into blocks by fixing the choices at
+$3,5,7,11,13,17$ and the starting series, $1-x$ or $1/(1-x)$.
+Each block contains $2^9=512$ sets. Lean fixes the same primes at 1538
+and only 3 and 5 at 769.
 \begin{center}
 \begin{tabular}{@{}rrrr@{}}
 \toprule
@@ -336,7 +339,7 @@ Degree $L$ & Small odd primes & Sets per block & Blocks for both series\\
 \end{center}
 \noindent
 The proof checks the 264 blocks and their weighted sums. The appendix
-describes how integer multiplication implements these series operations.
+shows how Lean shares factors within each block and multiplies the series.
 
 \newpage
 \section{Numerical checks and formal verification}
@@ -371,10 +374,10 @@ Command & Arithmetic & Median time\\
 \end{center}
 \noindent
 The floating-point value differed from the mean by less than
-$2.30\times10^{-16}$. Each exact run took under two minutes and
-returned a rational multiple of $1/\pi^2$. Multiplication by
-$D_{3076}\pi^2/6$ recovered the signed integer digit for digit. To try the calculation in a browser,
-see \href{https://cascala.github.io/igalileo/playground/}{Galileo Online}.
+$2.30\times10^{-16}$. The three exact runs took 26.003, 27.139 and
+26.701 seconds. Each returned a rational multiple of $1/\pi^2$.
+Multiplication by $D_{3076}\pi^2/6$ recovered the signed integer digit
+for digit. To try the calculation in a browser, see \href{https://cascala.github.io/igalileo/playground/}{Galileo Online}.
 
 \lead{What Lean verifies.}
 The Left to Solve question~\cite{lts} asks whether $b(n,q)\ge0$
@@ -382,8 +385,8 @@ for every integer $n\ge2$ and every prime $q>n$. The proof~\cite{proof}
 starts with the divisor sum in~\eqref{eq:mean}. It uses $n=3076$ and
 $q=3079$ and verifies the three bounds in~\eqref{eq:bounds}. Its final
 declaration, \texttt{OMA.disproof}, refutes the stated inequality.
-The passage from the divisor sum to the limiting mean uses the
-published theorem~\cite{gmh}.
+The step from the divisor sum to the limiting mean uses Theorem 4
+and Lemma 1 of~\cite{gmh}, as explained in Section 2.
 
 Lean computes candidate values with \texttt{eval\%}. Its kernel then
 checks the numerical equalities and the recombination of the blocks
@@ -453,9 +456,17 @@ nonnegative.
 \bibitem{moller} H. M\"oller.
 \href{https://doi.org/10.1007/BF01435412}{\emph{\"Uber die $i$-ten Koeffizienten der Kreisteilungspolynome}}.
 \newline\emph{Mathematische Annalen} \textbf{188} (1970), 26--38.
+\bibitem{mh} P. Moree and H. Hommersom.
+\href{https://arxiv.org/abs/math/0307352}{\emph{Value distribution of Ramanujan sums and of cyclotomic polynomial coefficients}}.
+arXiv:math/0307352 (2003), \href{https://arxiv.org/pdf/math/0307352\#page=29}{p.~29, Conjecture 2}.
 \bibitem{gmh} Y. Gallot, P. Moree and H. Hommersom.
-\href{https://arxiv.org/abs/0803.2483}{\emph{Value distribution of cyclotomic polynomial coefficients}}.
-arXiv:0803.2483, \href{https://arxiv.org/pdf/0803.2483\#page=9}{Conjecture 1}, Theorem 4 and \href{https://arxiv.org/pdf/0803.2483\#page=18}{Table 4}.
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf}{\emph{Value distribution of cyclotomic polynomial coefficients}}.
+\emph{Uniform Distribution Theory} \textbf{6} (2011), no.~2, 177--206.
+\href{https://arxiv.org/abs/0803.2483}{Preprint}.
+\newline See \href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=3}{Lemma 1 (p.~179)},
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=8}{Conjecture 1 (p.~184)},
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=16}{Theorem 4 (p.~192)} and
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=18}{Table 4 (p.~194)}.
 \bibitem{oeis} OEIS Foundation Inc.
 \emph{The On-Line Encyclopedia of Integer Sequences}.
 \href{https://oeis.org/A086811}{A086811},
@@ -508,6 +519,31 @@ triangle inequality. Multiplying the result by $\rho^{-L}$ bounds the
 unweighted sum. The proof checks these bounds by integer comparisons.
 At degree 3076 the proof uses 133 bits per coefficient within a branch,
 311 bits when merging branches and 4545 bits for the final products.
+
+\lead{Which factors can a block share?}
+Lean splits the odd primes up to $L$ at $\sqrt L$ using \texttt{smallOdd}
+and \texttt{bigOdd}. Let $u$ be the smallest prime still to be decided
+in a block. For each large prime $\sqrt L<p\le L$, including $u$
+divides $A(x^p)$ by $A(x^{up})$. If $up>L$, this divisor is 1 through
+degree $L$. No remaining choice affects the factor for $p$ in~\eqref{eq:product},
+so Lean can compute it once for the whole block.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Degree $L$ & Next prime $u$ & Large primes, $up\le L$ & Large primes, $up>L$\\
+\midrule
+3076 & 19 & 59--157 & 163--3067\\
+1538 & 19 & 41--79  & 83--1531\\
+769  &  7 & 29--109 & 113--769\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+At degree 3076, \texttt{inner3076} contains the 21 primes from 59 to 157.
+Lean computes the product for the 402 primes in \texttt{outer3076} once
+for all 512 sets in a block. At 1538 the sets are \texttt{inner1538} and \texttt{outer1538}.
+At 769, \texttt{makeJob769} starts with \texttt{allLarge769} and
+\texttt{zzTree} applies the test at each step.
 
 \lead{Finding the checks in Lean.}
 In the namespace \texttt{Moeller}, \texttt{twice\_b} and
