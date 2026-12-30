@@ -36,7 +36,7 @@ The proof here removes both restrictions. Elder’s conjecture for arbitrary $t$
 · [Short proof (PDF)](notes/quinary-pm-one/quinary-pm-one-short.pdf)
 · [Full proof and Lean guide (PDF)](notes/quinary-pm-one/quinary-pm-one.pdf)
 
-## 3. A negative mean coefficient of cyclotomic polynomials at degree 3076
+## 3. A negative mean for the coefficient of degree 3076 in cyclotomic polynomials
 
 Lean proves that the divisor sum defining [OEIS A086811](https://oeis.org/A086811)
 is negative at $n=3076$, with auxiliary prime $q=3079$. By the mean formula

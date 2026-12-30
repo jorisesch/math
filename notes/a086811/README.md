@@ -1,10 +1,10 @@
-# A negative mean coefficient of cyclotomic polynomials at degree 3076
+# A negative mean for the coefficient of degree 3076 in cyclotomic polynomials
 
 *A counterexample to Möller’s conjecture*
 
 By [@jorisesch](https://github.com/jorisesch)
 
-*First published 29 December 2026. Paper revised 2026-12-30 15:45:11 UTC.*
+*First published 29 December 2026. Paper revised 2026-12-30 15:52:30 UTC.*
 
 [Paper (PDF)](a086811.pdf) · [LaTeX](a086811.tex) · [Lean proof](proofs/oeis-a086811-c2.lean) · [Local verdict](checks/verdict.json) · [Remote verdict](checks/remote-verdict.json)
 
