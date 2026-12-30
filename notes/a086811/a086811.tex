@@ -26,7 +26,7 @@
 \vspace{13pt}
 \href{https://github.com/jorisesch}{\texttt{@jorisesch}}\par
 \vspace{5pt}
-\texttt{2026-12-30 15:52:30 UTC}
+\texttt{2026-12-30 15:55:07 UTC}
 \end{center}
 \medskip
 \noindent\begin{minipage}{\linewidth}\small
@@ -86,10 +86,11 @@ three pairs of coefficients.
 
 \newpage
 \section{A finite formula for the limiting average}
-M\"oller wrote the mean as $\mean_n=(6/\pi^2)e_n$, where $e_n$ is rational.
-His conjectured bounds are $0\le e_n\le 1/2$ for every $n\ge1$
-\cite[Conjecture 1]{gmh}. The factor $6/\pi^2$ is positive, so $e_n$
-and the mean always have the same sign.
+In 1970, M\"oller~\cite{moller} wrote the mean as $\mean_n=(6/\pi^2)e_n$
+with $e_n$ rational and conjectured that $0\le e_n\le 1/2$ for every
+$n\ge1$. Gallot, Moree and Hommersom restate these bounds
+in~\cite[Conjecture 1]{gmh}. Since $6/\pi^2>0$, the mean has the same
+sign as $e_n$.
 
 \lead{Which rows do we need?}
 Fix $n\ge2$ and choose a prime $q>n$. For each prime $p$ up to $n$,
@@ -450,9 +451,12 @@ nonnegative.
 \begingroup\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{3pt}
+\bibitem{moller} H. M\"oller.
+\href{https://doi.org/10.1007/BF01435412}{\emph{\"Uber die $i$-ten Koeffizienten der Kreisteilungspolynome}}.
+\newline\emph{Mathematische Annalen} \textbf{188} (1970), 26--38.
 \bibitem{gmh} Y. Gallot, P. Moree and H. Hommersom.
 \href{https://arxiv.org/abs/0803.2483}{\emph{Value distribution of cyclotomic polynomial coefficients}}.
-arXiv:0803.2483, Conjecture 1, Theorem 4 and \href{https://arxiv.org/pdf/0803.2483\#page=18}{Table 4}.
+arXiv:0803.2483, \href{https://arxiv.org/pdf/0803.2483\#page=9}{Conjecture 1}, Theorem 4 and \href{https://arxiv.org/pdf/0803.2483\#page=18}{Table 4}.
 \bibitem{oeis} OEIS Foundation Inc.
 \emph{The On-Line Encyclopedia of Integer Sequences}.
 \href{https://oeis.org/A086811}{A086811},

@@ -46,7 +46,7 @@ $$
 \lim_{K\to\infty}\frac{1}{K}\sum_{k=1}^{K}[X^{3076}]\Phi_k(X) < 0.
 $$
 
-This refutes Möller’s lower bound. A separate exact computation finds that
+This refutes [Möller’s lower bound](https://doi.org/10.1007/BF01435412). A separate exact computation finds that
 3076 is the first negative index.
 
 [Paper (PDF)](notes/a086811/a086811.pdf)

@@ -4,13 +4,13 @@
 
 By [@jorisesch](https://github.com/jorisesch)
 
-*First published 29 December 2026. Paper revised 2026-12-30 15:52:30 UTC.*
+*First published 29 December 2026. Paper revised 2026-12-30 15:55:07 UTC.*
 
 [Paper (PDF)](a086811.pdf) · [LaTeX](a086811.tex) · [Lean proof](proofs/oeis-a086811-c2.lean) · [Local verdict](checks/verdict.json) · [Remote verdict](checks/remote-verdict.json)
 
 **Lean proves that [OEIS A086811](https://oeis.org/A086811) has a negative
-term at index 3076.** This refutes the lower bound in
-[Gallot, Moree and Hommersom, Conjecture 1](https://arxiv.org/abs/0803.2483).
+term at index 3076.** This refutes [Möller’s 1970 lower bound](https://doi.org/10.1007/BF01435412),
+restated by [Gallot, Moree and Hommersom in Conjecture 1](https://arxiv.org/pdf/0803.2483#page=9).
 The [original computational note](https://github.com/jorisesch/math/blob/940958ff4229b0fb49835e140957198d3942bebe/notes/a086811/README.md)
 predates the complete Lean proof.
 
@@ -254,8 +254,10 @@ To rebuild the paper, run `pdflatex a086811.tex` twice in this directory.
 
 ## Sources and computational assistance
 
-The question and finite formula come from [OEIS A086811](https://oeis.org/A086811)
-and [Gallot, Moree and Hommersom, *Value distribution of cyclotomic polynomial coefficients*](https://arxiv.org/abs/0803.2483).
+H. Möller proposed the bounds in [*Über die i-ten Koeffizienten der Kreisteilungspolynome*](https://doi.org/10.1007/BF01435412),
+*Mathematische Annalen* **188** (1970), 26–38. The finite mean formula comes from
+[Gallot, Moree and Hommersom, Theorem 4](https://arxiv.org/pdf/0803.2483#page=16)
+in the normalization of [OEIS A086811](https://oeis.org/A086811).
 The nonnegativity question is distinct from the conjecture about consecutive terms
 and from [Gong's integrality theorem](https://doi.org/10.1016/j.jnt.2009.04.008).
 The reference values at indices 1–35 in the Python check come from
