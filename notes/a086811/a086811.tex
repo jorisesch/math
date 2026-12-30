@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1.02in,bottom=1.04in,left=1.06in,right=1.06in,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174A68}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered,unicode]{hyperref}
+\hypersetup{pdftitle={A negative mean cyclotomic coefficient at degree 3076},
+ pdfauthor={@jorisesch},pdfsubject={Möller's conjecture, OEIS A086811 and a Lean 4 disproof}}
+\pagestyle{plain}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\mean}{\mu}
+\newcommand{\gitproof}{https://github.com/jorisesch/open-math-agents/blob/0c1c36fd87ce6a0204a747fe5b7111be6d3acb28/proofs/oeis-a086811-c2.lean}
+\newcommand{\upstream}{https://github.com/lefttosolve2/open-math-agents/blob/20a674cf4734bccb7eb8854d41c3786838d78272}
+\newcommand{\orig}{https://github.com/jorisesch/math/blob/940958ff4229b0fb49835e140957198d3942bebe/notes/a086811}
+\begin{document}
+\begin{center}
+{\LARGE A negative mean cyclotomic coefficient\par}
+\vspace{5pt}
+{\Large M\"oller's conjecture fails at degree 3076\par}
+\vspace{13pt}
+\href{https://github.com/jorisesch}{\texttt{@jorisesch}}\par
+\vspace{5pt}
+\texttt{2026-12-30 14:16:43 UTC}
+\end{center}
+\medskip
+\noindent\begin{minipage}{\linewidth}\small
+\emph{Contributions.} Under the author's direction, OpenAI Codex (GPT-6)
+and ChatGPT contributed substantially to the derivation, search, programs,
+Lean proof and writing. Galileo computed the mean and checked algebraic
+identities used in the proof.
+\end{minipage}
+
+\begin{abstract}
+For each positive integer $n$, take the coefficient of $x^n$ in each
+cyclotomic polynomial and average over all orders. M\"oller conjectured
+that this mean is always nonnegative. For $x^{3076}$ we find a mean of about $-0.00190753$.
+We show how a finite calculation gives the limiting average and why
+its sign depends on three terms. A Lean 4 proof verifies the sign.
+Two integer programs agree on all 1,307 digits of the corresponding
+term of OEIS A086811.
+\end{abstract}
+
+\section{What is being averaged?}
+Start with the complex solutions of $z^k=1$. Discard those that
+already satisfy $z^j=1$ for some smaller positive exponent $j$.
+Multiplying the factors $x-z$ for the remaining solutions gives the
+cyclotomic polynomial $\Phi_k(x)$. For $k=4$, the two remaining
+solutions are $i$ and $-i$, so $\Phi_4(x)=(x-i)(x+i)=x^2+1$.
+
+Arrange the polynomials in rows by their \emph{order} $k$. Give each
+power of $x$ a column and enter its coefficient, using zero for a missing
+power. This is the arrangement in \href{https://oeis.org/A013595}{OEIS A013595}.
+The column for $x^2$ begins with the following six entries of
+\href{https://oeis.org/A086823}{A086823}.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Order $k$ & Polynomial $\Phi_k(x)$ & Coefficient of $x^2$ & Running average\\
+\midrule
+1 & $x-1$           & 0 & $0$\\
+2 & $x+1$           & 0 & $0$\\
+3 & $x^2+x+1$       & 1 & $1/3$\\
+4 & $x^2+1$         & 1 & $1/2$\\
+5 & $x^4+x^3+x^2+x+1$ & 1 & $3/5$\\
+6 & $x^2-x+1$       & 1 & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Let $a_k(n)$ be the entry in row $k$ and column $n$, the coefficient
+of $x^n$ in $\Phi_k(x)$. Keep $n$ fixed and let the number of rows $K$
+grow. The running average tends to the mean
+\[
+ \mean_n=\lim_{K\to\infty}\frac{a_1(n)+a_2(n)+\cdots+a_K(n)}{K}.
+\]
+For the column above, the first six rows average to $2/3$. The limiting
+average is $3/\pi^2\approx 0.304$. We can find it exactly using just
+three pairs of coefficients.
+
+\newpage
+\section{A finite formula for the limiting average}
+M\"oller wrote the mean as $\mean_n=(6/\pi^2)e_n$, where $e_n$ is rational.
+His conjectured bounds are $0\le e_n\le 1/2$ for every $n\ge1$
+\cite[Conjecture 1]{gmh}. The factor $6/\pi^2$ is positive, so $e_n$
+and the mean always have the same sign.
+
+\lead{Which rows do we need?}
+Fix $n\ge2$ and choose a prime $q>n$. For each prime $p$ up to $n$,
+multiply $n$ by $p$ in the first calculation and by $p+1$ in the second.
+\[
+ M_n=n\prod_{p\le n}p,\qquad D_n=n\prod_{p\le n}(p+1).
+\]
+The first number selects the rows. The second scales the answer.
+For each positive divisor $d$ of $M_n$, add the coefficients in rows
+$d$ and $dq$ and multiply by the integer $M_n/d$. Half the total is
+the $n$th term of OEIS A086811~\cite{oeis}, denoted by $b(n,q)$.
+
+By Theorem 4 of Gallot, Moree and Hommersom~\cite{gmh}, dividing this
+term by $D_n$ gives $e_n$. In the sum below, $d\mid M_n$ means that
+$d$ divides $M_n$ exactly.
+\begin{equation}\label{eq:mean}
+ b(n,q)=\frac12\sum_{d\mid M_n}\frac{M_n}{d}
+ \bigl(a_d(n)+a_{dq}(n)\bigr),\qquad
+ e_n=\frac{b(n,q)}{D_n},\qquad \mean_n=\frac{6}{\pi^2}e_n .
+\end{equation}
+
+\lead{The column for \boldmath$x^2$.}
+Take $n=2$ and $q=3$. The only prime up to 2 is 2 itself, so
+$M_2=2\cdot2=4$ and $D_2=2\cdot3=6$. The divisors of 4 are 1, 2 and 4.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Rows $d$ and $3d$ & $a_d(2)$ & $a_{3d}(2)$ & Weight $4/d$ & Weighted sum\\
+\midrule
+1 and 3  & 0 & 1 & 4 & $4(0+1)=4$\\
+2 and 6  & 0 & 1 & 2 & $2(0+1)=2$\\
+4 and 12 & 1 & $-1$ & 1 & $1(1-1)=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses $\Phi_{12}(x)=x^4-x^2+1$. We obtain
+\[
+ b(2,3)=\frac{4+2+0}{2}=3,\qquad
+ e_2=\frac36=\frac12,\qquad \mean_2=\frac6{\pi^2}\cdot\frac12=\frac3{\pi^2}.
+\]
+
+\lead{Why two rows suffice for each divisor.}
+Write each order as $k=dr$, putting every copy of every prime up to $n$
+in $d$. Only larger primes remain in $r$. If $d$ does not divide $M_n$
+or a prime occurs more than once in $r$, the entry is zero. These rows
+still count in the average.
+
+Otherwise, an even number of primes in $r$ gives the entry in row $d$.
+An odd number gives the entry in row $dq$, for any prime $q>n$.
+For instance, in the $x^2$ column, rows 5 and 7 each give 1 like row 3,
+while row $35=5\cdot7$ gives 0 like row 1.
+
+Among the first $K$ rows, $r$ can run only up to $K/d$. The restrictions
+on $r$ are the same for each $d$, which explains the weight $1/d$.
+The counting argument in~\cite[Theorem 4]{gmh} gives the even and odd cases
+the same limiting frequency, $(3/\pi^2)M_n/(dD_n)$ each.
+Multiplying the two entries by this frequency and adding over $d$
+gives the mean in~\eqref{eq:mean}.
+
+\newpage
+\section{Where the sign changes at degree 3076}
+At $n=3076=4\cdot769$ and $q=3079$, formula~\eqref{eq:mean} gives
+\[
+ e_{3076}\approx -0.003137760489,\qquad
+ \mean_{3076}\approx -0.001907529640 .
+\]
+To see why, group the divisors $d$ by their repeated prime factors.
+
+\lead{One divisor as an example.}
+Write $24=2^3\cdot3$. Taking one copy of each distinct prime gives
+$s=2\cdot3=6$. The leftover factor is $t=4$, so $24=6\cdot4$.
+These extra copies of 2 multiply all the exponents in the polynomial by 4,
+\[
+ \Phi_6(x)=x^2-x+1,\qquad
+ \Phi_{24}(x)=\Phi_6(x^4)=x^8-x^4+1.
+\]
+Degree 3076 in row 24 thus reduces to degree $3076/4=769$ in row 6.
+The same holds for rows $24q$ and $6q$.
+
+\lead{Six groups.}
+In general, write $d=st$ in this way. Whenever a prime $p$ already
+divides an order $m$, the identity $\Phi_{mp}(x)=\Phi_m(x^p)$ accounts
+for one extra copy of $p$. Applying it repeatedly reduces the requested
+degree to $L=n/t$. Since $M_n$ contains just one copy of each prime
+beyond those in $n$, the leftover $t$ must divide $n$. At 3076 there
+are exactly six choices.
+
+Conversely, for each $t$, form $s$ by choosing distinct primes up to
+$n$, including every prime dividing $t$. Each divisor $d=st$ occurs
+exactly once.
+
+\lead{The two coefficients.}
+Write $C_s=\Phi_s$ except that $C_1=1-x$. This gives every polynomial
+constant term 1 without changing the entry at degree 3076 in row 1.
+Since $q>L$, the right side of $C_{sq}(x)C_s(x)=C_s(x^q)$ has only
+its constant term through degree $L$. Hence $C_{sq}$ agrees with the
+power series of $1/C_s$ to that degree. The paired entries add up to
+\[
+ R_L(s)=[x^L]\bigl(C_s(x)+1/C_s(x)\bigr),
+\]
+where $[x^L]$ means to take the coefficient of $x^L$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Factor $t$ & Degree $L$ & Contribution to $e_{3076}$ & Running total\\
+\midrule
+1    & 3076 & $-0.012576405704$ & $-0.012576405704$\\
+2    & 1538 & $+0.014930864470$ & $+0.002354458765$\\
+4    &  769 & $-0.005492782194$ & $-0.003138323428$\\
+769  &    4 & $+0.000000422205$ & $-0.003137901224$\\
+1538 &    2 & $+0.000000140735$ & $-0.003137760489$\\
+3076 &    1 & $0$               & $-0.003137760489$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+We divided each group's contribution to $2b$ by $2D_{3076}$. The running
+totals use the exact integers before rounding~\cite{note}.
+
+The second group more than cancels the first. The third brings the
+total below zero again. The last three together add less than
+$0.000000563$. To prove the sign we bound the first three contributions
+and calculate the others by hand.
+
+\newpage
+\section{Three integer bounds prove the sign}\label{sec:bounds}
+Write $b=b(3076,q)$ for any prime $q>3076$. We work with $2b$ so
+every term has an integer weight.
+
+\lead{Separating the prime 2.}
+Let $s$ now range over products of distinct odd primes up to 3076,
+including the empty product 1. Let $w(s)$ be the product of all the
+odd primes up to 3076 that were left out. Define
+\[
+ H_L=\sum_s w(s)R_L(s).
+\]
+The factor $w(s)$ comes from $M_n/d$. Dividing by $d$ removes $t$
+from $n$ and each selected prime from the prime product, leaving $L$
+times the product of the omitted primes.
+
+For odd $s$, $C_{2s}(x)=C_s(-x)$. Including 2 therefore leaves
+$R_L(s)$ unchanged at even degrees and reverses its sign at odd degrees.
+Omitting 2 gives weight 2. When $t=1$ both choices are allowed. When
+$t=2$ or 4, the prime 2 must be present because $t$ contains it.
+\begin{center}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$t$ & $L$ & Effect of the prime 2 & Contribution to $2b$\\
+\midrule
+1 & 3076 & Omit or include, giving $2+1$ & $9228H_{3076}$\\
+2 & 1538 & Required, even degree & $1538H_{1538}$\\
+4 &  769 & Required, odd degree & $-769H_{769}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The last three groups.}
+Here $t$ is a multiple of 769, so the chosen primes must include 769.
+Only degrees 4, 2 and 1 remain. Each optional prime $p>4$ just swaps
+the two series through degree 4. Omitting it gives weight $p$ and
+including it gives weight 1.
+
+Let $W$ be the product of these factors $p+1$ over all primes up to
+3076 except 2, 3 and 769.
+For odd $s$, only the choice at 3 can now matter. Through degree 4,
+the two series are $1-x$ and its reciprocal if we omit 3. If we include
+3, they are $1+x+x^2$ and its reciprocal $(1-x)/(1-x^3)$.
+At degree 4 their sums have coefficients $+1$ and $-1$ respectively.
+At degree 2 both give 1, and at degree 1 both give zero.
+
+Omitting 3 has weight 3, so the factors at degrees 4 and 2 are
+$3-1$ and $3+1$. Accounting also for 2 as above, the last three
+contributions are $4(2+1)(3-1)W=24W$, $2(3+1)W=8W$ and zero.
+
+\lead{The bound.}
+The calculation in Section 5 verifies
+\begin{equation}\label{eq:bounds}
+ H_{3076}\le -59W,\qquad H_{1538}\le 552W,\qquad H_{769}\ge 406W .
+\end{equation}
+We need a lower bound on $H_{769}$ because it is subtracted. Hence
+\begin{align*}
+ 2b&=769(12H_{3076}+2H_{1538}-H_{769})+32W\\
+   &\le \bigl(769(-708+1104-406)+32\bigr)W=-7658W.
+\end{align*}
+Since $W>0$, we have $b\le-3829W<0$. Equation~\eqref{eq:mean} gives $\mean_{3076}<0$.
+
+\newpage
+\section{How to compute the three sums}
+There are 439 primes up to 3076. Even after handling 2 separately,
+the definition of $H_{3076}$ allows $2^{438}$ choices of odd primes.
+We can combine many of these choices because we need only the
+coefficient at degree $L$. We can discard higher powers as soon as
+they appear. Further multiplication cannot lower their degree.
+
+\lead{What one new prime does.}
+Fix a product $s$ of distinct odd primes. Start with the two series
+$C_s(x)$ and $1/C_s(x)$. Let $A(x)$ stand for either one. On adding a
+new prime $p$ to $s$, replace each series by
+\[
+ \frac{A(x)}{A(x^p)} .
+\]
+The identity in Section 3 shows that this gives the two series for $sp$
+in reverse order. Since we add their coefficients, the order is immaterial.
+
+\lead{When choices can be combined.}
+Adding two primes $p$ and $r$ in succession gives
+\[
+ \frac{A(x)\,A(x^{pr})}{A(x^p)\,A(x^r)} .
+\]
+If $pr>L$, the only term of $A(x^{pr})$ that survives is its constant
+term 1. The choices at $p$ and $r$ then act independently. At degree
+3076 the first two primes above $\sqrt{3076}$ are 59 and 61, and
+$59\cdot61=3599$. Any factor involving two or more of these larger primes has its
+first possible nonconstant term above degree $L$.
+
+Fix the choices of odd primes up to $\sqrt L$ and let $s$ be their
+selected product. For each larger prime $p$, omitting it gives weight
+$p$ and including it multiplies the series by $1/A(x^p)$. Adding those
+two alternatives gives one factor. All larger primes can therefore be
+handled in one product,
+\begin{equation}\label{eq:product}
+ A(x)\prod_{\sqrt L<p\le3076}\left(p+\frac{1}{A(x^p)}\right).
+\end{equation}
+Take the coefficient of $x^L$, multiply by the product of the omitted
+small odd primes and add over both choices of $A$ and all small sets.
+The result is $H_L$. For $p>L$ the factor is simply $p+1$.
+
+\lead{Dividing the work.}
+At $L=3076$ this leaves 15 small odd primes, or $2^{15}=32{,}768$
+sets. Lean groups the sets by the choices at $3,5,7,11,13,17$ and by
+the choice of $A$. Each group, called a block, contains $2^9=512$ sets.
+We fix the same primes at 1538 and only 3 and 5 at 769.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Degree $L$ & Small odd primes & Sets per block & Blocks for both series\\
+\midrule
+3076 & 15 & 512 & $2\cdot2^6=128$\\
+1538 & 11 &  32 & $2\cdot2^6=128$\\
+769  &  8 &  64 & $2\cdot2^2=8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The proof checks the 264 blocks and their weighted sums. The appendix
+describes how integer multiplication implements these series operations.
+
+\newpage
+\section{Numerical checks and formal verification}
+\lead{The exact value and the earlier degrees.}
+One C++ program computes all degrees up to 3076 in a single pass.
+A second program evaluates a single degree, using a correction for pairs
+of primes to reduce the number of sets it visits. Both use GMP integer
+arithmetic. They agree on the negative sign and all 1,307 digits
+of $b(3076,3079)$, and at 42 other indices~\cite{note}. An integer comparison gives
+\[
+ -0.003137760488857705 < e_{3076} < -0.003137760488857704 .
+\]
+
+The scan gives zero at degree 1 and positive values at every degree
+from 2 through 3075. This establishes 3076 as the first negative entry
+in the computed sequence. The Lean proof establishes negativity at
+3076 alone.
+
+\lead{Recomputing the mean with Galileo.}
+Galileo 0.7.11~\cite{galileo} returns the mean $\mean_{3076}$ directly.
+On a 10-core Apple M4 the native executable gave the following median
+wall times over three fresh processes per command.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Command & Arithmetic & Median time\\
+\midrule
+\texttt{eval(cyclomean(3076))} & Floating point & 0.314 s\\
+\texttt{cyclomean(3076)} & Exact, arbitrary precision & 26.701 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The floating-point value differed from the mean by less than
+$2.30\times10^{-16}$. Each exact run took under two minutes and
+returned a rational multiple of $1/\pi^2$. Multiplication by
+$D_{3076}\pi^2/6$ recovered the signed integer digit for digit. To try the calculation in a browser,
+see \href{https://cascala.github.io/igalileo/playground/}{Galileo Online}.
+
+\lead{What Lean verifies.}
+The Left to Solve question~\cite{lts} asks whether $b(n,q)\ge0$
+for every integer $n\ge2$ and every prime $q>n$. The proof~\cite{proof}
+starts with the divisor sum in~\eqref{eq:mean}. It uses $n=3076$ and
+$q=3079$ and verifies the three bounds in~\eqref{eq:bounds}. Its final
+declaration, \texttt{OMA.disproof}, refutes the stated inequality.
+The passage from the divisor sum to the limiting mean uses the
+published theorem~\cite{gmh}.
+
+Lean computes candidate values with \texttt{eval\%}. Its kernel then
+checks the numerical equalities and the recombination of the blocks
+with \texttt{decide +kernel}. The proof file imports the problem statement
+\texttt{OMAStatements.S\_oeis\_a086811\_c2}. The kernel needs no data
+files from Galileo or the C++ programs.
+
+\lead{Reproducing the check.}
+With Lean 4.33.1 and Mathlib~\cite{lean} at \texttt{0df444a360ea}, place
+the proof in \texttt{proofs/} in the configured Open Math Agents checkout
+at \texttt{20a674cf4734} and run
+\begin{center}
+\small\ttfamily bash tools/check.sh proofs/oeis-a086811-c2.lean verdict.json
+\end{center}
+\noindent
+The local checker accepted the file in 423.98 seconds including the
+upstream build. The
+\href{https://github.com/lefttosolve2/open-math-agents/actions/runs/52653357486/job/162943750187}{remote checker}
+also accepted it. Compilation and the axiom audit took 831 seconds
+there. The audit listed only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+\newpage
+\section{Acknowledgment and proposed OEIS updates}
+We thank the contributors and editors of the \emph{On-Line Encyclopedia
+of Integer Sequences} (OEIS)~\cite{oeis}. Pieter Moree's entry A086811
+recorded M\"oller's conjecture. We used its first 35 terms to check
+our programs. We propose three updates.
+
+\lead{\href{https://oeis.org/A086811}{A086811}. The scaled means.}
+The term at 3076 is negative, disproving M\"oller's lower bound.
+The Lean proof verifies the sign. Our exact table through 3076
+establishes that this is the first negative term.
+
+\lead{\href{https://oeis.org/A013595}{A013595}. The coefficient table.}
+Start at row 1 and fill missing powers with zeros, as in Section 1.
+The columns for 1 and $x$ have means 1 and 0, respectively.
+For $n\ge2$, equation~\eqref{eq:mean} converts the $n$th term of A086811
+to the mean of column $n$. The first column with a negative mean is
+therefore the one for $x^{3076}$, with mean approximately $-0.00190753$.
+
+\lead{\href{https://oeis.org/A086823}{A086823}. The column for \boldmath$x^2$.}
+Amiram Eldar recorded the mean $3/\pi^2$ in this entry.
+Table 4 of Gallot, Moree and Hommersom~\cite{gmh} gives the distribution
+from which this mean follows.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Coefficient & $+1$ & $-1$ & $0$\\
+\midrule
+Limiting frequency & $7/(2\pi^2)$ & $1/(2\pi^2)$ & $1-4/\pi^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In the limit, one in eight nonzero entries is negative.
+The entry's M\"obius formula shows that the negative terms occur
+exactly at $4m$ where $m$ is a product of an odd number of distinct
+odd primes. Each has two earlier $+1$ entries at $m$ and $2m$.
+For example, the first $-1$ occurs at row 12, with $+1$ at rows 3
+and 6, as in Section 2. The pairs are disjoint, so every partial sum is
+nonnegative.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{gmh} Y. Gallot, P. Moree and H. Hommersom.
+\href{https://arxiv.org/abs/0803.2483}{\emph{Value distribution of cyclotomic polynomial coefficients}}.
+arXiv:0803.2483, Conjecture 1, Theorem 4 and \href{https://arxiv.org/pdf/0803.2483\#page=18}{Table 4}.
+\bibitem{oeis} OEIS Foundation Inc.
+\emph{The On-Line Encyclopedia of Integer Sequences}.
+\href{https://oeis.org/A086811}{A086811},
+\href{https://oeis.org/A013595}{A013595} and
+\href{https://oeis.org/A086823}{A086823}.
+\bibitem{lts} Left to Solve. \href{https://lefttosolve.com/p/oeis-a086811-c2}{OEIS A086811-C2}.
+\href{\upstream/statements/oeis-a086811-c2.lean}{Lean statement} credited to Sudharsan Rajendiran.
+\bibitem{proof} \texttt{@jorisesch}. \href{\gitproof}{Lean disproof of A086811-C2}.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/407549}{Open Math Agents, pull request 407549}.
+\bibitem{lean} \href{https://lean-lang.org/}{Lean 4} and
+\href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib}.
+\href{\upstream/tools/check.sh}{Open Math Agents checker}.
+\bibitem{note} \texttt{@jorisesch}. \href{\orig/README.md}{\emph{A negative mean cyclotomic coefficient at degree 3076}}.
+Computational note and programs, 29 December 2026.
+\bibitem{galileo} J. Esch. \href{https://github.com/cascala/galileo/blob/0.7.11/CITATION.cff}{\emph{Galileo: a computer algebra system in Rust}}.
+\href{https://github.com/cascala/galileo/releases/tag/0.7.11}{Version 0.7.11}.
+\href{https://cascala.github.io/igalileo/}{Galileo Online}.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\appendix
+\section{Checking a block with integer arithmetic}
+A direct multiplication of two series involves many products of
+coefficients. The Lean proof puts the whole coefficient list into
+one large integer so that a single integer multiplication performs
+the convolution.
+
+\lead{A small example.}
+Use base 100 for illustration. The polynomial $1+2x+3x^2$ becomes
+$30{,}201$ and $1+x$ becomes 101. Their product is
+$3{,}050{,}301$. Reading from the right in pairs of digits gives
+$1,3,5,3$, precisely the coefficients of $(1+2x+3x^2)(1+x)$.
+Keeping only the last six digits discards the term of degree 3.
+
+\lead{Negative coefficients.}
+In the proof the base $B$ is a power of two.
+Write $f_j$ for the coefficient of $x^j$ in a series $f$ truncated
+at degree $L$. Store the remainder of
+$f(B)$ on division by $B^{L+1}$. This discards all higher powers.
+To read the result, choose the representative nearest zero.
+The sufficient bound $2\sum_{j=0}^L|f_j|<B$ guarantees that this
+representative equals $f(B)$. It also makes the lower terms together
+smaller than $B^L/2$ in absolute value. Dividing by $B^L$ and rounding
+to the nearest integer recovers $f_L$ exactly.
+
+\lead{Choosing the width.}
+To bound a product, weight the absolute value of each coefficient
+of degree $j$ by $\rho^j$, for $0<\rho<1$. The weighted sum for a
+product is at most the product of the two weighted sums, by the
+triangle inequality. Multiplying the result by $\rho^{-L}$ bounds the
+unweighted sum. The proof checks these bounds by integer comparisons.
+At degree 3076 the proof uses 133 bits per coefficient within a branch,
+311 bits when merging branches and 4545 bits for the final products.
+
+\lead{Finding the checks in Lean.}
+In the namespace \texttt{Moeller}, \texttt{twice\_b} and
+\texttt{total\_odd} give the divisor grouping and the identity for $2b$.
+The proofs of~\eqref{eq:bounds} are \texttt{upper3076\_of\_valid},
+\texttt{upper1538\_of\_valid} and \texttt{lower769\_tight}.
+The two larger calculations use tables verified by
+\texttt{table3076\_valid} and \texttt{table1538\_valid}.
+
+\end{document}

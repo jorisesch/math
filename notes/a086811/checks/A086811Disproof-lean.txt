@@ -1,0 +1,34 @@
+A086811-C2    @jorisesch with assistance from OpenAI Codex (GPT-6) and ChatGPT
+Local open-math-agents checker run on macOS arm64
+Started Wed Dec 30 01:09:12 UTC 2026
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Upstream SHA-256 043da9b4da0421df3fadbe5f832ce40e41d5c7a866ace73cc924eaba71a23ee0
+Proof SHA-256    a13899cc73acbf81ba1a960fbb493aef4f504d2c5fbbb8d86c4a0b2f567c3ded
+Proof bytes      1033734
+Proof declarations counted as lemma/theorem    2131
+Longest helper including statement (lines)     34
+No placeholders or custom axioms in the proof source.
+
+Upstream Git blobs matched against lefttosolve2/open-math-agents
+88b109c8dbf3a57752dfef6b06e9beb021c679c3  statements/oeis-a086811-c2.lean
+d399e72ec239fd59ca92b7bc720d42580d471c12  tools/check.sh
+b706f59bb5a3532a0bbff16dc0ca4003d4095aa2  tools/oma_guard.lean
+0b4b429aaa70dccf629d6c7b668659c8b2b2b995  tools/lint.py
+e0e6064c6c70e6e184a9186571a4a4131bfc128b  tools/oma_stage.lean
+
+LEAN_NUM_THREADS=3 OMA_LINT_MERGED=1 bash tools/check.sh proofs/oeis-a086811-c2.lean verdict.json
+Local timeout utility on macOS used the checker-specified 1800-second Lean limit.
+The total time below includes linting and the build of the staged dependency.
+real 423.98
+user 405.34
+sys 111.60
+
+OMA.disproof    accepted
+kernel accepted; axioms within propext, Classical.choice, Quot.sound
+OMA guard: ok
+OMA_AUDIT_45a9560bab8823b2efc9d41ac465b102
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+This is a local check. It does not record a submission or remote decision.

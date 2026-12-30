@@ -2,17 +2,21 @@
 
 By [@jorisesch](https://github.com/jorisesch)
 
-*First published 29 December 2026.*
+*First published 29 December 2026. Paper revised 2026-12-30 14:16:43 UTC.*
 
-**The first negative term of [OEIS A086811](https://oeis.org/A086811) is at index 3076.**
-This is a computer-assisted counterexample to the lower bound in
-[Gallot, Moree and Hommersom, Conjecture 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=8).
-The [exact integer](checks/A086811-3076.txt) has 1,307 digits and is negative.
-The [scan through 3076](checks/A086811-1-3076.txt) gives zero at 1 and strictly positive values from 2 through 3075.
+[Paper (PDF)](a086811.pdf) · [LaTeX](a086811.tex) · [Lean proof](proofs/oeis-a086811-c2.lean) · [Local verdict](checks/verdict.json) · [Remote verdict](checks/remote-verdict.json)
 
-Two C++ implementations using GMP agree on every digit at 3076.
-[Lean verifies the reduction](checks/A086811.lean) from the original divisor sum to the computation.
-**The numerical sign is verified outside the Lean kernel.** Independent reproduction is welcome.
+**Lean proves that [OEIS A086811](https://oeis.org/A086811) has a negative
+term at index 3076.** This refutes the lower bound in
+[Gallot, Moree and Hommersom, Conjecture 1](https://arxiv.org/abs/0803.2483).
+The [original computational note](https://github.com/jorisesch/math/blob/940958ff4229b0fb49835e140957198d3942bebe/notes/a086811/README.md)
+predates the complete Lean proof.
+
+The two C++ implementations using GMP agree on the [negative 1,307-digit
+integer](checks/A086811-3076.txt). The [scan through 3076](checks/A086811-1-3076.txt)
+gives zero at 1 and strictly positive values from 2 through 3075. The exact
+decimal expansion and the assertion that 3076 is the first negative index
+come from these computations.
 
 ## The counterexample
 
@@ -102,6 +106,37 @@ The largest branch has 16 small primes and 423 large ones. It enumerates
 65,536 small subsets. All polynomial arithmetic in the full scan uses
 integers truncated through degree 3076 or less.
 
+## Calculating the mean with Galileo
+
+[Galileo 0.7.11](https://github.com/cascala/galileo/releases/tag/0.7.11)
+computes the mean $\mathcal M_{3076}=6b(3076,3079)/(D_{3076}\pi^2)$ directly.
+Try the commands in the [Galileo Online playground](https://cascala.github.io/igalileo/playground/).
+
+| Mode | Galileo command | Median wall time |
+|---|---|---:|
+| Floating point | `eval(cyclomean(3076))` | 0.314 s |
+| Exact | `cyclomean(3076)` | 26.701 s |
+
+The floating-point result was $-0.0019075296403031088$, with absolute
+error below $2.30\times 10^{-16}$. The [exact output](checks/galileo-3076.txt)
+is a rational multiple of $1/\pi^2$, computed using arbitrary-precision
+arithmetic. Multiplying by $D_{3076}\pi^2/6$ gives the same negative
+1,307-digit integer as both C++ programs. The exact comparison uses integer
+arithmetic throughout.
+
+The [timing log](checks/galileo-0.7.11.txt) records three runs per command
+of the native release build on a 10-core Apple M4 with 16 GiB of memory
+running macOS 27.0.1. Each run starts a fresh process and includes input
+and output. Compilation and Python checks are excluded. All three exact
+runs finished in under 28 seconds. Browser performance may differ.
+
+To reproduce the comparison, run the [Python script](check_galileo.py)
+from this directory with the path to the native Galileo executable.
+
+```sh
+python3 check_galileo.py /path/to/galileo --runs 3
+```
+
 ## Reproducing the sign
 
 Run these commands in `notes/a086811` with Python 3, a C++17 compiler, GMP with C++ support and `pkg-config` installed. These commands use a scratch directory and
@@ -164,32 +199,56 @@ at 42 additional indices including 2 through 35, 769 and 1538.
 
 ## Lean verification and scope
 
-[The Lean file](checks/A086811.lean) imports the
-[upstream statement](https://github.com/lefttosolve2/open-math-agents/blob/e34707ee8cbd0ef5c8c4ff06e7f9dd1df197afdc/statements/oeis-a086811-c2.lean).
-With that statement staged as OMAStatements.S_oeis_a086811_c2 in the
-[pinned formal-conjectures project](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66), the file builds using Lean 4.33.1.
-The [build and axiom log](checks/A086811-lean.txt) records the exact file hash.
-All 45 local lemmas and theorems are free of placeholders. The warning
-in the log is for the upstream open statement. The checked dependency lists
-contain only propext, Classical.choice and Quot.sound.
+The [complete file](proofs/oeis-a086811-c2.lean) proves the negation of the
+[Left to Solve A086811-C2](https://lefttosolve.com/p/oeis-a086811-c2)
+[statement](https://github.com/lefttosolve2/open-math-agents/blob/20a674cf4734bccb7eb8854d41c3786838d78272/statements/oeis-a086811-c2.lean)
+credited to Sudharsan Rajendiran. It uses $n=3076$ and the prime $q=3079$.
+The [original Lean reduction](checks/A086811.lean) and its [audit](checks/A086811-lean.txt)
+remain available for comparison.
 
-* `Moeller.twice_b` proves the squarefree support formula.
-* `Moeller.grouped` proves the large-prime identity for arbitrary integer exponents.
-* `Moeller.twice_b_scan` proves 2 b(n,q) = scan(n) for every admissible pair.
-* `Moeller.refute_of_scan` takes the hypothesis `Moeller.scan 3076 < 0` and concludes
-  the negation of the exact upstream type. It also verifies that 3079 is prime.
+Let $H_L$ denote the weighted sum over products of distinct odd primes in Section 4 of the paper,
+and let $W$ be the product of $p+1$ over primes through 3076 other than
+2, 3 and 769. The lemma `Moeller.total_odd` gives the identity
 
-To check this standalone file, set `NOTE` to the absolute path of this directory.
-In the pinned project with the linked statement staged, run
+$$
+2b(3076,q)=769(12H_{3076}+2H_{1538}-H_{769})+32W.
+$$
+
+| Degree | Certified bound | Signed blocks |
+|---:|---:|---:|
+| 3076 | $H_{3076}\le -59W$ | 128 |
+| 1538 | $H_{1538}\le 552W$ | 128 |
+| 769 | $H_{769}\ge 406W$ | 8 |
+
+Thus $2b(3076,q)\le -7658W<0$. The Lean kernel checks each block and the
+recombination. The [final declaration](proofs/oeis-a086811-c2.lean#L12922-L12923)
+has no hypotheses. The [local checker verdict](checks/verdict.json) is
+`accepted`. The [audit](checks/A086811Disproof-lean.txt) reports only
+`propext`, `Classical.choice` and `Quot.sound`. The [remote checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/52653357486/job/162943750187)
+[accepted](checks/remote-verdict.json) this file in
+[PR #407549](https://github.com/lefttosolve2/open-math-agents/pull/407549).
+The [remote compile and axiom audit](checks/remote-run.json) took 831 seconds.
+
+### Reproducing the Lean check
+
+Use a prepared [Open Math Agents checkout](https://github.com/lefttosolve2/open-math-agents/tree/20a674cf4734bccb7eb8854d41c3786838d78272)
+with its [pinned formal-conjectures project](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53),
+Lean 4.33.1 and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474).
+Set `NOTE` to the absolute path of this note's directory. Run these commands
+from the root of the Open Math Agents checkout.
 
 ```sh
-lake build OMAStatements.S_oeis_a086811_c2
-lake env lean "$NOTE/checks/A086811.lean"
+cp "$NOTE/proofs/oeis-a086811-c2.lean" proofs/
+export LEAN_NUM_THREADS=3
+OMA_LINT_MERGED=1 bash tools/check.sh proofs/oeis-a086811-c2.lean verdict.json
 ```
 
-The formal obligation left open is `Moeller.scan 3076 < 0`.
-This file targets [Left to Solve A086811-C2](https://lefttosolve.com/p/oeis-a086811-c2)
-and is separate from the main Lean library in this repository.
+The checked file has SHA-256
+`a13899cc73acbf81ba1a960fbb493aef4f504d2c5fbbb8d86c4a0b2f567c3ded`.
+The local run took 423.98 seconds including staging and the upstream build.
+The proof imports the statement module and uses no separate data files.
+
+To rebuild the paper, run `pdflatex a086811.tex` twice in this directory.
 
 ## Sources and computational assistance
 
@@ -201,6 +260,8 @@ The reference values at indices 1–35 in the Python check come from
 [OEIS A086811](https://oeis.org/A086811), OEIS Foundation Inc.,
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-OpenAI Codex assisted with the search, derivation, implementations, Lean proofs
-and preparation of this note. The two implementations share the support formula
-and basic polynomial arithmetic. They handle the large-prime terms differently.
+@jorisesch directed the investigation. OpenAI Codex (GPT-6) and ChatGPT
+contributed substantially to the derivation, search, programs, Lean proofs
+and writing. [Galileo 0.7.11](https://github.com/cascala/galileo/blob/0.7.11/CITATION.cff)
+computed the mean and checked the algebra in the sign estimate and a polynomial identity used
+for the inverse factors. Lean verified the formal disproof.

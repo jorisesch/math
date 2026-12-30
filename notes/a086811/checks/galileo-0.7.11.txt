@@ -1,0 +1,26 @@
+OEIS A086811 at degree 3076, 2026-12-30 UTC
+https://github.com/cascala/galileo/releases/tag/0.7.11
+Native arm64 build from the unmodified 0.7.11 tag with rustc 1.101.0
+cargo build --release --locked --offline --bin galileo
+Apple M4, macOS 27.0.1, 16 GiB, 10 logical CPUs available
+Galileo used its default parallelism (up to 10 workers).
+
+Each time covers one new CLI process from launch through exit, including
+input and output. The clock is Python time.perf_counter_ns. The build,
+small-case checks, exact rescaling and comparisons are outside the timings.
+The paths below stand for the release executable and a scratch output file.
+
+python3 -u -B check_galileo.py /path/to/galileo --runs 3 --save-exact /tmp/galileo-exact.txt
+
+galileo 0.7.11
+Small exact cases passed at 1, 2, 3, 12 and 35.
+Reference mean: -0.00190752964030333839879173782272679161782517221545594274569139
+eval(cyclomean(3076)) run 1: 0.307469 s, -0.0019075296403031088, absolute error 2.2960E-16
+eval(cyclomean(3076)) run 2: 0.314792 s, -0.0019075296403031088, absolute error 2.2960E-16
+eval(cyclomean(3076)) run 3: 0.313585 s, -0.0019075296403031088, absolute error 2.2960E-16
+eval(cyclomean(3076)) median: 0.313585 s
+cyclomean(3076) run 1: 26.003079 s, sign and all 1307 digits match
+cyclomean(3076) run 2: 27.139276 s, sign and all 1307 digits match
+cyclomean(3076) run 3: 26.700880 s, sign and all 1307 digits match
+cyclomean(3076) median: 26.700880 s
+SHA-256 of signed decimal without newline: 97b7318c3b7c10d4c9b2528aa2f0cf4ab57d2771fb39a76e91a12fbad3375324
