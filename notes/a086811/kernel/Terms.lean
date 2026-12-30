@@ -240,4 +240,90 @@ theorem include_a {L t W N p E : ℕ} {α : ℕ → ℤ} {Y : PowerSeries ℚ} {
   refine sum_congr rfl fun j _ => ?_
   rw [Nat.cast_natAbs]; push_cast; rfl
 
+/-! ## The term-list invariant -/
+
+def TermsOK (L : ℕ) (S : Finset ℕ) (m : ℕ) (terms : List (ℕ × Bool)) : Prop :=
+  ∃ Us : List (Finset ℕ), terms = Us.map tau ∧ Us.Nodup ∧ (∀ U ∈ Us, U ⊆ S) ∧
+    ∀ U ⊆ S, pr U * m ≤ L → U ∈ Us
+
+theorem TermsOK.excl {L m p : ℕ} {S : Finset ℕ} {terms : List (ℕ × Bool)} (h : TermsOK L S m terms)
+    (hmp : m ≤ p) : TermsOK L S p (keep L p terms) := by
+  obtain ⟨Us, rfl, hnd, hsub, hall⟩ := h
+  refine ⟨_, keep_map L p Us, hnd.filter _, fun U hU => hsub U (List.mem_filter.1 hU).1,
+    fun U hU hle => List.mem_filter.2 ⟨hall U hU ?_, by simpa using hle⟩⟩
+  exact le_trans (Nat.mul_le_mul_left _ hmp) hle
+
+theorem TermsOK.incl {L m p : ℕ} {S : Finset ℕ} {terms : List (ℕ × Bool)} (h : TermsOK L S m terms)
+    (hmp : m ≤ p) (hpS : p ∉ S) : TermsOK L (insert p S) p (keep L p (terms ++ mkNew L p terms)) := by
+  classical
+  obtain ⟨Us, rfl, hnd, hsub, hall⟩ := h
+  have hpU : ∀ U ∈ Us, p ∉ U := fun U hU h => hpS (hsub U hU h)
+  set Fs := Us.filter fun U => decide (pr U * p ≤ L) with hFs
+  have hnew : mkNew L p (Us.map tau) = (Fs.map (insert p)).map tau := by
+    rw [mkNew_map, List.map_map]
+    refine List.map_congr_left fun U hU => ?_
+    have := hpU U (List.mem_filter.1 hU).1
+    simp only [Function.comp, tau, pr_insert this, card_insert_of_notMem this, Nat.even_add_one]
+    simp [← Nat.not_even_iff_odd]
+  rw [hnew, ← List.map_append, keep_map]
+  refine ⟨_, rfl, ?_, ?_, ?_⟩
+  · refine List.Nodup.filter _ (List.nodup_append.2 ⟨hnd, ?_, ?_⟩)
+    · refine List.Nodup.map_on (fun U hU V hV he => ?_) (hnd.filter _)
+      have h1 := hpU U (List.mem_filter.1 hU).1
+      have h2 := hpU V (List.mem_filter.1 hV).1
+      rw [← erase_insert h1, he, erase_insert h2]
+    · intro U hU V hV he
+      obtain ⟨V0, _, rfl⟩ := List.mem_map.1 hV
+      exact hpU U hU (he ▸ mem_insert_self p V0)
+  · intro U hU
+    rcases List.mem_append.1 (List.mem_filter.1 hU).1 with h | h
+    · exact (hsub U h).trans (subset_insert p S)
+    · obtain ⟨V0, hV0, rfl⟩ := List.mem_map.1 h
+      exact insert_subset_insert p (hsub V0 (List.mem_filter.1 hV0).1)
+  · intro U hU hle
+    refine List.mem_filter.2 ⟨?_, by simpa using hle⟩
+    by_cases hp : p ∈ U
+    · have hU0 : U.erase p ⊆ S := by
+        intro x hx
+        have := hU (mem_of_mem_erase hx)
+        rcases mem_insert.1 this with rfl | h
+        · exact absurd hx (notMem_erase x U)
+        · exact h
+      have hpr : pr U = p * pr (U.erase p) := by
+        rw [← pr_insert (notMem_erase p U), insert_erase hp]
+      have hle0 : pr (U.erase p) * p ≤ L := by
+        have : pr (U.erase p) * p ≤ pr U * p := by
+          rw [hpr]
+          rcases Nat.eq_zero_or_pos p with h0 | hpos
+          · simp [h0]
+          · nlinarith [Nat.zero_le (pr (U.erase p))]
+        exact le_trans this hle
+      refine List.mem_append.2 (Or.inr (List.mem_map.2 ⟨U.erase p, ?_, insert_erase hp⟩))
+      exact List.mem_filter.2 ⟨hall _ hU0 (le_trans (Nat.mul_le_mul_left _ hmp) hle0), by simpa using hle0⟩
+    · have hU0 : U ⊆ S := fun x hx => by
+        rcases mem_insert.1 (hU hx) with rfl | h
+        · exact absurd hx hp
+        · exact h
+      exact List.mem_append.2 (Or.inl (hall U hU0 (le_trans (Nat.mul_le_mul_left _ hmp) hle)))
+
+theorem gprod_eq (z : Bool) : ∀ ts : List (ℕ × Bool),
+    gprod z ts = (ts.map fun e => bp e.1 (Bool.xor z e.2)).prod
+  | [] => rfl
+  | (m, mu) :: rest => by rw [gprod, gprod_eq z rest]; rfl
+
+/-- **The include step** on `G`: it becomes `T_{S ∪ p}^{-z}` -/
+theorem include_G {L m p nd : ℕ} {S : Finset ℕ} {terms : List (ℕ × Bool)} {G : PG} (z : Bool)
+    (hS : ∀ r ∈ S, r.Prime) (hp : p.Prime) (hpS : p ∉ S) (hT : TermsOK L S m terms) (hmp : m ≤ p)
+    (hnd : nd ≤ L + 1) (hG : Good G (Tz S (!z)))
+    (hok : (gsteps z (mkNew L p terms) (G.take nd) true).2 = true) :
+    Good (gsteps z (mkNew L p terms) (G.take nd) true).1 (Tz (insert p S) (!z)) ∧
+      (gsteps z (mkNew L p terms) (G.take nd) true).1.len = min G.len nd := by
+  obtain ⟨_, h2, h3⟩ := Good_gsteps z _ (G.take nd) true (Tz S (!z)) (fun _ => (Good_take hG nd).1) hok
+  refine ⟨h2.congr ?_, by rw [h3, (Good_take hG nd).2]⟩
+  obtain ⟨Us, rfl, hnd', hsub, hall⟩ := hT
+  rw [gprod_eq, Tz_insert hS hp hpS, Bool.not_not, ← ex_eq hp.ne_zero]
+  have := newProd hS hp z hnd' hsub (fun U hU hle => hall U hU (le_trans (Nat.mul_le_mul_left _ hmp) hle))
+  refine ((Cong.refl _ _).mul this).mono ?_
+  rw [h3, (Good_take hG nd).2]; omega
+
 end MolProof
