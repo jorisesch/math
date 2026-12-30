@@ -426,4 +426,245 @@ theorem Good_gsteps (z : Bool) : ∀ (ts : List (ℕ × Bool)) (g : PG) (ok : Bo
     refine ⟨h4, ?_, by rw [h3, h6]⟩
     rw [gprod, ← mul_assoc]; exact h2
 
+/-! ## Slot sums (`foldSum`) and `l1` -/
+
+theorem ofDig_split (B : ℕ) (d : ℕ → ℕ) {h n : ℕ} (hh : h ≤ n) :
+    ofDig B d n = ofDig B d h + B ^ h * ofDig B (fun i => d (h + i)) (n - h) := by
+  obtain ⟨r, rfl⟩ : ∃ r, n = h + r := ⟨n - h, by omega⟩
+  rw [Nat.add_sub_cancel_left]
+  unfold ofDig; rw [sum_range_add, mul_sum]
+  congr 1; exact sum_congr rfl fun i _ => by ring
+
+theorem ofDig_extend (B : ℕ) (d e : ℕ → ℕ) {m m' : ℕ} (hm : m ≤ m') (h1 : ∀ i < m, e i = d i)
+    (h2 : ∀ i, m ≤ i → i < m' → e i = 0) : ofDig B e m' = ofDig B d m := by
+  rw [ofDig_split B e hm, ofDig_congr h1]
+  have : ofDig B (fun i => e (m + i)) (m' - m) = 0 := by
+    unfold ofDig
+    exact sum_eq_zero fun i hi => by
+      show e (m + i) * B ^ i = 0
+      rw [h2 _ (by omega) (by have := mem_range.1 hi; omega)]; simp
+  rw [this, mul_zero, add_zero]
+
+theorem foldSum_spec (w : ℕ) (hw : 0 < w) : ∀ (fuel : ℕ) (n : ℕ) (d : ℕ → ℕ),
+    (∑ i ∈ range n, d i) < 2 ^ w → n ≤ 2 ^ fuel →
+    foldSum w fuel (ofDig (2 ^ w) d n) n = ∑ i ∈ range n, d i := by
+  have base : ∀ (n : ℕ) (d : ℕ → ℕ), n ≤ 1 → ofDig (2 ^ w) d n = ∑ i ∈ range n, d i := by
+    intro n d hn
+    interval_cases n <;> simp [ofDig]
+  intro fuel
+  induction fuel with
+  | zero => intro n d _ hn; rw [pow_zero] at hn; simp only [foldSum]; exact base n d hn
+  | succ fuel ih =>
+    intro n d hsum hn
+    unfold foldSum
+    by_cases h1 : n ≤ 1
+    · have : Nat.ble n 1 = true := Nat.ble_eq_true_of_le h1
+      simp only [this, cond_true]; exact base n d h1
+    · have hb : Nat.ble n 1 = false := by
+        rw [Bool.eq_false_iff]; intro h'; exact h1 (Nat.le_of_ble_eq_true h')
+      simp only [hb, cond_false]
+      set h := Nat.div (Nat.add n 1) 2 with hhdef
+      have hh : h = (n + 1) / 2 := rfl
+      have hhn : h ≤ n := by omega
+      have hdig : ∀ i < n, d i < 2 ^ w := fun i hi =>
+        lt_of_le_of_lt (single_le_sum (fun _ _ => Nat.zero_le _) (mem_range.2 hi)) hsum
+      have hlo : Nat.land (ofDig (2 ^ w) d n) (Nat.sub (Nat.shiftLeft 1 (Nat.mul w h)) 1)
+          = ofDig (2 ^ w) d h := by
+        show _ &&& (1 <<< (w * h) - 1) = _
+        rw [Nat.shiftLeft_eq, one_mul, Nat.and_two_pow_sub_one_eq_mod, pow_mul,
+          ofDig_mod hdig hhn]
+      have hhi : Nat.shiftRight (ofDig (2 ^ w) d n) (Nat.mul w h)
+          = ofDig (2 ^ w) (fun i => if h + i < n then d (h + i) else 0) h := by
+        show _ >>> (w * h) = _
+        rw [Nat.shiftRight_eq_div_pow, ofDig_split _ d hhn, pow_mul,
+          Nat.add_mul_div_left _ _ (by positivity),
+          Nat.div_eq_of_lt (ofDig_lt fun i hi => hdig i (by omega)), zero_add]
+        symm
+        apply ofDig_extend _ _ _ (by omega)
+        · intro i hi; rw [if_pos (by omega)]
+        · intro i hi1 hi2; rw [if_neg (by omega)]
+      rw [hlo, hhi, show ∀ a b : ℕ, Nat.add a b = a + b from fun _ _ => rfl, ofDig_add]
+      set d' := fun i => d i + if h + i < n then d (h + i) else 0
+      have hs : ∑ i ∈ range h, d' i = ∑ i ∈ range n, d i := by
+        simp only [d', sum_add_distrib]
+        conv_rhs => rw [show n = h + (n - h) by omega, sum_range_add]
+        congr 1
+        rw [← sum_filter]
+        have hf : (range h).filter (fun x => h + x < n) = range (n - h) := by
+          ext x; simp only [mem_filter, mem_range]; omega
+        rw [hf]
+      rw [ih h d' (by rw [hs]; exact hsum) (by rw [pow_succ] at hn; omega), hs]
+
+theorem ofDig_base_sq (d : ℕ → ℕ) : ∀ h : ℕ,
+    ofDig (2 ^ 16) d (2 * h) = ofDig (2 ^ 32) (fun j => d (2 * j) + 2 ^ 16 * d (2 * j + 1)) h := by
+  intro h
+  induction h generalizing d with
+  | zero => simp [ofDig]
+  | succ h ih =>
+    rw [show 2 * (h + 1) = (2 * h + 1) + 1 by ring, ofDig_succ', ofDig_succ', ofDig_succ']
+    have := ih (fun i => d (i + 1 + 1))
+    rw [this]
+    have e : ∀ j, 2 * j + 1 + 1 = 2 * (j + 1) := fun j => by ring
+    have e2 : ∀ j, 2 * j + 1 + 1 + 1 = 2 * (j + 1) + 1 := fun j => by ring
+    simp only [e, e2, mul_zero, zero_add]
+    ring
+
+theorem ofDig_const_sub_one (B n : ℕ) (hB : 0 < B) : ofDig B (fun _ => B - 1) n + 1 = B ^ n := by
+  induction n with
+  | zero => simp [ofDig]
+  | succ n ih =>
+    rw [ofDig_succ']
+    have : ofDig B (fun _ => B - 1) n = B ^ n - 1 := by omega
+    rw [this, pow_succ]
+    have h1 : 1 ≤ B ^ n := Nat.one_le_pow _ _ hB
+    have : B * (B ^ n - 1) = B ^ n * B - B := by rw [Nat.mul_sub, mul_one, mul_comm]
+    rw [this]
+    have : B ≤ B ^ n * B := Nat.le_mul_of_pos_left _ (by omega)
+    omega
+
+theorem maskG_ofDig (len : ℕ) : maskG len = ofDig (2 ^ 16) (fun _ => 65535) len := by
+  rw [maskG_eq, pow_mul]
+  have := ofDig_const_sub_one (2 ^ 16) len (by norm_num)
+  norm_num at this ⊢; omega
+
+theorem land_low16 {a b : ℕ} (ha : a < 2 ^ 16) : (a + 2 ^ 16 * b) &&& 65535 = a := by
+  rw [show (65535 : ℕ) = 2 ^ 16 - 1 by norm_num, Nat.and_two_pow_sub_one_eq_mod,
+    Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt ha]
+
+/-- the digit of `T` in `l1`: `2^15 + |γ|` -/
+theorem l1_digit {γ : ℤ} (h1 : -(2 ^ 14 : ℤ) ≤ γ) (h2 : γ < 2 ^ 14) :
+    let u := (γ + 2 ^ 15).toNat
+    let s := u >>> 15
+    (u &&& (s * 65535)) + ((65535 - u) &&& (65535 - s * 65535)) + (1 - s) = 2 ^ 15 + γ.natAbs := by
+  intro u s
+  have hu : (u : ℤ) = γ + 2 ^ 15 := Int.toNat_of_nonneg (by linarith)
+  have hu16 : u < 2 ^ 16 := by zify; rw [hu]; linarith
+  rcases le_or_gt 0 γ with hg | hg
+  · have hs : s = 1 := by
+      show u >>> 15 = 1
+      rw [Nat.shiftRight_eq_div_pow]
+      have : 2 ^ 15 ≤ u := by zify; rw [hu]; linarith
+      have : u < 2 * 2 ^ 15 := by zify; rw [hu]; linarith
+      apply le_antisymm
+      · rw [Nat.div_le_iff_le_mul_add_pred (by positivity)]; omega
+      · rw [Nat.le_div_iff_mul_le (by positivity)]; omega
+    rw [hs, one_mul, Nat.sub_self, Nat.and_zero, add_zero, add_zero,
+      show (65535 : ℕ) = 2 ^ 16 - 1 by norm_num, Nat.and_two_pow_sub_one_eq_mod, Nat.mod_eq_of_lt hu16]
+    zify; rw [hu, abs_of_nonneg hg]; ring
+  · have hs : s = 0 := by
+      show u >>> 15 = 0
+      rw [Nat.shiftRight_eq_div_pow, Nat.div_eq_zero_iff_lt (by positivity)]
+      zify; rw [hu]; linarith
+    rw [hs, zero_mul, Nat.and_zero, zero_add, Nat.sub_zero, Nat.sub_zero,
+      show (65535 : ℕ) = 2 ^ 16 - 1 by norm_num, Nat.and_two_pow_sub_one_eq_mod,
+      Nat.mod_eq_of_lt (by omega)]
+    have hle : u ≤ 2 ^ 16 - 1 := by omega
+    zify [hle]; rw [hu, abs_of_neg hg]; ring
+
+/-- **`l1` is the sum of the absolute values of the slots** -/
+theorem l1_spec {g : PG} {γ : ℕ → ℤ} (hg : PGRep g γ)
+    (hb : ∀ i < g.len, -(2 ^ 14 : ℤ) ≤ γ i ∧ γ i < 2 ^ 14) (hlen : g.len ≤ 4096) :
+    g.l1 = ∑ i ∈ range g.len, (γ i).natAbs := by
+  obtain ⟨hn, hr⟩ := hg
+  set len := g.len with hlen'
+  set u := bdig (2 ^ 15) γ with hudef
+  have hu16 : ∀ i < len, u i < 2 ^ 16 := fun i hi => bdig_lt16 (hr i hi)
+  set sg := fun i => u i >>> 15 with hsg
+  have hsg1 : ∀ i < len, sg i ≤ 1 := fun i hi => by
+    simp only [hsg, Nat.shiftRight_eq_div_pow]
+    have := hu16 i hi
+    rw [Nat.le_iff_lt_add_one, Nat.div_lt_iff_lt_mul (by positivity)]; omega
+  -- the pieces of `l1` as digit sequences
+  have hones := onesG_eq len
+  have hsb : Nat.land (Nat.shiftRight g.n 15) (onesG len) = ofDig (2 ^ 16) sg len := by
+    rw [hones, hn]
+    have := shift_mask (W := 16) (k := 15) (by norm_num) hu16
+    simpa using this
+  have hM : Nat.mul (ofDig (2 ^ 16) sg len) 65535 = ofDig (2 ^ 16) (fun i => sg i * 65535) len := by
+    show _ * 65535 = _; rw [mul_comm, ofDig_smul]; exact ofDig_congr fun i _ => by ring
+  have hsM : ∀ i < len, sg i * 65535 < 2 ^ 16 := fun i hi => by have := hsg1 i hi; omega
+  have hd1 : Nat.land g.n (ofDig (2 ^ 16) (fun i => sg i * 65535) len)
+      = ofDig (2 ^ 16) (fun i => u i &&& (sg i * 65535)) len := by
+    rw [hn]; exact ofDig_land (by norm_num) hu16 hsM
+  have hmk := maskG_ofDig len
+  have hmn : Nat.sub (maskG len) g.n = ofDig (2 ^ 16) (fun i => 65535 - u i) len := by
+    rw [hmk, hn]; exact ofDig_sub fun i hi => by have := hu16 i hi; omega
+  have hmM : Nat.sub (maskG len) (ofDig (2 ^ 16) (fun i => sg i * 65535) len)
+      = ofDig (2 ^ 16) (fun i => 65535 - sg i * 65535) len := by
+    rw [hmk]; exact ofDig_sub fun i hi => by have := hsM i hi; omega
+  have hd2 : Nat.land (ofDig (2 ^ 16) (fun i => 65535 - u i) len)
+      (ofDig (2 ^ 16) (fun i => 65535 - sg i * 65535) len)
+      = ofDig (2 ^ 16) (fun i => (65535 - u i) &&& (65535 - sg i * 65535)) len :=
+    ofDig_land (by norm_num) (fun i _ => by omega) (fun i _ => by omega)
+  have hd3 : Nat.sub (onesG len) (ofDig (2 ^ 16) sg len) = ofDig (2 ^ 16) (fun i => 1 - sg i) len := by
+    rw [hones]; exact ofDig_sub fun i hi => hsg1 i hi
+  set τ := fun i => if i < len then 2 ^ 15 + (γ i).natAbs else 0 with hτ
+  have hT : Nat.add (Nat.add (Nat.land g.n (Nat.mul (Nat.land (Nat.shiftRight g.n 15) (onesG len)) 65535))
+      (Nat.land (Nat.sub (maskG len) g.n) (Nat.sub (maskG len) (Nat.mul (Nat.land (Nat.shiftRight g.n 15)
+        (onesG len)) 65535)))) (Nat.sub (onesG len) (Nat.land (Nat.shiftRight g.n 15) (onesG len)))
+      = ofDig (2 ^ 16) τ len := by
+    rw [hsb, hM, hd1, hmn, hmM, hd2, hd3]
+    show (_ : ℕ) + _ + _ = _
+    rw [ofDig_add, ofDig_add]
+    refine ofDig_congr fun i hi => ?_
+    simp only [hτ, if_pos hi, hudef, hsg]
+    exact l1_digit (hb i hi).1 (hb i hi).2
+  have hτ16 : ∀ i, τ i < 2 ^ 16 := fun i => by
+    simp only [hτ]; split_ifs with hi
+    · have := hb i hi
+      have : (γ i).natAbs ≤ 2 ^ 14 := by omega
+      omega
+    · norm_num
+  set h := (len + 1) / 2 with hh
+  have hh2 : len ≤ 2 * h := by omega
+  have hT2 : ofDig (2 ^ 16) τ len = ofDig (2 ^ 32) (fun j => τ (2 * j) + 2 ^ 16 * τ (2 * j + 1)) h := by
+    rw [← ofDig_base_sq]; symm
+    exact ofDig_extend _ _ _ hh2 (fun _ _ => rfl) (fun i hi _ => by simp [hτ]; omega)
+  have hT3 : ofDig (2 ^ 16) τ len / 2 ^ 16
+      = ofDig (2 ^ 32) (fun j => τ (2 * j + 1) + 2 ^ 16 * τ (2 * j + 1 + 1)) h := by
+    rcases Nat.eq_zero_or_pos len with h0 | hpos
+    · simp [h0, ofDig, hh]
+    have e1 : ofDig (2 ^ 16) τ len = ofDig (2 ^ 16) τ (2 * h - 1 + 1) :=
+      (ofDig_extend _ _ _ (by omega) (fun _ _ => rfl) (fun i hi _ => by simp [hτ]; omega)).symm
+    rw [e1, ofDig_succ', Nat.add_mul_div_left _ _ (by positivity), Nat.div_eq_of_lt (hτ16 0), zero_add]
+    rw [← ofDig_base_sq (fun i => τ (i + 1))]
+    exact (ofDig_extend _ _ _ (by omega) (fun _ _ => rfl) (fun i hi _ => by simp [hτ]; omega)).symm
+  have hE : Nat.mul (Nat.div (Nat.sub (Nat.shiftLeft 1 (Nat.mul 32 h)) 1) 4294967295) 65535
+      = ofDig (2 ^ 32) (fun _ => 65535) h := by
+    have := ones_eq (W := 32) (by norm_num) h
+    show (Nat.div (Nat.sub (Nat.shiftLeft 1 (32 * h)) 1) (Nat.sub (Nat.shiftLeft 1 32) 1)) * 65535 = _
+    rw [this, mul_comm, ofDig_smul]
+  have h32 : ∀ j < h, (fun _ => (65535 : ℕ)) j < 2 ^ 32 := fun _ _ => by norm_num
+  have hlo : ∀ (a b : ℕ → ℕ), (∀ j, a j < 2 ^ 16) → (∀ j, b j < 2 ^ 16) →
+      ofDig (2 ^ 32) (fun j => a j + 2 ^ 16 * b j) h &&& ofDig (2 ^ 32) (fun _ => 65535) h
+        = ofDig (2 ^ 32) a h := by
+    intro a b ha hb'
+    rw [ofDig_land (by norm_num) (fun j _ => by have := ha j; have := hb' j; omega) h32]
+    exact ofDig_congr fun j _ => land_low16 (ha j)
+  unfold PG.l1
+  simp only
+  rw [hT, show Nat.div (Nat.add g.len 1) 2 = h from rfl, hE]
+  show foldSum 32 12 ((ofDig (2 ^ 16) τ len &&& _) + (ofDig (2 ^ 16) τ len >>> 16 &&& _)) h - len * 32768 = _
+  rw [Nat.shiftRight_eq_div_pow, hT3, hT2, hlo _ _ (fun j => hτ16 _) (fun j => hτ16 _),
+    hlo _ _ (fun j => hτ16 _) (fun j => hτ16 _), ofDig_add]
+  have key : ∀ m : ℕ, ∑ j ∈ range m, (τ (2 * j) + τ (2 * j + 1)) = ∑ i ∈ range (2 * m), τ i := by
+    intro m
+    induction m with
+    | zero => simp
+    | succ m ih => rw [sum_range_succ, ih, show 2 * (m + 1) = 2 * m + 1 + 1 by ring, sum_range_succ,
+        sum_range_succ]; ring
+  have hsum := key h
+  have hsum2 : ∑ i ∈ range (2 * h), τ i = len * 32768 + ∑ i ∈ range len, (γ i).natAbs := by
+    rw [show 2 * h = len + (2 * h - len) by omega, sum_range_add,
+      sum_eq_zero (s := range (2 * h - len)) (fun i _ => by simp [hτ])]
+    rw [add_zero, sum_congr rfl (fun i hi => by simp only [hτ]; rw [if_pos (mem_range.1 hi)]),
+      sum_add_distrib, sum_const, card_range]; ring
+  have habs : ∑ i ∈ range len, (γ i).natAbs ≤ len * 2 ^ 14 := by
+    have := sum_le_sum (s := range len) (f := fun i => (γ i).natAbs) (g := fun _ => 2 ^ 14)
+      (fun i hi => by have := hb i (mem_range.1 hi); omega)
+    simpa using this
+  rw [foldSum_spec 32 (by norm_num) 12 h _ (by rw [hsum, hsum2]; omega) (by norm_num; omega),
+    hsum, hsum2]
+  omega
+
 end MolProof
