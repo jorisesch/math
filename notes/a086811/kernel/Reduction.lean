@@ -297,4 +297,146 @@ theorem coeff_pair {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) {q : ℕ} (hq : 
 
 end PS
 
+
+/-! ## Regrouping the divisor sum of `b` -/
+
+section Divisors
+
+/-- the primes up to `n` -/
+def Pset (n : ℕ) : Finset ℕ := (Finset.range (n + 1)).filter Nat.Prime
+
+theorem primorial_eq (n : ℕ) : primorial n = pr (Pset n) := rfl
+
+theorem Pset_prime {n p : ℕ} (h : p ∈ Pset n) : p.Prime := (Finset.mem_filter.1 h).2
+
+/-- index set: `t ∣ n` and a set `S` of primes `≤ n` containing the primes of `t` -/
+def Dset (n : ℕ) : Finset (ℕ × Finset ℕ) :=
+  (n.divisors ×ˢ (Pset n).powerset).filter (fun x => x.1.primeFactors ⊆ x.2)
+
+theorem pr_primeFactors {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) : (pr S).primeFactors = S :=
+  Nat.primeFactors_prod hS
+
+theorem coeff_cyc_mul {D t : ℕ} (hD : D ≠ 0) (ht : t ≠ 0) (hpt : ∀ p ∈ t.primeFactors, p ∣ D)
+    (n : ℕ) : (cyclotomic (D * t) ℚ).coeff n = if t ∣ n then (cyclotomic D ℚ).coeff (n / t) else 0 := by
+  rw [cyclotomic_mul_expand D hD t ht hpt, coeff_expand (Nat.pos_of_ne_zero ht)]
+
+theorem pr_dvd_primorial {n : ℕ} {S : Finset ℕ} (hS : S ⊆ Pset n) : pr S ∣ primorial n := by
+  rw [primorial_eq]; exact Finset.prod_dvd_prod_of_subset _ _ _ hS
+
+theorem prime_le_of_dvd_M {n p : ℕ} (hp : p.Prime) (h : p ∣ n * primorial n) (hn : n ≠ 0) : p ≤ n := by
+  rcases (Nat.Prime.dvd_mul hp).1 h with h1 | h1
+  · exact Nat.le_of_dvd (Nat.pos_of_ne_zero hn) h1
+  · rw [primorial_eq, pr] at h1
+    obtain ⟨r, hr, hpr⟩ := (Prime.dvd_finsetProd_iff hp.prime _).1 h1
+    have := (Nat.prime_dvd_prime_iff_eq hp (Pset_prime hr)).1 hpr
+    subst this
+    exact Nat.lt_succ_iff.1 (Finset.mem_range.1 (Finset.mem_filter.1 hr).1)
+
+/-- the summand of `b` -/
+noncomputable def fb (n q d : ℕ) : ℚ :=
+  ((cyclotomic d ℚ).coeff n + (cyclotomic (d * q) ℚ).coeff n) / (2 * (d : ℚ))
+
+theorem sum_regroup {n q : ℕ} (hn : 2 ≤ n) (hq : q.Prime) (hnq : n < q) :
+    ∑ d ∈ (n * primorial n).divisors, fb n q d = ∑ x ∈ Dset n, fb n q (x.1 * pr x.2) := by
+  have hn0 : n ≠ 0 := by omega
+  have hP0 : primorial n ≠ 0 := (primorial_pos n).ne'
+  have hM0 : n * primorial n ≠ 0 := mul_ne_zero hn0 hP0
+  have hmem : ∀ x ∈ Dset n, x.1 ∣ n ∧ x.2 ⊆ Pset n ∧ x.1.primeFactors ⊆ x.2 := by
+    intro x hx
+    simp only [Dset, Finset.mem_filter, Finset.mem_product, Nat.mem_divisors, Finset.mem_powerset] at hx
+    exact ⟨hx.1.1.1, hx.1.2, hx.2⟩
+  have hprS : ∀ x ∈ Dset n, ∀ p ∈ x.2, p.Prime := fun x hx p hp => Pset_prime ((hmem x hx).2.1 hp)
+  have hinj : Set.InjOn (fun x : ℕ × Finset ℕ => x.1 * pr x.2) (Dset n) := by
+    intro x hx y hy hxy
+    simp only at hxy
+    obtain ⟨hx1, hx2, hx3⟩ := hmem x hx
+    obtain ⟨hy1, hy2, hy3⟩ := hmem y hy
+    have hx0 : x.1 ≠ 0 := fun h => hn0 (Nat.eq_zero_of_zero_dvd (h ▸ hx1))
+    have hy0 : y.1 ≠ 0 := fun h => hn0 (Nat.eq_zero_of_zero_dvd (h ▸ hy1))
+    have hpx := pr_pos (hprS x hx)
+    have hpy := pr_pos (hprS y hy)
+    have hS : x.2 = y.2 := by
+      have e1 := congrArg Nat.primeFactors hxy
+      rw [Nat.primeFactors_mul hx0 hpx.ne', Nat.primeFactors_mul hy0 hpy.ne',
+        pr_primeFactors (hprS x hx), pr_primeFactors (hprS y hy),
+        Finset.union_eq_right.2 hx3, Finset.union_eq_right.2 hy3] at e1
+      exact e1
+    have ht : x.1 = y.1 := by
+      rw [hS] at hxy; exact Nat.eq_of_mul_eq_mul_right hpy hxy
+    exact Prod.ext ht hS
+  rw [← Finset.sum_image hinj]
+  symm
+  apply Finset.sum_subset
+  · intro d hd
+    obtain ⟨x, hx, rfl⟩ := Finset.mem_image.1 hd
+    obtain ⟨hx1, hx2, _⟩ := hmem x hx
+    rw [Nat.mem_divisors]
+    exact ⟨Nat.mul_dvd_mul hx1 (pr_dvd_primorial hx2), hM0⟩
+  · intro d hd hnot
+    rw [Nat.mem_divisors] at hd
+    have hd0 : d ≠ 0 := fun h => hM0 (Nat.eq_zero_of_zero_dvd (h ▸ hd.1))
+    set S := d.primeFactors with hSdef
+    have hSp : ∀ p ∈ S, p.Prime := fun p hp => Nat.prime_of_mem_primeFactors hp
+    set s := pr S with hsdef
+    have hs0 : 0 < s := pr_pos hSp
+    have hsd : s ∣ d := Nat.prod_primeFactors_dvd d
+    obtain ⟨t, hdt⟩ := hsd
+    have ht0 : t ≠ 0 := by rintro rfl; simp at hdt; exact hd0 hdt
+    have htS : ∀ p ∈ t.primeFactors, p ∣ s := by
+      intro p hp
+      have hpS : p ∈ S := Nat.primeFactors_mono (Dvd.intro_left s hdt.symm) hd0 hp
+      exact Finset.dvd_prod_of_mem _ hpS
+    by_cases htn : t ∣ n
+    · exfalso
+      apply hnot
+      refine Finset.mem_image.2 ⟨(t, S), ?_, ?_⟩
+      · simp only [Dset, Finset.mem_filter, Finset.mem_product, Nat.mem_divisors, Finset.mem_powerset]
+        refine ⟨⟨⟨htn, hn0⟩, fun p hp => ?_⟩, fun p hp => ?_⟩
+        · have hpp := hSp p hp
+          have hple := prime_le_of_dvd_M hpp
+            (dvd_trans (Nat.dvd_of_mem_primeFactors hp) hd.1) hn0
+          exact Finset.mem_filter.2 ⟨Finset.mem_range.2 (Nat.lt_succ_of_le hple), hpp⟩
+        · exact Nat.primeFactors_mono (Dvd.intro_left s hdt.symm) hd0 hp
+      · simp only; rw [hdt, mul_comm]
+    · unfold fb
+      rw [hdt, coeff_cyc_mul hs0.ne' ht0 htS, if_neg htn,
+        show s * t * q = s * q * t by ring,
+        coeff_cyc_mul (mul_ne_zero hs0.ne' hq.ne_zero) ht0
+          (fun p hp => dvd_mul_of_dvd_left (htS p hp) q), if_neg htn]
+      simp
+
+/-- each regrouped summand in terms of `T_S` -/
+theorem fb_term {n q : ℕ} (hn : 2 ≤ n) (hq : q.Prime) (hnq : n < q) {x : ℕ × Finset ℕ}
+    (hx : x ∈ Dset n) :
+    fb n q (x.1 * pr x.2) = (PowerSeries.coeff (n / x.1) (Tz x.2 true)
+      + PowerSeries.coeff (n / x.1) (Tz x.2 false)) / (2 * ((x.1 * pr x.2 : ℕ) : ℚ)) := by
+  simp only [Dset, Finset.mem_filter, Finset.mem_product, Nat.mem_divisors, Finset.mem_powerset] at hx
+  obtain ⟨⟨⟨htn, hn0⟩, hSP⟩, htS⟩ := hx
+  obtain ⟨t, S⟩ := x
+  simp only at htn hSP htS ⊢
+  have hSp : ∀ p ∈ S, p.Prime := fun p hp => Pset_prime (hSP hp)
+  have hs0 := pr_pos hSp
+  have ht0 : t ≠ 0 := fun h => hn0 (Nat.eq_zero_of_zero_dvd (h ▸ htn))
+  have htS' : ∀ p ∈ t.primeFactors, p ∣ pr S := fun p hp => Finset.dvd_prod_of_mem _ (htS hp)
+  have hqS : q ∉ S := fun h => by
+    have := Finset.mem_range.1 (Finset.mem_filter.1 (hSP h)).1; omega
+  have hL : n / t < q := lt_of_le_of_lt (Nat.div_le_self n t) hnq
+  unfold fb
+  rw [mul_comm t, coeff_cyc_mul hs0.ne' ht0 htS', if_pos htn,
+    show pr S * t * q = pr S * q * t by ring,
+    coeff_cyc_mul (mul_ne_zero hs0.ne' hq.ne_zero) ht0
+      (fun p hp => dvd_mul_of_dvd_left (htS' p hp) q), if_pos htn,
+    coeff_pair hSp hq hqS hL]
+  rcases Finset.eq_empty_or_nonempty S with h | h
+  · right
+    subst h
+    have ht1 : t = 1 := by
+      by_contra h1
+      obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.2 (by omega : 1 < t)
+      exact absurd (htS hp) (Finset.notMem_empty p)
+    rw [ht1, Nat.div_one]; exact hn
+  · left; exact h.ne_empty
+
+end Divisors
+
 end MolRed

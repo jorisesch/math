@@ -45,3 +45,18 @@ Claim: `visit` returns Σ_{S} wt(S) [y^L] F_S^z · (scaling), up to the error bo
 
 ## Order of work
 R5 lemmas (mechanical, partly done) → R4 exact identity → R1–R3 → assembly in one file for 4.33.1.
+
+## R4/R5 invariant (decided 2026-12-30)
+Exact side lives in PowerSeries ℚ; `Tz S z` (Reduction.lean) is T_S^{±1} = Pos/Neg or Neg/Pos.
+Key identity: Tz (insert p S) z = Tz S z * PowerSeries.expand p (Tz S (!z)) (from pos_insert/neg_insert),
+and expand_p f ≡ 1 mod X^p when cc f = 1, so adding primes ≥ m does not change Tz mod X^m.
+Node of `visit` at level k: included small primes S, remaining primes R (branch primes of levels ≥ k
+plus large primes of the batches of levels ≥ k), accumulated exact series A, global exponent e_k = F − Σ sh
+of popped batches. Target(node) = Σ_{U ⊆ R} Π_{p ∈ R\U} cost p · [y^L](A · Tz(S∪U) z / Tz S z).
+Invariants on the state s: slots of s.a are integers α with |α_i − 2^{e} [y^i]A| ≤ s.E (i ≤ L);
+s.G = T_S^{−z} mod y^{len}; s.terms = (d, μ d) for d | ∏S, d ≤ L; s.wt = product of excluded costs.
+Large pop q: A ← A·(cost q + expand_q(T_S^{−z})), E ← ⌈E g1 / 2^sh⌉ + 1 (floor rounding, ‖g‖₁ ≤ g1).
+Include p: A ← A·expand_p(T_S^{−z}) (binomial steps are exact), E ← E·b1. `fits` gives |α|∞·g1 < h,
+so every slot stays in range and the residue lemmas give exact digits. Levels from `setup` must satisfy
+a decidable well-formedness predicate (popped q have q·p > L for every later branch prime p, batches
+cover all primes with q² > L, branch primes ascending): check it by `decide +kernel`.
