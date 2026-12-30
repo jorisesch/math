@@ -47,4 +47,27 @@ theorem bsite_neg (hP : maskOf oddPrimes3076 = primesUpTo 3076) (hnd : nodupM od
   simp only [tList, List.map_cons, List.sum_cons, List.map_nil, List.sum_nil] at hfin ⊢
   exact_mod_cast hfin
 
+def AllLt (P : ℕ → Prop) : ℕ → Prop
+  | 0 => True
+  | n + 1 => AllLt P n ∧ P n
+
+theorem AllLt.get {P : ℕ → Prop} : ∀ {n : ℕ}, AllLt P n → ∀ i < n, P i
+  | 0, _, i, hi => absurd hi (Nat.not_lt_zero i)
+  | n + 1, h, i, hi => by
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h1 | h1
+    · exact AllLt.get h.1 i h1
+    · rw [h1]; exact h.2
+
+/-- a run of divisor `t` from the kernel's stored states and tasks -/
+theorem run_of_facts (t k d : ℕ) (hP : maskOf oddPrimes3076 = primesUpTo 3076)
+    (hc : lvCheck 3076 t 128 80 (k + d) = true) (z : Bool) (st : ℕ → St) (vals : ℕ → Res)
+    {S : ℤ} {E : ℕ}
+    (h1 : AllLt (fun j => stateAt 3076 t 128 80 z (bitsOf k j) = some (levelsFrom 3076 t 128 80 z k, st j)) (2 ^ k))
+    (h2 : AllLt (fun i => taskFrom 3076 t 128 80 z k (st (i % 2 ^ k)) (bitsOf d (i / 2 ^ k)) = vals i) (2 ^ (k + d)))
+    (h3 : ∑ i ∈ range (2 ^ (k + d)), (vals i).S = S ∧ ∑ i ∈ range (2 ^ (k + d)), (vals i).E = E ∧
+      ∀ i < 2 ^ (k + d), (vals i).ok = true) :
+    runAll 3076 t 128 80 z = ⟨S, E, true⟩ := by
+  obtain ⟨_, _, hAB, _⟩ := lvCheck_sound z hP hc
+  exact run_of_split t 128 80 z k d st vals hAB (AllLt.get h1) (AllLt.get h2) h3.1 h3.2.1 h3.2.2
+
 end MolProof
