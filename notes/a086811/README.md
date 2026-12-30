@@ -4,7 +4,7 @@
 
 By [@jorisesch](https://github.com/jorisesch)
 
-*First published 29 December 2026. Paper revised 2026-12-30 15:55:07 UTC.*
+*First published 29 December 2026. Paper revised 2026-12-30 15:59:48 UTC.*
 
 [Paper (PDF)](a086811.pdf) · [LaTeX](a086811.tex) · [Lean proof](proofs/oeis-a086811-c2.lean) · [Local verdict](checks/verdict.json) · [Remote verdict](checks/remote-verdict.json)
 

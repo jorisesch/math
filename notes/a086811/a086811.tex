@@ -17,7 +17,6 @@
 \newcommand{\mean}{\mu}
 \newcommand{\gitproof}{https://github.com/jorisesch/open-math-agents/blob/0c1c36fd87ce6a0204a747fe5b7111be6d3acb28/proofs/oeis-a086811-c2.lean}
 \newcommand{\upstream}{https://github.com/lefttosolve2/open-math-agents/blob/20a674cf4734bccb7eb8854d41c3786838d78272}
-\newcommand{\orig}{https://github.com/jorisesch/math/blob/940958ff4229b0fb49835e140957198d3942bebe/notes/a086811}
 \begin{document}
 \begin{center}
 {\LARGE A negative mean for the coefficient\\[3pt]of degree 3076 in cyclotomic polynomials\par}
@@ -26,7 +25,7 @@
 \vspace{13pt}
 \href{https://github.com/jorisesch}{\texttt{@jorisesch}}\par
 \vspace{5pt}
-\texttt{2026-12-30 15:55:07 UTC}
+\texttt{2026-12-30 15:59:48 UTC}
 \end{center}
 \medskip
 \noindent\begin{minipage}{\linewidth}\small
@@ -209,7 +208,7 @@ Factor $t$ & Degree $L$ & Contribution to $e_{3076}$ & Running total\\
 \end{center}
 \noindent
 We divided each group's contribution to $2b$ by $2D_{3076}$. The running
-totals use the exact integers before rounding~\cite{note}.
+totals use the exact integers before rounding.
 
 The second group more than cancels the first. The third brings the
 total below zero again. The last three together add less than
@@ -346,7 +345,7 @@ One C++ program computes all degrees up to 3076 in a single pass.
 A second program evaluates a single degree, using a correction for pairs
 of primes to reduce the number of sets it visits. Both use GMP integer
 arithmetic. They agree on the negative sign and all 1,307 digits
-of $b(3076,3079)$, and at 42 other indices~\cite{note}. An integer comparison gives
+of $b(3076,3079)$, and at 42 other indices. An integer comparison gives
 \[
  -0.003137760488857705 < e_{3076} < -0.003137760488857704 .
 \]
@@ -469,8 +468,6 @@ arXiv:0803.2483, \href{https://arxiv.org/pdf/0803.2483\#page=9}{Conjecture 1}, T
 \bibitem{lean} \href{https://lean-lang.org/}{Lean 4} and
 \href{https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474}{Mathlib}.
 \href{\upstream/tools/check.sh}{Open Math Agents checker}.
-\bibitem{note} \texttt{@jorisesch}. \href{\orig/README.md}{\emph{A negative mean cyclotomic coefficient at degree 3076}}.
-Computational note and programs, 29 December 2026.
 \bibitem{galileo} J. Esch. \href{https://github.com/cascala/galileo/blob/0.7.11/CITATION.cff}{\emph{Galileo: a computer algebra system in Rust}}.
 \href{https://github.com/cascala/galileo/releases/tag/0.7.11}{Version 0.7.11}.
 \href{https://cascala.github.io/igalileo/}{Galileo Online}.
