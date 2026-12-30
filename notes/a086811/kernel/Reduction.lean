@@ -585,4 +585,231 @@ theorem fb_term {n q : ℕ} (hn : 2 ≤ n) (hq : q.Prime) (hnq : n < q) {x : ℕ
 
 end Divisors
 
+
+/-! ## Folding primes that act by a scalar -/
+
+section Split
+open Finset
+
+theorem sum_split (A : Finset ℕ) (w lam : ℕ → ℚ) (h : Finset ℕ → ℚ) :
+    ∀ B : Finset ℕ, Disjoint A B → (∀ S1 ⊆ A, ∀ S2 ⊆ B, h (S1 ∪ S2) = h S1 * ∏ p ∈ S2, lam p) →
+    ∑ S ∈ (A ∪ B).powerset, (∏ p ∈ (A ∪ B) \ S, w p) * h S
+      = (∑ S ∈ A.powerset, (∏ p ∈ A \ S, w p) * h S) * ∏ p ∈ B, (w p + lam p) := by
+  intro B
+  induction B using Finset.induction_on with
+  | empty => intros; simp
+  | insert b B hb ih =>
+    intro hAB hh
+    have hbA : b ∉ A := fun h => disjoint_left.1 hAB h (mem_insert_self b B)
+    have hAB' : Disjoint A B := disjoint_of_subset_right (subset_insert b B) hAB
+    have hh' : ∀ S1 ⊆ A, ∀ S2 ⊆ B, h (S1 ∪ S2) = h S1 * ∏ p ∈ S2, lam p :=
+      fun S1 h1 S2 h2 => hh S1 h1 S2 (h2.trans (subset_insert b B))
+    have hbX : b ∉ A ∪ B := by simp [hbA, hb]
+    rw [union_insert, sum_powerset_insert hbX, prod_insert hb, mul_left_comm, ← ih hAB' hh',
+      mul_sum, ← sum_add_distrib]
+    refine sum_congr rfl fun S hS => ?_
+    have hSX := mem_powerset.1 hS
+    have hbS : b ∉ S := fun h => hbX (hSX h)
+    have e1 : insert b (A ∪ B) \ S = insert b ((A ∪ B) \ S) := by
+      ext x; simp only [mem_sdiff, mem_insert]; constructor
+      · rintro ⟨h1 | h1, h2⟩
+        · left; exact h1
+        · right; exact ⟨h1, h2⟩
+      · rintro (rfl | ⟨h1, h2⟩)
+        · exact ⟨Or.inl rfl, hbS⟩
+        · exact ⟨Or.inr h1, h2⟩
+    have e2 : insert b (A ∪ B) \ insert b S = (A ∪ B) \ S := by
+      ext x; simp only [mem_sdiff, mem_insert]; constructor
+      · rintro ⟨h1 | h1, h2⟩
+        · exact absurd (Or.inl h1) h2
+        · exact ⟨h1, fun h => h2 (Or.inr h)⟩
+      · rintro ⟨h1, h2⟩
+        refine ⟨Or.inr h1, ?_⟩
+        rintro (rfl | h)
+        · exact hbX h1
+        · exact h2 h
+    have hsplit : S = (S ∩ A) ∪ (S ∩ B) := by
+      ext x; simp only [mem_union, mem_inter]
+      constructor
+      · intro hx; rcases mem_union.1 (hSX hx) with h | h
+        · left; exact ⟨hx, h⟩
+        · right; exact ⟨hx, h⟩
+      · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
+    have hins : insert b S = (S ∩ A) ∪ insert b (S ∩ B) := by
+      conv_lhs => rw [hsplit]
+      ext x; simp only [mem_union, mem_insert, mem_inter]; tauto
+    have hbSB : b ∉ S ∩ B := fun h => hb (mem_inter.1 h).2
+    have hhS : h S = h (S ∩ A) * ∏ p ∈ S ∩ B, lam p := by
+      conv_lhs => rw [hsplit]
+      exact hh' _ inter_subset_right _ inter_subset_right
+    have hhbS : h (insert b S) = lam b * h S := by
+      rw [hins, hh _ inter_subset_right _ (insert_subset_insert b inter_subset_right),
+        prod_insert hbSB, hhS]; ring
+    rw [e1, e2, prod_insert (fun h => hbX (mem_sdiff.1 h).1 : b ∉ (A ∪ B) \ S), hhbS]
+    ring
+
+end Split
+
+
+/-! ## The per-`t` sum -/
+
+section PerT
+open Finset
+
+/-- `[y^L] (T_S + T_S⁻¹)` -/
+noncomputable def cS (S : Finset ℕ) (L : ℕ) : ℚ :=
+  PowerSeries.coeff L (Tz S true) + PowerSeries.coeff L (Tz S false)
+
+theorem cS_insert_big {V : Finset ℕ} (hV : ∀ r ∈ V, r.Prime) {p : ℕ} (hp : p.Prime) (hpV : p ∉ V)
+    {L : ℕ} (hL : L < p) : cS (insert p V) L = cS V L := by
+  unfold cS
+  rw [(Tz_insert_cong hV hp hpV true (m := L + 1) (by omega)).coeff (Nat.lt_succ_self L),
+    (Tz_insert_cong hV hp hpV false (m := L + 1) (by omega)).coeff (Nat.lt_succ_self L)]
+
+theorem cS_insert_two {V : Finset ℕ} (hV : ∀ r ∈ V, r.Prime ∧ r ≠ 2) (L : ℕ) :
+    cS (insert 2 V) L = (-1) ^ L * cS V L := by
+  unfold cS
+  rw [coeff_Tz_two hV, coeff_Tz_two hV]
+  simp only [Bool.not_true, Bool.not_false]; ring
+
+/-- the scalar each prime of `B` contributes when included -/
+def lam (L p : ℕ) : ℚ := if p = 2 then (-1) ^ L else 1
+
+def Aset (n L : ℕ) : Finset ℕ := (Pset n).filter (fun p => p ≠ 2 ∧ p ≤ L)
+def Bset (n L : ℕ) : Finset ℕ := (Pset n).filter (fun p => p = 2 ∨ L < p)
+
+theorem Pset_eq (n L : ℕ) : Pset n = Aset n L ∪ Bset n L := by
+  ext p; simp only [Aset, Bset, mem_union, mem_filter]
+  constructor
+  · intro h
+    by_cases h2 : p = 2
+    · right; exact ⟨h, Or.inl h2⟩
+    · by_cases hL : p ≤ L
+      · left; exact ⟨h, h2, hL⟩
+      · right; exact ⟨h, Or.inr (by omega)⟩
+  · rintro (⟨h, _⟩ | ⟨h, _⟩) <;> exact h
+
+theorem AB_disjoint (n L : ℕ) : Disjoint (Aset n L) (Bset n L) := by
+  rw [disjoint_left]
+  intro p hA hB
+  simp only [Aset, Bset, mem_filter] at hA hB
+  rcases hB.2 with h | h
+  · exact hA.2.1 h
+  · omega
+
+theorem cS_mult (n L : ℕ) : ∀ S1 ⊆ Aset n L, ∀ S2 ⊆ Bset n L,
+    cS (S1 ∪ S2) L = cS S1 L * ∏ p ∈ S2, lam L p := by
+  intro S1 hS1 S2
+  induction S2 using Finset.induction_on with
+  | empty => intro; simp
+  | insert b S2 hb ih =>
+    intro hS2
+    have hbB := hS2 (mem_insert_self b S2)
+    have ih' := ih ((subset_insert b S2).trans hS2)
+    have hbS1 : b ∉ S1 := fun h => disjoint_left.1 (AB_disjoint n L) (hS1 h) hbB
+    have hbV : b ∉ S1 ∪ S2 := by simp [hbS1, hb]
+    have hVp : ∀ r ∈ S1 ∪ S2, r.Prime := by
+      intro r hr
+      rcases mem_union.1 hr with h | h
+      · exact Pset_prime (mem_filter.1 (hS1 h)).1
+      · exact Pset_prime (mem_filter.1 (hS2 (mem_insert_of_mem h))).1
+    rw [union_insert, prod_insert hb]
+    simp only [Bset, mem_filter] at hbB
+    by_cases h2 : b = 2
+    · subst h2
+      have hodd : ∀ r ∈ S1 ∪ S2, r.Prime ∧ r ≠ 2 := by
+        intro r hr
+        refine ⟨hVp r hr, fun h => ?_⟩
+        subst h
+        rcases mem_union.1 hr with h | h
+        · exact (mem_filter.1 (hS1 h)).2.1 rfl
+        · exact hb h
+      rw [cS_insert_two hodd, ih', lam, if_pos rfl]; ring
+    · have hL : L < b := hbB.2.resolve_left h2
+      rw [cS_insert_big hVp (Pset_prime hbB.1) hbV hL, ih', lam, if_neg h2]; ring
+
+/-- the cost of excluding `p` at the divisor `t` -/
+def cost (t p : ℕ) : ℕ := if p ∣ t then 0 else p
+
+/-- `V_z = Σ_{S ⊆ A} ∏_{p ∈ A \ S} cost p · [y^L] T_S^z`, the quantity the kernel evaluates -/
+noncomputable def Vz (n t L : ℕ) (z : Bool) : ℚ :=
+  ∑ S ∈ (Aset n L).powerset, (∏ p ∈ Aset n L \ S, (cost t p : ℚ)) * PowerSeries.coeff L (Tz S z)
+
+theorem sum_P_eq (n t L : ℕ) :
+    ∑ S ∈ (Pset n).powerset, (∏ p ∈ Pset n \ S, (cost t p : ℚ)) * cS S L
+      = (Vz n t L true + Vz n t L false) * ∏ p ∈ Bset n L, ((cost t p : ℚ) + lam L p) := by
+  rw [Pset_eq n L, sum_split (Aset n L) (fun p => (cost t p : ℚ)) (lam L) (fun S => cS S L)
+    (Bset n L) (AB_disjoint n L) (cS_mult n L)]
+  congr 1
+  unfold Vz cS
+  rw [← sum_add_distrib]
+  exact sum_congr rfl fun S _ => by ring
+
+end PerT
+
+
+/-! ## `b` as a sum over the divisors `t` of `n` -/
+
+section Formula
+open Finset
+
+/-- the site's `b` (copied from the statement) -/
+noncomputable def bsite (n q : ℕ) : ℚ :=
+  ((n * primorial n : ℕ) : ℚ) * ∑ d ∈ (n * primorial n).divisors,
+    ((cyclotomic d ℚ).coeff n + (cyclotomic (d * q) ℚ).coeff n) / (2 * (d : ℚ))
+
+theorem weight_eq {n t : ℕ} (ht : t ∣ n) (hn : n ≠ 0) {S : Finset ℕ} (hS : S ⊆ Pset n) :
+    (∏ p ∈ Pset n \ S, (cost t p : ℚ)) =
+      if t.primeFactors ⊆ S then (primorial n : ℚ) / (pr S : ℚ) else 0 := by
+  have hSp : ∀ p ∈ S, p.Prime := fun p hp => Pset_prime (hS hp)
+  have ht0 : t ≠ 0 := fun h => hn (Nat.eq_zero_of_zero_dvd (h ▸ ht))
+  split_ifs with h
+  · have hprod : ∏ p ∈ Pset n \ S, (cost t p : ℚ) = ∏ p ∈ Pset n \ S, (p : ℚ) := by
+      refine prod_congr rfl fun p hp => ?_
+      have hpt : ¬ p ∣ t := by
+        intro hd
+        have hpp := Pset_prime (mem_sdiff.1 hp).1
+        exact (mem_sdiff.1 hp).2 (h (Nat.mem_primeFactors.2 ⟨hpp, hd, ht0⟩))
+      simp [cost, hpt]
+    rw [hprod, eq_div_iff (by exact_mod_cast (pr_pos hSp).ne'), primorial_eq, pr, pr]
+    push_cast
+    exact prod_sdiff hS
+  · obtain ⟨p, hpt, hpS⟩ := not_subset.1 h
+    have hpp := Nat.prime_of_mem_primeFactors hpt
+    have hpd := Nat.dvd_of_mem_primeFactors hpt
+    have hpP : p ∈ Pset n := by
+      refine mem_filter.2 ⟨mem_range.2 (Nat.lt_succ_of_le ?_), hpp⟩
+      exact (Nat.le_of_dvd (Nat.pos_of_ne_zero ht0) hpd).trans (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) ht)
+    apply prod_eq_zero (mem_sdiff.2 ⟨hpP, hpS⟩)
+    simp [cost, hpd]
+
+/-- **The reduction**: `b n q = n/2 · Σ_{t ∣ n} (1/t) (V₊ + V₋) ∏_{p ∈ B} (cost p + λ p)` -/
+theorem b_formula {n q : ℕ} (hn : 2 ≤ n) (hq : q.Prime) (hnq : n < q) :
+    bsite n q = (n : ℚ) / 2 * ∑ t ∈ n.divisors, (1 / (t : ℚ)) *
+      ((Vz n t (n / t) true + Vz n t (n / t) false) *
+        ∏ p ∈ Bset n (n / t), ((cost t p : ℚ) + lam (n / t) p)) := by
+  have hn0 : n ≠ 0 := by omega
+  have hP0 : (primorial n : ℚ) ≠ 0 := by exact_mod_cast (primorial_pos n).ne'
+  unfold bsite
+  rw [show (∑ d ∈ (n * primorial n).divisors,
+      ((cyclotomic d ℚ).coeff n + (cyclotomic (d * q) ℚ).coeff n) / (2 * (d : ℚ)))
+      = ∑ d ∈ (n * primorial n).divisors, fb n q d from rfl, sum_regroup hn hq hnq,
+    sum_congr rfl fun x hx => fb_term hn hq hnq hx]
+  unfold Dset
+  rw [sum_filter, sum_product, mul_sum, mul_sum]
+  refine sum_congr rfl fun t ht => ?_
+  have htn := Nat.dvd_of_mem_divisors ht
+  have ht0' : t ≠ 0 := fun h => hn0 (Nat.eq_zero_of_zero_dvd (h ▸ htn))
+  have ht0 : (t : ℚ) ≠ 0 := by exact_mod_cast ht0'
+  rw [← sum_P_eq n t (n / t), mul_sum, mul_sum, mul_sum]
+  refine sum_congr rfl fun S hS => ?_
+  rw [weight_eq htn hn0 (mem_powerset.1 hS)]
+  have hSp : ∀ p ∈ S, p.Prime := fun p hp => Pset_prime (mem_powerset.1 hS hp)
+  have hpr : (pr S : ℚ) ≠ 0 := by exact_mod_cast (pr_pos hSp).ne'
+  split_ifs
+  · unfold cS; push_cast; field_simp
+  · simp
+
+end Formula
+
 end MolRed
