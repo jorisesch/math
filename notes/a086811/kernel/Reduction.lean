@@ -295,7 +295,153 @@ theorem coeff_pair {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime) {q : ℕ} (hq : 
   · simp only [hS0, if_false, one_mul]
     cases decide (Even S.card) <;> simp only [Bool.not_true, Bool.not_false] <;> ring
 
+theorem coe_expand (p : ℕ) (hp : p ≠ 0) (f : ℚ[X]) :
+    ((expand ℚ p f : ℚ[X]) : PowerSeries ℚ) = PowerSeries.expand p hp (f : PowerSeries ℚ) := by
+  ext n
+  rw [Polynomial.coeff_coe, coeff_expand (Nat.pos_of_ne_zero hp), PowerSeries.coeff_expand]
+  split_ifs <;> simp [Polynomial.coeff_coe]
+
+theorem expand_inv (p : ℕ) (hp : p ≠ 0) (f : PowerSeries ℚ) (hf : constantCoeff f ≠ 0) :
+    PowerSeries.expand p hp f⁻¹ = (PowerSeries.expand p hp f)⁻¹ := by
+  rw [PowerSeries.eq_inv_iff_mul_eq_one (by rwa [PowerSeries.constantCoeff_expand]), ← map_mul,
+    PowerSeries.inv_mul_cancel _ hf, map_one]
+
+/-- including a prime: `T_{S ∪ p}^z = T_S^z · T_S^{-z}(X^p)` -/
+theorem Tz_insert {S : Finset ℕ} (hS : ∀ r ∈ S, r.Prime) {p : ℕ} (hp : p.Prime) (hpS : p ∉ S)
+    (z : Bool) : Tz (insert p S) z = Tz S z * PowerSeries.expand p hp.ne_zero (Tz S (!z)) := by
+  have hP := (by rw [cc_coe, pos_eval_zero hS]; norm_num :
+    constantCoeff (Pos ℚ S : PowerSeries ℚ) ≠ 0)
+  have hN := (by rw [cc_coe, neg_eval_zero hS]; norm_num :
+    constantCoeff (Neg ℚ S : PowerSeries ℚ) ≠ 0)
+  cases z <;>
+  simp only [Tz, Bool.not_false, Bool.not_true, Bool.false_eq_true, if_true, if_false,
+    pos_insert ℚ hpS, neg_insert ℚ hpS, Polynomial.coe_mul, coe_expand p hp.ne_zero, map_mul,
+    PowerSeries.mul_inv_rev, expand_inv p hp.ne_zero _ hP, expand_inv p hp.ne_zero _ hN] <;> ring
+
 end PS
+
+section Two
+open PowerSeries
+
+theorem rescale_inv (f : PowerSeries ℚ) (hf : constantCoeff f ≠ 0) (a : ℚ) :
+    rescale a f⁻¹ = (rescale a f)⁻¹ := by
+  have hc : constantCoeff (rescale a f) = constantCoeff f := by
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_rescale, pow_zero, one_mul,
+      coeff_zero_eq_constantCoeff_apply]
+  rw [PowerSeries.eq_inv_iff_mul_eq_one (by rwa [hc]), ← map_mul, PowerSeries.inv_mul_cancel _ hf,
+    map_one]
+
+theorem bin_two {d : ℕ} (hd : Odd d) :
+    ((expand ℚ 2 (bin ℚ d) : ℚ[X]) : PowerSeries ℚ)
+      = (bin ℚ d : PowerSeries ℚ) * rescale (-1) (bin ℚ d : PowerSeries ℚ) := by
+  rw [expand_bin]
+  simp only [bin, Polynomial.coe_sub, Polynomial.coe_one, Polynomial.coe_pow, Polynomial.coe_X,
+    map_sub, map_one, map_pow, rescale_X]
+  rw [mul_pow, ← map_pow, hd.neg_one_pow, map_neg, map_one]
+  ring
+
+theorem prod_two (T : Finset (Finset ℕ)) (hT : ∀ U ∈ T, Odd (pr U)) :
+    ((expand ℚ 2 (∏ U ∈ T, bin ℚ (pr U)) : ℚ[X]) : PowerSeries ℚ)
+      = ((∏ U ∈ T, bin ℚ (pr U) : ℚ[X]) : PowerSeries ℚ) *
+        rescale (-1) ((∏ U ∈ T, bin ℚ (pr U) : ℚ[X]) : PowerSeries ℚ) := by
+  have hc : ∀ (g : Finset ℕ → ℚ[X]), ((∏ U ∈ T, g U : ℚ[X]) : PowerSeries ℚ)
+      = ∏ U ∈ T, (g U : PowerSeries ℚ) := fun g => map_prod (Polynomial.coeToPowerSeries.ringHom) g T
+  rw [map_prod, hc, hc, map_prod, ← prod_mul_distrib]
+  exact prod_congr rfl fun U hU => bin_two (hT U hU)
+
+theorem pr_odd {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime ∧ p ≠ 2) {U : Finset ℕ} (hU : U ⊆ S) :
+    Odd (pr U) := by
+  unfold pr
+  exact Finset.prod_induction _ Odd (fun _ _ => Odd.mul) odd_one fun p hp =>
+    (hS p (hU hp)).1.odd_of_ne_two (hS p (hU hp)).2
+
+theorem expand_two_PN {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime ∧ p ≠ 2) :
+    PowerSeries.expand 2 two_ne_zero (Pos ℚ S : PowerSeries ℚ)
+        = (Pos ℚ S : PowerSeries ℚ) * rescale (-1) (Pos ℚ S : PowerSeries ℚ) ∧
+      PowerSeries.expand 2 two_ne_zero (Neg ℚ S : PowerSeries ℚ)
+        = (Neg ℚ S : PowerSeries ℚ) * rescale (-1) (Neg ℚ S : PowerSeries ℚ) := by
+  constructor
+  · rw [← coe_expand, Pos]
+    exact prod_two _ fun U hU => pr_odd hS (mem_powerset.1 (mem_filter.1 hU).1)
+  · rw [← coe_expand, Neg]
+    exact prod_two _ fun U hU => pr_odd hS (mem_powerset.1 (mem_filter.1 hU).1)
+
+/-- the prime 2: `T_{S ∪ 2}^z(X) = T_S^{-z}(-X)` for odd `S` -/
+theorem Tz_two {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime ∧ p ≠ 2) (z : Bool) :
+    Tz (insert 2 S) z = rescale (-1) (Tz S (!z)) := by
+  have hS' : ∀ p ∈ S, p.Prime := fun p hp => (hS p hp).1
+  have h2S : 2 ∉ S := fun h => (hS 2 h).2 rfl
+  have hP := (by rw [cc_coe, pos_eval_zero hS']; norm_num :
+    constantCoeff (Pos ℚ S : PowerSeries ℚ) ≠ 0)
+  have hN := (by rw [cc_coe, neg_eval_zero hS']; norm_num :
+    constantCoeff (Neg ℚ S : PowerSeries ℚ) ≠ 0)
+  obtain ⟨e1, e2⟩ := expand_two_PN hS
+  have hexp : PowerSeries.expand 2 two_ne_zero (Tz S (!z)) = Tz S (!z) * rescale (-1) (Tz S (!z)) := by
+    cases z <;>
+    simp only [Tz, Bool.not_false, Bool.not_true, Bool.false_eq_true, if_true, if_false, map_mul,
+      expand_inv 2 two_ne_zero _ hP, expand_inv 2 two_ne_zero _ hN, rescale_inv _ hP,
+      rescale_inv _ hN, e1, e2, PowerSeries.mul_inv_rev] <;> ring
+  rw [Tz_insert hS' Nat.prime_two h2S, hexp, ← mul_assoc, Tz_mul hS', one_mul]
+
+theorem coeff_Tz_two {S : Finset ℕ} (hS : ∀ p ∈ S, p.Prime ∧ p ≠ 2) (z : Bool) (L : ℕ) :
+    PowerSeries.coeff L (Tz (insert 2 S) z) = (-1) ^ L * PowerSeries.coeff L (Tz S (!z)) := by
+  rw [Tz_two hS, coeff_rescale]
+
+end Two
+
+section Cong
+
+/-- congruence modulo `X^m` -/
+def Cong (m : ℕ) (f g : PowerSeries ℚ) : Prop := PowerSeries.X ^ m ∣ f - g
+
+theorem Cong.refl (m : ℕ) (f : PowerSeries ℚ) : Cong m f f := by simp [Cong]
+theorem Cong.symm {m : ℕ} {f g : PowerSeries ℚ} (h : Cong m f g) : Cong m g f := by
+  unfold Cong at *; rw [← neg_sub]; exact (dvd_neg).2 h
+theorem Cong.trans {m : ℕ} {f g h : PowerSeries ℚ} (h1 : Cong m f g) (h2 : Cong m g h) : Cong m f h := by
+  unfold Cong at *; rw [show f - h = (f - g) + (g - h) by ring]; exact dvd_add h1 h2
+theorem Cong.mul {m : ℕ} {f g f' g' : PowerSeries ℚ} (h1 : Cong m f g) (h2 : Cong m f' g') :
+    Cong m (f * f') (g * g') := by
+  unfold Cong at *
+  rw [show f * f' - g * g' = (f - g) * f' + g * (f' - g') by ring]
+  exact dvd_add (dvd_mul_of_dvd_left h1 _) (dvd_mul_of_dvd_right h2 _)
+theorem Cong.add {m : ℕ} {f g f' g' : PowerSeries ℚ} (h1 : Cong m f g) (h2 : Cong m f' g') :
+    Cong m (f + f') (g + g') := by
+  unfold Cong at *; rw [show f + f' - (g + g') = (f - g) + (f' - g') by ring]; exact dvd_add h1 h2
+theorem Cong.mono {m m' : ℕ} (h : m' ≤ m) {f g : PowerSeries ℚ} (h1 : Cong m f g) : Cong m' f g :=
+  dvd_trans (pow_dvd_pow _ h) h1
+theorem Cong.coeff {m : ℕ} {f g : PowerSeries ℚ} (h : Cong m f g) {i : ℕ} (hi : i < m) :
+    PowerSeries.coeff i f = PowerSeries.coeff i g := by
+  have := (PowerSeries.X_pow_dvd_iff).1 h i hi
+  rw [map_sub, sub_eq_zero] at this; exact this
+theorem Cong.of_coeff {m : ℕ} {f g : PowerSeries ℚ}
+    (h : ∀ i < m, PowerSeries.coeff i f = PowerSeries.coeff i g) : Cong m f g :=
+  PowerSeries.X_pow_dvd_iff.2 fun i hi => by rw [map_sub, h i hi, sub_self]
+
+theorem Cong.expand {m : ℕ} {f g : PowerSeries ℚ} (h : Cong m f g) (p : ℕ) (hp : p ≠ 0) :
+    Cong (p * m) (PowerSeries.expand p hp f) (PowerSeries.expand p hp g) := by
+  unfold Cong at *
+  obtain ⟨k, hk⟩ := h
+  refine ⟨PowerSeries.expand p hp k, ?_⟩
+  rw [← map_sub, hk, map_mul, map_pow, PowerSeries.expand_X, ← pow_mul]
+
+/-- `expand_p f ≡ 1 mod X^p` when `f` has constant coefficient 1 -/
+theorem expand_cong_one {f : PowerSeries ℚ} (hf : PowerSeries.constantCoeff f = 1) (p : ℕ) (hp : p ≠ 0) :
+    Cong p (PowerSeries.expand p hp f) 1 := by
+  have h : Cong 1 f 1 := Cong.of_coeff fun i hi => by
+    have : i = 0 := by omega
+    subst this; rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, hf]; simp
+  have := h.expand p hp
+  rwa [mul_one, map_one] at this
+
+/-- adding primes `≥ m` keeps `T_S^z` modulo `X^m` -/
+theorem Tz_insert_cong {S : Finset ℕ} (hS : ∀ r ∈ S, r.Prime) {p : ℕ} (hp : p.Prime) (hpS : p ∉ S)
+    (z : Bool) {m : ℕ} (hm : m ≤ p) : Cong m (Tz (insert p S) z) (Tz S z) := by
+  rw [Tz_insert hS hp hpS]
+  have := (expand_cong_one (Tz_cc hS (!z)) p hp.ne_zero).mono hm
+  simpa using (Cong.refl m (Tz S z)).mul this
+
+end Cong
+
 
 
 /-! ## Regrouping the divisor sum of `b` -/
