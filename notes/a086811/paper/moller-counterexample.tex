@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={A negative mean cyclotomic coefficient: Moller's conjecture fails at k = 3076},
+  pdfauthor={Joris Esch},bookmarksnumbered=true}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\repo}{https://github.com/jorisesch/math/blob/main/notes/a086811}
+\newcommand{\src}[2]{\href{\repo/#1}{\texttt{#2}}}
+\newcommand{\kernelfile}{https://github.com/jorisesch/math/blob/claude/project-thread-tqy7rs/notes/a086811/kernel/A086811_disproof.lean}
+\newcommand{\coef}[1]{[x^{#1}]}
+
+\title{A negative mean cyclotomic coefficient:\\ M\"oller's conjecture fails at $k=3076$}
+\author{Joris Esch}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\emph{Use of AI systems.} The search, derivations, programs and Lean proofs described
+here were found and written with the help of AI systems (OpenAI's Codex and Anthropic's
+Claude), under the author's direction.
+
+\begin{abstract}
+Let $a_n(k)$ be the coefficient of $x^k$ in the $n$th cyclotomic polynomial. For fixed $k$
+the mean of $a_n(k)$ over all $n$ equals $6e_k/\pi^2$ with $e_k$ rational, and M\"oller
+conjectured in 1970 that $0\le e_k\le 1/2$ for every $k$. The numbers $D_ke_k$, with
+$D_k=k\prod_{p\le k}(p+1)$, form OEIS A086811. We show that the lower bound fails: $e_{3076}$
+is negative, $e_{3076}=-0.0031377604888577\ldots$, while $e_k>0$ for $2\le k\le3075$. The proof
+reduces the mean to a finite sum over sets of primes up to $\sqrt k$ with large primes treated
+in closed form, and evaluates that sum exactly. Two exact implementations agree on all
+$1{,}307$ digits of $D_{3076}e_{3076}$, and a floating-point implementation written from a
+separate derivation agrees to fifteen digits. The inequality $e_{3076}<0$ is also proved in
+Lean~4 with Mathlib from the original divisor-sum definition, by a kernel-checked fixed-point
+certificate, using only the standard axioms.
+\end{abstract}
+
+\section{The statement}
+
+Write $\Phi_n$ for the $n$th cyclotomic polynomial and $a_n(k)=\coef{k}\Phi_n(x)$, so that
+$a_n(k)=0$ for $k>\varphi(n)$. For fixed $k$ the mean
+\[
+M(a_n(k))=\lim_{N\to\infty}\frac1N\sum_{n\le N}a_n(k)
+\]
+exists. M\"oller~\cite{Moller} showed that $M(a_n(k))=6e_k/\pi^2$ with $e_k\in\mathbb Q$, and
+proposed:
+
+\begin{quote}
+\emph{Conjecture} (M\"oller~\cite{Moller}; Conjecture~1 in \cite{GMH}). For $k\ge1$:
+(1) $0\le e_k\le1/2$; (2) $(-1)^k(e_k-e_{k+1})>0$.
+\end{quote}
+
+Gallot, Moree and Hommersom~\cite{GMH} disproved part~(2) (the first failure is at $k=34$) and
+report that part~(1) holds for $k\le100$. They also give an explicit finite formula for
+$e_k$~\cite[Theorem~4]{GMH} (see also \cite{MH}). In the normalization of OEIS A086811~\cite{OEIS}, fix $k\ge2$ and a
+prime $q>k$, and put
+\[
+M_k=k\prod_{p\le k}p,\qquad D_k=k\prod_{p\le k}(p+1),\qquad
+b(k,q)=\frac{M_k}{2}\sum_{d\mid M_k}\frac{a_d(k)+a_{dq}(k)}{d},
+\]
+with both products over primes. Then $e_k=b(k,q)/D_k$, the value does not depend on $q$, and
+$b(k,q)$ is the integer A086811$(k)$. (For $d=1$ the coefficient of $\Phi_1=x-1$ at $x^k$ is
+zero since $k\ge2$, so the sign convention for $\Phi_1$ plays no role.)
+
+\begin{theorem}\label{thm:main}
+For $k=3076=4\cdot769$ and $q=3079$, the integer $b(k,q)$ has $1{,}307$ digits and is negative:
+\[
+-3137760488857705\,D_{3076}<10^{18}\,b(3076,3079)<-3137760488857704\,D_{3076}.
+\]
+Hence
+\[
+e_{3076}=-0.003137760488857705\ldots,\qquad M(a_n(3076))=-0.0019075296403\ldots.
+\]
+Moreover $b(k,q)>0$ for every $2\le k\le3075$, so $3076$
+is the first index at which part~(1) of the conjecture fails.
+\end{theorem}
+
+The inequality $b(3076,3079)<0$ is proved in Lean (Section~\ref{sec:lean}). The positivity for
+$k\le3075$ rests on the exact computation of Section~\ref{sec:computation}; it is not
+formally verified. The upper bound in part~(1) survives in this range: the largest $e_k$ with
+$2\le k\le3076$ is $e_2=1/2$, and no other index attains it.
+
+\section{Reduction to a finite sum}\label{sec:reduction}
+
+Throughout, $k\ge2$ and $q>k$ are fixed, $P$ is the set of primes up to $k$, $R(t)$ is the set
+of prime divisors of an integer $t$, and $d_S=\prod_{p\in S}p$ for a set $S$ of primes.
+
+\paragraph{The orders that matter.} Every divisor $d$ of $M_k$ can be written uniquely as
+$d=d_St$ with $t\mid k$ and $R(t)\subseteq S\subseteq P$: take $S=R(d)$ and remove one copy of
+each prime from $d$; the remaining exponents are bounded by those of $k$. Then
+$M_k/d=(k/t)\prod_{p\in P\setminus S}p$.
+
+\paragraph{Two identities.} Put $C_1=1-x$ and $C_d=\Phi_d$ for $d>1$, so every $C_d$ has
+constant term $1$. For a prime $p$,
+\begin{equation}\label{eq:AB}
+C_{dp}(x)\,C_d(x)=C_d(x^p)\quad(p\nmid d),\qquad C_{dp}(x)=C_d(x^p)\quad(p\mid d).
+\end{equation}
+The second identity, applied to the primes of $t$ with multiplicity, gives
+$C_{d_St}(x)=C_{d_S}(x^t)$ and the same with $q$ adjoined, so only orders $d_St$ with $t\mid k$
+contribute and the coefficient index becomes $L=k/t$. The first identity with $p=q>L$ gives
+$C_{d_Sq}\equiv C_{d_S}^{-1}\pmod{x^{L+1}}$, because $C_{d_S}(x^q)\equiv1$. Replacing $\Phi_1$ by
+$C_1$ is harmless, since $d=1$ forces $t=1$ and $L=k\ge2$.
+
+\paragraph{The series $F_S$.} Define
+\[
+F_S(x)=\prod_{U\subseteq S}\bigl(1-x^{d_U}\bigr)^{(-1)^{|U|}},
+\]
+a unit in $\mathbb Z[[x]]$. Then $F_\varnothing=1-x$, and adjoining a prime $p\notin S$
+replaces $F_S(x)$ by $F_S(x)/F_S(x^p)$. By \eqref{eq:AB} and induction, $C_{d_S}$ equals $F_S$
+or $F_S^{-1}$. Adding the two orientations removes the choice:
+
+\begin{proposition}[support formula]\label{prop:support}
+With $L=k/t$ in each summand,
+\[
+2\,b(k,q)=\sum_{t\mid k}L\sum_{R(t)\subseteq S\subseteq P}\Bigl(\prod_{p\in P\setminus S}p\Bigr)
+\coef{L}\bigl(F_S+F_S^{-1}\bigr).
+\]
+\end{proposition}
+
+Divided by $2D_k$ this is the probabilistic form of the mean: $e_k$ is a sum over $t\mid k$ of
+$t^{-1}\prod_{p\mid t}(p+1)^{-1}$ times the expectation of $\frac12\coef{L}(F_S+F_S^{-1})$,
+where each prime $p\le L$ lies in $S$ independently with probability $1/(p+1)$, except that
+the primes of $t$ are always in. The probability $1/(p+1)$ is the density of multiples of $p$
+among squarefree numbers, and the average of $F_S$ and $F_S^{-1}$ reflects that primes above
+$L$ only invert the truncated series, an even and an odd number of them being equally likely.
+
+\paragraph{Large primes in closed form.} Fix $t\mid k$ and $L=k/t$. Split $P=A\cup B$ with
+$A=\{p\in P:p^2\le L\}$ and $B=P\setminus A$, and put $w_p=0$ if $p\mid t$ and $w_p=p$
+otherwise.
+
+\begin{proposition}[large primes]\label{prop:large}
+For $z\in\{1,-1\}$,
+\[
+\sum_{R(t)\subseteq S\subseteq P}\Bigl(\prod_{p\in P\setminus S}p\Bigr)\coef{L}F_S^z
+=\sum_{S_0\subseteq A}\Bigl(\prod_{p\in A\setminus S_0}w_p\Bigr)
+\coef{L}\Bigl(F_{S_0}(x)^z\prod_{p\in B}\bigl(w_p+F_{S_0}(x^p)^{-z}\bigr)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Write $S=S_0\cup V$ with $S_0\subseteq A$ and $V\subseteq B$. The weights $w_p$ vanish exactly
+when $p\mid t$ is left out, which enforces $R(t)\subseteq S$. Adjoining the primes of $V$ one by
+one multiplies $F^z$ by $F_{S'}(x^p)^{-z}$ for the current set $S'$. For distinct $p,r\in B$
+we have $pr>L$, so adjoining $r$ changes $F_{S'}(x^p)$ by the factor $F_{S'}(x^{pr})^{-1}\equiv1
+\pmod{x^{L+1}}$. Hence $F_{S_0\cup V}^z\equiv F_{S_0}^z\prod_{p\in V}F_{S_0}(x^p)^{-z}$, and
+expanding the product over $B$ gives exactly the sum over $V$.
+\end{proof}
+
+For primes $p>L$ the factor is simply $w_p+1$. Only subsets of $A$, the primes up to
+$\sqrt L$, are enumerated. For $k=3076$ and $t=1$ these are the $16$ primes $2,3,\dots,53$, so
+$2^{16}$ subsets, against $2^{439}$ subsets of $P$.
+
+\paragraph{The prime 2.} For a set $S$ of odd primes, $F_S(x)F_S(-x)=F_S(x^2)$, since
+$(1-x^d)(1+x^d)=1-x^{2d}$ for odd $d$. Hence $F_{S\cup\{2\}}(x)=F_S(-x)^{-1}$ and
+\[
+\coef{L}\bigl(F_{S\cup\{2\}}+F_{S\cup\{2\}}^{-1}\bigr)=(-1)^L\coef{L}\bigl(F_S+F_S^{-1}\bigr),
+\]
+so the two choices for the prime $2$ combine into the single weight $w_2+(-1)^L$. This halves
+the enumeration to $2^{15}$ subsets.
+
+\paragraph{Pairs of larger small primes.} The proof of Proposition~\ref{prop:large} only needs
+$pr>L$ for the primes treated in closed form. For $L=3076$ the primes $37,\dots,53$ fail this
+only in pairs ($37\cdot41=1517\le L$), and every term involving two such pairs, or a pair and a
+third prime from this range, has degree above $L$, apart from the square $x^{2pr}$ of a single
+pair, which is kept when it fits. One implementation below therefore treats these primes as
+single factors plus a correction for one pair at a time, and enumerates only subsets of the
+ten odd primes below $37$: $2^{10}$ subsets.
+
+\section{The computation}\label{sec:computation}
+
+\paragraph{Exact scan.} The first implementation (\src{a086811_scan.cpp}{a086811\_scan.cpp})
+evaluates Propositions~\ref{prop:support} and~\ref{prop:large} with exact integer series
+(GMP), truncated at degree $3076$ or less. Coefficients of the layer $t$ at degree $i$ are what
+the index $it$ needs, so one pass gives $b(k,q)$ for all $k\le3076$. It took about nine
+minutes. The output (\src{checks/A086811-1-3076.txt}{A086811-1-3076.txt}) is zero at $k=1$ and
+a positive integer for every $2\le k\le3075$; the value at $3076$ is negative.
+
+\paragraph{Second exact implementation.} The second program
+(\src{a086811_pairs.cpp}{a086811\_pairs.cpp}) uses the prime-$2$ identity and the pair
+correction, and treats the large primes differently. The two programs share only the support
+formula and basic polynomial arithmetic. They agree on all $1{,}307$ digits of $b(3076,3079)$,
+and at $42$ further indices including $2$ to $35$, $769$ and $1538$. The values for
+$k\le35$ agree with the terms listed in the OEIS.
+
+\paragraph{Contributions by layer.} Table~\ref{tab:parts} splits $e_{3076}$ by the stretch $t$,
+from the exact contributions (\src{checks/A086811-parts.txt}{A086811-parts.txt}). The layer
+$t=1$ is negative, the layer $t=2$ is larger and positive, and the layer $t=4$ makes the total
+negative again. The result is a small difference of larger terms; no crude estimate predicts its
+sign.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrr}
+\toprule
+$t$ & $L=3076/t$ & contribution to $e_{3076}$\\
+\midrule
+1 & 3076 & $-0.0125764057$\\
+2 & 1538 & $+0.0149308645$\\
+4 & 769 & $-0.0054927822$\\
+769 & 4 & $+0.0000004222$\\
+1538 & 2 & $+0.0000001407$\\
+3076 & 1 & $0$\\
+\midrule
+total & & $-0.0031377605$\\
+\bottomrule
+\end{tabular}
+\caption{Contributions of the six layers to $e_{3076}$, from the exact values.}
+\label{tab:parts}
+\end{table}
+
+\paragraph{Independent floating-point check.} A third program was written from a separate
+derivation of the same finite formula (in the form $e_k=\sum_{t\mid k}w(t)\,
+\mathbb E\,\coef{k/t}\cosh\ell_S$ with $F_S=e^{-\ell_S}$ and
+$w(t)=t^{-1}\prod_{p\mid t}(p+1)^{-1}$), not from the code above. In
+$64$-bit floating point on four cores it took $24$ minutes and gave
+$e_{3076}=-0.0031377604904878$, with the same layer contributions as Table~\ref{tab:parts} to
+the printed precision.
+
+\paragraph{A computer algebra system.} The command \texttt{cyclomean} of the Galileo computer
+algebra system~\cite{Galileo} implements the formula with the prime-$2$ and pair reductions.
+Its exact mode computes $b(k,q)$ modulo about $166$ primes of $28$ bits and recombines by the
+Chinese remainder theorem; at $k=3076$ it reproduces all $1{,}307$ digits in about $83$ seconds
+on four cores. Its floating-point mode gives $e_{3076}=-0.003137760488857327$ in about a second.
+
+\paragraph{A low-precision certificate.} The sign does not need all $1{,}307$ digits. Replacing
+exact series by fixed-point series with $216$-bit coefficient slots and $80$ fraction bits,
+rounding every product down and propagating explicit bounds on the values and the rounding
+error, gives the rigorous enclosure
+\[
+-0.0031797\le e_{3076}\le-0.0030958
+\]
+in about two minutes. The same idea, with $128$-bit slots and exact range checks on every slot,
+is what the Lean proof evaluates.
+
+\section{Formal verification}\label{sec:lean}
+
+The target statement is the formulation on Left to Solve~\cite{LTS},
+\[
+\forall\,n\,q\in\mathbb N,\quad 2\le n\ \to\ q \text{ prime}\ \to\ n<q\ \to\ 0\le b(n,q),
+\]
+with $b$ defined from Mathlib's \texttt{Polynomial.cyclotomic} exactly as above. Two Lean
+developments exist.
+
+\paragraph{Reduction.} The file \src{checks/A086811.lean}{checks/A086811.lean} proves the
+support formula and the large-prime identity for arbitrary integer exponents, then
+$2b(n,q)=\mathrm{scan}(n)$ for every admissible pair, where \texttt{scan} is the exact sum of
+Proposition~\ref{prop:large}. It derives the negation of the statement from the hypothesis
+$\mathrm{scan}(3076)<0$. Here the sign itself is taken from the exact programs.
+
+\paragraph{Complete proof.} The file
+\href{\kernelfile}{\texttt{kernel/A086811\_disproof.lean}} (one file, importing only Mathlib)
+proves
+\[
+\texttt{not\_main}:\ \neg\,\forall\,n\,q,\ 2\le n\to q\text{ prime}\to n<q\to 0\le b(n,q)
+\]
+with no remaining hypothesis. Its parts are:
+\begin{enumerate}
+\item a reduction from $b$ to subset sums of $F_S^{\pm1}$, proved from the cyclotomic identities
+\eqref{eq:AB} without the M\"obius formula;
+\item the prime-$2$ identity and the depth-first evaluation order, in which a prime $r$ is
+folded in as a closed-form factor as soon as its product with every undecided prime exceeds $L$;
+\item correctness of packed arithmetic: a truncated series with coefficients below $2^{W-1}$ in
+absolute value is stored as one natural number with base-$2^W$ digits, and sums, products,
+shifts and masks of these numbers are the corresponding series operations as long as no slot
+overflows;
+\item floor-rounding error bounds for the fixed-point steps;
+\item one theorem with $29$ conjuncts checked by \texttt{decide +kernel}: the run of the
+certificate with $W=128$ and $80$ fraction bits for each layer $t$ and each sign $z$, the slot
+range checks, and the final inequality.
+\end{enumerate}
+The kernel evaluates the certificate itself; compiled code is not trusted (no
+\texttt{native\_decide}). On Lean~4.33.1 with Mathlib the file checks in $1671$ seconds
+($27.9$ minutes, single thread, including the Mathlib import) with peak memory $9.6$~GB, and
+\texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The trusted base is the Lean kernel, including its GMP-accelerated
+arithmetic on natural number literals.
+
+\section{Near misses}
+
+Table~\ref{tab:low} lists the smallest values of $e_k$ for $k\le3076$. All of them occur near
+the end of the range. The three smallest, and four of the eight, are at $k=4p$ with $p$ prime;
+$3004=4\cdot751$ misses being a counterexample by $0.000116$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rlr}
+\toprule
+$k$ & factorization & $e_k$\\
+\midrule
+3076 & $2^2\cdot769$ & $-0.003138$\\
+3004 & $2^2\cdot751$ & $0.000116$\\
+2836 & $2^2\cdot709$ & $0.004151$\\
+2801 & prime, $2800=2^4\cdot5^2\cdot7$ & $0.007649$\\
+2983 & $19\cdot157$ & $0.007711$\\
+2731 & prime, $2730=2\cdot3\cdot5\cdot7\cdot13$ & $0.008251$\\
+2956 & $2^2\cdot739$ & $0.008636$\\
+2671 & prime, $2670=2\cdot3\cdot5\cdot89$ & $0.008967$\\
+\bottomrule
+\end{tabular}
+\caption{The eight smallest values of $e_k$, $2\le k\le3076$, from the exact scan.}
+\label{tab:low}
+\end{table}
+
+These are observations, not results. Among prime $k$, the small values occur when $k-1$ has
+many small prime factors. A heuristic explanation is that for $L\equiv1\pmod{d_S}$ the
+contribution of the small sets $S$ nearly cancels. This suggests that more negative values exist beyond $3076$, but we have not searched there.
+Since every $k\ge3076$ has at least $16$ primes $p$ with $p^2\le k$, no larger index gives a
+cheaper certificate than $3076$.
+
+\section{Reproducing the result}
+
+The programs, saved outputs and checks are in \href{\repo}{\texttt{notes/a086811}} of the
+repository \texttt{jorisesch/math}. With a C++17 compiler and GMP,
+\begin{verbatim}
+c++ -std=c++17 -O3 a086811_pairs.cpp $(pkg-config --cflags --libs gmpxx) -o pairs
+./pairs 3076 --terms
+\end{verbatim}
+prints $b(3076,3079)$ and the layer contributions in about a minute; the scan through $3076$
+takes about nine minutes. The script \texttt{check\_a086811.py} recomputes the small divisor
+sums directly, compares them with the OEIS terms, and checks fresh outputs against the saved
+files. The Lean reduction builds against the pinned statement as
+described in the README there. The complete Lean proof is checked with
+\texttt{lake env lean A086811\_disproof.lean} in a Lake project with Lean~4.33.1 and Mathlib.
+
+\begin{thebibliography}{9}
+\bibitem{GMH} Y.~Gallot, P.~Moree and H.~Hommersom, \emph{Value distribution of cyclotomic
+polynomial coefficients}, Unif.\ Distrib.\ Theory \textbf{6} (2011), no.~2;
+\href{https://arxiv.org/abs/0803.2483}{arXiv:0803.2483}.
+\bibitem{Moller} H.~M\"oller, \emph{\"Uber die $i$-ten Koeffizienten der
+Kreisteilungspolynome}, Math.\ Ann.\ \textbf{188} (1970), 26--38.
+\bibitem{MH} P.~Moree and H.~Hommersom, \emph{Value distribution of Ramanujan sums and of
+cyclotomic polynomial coefficients},
+\href{https://arxiv.org/abs/math/0307352}{arXiv:math/0307352}, 2003.
+\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+sequence \href{https://oeis.org/A086811}{A086811}.
+\bibitem{LTS} Left to Solve, problem
+\href{https://lefttosolve.com/p/oeis-a086811-c2}{OEIS A086811-C2}.
+\bibitem{Mathlib} The Mathlib Community, \emph{The Lean mathematical library}, CPP 2020;
+\url{https://github.com/leanprover-community/mathlib4}.
+\bibitem{Galileo} Galileo computer algebra system, version 0.7.11,
+\url{https://github.com/cascala/galileo}.
+\end{thebibliography}
+
+\end{document}
