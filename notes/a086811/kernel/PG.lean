@@ -1,4 +1,5 @@
 import Ops
+import Reduction
 /-!
 # The packed small series `G` (16-bit biased slots)
 -/
@@ -241,5 +242,188 @@ theorem PG_add1 {g : PG} {γ : ℕ → ℤ} (hg : PGRep g γ)
       refine Int.ModEq.add (Int.ModEq.add (Int.ModEq.refl _) hsh) ?_
       exact Int.modEq_zero_iff_dvd.2 (dvd_mul_right _ _)
     _ = _ := by rw [show (bias 65536 32768 len : ℤ) = 32768 * onesG len from biasG len]; ring
+
+/-! ## `G` as a truncated power series over `ℚ` -/
+
+/-- `g` holds the first `len` coefficients of `F` (integers), each in `[-2^14, 2^14)` -/
+def Good (g : PG) (F : PowerSeries ℚ) : Prop :=
+  ∃ γ : ℕ → ℤ, PGRep g γ ∧ (∀ i < g.len, -(2 ^ 14 : ℤ) ≤ γ i ∧ γ i < 2 ^ 14) ∧
+    ∀ i < g.len, (γ i : ℚ) = PowerSeries.coeff i F
+
+theorem Good.congr {g : PG} {F F' : PowerSeries ℚ} (h : Good g F) (hc : MolRed.Cong g.len F F') :
+    Good g F' := by
+  obtain ⟨γ, h1, h2, h3⟩ := h
+  exact ⟨γ, h1, h2, fun i hi => (h3 i hi).trans (hc.coeff hi)⟩
+
+theorem coeff_mul_one_sub_X_pow (F : PowerSeries ℚ) (k j : ℕ) :
+    PowerSeries.coeff j (F * (1 - PowerSeries.X ^ k)) =
+      PowerSeries.coeff j F - if k ≤ j then PowerSeries.coeff (j - k) F else 0 := by
+  rw [mul_sub, mul_one, map_sub, PowerSeries.coeff_mul_X_pow']
+
+theorem coeff_mul_one_add_X_pow (F : PowerSeries ℚ) (k j : ℕ) :
+    PowerSeries.coeff j (F * (1 + PowerSeries.X ^ k)) =
+      PowerSeries.coeff j F + if k ≤ j then PowerSeries.coeff (j - k) F else 0 := by
+  rw [mul_add, mul_one, map_add, PowerSeries.coeff_mul_X_pow']
+
+/-- after `sub1` the slots hold `F (1 - y^k)` (range `2^15`; `okb` restores `2^14`) -/
+theorem Good_sub1 {g : PG} {F : PowerSeries ℚ} (h : Good g F) (k : ℕ) (hok : (g.sub1 k).okb = true) :
+    Good (g.sub1 k) (F * (1 - PowerSeries.X ^ k)) := by
+  obtain ⟨γ, h1, h2, h3⟩ := h
+  by_cases hk : k < g.len
+  · obtain ⟨h4, h5⟩ := PG_sub1 h1 h2 hk
+    refine ⟨_, h4, okb_spec h4 hok, fun i hi => ?_⟩
+    rw [h5] at hi
+    rw [coeff_mul_one_sub_X_pow]
+    unfold shiftC; push_cast
+    rw [h3 i hi]
+    split_ifs with hki
+    · rw [h3 (i - k) (by omega)]
+    · simp
+  · have hble : Nat.ble g.len k = true := Nat.ble_eq_true_of_le (by omega)
+    have hg : g.sub1 k = g := by unfold PG.sub1; simp [hble]
+    rw [hg]
+    refine ⟨γ, h1, h2, fun i hi => ?_⟩
+    rw [coeff_mul_one_sub_X_pow, if_neg (by omega), sub_zero]; exact h3 i hi
+
+theorem Good_add1 {g : PG} {F : PowerSeries ℚ} (h : Good g F) (k : ℕ) (hok : (g.add1 k).okb = true) :
+    Good (g.add1 k) (F * (1 + PowerSeries.X ^ k)) := by
+  obtain ⟨γ, h1, h2, h3⟩ := h
+  by_cases hk : k < g.len
+  · obtain ⟨h4, h5⟩ := PG_add1 h1 h2 hk
+    refine ⟨_, h4, okb_spec h4 hok, fun i hi => ?_⟩
+    rw [h5] at hi
+    rw [coeff_mul_one_add_X_pow]
+    unfold shiftC; push_cast
+    rw [h3 i hi]
+    split_ifs with hki
+    · rw [h3 (i - k) (by omega)]
+    · simp
+  · have hble : Nat.ble g.len k = true := Nat.ble_eq_true_of_le (by omega)
+    have hg : g.add1 k = g := by unfold PG.add1; simp [hble]
+    rw [hg]
+    refine ⟨γ, h1, h2, fun i hi => ?_⟩
+    rw [coeff_mul_one_add_X_pow, if_neg (by omega), add_zero]; exact h3 i hi
+
+theorem add1_len (g : PG) (k : ℕ) : (g.add1 k).len = g.len := by
+  unfold PG.add1; cases Nat.ble g.len k <;> rfl
+
+theorem sub1_len (g : PG) (k : ℕ) : (g.sub1 k).len = g.len := by
+  unfold PG.sub1; cases Nat.ble g.len k <;> rfl
+
+theorem cc_one_sub_X_pow {k : ℕ} (hk : 0 < k) :
+    PowerSeries.constantCoeff (1 - PowerSeries.X ^ k : PowerSeries ℚ) ≠ 0 := by
+  simp [map_sub, hk.ne']
+
+theorem one_sub_inv_cong {k m : ℕ} (hk : 0 < k) (hm : m ≤ k) (F : PowerSeries ℚ) :
+    MolRed.Cong m F (F * (1 - PowerSeries.X ^ k)⁻¹) := by
+  have h1 : (1 - PowerSeries.X ^ k : PowerSeries ℚ) * (1 - PowerSeries.X ^ k)⁻¹ = 1 :=
+    PowerSeries.mul_inv_cancel _ (cc_one_sub_X_pow hk)
+  -- (1 - X^k)⁻¹ - 1 = X^k (1 - X^k)⁻¹
+  unfold MolRed.Cong
+  refine dvd_trans (pow_dvd_pow _ hm) ⟨-(F * (1 - PowerSeries.X ^ k)⁻¹), ?_⟩
+  linear_combination (-F) * h1
+
+theorem inv_two_step {k : ℕ} (hk : 0 < k) :
+    (1 + PowerSeries.X ^ k : PowerSeries ℚ) * (1 - PowerSeries.X ^ (2 * k))⁻¹
+      = (1 - PowerSeries.X ^ k)⁻¹ := by
+  rw [PowerSeries.eq_inv_iff_mul_eq_one (cc_one_sub_X_pow hk)]
+  have h2 : (1 - PowerSeries.X ^ (2 * k) : PowerSeries ℚ) * (1 - PowerSeries.X ^ (2 * k))⁻¹ = 1 :=
+    PowerSeries.mul_inv_cancel _ (cc_one_sub_X_pow (by omega))
+  rw [pow_mul'] at h2 ⊢
+  linear_combination h2
+
+theorem Good_inv : ∀ (fuel : ℕ) (g : PG) (k : ℕ) (ok : Bool) (F : PowerSeries ℚ),
+    (ok = true → Good g F) → 0 < k → (PG.inv g k ok fuel).2 = true →
+    ok = true ∧ Good (PG.inv g k ok fuel).1 (F * (1 - PowerSeries.X ^ k)⁻¹) ∧
+      (PG.inv g k ok fuel).1.len = g.len := by
+  intro fuel
+  induction fuel with
+  | zero => intro g k ok F _ _ h; simp [PG.inv] at h
+  | succ fuel ih =>
+    intro g k ok F hg hk h
+    unfold PG.inv at h ⊢
+    by_cases hle : g.len ≤ k
+    · have hble : Nat.ble g.len k = true := Nat.ble_eq_true_of_le hle
+      simp only [hble, cond_true] at h ⊢
+      exact ⟨h, (hg h).congr (one_sub_inv_cong hk hle F), trivial⟩
+    · have hble : Nat.ble g.len k = false := by
+        rw [Bool.eq_false_iff]; intro h'; exact hle (Nat.le_of_ble_eq_true h')
+      simp only [hble, cond_false] at h ⊢
+      rw [show Nat.mul 2 k = 2 * k from rfl] at h ⊢
+      have hg' : (ok && (g.add1 k).okb) = true → Good (g.add1 k) (F * (1 + PowerSeries.X ^ k)) := by
+        intro h2
+        rw [Bool.and_eq_true] at h2
+        exact Good_add1 (hg h2.1) k h2.2
+      obtain ⟨hok, hG, hlen⟩ := ih (g.add1 k) (2 * k) _ _ hg' (by omega) h
+      rw [Bool.and_eq_true] at hok
+      refine ⟨hok.1, ?_, by rw [hlen, add1_len]⟩
+      rw [mul_assoc, inv_two_step hk] at hG
+      exact hG
+
+/-- `(1 - y^k)` or its inverse -/
+noncomputable def bp (k : ℕ) (e : Bool) : PowerSeries ℚ :=
+  if e then 1 - PowerSeries.X ^ k else (1 - PowerSeries.X ^ k)⁻¹
+
+theorem Good_binom (g : PG) (k : ℕ) (e ok : Bool) (F : PowerSeries ℚ) (hg : ok = true → Good g F)
+    (h : (g.binom k e ok).2 = true) :
+    ok = true ∧ Good (g.binom k e ok).1 (F * bp k e) ∧ (g.binom k e ok).1.len = g.len := by
+  unfold PG.binom at h ⊢
+  by_cases hk : k = 0
+  · subst hk; simp at h
+  have hbeq : Nat.beq k 0 = false := by
+    rw [Bool.eq_false_iff]; intro h'; exact hk (Nat.eq_of_beq_eq_true h')
+  simp only [hbeq, cond_false] at h ⊢
+  cases e
+  · simp only [cond_false] at h ⊢
+    obtain ⟨h1, h2, h3⟩ := Good_inv 20 g k ok F hg (Nat.pos_of_ne_zero hk) h
+    exact ⟨h1, by simpa [bp] using h2, h3⟩
+  · simp only [cond_true, Bool.and_eq_true] at h ⊢
+    exact ⟨h.1, by simpa [bp] using Good_sub1 (hg h.1) k h.2, sub1_len g k⟩
+
+theorem ofDig_mod {B : ℕ} {d : ℕ → ℕ} {n m : ℕ} (hd : ∀ i < n, d i < B) (hm : m ≤ n) :
+    ofDig B d n % B ^ m = ofDig B d m := by
+  obtain ⟨r, rfl⟩ : ∃ r, n = m + r := ⟨n - m, by omega⟩
+  have hsplit : ofDig B d (m + r) = ofDig B d m + B ^ m * ∑ i ∈ range r, d (m + i) * B ^ i := by
+    unfold ofDig; rw [sum_range_add, mul_sum]
+    congr 1; exact sum_congr rfl fun i _ => by ring
+  rw [hsplit, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (ofDig_lt fun i hi => hd i (by omega))]
+
+theorem Good_take {g : PG} {F : PowerSeries ℚ} (h : Good g F) (m : ℕ) :
+    Good (g.take m) F ∧ (g.take m).len = min g.len m := by
+  unfold PG.take
+  by_cases hle : g.len ≤ m
+  · have hble : Nat.ble g.len m = true := Nat.ble_eq_true_of_le hle
+    simp only [hble, cond_true]; exact ⟨h, (min_eq_left hle).symm⟩
+  · have hble : Nat.ble g.len m = false := by
+      rw [Bool.eq_false_iff]; intro h'; exact hle (Nat.le_of_ble_eq_true h')
+    simp only [hble, cond_false]
+    refine ⟨?_, (min_eq_right (by omega)).symm⟩
+    obtain ⟨γ, ⟨h1, h1'⟩, h2, h3⟩ := h
+    refine ⟨γ, ⟨?_, fun i hi => h1' i (by simp at hi; omega)⟩, fun i hi => h2 i (by simp at hi; omega),
+      fun i hi => h3 i (by simp at hi; omega)⟩
+    simp only
+    rw [land_maskG, h1, ofDig_mod (fun i hi => bdig_lt16 (h1' i hi)) (by omega)]
+
+/-- the binomial factors of a term list on `G`: `∏ (1 - y^m)^{±1}`, `+1` when `z ≠ μ` -/
+noncomputable def gprod (z : Bool) : List (ℕ × Bool) → PowerSeries ℚ
+  | [] => 1
+  | (m, mu) :: rest => bp m (Bool.xor z mu) * gprod z rest
+
+theorem Good_gsteps (z : Bool) : ∀ (ts : List (ℕ × Bool)) (g : PG) (ok : Bool) (F : PowerSeries ℚ),
+    (ok = true → Good g F) → (gsteps z ts g ok).2 = true →
+    ok = true ∧ Good (gsteps z ts g ok).1 (F * gprod z ts) ∧ (gsteps z ts g ok).1.len = g.len := by
+  intro ts
+  induction ts with
+  | nil => intro g ok F hg h; simp only [gsteps] at h ⊢; exact ⟨h, by simpa [gprod] using hg h, trivial⟩
+  | cons e rest ih =>
+    obtain ⟨m, mu⟩ := e
+    intro g ok F hg h
+    simp only [gsteps] at h ⊢
+    have hb : (g.binom m (Bool.xor z mu) ok).2 = true → Good (g.binom m (Bool.xor z mu) ok).1
+        (F * bp m (Bool.xor z mu)) := fun h2 => (Good_binom g m _ ok F hg h2).2.1
+    obtain ⟨h1, h2, h3⟩ := ih _ _ _ hb h
+    obtain ⟨h4, _, h6⟩ := Good_binom g m _ ok F hg h1
+    refine ⟨h4, ?_, by rw [h3, h6]⟩
+    rw [gprod, ← mul_assoc]; exact h2
 
 end MolProof
