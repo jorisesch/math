@@ -55,6 +55,23 @@ This refutes [Möller’s lower bound](https://doi.org/10.1007/BF01435412). A se
 · [Verification and computations](notes/a086811/README.md)
 · [Exact value](notes/a086811/checks/A086811-3076.txt)
 
+## Papers
+
+**[Two-sided growth of mean cyclotomic coefficients](papers/mean-cyclotomic-coefficients/two-sided.pdf)**
+
+Joris Esch · Preprint · 30 December 2026
+
+The first violations of Möller’s proposed bounds are $e_{3076}<0$ and
+$e_{5040}>1/2$. The paper gives an elementary proof of unboundedness above
+and an analytic argument for the growth of both extremes.
+Lean verifies unboundedness above for the normalized divisor sum.
+The lower result in Lean still requires a bound on cancellation.
+
+[Paper and source](papers/mean-cyclotomic-coefficients/)
+· [Figure 1](papers/mean-cyclotomic-coefficients/scan.pdf)
+· [Lean proofs and scope](papers/mean-cyclotomic-coefficients/lean/)
+· [Computations](papers/mean-cyclotomic-coefficients/checks/)
+
 ---
 
 <a name="results"></a>

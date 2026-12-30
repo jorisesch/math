@@ -1,0 +1,40 @@
+Mean cyclotomic coefficients | Lean verification
+
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Formal Conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+The statements concern the normalized finite formula for e.
+The upper result has no mathematical assumptions.
+The lower implications take an explicit analytic hypothesis.
+The large single-term bound is unconditional.
+The identification with the limiting mean is external.
+
+Upstream A086811-C2 definitions M and b match the statement verbatim.
+Neither standalone file imports the A086811-C2 theorem.
+No Left to Solve verdict is claimed for these separate growth theorems.
+
+lake --wfail build OMAReductions.Relative OMAReductions.MeanUpper
+PASS (including all imported modules)
+
+lake env lean standalone/UnboundedAbove.lean
+PASS
+SHA-256 798824c428b9a09875372efc35e6273ae9d7e1f632aa61fd057567de54ebcf98
+'MeanGrowth.unbounded_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanGrowth.divisor_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean standalone/LowerReduction.lean
+PASS
+SHA-256 3aacced982552194206b65d6ae9bfca68947f34127d1a41d43787984c8a1d83c
+'MeanGrowth.many_preferred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanGrowth.large_preferred_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanGrowth.unbounded_below_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanGrowth.divisor_below_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanGrowth.below_of_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanGrowth.below_of_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+python3 -B sanity.py
+210 cutoff coefficients matched exact divisor sums.
+98 odd-order decompositions passed. The cutoff N = 1 fails as expected.
+Both eighth-root kernel inequalities passed at 10001 points.
+Upper exponent and single-term scale inequalities passed.

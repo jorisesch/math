@@ -1,0 +1,48 @@
+Two-sided growth of mean cyclotomic coefficients (30 December 2026)
+
+The finite calculation at 3076 settles a separate sign question.
+Appendix A describes a complete Lean proof of unboundedness above for
+the normalized divisor sum. Appendix B gives conditional results below.
+
+Real argument for unboundedness above (Section 3).
+
+Choose k = 4^s, X = k^9 and N = 10 X^2. Bertrand gives s primes
+between k^(7/2) and k^4. In the reciprocal product each two-prime
+factor gains at least k. The singleton factors cost at most (2 X)^s
+and the entire logarithmic loss from larger subsets tends to zero.
+Including the weight gives log H(exp(-1/X)) bounded below by a positive
+constant times s^3. Every pair is nonnegative at both real arguments.
+Taking the even part therefore forces a large positive even coefficient.
+Partial summation also forces a large positive running average. The
+fixed ratio of successive cutoffs makes the maximum bound uniform.
+
+Complex argument for unboundedness below and the growth rates (Section 4).
+
+1. Through degree N the means are coefficients of one weighted sum H
+of pairs C + 1/C - 2. At r=exp(-1/X), N >= 10 X^2 suffices for a tiny tail.
+2. The real logarithm on the positive radius involves a restricted
+Möbius sum. Halász makes it little-oh of X/sqrt(log X). At exp(pi i/4)
+the logarithm of the modulus also sees the quadratic character mod 8.
+Primes 3,5 mod 8 make all terms of this twisted sum positive.
+3. Prove stability. Unbounded harmonic discrepancy is handled by
+Halász. For bounded discrepancy divide by the preferred Euler series.
+The limiting convolution satisfies a Volterra equation. Equality in
+its integral bound forces zero discrepancy.
+4. Cut at Q=T/log^2 T with T <= X <= 2T. Each wrong prime p <= Q
+costs at least a constant times X/(p sqrt(log X)) in log modulus.
+This beats both the weights and the number of competing supports.
+5. Sum out primes above Q first. Vary X to bound the sum of inverse
+square roots of distances of critical moduli from 1. This one X
+works for all competitors. Expand products of two or more large primes
+exactly. Exponential decay absorbs polynomial costs per forced prime.
+6. Separate even squarefree orders using z and -z. Repeated powers
+reduce X to X/t. Thus H is large at one complex point but much smaller
+at r. Absolute values must be large and the two signs must balance.
+Montgomery-Vaughan localizes both to degrees of order X^2/sqrt(log X).
+
+7. For the running averages use the finite partial-sum polynomial.
+Multiplication by 1-z restores the original polynomial up to an
+exponentially small endpoint term. Recovering the averages from the
+partial sums loses at most log N in the logarithm.
+
+The two-sided analytic proof awaits independent review.

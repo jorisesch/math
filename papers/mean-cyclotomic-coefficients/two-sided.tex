@@ -1,0 +1,1156 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1in,bottom=1.02in,left=1.08in,right=1.08in,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,newpxtext,newpxmath,microtype,xcolor,graphicx,booktabs}
+\definecolor{navy}{HTML}{164B62}
+\usepackage[unicode,colorlinks,allcolors=navy,bookmarksnumbered]{hyperref}
+\usepackage{orcidlink}
+\hypersetup{pdftitle={Two-sided growth of mean cyclotomic coefficients},pdfauthor={Joris Esch},pdfsubject={Preprint on the bounds conjectured by Möller for mean cyclotomic coefficients}}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{\textup{A#1}}}
+\setcounter{secnumdepth}{2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two-sided growth of mean cyclotomic coefficients\par}
+\vspace{8pt}
+{\large Joris Esch\quad{\small\orcidlinkc{0009-0000-3627-4597}}\par}
+\vspace{5pt}
+{\color{navy}Preprint \quad $\cdot$ \quad 30 December 2026}
+\end{center}
+
+\section{Summary}\label{sec:summary}
+M\"oller \cite{Moeller} conjectured that the normalized mean cyclotomic
+coefficient $e_n$ lies in $[0,1/2]$ for every positive degree $n$.
+The first violations occur at degrees $3076$ and $5040$, respectively.
+We show that the means are unbounded in both directions and determine
+the order of growth of each extreme on a logarithmic scale.
+
+Let $a_k(n)=[z^n]\Phi_k(z)$, where $\Phi_k$ is the $k$th cyclotomic
+polynomial. Set $a_k(n)=0$ when $n>\varphi(k)$. For $n\ge1$ put
+\[
+ e_n=\zeta(2)\lim_{K\to\infty}\frac1K\sum_{k\le K}a_k(n),
+ \qquad
+ g_n=\lim_{K\to\infty}\frac{\sum_{k\le K}\mu(k)^2a_k(n)}
+                              {\sum_{k\le K}\mu(k)^2}.
+\]
+Here $\mu$ is the M\"obius function. The first mean includes every
+order and carries the factor $\zeta(2)=\pi^2/6$. The second is the
+ordinary mean over squarefree orders. Gallot, Moree and Hommersom
+\cite[Theorems 4 and 6]{GMH} give finite formulas for both limits.
+They record M\"oller's bounds and ask about the growth of $e_n$
+and the sign of $g_n$ \cite[Conjecture~1 and Problems P4, P5 and P7]{GMH}.
+
+\begin{theorem}\label{th:main}
+Let $f=e$ or $g$ and let $\tau\in\{-1,1\}$. As $x\to\infty$,
+\begin{equation}\label{eq:main}
+ \log\left(1+\max_{1\le n\le x}\tau f_n\right)
+ \asymp \frac{\sqrt{x}}{(\log x)^{1/4}} .
+\end{equation}
+In particular $\liminf f_n=-\infty$ and $\limsup f_n=+\infty$.
+More precisely, with $c>0$ given in \eqref{eq:constant},
+\[
+ \limsup_{n\to\infty}\frac{(\log n)^{1/4}}{\sqrt n}
+              \log(1+\max(0,\tau f_n))\ \ge\ 2^{5/4}\sqrt c .
+\]
+\end{theorem}
+
+\lead{Disproof of M\"oller's conjecture.}
+For $f=e$, \eqref{eq:main} with $\tau=-1$ gives
+$\min_{1\le n\le x}e_n\to-\infty$. With $\tau=1$ it gives
+$\max_{1\le n\le x}e_n\to+\infty$. Thus $e_n<0$ for infinitely many $n$
+and $e_n>1/2$ for infinitely many $n$.
+
+
+\lead{Plan of the proof.}
+Section~\ref{sec:examples} gives the finite evidence and its interpretation
+in four coefficient sequences. Section~\ref{sec:above} proves
+unboundedness above independently, using a real radius and
+Bertrand's postulate. Section~\ref{sec:below} compares a complex value
+near an eighth root of unity with a much smaller real value. This forces
+large negative terms and gives the quantitative result for both signs.
+
+\lead{Formal verification.}
+Appendix~\ref{app:above} explains the complete Lean proof of
+unboundedness above for the normalized divisor sum.
+The Lean proof of unboundedness below is conditional on a comparison
+of complex and real values, stated in Appendix~\ref{app:below}.
+The two-sided asymptotic argument awaits independent review.
+
+\clearpage
+\section{Counterexamples and numerical results}\label{sec:examples}
+
+\subsection{The first violations}
+Figure~\ref{fig:scan} shows both means through degree $5040$.
+The two sequences agree at $n=1,2$, where their values are $0,1/2$.
+The first negative term of the squarefree mean occurs at $2836$.
+The all-order mean stays positive there and at $3004$, then turns
+negative at $3076$. Both sequences first exceed $1/2$ at $5040=7!$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{scan.pdf}
+\caption{The normalized mean $e_n$ (A) and the squarefree mean $g_n$ (B)
+for degrees $1$ through $5040$. Shading marks M\"oller's proposed range
+for $e_n$. Labels identify the first point below the band and the first
+above it in each panel. Data from \cite{companion}.}
+\label{fig:scan}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+Degree $n$ & $e_n$ & All-order mean $6e_n/\pi^2$ & $g_n$\\
+\midrule
+$2836$ & $ 0.00415144$ & $ 0.00252377$ & $-0.00459101$\\
+$3004$ & $ 0.00011580$ & $ 0.00007040$ & $-0.01162215$\\
+$3076$ & $-0.00313776$ & $-0.00190753$ & $-0.01257641$\\
+$4920$ & $ 0.49367379$ & $ 0.30011768$ & $ 0.46107799$\\
+$4996$ & $-0.29509774$ & $-0.17939792$ & $-0.30348791$\\
+$5040$ & $ 0.58556944$ & $ 0.35598353$ & $ 0.51131229$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The table rounds each mean independently to eight decimal places.
+The exact rational evaluations in \cite{companion} give
+\[
+\begin{aligned}
+-0.003137760488857705&<e_{3076}<-0.003137760488857704,\\
+ 0.5855694383718156&<e_{5040}<0.5855694383718157 .
+\end{aligned}
+\]
+The full scan uses intervals with endpoints in $2^{-66}\mathbb Z$.
+Among degrees $1$ through $5040$, there are $265$ negative values of
+$e_n$ and $256$ of $g_n$. Both minima occur uniquely at $4996$.
+Over $3\le n<5040$ both maxima occur at $4920$.
+
+The separate Lean proof in \cite{finite} certifies the negative sign
+at $3076$. The first-occurrence claims use the finite scan.
+A further estimate in \cite[Theorem~3]{companion} gives some even
+$n$ in $[5042,10^6]$ with $e_n>100$ without identifying the first
+such degree.
+
+
+\newpage
+\subsection{The scaled means and the two coefficient tables}\label{sec:columns}
+For $n\ge2$ set $D_n=n\prod_{p\le n}(p+1)$, where $p$ ranges over primes.
+The entry \oeis{086811} records $b_n=D_ne_n$. Hence the upper violation
+at $5040$ is the strict integer comparison $2b_{5040}>D_{5040}$.
+Gong \cite{Gong} proved that the $b_n$ are integers and that every fixed
+positive integer divides all sufficiently late terms.
+Thus $b_n$ tends to zero modulo every fixed modulus, even though
+$b_n/D_n$ is unbounded above over the reals.
+
+In \oeis{013595}, each row lists coefficients in increasing degree.
+Start with order $k=1$ and fill missing entries on the right
+with zeros. The limiting mean $u_n$ of column $n$, numbered from zero, is
+\begin{equation}\label{eq:columns}
+ u_0=1,\qquad u_1=0,\qquad
+ u_n=\frac{6b_n}{\pi^2D_n}\quad(n\ge2).
+\end{equation}
+Indeed the constant coefficient is $1$ for $k>1$, and the coefficient
+of $z$ is $-\mu(k)$ there, with mean zero by the prime number theorem.
+Thus $3076$ is the first column of negative mean and $5040$ the first
+with mean greater than $3/\pi^2$. Each column has a finite mean.
+Section~\ref{sec:above} shows that even the running averages of these
+column means have infinite upper limit.
+
+The rows of \oeis{013596} run in decreasing degree. Reciprocity gives
+$z^{\varphi(k)}\Phi_k(1/z)=\Phi_k(z)$ for $k>1$. The two flattened
+tables begin with $(0,1,-1,1)$ and $(1,0,1,-1)$, respectively,
+from the conventional row $\Phi_0(z)=z$ and row $\Phi_1(z)=z-1$.
+They agree at every flattened index $j\ge4$. In particular their
+limiting column means coincide, and their padded columns $n\ge2$
+agree term by term. Equivalently, the ordinary generating function of
+the decreasing-degree table minus that of the increasing-degree table
+is $(1-z)(1+2z^2)$.
+
+\subsection{The quadratic column and its partial sums}\label{sec:quadratic}
+Write $a(k)=a_k(2)$, the sequence \oeis{086823}. In the order
+$+1,-1,0$ its natural densities are \cite[Table~4]{GMH}
+\[
+ \frac7{2\pi^2},\qquad \frac1{2\pi^2},\qquad 1-\frac4{\pi^2}.
+\]
+The mean is $3/\pi^2$, and one in eight nonzero entries is negative
+in the limit. There is also an exact statement for every prefix.
+
+For odd $m$, the M\"obius product through degree two gives
+\[
+ a(m)=a(2m)=\tfrac12(\mu(m)^2-\mu(m)),\qquad
+ a(4m)=\mu(m),\qquad a(2^jm)=0\quad(j\ge3).
+\]
+Indeed the only factors needed are
+$(1-z)^{\mu(k)}$ and, for even $k$, $(1-z^2)^{\mu(k/2)}$.
+The sign convention at $k=1$ does not affect degree two.
+Let $Q(x)$ count odd squarefree $m\le x$ and $F(x)$ count odd
+$m\le x$ with $\mu(m)=-1$. Grouping by odd part gives
+\begin{equation}\label{eq:prefix}
+ \sum_{k\le N}a(k)
+ =Q(N/4)+2\big(F(N/2)-F(N/4)\big)+F(N)-F(N/2).
+\end{equation}
+For $m\le N/4$ the full triple contributes $\mu(m)^2$.
+The two remaining intervals give two or one copies of $a(m)$.
+Consequently the sum is positive for $N\ge3$ and vanishes at $1,2$.
+For $N\ge6$ it is at least $Q(N/4)+3$, with equality at $N=6$.
+For $N\ge8$ apply Bertrand's postulate to $\lfloor N/4\rfloor$
+and $\lfloor N/2\rfloor$ to obtain an odd prime in each interval.
+For $N=6,7$ use $3$ and $5$ directly.
+
+\clearpage
+\section{Unboundedness above}\label{sec:above}
+\subsection{A common generating function}\label{sec:products}
+Set $C_1(z)=1-z$ and $C_d(z)=\Phi_d(z)$ for $d>1$. Write
+\[
+ B_d=C_d+C_d^{-1}-2,\qquad
+ P_N=\prod_{p\le N}p,\qquad c_N=\prod_{p\le N}\frac p{p+1}.
+\]
+Letters $p,q$ denote primes. Define
+\[
+ Q_N(g)=P_N,\qquad Q_N(e)=P_N\lcm(1,\ldots,N),\qquad
+ H_{N,f}(z)=\frac{c_N}{2}\sum_{d\mid Q_N(f)}\frac{B_d(z)}d .
+\]
+\begin{lemma}\label{lem:H}
+For $1\le n\le N$ we have $[z^n]H_{N,f}=f_n$. Uniformly on $|z|=e^{-1/X}$,
+for $X\ge1$ and $N\ge10X^2$,
+\[
+ H_{N,f}(z)=\sum_{n\le N} f_nz^n+O(e^{-X}).
+\]
+\end{lemma}
+\begin{proof}
+The divisor formulas in \cite[Theorems 4 and 6]{GMH} give $f_n$ as the coefficient in
+the same expression with $c_n$ and divisors of $nP_n$ for $e$, or
+$P_n$ for $g$. Indeed the two possible signs in the M\"obius product
+give $C_d$ and $C_d^{-1}$, and the conditioning for $g$ divides by
+the squarefree density $1/\zeta(2)$.
+Writing $t=d/\rad(d)$ gives $C_d(z)=C_{\rad(d)}(z^t)$, so only $t\mid n$
+contributes. Each extra prime $n<p\le N$ can then occur at most once.
+It preserves the pair through degree $n$ since
+$C_{dp}(z)=C_d(z^p)/C_d(z)$ when $p\nmid d$. The extra weights contribute
+$\prod_{n<p\le N}(1+1/p)=c_n/c_N$.
+
+For either choice of $f$ we have
+$c_N\sum_{d\mid Q_N(f)}1/d\le\prod_{p\le N}(1-p^{-2})^{-1}<2$.
+The product $C_d(z)=\prod_{j\mid d}(1-z^j)^{\mu(d/j)}$ and its inverse
+are majorized coefficientwise in absolute value by the partition series.
+At $y=e^{-1/(2X)}$ its logarithm is
+$\sum_{k\ge1}1/(k(e^{k/(2X)}-1))\le2\zeta(2)X$. The tail in question is
+at most $2\exp(2\zeta(2)X-N/(2X))$.
+\end{proof}
+
+For a set $S$ of odd primes, $j\sim S$ means $j$ is squarefree and
+all its prime factors lie in $S$, with $1\sim S$. Use the logarithm
+given by the power series at the origin and put
+\[
+ L_S(z)=\sum_{j\sim S}\mu(j)\big(-\log(1-z^j)\big),\qquad
+ A_S(z)=\exp L_S(z) .
+\]
+These converge absolutely for $|z|<1$, even for infinite $S$.
+For finite $S$ put $d_S=\prod_{p\in S}p$. Then
+\begin{equation}\label{eq:toggle}
+ B_{d_S}=A_S+A_S^{-1}-2,\qquad
+ L_{S\cup\{p\}}(z)=L_S(z)-L_S(z^p)\quad(p\notin S,\ p\text{ odd}).
+\end{equation}
+Also $B_{2d_S}(z)=B_{d_S}(-z)$, including $d_S=1$.
+
+
+
+\newpage
+\subsection{An elementary proof using even degrees}\label{sec:real}
+Fix $f=e$ or $g$ and put $S_m(f)=\sum_{n=1}^m f_n$.
+We will prove that there is an absolute $b>0$ such that, for all
+sufficiently large $x$,
+\begin{equation}\label{eq:upper-real}
+ \min\left\{
+   \max_{\substack{1\le n\le x\\2\mid n}}f_n,\quad
+   \max_{1\le m\le x}\frac{S_m(f)}m
+ \right\}\ \ge\ \exp\big(b(\log x)^3\big).
+\end{equation}
+This already proves unboundedness above. Section~\ref{sec:below}
+gives the sharper order in Theorem~\ref{th:main}.
+
+\lead{Choosing the primes.}
+Let $s$ be a positive integer tending to infinity and set
+\[
+ k=4^s,\qquad X=k^9,\qquad N=10X^2,\qquad r=e^{-1/X}.
+\]
+Bertrand's postulate gives an odd prime in each of the $s$ intervals
+$(2^{7s+i},2^{7s+i+1})$ for $0\le i<s$. Let $S$ consist of these
+primes and put $d=d_S$. Thus $k^{7/2}<p\le k^4$ for $p\in S$
+and $d\le k^{4s}$.
+
+In $A_S(r)$ the empty subset contributes $(1-r)^{-1}\ge1$.
+Each singleton contributes $1-r^p\ge1-r\ge1/(2X)$.
+For a pair $p,q$, the factor is $(1-r^{pq})^{-1}\ge k$ since
+$1-r^{pq}\le pq/X\le1/k$. For a product $j$ of three or more
+primes we have $j/X\ge2^{3s}$. Its factor has logarithm at least
+$-2e^{-2^{3s}}$ by $\log(1-u)\ge-2u$ for $0\le u\le1/2$.
+There are at most $2^s$ such factors. Consequently
+\[
+ \log A_S(r)\ge\left(\binom{s}{2}-9s\right)\log k-s\log 2-o(1).
+\]
+
+\lead{Keeping one term.}
+For real $-1<y<1$ every $C_j(y)$ is positive by the product formula.
+Thus $B_j(y)\ge0$. The index $d$ occurs for both choices of $f$,
+and $B_d(r)\ge A_S(r)-2$. Since
+$c_N\ge\prod_{j=1}^N j/(j+1)=1/(N+1)$, we get
+\[
+ H_{N,f}(r)\ge\frac{A_S(r)-2}{2(N+1)d},\qquad
+ \log H_{N,f}(r)\ge
+ \left(\binom{s}{2}-13s-18\right)\log k-O(s)\gg s^3 .
+\]
+Write $H=H_{N,f}$. By Lemma~\ref{lem:H} and $H(-r)\ge0$,
+\[
+ \sum_{\substack{n\le N\\2\mid n}} f_n r^n
+  =\tfrac12\big(H(r)+H(-r)\big)+O(e^{-X})
+  \ge \tfrac12 H(r)-O(e^{-X}).
+\]
+The left side is at most $N\max_{2\mid n,\,n\le N}\max(0,f_n)$.
+
+For the running averages use partial summation to obtain
+\[
+ H(r)+O(e^{-X})=(1-r)\sum_{m=1}^{N-1}S_m(f)r^m+S_N(f)r^N .
+\]
+The weights of the partial sums are nonnegative and add up to $r$.
+Hence the right side is at most $N$ times the largest positive
+running average through $N$. Dividing by $N$ costs only $O(s)$
+in the logarithm. The cutoffs $N=10\cdot2^{36s}$ have bounded
+successive ratios. For the largest cutoff below $x$ we have
+$s\asymp\log x$, which proves \eqref{eq:upper-real}.
+
+By \eqref{eq:columns}, the same conclusion holds with a possibly smaller
+$b$ for the ordinary limiting column means. In this statement we first
+take the limit over orders at a fixed degree, then average over degrees.
+
+
+\clearpage
+\section{Unboundedness below}\label{sec:below}
+The argument on the real axis works because every pair is
+nonnegative. To detect negative coefficients we need a complex value
+whose modulus is much larger than the sum on the positive radius.
+
+\subsection{How a large complex value forces both signs}
+Write $\xi=e^{\pi i/4}$, $r_X=e^{-1/X}$ and $W(X)=X/\sqrt{\log X}$.
+For each sufficiently large $T$ we will choose $T\le X\le2T$ and
+take $N=\lceil40T^2\rceil$. For $f=e$ or $g$ put
+\[
+ P=\sum_{n\le N}\max(0,f_n)r_X^n,\qquad
+ M=\sum_{n\le N}\max(0,-f_n)r_X^n .
+\]
+The estimates to prove are
+\begin{equation}\label{eq:target}
+ |H_{N,f}(r_X)|\le\exp(o(W(X))),\qquad
+ \max_{\pm}|H_{N,f}(\pm\xi r_X)|\ge\exp((c-o(1))W(X)).
+\end{equation}
+Here $c>0$ is specified by \eqref{eq:constant}. Lemma~\ref{lem:H}
+makes the first estimate an upper bound on $|P-M|$ up to a negligible
+error. The triangle inequality makes the second a lower bound on $P+M$.
+Thus both $P$ and $M$ must be large.
+
+At this angle, the primes $3,5\bmod 8$ give terms with the same
+sign in the principal part of the real logarithm. We first show
+that a nearly maximal value forces nearly this choice of primes.
+We then control cancellation when the products are added.
+
+
+\subsection{Which prime sets can give a large sum?}\label{sec:stability}
+Let $\chi$ be the real character modulo $8$ with $\chi(1)=\chi(7)=1$
+and $\chi(3)=\chi(5)=-1$, and let $L(s,\chi)$ be its Dirichlet
+$L$-function. Write
+\[
+ \I=\{p:\chi(p)=-1\},\quad
+ D_x(S)=\sum_{\substack{p\le x\\p\in S\triangle\I}}\frac1p,\quad
+ a_S(j)=\mu(j)\chi(j)\mathbf1_{j\sim S},\quad
+ U_S(x)=\sum_{j\le x} a_S(j).
+\]
+In particular $a_\I(j)=\mathbf1_{j\sim\I}$. We need the leading constant
+as well as uniform control of sets $S$ that vary with $x$.
+
+\begin{proposition}\label{prop:stability}
+Put $\kappa=(\prod_{p\in\I}(1-p^{-2})/(2\pi L(1,\chi)))^{1/2}$.
+For arbitrary sets $S$ of odd primes, as $x\to\infty$,
+\[
+ |U_S(x)|\le(\kappa+o(1))\,x/\sqrt{\log x}.
+\]
+Along any sequence of $x$ and $S$, the ratio
+$|U_S(x)|\sqrt{\log x}/(\kappa x)$ tends to $1$ if and only if
+$D_x(S)\to0$. In that case the same is true without absolute values.
+\end{proposition}
+
+\subsubsection{Uniform bounds and large discrepancy}
+Let $F_S(s)=\sum_j a_S(j)j^{-s}=\prod_{p\in S}(1-\chi(p)p^{-s})$.
+We will also use the series with $\chi$ replaced by $1$ on odd primes.
+Both are in the class $\mathcal C(1)$ of Granville, Harper and
+Soundararajan, since the coefficients of $-F'_S/F_S$ are bounded in
+absolute value by the von Mangoldt function $\Lambda$. With $\ell=\log x$,
+their integral form of Hal\'asz's theorem \cite[Theorem 1.1]{GHS} gives
+\begin{equation}\label{eq:GHS}
+ |U_S(x)|\ll\frac{x}{\ell}\left(\log\ell+
+ \int_{1/\ell}^1\max_{|t|\le\ell}
+ \left|\frac{F_S(1+\sigma+it)}{1+\sigma+it}\right|
+ \frac{d\sigma}{\sigma}\right).
+\end{equation}
+
+Here are details of the bounds used in this integral. For
+$s=1+\sigma+it$, $0<\sigma\le1$, we have
+\[
+ \log|F_S(s)|\le
+ \sum_{p>2}\frac{\max(0,-\chi(p)\cos(t\log p))}{p^{1+\sigma}}+O(1).
+\]
+Write $V=2+|t|$. The primes up to $e^V$ cost at most $\log V+O(1)$.
+For the rest, the prime number theorem modulo $8$ replaces the sum by
+\[
+ \int_V^\infty h(tv)e^{-\sigma v}\frac{dv}{v}+O(1),\qquad
+ h(w)=\tfrac12|\cos w|.
+\]
+For the untwisted series $h(w)=\max(0,-\cos w)$. Indeed both functions
+arise by averaging over the four odd residue classes. Partial summation
+against the error $O(y/\log^3 y)$ in each prime counting function costs
+$O((1+|t|)/V^2)$, since the weights are piecewise differentiable.
+
+Both functions $h$ have period $2\pi$ and mean $1/\pi$. On
+$v\ge\max(V,1/|t|)$ we can replace $h(tv)$ by this mean at cost $O(1)$,
+by the bounded primitive of $h-1/\pi$ and monotonicity of $e^{-\sigma v}/v$.
+For $|t|v\le1$ use $h\le1/2$ in the twisted case and $h=0$ in the other.
+Thus, with $\beta=1/2-1/\pi>0$,
+\begin{equation}\label{eq:bound}
+ |F_S(s)/s|\ll
+ \begin{cases}
+ \sigma^{-1/2}(1+\min(1,|t|)/\sigma)^{-\beta} &\text{twisted},\\
+ \sigma^{-1/\pi} &\text{untwisted}.
+ \end{cases}
+\end{equation}
+Indeed one can cut the integral at $1/\sigma$ at bounded cost, and
+$V/|s|\ll1$. The case $t=0$ follows directly. Consequently
+\begin{equation}\label{eq:uniform}
+ U_S(x)\ll x/\sqrt{\log(2x)},\qquad
+ \sum_{\substack{j\le x\\j\sim S}}\mu(j)\ll x/(\log(2x))^{1-1/\pi}
+ \qquad(x\ge1).
+\end{equation}
+
+If $D_x(S)\to\infty$, fix $u\ge1$ and put $\sigma=u/\ell$.
+For $|t|\ell\le B$ the Euler product gives
+\[
+ \log |F_S(s)|=\tfrac12\log\ell-D_x(S)+O_{u,B}(1).
+\]
+In fact the primes $p\le x$ may be evaluated at $s=1$ at cost
+$O_{u,B}(\ell^{-1}\sum_{p\le x}(\log p)/p)=O_{u,B}(1)$, and
+$\sum_{p>x}p^{-1-u/\ell}=O_u(1)$. The first-order term at $1$ is
+$\sum_{p\in\I,\ p\le x}1/p-D_x(S)$. For $|t|\ell>B$ use
+\eqref{eq:bound} and let $B$ grow. Thus the maximum in \eqref{eq:GHS}
+divided by $\sqrt\ell$ tends to zero for each fixed $u$.
+It is bounded by $O(u^{-1/2})$, integrable against $du/u$ on $[1,\infty)$.
+This proves
+\begin{equation}\label{eq:far}
+ D_x(S)\to\infty \quad\Longrightarrow\quad U_S(x)=o(x/\sqrt{\ell}).
+\end{equation}
+
+\subsubsection{The preferred set}
+First,
+\begin{equation}\label{eq:pref}
+ U_\I(y)\sim\kappa\, y/\sqrt{\log y}.
+\end{equation}
+For completeness, the Euler identity
+\[
+ F_\I(s)^2=\frac{\zeta(s)(1-2^{-s})}{L(s,\chi)}
+               \prod_{p\in\I}(1-p^{-2s})
+\]
+gives $F_\I(1+\sigma)\sim\sqrt{\pi}\kappa\,\sigma^{-1/2}$.
+It follows that $\sum_{j\le y}a_\I(j)/j\sim2\kappa\sqrt{\log y}$.
+Indeed, putting $l=\log y$, the positive measures
+$l^{-1/2}\sum_j a_\I(j)j^{-1}\delta_{\log j/l}$ have Laplace transforms
+converging at each $s>0$ to $\sqrt\pi\kappa/\sqrt s$, the transform of
+$\kappa v^{-1/2}\,dv$. To see convergence on $[0,1]$, weight by $e^{-v}$
+and push forward by $v\mapsto e^{-v}$. All moments, including the mass,
+converge on the compact interval $[0,1]$, so polynomial approximation
+gives weak convergence. Undo the weight on $0\le v\le1$, whose endpoints
+have zero limiting mass.
+
+The coefficients $\Lambda_\I$ of $-F'_\I/F_\I$ are $(-1)^{k+1}\log p$
+at $p^k$ for $p\in\I$, and zero elsewhere. Thus
+$\sum_{d\le v}\Lambda_\I(d)=v/2+o(v)$ by the prime number theorem
+in progressions. Logarithmic differentiation gives
+\[
+ \sum_{j\le y}a_\I(j)\log j
+ =\sum_{m\le y}a_\I(m)\sum_{d\le y/m}\Lambda_\I(d)
+ \sim \kappa y\sqrt{\log y}.
+\]
+For $m\le y/R$ the total error is bounded by
+$o_{R\to\infty}(1)y\sum_{m\le y}a_\I(m)/m$.
+The rest contributes $O(y\log(2R))$ for fixed $R$.
+Replacing $\log j$ on the left by $\log y$ costs $O(y)$, proving
+\eqref{eq:pref}.
+
+\subsubsection{Bounded discrepancy}
+Suppose along a sequence $x\to\infty$ that $D_x(S)$ remains bounded.
+We can take $S=\I$ on primes above $x$ without changing $U_S(x)$.
+Write $a_S=a_\I*b$ for Dirichlet convolution. At a prime
+$p\in\D=S\triangle\I$, the Euler factor for $b$ in the variable $z=p^{-s}$
+is $(1+z)^{-1}$ if $p\in\I$ and $1-z$ otherwise. All other factors
+are $1$. Define the measures
+\[
+ \nu_x=\sum_{p\in\D}p^{-1}\delta_{\log p/\ell},\qquad
+ B_x=\sum_{d\ge1}\frac{b(d)}d\,\delta_{\log d/\ell}.
+\]
+Their total variations are bounded, since
+$\sum |b(d)|/d\le\prod_{p\in\D}(1-1/p)^{-1}\ll1$. Also
+$\sum |b(d)|(\log d)/d\ll\sum_{p\le x}(\log p)/(p-1)\ll\ell$,
+so the variations are tight. Pass to a subsequence on which
+$\nu_x\Rightarrow\nu$ and $B_x\Rightarrow B$. Mertens' theorem implies
+\[
+ \nu=a\delta_0+m(v)\frac{dv}{v},\qquad 0\le m(v)\le1,\qquad
+ m(v)=0\ \text{for }v>1 .
+\]
+Indeed the mass on each interval away from zero is bounded in the limit
+by its logarithmic length.
+
+Use hats for Laplace transforms on $[0,\infty)$. For each fixed $s\ge0$,
+expanding the Euler factors gives
+\[
+ \log\widehat B_x(s)-\log\widehat B_x(0)
+ =\int (1-e^{-sv})\,d\nu_x(v)+O_s(1/\ell).
+\]
+The higher powers in this difference cost
+$O_s(\ell^{-1}\sum_p(\log p)/p^2)$. Moreover
+$-2\widehat\nu_x(s)\le\log\widehat B_x(s)\le-\widehat\nu_x(s)/2$
+by the individual factors. Passing to the limit, then letting $s\to\infty$,
+gives
+\begin{equation}\label{eq:laplace}
+ \widehat B(s)=\lambda\exp\left(-\int_0^1 e^{-sv}m(v)\frac{dv}{v}\right),
+ \qquad e^{-2a}\le\lambda=B(\{0\})\le e^{-a/2}.
+\end{equation}
+
+To pass to the limit in the convolution we need control near its upper
+endpoint. For $v>0$, $h\ge0$,
+\begin{equation}\label{eq:local}
+ |B_x|([v,v+h])\ll\frac{h+1/\ell}{v}.
+\end{equation}
+Insert $\log d=\sum_{r\mid d}\Lambda(r)$ into the sum over
+$x^v\le d\le x^{v+h}$ and write $d=kr$. Since $|b(kr)|\le|b(k)|$,
+the sum weighted by $\log d$ is at most
+\[
+ \sum_k\frac{|b(k)|}{k}
+ \sum_{x^v/k\le r\le x^{v+h}/k}\frac{\Lambda(r)}{r}
+ \ll h\ell+1
+\]
+by the standard estimate $\sum_{r\le t}\Lambda(r)/r=\log t+O(1)$ for
+$t\ge1$. Divide by $v\ell$. In particular $B$ has locally bounded
+density away from zero, by testing the estimate on continuous functions
+supported in intervals there.
+
+
+For fixed $u>0$ the convolution $U_S(x^u)=\sum_{d\le x^u} b(d)U_\I(x^u/d)$
+and \eqref{eq:pref} now give
+\[
+ \frac{\sqrt\ell}{\kappa x^u}U_S(x^u)\ \longrightarrow\
+ G(u)=\int_{[0,u)}\frac{dB(v)}{\sqrt{u-v}} .
+\]
+Indeed on $0\le v\le u-\eta$ the asymptotic kernel is uniform.
+On $[u-\eta,u]$ the normalized kernel is
+$O((u-v+1/\ell)^{-1/2})$ by \eqref{eq:uniform}.
+Grouping by dyadic sizes of $u-v+1/\ell$ in \eqref{eq:local}
+bounds this contribution by $O_u(\sqrt\eta+1/\sqrt\ell)$ for
+$\eta<u/2$. The same local density bound makes $G$ continuous on
+$(0,\infty)$, by cutting off a short interval at the singularity.
+
+By \eqref{eq:laplace},
+$\widehat G(s)=\sqrt\pi\,s^{-1/2}\widehat B(s)$ for $s>0$.
+Logarithmic differentiation and uniqueness of Laplace transforms yield
+\begin{equation}\label{eq:volterra}
+ uG(u)=\int_0^u G(u-v)(1/2-m(v))\,dv .
+\end{equation}
+Both sides are continuous for $u>0$. If $J(u)=\int_0^u|G(w)|\,dw$,
+then $uJ'(u)\le J(u)/2$. Hence $J(u)/\sqrt u$ is nonincreasing, and
+$J(u)\le2\sqrt u\,|B|([0,u])$ gives $J(u)\le2\lambda\sqrt u$.
+It follows that $|G(1)|\le\lambda\le1$.
+
+If $|G(1)|=1$, then $\lambda=1$, $a=0$ and $J(u)=2\sqrt u$ on
+$(0,1]$. Thus $|G(u)|=u^{-1/2}$ there, with constant sign by continuity.
+Substitution into \eqref{eq:volterra} at $1$ gives
+$\int_0^1 m(v)(1-v)^{-1/2}dv=0$, so $m=0$ almost everywhere.
+Consequently $D_x(S)=\nu_x([0,1])\to0$ on this subsequence.
+Conversely, when $D_x(S)\to0$, \eqref{eq:laplace} gives $B=\delta_0$
+and $G(1)=1$. Together with \eqref{eq:far}, the subsequence argument
+proves Proposition~\ref{prop:stability}.
+
+\subsection{Evaluation at eighth roots of unity}\label{sec:kernel}
+For $v>0$ put $b=e^{-v}$ and
+\[
+ K(v)=\frac14\log\frac{1+\sqrt2 b+b^2}{1-\sqrt2 b+b^2},
+ \qquad k(v)=-\tfrac14\log(1+b^4).
+\]
+For every odd integer $a$,
+\begin{equation}\label{eq:realpart}
+ \Re L_S(\xi^a r_Y)=\chi(a)\sum_j a_S(j)K(j/Y)
+                    +\sum_{j\sim S}\mu(j)k(j/Y).
+\end{equation}
+This follows by taking moduli and multiplying
+$(1+\sqrt2 b+b^2)(1-\sqrt2 b+b^2)=1+b^4$.
+The kernel $K$ is positive, with
+$-K'(v)=b(1-b^2)/(\sqrt2(1+b^4))>0$.
+Set
+\begin{equation}\label{eq:constant}
+ c=\kappa\int_0^\infty K(v)\,dv=\kappa\pi^2/16 .
+\end{equation}
+Indeed the integral is $\sum_{j\ {\rm odd}}\cos(j\pi/4)/j^2$ by
+expanding the logarithms, and the last value follows from the Fourier
+series for $\sum_{j\ge1}\cos(jt)/j^2=\pi^2/6-\pi t/2+t^2/4$
+on $[0,2\pi]$.
+
+
+\begin{lemma}\label{lem:kernel}
+As $Y\to\infty$ the following statements hold uniformly in $S$.
+For even $a$, $\Re L_S(\xi^a r_Y)=o(W(Y))$.
+For odd $a$,
+\[
+ |\Re L_S(\xi^a r_Y)|\le(c+o(1))W(Y).
+\]
+For each fixed $\epsilon>0$ the constant $c$ in this upper bound can
+be decreased by a fixed positive amount if $D_Y(S)\ge\epsilon$.
+If $D_Y(S)\to0$, then, for odd $a$,
+\begin{equation}\label{eq:deriv}
+ \Re L_S(\xi^a r_Y)=(\chi(a)c+o(1))W(Y),\qquad
+ Y\frac{d}{dY}\Re L_S(\xi^a r_Y)=(\chi(a)c+o(1))W(Y),
+\end{equation}
+where $S$ is held fixed in differentiating.
+\end{lemma}
+\begin{proof}
+For even $a$ the kernel of the untwisted sum is one of
+$-\log(1-b),-\log(1+b),-\tfrac12\log(1+b^2)$, since $j$ is odd.
+Each such sum, and the one with $k$, is $o(W(Y))$ by partial summation
+and \eqref{eq:uniform}. For the twisted sum the same operation gives
+\[
+ \sum_j a_S(j)K(j/Y)=\int_0^\infty U_S(Yv)(-K'(v))\,dv .
+\]
+For each fixed $v>0$, $D_{Yv}(S)=D_Y(S)+o(1)$ by Mertens' theorem.
+Apply Proposition~\ref{prop:stability} and the positivity of $-K'$.
+A fixed discrepancy gives a uniform strict gap by contradiction in
+that proposition. The integral of $v(-K'(v))$ is $\int K$.
+For the derivative use the kernels $-vK'(v)$ and $-vk'(v)$ instead.
+For all these partial summations, on $v\ge Y^{-1/2}$ the integrand
+divided by $W(Y)$ is bounded by a constant times $v$ times the absolute
+kernel derivative. This is integrable at both ends. On $v<Y^{-1/2}$
+the trivial partial sum bound $Yv$ suffices, even for a derivative
+of size $O(1/v)$. This proves the assertions.
+\end{proof}
+
+\subsection{Summing over odd squarefree orders}\label{sec:odd}
+Let $T$ tend to infinity. For the rest of the proof set
+\[
+ L=\log T,\qquad Q=T/L^2,\qquad N=\lceil40T^2\rceil,\qquad
+ T\le X\le2T,\qquad z=\xi r_X .
+\]
+Use $\mathcal P$ for the odd primes up to $Q$, and $\Q$ for the primes
+in $(Q,N]$. Define
+\[
+ S_0=\I\cap\mathcal P,\quad
+ D(S)=\sum_{p\in S\triangle S_0}\frac1p\quad(S\subseteq\mathcal P),
+ \qquad
+ J_N(z)=\sum_{\substack{d\mid P_N\\2\nmid d}}\frac{B_d(z)}d .
+\]
+\begin{proposition}\label{prop:large}
+For every sufficiently large $T$ there is an $X\in[T,2T]$ such that
+\[
+             \log |J_N(\xi r_X)|=(c+o(1))W(X).
+\]
+\end{proposition}
+
+\subsubsection{Cost of a change among the smaller primes}
+Uniformly for $Y\le2T$ the harmonic mass of the primes in $(Q,Y]$ is
+$O((\log L)/L)$ by the prime number theorem. Thus
+$\Re L_{S_0}(z)=(c+o(1))W(X)$. Fix $\epsilon>0$ sufficiently small.
+For $S\subseteq\mathcal P$ with $D(S)\le\epsilon$ we have
+\begin{equation}\label{eq:cost}
+ \Re L_S(z)\le\Re L_{S_0}(z)-b_0 W(X)D(S)
+\end{equation}
+with some fixed $b_0>0$. To see this, change the differing primes
+one at a time. At each step let $U$ be the set on the side of the
+change that omits $p$. Then
+\[
+ Y=X/p\ge L^2,\qquad D_Y(U)\le\epsilon+O((\log L)/L).
+\]
+By \eqref{eq:deriv}, for sufficiently small fixed $\epsilon$ and all
+large $T$, $\chi(p)\Re L_U(z^p)\ge(c/2)W(Y)$.
+Indeed failure for arbitrarily small $\epsilon$ and arbitrarily
+large $T$ would contradict the limit as $D_Y(U)\to0$.
+By \eqref{eq:toggle} removing $p\in\I$ or adding $p\notin\I$ therefore
+decreases the real part by at least $(c/2)W(X)/p$, proving
+\eqref{eq:cost}.
+
+For $D(S)>\epsilon$ and \emph{any} $R\subseteq\Q$, we have
+$D_X(S\cup R)>\epsilon$. Hence
+$|\Re L_{S\cup R}(z)|\le(c-\delta)W(X)$ for some $\delta>0$ by
+Lemma~\ref{lem:kernel}. For $D(S)\le\epsilon$, the positive sign in
+\eqref{eq:deriv} gives $\Re L_{S\cup R}(z)\ge(c/2)W(X)$ by the same
+small-$\epsilon$ argument. Since $\sum_{d\mid P_N}1/d\ll\log N$, the
+constant terms, all $A^{-1}$ terms, and the $A$ terms with $D(S)>\epsilon$
+in $J_N$ together contribute $O(\exp((c-\delta')W(X)))$ for a fixed
+$\delta'>0$. It remains to study
+\begin{equation}\label{eq:Z}
+ Z_S=\sum_{R\subseteq\Q}\frac{A_{S\cup R}(z)}{d_R}
+ \qquad(D(S)\le\epsilon).
+\end{equation}
+These contributions have weights $1/d_S$ in $J_N$.
+
+
+\subsubsection{One choice of radius for all sets}
+For $q\in\Q$ put
+\[
+ w_{S,q}=\frac{\exp(-L_S(z^q))}{q},\qquad
+ w_q=w_{S_0,q},\qquad R_q=|w_q|,\qquad
+ \mathcal E=\{q\in\Q:1/2<R_q<2\}.
+\]
+We need estimates on the product of $1+w_q$ that remain useful if
+some of the $w_q$ are close to $-1$. Set
+\[
+ Y_0=L\sqrt{\log L},\qquad H=T/Y_0 .
+\]
+We claim that for some $X\in[T,2T]$,
+\begin{equation}\label{eq:choice}
+      \sum_{q\in\mathcal E}|1-R_q|^{-1/2}\ll H/L.
+\end{equation}
+
+Indeed, write $y=X/q\le2L^2$. For any odd $a$ and $v>0$ we have
+$|\log(1-\xi^a e^{-v})|\ll e^{-v}$ by continuity up to $v=0$ and
+the series at infinity. Thus $|L_S(z^q)|\ll\psi(q/X)$ for
+$\psi(v)=(e^v-1)^{-1}$. If $q\in\mathcal E$, then $y\to\infty$,
+since $\log q\gg L$. We have $D_y(S_0)=0$ as $y<Q$.
+Using \eqref{eq:deriv} in $\log R_q=-\Re L_{S_0}(z^q)-\log q$
+forces $\chi(q)=-1$ and $cW(y)\sim\log q$.
+Consequently $y\asymp Y_0$ and $q\asymp H$.
+For each prime $q$ that can enter $\mathcal E$, \eqref{eq:deriv} now gives
+\[
+ \frac{d}{d\log X}\log R_q=(c+o(1))W(X/q)\gg L
+\]
+on the \emph{whole} interval $[T,2T]$. Changing variable to $\log R_q$,
+the integral of $\mathbf1_{q\in\mathcal E}|1-R_q|^{-1/2}$ against
+$dX/X$ is $O(1/L)$, since $|1-e^v|^{-1/2}$ is integrable on
+$[-\log2,\log2]$. There are $O(H/L)$ possible primes.
+Averaging proves \eqref{eq:choice}, even with $H/L^2$ on the right.
+Fix such an $X$ from now on.
+
+In particular $|1+w_q|\ne0$ and
+\begin{equation}\label{eq:ratio}
+ M_q:=\frac{R_q}{|1+w_q|}\ll T^2
+\end{equation}
+for every $q$, with $M_q\le2$ off $\mathcal E$. Also
+\begin{equation}\label{eq:baseprod}
+ \log\left|\prod_{q\in\Q}(1+w_q)\right|\ge-o(W(X)).
+\end{equation}
+On $\mathcal E$, \eqref{eq:choice} implies
+$|1+w_q|\ge |1-R_q|\gg T^{-2}$. Thus each log modulus is bounded
+below by $-O(L)$ there, by $-\log2$ for $R_q\le1/2$,
+and by $0$ for $R_q\ge2$. To count only the significant losses,
+observe that for $q>C_1H$ one has $R_q\le T^{-1/2}$ for large enough
+fixed $C_1$. This follows from \eqref{eq:deriv} for $y\to\infty$,
+$y\le2Y_0/C_1$, and the bound by $\psi(1/y)$ for bounded $y$.
+Thus the loss up to $2T$ is $O(H+\sqrt T)$. For $q>2T$,
+$R_q\ll1/q$, so the additional loss is $O(1)$ by Mertens' theorem.
+
+\subsubsection{Comparing the large-prime factors}
+For every $S\subseteq\mathcal P$, the terms in $L_S(z^q)-L_{S_0}(z^q)$
+are supported on integers divisible by a prime in $S\triangle S_0$.
+Summing the exponential bound over their multiples gives
+\begin{equation}\label{eq:U}
+ |L_S(z^q)-L_{S_0}(z^q)|\le U_q,\qquad
+ U_q=C_2\sum_{p\in S\triangle S_0}\psi(pq/X)
+\end{equation}
+for an absolute $C_2$. With $S$ understood, define the positive quantities
+\[
+ E_q=e^{U_q}\big(|1+w_q|+2\min(U_q,1)R_q\big).
+\]
+Since $|e^v-1|\le 2e^{|v|}\min(|v|,1)$ for complex $v$, we have
+\begin{equation}\label{eq:envelope}
+ |1+w_{S,q}|\le E_q,\qquad |w_{S,q}|\le M_q E_q .
+\end{equation}
+This does not require a lower bound on $|1+w_{S,q}|$ for $S\ne S_0$.
+
+We claim uniformly in $S$ that
+\begin{equation}\label{eq:distort}
+ \sum_{q\in\Q}\log\frac{E_q}{|1+w_q|}
+          \ll \frac{X\log L}{L}\,D(S)=o(W(X))\,D(S).
+\end{equation}
+First $U_q\ll(X/q)D(S)$, so the sum of $U_q$ for $q\le2T$ is
+$O(X D(S)(\log L)/L)$. For $q>2T$ use
+$\psi(v)\ll e^{-v/2}/v$ for $v\ge1$ and sum over dyadic intervals
+of primes to get $O(XD(S)/L)$. This handles all the costs off
+$\mathcal E$ since $M_q\le2$ there. On $\mathcal E$ the additional cost
+is at most
+\[
+ \sum_{q\in\mathcal E}\log(1+2U_q M_q)
+   \ll \sum_{q\in\mathcal E}\sqrt{U_q}\,|1-R_q|^{-1/2}.
+\]
+For $v>0$, $\sqrt{\psi(v)}\ll1/v$, whence
+$\sqrt{U_q}\ll\sum_{p\in S\triangle S_0}\sqrt{\psi(pq/X)}
+\ll(X/q)D(S)$. Here $q\asymp H$, so \eqref{eq:choice} proves the claim.
+
+
+\subsubsection{Restoring products of large primes}
+By separating each $j\sim S\cup R$ into its two parts, we have
+$L_{S\cup R}(z)=\sum_{h\mid d_R}\mu(h)L_S(z^h)$. Therefore
+\begin{equation}\label{eq:cluster}
+ \frac{Z_S}{A_S(z)}
+ =\sum_{R\subseteq\Q}
+   \left(\prod_{q\in R} w_{S,q}\right)
+   \prod_{\substack{h\mid d_R\\\omega(h)\ge2}}(1+b_h),
+ \qquad b_h=\exp(\mu(h)L_S(z^h))-1,
+\end{equation}
+where $\omega$ counts distinct prime factors. Every such $h$ exceeds
+$Q^2$, hence $|b_h|\ll e^{-h/X}$ by the bound with $\psi$.
+
+Expand the last product exactly. Choosing no $b_h$ gives
+$\prod_{q\in\Q}(1+w_{S,q})$. A nonempty collection $\mathcal C$ of
+distinct $h$ forces $R$ to contain all primes in their union $V$.
+Its contribution after summing over $R$ is
+\[
+ \prod_{h\in\mathcal C} b_h\space{}
+ \prod_{q\in V} w_{S,q}\ \prod_{q\in\Q\setminus V}(1+w_{S,q}).
+\]
+By \eqref{eq:ratio} and \eqref{eq:envelope} the total absolute value
+of these contributions divided by $\prod_{q\in\Q}E_q$ is at most
+\[
+ \exp\left(\sum_{\substack{h\mid d_\Q\\\omega(h)\ge2}}
+              |b_h|T^{3\omega(h)}\right)-1=o(1).
+\]
+In fact $Q>T^{3/4}$ for large $T$, so $T^{3\omega(h)}\le h^4$.
+Even $\sum_{h>Q^2}h^4 e^{-h/X}=o(1)$, since $Q^2/X\gg T/L^4$.
+The normalization here is important. An absolute error estimate before
+summing the free primes would lose the cancellation in their product.
+
+For $S=S_0$ we have $E_q=|1+w_q|$. Thus
+\[
+ Z_{S_0}=(1+o(1))A_{S_0}(z)\prod_{q\in\Q}(1+w_q),
+ \qquad
+ |Z_S|\le(1+o(1))|A_S(z)|\prod_{q\in\Q}E_q .
+\]
+By \eqref{eq:baseprod} and $\log d_{S_0}=O(Q)$,
+$\log(|Z_{S_0}|/d_{S_0})\ge(c-o(1))W(X)$.
+Combining \eqref{eq:cost} and \eqref{eq:distort}, all the other sets
+with $D(S)\le\epsilon$ together contribute in absolute value, relative
+to $|Z_{S_0}|/d_{S_0}$, at most
+\[
+ 2\sum_{\substack{S\ne S_0\\D(S)\le\epsilon}}
+     \frac{d_{S_0}}{d_S}\exp(-b_0 W(X)D(S)/2)
+ \le 2\left(\prod_{p\in\mathcal P}
+        \big(1+p e^{-b_0 W(X)/(2p)}\big)-1\right)=o(1).
+\]
+Indeed $W(X)/Q\gg L^{3/2}$, which dominates $\log Q$.
+All discarded terms were exponentially smaller.
+This proves the lower bound in Proposition~\ref{prop:large}.
+The matching upper bound follows directly from Lemma~\ref{lem:kernel}
+and $\sum_{d\mid P_N}1/d\ll\log N$.
+
+\subsection{From the complex values to coefficients}\label{sec:extract}
+Keep the chosen $X$, and abbreviate $H_{N,f}$ by $H_f$. In the
+squarefree part, pairing $d$ with $2d$ for odd $d$ gives
+\[
+ H_f(z)=\frac{c_N}{2}\left(J_N(z)+\tfrac12J_N(-z)\right)+R_f(z).
+\]
+Here $R_g=0$ and $R_e$ contains exactly the nonsquarefree orders.
+For either sign of $z$,
+\begin{equation}\label{eq:repeated}
+ |R_e(\pm z)|\le\exp((c/3+o(1))W(X)).
+\end{equation}
+Indeed if $t=d/\rad(d)\ge2$, then $B_d(\pm z)=B_{\rad(d)}((\pm z)^t)$.
+Remove the factor $2$ of the radical by changing the sign of the argument
+if necessary. For even $t$ the resulting angle is an even power of $\xi$,
+giving log modulus at most $o(W(X))$ for $A_S^{\pm1}$ by
+Lemma~\ref{lem:kernel}. For odd $t\ge3$ the scale is $Y=X/t\le X/3$,
+so $W(Y)\le W(X/3)$ for $Y$ sufficiently large. Bounded $Y$ gives a
+uniformly bounded product by the partition bound. The total normalized
+reciprocal weight is bounded as in Lemma~\ref{lem:H}. This proves
+\eqref{eq:repeated}, and the same reasoning at $r_X$ uses only even
+powers of $\xi$, giving $|H_f(r_X)|\le\exp(o(W(X)))$.
+
+Subtracting half the formula at $-z$ from the one at $z$ gives
+\[
+ H_f(z)-\tfrac12 H_f(-z)
+   =\tfrac38 c_N J_N(z)+R_f(z)-\tfrac12 R_f(-z).
+\]
+Since $\log(1/c_N)=O(\log\log N)$, Proposition~\ref{prop:large} gives
+$\max(|H_f(z)|,|H_f(-z)|)\ge\exp((c-o(1))W(X))$, completing
+\eqref{eq:target}. Lemma~\ref{lem:H}
+and the triangle inequality therefore imply
+\[
+ P+M\ge\exp((c-o(1))W(X)),\qquad
+ |P-M|\le\exp(o(W(X))).
+\]
+Both $P$ and $M$ are at least $\exp((c-o(1))W(X))$.
+For either sign $\tau$, taking a largest summand and using
+$\log N=o(W(X))$ gives some $n\le N$ with $\tau f_n>0$ and
+\begin{equation}\label{eq:extract}
+             \log(\tau f_n)\ge(c-o(1))W(X)+n/X .
+\end{equation}
+
+
+For either sequence $|f_n|\le\zeta(2)\max_k|a_k(n)|$.
+The estimate of Montgomery and Vaughan \cite[(7)--(8)]{MV}
+therefore gives the upper bound in \eqref{eq:main}.
+For the indices in \eqref{eq:extract} we have $n\to\infty$ and
+$\log|f_n|\le C\sqrt n/(\log n)^{1/4}$ by \cite{MV}.
+The first term on the right of \eqref{eq:extract} already gives
+$n\gg X^2/\log X$. Since $n\le N$, we have $\log n\sim2\log X$.
+Using both terms separately with the upper estimate now yields
+\[
+            n\asymp X^2/\sqrt{\log X}\asymp T^2/\sqrt{\log T}.
+\]
+For any large $x$, take $T=b\sqrt{x}(\log x)^{1/4}$ with a sufficiently
+small fixed $b>0$. Then $n\le x$ and $\log(\tau f_n)\gg
+\sqrt{x}/(\log x)^{1/4}$. This proves \eqref{eq:main} for each sign.
+Finally the arithmetic--geometric mean inequality in \eqref{eq:extract}
+gives $\log(\tau f_n)\ge(2\sqrt c-o(1))\sqrt n/(\log X)^{1/4}$.
+Substitute $\log n\sim2\log X$ to finish Theorem~\ref{th:main}.
+\hfill$\square$
+
+
+
+\subsection{Running averages of the column means}\label{sec:running}
+The estimates \eqref{eq:target} also give \eqref{eq:main} for
+$\bar f_n=S_n(f)/n$. This needs the comparison of generating functions,
+since large terms of opposite signs could cancel in a partial sum.
+
+Put $V(w)=\sum_{n=1}^N S_n(f)w^n$. For $|w|=r_X$,
+\[
+ (1-w)V(w)=\sum_{n=1}^N f_n w^n-S_N(f)w^{N+1}.
+\]
+The bound of Montgomery and Vaughan \cite{MV} gives
+$\log(1+|S_N(f)|)\ll\log N+\sqrt N/(\log N)^{1/4}=o(T)$.
+Since $N/X\ge20T$, the last term is exponentially small.
+At $w=r_X$, division by $1-w$ costs $O(X)$, and at
+$w=\pm\xi r_X$ it reduces the modulus by at most a factor of two.
+Lemma~\ref{lem:H} therefore transfers \eqref{eq:target} to $V$.
+
+Apply the argument leading to \eqref{eq:extract} to $S_n(f)$.
+Passing from $S_n(f)$ to $\bar f_n$ loses at most
+$\log N=o(W(X))$ in the logarithm. Since
+$|\bar f_n|\le\max_{j\le n}|f_j|$, the same upper estimate and
+localization apply. This proves the claim for either sign.
+In particular, \eqref{eq:columns} gives the same logarithmic order
+for the running averages of the limiting column means of both tables.
+
+\clearpage
+\appendix
+\section{Lean proof of unboundedness above}\label{app:above}
+\subsection{The formal target}
+We use the finite formula for $e_n$ from \cite[Theorem 4]{GMH}.
+For $n\ge2$ and any prime $q>n$, put $M_n=nP_n$ and
+\[
+ b(n,q)=M_n\sum_{d\mid M_n}\frac{a_d(n)+a_{dq}(n)}{2d},
+ \qquad D_n=n\prod_{p\le n}(p+1).
+\]
+The Lean definition \texttt{MeanGrowth.e} is a finite sum.
+The lemma \texttt{normalized\_eq} identifies it with $b(n,q)/D_n$
+for every such $q$. Its identification with the limiting average in
+Section~\ref{sec:summary} uses \cite{GMH} outside Lean.
+
+\subsection{Why 42 primes suffice}
+The theorem \texttt{MeanGrowth.unbounded\_above} states that for every
+$B\in\mathbb R$ and $K\in\mathbb N$ there is an $n\ge K$ with $e_n>B$.
+The proof uses the same prime-pair argument as Section~\ref{sec:real},
+with a fixed number of primes and a larger cutoff. Lean proves the
+qualitative assertion for $e_n$. The rate in \eqref{eq:upper-real},
+the restriction to even degrees and the running averages are outside
+this formalization.
+
+Take a large integer $k>2^{42}$ and put $m=k^9$, $r=1-1/m$ and $N=m^6$.
+Successive dyadic intervals above $k^3$ supply $42$ distinct primes in
+$(k^3,k^4]$. Write $S$ for these primes and $d$ for their product.
+In $A_S(r)$ each singleton contributes at least $1/m$. Each pair
+$p,q\in S$ contributes at least $k$, since $1-r^{pq}\le pq/m\le1/k$.
+Every product $j$ of at least three primes satisfies $j\ge m$ and
+$r^j\le1/2$, by $(1+1/m)^m\ge2$ and $(1+1/m)r\le1$.
+Allowing a factor $1/2$ for every subset gives
+\[
+ \frac{A_S(r)}{m^{30}d}\ \ge\
+  2^{-2^{42}}k^{\binom{42}{2}-9\cdot42-9\cdot30-4\cdot42}
+  =2^{-2^{42}}k^{45}.
+\]
+
+Let $H$ be the sum $H_{N,e}$ of Section~\ref{sec:products} restricted to divisors
+$d'$ with $t=d'/\rad(d')\le N$. The excluded pairs start above
+degree $N$, so this preserves the first $N$ coefficients. At $y=1-1/(2m)$ the absolute series of each pair at
+$y^t$ is at most $2\exp(4m^2)+2$. Indeed each factor at degree $j$ is
+majorized by $(1-y^j)^{-1}$, and
+$\sum_{j\ge1}y^j/(1-y^j)\le(1-y)^{-2}$.
+Since $(r/y)^N\le\exp(-4m^2)$ and the weights for each $t$ sum to at
+most one, the tail at $r$ costs at most $4N$.
+If all $e_n\le B$ with $B\ge0$, then $H(r)\le N(B+4)$.
+All pairs are nonnegative at $r$ because $u+1/u\ge2$ for $u>0$.
+Keeping only the pair indexed by $d$ and using
+$c_N\ge\prod_{j=1}^N j/(j+1)=1/(N+1)$ gives $A_S(r)\le2+2(N+1)dN(B+4)$, contradicting
+the displayed estimate as $k\to\infty$. A finite initial segment is
+bounded, so the witness can be required to exceed any given index.
+
+\subsection{What the kernel checks}
+In \texttt{UnboundedAbove.lean}, the lemma \texttt{sectionCoeff\_eq}
+identifies each coefficient through the cutoff. The proof of
+\texttt{large\_product} supplies the primes, while \texttt{H\_le\_of\_bound}
+transfers a hypothetical bound on the coefficients to the real sum.
+The final theorem \texttt{divisor\_above} produces an $n\ge\max(2,K)$
+for which $b(n,q)/D_n>B$ simultaneously for all primes $q>n$.
+
+Both standalone files were checked separately under Lean~4.33.1
+with Mathlib. The reported axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. For the lower
+result, the analytic condition is a hypothesis of the theorem.
+
+\clearpage
+\section{Lean reduction for unboundedness below}\label{app:below}
+\subsection{The conditional theorem}\label{sec:gap}
+The theorem \texttt{MeanGrowth.unbounded\_below\_of\_gap} proves
+that, assuming \texttt{ComplexGap}, for every real $B$ and every
+$K\in\mathbb N$ there is an $n\ge K$ with $e_n<B$.
+Here $H$ is the restricted sum from Appendix~\ref{app:above}.
+Lean checks the eighth-root identity \eqref{eq:realpart}, the separation
+of even squarefree orders, and a sufficient condition for arbitrarily
+negative coefficients. At $r=1-1/m$, $N=m^6$, this condition asks for
+\[
+             |H(z)|>|H(r)|+A N,\qquad |z|\le r,
+\]
+for every $A>0$ at some $m\ge2$. Indeed if $e_n\ge-B$ with $B\ge0$,
+then $|e_n|\le e_n+2B$. The two tail estimates therefore give
+$|H(z)|\le |H(r)|+(2B+8)N$.
+The theorem \texttt{below\_of\_eighth} further reduces this comparison
+to bounds on individual real and repeated-order pairs and a lower
+bound on the modulus of the weighted odd squarefree sum.
+These estimates, including the control of cancellation in Section~\ref{sec:odd},
+remain to be proved in Lean.
+
+To see why two angles suffice, write $U(z)=c_NJ_N(z)/2$.
+The identity \texttt{CH\_split} expresses the restricted sum as
+\[
+ H(z)=U(z)+\tfrac12 U(-z)+R(z).
+\]
+If $V$ bounds all pairs of multiplicity $t\ge2$ at both angles, then
+$|R(\pm z)|\le NV$. Choose the sign giving the larger $|U(\pm z)|$.
+At that point $|H|\ge |U(z)|/2-NV$. A common bound $V$ on all
+real pairs also gives $|H(r)|\le NV$. Hence $|U(z)|>2N(2V+A)$
+would suffice. This is the comparison in \texttt{LowerReduction.lean}.
+
+\subsection{A large individual term}\label{sec:term}
+For every natural $k$, Lean proves that there are $R\ge\max(2,k)$
+and an odd squarefree $d\mid P_N$, with $m=8R^2$ and $N=m^6$, such that
+\[
+ T_d(\rho):=\frac{c_N}{2d}|B_d(\xi\rho)|>R^k
+ \qquad(1-1/(2R^2)\le\rho<1).
+\]
+Indeed, there is an $R$ for which the number $h$ of primes
+$p\le R$ congruent to $3\bmod8$ exceeds $1000(k+50)\log R$.
+Otherwise the number $j$ of earlier such primes would satisfy
+$j\le1000(k+50)\log p$, so $\log p/p\le2\exp(-j/(2000(k+50)))$.
+Summing the geometric series would contradict the divergence of
+$\sum_{p\equiv3\bmod8}(\log p)/p$.
+
+Take these primes as $S$ and put $d=d_S$. The lower bound
+$K(v)\pm k(v)\ge e^{-v}/5$ in the formalization makes each term
+in \eqref{eq:realpart} nonnegative for $a=1$. Every pair of primes
+contributes at least $1/10$ since $\rho^{pq}\ge1/2$. Thus
+$\log|A_S|\ge h(h-1)/20>(h+k+50)\log R$. The other two terms of
+$B_d$ cost at most $3$ in modulus, and $d\le R^h$, $N\le R^{30}$.
+This proves the stated bound. It gives no lower bound on the
+modulus after addition of the other terms.
+
+\subsection{Matching the two cutoffs}\label{sec:cutoffs}
+Take $T=2R^2$ and let $M=\lceil40T^2\rceil$ be the cutoff of
+Section~\ref{sec:odd}. In Lean the cutoff is $N=m^6$ with $m=4T$.
+For the chosen $X\in[T,2T]$ we have
+\[
+ 1-1/T\le r_X=e^{-1/X}\le 1-\frac1{X+1}\le 1-\frac1m=r .
+\]
+Set $U_j=c_jJ_j/2$. The sums $U_N$ and $U_M$ have the same Taylor
+coefficients through degree $M$. Indeed the extra primes are odd and
+the argument of Lemma~\ref{lem:H} applies verbatim to the odd
+squarefree orders. The same partition estimate beyond degree $M$
+gives $U_N(\xi r_X)=U_M(\xi r_X)+O(e^{-X})$. Consequently
+\[
+ \log |U_N(\xi r_X)|=(c+o(1))W(X).
+\]
+The bounds in Section~\ref{sec:extract} apply to individual pairs before summation.
+At $r$ the effective parameter $-1/\log r$ is asymptotic to $4T$,
+so the even-angle estimate is still $\exp(o(W(X)))$.
+At $\pm\xi r_X$ every pair with $t\ge2$ is bounded by
+$V=\exp((c/3+o(1))W(X))$, increasing the error term if needed to
+cover the pairs at $r$ as well. Thus for any fixed $A>0$,
+\[
+             |U_N(\xi r_X)|>2N(2V+A)
+\]
+for sufficiently large $T$. This gives the hypothesis
+\texttt{EighthEstimate} in the Lean files.
+
+Alternatively, Lean proves that it suffices to find, for every large $R$,
+some $\rho\in[1-1/T,r]$ and a common bound $V\ge0$ as above such that
+\[
+ T_d(\rho)(1+V)^2\le |U_N(\xi\rho)|^2
+       \qquad(d\mid P_N,\ d\text{ odd}).
+\]
+Indeed, take $k\ge64$ larger than $A$ and the cutoff for $R$. The
+single term found in Section~\ref{sec:term} then gives
+$|U_N|>R^{32}(1+V)\ge2N(2V+A)$. At $\rho=r_X$ the bounds in Section~\ref{sec:below}
+give exponents at most $5c/3+o(1)$ on the left and $2c+o(1)$ on
+the right, in units of $W(X)$. This last comparison uses the
+analytic argument outside Lean.
+
+
+\lead{Scope and provenance.}
+The indices for the two signs and the two means may differ.
+This argument gives no effective first index below a prescribed negative
+threshold. The finite calculation at $3076$ and its Lean verification
+are separate from this analytic argument. This paper was prepared
+with substantial mathematical and writing assistance from OpenAI Codex
+(GPT-6). We used Galileo~\cite{Galileo} to check the elementary kernel
+identities in Section~\ref{sec:kernel}. The accompanying
+\href{https://github.com/jorisesch/math/tree/main/papers/mean-cyclotomic-coefficients}{code and data}
+include the Lean files and Python checks of finite identities and numerical intervals.
+The asymptotic argument awaits independent review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{companion}
+J. Esch, \emph{On bounds for mean cyclotomic coefficients},
+companion manuscript, 30 December 2026.
+\bibitem{finite}
+J. Esch, \href{https://github.com/jorisesch/math/tree/main/notes/a086811}{A negative mean for the coefficient of degree 3076 in cyclotomic polynomials},
+2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/407549}{Lean proof of the sign at degree 3076}.
+\bibitem{Galileo}
+Joris Esch, \href{https://github.com/cascala/galileo/blob/master/CITATION.cff}{\emph{Galileo: a computer algebra system in Rust}},
+\href{https://cascala.github.io/igalileo/}{version 0.7.11} [software].
+\bibitem{GMH}
+Y. Gallot, P. Moree and H. Hommersom,
+\href{https://arxiv.org/abs/0803.2483}{Value distribution of cyclotomic polynomial coefficients},
+\emph{Uniform Distribution Theory} \textbf{6} (2011), no.~2, 177--206.
+\bibitem{Gong}
+S. Gong, \href{https://doi.org/10.1016/j.jnt.2009.04.008}{On a problem regarding coefficients of cyclotomic polynomials},
+\emph{J. Number Theory} \textbf{129} (2009), 2924--2932.
+\bibitem{GHS}
+A. Granville, A.~J. Harper and K. Soundararajan,
+\href{https://arxiv.org/abs/1706.03749}{A new proof of Hal\'asz's theorem, and its consequences},
+\emph{Compos. Math.} \textbf{155} (2019), 126--163.
+\bibitem{Moeller}
+H. M\"oller,
+\href{https://doi.org/10.1007/BF01435412}{\"Uber die $i$-ten Koeffizienten der Kreisteilungspolynome},
+\emph{Math. Ann.} \textbf{188} (1970), 26--38.
+\bibitem{MV}
+H.~L. Montgomery and R.~C. Vaughan,
+\href{https://doi.org/10.1017/S0017089500006145}{The order of magnitude of the $m$th coefficients of cyclotomic polynomials},
+\emph{Glasgow Math. J.} \textbf{27} (1985), 143--159.
+\end{thebibliography}
+\endgroup
+\end{document}

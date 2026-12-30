@@ -12,7 +12,8 @@ By [@jorisesch](https://github.com/jorisesch)
 term at index 3076.** Write $e_n$ for the limiting mean multiplied by $\pi^2/6$.
 The negative term refutes [Möller’s 1970 lower bound](https://doi.org/10.1007/BF01435412)
 $e_n\ge 0$, restated by [Gallot, Moree and Hommersom in Conjecture 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf#page=8).
-To our knowledge, the upper bound $e_n\le 1/2$ remains open.
+The subsequent [preprint on both bounds](../../papers/mean-cyclotomic-coefficients/)
+also gives the first counterexample to the upper bound, $e_{5040}>1/2$.
 
 Möller also proposed the see-saw rule $(-1)^n(e_n-e_{n+1})>0$.
 [Moree and Hommersom](https://arxiv.org/pdf/math/0307352#page=29)
