@@ -36,8 +36,10 @@
 M\"oller \cite{Moeller} conjectured that the normalized mean cyclotomic
 coefficient $e_n$ lies in $[0,1/2]$ for every positive degree $n$.
 The first violations occur at degrees $3076$ and $5040$, respectively.
-We show that the means are unbounded in both directions and determine
-the order of growth of each extreme on a logarithmic scale.
+We prove that both means are unbounded above. We also give an argument,
+not yet independently checked and formalized only in part, that they are
+unbounded below and that each extreme has order
+$\exp(\sqrt x/(\log x)^{1/4})$ on a logarithmic scale.
 
 Let $a_k(n)=[z^n]\Phi_k(z)$, where $\Phi_k$ is the $k$th cyclotomic
 polynomial. Set $a_k(n)=0$ when $n>\varphi(k)$. For $n\ge1$ put
@@ -55,18 +57,39 @@ They record M\"oller's bounds and ask about the growth of $e_n$
 and the sign of $g_n$ \cite[Conjecture~1 and Problems P4, P5 and P7]{GMH}.
 
 \begin{theorem}\label{th:main}
-Let $f=e$ or $g$ and let $\tau\in\{-1,1\}$. As $x\to\infty$,
+Let $f=e$ or $g$ and let $\tau\in\{-1,1\}$.
+\begin{enumerate}
+\item[(a)] There is an absolute $b>0$ such that, for all large $x$, some
+even $n\le x$ has $f_n\ge\exp(b(\log x)^3)$. In particular
+$\limsup f_n=+\infty$. Moreover
+$\log(1+\max_{1\le n\le x}\tau f_n)\ll\sqrt x/(\log x)^{1/4}$.
+\item[(b)] \emph{(Analytic argument of Section~\ref{sec:below}, not yet
+independently verified; in Lean only conditional, see
+Appendix~\ref{app:below}.)} As $x\to\infty$,
 \begin{equation}\label{eq:main}
  \log\left(1+\max_{1\le n\le x}\tau f_n\right)
  \asymp \frac{\sqrt{x}}{(\log x)^{1/4}} .
 \end{equation}
-In particular $\liminf f_n=-\infty$ and $\limsup f_n=+\infty$.
+In particular $\liminf f_n=-\infty$.
 More precisely, with $c>0$ given in \eqref{eq:constant},
 \[
  \limsup_{n\to\infty}\frac{(\log n)^{1/4}}{\sqrt n}
               \log(1+\max(0,\tau f_n))\ \ge\ 2^{5/4}\sqrt c .
 \]
+\end{enumerate}
 \end{theorem}
+
+\noindent
+Part (a) is proved in Section~\ref{sec:above} and, for the upper
+estimate, at the end of Section~\ref{sec:extract}. Its qualitative
+form $\limsup e_n=+\infty$ is verified in Lean (Appendix~\ref{app:above}).
+Part (b), including every statement that the means are unbounded
+below or negative infinitely often, rests on the proofs of
+Proposition~\ref{prop:stability}, Lemma~\ref{lem:kernel} and the
+choice of radius \eqref{eq:choice} in Section~\ref{sec:below}.
+These have been read but not independently checked, and they are
+not yet formalized. We therefore state part (b) as a claimed result
+and do not use it for anything proved elsewhere in this paper.
 
 \noindent
 The individual coefficients grow at the same rate.
@@ -74,33 +97,40 @@ Montgomery and Vaughan~\cite{MV} showed that
 $\log\max_k|a_k(n)|\asymp\sqrt n/(\log n)^{1/4}$, and
 Bachman~\cite{Bachman} obtained an asymptotic formula
 $C_0\sqrt n/(\log n)^{1/4}$ for the largest and the smallest
-coefficient separately. Thus, on a logarithmic scale, the extreme
-means grow as fast as the extreme coefficients themselves.
+coefficient separately. If part (b) holds, then on a logarithmic
+scale the extreme means grow as fast as the extreme coefficients
+themselves.
 
 \lead{Disproof of M\"oller's conjecture.}
 Both bounds fail at explicit degrees: $e_{3076}<0$, verified in
 Lean~\cite{finite}, and $e_{5040}>1/2$ (Section~2).
-Section~3, whose conclusion is also verified in Lean, shows
-$e_n>1/2$ for infinitely many $n$. For $f=e$, \eqref{eq:main} with
-$\tau=\pm1$ gives $\min_{1\le n\le x}e_n\to-\infty$ and
-$\max_{1\le n\le x}e_n\to+\infty$, so in particular $e_n<0$ for
-infinitely many $n$.
+Part (a) of Theorem~\ref{th:main}, whose qualitative form is also
+verified in Lean, shows $e_n>1/2$ for infinitely many $n$.
+For the squarefree mean, $g_{2836}<0$ by the interval scan of Section~2.
+That $e_n$ and $g_n$ are negative for infinitely many $n$, and
+unbounded below, follows only from part (b), so it is not yet proved
+beyond the unverified argument of Section~\ref{sec:below}.
 
 
 \lead{Plan of the proof.}
 Section~\ref{sec:examples} gives the finite evidence and its interpretation
 in four coefficient sequences. Section~\ref{sec:above} proves
 unboundedness above independently, using a real radius and
-Bertrand's postulate. Section~\ref{sec:below} compares a complex value
-near an eighth root of unity with a much smaller real value. This forces
-large negative terms and gives the quantitative result for both signs.
+Bertrand's postulate. Section~\ref{sec:below} gives the argument for
+part (b). It compares a complex value near an eighth root of unity
+with a much smaller real value, which would force large terms of
+both signs.
 
 \lead{Formal verification.}
 Appendix~\ref{app:above} explains the complete Lean proof of
 unboundedness above for the normalized divisor sum.
-The Lean proof of unboundedness below is conditional on a comparison
-of complex and real values, stated in Appendix~\ref{app:below}.
-The two-sided asymptotic argument awaits independent review.
+Unboundedness below is not proved in Lean. Lean proves only that it
+follows from explicit analytic hypotheses, which are not axioms and
+are not yet proved: \texttt{ComplexGap} in the accompanying files, and in
+a later reduction \texttt{Stability} together with \texttt{Crossings}
+(Appendix~\ref{app:below}). The rates in \eqref{eq:main}, the squarefree
+mean $g_n$ and the running averages are outside the formal checks.
+The argument for part (b) awaits independent review.
 
 \clearpage
 \section{Counterexamples and numerical results}\label{sec:examples}
@@ -294,8 +324,8 @@ sufficiently large $x$,
    \max_{1\le m\le x}\frac{S_m(f)}m
  \right\}\ \ge\ \exp\big(b(\log x)^3\big).
 \end{equation}
-This already proves unboundedness above. Section~\ref{sec:below}
-gives the sharper order in Theorem~\ref{th:main}.
+This proves the lower estimate in part (a) of Theorem~\ref{th:main}.
+Section~\ref{sec:below} gives the argument for the sharper order in part (b).
 
 \lead{Choosing the primes.}
 Let $s$ be a positive integer tending to infinity and set
@@ -354,6 +384,15 @@ take the limit over orders at a fixed degree, then average over degrees.
 
 \clearpage
 \section{Unboundedness below}\label{sec:below}
+\lead{Status.} This section gives the argument for part (b) of
+Theorem~\ref{th:main}. It has not been independently checked. Its
+analytic weight lies in Proposition~\ref{prop:stability}, the near and
+far estimates of Lemma~\ref{lem:kernel} that follow from it, and the
+choice of radius \eqref{eq:choice}. In Lean these two inputs appear as
+the unproved hypotheses \texttt{Stability} and \texttt{Crossings}
+(Appendix~\ref{app:below}). The upper estimate at the end of
+Section~\ref{sec:extract} uses only \cite{MV} and belongs to part (a).
+
 The argument on the real axis works because every pair is
 nonnegative. To detect negative coefficients we need a complex value
 whose modulus is much larger than the sum on the positive radius.
@@ -928,7 +967,7 @@ small fixed $b>0$. Then $n\le x$ and $\log(\tau f_n)\gg
 \sqrt{x}/(\log x)^{1/4}$. This proves \eqref{eq:main} for each sign.
 Finally the arithmetic--geometric mean inequality in \eqref{eq:extract}
 gives $\log(\tau f_n)\ge(2\sqrt c-o(1))\sqrt n/(\log X)^{1/4}$.
-Substitute $\log n\sim2\log X$ to finish Theorem~\ref{th:main}.
+Substitute $\log n\sim2\log X$ to finish part (b) of Theorem~\ref{th:main}.
 \hfill$\square$
 
 
@@ -1021,7 +1060,8 @@ for which $b(n,q)/D_n>B$ simultaneously for all primes $q>n$.
 Both standalone files were checked separately under Lean~4.33.1
 with Mathlib. The reported axioms are \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}. For the lower
-result, the analytic condition is a hypothesis of the theorem.
+result, the analytic condition is a hypothesis of the theorem, so the
+Lean files do not prove unboundedness below.
 
 \clearpage
 \section{Lean reduction for unboundedness below}\label{app:below}
@@ -1120,6 +1160,32 @@ the right, in units of $W(X)$. This last comparison uses the
 analytic argument outside Lean.
 
 
+\subsection{A later reduction: \texttt{Stability} and \texttt{Crossings}}\label{sec:later}
+A later Lean development, not yet part of the accompanying files,
+replaces \texttt{ComplexGap} by two hypotheses that match
+Section~\ref{sec:below} step by step. Its theorem
+\texttt{divisor\_below\_of\_stability} states: if \texttt{Stability c}
+holds for some $c>0$ and \texttt{Crossings} holds, then for every real
+$B$ and $K\in\mathbb N$ some $n\ge\max(2,K)$ has $b(n,q)/D_n<B$ for
+every prime $q>n$. Only the standard axioms are used, and both
+hypotheses are open in Lean.
+\begin{itemize}
+\item \texttt{Stability c} is the pair of estimates of
+Lemma~\ref{lem:kernel}. \emph{Near}: for every $a<c$ there are $\eta>0$
+and $Y_0$ such that $\chi(j)\log|A_S(\xi^jr_Y)|\ge aW(Y)$ for every odd
+$j$, every $Y\ge Y_0$ and every finite $S$ with $D_Y(S)\le\eta$.
+\emph{Far}: for every $\epsilon>0$ some $b$ with $c/2\le b<c$ gives
+$|\log|A_S(\xi r_Y)||\le bW(Y)$ for all large $Y$ when $D_Y(S)\ge\epsilon$.
+On paper both follow from Proposition~\ref{prop:stability}.
+\item \texttt{Crossings} replaces the averaging argument for
+\eqref{eq:choice}. It asks, at arbitrarily large $T$, for a
+half-integer crossing with the right endpoint signs, a slope bound at
+the primes $q$ with $1/2<R_q<2$, and a total budget for those primes and
+for all others. The part of the budget for the other primes is now
+proved in Lean (\texttt{crossings\_of\_core}); the endpoint signs, the
+slope bound and the budget for the critical primes remain open.
+\end{itemize}
+
 \lead{Scope and provenance.}
 The indices for the two signs and the two means may differ.
 This argument gives no effective first index below a prescribed negative
@@ -1130,7 +1196,9 @@ with substantial mathematical and writing assistance from OpenAI Codex
 identities in Section~\ref{sec:kernel}. The accompanying
 \href{https://github.com/jorisesch/math/tree/main/papers/mean-cyclotomic-coefficients}{code and data}
 include the Lean files and Python checks of finite identities and numerical intervals.
-The asymptotic argument awaits independent review.
+The argument for part (b) of Theorem~\ref{th:main} awaits independent
+review. Until it is checked, unboundedness below and the two-sided
+rate should be cited as claimed, not as proved.
 
 \begingroup
 \small

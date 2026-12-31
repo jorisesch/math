@@ -14,15 +14,19 @@ Section 2 presents the computations and their implications for
 [A086811](https://oeis.org/A086811), [A013595](https://oeis.org/A013595),
 [A013596](https://oeis.org/A013596) and [A086823](https://oeis.org/A086823).
 Section 3 proves unboundedness above using a real generating function.
-Section 4 gives the analytic argument for the order of growth of each
-extreme, for $f=e,g$ and either sign $\tau=\pm1$.
+Section 4 gives an argument, not yet independently checked, for the order
+of growth of each extreme, for $f=e,g$ and either sign $\tau=\pm1$
+(Theorem 1(b)):
 
 $$
 \log\left(1+\max_{1\le n\le x}\tau f_n\right)
 \asymp \frac{\sqrt{x}}{(\log x)^{1/4}} .
 $$
 
-The two-sided analytic argument awaits independent review.
+This two-sided rate, and with it unboundedness below and infinitely many
+negative means, is a claimed result: the argument awaits independent review
+and is formalized only conditionally (below). What is proved is unboundedness
+above, the upper estimate for both signs, and the finite violations.
 
 ## What Lean verifies
 
@@ -30,7 +34,7 @@ The two-sided analytic argument awaits independent review.
 | --- | --- |
 | Negative at degree 3076 | [Proved in the earlier note](../../notes/a086811/) |
 | Unbounded above | [Proved](lean/standalone/UnboundedAbove.lean#L1407) |
-| Unbounded below | [Conditional on a comparison of complex and real values](lean/standalone/LowerReduction.lean#L1918) |
+| Unbounded below | Not proved. [Proved only assuming `ComplexGap`](lean/standalone/LowerReduction.lean#L1918), an open comparison of complex and real values |
 
 [Appendices A and B](two-sided.pdf#page=15) explain the difference.
 A single large term is verified in Lean. Bounding cancellation in the
