@@ -4,7 +4,7 @@ Here the base is $M=Ns$ with $N\ge2$ squarefree and fixed and $s$ a prime that g
 class has the shape $u=as+b$ with fixed integers $a,b$. For three primes ($N=p$, $s=q$) this
 is $\Phi_{pqr}$ with $r\equiv aq+b\pmod{pq}$; for five primes ($N=pqr$) it is $\Phi_{pqrst}$ with
 $t\equiv as+b\pmod{pqrs}$. The result is that every walk energy is a polynomial of degree at
-most two in $s$ on each residue class of $s$ modulo $N|b|$. The proof is on paper; the two
+most two in $s$ on each residue class of $s$ modulo $N|b|$, for $s>(|b|+1)\varphi(N)$. The proof is on paper; the two
 steps that carry it are checked by computer (\src{notes/moments/code/quadratic_check.py}{quadratic\_check.py}).
 Nothing in this section is in Lean.
 
@@ -70,55 +70,53 @@ by comparing key-to-value tables at two primes of the same class modulo $N|b|$
 ($N=15$ with $u=2$, $s+2$, $4s-1$, $7s+3$; $N=21$ with $u=s+2$; $s$ from $41$ to $277$):
 same keys, no clash.
 
-\begin{lemma}[counting]\label{lem:count}
-Let $\Pi(s)\subset\mathbb R^2$ be cut out by finitely many inequalities $n_j\cdot z\le\gamma_js+\delta_j$
-or $n_j\cdot z<\gamma_js+\delta_j$ with fixed $n_j\in\mathbb Z^2$ and $\gamma_j,\delta_j\in\mathbb Q$, and let
-$r,Q$ be integers. Then there are $P$ and $s_1$ such that, on each residue class of $s$ modulo $P$
-with $s\ge s_1$, the number of $(\eta,I)\in\mathbb Z^2\cap\Pi(s)$ with $\eta\equiv r\pmod Q$ is a
-polynomial in $s$ of degree at most two.
-\end{lemma}
-
-\begin{proof}
-The vertices of the line arrangement have coordinates $\gamma s+\delta$ (Cramer's rule with
-fixed matrices). For $s$ large their first coordinates keep a fixed order, so for $s\ge s_1$ the
-region is a fixed union of strips $\eta\in[\lambda(s),\lambda'(s)]$ on which $\ell(\eta,s)\le I\le\ell'(\eta,s)$ with
-$\ell,\ell'$ affine with rational coefficients. On a strip the count is
-$\sum_\eta\bigl(\lfloor\ell'\rfloor-\lceil\ell\rceil+1\bigr)$ over $\eta\equiv r\pmod Q$. Write
-$\lfloor y\rfloor=y-\{y\}$: the affine part sums to a polynomial of degree at most two, and the fractional
-parts are periodic in $\eta$: writing $\ell'=(\alpha\eta+\beta s+\delta)/E$ with integers, $\{\ell'\}$ depends
-only on $\eta\bmod QE$ (within the progression) and on $s\bmod E$. A periodic function summed over
-a progression from $\lceil\lambda\rceil$ to $\lfloor\lambda'\rfloor$ is (number of full periods) times its period sum plus a
-partial sum fixed by the residues of the two ends. With $\lambda,\lambda'$ affine in $s$ with rational
-coefficients, on each class of $s$ modulo a suitable fixed number the ends are affine in $s$ with fixed
-residues, so this sum is affine in $s$. The same holds for $\lceil\ell\rceil$.
-\end{proof}
-
 \begin{theorem}[quadratic law]\label{thm:quadratic}
-Let $N\ge2$ be squarefree and $a,b$ integers with $b\ne0$. For every $f\colon\mathbb Z\to\mathbb Z$ there are $P$
-and $s_1$ such that $s\mapsto W_f\bigl(Ns,(as+b)\bmod Ns\bigr)$ agrees, on each residue class of
-primes $s\ge s_1$ modulo $P$ (on which $as+b$ is a unit), with a polynomial of degree at most two.
-The same holds for each count $\#\{(k,x):V_k(x)=v\}$.
+Let $N\ge2$ be squarefree, $d=\varphi(N)$, and $a,b$ integers with $b\ne0$. Fix a residue $\rho$ modulo
+$N|b|$ with $\gcd(a\rho+b,N)=1$. For every $f\colon\mathbb Z\to\mathbb Z$ there is a polynomial $Q$ of degree at most two
+such that
+\[
+ W_f\bigl(Ns,(as+b)\bmod Ns\bigr)=Q(s)
+\]
+for every prime $s\equiv\rho\pmod{N|b|}$ with $s\nmid N$ and $s>(|b|+1)d$. The same holds for each count
+$\#\{(k,x):V_k(x)=v\}$.
 \end{theorem}
 
 \begin{proof}
-$W_f$ is the sum over $\xi\in\mathbb Z/N$ and $K<d$ of $\sum_{(\eta,I)}f(V_{sK+I}(s\xi+\eta))$ over
-$0\le\eta<s$ and $0\le I<s$ (for $K=d-1$, $I<s-d$). Split the pairs $(\eta,I)$ by $\eta\bmod N|b|$
-and by the sets $H$ and $J$. By Lemma~\ref{lem:key} the summand is constant on each piece. Each
-piece is defined by the inequalities $0\le\eta-e+cs<bs$ and $\eta-e+cs\le bI$ (or their negations, and
-with the signs reversed when $b<0$) together with the box, so it is a region as in
-Lemma~\ref{lem:count}. There are finitely many pieces.
+Take $b>0$; for $b<0$ replace $c\in[0,b]$ by $c\in[b,0]$ and the inequalities below by their mirror
+images, with the same thresholds. $W_f$ is the sum over $\xi\in\mathbb Z/N$ and $K<d$ of
+$\sum f(V_{sK+I}(s\xi+\eta))$ over $0\le\eta<s$ and $0\le I<s_K$, where $s_K=s$ for $K<d-1$ and
+$s_{d-1}=s-d$. Fix $\xi$, $K$ and a residue $\eta\equiv r\pmod{Nb}$.
+
+\emph{The set $H$.} The condition $0\le\eta-e+cs<bs$ holds automatically for $0<c<b$; for $c=0$ it
+says $\eta\ge e$, and for $c=b$ it says $\eta<e$. So $H$ is the same for all $\eta$ in the bulk
+$d\le\eta<s$, and is fixed for each of the $d$ values $\eta<d$. Integrality of $i_{c,e}$ is fixed by
+$r$ and $\rho$.
+
+\emph{The set $J$.} For fixed $\eta$ the hits $i_{c,e}=(\eta-e+cs)/b$ are ordered by $cs-e$, the same
+order for all $s>d$. So $J$ is an initial segment of this order, and as $I$ grows it changes only at
+the hits: the pieces are the intervals between consecutive hits, cut at $s_K$. Because
+$\eta\equiv r$ and $s\equiv\rho\pmod{Nb}$, each hit is an integer given by an affine function of
+$(\eta,s)$. Hits with $c=b$ exist only for $\eta<d$, and they lie at or above $s-d$. Every other hit lies below
+$s_K$, except when $K=d-1$ and $c=b-1$, where the hit passes $s-d$ exactly for $\eta\ge s-bd+e$;
+since $s>(b+1)d$, the strip $[s-bd,s)$ lies in the bulk, disjoint from $[0,d)$.
+
+\emph{Counting.} So $\eta$ ranges over the $d$ single values below $d$, the bulk strip
+$[d,s-bd)$ and, for $K=d-1$, the strip $[s-bd,s)$ cut at the points $s-bd+e$. On each strip, residue
+and interval of $I$ the key of Lemma~\ref{lem:key} is constant. The interval length is a difference of
+hits (or $s_K$ minus a hit, or the first hit), an integer-valued affine function of $(\eta,s)$, and the
+strip ends are affine in $s$ with residues modulo $Nb$ fixed by $\rho$. Summing an affine function over
+the integers $\eta\equiv r\pmod{Nb}$ between two such ends gives a polynomial of degree at most two in
+$s$. There are finitely many residues, strips, intervals, $\xi$ and $K$, and by
+Lemma~\ref{lem:key} the value of $f(V)$ on each piece does not depend on $s$.
 \end{proof}
 
-The proof gives $P$ as a multiple of $N|b|$ and an explicit $s_1$: the pieces are cut by the
-vertical lines $\eta=0$, $\eta=s$, $\eta=e-cs$, $\eta=e+(b-c)s$ and by the lines $\eta-e+cs=bI$ against
-the box, and $s_1$ is the last crossing of the finitely many affine functions of $s$ that give their
-intersection points. We have not simplified this bound. In all our computations $P=N|b|$ and
-$s>N$ already suffice.
+In all our computations the law already holds for most classes from $s>N$ on; the bound
+$s>(|b|+1)d$ is what the proof needs.
 
 \begin{corollary}[flatness along a family]\label{cor:quadflat}
-Fix $N$, $a$, $b$ and a class of $s$ modulo $P$. Either $\Phi_{Nst}$ is flat for every prime
-$s\ge s_1$ in the class and every prime $t\equiv as+b\pmod{Ns}$ with $t>Ns$, or this holds for at most
-two primes $s\ge s_1$ of the class.
+Fix $N$, $a$, $b$ and a class of $s$ modulo $N|b|$ as in Theorem~\ref{thm:quadratic}. Either $\Phi_{Nst}$ is flat for every prime
+$s>(|b|+1)d$ in the class and every prime $t\equiv as+b\pmod{Ns}$ with $t>Ns$, or this holds for at most
+two such primes $s$ of the class.
 \end{corollary}
 
 \begin{proof}
@@ -142,6 +140,44 @@ $105$ & $2$ & $104\bmod105$ & $(39326s^2+752497s+713171)/105$\\
 \end{center}
 For $N=105$ the law was checked for $u=2$, $4$ and $2s+1$ with $s$ up to $3049$.
 
+\paragraph{Sweeps.} \src{notes/moments/code/quadratic_sweep.py}{quadratic\_sweep.py} runs over all
+$0\le a<N$, $0<|b|\le B$ and all classes $\rho$ of $s$ modulo $N|b|$ that give units. It computes $W_D$ at
+the three smallest primes $s>(|b|+1)d$ of the class, which by Theorem~\ref{thm:quadratic} determine $Q$, and
+checks a fourth prime as a test of the code. \src{notes/moments/code/quadratic_roots.py}{quadratic\_roots.py}
+then lists the classes with $Q\equiv0$ and the prime roots of the other $Q$ in their class. The quadratics are
+in \texttt{code/quadratic\_sweep/}.
+\begin{center}\small
+\begin{tabular}{rrrl}\toprule
+$N$ & $B$ & families & $Q\equiv0$\\\midrule
+$15$ & $4$ & $896$ & $u=\pm1$, $s\equiv\pm1\pmod{15}$\\
+$21$ & $4$ & $2016$ & none\\
+$33$ & $4$ & $5600$ & $u=\pm1$, $s\equiv\pm1\pmod{33}$\\
+$35$ & $4$ & $6912$ & none\\
+$39$ & $4$ & $8064$ & none\\
+$105$ & $2$ & $9216$ & none\\
+\bottomrule\end{tabular}
+\end{center}
+No $Q$ has a prime root in its class. At four primes the classes with $Q\equiv0$ are exactly Kaplan's flat
+family ($q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$), and none appears for $pq=21,35,39$,
+where $q\not\equiv-1\pmod p$. This agrees with Elder's characterization of flat $\Phi_{pqrs}$ on these shapes.
+
+For five primes the sweep gives, together with Corollary~\ref{cor:quadflat}: \emph{for every prime $s>7$
+and every prime $t>105s$ with $t\equiv as+b\pmod{105s}$, $0\le a<105$, $0<|b|\le2$, the polynomial
+$\Phi_{105st}$ is not flat.} The primes $s\le(|b|+1)\varphi(105)=144$ below the threshold are covered by the
+earlier computation of all bases $pqrs<10^5$ (no flat $\Phi_{pqrst}$ with $t>s$). This statement rests on
+Theorem~\ref{thm:quadratic}, which is proved on paper only, and on the C program
+\src{notes/moments/code/quadratic_wd.c}{quadratic\_wd.c}; it is not in Lean. The classes $u=\pm1$ give
+linear $Q$, as they must by the Lean theorem for $t\equiv\pm1\pmod{pqrs}$; for example
+$W_D(105s,1)/12=181708(s-1)/35$ for $s\equiv1\pmod{105}$.
+
+\paragraph{Every class.} Proposition~\ref{prop:blockformula} itself holds for every unit $u$, writing
+$u=as+b$ with $0<b<s$: each row $\kappa$ then has exactly one hit for each $e$ with $A_e\ne0$, at
+$i_e=(\eta-e)\,\bar b\bmod s$ with $\bar b=b^{-1}\bmod s$. So $V_k(s\xi+\eta)$ is a sum over at most $d+1$
+points of the orbit of the rotation by $\bar b$ on $\mathbb Z/s$, and the order of these points in $[0,s)$
+decides which terms enter. The script checks the formula for $b$ of the size of $s$ as well. Bounded
+$|b|$ is what makes this order the same for all $\eta$ in a strip; for general $b$ it follows the
+three-distance structure of $\bar b/s$, which is where a formula for all classes would have to come from.
+
 \paragraph{What this does not give.} Every unit modulo $Ns$ has the shape $as+b$ with
 $0\le a<N$, but $b$ ranges up to $s$. The theorem covers the classes with $|b|$ bounded, a
 proportion of order $1/s$ of all classes, so it does not decide Elder's conjecture, and for three
@@ -156,4 +192,4 @@ for $N=5$, $u=(2s+1)/3$, each fitted on three primes and confirmed on three more
 should carry over, with $b$ replaced by $B/C$ (the hit $i$ becomes $(\eta-e)\,C/B$ modulo $s$), but
 we have not written it. By Thue's lemma every unit modulo $s$ is $B/C$ with $|B|,C\le\sqrt s$, so
 rational shapes reach every class. That does not give a uniform statement, because the threshold
-$s_1$ grows with the height of the shape.
+threshold grows with the height of the shape.

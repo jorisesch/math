@@ -64,6 +64,7 @@ def block(m, s, a, b):
 
 def isprime(n): return n > 1 and all(n % d for d in range(2, int(n**.5)+1))
 cases = [(15, 0, 2), (15, 1, 2), (15, 4, -1), (15, 7, 3), (21, 1, 2)]
+big = [(15, 37, 3, 13), (15, 41, 7, -17), (21, 43, 5, 29), (15, 31, 0, 11)]   # b of the size of s: block formula only
 for m, a, b in cases:
     per = m*abs(b)*(2 if b % 2 == 0 else 1)
     ss = []
@@ -80,3 +81,6 @@ for m, a, b in cases:
     bad = [k for k in common if kvs[0][k] != kvs[1][k]]
     print(f"m={m} u={a}s+{b} s={ss}: block formula ok; keys {len(kvs[0])},{len(kvs[1])}, shared {len(common)}, "
           f"same set {set(kvs[0]) == set(kvs[1])}, value clashes {len(bad)}", flush=True)
+for m, s, a, b in big:
+    V, _ = block(m, s, a, b); W = walk(m*s, (a*s+b) % (m*s))
+    print(f"m={m} s={s} u={a}s+{b}: block formula", "ok" if all((V[k] == W[k]).all() for k in range(len(W))) else "FAILS", flush=True)
