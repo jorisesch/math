@@ -68,11 +68,23 @@ More precisely, with $c>0$ given in \eqref{eq:constant},
 \]
 \end{theorem}
 
+\noindent
+The individual coefficients grow at the same rate.
+Montgomery and Vaughan~\cite{MV} showed that
+$\log\max_k|a_k(n)|\asymp\sqrt n/(\log n)^{1/4}$, and
+Bachman~\cite{Bachman} obtained an asymptotic formula
+$C_0\sqrt n/(\log n)^{1/4}$ for the largest and the smallest
+coefficient separately. Thus, on a logarithmic scale, the extreme
+means grow as fast as the extreme coefficients themselves.
+
 \lead{Disproof of M\"oller's conjecture.}
-For $f=e$, \eqref{eq:main} with $\tau=-1$ gives
-$\min_{1\le n\le x}e_n\to-\infty$. With $\tau=1$ it gives
-$\max_{1\le n\le x}e_n\to+\infty$. Thus $e_n<0$ for infinitely many $n$
-and $e_n>1/2$ for infinitely many $n$.
+Both bounds fail at explicit degrees: $e_{3076}<0$, verified in
+Lean~\cite{finite}, and $e_{5040}>1/2$ (Section~2).
+Section~3, whose conclusion is also verified in Lean, shows
+$e_n>1/2$ for infinitely many $n$. For $f=e$, \eqref{eq:main} with
+$\tau=\pm1$ gives $\min_{1\le n\le x}e_n\to-\infty$ and
+$\max_{1\le n\le x}e_n\to+\infty$, so in particular $e_n<0$ for
+infinitely many $n$.
 
 
 \lead{Plan of the proof.}
@@ -106,7 +118,7 @@ negative at $3076$. Both sequences first exceed $1/2$ at $5040=7!$.
 \caption{The normalized mean $e_n$ (A) and the squarefree mean $g_n$ (B)
 for degrees $1$ through $5040$. Shading marks M\"oller's proposed range
 for $e_n$. Labels identify the first point below the band and the first
-above it in each panel. Data from \cite{companion}.}
+above it in each panel. Data from the interval scan in~\cite{code}.}
 \label{fig:scan}
 \end{figure}
 
@@ -128,7 +140,7 @@ $5040$ & $ 0.58556944$ & $ 0.35598353$ & $ 0.51131229$\\
 
 \noindent
 The table rounds each mean independently to eight decimal places.
-The exact rational evaluations in \cite{companion} give
+The exact rational values in~\cite{code} give
 \[
 \begin{aligned}
 -0.003137760488857705&<e_{3076}<-0.003137760488857704,\\
@@ -142,8 +154,9 @@ Over $3\le n<5040$ both maxima occur at $4920$.
 
 The separate Lean proof in \cite{finite} certifies the negative sign
 at $3076$. The first-occurrence claims use the finite scan.
-A further estimate in \cite[Theorem~3]{companion} gives some even
-$n$ in $[5042,10^6]$ with $e_n>100$ without identifying the first
+An integer certificate in~\cite{code} (\texttt{check\_upper.py}),
+based on the argument of Section~3 with explicit constants, gives some
+even $n$ in $[5042,10^6]$ with $e_n>100$ without identifying the first
 such degree.
 
 
@@ -1123,9 +1136,13 @@ The asymptotic argument awaits independent review.
 \small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}
-\bibitem{companion}
-J. Esch, \emph{On bounds for mean cyclotomic coefficients},
-companion manuscript, 30 December 2026.
+\bibitem{Bachman}
+G. Bachman,
+\href{https://doi.org/10.1090/memo/0510}{On the coefficients of cyclotomic polynomials},
+\emph{Mem. Amer. Math. Soc.} \textbf{106} (1993), no.~510.
+\bibitem{code}
+J. Esch, \href{https://github.com/jorisesch/math/tree/main/papers/mean-cyclotomic-coefficients/checks}{Code and data for this preprint},
+witnesses, interval scan through degree 5040 and certificates, 2026.
 \bibitem{finite}
 J. Esch, \href{https://github.com/jorisesch/math/tree/main/notes/a086811}{A negative mean for the coefficient of degree 3076 in cyclotomic polynomials},
 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/407549}{Lean proof of the sign at degree 3076}.
