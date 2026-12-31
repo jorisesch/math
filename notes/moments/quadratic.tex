@@ -170,6 +170,16 @@ Theorem~\ref{thm:quadratic}, which is proved on paper only, and on the C program
 linear $Q$, as they must by the Lean theorem for $t\equiv\pm1\pmod{pqrs}$; for example
 $W_D(105s,1)/12=181708(s-1)/35$ for $s\equiv1\pmod{105}$.
 
+\paragraph{Broadhurst's conditions at three primes.} With $N=p$ and $s=q$ the sweep covers
+$\Phi_{pqr}$ with $r\equiv aq+b\pmod{pq}$. For $p=3,5,7,11,13$, every $0\le a<p$ and $0<|b|\le2p$
+(97,984 families, \texttt{code/quadratic\_sweep/t*.txt.gz}) we compared $Q\equiv0$ with Broadhurst's Types
+I--III, evaluated at two sample primes $q$ of each family
+(\src{notes/moments/code/quadratic_broadhurst.py}{quadratic\_broadhurst.py}). They agree on all 96,898
+families where the Type III quotient test was small enough to run; 1,086 families were skipped for that
+reason. So on these shapes the flat classes are exactly Broadhurst's for every large $q$, provided
+Broadhurst's own conditions are constant along each family, which we checked only at the sample primes.
+This is evidence for his conjecture on infinitely many $q$ at fixed $p$, not a proof with $p$ free.
+
 \paragraph{Every class.} Proposition~\ref{prop:blockformula} itself holds for every unit $u$, writing
 $u=as+b$ with $0<b<s$: each row $\kappa$ then has exactly one hit for each $e$ with $A_e\ne0$, at
 $i_e=(\eta-e)\,\bar b\bmod s$ with $\bar b=b^{-1}\bmod s$. So $V_k(s\xi+\eta)$ is a sum over at most $d+1$
