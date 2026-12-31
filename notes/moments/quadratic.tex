@@ -1,0 +1,159 @@
+\section{A quadratic law along the largest prime}\label{sec:quadratic}
+
+Here the base is $M=Ns$ with $N\ge2$ squarefree and fixed and $s$ a prime that grows, and the
+class has the shape $u=as+b$ with fixed integers $a,b$. For three primes ($N=p$, $s=q$) this
+is $\Phi_{pqr}$ with $r\equiv aq+b\pmod{pq}$; for five primes ($N=pqr$) it is $\Phi_{pqrst}$ with
+$t\equiv as+b\pmod{pqrs}$. The result is that every walk energy is a polynomial of degree at
+most two in $s$ on each residue class of $s$ modulo $N|b|$. The proof is on paper; the two
+steps that carry it are checked by computer (\src{notes/moments/code/quadratic_check.py}{quadratic\_check.py}).
+Nothing in this section is in Lean.
+
+\paragraph{Notation.} Let $d=\varphi(N)$, let $A_0,\dots,A_d$ be the coefficients of $\Phi_N$ and
+$h$ the coefficients of $1/\Phi_N=-\psi_N/(1-x^N)$, a sequence of period $N$. Let $s$ be a prime
+with $s\nmid N$, $s>d$ and $s>|b|$, and assume $b\ne0$ and $\gcd(as+b,N)=1$, so that $u=as+b$ is
+a unit modulo $M$. Then $\varphi(M)=d(s-1)$.
+
+\begin{lemma}[blocks]\label{lem:blocks}
+\begin{enumerate}
+\item For $0\le\kappa<d$ and $0\le i<s$,
+$a_M(s\kappa+i)=c_\kappa(i\bmod N)$ with $c_\kappa(y)=\sum_{\kappa'\le\kappa}A_{\kappa'}\,h\bigl(y+s(\kappa-\kappa')\bigr)$.
+\item For $\xi\in\mathbb Z/N$ and $0\le\eta<s$, $g(s\xi+\eta)=A_\eta\,h(\xi)$ if $\eta\le d$ and
+$g(s\xi+\eta)=0$ otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $s\nmid N$, $\Phi_M(x)=\Phi_N(x^s)/\Phi_N(x)=\Phi_N(x^s)\sum_nh(n)x^n$, which gives (1), and
+$1/\Phi_M=\Phi_N(x)\sum_\xi h(\xi)x^{s\xi}$. In the last product the term $x^{i+s\xi}$ with $0\le i\le d<s$
+is the only one at its exponent, which gives (2).
+\end{proof}
+
+Write $x=s\xi+\eta$ and $k=sK+I$ with $0\le\eta,I<s$, and $j=s\kappa+i$ for the summation index of
+$V_k(x)=\sum_{j\le k}a_M(j)g(x-ju)$. Then
+\[
+ x-ju\equiv s\bigl(\xi-as\kappa-ai-b\kappa\bigr)+(\eta-bi)\pmod{M}.
+\]
+By Lemma~\ref{lem:blocks}(2) the term is non-zero only if $\eta-bi\equiv e\pmod s$ for some
+$0\le e\le d$, that is, $\eta-bi=e-cs$ with $c$ an integer between $0$ and $b$. Put
+\[
+ i_{c,e}=\frac{\eta-e+cs}{b},\qquad
+ H=\{(c,e):\ 0\le e\le d,\ c\text{ between }0\text{ and }b,\ i_{c,e}\in\mathbb Z\cap[0,s)\}.
+\]
+
+\begin{proposition}[block formula]\label{prop:blockformula}
+With $\tau_\kappa(c,e)=c_\kappa(i_{c,e}\bmod N)\,A_e\,h\bigl(\xi-as\kappa-a\,i_{c,e}-b\kappa-c\bigr)$,
+\[
+ V_k(x)=\sum_{\kappa<K}\ \sum_{(c,e)\in H}\tau_\kappa(c,e)\ +\sum_{(c,e)\in H,\ i_{c,e}\le I}\tau_K(c,e).
+\]
+\end{proposition}
+
+\begin{proof}
+Insert Lemma~\ref{lem:blocks} into the walk: $j\le k$ means $\kappa<K$, or $\kappa=K$ and
+$i\le I$, and the digit of $x-ju$ above $s$ is $\xi-as\kappa-ai-b\kappa-c$ modulo $N$.
+\end{proof}
+
+\begin{lemma}[finitely many values]\label{lem:key}
+Fix the class of $s$ modulo $N|b|$. Then $V_k(x)$ is determined by the \emph{key}
+$(\xi,K,\eta\bmod N|b|,H,J)$ with $J=\{(c,e)\in H:i_{c,e}\le I\}$, by a rule that does not depend on $s$.
+\end{lemma}
+
+\begin{proof}
+Whether $i_{c,e}$ is an integer depends on $\eta-e+cs$ modulo $b$, and its residue modulo $N$ on
+$\eta-e+cs$ modulo $N|b|$; both are fixed by $\eta\bmod N|b|$ and $s\bmod N|b|$. The values
+$c_\kappa(y)$ and $h(\xi-as\kappa-ai-b\kappa-c)$ depend on $s$ only modulo $N$.
+\end{proof}
+
+So the number of keys is bounded independently of $s$, and so is $|V_k(x)|$; in particular the
+height of $\Phi_{Mt}$, $t\equiv u\pmod M$, $t>M$, is bounded along the family. The script checks
+Proposition~\ref{prop:blockformula} against the walk computed directly, and Lemma~\ref{lem:key}
+by comparing key-to-value tables at two primes of the same class modulo $N|b|$
+($N=15$ with $u=2$, $s+2$, $4s-1$, $7s+3$; $N=21$ with $u=s+2$; $s$ from $41$ to $277$):
+same keys, no clash.
+
+\begin{lemma}[counting]\label{lem:count}
+Let $\Pi(s)\subset\mathbb R^2$ be cut out by finitely many inequalities $n_j\cdot z\le\gamma_js+\delta_j$
+or $n_j\cdot z<\gamma_js+\delta_j$ with fixed $n_j\in\mathbb Z^2$ and $\gamma_j,\delta_j\in\mathbb Q$, and let
+$r,Q$ be integers. Then there are $P$ and $s_1$ such that, on each residue class of $s$ modulo $P$
+with $s\ge s_1$, the number of $(\eta,I)\in\mathbb Z^2\cap\Pi(s)$ with $\eta\equiv r\pmod Q$ is a
+polynomial in $s$ of degree at most two.
+\end{lemma}
+
+\begin{proof}
+The vertices of the line arrangement have coordinates $\gamma s+\delta$ (Cramer's rule with
+fixed matrices). For $s$ large their first coordinates keep a fixed order, so for $s\ge s_1$ the
+region is a fixed union of strips $\eta\in[\lambda(s),\lambda'(s)]$ on which $\ell(\eta,s)\le I\le\ell'(\eta,s)$ with
+$\ell,\ell'$ affine with rational coefficients. On a strip the count is
+$\sum_\eta\bigl(\lfloor\ell'\rfloor-\lceil\ell\rceil+1\bigr)$ over $\eta\equiv r\pmod Q$. Write
+$\lfloor y\rfloor=y-\{y\}$: the affine part sums to a polynomial of degree at most two, and the fractional
+parts are periodic in $\eta$: writing $\ell'=(\alpha\eta+\beta s+\delta)/E$ with integers, $\{\ell'\}$ depends
+only on $\eta\bmod QE$ (within the progression) and on $s\bmod E$. A periodic function summed over
+a progression from $\lceil\lambda\rceil$ to $\lfloor\lambda'\rfloor$ is (number of full periods) times its period sum plus a
+partial sum fixed by the residues of the two ends. With $\lambda,\lambda'$ affine in $s$ with rational
+coefficients, on each class of $s$ modulo a suitable fixed number the ends are affine in $s$ with fixed
+residues, so this sum is affine in $s$. The same holds for $\lceil\ell\rceil$.
+\end{proof}
+
+\begin{theorem}[quadratic law]\label{thm:quadratic}
+Let $N\ge2$ be squarefree and $a,b$ integers with $b\ne0$. For every $f\colon\mathbb Z\to\mathbb Z$ there are $P$
+and $s_1$ such that $s\mapsto W_f\bigl(Ns,(as+b)\bmod Ns\bigr)$ agrees, on each residue class of
+primes $s\ge s_1$ modulo $P$ (on which $as+b$ is a unit), with a polynomial of degree at most two.
+The same holds for each count $\#\{(k,x):V_k(x)=v\}$.
+\end{theorem}
+
+\begin{proof}
+$W_f$ is the sum over $\xi\in\mathbb Z/N$ and $K<d$ of $\sum_{(\eta,I)}f(V_{sK+I}(s\xi+\eta))$ over
+$0\le\eta<s$ and $0\le I<s$ (for $K=d-1$, $I<s-d$). Split the pairs $(\eta,I)$ by $\eta\bmod N|b|$
+and by the sets $H$ and $J$. By Lemma~\ref{lem:key} the summand is constant on each piece. Each
+piece is defined by the inequalities $0\le\eta-e+cs<bs$ and $\eta-e+cs\le bI$ (or their negations, and
+with the signs reversed when $b<0$) together with the box, so it is a region as in
+Lemma~\ref{lem:count}. There are finitely many pieces.
+\end{proof}
+
+The proof gives $P$ as a multiple of $N|b|$ and an explicit $s_1$: the pieces are cut by the
+vertical lines $\eta=0$, $\eta=s$, $\eta=e-cs$, $\eta=e+(b-c)s$ and by the lines $\eta-e+cs=bI$ against
+the box, and $s_1$ is the last crossing of the finitely many affine functions of $s$ that give their
+intersection points. We have not simplified this bound. In all our computations $P=N|b|$ and
+$s>N$ already suffice.
+
+\begin{corollary}[flatness along a family]\label{cor:quadflat}
+Fix $N$, $a$, $b$ and a class of $s$ modulo $P$. Either $\Phi_{Nst}$ is flat for every prime
+$s\ge s_1$ in the class and every prime $t\equiv as+b\pmod{Ns}$ with $t>Ns$, or this holds for at most
+two primes $s\ge s_1$ of the class.
+\end{corollary}
+
+\begin{proof}
+Take $f(v)=[\,|v|\ge2\,]$. Its energy is a polynomial of degree at most two on the class and
+non-negative, and by \eqref{eq:class} it vanishes exactly when the class is flat. A non-zero
+polynomial of degree at most two has at most two roots.
+\end{proof}
+
+So for fixed $(N,a,b)$ three values of $W_D$ per class decide flatness for all larger $s$, and the
+energies come out as explicit quadratics. Examples ($W_D/12$; fitted on three primes and
+confirmed on three to five more, \src{notes/moments/code/quadratic_fit.py}{quadratic\_fit.py}):
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+$N$ & $u$ & class of $s$ & $W_D/12$\\\midrule
+$15$ & $2$ & $1\bmod15$ & $(23s^2+106s-129)/15$\\
+$15$ & $2$ & $7\bmod15$ & $(8s^2+166s+72)/3$\\
+$15$ & $1$ & $\pm1\bmod15$ & $0$ (Kaplan's flat family)\\
+$105$ & $2$ & $1\bmod105$ & $(39326s^2+829670s-868996)/105$\\
+$105$ & $2$ & $104\bmod105$ & $(39326s^2+752497s+713171)/105$\\
+\bottomrule\end{tabular}
+\end{center}
+For $N=105$ the law was checked for $u=2$, $4$ and $2s+1$ with $s$ up to $3049$.
+
+\paragraph{What this does not give.} Every unit modulo $Ns$ has the shape $as+b$ with
+$0\le a<N$, but $b$ ranges up to $s$. The theorem covers the classes with $|b|$ bounded, a
+proportion of order $1/s$ of all classes, so it does not decide Elder's conjecture, and for three
+primes it does not classify flat $\Phi_{pqr}$. With $b$ growing like $s$ the number of wraps in
+$x-ju$ grows with $s$ and the counts become Dedekind-type sums. In particular the law for
+$N=p$ is not a closed form for $W_D(pq,u)$ in all classes.
+
+\paragraph{Rational shapes (observed, not proved).} The same law holds in the data for classes
+$u\equiv(As+B)/C\pmod{Ns}$ with $A,B,C$ fixed, on the classes of $s$ for which $C\mid As+B$:
+for $N=15$, $u=(s+1)/2$ and $u=(15s+1)/2$ (the class of $1/2$, where the law is even linear), and
+for $N=5$, $u=(2s+1)/3$, each fitted on three primes and confirmed on three more. The proof above
+should carry over, with $b$ replaced by $B/C$ (the hit $i$ becomes $(\eta-e)\,C/B$ modulo $s$), but
+we have not written it. By Thue's lemma every unit modulo $s$ is $B/C$ with $|B|,C\le\sqrt s$, so
+rational shapes reach every class. That does not give a uniform statement, because the threshold
+$s_1$ grows with the height of the shape.
