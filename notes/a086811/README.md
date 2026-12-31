@@ -4,7 +4,7 @@
 
 By [@jorisesch](https://github.com/jorisesch)
 
-*First published 29 December 2026. Paper revised 2026-12-30 16:20:16 UTC.*
+*First published 29 December 2026. Paper revised 2026-12-31 12:45 UTC.*
 
 [Paper (PDF)](a086811.pdf) · [LaTeX](a086811.tex) · [Lean proof](proofs/oeis-a086811-c2.lean) · [Local verdict](checks/verdict.json) · [Remote verdict](checks/remote-verdict.json)
 
@@ -18,6 +18,18 @@ also gives the first counterexample to the upper bound, $e_{5040}>1/2$.
 Möller also proposed the see-saw rule $(-1)^n(e_n-e_{n+1})>0$.
 [Moree and Hommersom](https://arxiv.org/pdf/math/0307352#page=29)
 disproved it in 2003 at $n=34$, where $e_{34}-e_{35}=-18059/4626720$.
+
+## A faster algorithm
+
+The divisor sum ranges over $2^{438}$ sets of odd primes at degree 3076.
+Primes from $\theta=37$ on can meet only in pairs $pq\le 3076$, and no
+coefficient through that degree sees two pairs at once. Their choices
+therefore collapse into one product with pair corrections, leaving a walk
+over $2^{10}$ sets. [Galileo](https://github.com/cascala/galileo) implements
+this as `cyclomean(k)`. It gives the mean at degree 3076 in 0.31 s in floating
+point and exactly in about 27 s, by the Chinese remainder theorem over
+word-size primes. Earlier reported computations stopped at degree 128.
+See Section 6 of the paper.
 
 The [original computational note](https://github.com/jorisesch/math/blob/940958ff4229b0fb49835e140957198d3942bebe/notes/a086811/README.md)
 predates the complete Lean proof.

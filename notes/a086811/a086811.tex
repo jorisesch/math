@@ -25,7 +25,7 @@
 \vspace{13pt}
 \href{https://github.com/jorisesch}{\texttt{@jorisesch}}\par
 \vspace{5pt}
-\texttt{2026-12-30 16:20:16 UTC}
+\texttt{2026-12-31 12:45 UTC}
 \end{center}
 \medskip
 \noindent\begin{minipage}{\linewidth}\small
@@ -43,6 +43,12 @@ bound of zero. We show how a finite calculation gives the limiting
 average and why its sign depends on three terms. A Lean 4 proof verifies the sign.
 Two integer programs agree on all 1,307 digits of the corresponding
 term of OEIS A086811.
+The calculation rests on a new algorithm. Large primes interact at
+most in pairs, so the divisor sum over $2^{438}$ sets of odd primes
+collapses to a walk over $2^{10}$ sets. Implemented in Galileo, it
+gives the mean at degree 3076 in a third of a second in floating
+point and exactly in under half a minute. Earlier reported
+computations stopped at degree 128~\cite{oeis}.
 \end{abstract}
 
 \section{What is being averaged?}
@@ -92,6 +98,18 @@ In 2003, Moree and Hommersom~\cite{mh} disproved the see-saw rule at
 $n=34$. It predicts $e_{34}>e_{35}$, yet $e_{34}-e_{35}=-18059/4626720$.
 Here we disprove the lower bound $e_n\ge0$ at $n=3076$.
 To our knowledge, the upper bound $e_n\le1/2$ remains open.
+
+The individual coefficients in a column are far from small.
+Write $A_+(n)$ and $A_-(n)$ for the largest and smallest values of
+$a_k(n)$ over all $k$. Bachman~\cite{bachman} proved
+\[
+ \log A_+(n)\sim\log\bigl(-A_-(n)\bigr)\sim
+ C_0\,\frac{\sqrt n}{(\log n)^{1/4}}
+\]
+with an explicit constant $C_0>0$, sharpening the order of magnitude
+found by Montgomery and Vaughan~\cite{mv}. Each column thus contains huge
+entries of both signs, and the sign of the mean is decided by
+cancellation among them.
 
 \lead{Which rows do we need?}
 Fix $n\ge2$ and a prime $q>n$. Define two products over primes,
@@ -342,6 +360,47 @@ The proof checks the 264 blocks and their weighted sums. The appendix
 shows how Lean shares factors within each block and multiplies the series.
 
 \newpage
+\section{A faster algorithm: large primes meet only in pairs}\label{sec:fast}
+The split at $\sqrt L$ in Section~5 is generous. Galileo~\cite{galileo} lowers the
+threshold to roughly $\sqrt{L/2}$. Write $\log A(x)$ as a sum of terms
+$\pm\log(1-x^m)$ with $m\le L$. A term involving $m$ is affected only by
+the chosen primes that divide $m$. Let $\theta$ be the least odd prime
+with $\theta(\theta'+\theta'')>L$, where $\theta'<\theta''$ are the next
+two primes. Among primes from $\theta$ on:
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item no product of three of them is at most $L$, so they interact at
+ most in pairs $pq\le L$;
+\item two different pairs have total degree above $L$, so no coefficient
+ through degree $L$ sees two pairs at once.
+\end{itemize}
+Hence the sum over all choices of these primes is a product of one
+factor per prime, as in~\eqref{eq:product}, times one plus a sum of
+pair corrections, computed from series truncated at degree $L/p$
+for each prime $p$ of the pair. Only the odd primes below $\theta$ remain to be
+walked. At $L=3076$ we have $\theta=37$, since $31(37+41)\le3076<37(41+43)$,
+so ten primes remain.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method at $L=3076$ & Odd primes walked & Sets per series\\
+\midrule
+Divisor sum~\eqref{eq:mean}, prime 2 separated & 438 & $2^{438}$\\
+Large primes combined, \eqref{eq:product} (Lean) & 15 & $2^{15}=32{,}768$\\
+Pair corrections (Galileo) & 10 & $2^{10}=1{,}024$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The number of sets grows like $2^{\pi(\sqrt{L/2})}$ rather than
+$2^{\pi(L)}$, and each set costs a polynomial amount of series
+arithmetic. A prime that pairs with no other is multiplied in as soon
+as every prime up to $L/p$ is decided, so its factor is shared by many
+sets. For the exact value Galileo runs the walk modulo about 170 primes
+below $2^{28}$ and recovers the 1,307-digit integer by the Chinese
+remainder theorem. In floating point a single walk suffices. Galileo
+accepts degrees up to 20,000.
+
+\newpage
 \section{Numerical checks and formal verification}
 \lead{The exact value and the earlier degrees.}
 One C++ program computes all degrees up to 3076 in a single pass.
@@ -359,7 +418,9 @@ in the computed sequence. The Lean proof establishes negativity at
 3076 alone.
 
 \lead{Recomputing the mean with Galileo.}
-Galileo 0.7.11~\cite{galileo} returns the mean $\mean_{3076}$ directly.
+Galileo 0.7.11~\cite{galileo} implements the algorithm of Section~\ref{sec:fast} as
+the command \texttt{cyclomean} and returns the mean $\mean_{3076}$ directly.
+This independent method confirms the C++ programs.
 On a 10-core Apple M4 the native executable gave the following median
 wall times over three fresh processes per command.
 \begin{center}
@@ -467,6 +528,12 @@ arXiv:math/0307352 (2003), \href{https://arxiv.org/pdf/math/0307352\#page=29}{p.
 \href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=8}{Conjecture 1 (p.~184)},
 \href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=16}{Theorem 4 (p.~192)} and
 \href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol06/no2/13GaMoHo11-2.pdf\#page=18}{Table 4 (p.~194)}.
+\bibitem{bachman} G. Bachman.
+\href{https://doi.org/10.1090/memo/0510}{\emph{On the coefficients of cyclotomic polynomials}}.
+\newline\emph{Memoirs of the American Mathematical Society} \textbf{106} (1993), no.~510.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan.
+\href{https://doi.org/10.1017/S0017089500006145}{\emph{The order of magnitude of the $m$th coefficients of cyclotomic polynomials}}.
+\newline\emph{Glasgow Mathematical Journal} \textbf{27} (1985), 143--159.
 \bibitem{oeis} OEIS Foundation Inc.
 \emph{The On-Line Encyclopedia of Integer Sequences}.
 \href{https://oeis.org/A086811}{A086811},
