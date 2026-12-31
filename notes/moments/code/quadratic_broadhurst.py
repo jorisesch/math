@@ -1,9 +1,6 @@
 """Compare the flat families of a three-prime sweep (quadratic_sweep.py p B > out.jsonl) with Broadhurst's Types I-III,
 evaluated at the two smallest sample primes q of each family. Usage: quadratic_broadhurst.py A117223_DIR out.jsonl ...
 Type III quotient tests needing more than 3e7 series terms are skipped (reported as T3big)."""
-"""Compare the flat families of a three-prime sweep (quadratic_sweep.py p B) with Broadhurst Types I-III,
-evaluated at the two smallest sample primes q of each family. Type III quotient tests that need more than 3e7
-series terms are skipped (reported as T3big)."""
 import sys, json, math; sys.path.insert(0, sys.argv.pop(1))   # folder with claude_fast.py and claude_check_h2.py (A117223 work)
 from multiprocessing import Pool
 from claude_fast import *
