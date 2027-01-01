@@ -21,8 +21,8 @@ bounds, proofs and open questions}
 \begin{abstract}
 For three odd primes $p<q<r$ the height of $\Phi_{pqr}$ is bounded by the smallest prime
 alone: $A(pqr)\le\frac23p$. This note collects, in one place, what is known and what we have
-proved for four and five primes, with the smallest height (flatness) and the largest height
-from both sides. The proofs are in other notes of this repository, referenced section by
+proved for four and five primes, asking three things for each shape: how small the height can be (flatness), a
+ceiling that always holds, and how close examples come to that ceiling. The proofs are in other notes of this repository, referenced section by
 section; most are in Lean. One result is new here: no bound of the form $A(pqrs)\le f(p)$
 exists. For every fixed $p$ and every large prime $q\equiv\pm2\pmod p$ there are primes $r<s$
 with $c(p)\,q<A(pqrs)$, where $\frac1{25}<c(3)$. So the bound $A(pqrs)\le\frac7{30}p^3q$,
@@ -50,7 +50,7 @@ $M(p,q)=\max_{r,s}A(pqrs)$. ``In Lean'' means a theorem about Mathlib's
 \begin{center}\small
 \begin{tabular}{p{1.1cm}p{3.6cm}p{4.3cm}p{5.2cm}}
 \toprule
-$n$ & smallest height & largest height: upper bound & largest height: lower bound \\
+$n$ & (1) can be as small as & (2) is always at most & (3) can be as large as \\
 \midrule
 $p$ & $1$ & $1$ & $1$ \\
 $pq$ & $1$ & $1$ & $1$ \\
@@ -67,7 +67,15 @@ $pqrst$ & $1$ or $2$: open (Elder: $2$); $2$ proved for families (Lean) &
 \end{tabular}
 \end{center}
 
-\paragraph{The pattern.} For $k$ primes the upper bound involves the $k-2$ smallest primes:
+\paragraph{How to read the table.} For each shape of $n$ there are three questions, one per
+column. (1) \emph{Floor}: how small can $A(n)$ be? Every height is at least $1$, and the question
+is whether $1$ (flat) occurs. (2) \emph{Ceiling}: a proved inequality that holds for \emph{every}
+$n$ of that shape. (3) \emph{Examples}: how close actual polynomials come to the ceiling; these
+show that the ceiling cannot be lowered much. For three primes, for example: every $\Phi_{pqr}$
+has $A\le\frac23p$ (2), and there are $\Phi_{pqr}$ with $A$ close to $\frac23p$ (3), so the ceiling
+is essentially the truth; and some $\Phi_{pqr}$ are flat (1).
+
+\paragraph{The pattern.} For $k$ primes the ceiling involves the $k-2$ smallest primes:
 $1$, $1$, $p$, $p^3q$, $p^7q^3r$ (the product $M_n$ of Bateman, Pomerance and Vaughan).
 Bzd\k{e}ga~\cite{Bz16} showed that no smaller monomial works when every prime grows.
 Theorems~\ref{thm:four} and~\ref{thm:five} show that the last prime in $M_n$ cannot be
@@ -76,24 +84,24 @@ height grows linearly in $p_{k-2}$.
 
 \section{Three primes}
 
-\paragraph{Upper bound.} $3A(pqr)\le2p$ for all primes $p<q<r$: the corrected Sister Beiter
+\paragraph{Ceiling.} $3A(pqr)\le2p$ for all primes $p<q<r$: the corrected Sister Beiter
 conjecture, proved by Zhao and Zhang and by Juran, Moree, Riekert, Schmitz and
 V\"ollmecke~\cite{JMRSV}. Lean: \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds}, standard
 axioms only. Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S4.
 
-\paragraph{Lower bound.} The constant $\frac23$ is sharp as $p\to\infty$ (Gallot and Moree).
+\paragraph{Examples.} The constant $\frac23$ is sharp as $p\to\infty$ (Gallot and Moree).
 $M(p)=2,3,4,7,8,10,12$ for $p=3,5,7,11,13,17,19$; $M(17)=10$ is in Lean
 (\src{lean/Math/NumberTheory/Cyclotomic/M17/Main.lean}{M17\_eq\_ten}, compiled checks).
 Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, App.~A.
 
-\paragraph{Smallest height.} $\Phi_{pqr}$ is flat when $r\equiv\pm1\pmod{pq}$ (Kaplan). Lean:
+\paragraph{Floor.} $\Phi_{pqr}$ is flat when $r\equiv\pm1\pmod{pq}$ (Kaplan). Lean:
 \src{lean/Math/NumberTheory/Cyclotomic/TernaryFlat/KaplanPmOne.lean}{flat\_of\_mod\_one},
 \texttt{flat\_of\_mod\_neg\_one}. Consecutive coefficients differ by at most $1$ (Gallot--Moree), so the
 coefficients form an interval of integers.
 
 \section{Four primes}\label{sec:four}
 
-\subsection{Upper bounds}
+\subsection{Ceiling: $A(pqrs)$ is always at most}
 Every bound below has the form $A(pqrs)\le c\,p^3q$; none involves $r$ or $s$. Each step was a
 new idea; each is in Lean
 (\note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S5, and the standalone
@@ -118,7 +126,7 @@ $\frac23p$ is known; see \note{literature/four-prime-constant.md}{the literature
 method behind $\frac7{30}$ saturates near $0.229$, and no argument that treats one column at a
 time can go below about $0.18$.
 
-\subsection{Lower bounds for the largest height}
+\subsection{Examples: how large $A(pqrs)$ gets}
 \begin{itemize}
 \item $M(3,5)=10$ and $M(3,7)=14$, in Lean (\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean}{M35},
  \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean}{M37}, compiled checks). Since
@@ -131,7 +139,7 @@ time can go below about $0.18$.
 \item \textbf{New (Theorem~\ref{thm:four}):} for every fixed $p$, the largest height grows linearly in $q$.
 \end{itemize}
 
-\subsection{Smallest height}
+\subsection{Floor: how small $A(pqrs)$ can be}
 Kaplan~\cite{K10}: $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime $s\equiv-1\pmod{465}$
 (the smallest is $s=929$). So the smallest height is $1$. Elder conjectures that flat $\Phi_{pqrs}$
 need $q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$; parts are proved in Lean
@@ -142,18 +150,18 @@ a family with height exactly $2$ away from $s\equiv\pm1\pmod{pqr}$
 
 \section{Five primes}\label{sec:five}
 
-\subsection{Upper bound}
+\subsection{Ceiling: $A(pqrst)$ is always at most}
 $135\,A(pqrst)\le7p^7q^3r$, in Lean (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{quinary\_bound},
 compiled checks through $\frac7{30}$). It comes from the halving step with the mass bound
 $9\,S(\Phi_{pqr})\le4p^2qr$ (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass},
 standard axioms). For six primes the same chain gives $18225\,A\le49p^{15}q^7r^3s$
 (\texttt{senary\_bound}). Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S6.
 
-\subsection{Lower bounds for the largest height}
+\subsection{Examples: how large $A(pqrst)$ gets}
 Bzd\k{e}ga~\cite{Bz16}: $2.46\cdot10^{-5}\,p^7q^3r<A(pqrst)$ for primes that grow fast enough.
 \textbf{New (Theorem~\ref{thm:five}):} for fixed $p<q$ the largest height grows linearly in $r$.
 
-\subsection{Smallest height: Elder's conjecture}
+\subsection{Floor: how small $A(pqrst)$ can be (Elder's conjecture)}
 No flat $\Phi_{pqrst}$ is known; Elder conjectures there is none, i.e.\ that the smallest
 height is $2$. This is open. Proved in Lean, all with every prime free unless stated:
 \begin{itemize}
