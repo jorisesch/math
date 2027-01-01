@@ -11,25 +11,24 @@
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \emergencystretch=3em
-\title{Heights of cyclotomic polynomials with three, four and five prime factors:\\
-bounds, proofs and open questions}
+\title{Cyclotomic polynomials $\Phi_n$ with $n$ a product of $k$ odd primes:\\
+heights, flatness and related properties}
 \author{Joris Esch}
 \date{1 January 2027}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For three odd primes $p<q<r$ the height of $\Phi_{pqr}$ is bounded by the smallest prime
-alone: $A(pqr)\le\frac23p$. This note collects, in one place, what is known and what we have
-proved for four and five primes, with a lower bound (the smallest height, i.e.\ flatness) and an upper bound for each
-shape. The proofs are in other notes of this repository, referenced section by
-section; most are in Lean. One result is new here: no bound of the form $A(pqrs)\le f(p)$
-exists. For every fixed $p$ and every large prime $q\equiv\pm2\pmod p$ there are primes $r<s$
-with $c(p)\,q<A(pqrs)$, where $\frac1{25}<c(3)$. So the bound $A(pqrs)\le\frac7{30}p^3q$,
-proved in Lean, has the right dependence on $q$. Likewise, for fixed $p<q$ the height of
-$\Phi_{pqrst}$ grows linearly in $r$, so $A(pqrst)\le\frac7{135}p^7q^3r$ cannot drop $r$.
-These two results adapt Bzd\k{e}ga's unit-circle construction~\cite{Bz16} to a fixed smallest
-prime and are proved on paper, not in Lean.
+Let $n$ be a product of $k$ distinct odd primes. For each $k$ from $1$ to $8$ this note collects
+what is known about $\Phi_n$: an upper bound for the height $A(n)$, how sharp it is, the smallest
+height that occurs (is $\Phi_n$ ever flat?), and the mass and spread of the coefficients, with
+the Lean status of each statement. The proofs are in other notes of this repository, referenced
+section by section. Two results are new here. For $k=3$ the height is bounded by the smallest
+prime alone, $A(pqr)\le\frac23p$; for $k=4$ no bound $A(pqrs)\le f(p)$ exists: for every fixed $p$
+and every large prime $q\equiv\pm2\pmod p$ there are primes $r<s$ with $c(p)\,q<A(pqrs)$, where
+$\frac1{25}<c(3)$. So the Lean bound $A(pqrs)\le\frac7{30}p^3q$ has the right dependence on $q$.
+Likewise, for $k=5$ and fixed $p<q$ the height grows linearly in $r$. These two results adapt
+Bzd\k{e}ga's unit-circle construction~\cite{Bz16} and are proved on paper, not in Lean.
 \end{abstract}
 
 \section*{Use of AI systems}
@@ -41,30 +40,35 @@ parts of the five-prime work) were found with an OpenAI model; the notes cited g
 
 \section{Notation and the table}
 
-$p<q<r<s<t$ are odd primes. $\Phi_n(x)=\sum_k a_n(k)x^k$, the \emph{height} is
-$A(n)=\max_k|a_n(k)|$, and $\Phi_n$ is \emph{flat} if $A(n)=1$. $\Psi_n=(x^n-1)/\Phi_n$ is the
-inverse cyclotomic polynomial, $\psi_n(k)$ its coefficients. $M(p)=\max_{q,r}A(pqr)$ and
-$M(p,q)=\max_{r,s}A(pqrs)$. ``In Lean'' means a theorem about Mathlib's
-\texttt{cyclotomic}; ``with compiled checks'' means it also uses \texttt{native\_decide}.
+$p<q<r<s<t<u$ are odd primes and $n$ is their product, or more generally $n=p_1\cdots p_k$.
+$\Phi_n(x)=\sum_j a_n(j)x^j$; the \emph{height} is $A(n)=\max_j|a_n(j)|$, and $\Phi_n$ is
+\emph{flat} if $A(n)=1$. $\Psi_n=(x^n-1)/\Phi_n$ is the inverse cyclotomic polynomial, $\psi_n(j)$
+its coefficients; $S(f)$ is the sum of the absolute values of the coefficients (the mass).
+$M(p)=\max_{q,r}A(pqr)$ and $M(p,q)=\max_{r,s}A(pqrs)$. ``In Lean'' means a theorem about
+Mathlib's \texttt{cyclotomic}; results for $k\ge4$ with $\frac7{30}$ in their chain also use
+compiled checks (\texttt{native\_decide}).
 
 \begin{center}\small
-\begin{tabular}{p{1.2cm}p{5.6cm}p{7.4cm}}
+\begin{tabular}{p{0.5cm}p{6.6cm}p{7.2cm}}
 \toprule
-$n$ & lower bound $L$ & upper bound $U$ \\
+$k$ & lower bound $L$ & upper bound $U$ \\
 \midrule
-$p$ & $1$ & $1$ \\
-$pq$ & $1$ & $1$ \\
-$pqr$ & $1$ (flat for $r\equiv\pm1\pmod{pq}$; Lean) &
- $\frac23p$ (Lean); sharp as $p\to\infty$ \\
-$pqrs$ & $1$ (flat for $3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$) &
+$1$ & $1$ & $1$ \\
+$2$ & $1$ & $1$ \\
+$3$ & $1$ (flat for $r\equiv\pm1\pmod{pq}$; Lean) & $\frac23p$ (Lean); sharp as $p\to\infty$ \\
+$4$ & $1$ (flat for $3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$) &
  $\frac7{30}p^3q$ (Lean); no bound in $p$ alone (Thm.~\ref{thm:four}) \\
-$pqrst$ & $1$ or $2$: open; Elder conjectures $2$ &
+$5$ & $1$ or $2$: open; Elder conjectures $2$ &
  $\frac7{135}p^7q^3r$ (Lean); no bound in $p,q$ alone (Thm.~\ref{thm:five}) \\
+$6$ & $1$ or $2$: open; no flat example known &
+ $\frac{49}{18225}p^{15}q^7r^3s$ (Lean) \\
+$7$ & $1$ or $2$: open; no flat example known & $p^{31}q^{15}r^7s^3t$ (Bateman--Pomerance--Vaughan) \\
+$8$ & $1$ or $2$: open; no flat example known & $p^{63}q^{31}r^{15}s^7t^3u$ (Bateman--Pomerance--Vaughan) \\
 \bottomrule
 \end{tabular}
 \end{center}
-$L$ is the smallest height that occurs, $U$ a bound that holds for every $n$ of that shape.
-How close examples come to $U$ is in the sections below.
+$L$ is the smallest height that occurs, $U$ a bound that holds for every $n$ with $k$ prime
+factors. How close examples come to $U$, and the other properties, are in the section for each $k$.
 
 \paragraph{Specific small primes.} For $p=3$ and $p=5$ more is known:
 \begin{center}\small
@@ -88,7 +92,14 @@ Theorems~\ref{thm:four} and~\ref{thm:five} show that the last prime in $M_n$ can
 dropped even when the smaller primes stay fixed: for fixed $p_1,\dots,p_{k-3}$ the largest
 height grows linearly in $p_{k-2}$.
 
-\section{Three primes}
+\section{One and two primes ($k=1,2$)}
+$\Phi_p=1+x+\dots+x^{p-1}$, so $A=1$, $S(\Phi_p)=p$, $S(\Psi_p)=2$. For two primes the
+coefficients of $\Phi_{pq}$ are $0$ and $\pm1$ and alternate in sign (Migotti; Lam--Leung), so
+$A(pq)=1$ and the spread is $2$. With $ap+bq=pq+1$, $0<a<q$, $0<b<p$: $S(\Phi_{pq})=2ab-1\le\frac12pq$
+(Carlitz; Lean: \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{lam\_leung\_count}) and
+$S(\Psi_{pq})=2p$, since $\Psi_{pq}=(1+\dots+x^{p-1})(x^q-1)$.
+
+\section{Three primes ($k=3$)}
 
 \paragraph{Upper bound.} $3A(pqr)\le2p$ for all primes $p<q<r$: the corrected Sister Beiter
 conjecture, proved by Zhao and Zhang and by Juran, Moree, Riekert, Schmitz and
@@ -105,7 +116,14 @@ Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, App
 \texttt{flat\_of\_mod\_neg\_one}. Consecutive coefficients differ by at most $1$ (Gallot--Moree), so the
 coefficients form an interval of integers.
 
-\section{Four primes}\label{sec:four}
+\paragraph{Mass and spread.} $9\,S(\Phi_{pqr})\le4p^2qr$ (Bzd\k{e}ga with $\frac23p$; Lean:
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass}); data suggest
+about $0.15\,p^2qr$ for $p=3$. $S(\Psi_{pqr})\le p^2q$. The spread (largest minus smallest
+coefficient) is at most $p$ (Bachman; Lean:
+\src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{ternary\_diameter}), with
+equality for $\Phi_{105}$.
+
+\section{Four primes ($k=4$)}\label{sec:four}
 
 \subsection{Upper bound}
 Every bound below has the form $A(pqrs)\le c\,p^3q$; none involves $r$ or $s$. Each step was a
@@ -154,14 +172,18 @@ a family with height exactly $2$ away from $s\equiv\pm1\pmod{pqr}$
 (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/HeightTwo.lean}{height\_eq\_two}; see
 \note{coordinated-proof/README.md}{the coordinated-proof notes}).
 
-\section{Five primes}\label{sec:five}
+\subsection{Mass and spread}
+$S(\Phi_{pqrs})\le\frac7{30}p^4q^2rs$ (from the height), $S(\Psi_{pqrs})\le\frac49p^4q^2r$ (Lean:
+\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{psi\_four}, since
+$\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$). Spread at most $2A\le\frac7{15}p^3q$; nothing better is known.
+
+\section{Five primes ($k=5$)}\label{sec:five}
 
 \subsection{Upper bound}
 $135\,A(pqrst)\le7p^7q^3r$, in Lean (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{quinary\_bound},
 compiled checks through $\frac7{30}$). It comes from the halving step with the mass bound
 $9\,S(\Phi_{pqr})\le4p^2qr$ (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass},
-standard axioms). For six primes the same chain gives $18225\,A\le49p^{15}q^7r^3s$
-(\texttt{senary\_bound}). Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S6.
+standard axioms). Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S6.
 
 \subsection{How sharp the upper bound is}
 Bzd\k{e}ga~\cite{Bz16}: $2.46\cdot10^{-5}\,p^7q^3r<A(pqrst)$ for primes that grow fast enough.
@@ -194,6 +216,41 @@ height is $2$. This is open. Proved in Lean, all with every prime free unless st
 A complete computer scan finds no flat $\Phi_{pqrst}$ with $pqrst\le10^{10}$ (data). The README
 lists further classes. The hard core that remains: $\Phi_{pqr}$ flat and $s$, $t$ in general
 residue classes.
+
+\section{Six to eight primes ($k=6,7,8$)}\label{sec:many}
+
+\paragraph{Upper bound.} For $n=pqrstu$: $18225\,A(n)\le49p^{15}q^7r^3s$, in Lean
+(\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{senary\_bound}), by one more halving
+step. For every $k$, Bateman, Pomerance and Vaughan proved $A(n)\le M_k$ with
+$M_k=\prod_{i=1}^{k-2}p_i^{2^{k-1-i}-1}$, so $M_7=p^{31}q^{15}r^7s^3t$ and
+$M_8=p^{63}q^{31}r^{15}s^7t^3u$ (not in Lean); for the limit constant $B_k=\limsup_{p_1\to\infty}A(n)/M_k$ Bzd\k{e}ga (2017)
+proved $B_k\le(C+\varepsilon_k)^{2^k}$ with $C<0.86$. The halving chain would also lower the
+constant for all $n$; we have not carried it out or formalized it for $7\le k$.
+
+\paragraph{How sharp.} Bzd\k{e}ga~\cite{Bz16}: $c_k\,M_k<A(n)$ for primes that grow fast enough,
+with $c_6\approx5.05\cdot10^{-10}$. By the remark after Theorem~\ref{thm:five} the height is not
+bounded in terms of the $k-3$ smallest primes.
+
+\paragraph{Lower bound.} No flat $\Phi_n$ with six or more odd prime factors is known. An exact
+search over all products of $k$ distinct primes from a small range found none (data,
+\texttt{galileo/cyclotomic/many-primes}):
+\begin{center}\small
+\begin{tabular}{lrrl}
+\toprule
+$k$ & primes used & products checked & flat \\
+\midrule
+$6$ & $3\le p\le300$ & $55{,}525{,}372$ & none \\
+$7$ & $3\le p\le200$ & $45{,}379{,}620$ & none \\
+$8$ & $3\le p\le150$ & $18{,}156{,}204$ & none \\
+\bottomrule
+\end{tabular}
+\end{center}
+Most products are settled at once by the fact used for five primes: the coefficients below the
+largest prime $P$ are $-\psi_{n/P}$, so a coefficient $\pm2$ of $\Psi_{n/P}$ below $P$ already
+rules out flatness; the rest were expanded in full. Elder's monotonicity conjecture
+($1<A(n)\Rightarrow1<A(n\ell)$) together with his five-prime conjecture would give $2$ as the
+smallest height for every $k\ge5$.
+
 
 \section{The unit-circle tools}\label{sec:tools}
 
@@ -332,7 +389,7 @@ Theorems~\ref{thm:four} and~\ref{thm:five} are proved on paper from Bzd\k{e}ga's
 they are not in Lean, since those lemmas are real analysis on $F_n$ near its zeros. Bzd\k{e}ga's
 own Theorem~1 needs every prime, including the smallest, to be large. We found no published
 statement with a fixed smallest prime, but the adaptation is short, and we claim no more than
-that. Numerical check (\src{notes/height-bounds/check_steps.py}{check\_steps.py}):
+that. Numerical check (\src{notes/cyclotomic-k-primes/check_steps.py}{check\_steps.py}):
 $L_{3q}/q\approx1.118$ for $q=101,107,1013$ against the proved $0.827$; for $q=101$ and primes
 $r$ in $[20000,22000]$, $0.213\le\max_rL_{3qr}/(3rL_{3q})$ against the proved $0.184$.
 

@@ -78,7 +78,7 @@ The lower result in Lean still requires a bound on cancellation.
 
 ## Further results and notes
 
-**Overview of heights for three, four and five primes:** [height-bounds (PDF)](notes/height-bounds/height-bounds.pdf) collects the best known upper and lower bounds and the smallest heights, links the notes with the proofs, and proves that no bound A(pqrs) ≤ f(p) exists (paper proof, not in Lean).
+**Cyclotomic polynomials by number of prime factors:** [cyclotomic-k-primes (PDF)](notes/cyclotomic-k-primes/cyclotomic-k-primes.pdf) collects, for k = 1 to 8 odd primes, the upper bound for the height, how sharp it is, the smallest height (flatness), mass and spread, with Lean status and links to the notes with the proofs; it also proves that no bound A(pqrs) ≤ f(p) exists (paper proof, not in Lean).
 
 <details>
 <summary><strong>Full index of results, Lean declarations and papers</strong></summary>
