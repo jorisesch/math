@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1in,bottom=1.02in,left=1.08in,right=1.08in,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,newpxtext,newpxmath,microtype,xcolor,graphicx,booktabs}
+\definecolor{navy}{HTML}{164B62}
+\usepackage[unicode,colorlinks,allcolors=navy,bookmarksnumbered]{hyperref}
+\usepackage{orcidlink}
+\providecommand{\orcidlinkc}[1]{\orcidlink{#1}}
+\hypersetup{pdftitle={A proof of the Kauers-Koutschan recurrence for A189281},pdfauthor={Joris Esch},pdfsubject={Preprint on permutations in which entries two places apart never differ by two}}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\F}[1]{\langle #1\rangle}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\od}{\mathrm{od}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{\textup{A#1}}}
+\setcounter{secnumdepth}{2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A proof of the Kauers--Koutschan\\[3pt] recurrence for A189281\par}
+\vspace{8pt}
+{\large Joris Esch\quad{\small\orcidlinkc{0009-0000-3627-4597}}\par}
+\vspace{5pt}
+{\color{navy}Preprint \quad $\cdot$ \quad 1 January 2027}
+\end{center}
+
+\section{Summary}\label{sec:summary}
+Let $a(n)$ be the number of permutations $\pi$ of $\{1,\dots,n\}$ with
+\[
+ \pi(i+2)-\pi(i)\neq2\qquad(1\le i\le n-2).
+\]
+This is the sequence \oeis{189281}, which starts
+\[
+ 1,\ 1,\ 2,\ 5,\ 18,\ 75,\ 410,\ 2729,\ 20906,\ 181499,\ 1763490,\ \dots
+ \qquad(0\le n).
+\]
+Kauers and Koutschan \cite[Conjecture~10]{KK} guessed from a short list of
+terms that $a(n)$ satisfies a linear recurrence of order $8$ whose
+coefficients are polynomials in $n$ of degree at most $11$. Zeilberger found
+an equivalent recurrence of order $13$ and degree $3$, whose leading
+coefficient is $1$. Spahn and Zeilberger \cite[Challenge~1]{SZ} asked for a
+rigorous proof. We give one.
+
+\begin{theorem}\label{th:main}
+The order-$8$ recurrence \eqref{eq:eight} and the order-$13$ recurrence
+\eqref{eq:thirteen} hold for every integer $0\le n$.
+\end{theorem}
+
+The proof is computer assisted. It uses $19$ polynomial identities that are
+too long to print. They are supplied as data files, and a short program
+checks them in exact arithmetic in about five seconds.
+
+\lead{Earlier work.}
+The OEIS page also lists a compact form of the order-$13$ recurrence, due to
+van Hoeij. Matsuo found the bijection of Section~\ref{sec:bijection}, which leads
+to a polynomial-time algorithm, and checked the conjecture through $n=300$
+(see \cite{SZ,OEIS}). Padhi \cite[Section~5]{Padhi} gave a proof that the
+counts for every pair of distances, and so $a(n)$, satisfy \emph{some} linear
+recurrence with polynomial coefficients. That argument does not produce the
+recurrence. Section~6 of the same paper reduces the question for $a(n)$ to
+the diagonal of a rational function and stops before the final elimination.
+Our Sections~\ref{sec:bijection} and~\ref{sec:inclusion} follow the same
+first steps, in a form that suits what comes after.
+
+\lead{Plan of the proof.}
+Section~\ref{sec:bijection} turns the condition into one on neighbouring
+entries. Section~\ref{sec:inclusion} uses inclusion and exclusion to write
+$a(n)$ as the value of an explicit polynomial under the linear map
+$x^iy^j\mapsto i!\,j!$. The polynomial comes from powers of one $2\times2$
+matrix. Section~\ref{sec:zero} collects polynomials whose value is zero,
+mainly by integration by parts. Section~\ref{sec:nine} uses them to show that
+nine numbers for even $n$, and nine for odd $n$, determine their own
+successors. Section~\ref{sec:finish} then proves both recurrences by linear
+algebra over the field $\mathbb Q(m)$.
+
+\lead{What the computer checks.}
+Sections~\ref{sec:bijection} and~\ref{sec:inclusion} are proved by hand. The
+program \texttt{verify.py} in \cite{code} checks the identities of
+Sections~\ref{sec:zero} to~\ref{sec:finish}. Every identity is between
+polynomials or rational functions with rational coefficients, and no step
+uses floating point or modular arithmetic. Appendix~\ref{app:program} lists
+the seven steps. The proof has not been formalized in Lean and has not been
+refereed.
+
+\clearpage
+\section{The two recurrences}\label{sec:recurrences}
+The recurrence of Kauers and Koutschan is
+\begin{equation}\label{eq:eight}
+ \sum_{i=0}^{8}p_i(n)\,a(n+i)=0,
+\end{equation}
+with the following coefficients.
+\begin{center}\small
+\begin{tabular}{@{}l@{\quad}p{0.86\linewidth}@{}}
+\toprule
+$p_{0}(n)$ & $16n^{11}+\allowbreak 640n^{10}+\allowbreak 10332n^{9}+\allowbreak 84992n^{8}+\allowbreak 364242n^{7}+\allowbreak 680983n^{6}-\allowbreak 111530n^{5}-\allowbreak 1855253n^{4}-\allowbreak 824875n^{3}+\allowbreak 1387742n^{2}+\allowbreak 262711n$\\[2pt]
+$p_{1}(n)$ & $16n^{11}+\allowbreak 720n^{10}+\allowbreak 13756n^{9}+\allowbreak 144684n^{8}+\allowbreak 903534n^{7}+\allowbreak 3326393n^{6}+\allowbreak 6459004n^{5}+\allowbreak 3536494n^{4}-\allowbreak 7414683n^{3}-\allowbreak 9705192n^{2}-\allowbreak 1050844n$\\[2pt]
+$p_{2}(n)$ & $-\allowbreak 16n^{11}-\allowbreak 720n^{10}-\allowbreak 13660n^{9}-\allowbreak 142300n^{8}-\allowbreak 890050n^{7}-\allowbreak 3442049n^{6}-\allowbreak 8216995n^{5}-\allowbreak 12034116n^{4}-\allowbreak 11544227n^{3}-\allowbreak 8507169n^{2}-\allowbreak 2212342n+\allowbreak 3492344$\\[2pt]
+$p_{3}(n)$ & $-\allowbreak 16n^{11}-\allowbreak 784n^{10}-\allowbreak 16828n^{9}-\allowbreak 207980n^{8}-\allowbreak 1631510n^{7}-\allowbreak 8398637n^{6}-\allowbreak 28077270n^{5}-\allowbreak 57059306n^{4}-\allowbreak 57004661n^{3}+\allowbreak 825228n^{2}+\allowbreak 45323852n+\allowbreak 19817984$\\[2pt]
+$p_{4}(n)$ & $-\allowbreak 48n^{10}-\allowbreak 2176n^{9}-\allowbreak 41332n^{8}-\allowbreak 427656n^{7}-\allowbreak 2629562n^{6}-\allowbreak 9855085n^{5}-\allowbreak 22162455n^{4}-\allowbreak 27689586n^{3}-\allowbreak 13772613n^{2}+\allowbreak 6680237n+\allowbreak 9586160$\\[2pt]
+$p_{5}(n)$ & $-\allowbreak 64n^{10}-\allowbreak 3008n^{9}-\allowbreak 60400n^{8}-\allowbreak 674256n^{7}-\allowbreak 4549208n^{6}-\allowbreak 18784740n^{5}-\allowbreak 45161616n^{4}-\allowbreak 52385912n^{3}-\allowbreak 2924668n^{2}+\allowbreak 44710768n+\allowbreak 22192864$\\[2pt]
+$p_{6}(n)$ & $-\allowbreak 64n^{8}-\allowbreak 1792n^{7}-\allowbreak 19856n^{6}-\allowbreak 122032n^{5}-\allowbreak 517688n^{4}-\allowbreak 1594200n^{3}-\allowbreak 2937392n^{2}-\allowbreak 2032472n+\allowbreak 557152$\\[2pt]
+$p_{7}(n)$ & $-\allowbreak 64n^{9}-\allowbreak 2624n^{8}-\allowbreak 44528n^{7}-\allowbreak 402736n^{6}-\allowbreak 2073752n^{5}-\allowbreak 5938996n^{4}-\allowbreak 8059160n^{3}-\allowbreak 1191064n^{2}+\allowbreak 7105324n+\allowbreak 3786960$\\[2pt]
+$p_{8}(n)$ & $64n^{8}+\allowbreak 2176n^{7}+\allowbreak 29616n^{6}+\allowbreak 203584n^{5}+\allowbreak 728648n^{4}+\allowbreak 1213772n^{3}+\allowbreak 414196n^{2}-\allowbreak 943004n-\allowbreak 598208$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recurrence of Zeilberger, multiplied by $16$ to clear fractions, is
+\begin{equation}\label{eq:thirteen}
+ \sum_{i=0}^{13}q_i(n)\,a(n+i)=0 .
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}l@{\quad}l@{\qquad\qquad}l@{\quad}l@{}}
+\toprule
+$q_{0}(n)$ & $4n^{3}-8n^{2}+4n$ & $q_{7}(n)$ & $-12n^{3}-303n^{2}-2576n-7288$\\
+$q_{1}(n)$ & $11n^{3}+38n^{2}-16n$ & $q_{8}(n)$ & $-4n^{3}-148n^{2}-1668n-5808$\\
+$q_{2}(n)$ & $3n^{3}+58n^{2}+139n+24$ & $q_{9}(n)$ & $-44n^{2}-848n-3972$\\
+$q_{3}(n)$ & $-10n^{3}-79n^{2}-204n-84$ & $q_{10}(n)$ & $-16n^{2}-372n-2080$\\
+$q_{4}(n)$ & $2n^{3}+20n^{2}-2n-120$ & $q_{11}(n)$ & $-32n-284$\\
+$q_{5}(n)$ & $11n^{3}+196n^{2}+1228n+2412$ & $q_{12}(n)$ & $-16n-160$\\
+$q_{6}(n)$ & $-5n^{3}-98n^{2}-533n-656$ & $q_{13}(n)$ & $16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Since $q_{13}=16$ is never zero, \eqref{eq:thirteen} determines every term
+from $a(0),\dots,a(12)$.
+
+\clearpage
+\section{Reduction to neighbouring entries}\label{sec:bijection}
+Let $2\le n$ and put $h=\lceil n/2\rceil$. List the numbers from $1$ to $n$ in
+the order
+\[
+ 1,3,5,\dots,\ 2,4,6,\dots,
+\]
+with the $h$ odd numbers first. Use this order to rename both the positions
+and the values of $\pi$. This is Matsuo's bijection. The result is a
+permutation $\sigma$ of $\{1,\dots,n\}$.
+
+Adding $2$ to a position becomes adding $1$, with one exception: the step
+from $h$ to $h+1$ goes from the last odd number to the first even number, and
+does not come from adding $2$. The same holds for values. We call $j$ a
+\emph{succession} of $\sigma$ if $\sigma(j+1)=\sigma(j)+1$. Hence $a(n)$ is
+the number of $\sigma$ such that every succession $j$ has $j=h$ or
+$\sigma(j)=h$.
+
+\begin{lemma}\label{lem:split}
+For $2\le n$ we have $a(n)=W+X_1+X_2$, where
+\begin{itemize}
+\item[] $W$ counts the permutations of $\{1,\dots,n\}$ whose only possible
+succession is $h$;
+\item[] $X_1$ counts the permutations $\tau$ of $\{1,\dots,n-1\}$ whose only
+possible succession is $h-1$ and which have the value $h$ in one of the
+positions $1,\dots,h-1$;
+\item[] $X_2$ counts the permutations $\tau$ of $\{1,\dots,n-1\}$ whose only
+possible succession is $h$ and which have the value $h$ in one of the
+positions $h+1,\dots,n-1$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $\sigma$ be one of the permutations counted by $a(n)$. If it has no
+succession $j\neq h$, it is counted by $W$. Otherwise it has exactly one such
+$j$, because $\sigma(j)=h$ determines $j$. The values $h$ and $h+1$ then
+stand in the positions $j$ and $j+1$. Delete the value $h+1$ and lower every
+larger value by $1$. This gives a permutation $\tau$ of $\{1,\dots,n-1\}$
+with $\tau(j)=h$.
+
+Every other succession of $\sigma$ stays a succession of $\tau$, and no new
+one appears. Indeed $\tau(j+1)=h+1$ means that $\sigma(j+2)=h+2$, so that
+$j+1$ was a succession of $\sigma$. Since its value $h+1$ is not $h$, this is
+allowed only when $j+1=h$. So the only possible succession of $\tau$ is the
+image of $h$. It is $h-1$ if $j<h$, and $h$ if $h<j$. These are the two cases
+$X_1$ and $X_2$. In both cases we can insert the value $h+1$ again, so the
+map is a bijection.
+\end{proof}
+
+\section{Inclusion and exclusion}\label{sec:inclusion}
+\subsection{Coloured words}
+Fix $0\le c\le N$. We count the permutations of $\{1,\dots,N\}$ whose only
+possible succession is $c$. Choose a set of values $v$ and force $v+1$ to
+stand directly after $v$, at a position other than $c$. The forced pairs
+join the values into intervals. Each interval lies completely in the first
+$c$ positions or completely in the last $N-c$ positions. Give its values the
+colour $1$ in the first case and $2$ in the second.
+
+Suppose that there are $k_1$ intervals of colour $1$, with $c$ values
+altogether, and $k_2$ intervals of colour $2$. The intervals of each colour
+can be placed in any order, so there are $k_1!\,k_2!$ permutations. The number
+of forced pairs is $N-k_1-k_2$. By inclusion and exclusion the count is
+\begin{equation}\label{eq:words}
+ \sum(-1)^{N-k_1-k_2}\,k_1!\,k_2!,
+\end{equation}
+where the sum is over all words of length $N$ in the letters $1,2$ with
+exactly $c$ letters $1$, and over all ways to cut each word into intervals of
+one colour. Write $\F{\cdot}$ for the linear map on $\mathbb Q[x,y]$ with
+\[
+ \F{x^iy^j}=i!\,j! .
+\]
+Then an interval of colour $1$ has weight $x$, one of colour $2$ has weight
+$y$, and each forced pair has weight $-1$.
+
+\subsection{The term $W$}
+Here $N=n$ and $c=h$. There are $\binom{h-1}{k_1-1}$ ways to cut the $h$
+letters $1$ into $k_1$ intervals, $\binom{n-h-1}{k_2-1}$ ways for the letters
+$2$, and $\binom{k_1+k_2}{k_1}$ ways to merge the two lists. The last factor
+turns $k_1!\,k_2!$ into $(k_1+k_2)!$. With $\F{z^i}=i!$ in one variable,
+\[
+ W=\F{z(z-1)^{h-1}\cdot z(z-1)^{n-h-1}}=\F{z^2(z-1)^{n-2}} .
+\]
+The numbers $d_e=\F{(z-1)^e}$ are the derangement numbers, with $d_0=1$,
+$d_1=0$ and $d_{e+1}=e(d_e+d_{e-1})$. Since $z^2=(z-1)^2+2(z-1)+1$,
+\begin{equation}\label{eq:W}
+ W=d_n+2d_{n-1}+d_{n-2}.
+\end{equation}
+
+\subsection{The terms $X_1$ and $X_2$}
+Now $N=n-1$, and the colour of the letter $h$ is prescribed: it is $1$ for
+$X_1$ and $2$ for $X_2$. Start at this letter and read the word outward, to
+the left and to the right. At each step there are two possibilities for a
+letter of the same colour: it joins the current interval, with weight $-1$,
+or it starts a new interval. A letter of the other colour always starts a new
+interval. Let $t$ mark the letters of colour $1$. Let $u_1^{(k)}$ and
+$u_2^{(k)}$ be the total weight of all ways to take $k$ steps in one
+direction, starting from a letter of colour $1$ or $2$. Then
+\begin{equation}\label{eq:M}
+ u^{(0)}=\binom11,\qquad u^{(k+1)}=Mu^{(k)},\qquad
+ M=\begin{pmatrix}t(x-1)&y\\ tx&y-1\end{pmatrix}.
+\end{equation}
+There are $h-1$ letters to the left of the letter $h$ and $n-1-h$ to the
+right. The letter $h$ itself contributes $x$ or $y$. In $X_1$ there are
+$c=h-1$ letters of colour $1$, one of which is the starting letter. In $X_2$
+there are $c=h$ of them. Writing $[t^j]$ for the coefficient of $t^j$, we get
+\begin{equation}\label{eq:X}
+ X_1=\F{[t^{h-2}]\,x\,u_1^{(h-1)}u_1^{(n-1-h)}},\qquad
+ X_2=\F{[t^{h}]\,y\,u_2^{(h-1)}u_2^{(n-1-h)}} .
+\end{equation}
+
+\lead{A symmetry.}
+Let $J$ be the matrix that swaps the two coordinates. A direct computation
+gives $J\,M(1/t;y,x)\,J=t^{-1}M(t;x,y)$. Since $Ju^{(0)}=u^{(0)}$, induction
+on $k$ gives
+\begin{equation}\label{eq:symmetry}
+ u_1^{(k)}(1/t;y,x)=t^{-k}\,u_2^{(k)}(t;x,y).
+\end{equation}
+The map $\F{\cdot}$ does not change when $x$ and $y$ are swapped. So in $X_2$
+we can replace $y\,u_2u_2$ by $x\,u_1u_1$, if we also replace the exponent $h$
+by $(n-2)-h$.
+
+\begin{proposition}\label{prop:formula}
+Let $2\le m$. Then
+\begin{align}
+ a(2m)&=d_{2m}+2d_{2m-1}+d_{2m-2}
+   +2\,\F{[t^{m-2}]\;x\,\big(u_1^{(m-1)}\big)^2},\label{eq:even}\\
+ a(2m-1)&=d_{2m-1}+2d_{2m-2}+d_{2m-3}
+   +\F{[t^{m-2}]\;x(1+t)\,u_1^{(m-1)}u_1^{(m-2)}}.\label{eq:odd}
+\end{align}
+\end{proposition}
+\begin{proof}
+For $n=2m$ we have $h=m$ and $n-1-h=m-1$. The exponent in $X_2$ becomes
+$(2m-2)-m=m-2$, so $X_1=X_2$. For $n=2m-1$ we have $h=m$ and $n-1-h=m-2$. The
+exponent in $X_2$ becomes $m-3$, and $[t^{m-3}]P=[t^{m-2}]\,tP$. The rest is
+Lemma~\ref{lem:split} with \eqref{eq:W} and \eqref{eq:X}.
+\end{proof}
+
+\noindent
+For example, $m=2$ gives
+$a(4)=9+2\cdot2+1+2\F{x(y^2)}=14+2\cdot2=18$, since
+$[t^0](u_1^{(1)})^2=y^2$.
+
+\section{Polynomials with value zero}\label{sec:zero}
+Fix $2\le m$. For a Laurent polynomial $P$ in $t$ with coefficients in
+$\mathbb Q[x,y]$ put
+\[
+ \Lambda(P)=\F{[t^{m-2}]P}.
+\]
+We treat two cases, called even and odd. In the even case let $k=m-1$, and in
+the odd case let $k=m-2$. Write $u=u^{(k)}$. All polynomials below have the
+form
+\[
+ P=t^Tx^\alpha y^\beta w,\qquad w\in\{u_1^2,\ u_1u_2,\ u_2^2\},
+\]
+where $T$ is an integer and $0\le\alpha,\beta$.
+
+\begin{lemma}\label{lem:zero}
+Let $\bar w$ be $w$ with $u_1$ and $u_2$ swapped, and let $C=-2$ in the even
+case and $C=0$ in the odd case. Then
+\begin{align}
+ \Lambda\big(\partial_tP-(m-1)\,t^{-1}P\big)&=0,\label{eq:zt}\\
+ \Lambda\big(\partial_xP-P\big)&=0\qquad(1\le\alpha),\label{eq:zx}\\
+ \Lambda\big(\partial_yP-P\big)&=0\qquad(1\le\beta),\label{eq:zy}\\
+ \Lambda\big(t^Tx^\alpha y^\beta w-t^{C-T}x^\beta y^\alpha\bar w\big)&=0.
+ \label{eq:zs}
+\end{align}
+\end{lemma}
+\begin{proof}
+For \eqref{eq:zt}, only the term of $P$ with exponent $m-1$ in $t$ matters,
+and its two contributions cancel. For \eqref{eq:zx}, note that
+$\F{x^i}=\int_0^\infty x^ie^{-x}\,dx$. So the left side is the integral of the
+derivative of $e^{-x}P$, which is zero because $P$ vanishes at $x=0$. The
+proof of \eqref{eq:zy} is the same. For \eqref{eq:zs}, replace $t$ by $1/t$
+and swap $x$ and $y$. By \eqref{eq:symmetry} this turns $w$ into
+$t^{-2k}\bar w$ and $[t^{m-2}]$ into $[t^{2-m}]$. The new exponent of $t$ is
+therefore $2(m-2)-2k-T=C-T$.
+\end{proof}
+
+To use the first three rules we need the derivatives of $u$. They are again
+combinations of $u_1$ and $u_2$. Put
+\[
+ L=t(t-1)(x+y-1)\big((\tr M)^2-4\det M\big).
+\]
+
+\begin{lemma}\label{lem:derivative}
+For $v=t,x,y$ there is an explicit $2\times2$ matrix $N_v(k)$, whose entries
+are polynomials in $t,x,y$ and $k$, such that
+\[
+ L\,\partial_vu^{(k)}=N_v(k)\,u^{(k)}\qquad(0\le k).
+\]
+\end{lemma}
+\begin{proof}
+The matrices are in the file \texttt{derivatives.json}. The program checks
+the two identities
+\[
+ N_v(0)\binom11=0,\qquad N_v(k+1)\,M=L\,\partial_vM+M\,N_v(k).
+\]
+The first is the claim for $k=0$. If the claim holds for $k$, then
+\[
+ L\,\partial_v(Mu^{(k)})=\big(L\,\partial_vM+M\,N_v(k)\big)u^{(k)}
+  =N_v(k+1)\,Mu^{(k)},
+\]
+which is the claim for $k+1$.
+\end{proof}
+
+With this lemma, $L$ times each polynomial in Lemma~\ref{lem:zero} becomes an
+explicit combination of $u_1^2$, $u_1u_2$ and $u_2^2$. The coefficients are
+Laurent polynomials in $t,x,y$ and polynomials in $m$.
+
+\section{Nine numbers that determine their successors}\label{sec:nine}
+Consider the following nine values $\Lambda(t^Tx^\alpha y^\beta w)$ in each
+case.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+$t^Tx^\alpha y^\beta$ & $w$ in the even case & $w$ in the odd case\\
+\midrule
+$1$      & $u_1^2,\ u_1u_2,\ u_2^2$ & $u_1^2,\ u_1u_2$\\
+$t^{-1}$ & $u_1^2,\ u_1u_2$         & $u_1^2,\ u_1u_2,\ u_2^2$\\
+$y$      & $u_1^2,\ u_1u_2$         & $u_1^2,\ u_1u_2$\\
+$x$      & $u_1^2$                  & \\
+$t^{-1}y$&                          & $u_1^2$\\
+$y^2$    & $u_1^2$                  & $u_1^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $V^{\ev}_m$ and $V^{\od}_m$ be the two vectors in $\mathbb Q^9$ with these
+entries.
+
+\begin{proposition}\label{prop:step}
+There are explicit $9\times9$ matrices $S^{\ev}$ and $S^{\od}$ with entries in
+$\mathbb Q(m)$, without poles at the integers $5\le m$, such that
+\[
+ V^{\ev}_{m+1}=S^{\ev}(m)\,V^{\ev}_m,\qquad
+ V^{\od}_{m+1}=S^{\od}(m)\,V^{\od}_m\qquad(5\le m).
+\]
+The last term of \eqref{eq:odd} is also an explicit combination of the
+entries of $V^{\od}_m$, with coefficients in $\mathbb Q(m)$ that have no poles
+at the integers $5\le m$.
+\end{proposition}
+\begin{proof}
+Going from $m$ to $m+1$ replaces $u$ by $Mu$ and $[t^{m-2}]$ by
+$[t^{m-1}]$. So each entry of $V_{m+1}$ has the form $\Lambda(Q)$, where $Q$
+is $t^{T-1}x^\alpha y^\beta$ times a quadratic form in $u_1,u_2$. The last
+term of \eqref{eq:odd} has this form too, with
+$Q=x(1+t)(Mu)_1u_1$. For each of these $9+9+1$ polynomials $Q$ the data files
+give an integer polynomial $D(m)$, coefficients $s_j(m)$ and coefficients
+$c_r(m)$ with
+\begin{equation}\label{eq:certificate}
+ D(m)\,L\,Q-\sum_{j=1}^{9}s_j(m)\,L\,P_j=\sum_rc_r(m)\,L\,Z_r .
+\end{equation}
+Here $P_1,\dots,P_9$ are the polynomials in the table and the $Z_r$ are
+polynomials from Lemma~\ref{lem:zero}. Both sides are written in terms of
+$u_1^2$, $u_1u_2$ and $u_2^2$ with Lemma~\ref{lem:derivative}, and the program
+checks that the three coefficients agree. We may divide by $L$, and then
+$\Lambda$ gives
+$D(m)\Lambda(Q)=\sum_js_j(m)\Lambda(P_j)$. The program also checks that no
+$D(m)$ is zero at an integer $5\le m$.
+\end{proof}
+
+\noindent
+Each of the $19$ identities uses between $107$ and $207$ polynomials $Z_r$,
+all with $\alpha+\beta\le4$ and $-2\le T\le3$.
+Equation~\eqref{eq:even} needs no identity of its own, because its last term
+is twice the entry of $V^{\ev}_m$ for $x\,u_1^2$.
+
+\section{Proof of the recurrences}\label{sec:finish}
+Collect everything in one vector,
+\[
+ Z_m=\big(V^{\ev}_m,\ V^{\od}_m,\ d_{2m-2},\ d_{2m-3}\big)\in\mathbb Q^{20}.
+\]
+By Proposition~\ref{prop:step} and the recurrence for the derangement numbers
+there is a $20\times20$ matrix $S(m)$ over $\mathbb Q(m)$ with
+$Z_{m+1}=S(m)Z_m$ for $5\le m$. By Proposition~\ref{prop:formula} both
+$a(2m-1)$ and $a(2m)$ are given by row vectors over $\mathbb Q(m)$ times $Z_m$.
+
+\begin{lemma}\label{lem:seven}
+Let $y_m\in\mathbb Q^7$ consist of the five entries of $V^{\od}_m$ for
+$u_1^2$, $u_1u_2$, $t^{-1}u_1^2$, $y\,u_1^2$, $y\,u_1u_2$, and of $d_{2m-2}$ and
+$d_{2m-3}$. There is an explicit $20\times7$ matrix $B(m)$
+over $\mathbb Q(m)$, without poles at the integers $5\le m$, such that
+$Z_m=B(m)\,y_m$ for every integer $5\le m$.
+\end{lemma}
+\begin{proof}
+The matrix is in the file \texttt{relations.json}. For $m=5$ the claim is a
+finite computation from the definitions. Let $R(m)$ consist of the seven rows
+of $S(m)B(m)$ that belong to $y$. The program checks the identity
+\[
+ S(m)\,B(m)=B(m+1)\,R(m)
+\]
+over $\mathbb Q(m)$. If $Z_m=B(m)y_m$, then $Z_{m+1}=S(m)B(m)y_m$. The seven
+rows for $y$ say that $y_{m+1}=R(m)y_m$. Hence
+$Z_{m+1}=B(m+1)R(m)y_m=B(m+1)y_{m+1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Let $5\le m$. Since $y_{m+1}=R(m)y_m$, each of $a(2m-1),a(2m),a(2m+1),\dots$
+is an explicit row vector over $\mathbb Q(m)$ times $y_m$. Insert these into
+the left side of a recurrence at $n=2m-1$ and at $n=2m$. Each time the result
+is a row vector over $\mathbb Q(m)$ times $y_m$.
+
+For the order-$13$ recurrence both row vectors are zero. For the order-$8$
+recurrence they are multiples of a single row vector $\lambda(m)$. The program
+checks that
+\[
+ \lambda(m+1)\,R(m)=q(m)\,\lambda(m),\qquad \lambda(5)\,y_5=0,
+\]
+for a rational function $q$, and that no denominator is zero at an integer
+$5\le m$. So $\lambda(m+1)y_{m+1}=q(m)\,\lambda(m)y_m$, and by induction
+$\lambda(m)y_m=0$ for every $5\le m$. This proves both recurrences for
+$9\le n$.
+
+For $0\le n\le8$ the recurrences involve only $a(0),\dots,a(21)$. The program
+computes these numbers from Proposition~\ref{prop:formula}, with
+$a(0)=a(1)=1$ and $a(2)=2$, and checks both recurrences directly.
+\end{proof}
+
+\appendix
+\clearpage
+\section{The program and the data}\label{app:program}
+The directory \texttt{checks} of \cite{code} contains \texttt{verify.py} and
+six data files. The program needs Python and the package
+\texttt{python-flint}. It prints one line for each of these steps.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item The two identities in the proof of Lemma~\ref{lem:derivative}, for
+$v=t,x,y$.
+\item The symmetry of $M$ behind \eqref{eq:symmetry} and the $19$ identities
+\eqref{eq:certificate}.
+\item No denominator in Proposition~\ref{prop:step} or Lemma~\ref{lem:seven}
+is zero at an integer $5\le m$. A bound on the roots leaves finitely many
+integers to test.
+\item The identity $S(m)B(m)=B(m+1)R(m)$.
+\item The equation $Z_5=B(5)y_5$, from the definitions.
+\item Both recurrences on the seven-dimensional space, with the row vector
+$\lambda$ for order $8$.
+\item The cases $0\le n\le9$, and the tests of the next paragraph.
+\end{enumerate}
+
+\lead{Tests that the proof does not need.}
+The program compares Proposition~\ref{prop:formula} with a direct count of
+permutations for $n\le8$, and with a separate explicit sum for $n\le23$. The
+script \texttt{check\_counts.py} compares $W$, $X_1$ and $X_2$ one by one with
+direct counts for $3\le n\le9$. It also checks both recurrences on the terms
+$a(0),\dots,a(130)$ of the explicit sum.
+
+\lead{How the identities were found.}
+For many values of $m$ modulo a prime, linear algebra expresses each $Q$
+through the nine chosen polynomials and the zero polynomials of
+Lemma~\ref{lem:zero}. The coefficients were interpolated in $m$ and lifted to
+the integers. The program \texttt{verify.py} does not rely on this search.
+
+\lead{Scope and provenance.}
+This paper was prepared with substantial mathematical, programming and writing
+assistance from Anthropic Claude (Opus 5.6), which found the argument and the
+identities. The proof awaits independent review.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{code}
+J. Esch, \href{https://github.com/jorisesch/math/tree/main/papers/restricted-permutations-a189281/checks}{Code and data for this preprint}, 2027.
+\bibitem{KK}
+M. Kauers and C. Koutschan,
+\href{https://arxiv.org/abs/2202.07966}{Guessing with little data},
+arXiv:2202.07966, 2022.
+\bibitem{OEIS}
+OEIS Foundation, \href{https://oeis.org/A189281}{Sequence A189281},
+\emph{The On-Line Encyclopedia of Integer Sequences}, with contributions by
+V. Kotesovec, C. Koutschan, N.~J.~A. Sloane, D. Zeilberger, M. Kauers,
+M. van Hoeij and R. Matsuo.
+\bibitem{Padhi}
+J.~S. Padhi,
+\href{https://arxiv.org/abs/2608.11290}{Solutions to five challenge problems in enumerative and algorithmic combinatorics, with an account of the human--machine methodology employed},
+arXiv:2608.11290, 2026.
+\bibitem{SZ}
+G. Spahn and D. Zeilberger,
+\href{https://arxiv.org/abs/2211.02550}{Counting permutations where the difference between entries located $r$ places apart can never be $s$ (for any given positive integers $r$ and $s$)},
+arXiv:2211.02550, 2022.
+\end{thebibliography}
+\endgroup
+\end{document}
