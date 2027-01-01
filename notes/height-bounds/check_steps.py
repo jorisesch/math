@@ -1,4 +1,4 @@
-"""Numerical check of the two first steps in height-shape.tex (unit-circle maxima)."""
+"""Numerical check of the two first steps in height-bounds.tex (unit-circle maxima)."""
 import numpy as np, itertools, math
 
 def F(n_primes, x):
