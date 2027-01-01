@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\repo}{https://github.com/jorisesch/math/blob/main/}
+\newcommand{\src}[2]{\href{\repo #1}{\texttt{#2}}}
+\newcommand{\note}[2]{\href{\repo notes/#1}{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\emergencystretch=3em
+\title{Heights of cyclotomic polynomials with three, four and five prime factors:\\
+bounds, proofs and open questions}
+\author{Joris Esch}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For three odd primes $p<q<r$ the height of $\Phi_{pqr}$ is bounded by the smallest prime
+alone: $A(pqr)\le\frac23p$. This note collects, in one place, what is known and what we have
+proved for four and five primes, with the smallest height (flatness) and the largest height
+from both sides. The proofs are in other notes of this repository, referenced section by
+section; most are in Lean. One result is new here: no bound of the form $A(pqrs)\le f(p)$
+exists. For every fixed $p$ and every large prime $q\equiv\pm2\pmod p$ there are primes $r<s$
+with $c(p)\,q<A(pqrs)$, where $\frac1{25}<c(3)$. So the bound $A(pqrs)\le\frac7{30}p^3q$,
+proved in Lean, has the right dependence on $q$. Likewise, for fixed $p<q$ the height of
+$\Phi_{pqrst}$ grows linearly in $r$, so $A(pqrst)\le\frac7{135}p^7q^3r$ cannot drop $r$.
+These two results adapt Bzd\k{e}ga's unit-circle construction~\cite{Bz16} to a fixed smallest
+prime and are proved on paper, not in Lean.
+\end{abstract}
+
+\section*{Use of AI systems}
+The computations, the Lean code, the literature search and the text were prepared with Claude
+(Anthropic). Several of the results collected here (the constants $\frac13$, $\frac14$, $\frac7{30}$,
+parts of the five-prime work) were found with an OpenAI model; the notes cited give the details.
+
+\tableofcontents
+
+\section{Notation and the table}
+
+$p<q<r<s<t$ are odd primes. $\Phi_n(x)=\sum_k a_n(k)x^k$, the \emph{height} is
+$A(n)=\max_k|a_n(k)|$, and $\Phi_n$ is \emph{flat} if $A(n)=1$. $\Psi_n=(x^n-1)/\Phi_n$ is the
+inverse cyclotomic polynomial, $\psi_n(k)$ its coefficients. $M(p)=\max_{q,r}A(pqr)$ and
+$M(p,q)=\max_{r,s}A(pqrs)$. ``In Lean'' means a theorem about Mathlib's
+\texttt{cyclotomic}; ``with compiled checks'' means it also uses \texttt{native\_decide}.
+
+\begin{center}\small
+\begin{tabular}{p{1.1cm}p{3.6cm}p{4.3cm}p{5.2cm}}
+\toprule
+$n$ & smallest height & largest height: upper bound & largest height: lower bound \\
+\midrule
+$p$ & $1$ & $1$ & $1$ \\
+$pq$ & $1$ & $1$ & $1$ \\
+$pqr$ & $1$, e.g.\ $r\equiv\pm1\pmod{pq}$ (Lean) &
+ $\frac23p$ (Lean); depends on $p$ only &
+ $(\frac23-\varepsilon)p$ for large $p$; $M(p)$ exact for $p\le19$ \\
+$pqrs$ & $1$, e.g.\ $3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$ (not in Lean) &
+ $\frac7{30}p^3q$ (Lean, compiled checks); \textbf{no bound $f(p)$} (Thm.~\ref{thm:four}) &
+ $\frac2{27}p^3q$ at $(3,5)$ (Lean); $0.0055\,p^3q$ for some large primes; $c(p)\,q$ for fixed $p$ (Thm.~\ref{thm:four}) \\
+$pqrst$ & $1$ or $2$: open (Elder: $2$); $2$ proved for families (Lean) &
+ $\frac7{135}p^7q^3r$ (Lean, compiled checks); \textbf{no bound $f(p,q)$} (Thm.~\ref{thm:five}) &
+ $2.46\cdot10^{-5}\,p^7q^3r$ for some large primes; $c(p,q)\,r$ for fixed $p,q$ (Thm.~\ref{thm:five}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The pattern.} For $k$ primes the upper bound involves the $k-2$ smallest primes:
+$1$, $1$, $p$, $p^3q$, $p^7q^3r$ (the product $M_n$ of Bateman, Pomerance and Vaughan).
+Bzd\k{e}ga~\cite{Bz16} showed that no smaller monomial works when every prime grows.
+Theorems~\ref{thm:four} and~\ref{thm:five} show that the last prime in $M_n$ cannot be
+dropped even when the smaller primes stay fixed: for fixed $p_1,\dots,p_{k-3}$ the largest
+height grows linearly in $p_{k-2}$.
+
+\section{Three primes}
+
+\paragraph{Upper bound.} $3A(pqr)\le2p$ for all primes $p<q<r$: the corrected Sister Beiter
+conjecture, proved by Zhao and Zhang and by Juran, Moree, Riekert, Schmitz and
+V\"ollmecke~\cite{JMRSV}. Lean: \src{lean/Math/NumberTheory/Cyclotomic/TernaryTwoThirds/Main.lean}{dt\_two\_thirds}, standard
+axioms only. Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S4.
+
+\paragraph{Lower bound.} The constant $\frac23$ is sharp as $p\to\infty$ (Gallot and Moree).
+$M(p)=2,3,4,7,8,10,12$ for $p=3,5,7,11,13,17,19$; $M(17)=10$ is in Lean
+(\src{lean/Math/NumberTheory/Cyclotomic/M17/Main.lean}{M17\_eq\_ten}, compiled checks).
+Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, App.~A.
+
+\paragraph{Smallest height.} $\Phi_{pqr}$ is flat when $r\equiv\pm1\pmod{pq}$ (Kaplan). Lean:
+\src{lean/Math/NumberTheory/Cyclotomic/TernaryFlat/KaplanPmOne.lean}{flat\_of\_mod\_one},
+\texttt{flat\_of\_mod\_neg\_one}. Consecutive coefficients differ by at most $1$ (Gallot--Moree), so the
+coefficients form an interval of integers.
+
+\section{Four primes}\label{sec:four}
+
+\subsection{Upper bounds}
+Every bound below has the form $A(pqrs)\le c\,p^3q$; none involves $r$ or $s$. Each step was a
+new idea; each is in Lean
+(\note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S5, and the standalone
+\note{seven-thirty/seven-thirty.pdf}{seven-thirty} note).
+
+\begin{center}\small
+\begin{tabular}{lp{7.2cm}p{4.6cm}}
+\toprule
+$c$ & idea & Lean \\
+\midrule
+$\frac23$ & Bzd\k{e}ga's identity $A(pqrs)\le A(pqr)S(\Phi_{pq})S(\Phi_p)S(1)$~\cite{Bz12} with $\frac23p$ & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Main.lean}{quaternary\_bound} \\
+$\frac12$ & the same sum, with differences of two coefficients of $\Phi_{pqr}$ bounded by the spread $p$ & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Half.lean}{quaternary\_bound\_half} \\
+$\frac13$ & halving: $2A(m\ell)\le A(m)\,S(\Psi_m)$, because $\Phi_m(x^\ell)\Psi_m=(x^m-1)\Phi_{m\ell}$ sums to $0$ in every class mod $m$ & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Third.lean}{quaternary\_bound\_third} \\
+$\frac14$ & pairing the terms of the sum at distance $dQ$, with Bzd\k{e}ga's caps and Bloom's endpoint bounds & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/Quarter.lean}{quaternary\_bound\_quarter} \\
+$\frac7{30}$ & columns: Kaplan arcs, pair caps, a column count, then a finite inequality for all $p$ (table for $p<101$, boxes for $101\le p$) & \src{lean/Math/NumberTheory/Cyclotomic/QuaternaryBound/SevenThirty/Bound.lean}{quaternary\_bound\_seven\_thirty} (compiled checks) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The published bound before this was $\frac34p^3q$ (Bzd\k{e}ga 2012), or $\frac23p^3q$ once
+$\frac23p$ is known; see \note{literature/four-prime-constant.md}{the literature note}. The
+method behind $\frac7{30}$ saturates near $0.229$, and no argument that treats one column at a
+time can go below about $0.18$.
+
+\subsection{Lower bounds for the largest height}
+\begin{itemize}
+\item $M(3,5)=10$ and $M(3,7)=14$, in Lean (\src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main35.lean}{M35},
+ \src{lean/Math/NumberTheory/Cyclotomic/Quaternary/Main37.lean}{M37}, compiled checks). Since
+ $10=\frac2{27}\cdot3^3\cdot5$, the best constant valid for all primes lies in
+ $[\frac2{27},\frac7{30}]$.
+\item Explicit coefficients give $2q\le M(3,q)$ for $q=11,13,17,19$ and $44\le M(5,7)$
+ (\note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, App.~B; checked, not Lean).
+\item Bzd\k{e}ga~\cite{Bz16}: for primes that grow fast enough, $0.0055\,p^3q<A(pqrs)$. So the limit
+ constant as $p\to\infty$ lies in $[0.0055,\frac7{30}]$.
+\item \textbf{New (Theorem~\ref{thm:four}):} for every fixed $p$, the largest height grows linearly in $q$.
+\end{itemize}
+
+\subsection{Smallest height}
+Kaplan~\cite{K10}: $\Phi_{3\cdot5\cdot31\cdot s}$ is flat for every prime $s\equiv-1\pmod{465}$
+(the smallest is $s=929$). So the smallest height is $1$. Elder conjectures that flat $\Phi_{pqrs}$
+need $q\equiv-1\pmod p$, $r\equiv\pm1\pmod{pq}$, $s\equiv\pm1\pmod{pqr}$; parts are proved in Lean
+(see \note{quinary-pm-one/quinary-pm-one.pdf}{quinary-pm-one}). We also proved in Lean
+a family with height exactly $2$ away from $s\equiv\pm1\pmod{pqr}$
+(\src{lean/Math/NumberTheory/Cyclotomic/Quinary/HeightTwo.lean}{height\_eq\_two}; see
+\note{coordinated-proof/README.md}{the coordinated-proof notes}).
+
+\section{Five primes}\label{sec:five}
+
+\subsection{Upper bound}
+$135\,A(pqrst)\le7p^7q^3r$, in Lean (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{quinary\_bound},
+compiled checks through $\frac7{30}$). It comes from the halving step with the mass bound
+$9\,S(\Phi_{pqr})\le4p^2qr$ (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/TernaryMass.lean}{ternary\_mass},
+standard axioms). For six primes the same chain gives $18225\,A\le49p^{15}q^7r^3s$
+(\texttt{senary\_bound}). Guide: \note{lean-proven-bounds/lean-proven-bounds.pdf}{Lean-proven bounds}, \S6.
+
+\subsection{Lower bounds for the largest height}
+Bzd\k{e}ga~\cite{Bz16}: $2.46\cdot10^{-5}\,p^7q^3r<A(pqrst)$ for primes that grow fast enough.
+\textbf{New (Theorem~\ref{thm:five}):} for fixed $p<q$ the largest height grows linearly in $r$.
+
+\subsection{Smallest height: Elder's conjecture}
+No flat $\Phi_{pqrst}$ is known; Elder conjectures there is none, i.e.\ that the smallest
+height is $2$. This is open. Proved in Lean, all with every prime free unless stated:
+\begin{itemize}
+\item $t\equiv\pm1\pmod{pqrs}$ $\Rightarrow$ a coefficient $\pm2$
+ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/PmOne.lean}{exists\_coeff\_two\_of\_pm\_one};
+ \note{quinary-pm-one/quinary-pm-one.pdf}{quinary-pm-one}). This contains Elder's Theorem~50.
+\item $s\equiv\pm1\pmod{pqr}$ and $t\equiv\pm1\pmod{pqrs}$, no condition on $r$
+ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Main.lean}{Quinary.exists\_coeff\_two};
+ \note{quinary-not-flat/quinary-not-flat.pdf}{quinary-not-flat}).
+\item $t\equiv\pm2\pmod{pqrs}$ with $q\not\equiv1\pmod p$ and $2q+p<r$
+ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/FiveClassTwo.lean}{FiveClassTwo}).
+\item Large $t$: since $a_{pqrst}(n)=-\psi_{pqrs}(n)$ for $n<t$ (Moree), $\Phi_{pqrst}$ is not flat
+ when $\Psi_{pqrs}$ has a coefficient $\pm2$ below $t$
+ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Inherit.lean}{not\_flat\_of\_psi}).
+ As $\Psi_{pqrs}=\Phi_{pqr}(x)\Psi_{pqr}(x^s)$ and the blocks do not overlap when
+ $\varphi(pqr)<s$, this holds whenever $\varphi(pqr)<s$, $pqrs<t$ and $\Phi_{pqr}$ is not flat.
+\item Parents: if $\Phi_{pqrst}$ is flat and $s$ exceeds one of three explicit thresholds,
+ then $A(pqrs)\le2$ and $A(pqrt)\le2$
+ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{quinary\_parents} and its refinements).
+\item A Lean spine reduces the conjecture, for $5\le p$, to lemmas that are still open
+ (\src{lean/Math/NumberTheory/Cyclotomic/Quinary/Spine.lean}{Spine}); status in
+ \note{coordinated-proof/README.md}{the coordinated-proof notes}.
+\end{itemize}
+A complete computer scan finds no flat $\Phi_{pqrst}$ with $pqrst\le10^{10}$ (data). The README
+lists further classes. The hard core that remains: $\Phi_{pqr}$ flat and $s$, $t$ in general
+residue classes.
+
+\section{The unit-circle tools}\label{sec:tools}
+
+Put $L_n=\max_{|z|=1}|\Phi_n(z)|$ and $F_n(x)=\prod_{d\mid n}\sin(dx/2)^{\mu(n/d)}$, so
+$|\Phi_n(e^{ix})|=|F_n(x)|$ for $1<n$. Let $D_n$ be the least value of $|F_n'|$ at a zero of
+$F_n$; the zeros are $x=2\pi t/n$ with $\gcd(t,n)=1$. Since $\Phi_n$ has $\varphi(n)+1\le n$
+coefficients,
+\begin{equation}\label{eq:AL}
+L_n/n\ \le\ A(n).
+\end{equation}
+We use two lemmas of Bzd\k{e}ga~\cite[Lemmas 8 and 9]{Bz16}. Both hold for every fixed $n$,
+with no growth condition on the primes of $n$.
+
+\begin{lemma}[{\cite[Lemma 8]{Bz16}}]\label{lem:D}
+For every $0<\varepsilon$ and every large enough prime $\ell\nmid n$:
+$D_{n\ell}<(1+\varepsilon)\,\ell\,D_n/L_n$.
+\end{lemma}
+
+\begin{lemma}[{\cite[Lemma 9]{Bz16}}]\label{lem:L}
+Let $F_n(x_M)=L_n$, let $x_0=2\pi t_0/n$ be a zero with $|F_n'(x_0)|=D_n$, and for a prime
+$\ell$ put $b=\min_{k\in\mathbb Z}\bigl|\tfrac{nx_M}{2\pi}-\ell t_0+nk\bigr|$. For every
+$0<\varepsilon$, every large enough prime $\ell$ gives
+$(1-\varepsilon)\,L_n\,n\ell/(2\pi bD_n)<L_{n\ell}$.
+\end{lemma}
+
+The number $b$ depends only on $\ell\bmod n$. As $\ell$ runs over the primes, $\ell t_0$ runs over
+every class prime to $n$ (Dirichlet), so we may choose the class of $\ell$ with
+$b=\beta_n:=\operatorname{dist}\bigl(\tfrac{nx_M}{2\pi},U_n\bigr)$, where $U_n$ is the set of
+integers prime to $n$; $0<\beta_n$ because $F_n(x_M)\ne0$. The $k$ integers nearest to a real
+number form a block of $k$ consecutive integers within distance $k/2$, so $\beta_n\le k/2$ as soon
+as every block of $k$ consecutive integers contains one prime to $n$.
+
+\begin{lemma}\label{lem:beta}
+(a) $\beta_{pq}\le\frac32$. (b) If $5\le q$ then $\beta_{pqr}\le\frac52$, and $\beta_{pqr}\le2$ when also $5\le p$.
+(c) If $8<r$ then $\beta_{pqrs}\le4$.
+\end{lemma}
+\begin{proof}
+A block of $k$ consecutive integers holds at most $\lceil k/\ell\rceil$ multiples of a prime
+$\ell$. (a) $k=3$: at most $1+1<3$. (b) $k=5$: at most $2+1+1<5$; for $5\le p$, $k=4$:
+$1+1+1<4$. (c) $k=8$: at most $3+2+1+1<8$, using $3\le p$ and $5\le q$.
+\end{proof}
+
+For a prime $p$ everything is explicit: $F_p(x)=\sin(px/2)/\sin(x/2)$, so $L_p=p$ at $x_M=0$,
+and $|F_p'(2\pi t/p)|=\frac p2/\sin(\pi t/p)$, least at $t_0=\frac{p+1}2$:
+\begin{equation}\label{eq:Dp}
+D_p=\frac{p}{2\cos(\pi/2p)} .
+\end{equation}
+
+\section{Four primes: no bound in terms of $p$ alone}
+
+\begin{theorem}\label{thm:four}
+Let $p$ be an odd prime and $0<\varepsilon$. For every large enough prime $q\equiv\pm2\pmod p$
+there are primes $q<r<s$ with
+\[
+(1-\varepsilon)\,\frac{\cos^4(\pi/2p)}{\beta\,\pi^4}\,p^3q\ <\ A(pqrs),\qquad
+\beta=\tfrac{15}4\ (p=3),\quad \beta=3\ (5\le p).
+\]
+In particular $q/25<A(3qrs)$ for every large prime $q$, and $p^3q/400<A(pqrs)$ for $5\le p$.
+Hence $A(pqrs)$ is unbounded for each fixed $p$, and for fixed $p$ the largest height
+$M(p,q)$ grows linearly in $q$ along $q\equiv\pm2\pmod p$, between $c(p)\,q$ and $\frac7{30}p^3q$.
+\end{theorem}
+
+\begin{proof}
+Write $X\gtrsim Y$ for $(1-\varepsilon')Y<X$ with an $\varepsilon'$ that can be made as small as
+we like, and put $\kappa=\cos(\pi/2p)$.
+
+\emph{Step $q$.} Lemma~\ref{lem:L} with $n=p$: $x_M=0$, so $b=\|qt_0\|_p$, the distance of $qt_0$
+to the nearest multiple of $p$. As $t_0\equiv2^{-1}\pmod p$, $b=1$ exactly when $q\equiv\pm2\pmod p$.
+With~\eqref{eq:Dp}, $L_{pq}\gtrsim p\cdot pq/(2\pi D_p)=\kappa\,pq/\pi$. Lemma~\ref{lem:D}:
+$D_{pq}\lesssim qD_p/L_p=q/(2\kappa)$.
+
+\emph{Step $r$.} Choose the class of $r$ modulo $pq$ with $b=\beta_{pq}\le\frac32$ and take $r$
+large. Lemma~\ref{lem:L}: $L_{pqr}\gtrsim L_{pq}\,pqr/(2\pi\beta_{pq}D_{pq})=L_{pq}\,\kappa\,pr/(\pi\beta_{pq})$;
+Lemma~\ref{lem:D}: $D_{pqr}\lesssim rD_{pq}/L_{pq}=rq/(2\kappa L_{pq})$.
+
+\emph{Step $s$.} Likewise with $b=\beta_{pqr}$:
+\[
+L_{pqrs}\gtrsim \frac{L_{pqr}\,pqrs}{2\pi\beta_{pqr}D_{pqr}}
+=\frac{L_{pqr}L_{pq}\,\kappa\,ps}{\pi\beta_{pqr}}
+=\frac{L_{pq}^2\,\kappa^2p^2rs}{\pi^2\beta_{pq}\beta_{pqr}}
+\gtrsim\frac{\kappa^4p^4q^2rs}{\pi^4\beta_{pq}\beta_{pqr}} .
+\]
+By~\eqref{eq:AL}, $L_{pqrs}/(pqrs)\le A(pqrs)$, so $A(pqrs)\gtrsim\kappa^4p^3q/(\pi^4\beta_{pq}\beta_{pqr})$, and
+Lemma~\ref{lem:beta} gives $\beta_{pq}\beta_{pqr}\le\frac32\cdot\frac52$, or $\le\frac32\cdot2$
+for $5\le p$. Each lemma is used a bounded number of times, so the total factor is
+$1-O(\varepsilon)$. Numerically, for $p=3$: $\kappa^4=\frac9{16}$ and
+$27\cdot\frac9{16}/(\frac{15}4\pi^4)=0.0416$, above $\frac1{25}$; for $5\le p$:
+$0.818<\cos^4(\pi/10)\le\kappa^4$ and $\frac1{400}<0.818/(3\pi^4)$. For $p=3$ every prime $3<q$
+is $\equiv\pm2\pmod3$.
+\end{proof}
+
+\begin{remark}
+For $q\not\equiv\pm2\pmod p$ the same proof gives the bound divided by
+$\|qt_0\|_p^2\le(p-1)^2/4$, so $c'(p)\,q\le M(p,q)$ for \emph{every} large $q$. The constants are
+far from the truth at $p=3$, where coefficients $2q$ occur for $q\le19$; the theorem is about the
+shape: for fixed $p$, $M(p,q)$ is of exact order $q$.
+\end{remark}
+
+\section{Five primes: no bound in terms of $p$ and $q$ alone}
+
+\begin{theorem}\label{thm:five}
+Let $p<q$ be odd primes with $5\le q$. For infinitely many primes $r$ (all large $r$ in one class
+modulo $pq$) there are primes $r<s<t$ with $c(p,q)\,r<A(pqrst)$, where, with $\lambda=L_{pq}$,
+$\delta=D_{pq}$ and any $0<\varepsilon$,
+\[
+c(p,q)=\frac{1-\varepsilon}{16\,\beta_{pq}^2\beta_{pqr}\beta_{pqrs}\pi^4}\Bigl(\frac{\lambda}{\delta}\Bigr)^4p^3q^3
+,\qquad\text{so}\qquad \frac{1-\varepsilon}{360\,\pi^4}\Bigl(\frac{\lambda}{\delta}\Bigr)^4p^3q^3\le c(p,q).
+\]
+So no bound $A(pqrst)\le f(p,q)$ exists; the factor $r$ in $\frac7{135}p^7q^3r$ is needed.
+\end{theorem}
+
+\begin{proof}
+Now $\lambda$ and $\delta$ are fixed positive numbers. Three steps of Lemmas~\ref{lem:L}
+and~\ref{lem:D}, each with the class chosen to attain $\beta$:
+\begin{align*}
+L_{pqr}&\gtrsim\frac{\lambda\,pqr}{2\pi\beta_{pq}\delta}, &
+D_{pqr}&\lesssim\frac{r\delta}{\lambda},\\
+L_{pqrs}&\gtrsim\frac{L_{pqr}\,pqrs}{2\pi\beta_{pqr}D_{pqr}}=\frac{L_{pqr}\,\lambda\,pqs}{2\pi\beta_{pqr}\delta}, &
+D_{pqrs}&\lesssim\frac{sD_{pqr}}{L_{pqr}}\le\frac{rs\delta}{\lambda L_{pqr}},\\
+L_{pqrst}&\gtrsim\frac{L_{pqrs}\,pqrst}{2\pi\beta_{pqrs}D_{pqrs}}
+=\frac{L_{pqrs}L_{pqr}\lambda\,pqt}{2\pi\beta_{pqrs}\delta}. &&
+\end{align*}
+Multiplying out, $L_{pqrst}\gtrsim\lambda^4p^4q^4r^2st/(16\pi^4\beta_{pq}^2\beta_{pqr}\beta_{pqrs}\delta^4)$,
+and~\eqref{eq:AL} divides by $pqrst$. Lemma~\ref{lem:beta} gives
+$\beta_{pq}^2\beta_{pqr}\beta_{pqrs}\le\frac94\cdot\frac52\cdot4=22.5$, and $16\cdot22.5=360$.
+\end{proof}
+
+\begin{remark}
+With the large-$q$ values $\lambda\approx\kappa pq/\pi$ and $\delta\approx q/(2\kappa)$ the
+constant is of order $p^7q^3$, the shape $M_n=p^7q^3r$ again. The same induction shows for any
+number $4\le k$ of primes that the height is not bounded in terms of the $k-3$ smallest primes.
+\end{remark}
+
+\section{Status of the new theorems}
+Theorems~\ref{thm:four} and~\ref{thm:five} are proved on paper from Bzd\k{e}ga's Lemmas 8 and 9;
+they are not in Lean, since those lemmas are real analysis on $F_n$ near its zeros. Bzd\k{e}ga's
+own Theorem~1 needs every prime, including the smallest, to be large. We found no published
+statement with a fixed smallest prime, but the adaptation is short, and we claim no more than
+that. Numerical check (\src{notes/height-bounds/check_steps.py}{check\_steps.py}):
+$L_{3q}/q\approx1.118$ for $q=101,107,1013$ against the proved $0.827$; for $q=101$ and primes
+$r$ in $[20000,22000]$, $0.213\le\max_rL_{3qr}/(3rL_{3q})$ against the proved $0.184$.
+
+\section{Open questions}
+\begin{enumerate}
+\item The best constant $C_4$ in $A(pqrs)\le C_4\,p^3q$ for all primes: it lies in $[\frac2{27},\frac7{30}]$.
+ Is $M(3,q)=2q$ for all $q\equiv2\pmod3$, and is $C_4=\frac2{27}$?
+\item The limit constant as $p\to\infty$: it lies in $[0.0055,\frac7{30}]$.
+\item For fixed $p$, the exact growth rate $\lim M(p,q)/q$, if it exists (data: $2$ at $p=3$).
+\item Elder's conjecture: is every $\Phi_{pqrst}$ non-flat?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Bz12} B.~Bzd\k{e}ga, On the height of cyclotomic polynomials, Acta Arith.\ 152 (2012); arXiv:1012.3897.
+\bibitem{Bz16} B.~Bzd\k{e}ga, On a generalization of the Beiter conjecture, Acta Arith.\ 173 (2016); arXiv:1407.3359.
+\bibitem{JMRSV} B.~Juran, P.~Moree, A.~Riekert, D.~Schmitz, J.~V\"ollmecke, A proof of the corrected Sister Beiter conjecture, arXiv:2304.09250.
+\bibitem{K10} N.~Kaplan, Flat cyclotomic polynomials of order four and higher, Integers 10 (2010).
+\end{thebibliography}
+\end{document}
