@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=1in,bottom=1.02in,left=1.08in,right=1.08in,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,newpxtext,newpxmath,microtype,xcolor,graphicx,booktabs}
+\definecolor{navy}{HTML}{164B62}
+\usepackage[unicode,colorlinks,allcolors=navy,bookmarksnumbered]{hyperref}
+\usepackage{orcidlink}
+\providecommand{\orcidlinkc}[1]{\orcidlink{#1}}
+\hypersetup{pdftitle={A proof of the Kauers recurrence for A110128},pdfauthor={Joris Esch},pdfsubject={Preprint on permutations in which entries two places apart never differ by two in absolute value}}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000
+\clubpenalty=8000
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\F}[1]{\langle #1\rangle}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\od}{\mathrm{od}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\oeis}[1]{\href{https://oeis.org/A#1}{\textup{A#1}}}
+\setcounter{secnumdepth}{2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A proof of Kauers's recurrence\\[3pt] for A110128\par}
+\vspace{8pt}
+{\large Joris Esch\quad{\small\orcidlinkc{0009-0000-3627-4597}}\par}
+\vspace{5pt}
+{\color{navy}Preprint \quad $\cdot$ \quad 1 January 2027}
+\end{center}
+
+\section*{Summary}
+Let $a(n)$ be the number of permutations $\pi$ of $\{1,\dots,n\}$ with $|\pi(i+2)-\pi(i)|\neq2$ for $1\le i\le n-2$:
+$1,1,2,4,16,44,200,1288,9512,78652,\dots$. Kauers guessed from 600 terms a linear recurrence of order $24$ whose coefficients are polynomials in $n$ of degree at most $64$ \cite{OEIS}. Spahn and Zeilberger \cite{SZ} asked for a rigorous proof (Challenge~$2'$). We give one.
+
+\begin{theorem} Kauers's recurrence $\sum_{i=0}^{24}c_i(n)\,a(n+i)=0$ holds for every $0\le n$.\end{theorem}
+
+The proof is computer assisted and follows the one for \oeis{189281} \cite{A189281}. Sections 1 and 2 write $a(n)$ as the coefficient of explicit polynomials, by hand. Section 3 reduces these to 42 numbers with 44 exact identities. Section 4 finishes with linear algebra over $\mathbb Q(k)$. The program \texttt{verify.py} \cite{code} checks Sections 2 to 4 in exact arithmetic in about three minutes.
+
+\section{Reduction and inclusion and exclusion}
+Let $2\le n$ and $h=\lceil n/2\rceil$. List the positions as $1,3,5,\dots,2,4,6,\dots$ and the values in the same order (Matsuo's relabelling). Then $\pi$ becomes a permutation $\sigma$ of $\{1,\dots,n\}$. Positions $i,i+2$ become adjacent positions $j,j+1$ on the same \emph{side} (the first $h$ positions or the last $n-h$), and values $v,v+2$ become consecutive values in the same \emph{group} ($\{1,\dots,h\}$ or $\{h+1,\dots,n\}$). So $a(n)$ counts the $\sigma$ with no \emph{bond}: no two adjacent positions on one side that carry consecutive values of one group.
+
+Force a set of bonds. They join into \emph{blocks}: intervals of values of one group, placed in increasing or decreasing order in consecutive positions of one side. A block of length $1$ has weight $1$, and a block of length $2\le l$ has weight $2(-1)^{l-1}$ (two directions, sign of inclusion and exclusion). If $k_1$ blocks lie on the first side and $k_2$ on the second, they can be placed in $k_1!\,k_2!$ orders. Mark a block on the first side by $x\,t^{l}$ and on the second by $y$, and write $\F{x^\alpha y^\beta}=\alpha!\,\beta!$, extended linearly. Let
+\[\sum_{0\le s}F_s\,z^s=\frac1{1-x\,g(tz)-y\,g(z)},\qquad g(u)=\sum_{1\le l}w(l)u^l=\frac{u(1-u)}{1+u}.\]
+The first side has $h$ positions, so
+\begin{equation}a(n)=\F{[t^h]\,F_h\,F_{n-h}}.\end{equation}
+The program checks (1) against a direct count for $n\le9$, and checks $F_s$ against the sum over compositions.
+
+\section{Expressions whose value is zero}
+Clearing denominators, $\sum F_sz^s=(1+tz)(1+z)/(1+d_1z+d_2z^2+d_3z^3)$ with
+$d_1=1+t-tx-y$, $d_2=t+y-tx-ty+t^2x$, $d_3=t(tx+y)$. So $U_k=(F_k,F_{k+1},F_{k+2})^T$ satisfies $U_{k+1}=CU_k$ with the companion matrix $C$ of $z^3+d_1z^2+d_2z+d_3$, and $U_0=(F_0,F_1,F_2)^T$ is read off the series.
+Write $U_k=(u_0,u_1,u_2)$ and let $\Lambda_k(P)=\F{[t^{k+1}]P}$. Then (1) gives
+\[a(2k+2)=\Lambda_k(u_1^2),\qquad a(2k+1)=\Lambda_k(u_0u_1).\]
+Let $P=t^Tx^\alpha y^\beta u_iu_j$ with $i\le j$. Then
+\begin{align*}
+&\Lambda_k\big(\partial_tP-(k+2)P/t\big)=0,\qquad
+\Lambda_k(\partial_xP-P)=0\ \ (1\le\alpha),\qquad
+\Lambda_k(\partial_yP-P)=0\ \ (1\le\beta),\\
+&\Lambda_k\big(t^Tx^\alpha y^\beta u_iu_j-t^{2-T-i-j}x^\beta y^\alpha u_iu_j\big)=0.
+\end{align*}
+The first holds coefficient by coefficient, the next two are $\int_0^\infty(e^{-x}P)'\,dx=0$ with $P(0)=0$, and the last follows from $F_s(1/t;y,x)=t^{-s}F_s(t;x,y)$, which is the symmetry $x\,g(tz)\leftrightarrow y\,g(z)$ of the generating function.
+
+The derivatives of $U_k$ are again combinations of $U_k$. With $L=txy(t-1)(tx+y)\,\Delta$, where $\Delta$ is a factor of the discriminant (the file \texttt{derivatives} lists $L$ in full), there are polynomial matrices $N_v(k)$, linear in $k$, with $L\,\partial_vU_k=N_v(k)\,U_k$ for $v=t,x,y$. This follows by induction on $k$ from two identities that the program checks: $L\,\partial_vU_0=N_v(0)U_0$ and $N_v(k+1)C=L\,\partial_vC+C\,N_v(k)$.
+
+\section{Forty-two numbers}
+Let $V_k\in\mathbb Q^{42}$ be the values $\Lambda_k(t^Tx^\alpha y^\beta u_iu_j)$ for the 42 choices of $(T,\alpha,\beta,ij)$ listed in \texttt{certificates} (all with $\alpha+\beta\le2$ and $-1\le T\le3$). Passing from $k$ to $k+1$ replaces $U$ by $CU$ and multiplies by $t^{-1}$.
+
+\begin{lemma} For every integer $4\le k$ there is an explicit rational matrix with $V_{k+1}=S(k)V_k$, and $a(2k+1)$ and $a(2k+2)$ are explicit rational combinations of $V_k$.\end{lemma}
+\begin{proof} Each of the $42+2$ claims is an identity
+\[D(k)\,L\cdot\Big(\text{left side}-\sum_mS_m(k)V_{k,m}\Big)=\sum_rc_r(k)\,L\cdot(\text{zero expression }r)\]
+between Laurent polynomials in $t,x,y$ times the six products $u_iu_j$, with coefficients in $\mathbb Q[k]$. The file \texttt{certificates} lists $D$, $S$ and $c$. There are 3288 zero expressions with $\alpha+\beta\le4$ and $-4\le T\le6$, and each identity uses up to 1076 of them, with coefficients of degree up to 46 in $k$. The program expands both sides and compares them as polynomials in $k$. No $D(k)$ vanishes at an integer $4\le k$.\end{proof}
+
+\section{The recurrence}
+\begin{lemma} For $4\le k$, twenty coordinates of $V_k$ are the explicit combinations of the other 22 listed in \texttt{relations}: $V_k=X(k)W_k$ with $W_k\in\mathbb Q^{22}$.\end{lemma}
+\begin{proof} At $k=4$ this is a finite computation from the definition. The identity $\big(S(k)X(k)\big)_{\rm bound}=B(k+1)\big(S(k)X(k)\big)_{\rm free}$ holds over $\mathbb Q(k)$, where $B$ is the bound part of $X$, and no denominator vanishes at an integer $4\le k$. So the relations pass from $k$ to $k+1$.\end{proof}
+
+Now $W_{k+1}=R(k)W_k$ with $R=(SX)_{\rm free}$, and every $a(2k+m)$ with $1\le m$ is an explicit row times $W_k$. Insert these into Kauers's recurrence at $n=2k+1$ and at $n=2k+2$: both resulting rows are identically zero over $\mathbb Q(k)$. (No further invariant is needed: the recurrence holds on the whole 22-dimensional space.) The only integer zeros of the denominators of $S$ and $B$ are $k=-7,-6,-5,0,1,3$. This proves the recurrence for $9\le n$. The cases $0\le n\le8$ are checked with $a(0),\dots,a(32)$ from (1). \qed
+
+\section*{Checks}
+The certificates were found by linear algebra modulo 62-bit primes, at 96 values of $k$ per prime, and lifted to the rationals from six primes by Chinese remaindering and rational reconstruction; their coefficients have up to 158 bits. The program uses none of that code. Before the exact proof, the step matrices modulo a prime reproduced all 601 terms of the OEIS b-file and satisfied the recurrence up to $n=7390$. Changing one number in a certificate, a relation or the recurrence makes the program fail.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{code}
+J. Esch, \href{https://github.com/jorisesch/math/tree/main/papers/restricted-permutations-a110128/checks}{Code and data for this preprint}, 2027.
+\bibitem{A189281}
+J. Esch, \href{https://github.com/jorisesch/math/tree/main/papers/restricted-permutations-a189281}{A proof of the Kauers--Koutschan recurrence for A189281}, preprint, 2027.
+\bibitem{OEIS}
+OEIS Foundation, \href{https://oeis.org/A110128}{Sequence A110128},
+\emph{The On-Line Encyclopedia of Integer Sequences}, with the recurrence guessed by M. Kauers and contributions by R. Matsuo and others.
+\bibitem{SZ}
+G. Spahn and D. Zeilberger,
+\href{https://arxiv.org/abs/2211.02550}{Counting permutations where the difference between entries located $r$ places apart can never be $s$ (for any given positive integers $r$ and $s$)},
+arXiv:2211.02550, 2022.
+\end{thebibliography}
+\end{document}
