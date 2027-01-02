@@ -58,7 +58,7 @@ $2$ & $1$ & $1$ \\
 $3$ & $1$ (flat for $r\equiv\pm1\pmod{pq}$; Lean) & $\frac23p$ (Lean); sharp as $p\to\infty$ \\
 $4$ & $1$ (flat for $3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$) &
  $\frac7{30}p^3q$ (Lean); no bound in $p$ alone (Thm.~\ref{thm:four}) \\
-$5$ & $1$ or $2$: open; Elder conjectures $2$ &
+$5$ & $2$ occurs; $1$ open (Elder conjectures $2$) &
  $\frac7{135}p^7q^3r$ (Lean); no bound in $p,q$ alone (Thm.~\ref{thm:five}) \\
 $6$ & $1$ or $2$: open; no flat example known &
  $\frac{49}{18225}p^{15}q^7r^3s$ (Lean) \\
@@ -256,18 +256,16 @@ smallest height for every $5\le k$.
 Everything in this section is computation (data), not proof. Code and per-base output are in
 \texttt{galileo/cyclotomic/many-primes} (\texttt{f.c}, \texttt{lb2.c}, \texttt{pm.c}).
 
-\paragraph{Smallest height with small primes.} The smallest height over products of $k$ primes
-\emph{from a bounded range} grows very fast with $k$. This is not the true smallest height:
-for $k=4$ flat examples exist with a large fourth prime ($3\cdot5\cdot31\cdot929$), and for $k=5$
-height $2$ occurs at $3\cdot5\cdot29\cdot1741\cdot1514671$ (Arnold--Monagan).
+\paragraph{Smallest height with small primes.} For $k\le5$ the smallest known heights are
+$1$ ($k=3,4$) and $2$ ($k=5$, at $3\cdot5\cdot29\cdot1741\cdot1514671$), and they need a very
+large last prime. If instead all $k$ primes are taken from the first few odd primes, the
+smallest height grows very fast with $k$:
 \begin{center}\small
 \begin{tabular}{rll}
 \toprule
 $k$ & primes used & smallest height found \\
 \midrule
 $3$ & first 5 odd primes & $1$ ($3\cdot7\cdot11$) \\
-$4$ & up to $100$ & $2$ ($3\cdot5\cdot29\cdot31$) \\
-$5$ & up to $80$ & $15$ ($3\cdot5\cdot7\cdot13\cdot23$) \\
 $6$ & first 8 odd primes & $532$ ($3\cdot5\cdot7\cdot11\cdot13\cdot17$) \\
 $7$ & first 9 odd primes & at least $16{,}380$ \\
 $8$ & first 10 odd primes & at least $470{,}995$ \\
