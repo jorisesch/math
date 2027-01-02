@@ -19,7 +19,7 @@ heights, flatness and related properties}
 \maketitle
 
 \begin{abstract}
-Let $n$ be a product of $k$ distinct odd primes. For each $k$ from $1$ to $8$ this note collects
+Let $n$ be a product of $k$ distinct odd primes. For each $k$ this note collects
 what is known about $\Phi_n$: an upper bound for the height $A(n)$, how sharp it is, the smallest
 height that occurs (is $\Phi_n$ ever flat?), and the mass and spread of the coefficients, with
 the Lean status of each statement. The proofs are in other notes of this repository, referenced
@@ -58,12 +58,13 @@ $2$ & $1$ & $1$ \\
 $3$ & $1$ (flat for $r\equiv\pm1\pmod{pq}$; Lean) & $\frac23p$ (Lean); sharp as $p\to\infty$ \\
 $4$ & $1$ (flat for $3\cdot5\cdot31\cdot s$, $s\equiv-1\pmod{465}$) &
  $\frac7{30}p^3q$ (Lean); no bound in $p$ alone (Thm.~\ref{thm:four}) \\
-$5$ & $1$ or $2$: open; Elder conjectures $2$ &
+$5$ & $2$ occurs; $1$ open (Elder conjectures $2$) &
  $\frac7{135}p^7q^3r$ (Lean); no bound in $p,q$ alone (Thm.~\ref{thm:five}) \\
 $6$ & $1$ or $2$: open; no flat example known &
  $\frac{49}{18225}p^{15}q^7r^3s$ (Lean) \\
 $7$ & $1$ or $2$: open; no flat example known & $p^{31}q^{15}r^7s^3t$ (Bateman--Pomerance--Vaughan) \\
 $8$ & $1$ or $2$: open; no flat example known & $p^{63}q^{31}r^{15}s^7t^3u$ (Bateman--Pomerance--Vaughan) \\
+$9\le k$ & $1$ or $2$: open; no flat example known & $M_k$ (Bateman--Pomerance--Vaughan) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -217,7 +218,7 @@ A complete computer scan finds no flat $\Phi_{pqrst}$ with $pqrst\le10^{10}$ (da
 lists further classes. The hard core that remains: $\Phi_{pqr}$ flat and $s$, $t$ in general
 residue classes.
 
-\section{Six to eight primes ($k=6,7,8$)}\label{sec:many}
+\section{Six or more primes ($6\le k$)}\label{sec:many}
 
 \paragraph{Upper bound.} For $n=pqrstu$: $18225\,A(n)\le49p^{15}q^7r^3s$, in Lean
 (\src{lean/Math/NumberTheory/Cyclotomic/HigherBound/Bound.lean}{senary\_bound}), by one more halving
@@ -232,7 +233,7 @@ with $c_6\approx5.05\cdot10^{-10}$. By the remark after Theorem~\ref{thm:five} t
 bounded in terms of the $k-3$ smallest primes.
 
 \paragraph{Lower bound.} No flat $\Phi_n$ with six or more odd prime factors is known. An exact
-search over all products of $k$ distinct primes from a small range found none (data,
+search over all products of $k$ distinct primes from a range found none (data,
 \texttt{galileo/cyclotomic/many-primes}):
 \begin{center}\small
 \begin{tabular}{lrrl}
@@ -240,8 +241,8 @@ search over all products of $k$ distinct primes from a small range found none (d
 $k$ & primes used & products checked & flat \\
 \midrule
 $6$ & $3\le p\le300$ & $55{,}525{,}372$ & none \\
-$7$ & $3\le p\le200$ & $45{,}379{,}620$ & none \\
-$8$ & $3\le p\le150$ & $18{,}156{,}204$ & none \\
+$7$ & $3\le p\le300$ & $436{,}270{,}780$ & none \\
+$8$ & $3\le p\le200$ & $215{,}553{,}195$ & none \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -249,7 +250,58 @@ Most products are settled at once by the fact used for five primes: the coeffici
 largest prime $P$ are $-\psi_{n/P}$, so a coefficient $\pm2$ of $\Psi_{n/P}$ below $P$ already
 rules out flatness; the rest were expanded in full. Elder's monotonicity conjecture
 ($1<A(n)\Rightarrow1<A(n\ell)$) together with his five-prime conjecture would give $2$ as the
-smallest height for every $k\ge5$.
+smallest height for every $5\le k$.
+
+\section{Computations across $k$}\label{sec:data}
+Everything in this section is computation (data), not proof. Code and per-base output are in
+\texttt{galileo/cyclotomic/many-primes} (\texttt{f.c}, \texttt{lb2.c}, \texttt{pm.c}).
+
+\paragraph{Smallest height with small primes.} For $k\le5$ the smallest known heights are
+$1$ ($k=3,4$) and $2$ ($k=5$, at $3\cdot5\cdot29\cdot1741\cdot1514671$), and they need a very
+large last prime. If instead all $k$ primes are taken from the first few odd primes, the
+smallest height grows very fast with $k$:
+\begin{center}\small
+\begin{tabular}{rll}
+\toprule
+$k$ & primes used & smallest height found \\
+\midrule
+$3$ & first 5 odd primes & $1$ ($3\cdot7\cdot11$) \\
+$6$ & first 8 odd primes & $532$ ($3\cdot5\cdot7\cdot11\cdot13\cdot17$) \\
+$7$ & first 9 odd primes & at least $16{,}380$ \\
+$8$ & first 10 odd primes & at least $470{,}995$ \\
+$11$ & first 13 odd primes & at least $1.6\cdot10^{13}$ \\
+$30$ & first 32 odd primes & at least $5.7\cdot10^{24}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $7\le k$ only coefficients below $65{,}536$ were computed, so the values are lower bounds;
+the full list for $k=3$ to $30$ is in \texttt{lower-bounds-k3-30.txt}.
+
+\paragraph{The class $t\equiv\pm1\pmod M$.} Small heights at many primes need the largest prime in
+a special class. If $t\equiv\pm1\pmod M$, then $A(Mt)$ depends only on $M$, and it came out the
+same for $+1$ and $-1$ in every case:
+\begin{center}\small
+\begin{tabular}{llrl}
+\toprule
+primes in $M$ & range & bases & smallest $A(Mt)$ \\
+\midrule
+$2$ & $M\le30967$ & $780$ & always $1$ (Kaplan's flat family) \\
+$3$ & $M\le99889$ & $1609$ & $1$ for only $7$ bases, e.g.\ $3\cdot5\cdot29$; mostly $2$ to $10$ \\
+$4$ & $M\le99905$ & $902$ & $4$ ($3\cdot5\cdot7\cdot59$) \\
+$4$, $\Phi_M$ flat & $M\le2.2\cdot10^6$ & $11$ & $2$ ($3\cdot5\cdot29\cdot1741$), else $3$ \\
+$5$ & $M\le257439$ & $175$ & $200$ ($3\cdot5\cdot7\cdot13\cdot17$) \\
+$6$ & $M\le596505$ & $11$ & $116{,}762$ ($3\cdot5\cdot7\cdot11\cdot13\cdot17$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Monotonicity in this class.} In all about $3{,}500$ bases above, $A(M)\le A(Mt)$ for
+$t\equiv\pm1\pmod M$, and the inequality was strict in all $1{,}099$ bases with at least four
+primes. What is proved in general is weaker: for a prime $v$ with $n-\varphi(n)<v$, every
+coefficient of $\Phi_n$ is a difference of two coefficients of $\Phi_{nv}$, so $A(n)\le2A(nv)$
+(Lean: \src{lean/Math/NumberTheory/Cyclotomic/Quinary/Parent.lean}{coeff\_parent}). Dropping the
+factor $2$ would mean that a flat $\Phi_{nv}$ has flat parents.
+
 
 
 \section{The unit-circle tools}\label{sec:tools}
